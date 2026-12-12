@@ -1,0 +1,828 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[margin=1.04in,top=0.98in,bottom=0.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bd}{\partial}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Repair and distance in Johnson graphs]{Repairing partial colorings of Johnson graphs\\ and measuring the distance between Steiner systems}
+\author{Álex Lidón Murcia}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+A proper $(k+1)$-coloring of $J(2k,k)$ with fewer than $2k$ vertices
+left blank can be completed after changing at most two assigned colors,
+for $k\ge9$. The first change can be necessary at $k$ blanks and
+the second at $2k-2$, whenever a full coloring exists.
+For general admissible orders we determine the smallest nonempty leave
+of a maximal partial $S(k-1,k,n)$, conditional on existence of a full
+system, and classify the leaves at that size. For even $k$ we
+show that every proper $(k+1)$-coloring of $J(2k-2,k-1)$ extends
+uniquely to the full graph.
+We also prove a concentration inequality for Steiner trades. It gives a
+lower bound of order $2^k k^{\log_2(4/3)/4}$ on the symmetric difference
+of any two distinct $S(k-1,k,2k)$ systems.
+For $k\ge16$ we determine the four largest sizes of maximal
+packings on $2k$ points whenever a full system exists.
+The existence question in Erd\H{o}s problem 835 remains open.
+\end{abstract}
+\maketitle
+
+\section{How many entries can be missing?}
+
+Throughout, $n\ge k\ge2$. The vertices of $J(n,k)$ are the $k$-subsets of an $n$-set. Two vertices
+are adjacent when their intersection has size $k-1$. The vertices
+containing a given $(k-1)$-set form a \emph{star} of size $n-k+1$.
+A proper coloring with that many colors uses each color once in every
+star. Thus each color is a Steiner system $S(k-1,k,n)$, and the colors
+together form a large set of such systems.
+
+Erd\H{o}s asked whether $J(2k,k)$ ever has a proper $(k+1)$-coloring
+for $k>2$ \cite{E}. Equivalently, every $(k+1)$-set must see all the
+colors on its $k$-subsets. The first open case is $k=16$
+\cite[Proposition 4.5 and Example 4.6]{J}.
+We ask what happens if some vertices are left blank. Properness is
+required on all edges whose two ends have been colored. Filling a blank
+costs nothing. Changing a previously assigned color costs one.
+
+\begin{theorem}\label{repair}
+Let $k\ge9$. Given a proper partial $(k+1)$-coloring of $J(2k,k)$
+with $m<2k$ blanks, there is a full proper coloring at cost at most
+\[
+ R_k(m)=
+ \begin{cases}
+ 0&0\le m<k,\\
+ 1&k\le m<2k-2,\\
+ 2&2k-2\le m<2k.
+ \end{cases}
+\]
+There is only one full coloring at cost at most two.
+If a full coloring exists, $R_k(m)$ is the exact worst-case cost
+for each $m$ in this range.
+\end{theorem}
+
+For example, coloring all but 31 of the $\binom{32}{16}$ vertices
+with 17 colors would settle the existence question positively.
+We do not construct such a partial coloring.
+
+Two independent arguments underlie the paper. First we study the
+uncovered $(k-1)$-sets of a packing. Divisibility alone determines
+what the first obstruction to completion looks like.
+Then we study differences of full systems. If a difference is small,
+many of its blocks must meet every pair of some perfect matching once.
+A counting identity limits how often this can happen in a full system.
+Neither argument assumes a point symmetry.
+
+\section{Small divisible families}
+
+Write $\bd B$ for the set of all $(k-1)$-subsets of a $k$-set $B$.
+We regard families as indicator functions when adding or subtracting
+them. A family $L$ of $(k-1)$-sets with integer weights is
+\emph{divisible} if, for every $U$ of size at most $k-2$,
+\[
+ k-|U|\ \text{ divides }\ d_L(U)=\sum_{F\supseteq U}L(F).
+\]
+Its volume is $b=d_L(\varnothing)/k$. Each $\bd B$ is divisible
+of volume one. The link at $x$ has weights $L(F\cup\{x\})$ on the
+$(k-2)$-sets avoiding $x$. It is divisible with parameter $k-1$
+and volume $b_x=d_L(\{x\})/(k-1)$. For $k\ge3$,
+\begin{equation}\label{sumlinks}
+ \sum_x b_x=kb.
+\end{equation}
+
+The next lemma handles the error left by subtracting a boundary
+when exactly one of its faces is missing.
+
+\begin{lemma}\label{minus}
+Suppose $k\ge2$ and $L$ is divisible with weight $-1$ on one face $F$
+and all other weights in $\{0,1\}$. Then $b\ge k-2$.
+For $k\ge3$, equality holds precisely for the following families.
+Choose $z$ and the $k-1$ points $y_i$, $i\in F$, all distinct and
+outside $F$. Put $B=F\cup\{z\}$. Then
+\begin{equation}\label{signed}
+ L=-\bd B+\sum_{i\in F}\bd\big((B\setminus\{i\})\cup\{y_i\}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k=2$ the total weight is even and at least $-1$, hence nonnegative.
+For $k\ge3$, each $x\in F$ gives a link with one negative face,
+so induction gives $b_x\ge k-3$. The $kb+1$ positive faces meet
+$F$ in at most $k-2$ points each. Counting incidences with $F$ gives
+\begin{equation}\label{slack}
+ (k-1)^2(k-3)\ \le\ (k-1)\sum_{x\in F}b_x
+ \ \le\ (k-2)(kb+1)-(k-1).
+\end{equation}
+At $b=k-3$ the right side falls short by $k-2$. This proves the bound.
+
+Suppose $b=k-2$. For $k=3$ the four positive edges form a simple
+graph with just the endpoints of $F$ of odd degree. These endpoints
+lie in the same component. Removing a simple path between them leaves
+an even graph. The path has length at least two since $F$ is absent,
+and a nonempty simple even graph needs at least three edges.
+Thus the path uses all four edges, as in \eqref{signed}.
+
+Let $k\ge4$. By \eqref{slack} the sum of the excesses $b_x-(k-3)$
+over $x\in F$ is at most $k-2$. At least one link attains the minimum.
+The equality description in that link gives a positive face with
+two points outside $F$ (take a face omitting two of the old points).
+The last inequality in \eqref{slack} is therefore strict.
+There are at least two minimum links.
+
+Call $I=F\setminus E$ the set of omissions of a positive face $E$.
+For each $i\in F$ choose a minimum link at $x\ne i$.
+In that link the equality description gives exactly one face
+with omissions $\{i\}$. Write it as $(F\setminus\{i\})\cup\{y_i\}$.
+For $i\ne j$ the degree at $F\setminus\{i,j\}$ is $-1+2$ plus the
+number of faces with omissions $\{i,j\}$. It is divisible by three,
+so at least two such faces occur. This accounts for all
+\[
+ (k-1)+2\binom{k-1}{2}=(k-1)^2=kb+1
+\]
+positive faces. In particular there are no larger omission sets.
+
+The two faces omitting $i,j$ supply two distinct edges on the outside
+points. Test divisibility by two at
+$(F\setminus\{i,j\})\cup\{u\}$ for every outside point $u$.
+The odd degrees of these two edges must agree modulo two with the
+multiplicities in $y_i,y_j$. Two distinct edges cannot form an even
+graph. Thus $y_i\ne y_j$, and the edges form a path
+$y_i,z_{ij},y_j$.
+
+Finally take distinct $i,j,\ell\in F$ and an outside point $u$.
+The degree at $(F\setminus\{i,j,\ell\})\cup\{u\}$ is
+\[
+ 3\sum_{a\in\{i,j,\ell\}}[y_a=u]
+ +2\sum_{\{a,b\}\subset\{i,j,\ell\}}[z_{ab}=u].
+\]
+Divisibility by three forces all three middle points to coincide.
+Any two edges of the complete graph on $F$ are connected by a chain
+of edges sharing endpoints, so all $z_{ij}$ have one value $z$.
+It differs from every $y_i$. This gives \eqref{signed}. Conversely,
+in that formula the negative faces other than $F$ cancel once each,
+and the remaining positive faces are distinct. Its volume is $k-2$.
+\end{proof}
+
+\begin{theorem}\label{leave}
+A nonempty divisible family of $(k-1)$-sets with weights in $\{0,1\}$
+containing no complete boundary has volume at least $k-1$.
+For $k\ge5$, equality holds only for
+\begin{equation}\label{flower}
+ L=\sum_{i\in B}\bd P_i-\bd B,\qquad
+ P_i=(B\setminus\{i\})\cup\{y_i\},
+\end{equation}
+where the $y_i$ are distinct points outside $B$.
+\end{theorem}
+\begin{proof}
+We first prove the lower bound by induction. At $k=2$ a nonempty even
+set contains a pair. For $k\ge3$, if $0<b\le k-2$, the family uses
+more than $k$ points. Indeed on at most $k$ points the only possible
+nonzero size divisible by $k$ is $k$, a boundary.
+By \eqref{sumlinks} some active point $x$ has $0<b_x<k-2$.
+Induction gives a boundary in its link. Lifting it gives a $k$-set
+$K$ all of whose faces through $x$ are present. Its last face
+$F=K\setminus\{x\}$ is absent. Now $L-\bd K$ has one negative
+face and volume $b-1<k-2$, contradicting Lemma~\ref{minus}.
+
+If $b=k-1$ and $k\ge5$, the same low-volume link exists.
+Otherwise at most $k(k-1)/(k-2)<k+2$ points are active, supporting
+at most $\binom{k+1}{2}<k(k-1)$ faces.
+Subtract $\bd K$ as before and apply equality in Lemma~\ref{minus}.
+In its notation $x\ne z$, since $x=z$ would leave complete boundaries
+in $L$. Also $x\ne y_i$ for each $i\in F$, since the face
+$(F\setminus\{i\})\cup\{x\}$ would have weight two.
+Putting $y_z=x$ gives \eqref{flower}.
+\end{proof}
+
+
+\section{Maximal packings and repair}
+
+Call $(n,k)$ admissible if the complete family of $(k-1)$-sets is
+divisible. Put $N=\binom{n}{k-1}/k$. A packing is a family of
+$k$-sets in which every $(k-1)$-set is covered at most once.
+Its \emph{leave} consists of the uncovered $(k-1)$-sets. At admissible
+orders the leave is divisible, of volume $N-|\cP|$ for a packing
+$\cP$. We call this volume the deficiency. A packing is maximal
+under inclusion exactly when its leave contains no boundary.
+
+We will use a basic fact about differences. Call a real function $f$
+on the $k$-sets balanced if its sum over each star is zero.
+Summing the star equations through a smaller set $U$ counts each
+block through $U$ exactly $k-|U|$ times. Thus the sum through $U$
+also vanishes. For a $k$-set $A$ and $X\subseteq A$ this gives
+\begin{equation}\label{trace}
+ \sum_{D\cap A=X} f(D)
+ =\sum_{X\subseteq R\subseteq A}(-1)^{|R|-|X|}\sum_{D\supseteq R}f(D)
+ =(-1)^{k-|X|}f(A).
+\end{equation}
+Only $R=A$ contributes. A nonzero balanced function therefore has at
+least $2^k$ nonzero entries. The difference of two distinct Steiner
+systems is balanced, so at least $2^{k-1}$ blocks of each are absent
+from the other. This is the classical minimum trade bound \cite{G}.
+
+\begin{corollary}\label{maximal}
+Let $k\ge5$ and $(n,k)$ be admissible.
+\begin{enumerate}
+\item Every packing of deficiency below $k-1$ extends uniquely to
+an $S(k-1,k,n)$.
+\item If a full system exists and $n>k$, the two largest sizes of
+maximal packings are $N$ and $N-k+1$.
+\item For $n<3k$ every maximal packing of size $N-k+1$ is obtained
+from a full system by inserting one new block and deleting the
+$k$ blocks it meets in $k-1$ points.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Add blocks greedily. Theorem~\ref{leave} proves completion in the
+first assertion, and \eqref{trace} gives uniqueness since $k-2<2^{k-1}$.
+This argument works also for $k=3,4$.
+
+Given a full system, choose a nonblock $B$. Each of its $k$ faces
+has a different covering block $P_i$. Replacing these by $B$ gives a
+packing of deficiency $k-1$. Any further addition would, by the
+first assertion, extend to a full system differing from the original
+in at most $k$ blocks per side. This contradicts \eqref{trace},
+since $B$ is new. This proves the second assertion.
+
+For the third, Theorem~\ref{leave} gives \eqref{flower}.
+The only face of $P_i$ outside the leave is $B\setminus\{i\}$.
+If $B$ were absent, its $k$ faces would have to be covered by
+blocks $(B\setminus\{i\})\cup\{w_i\}$ with distinct $w_i$ outside $B$.
+No $w_i$ equals $y_i$, as $P_i$ contains uncovered faces. Nor can
+$w_i=y_j$ for $j\ne i$, since the resulting block contains the
+uncovered face $(B\setminus\{i,j\})\cup\{y_j\}$. That would require
+at least $3k$ points. Thus $B$ belongs to the packing. Removing $B$ frees exactly the
+remaining faces needed to insert all $P_i$.
+\end{proof}
+
+This settles the upper end of a spectrum question for arbitrary
+block size. For triples the whole spectrum was determined by
+Colbourn, Rosa and Zn\'am \cite{CRZ}, completing earlier work of Severn.
+
+\begin{corollary}\label{general}
+For admissible $(n,k)$ with $k\ge3$, every proper partial coloring
+of $J(n,k)$ with $n-k+1$ colors and fewer than $k$ blanks extends
+uniquely without changes. Whenever a full coloring exists and $n>k$,
+the threshold $k$ is sharp.
+\end{corollary}
+\begin{proof}
+The deficiencies sum to the number of blanks since
+$(n-k+1)N=\binom nk$. If one color has deficiency $k-1$, all others
+are full and the remaining vertices give the last system.
+Otherwise complete each color by additions. If two completed colors
+overlap at $B$, each of its $k$ stars originally had a blank other
+than $B$. Indeed, if $B$ was blank, both colors were missing from
+the star. If it was colored, at least one was missing.
+These blanks are distinct since any two stars through $B$ intersect
+only there. This is impossible. Uniqueness follows from \eqref{trace}.
+
+Starting with a full coloring, change a vertex to another color and
+erase its $k$ neighbors of that color, one in each star. A completion
+without changes would give a new system of that color missing at most
+$k<2^{k-1}$ of its old blocks.
+\end{proof}
+
+For each fixed $k$ this sharpness statement applies at infinitely many
+orders by Keevash's large set theorem \cite[Theorem 1.2]{K}.
+Indeed $n\equiv k\pmod{k!}$ ensures admissibility, by expanding
+$\binom{n-i}{k-1-i}$ at $n=k$ with Vandermonde's identity.
+For $1\le j\le k-1-i$, the factor $\binom{n-k}{j}$ is divisible
+by $k-i$ because $j(k-i)$ divides $k!$ when $j<k-i\le k$.
+The theorem for fixed $k$ gives no such conclusion at $n=2k$.
+
+\subsection*{Proof of Theorem~\ref{repair}}
+First suppose $p=k+1$ is composite and let $q$ be its smallest prime
+factor. For any fixed $(k-q)$-set the number of $k$-sets through it is
+\[
+ M=\binom{k+q}{q}=\frac{p}{q}\binom{k+q}{q-1}.
+\]
+The last binomial is $1$ modulo $q$, by reduction of its $q-1$
+numerator factors. Each color covers at most $\lfloor M/p\rfloor$
+of the $M$ vertices by counting stars through the fixed set.
+Thus each such set needs a blank, the local obstruction of
+\cite{J,MT}. Consequently
+\[
+ m\ge \binom{2k}{k-q}\big/\binom{k}{k-q}
+ \ge 2^{k-q}\ge 2^{k/2}\ge 2k
+\]
+for $k\ge9$, since $q\le\sqrt{k+1}\le k/2$ and $2^{k/2}/k$ increases from $k=9$ onward.
+This contradicts the hypothesis.
+
+Now $p$ is prime, $k$ is even and $(2k,k)$ is admissible.
+Indeed for $1\le r\le k$ the required quotient is
+$\binom{k+r}{r-1}/r=\binom{k+r}{r}/p$, an integer since the
+numerator product contains $p$ while $r!$ does not.
+Every full system $\cS$ is closed under complementation. Apply
+\eqref{trace} at $X=\varnothing$ to the balanced function
+$1_{\cS}-1/p$.
+
+Write $b_i$ for the deficiencies, with $\sum b_i=m$.
+For $b_i\le k-1$, complete color $i$ by Corollary~\ref{maximal}.
+If $b_i=k-1$ try an addition first. Only if the class is maximal do
+we remove one block, its \emph{center}, and add the $k$ blocks $P_j$
+of \eqref{flower}. At most two classes can need such a removal.
+
+If all classes have been completed, let $f$ be the sum of their
+indicators minus the constant one. This is balanced. Its support is
+contained in the blanks, the removed blocks and the added blocks.
+If $a\le2$ blocks were removed, the support has size at most
+$2m+2a\le4k+2<2^k$. By \eqref{trace} the completed systems partition
+the vertices. The cost is at most $a$. A removal needs $k-1$ blanks
+in the deficiency count, and two need $2k-2$. For $m<k$ use
+Corollary~\ref{general}.
+
+Otherwise a single class $i$ has $b_i\ge k$. All the others together
+have deficiency at most $k-1$. If they were completed by additions,
+an overlap at $B$ also gives an overlap at $B^c$. The star argument
+in Corollary~\ref{general} gives $k$ original blanks neighboring each.
+These neighborhoods are disjoint since $B,B^c$ have distance $k$.
+If instead a center was removed from some class $j$, the classes
+other than $i,j$ were already full. An overlap would require both
+$B$ and $B^c$ among the new blocks of $j$, all neighbors of one
+center. Either case is impossible. The remaining vertices give
+a full class $i$, since each star has one place left.
+
+Let $r$ count the vertices originally of color $i$ that now have a
+different color. Each has $k$ neighbors of final color $i$, one per
+star. They were blank except possibly for the one removed center.
+Two of the $r$ vertices were originally nonadjacent. They have at
+most two common neighbors of final color $i$. Indeed, at distance
+two their four common neighbors form a square, with independence
+number two, and at greater distance there are none.
+Three changes of this kind would therefore require at least
+$3(k-1)-6\ge2k$ blanks.
+
+Without a removed center, one change needs $k$ blanks and two
+need $2k-2$. With a removed center we already have $m=2k-1$.
+Each of the $k$ added blocks of $j$ was blank or originally of
+color $i$. If $r=2$, at least $k-2$ such blanks of final color $j$
+are needed in addition to at least $2(k-1)-2$ of final color $i$.
+This exceeds $m$. Hence $r\le1$ in this case, and the total cost
+is at most two.
+
+Distinct full colorings differ on at least $2^k$ vertices by
+\eqref{trace} applied to a changed color. Two colorings within cost
+two would differ on at most $m+4<2^k$ vertices. For sharpness use
+the one-change example of Corollary~\ref{general}. For two changes,
+swap the colors at adjacent vertices and erase the other $k-1$
+conflicting neighbors at each end. These two sets are disjoint
+because their original colors differ. Erase extra unchanged vertices
+as needed in either example. The original coloring is still within
+cost two and uniqueness proves optimality. \qed
+
+
+\section{An exact reduction to a smaller Johnson graph}
+
+There is another way to leave vertices uncolored. Instead of bounding
+their number, prescribe where they lie. Fix distinct points $a,b$.
+Keep only the $k$-sets containing $a$ and avoiding $b$. They induce
+$J(2k-2,k-1)$ after deletion of $a$.
+
+\begin{theorem}\label{short}
+For even $k\ge2$, restriction to this induced subgraph is a bijection
+on proper colorings with a fixed palette of $k+1$ colors.
+In particular
+\[
+ P(k)\quad\Longleftrightarrow\quad
+ \chi(J(2k-2,k-1))\le k+1,
+\]
+where $P(k)$ denotes the existence of the full coloring.
+\end{theorem}
+\begin{proof}
+Suppose $n-r=k-1$ and the $r$-sets of an $n$-set have been properly
+colored with $k+1$ colors. Add a new point. For every $(r-1)$-set
+$U$, the color of $U$ together with the new point is forced. It is
+the one color missing from the $k$ old extensions of $U$.
+
+We must check two new vertices that differ by one exchange.
+For $r=1$ there is only one new vertex. Otherwise fix an $(r-2)$-set
+$D$ and view the colors through $D$ as a proper edge coloring of the
+complete graph on the $k+1$ points outside $D$. Every vertex misses
+one color. Each color is a matching and so misses at least one vertex,
+since $k+1$ is odd. There are exactly $k+1$ missing incidences, hence
+each color is missing exactly once. This proves properness.
+
+Starting from the smaller graph, first add $b$. Complement the resulting
+$(k-1)$-sets within the $2k-1$ points to color the $k$-sets there.
+Complementation preserves adjacency. Now add $a$ by the same rule.
+The final coloring agrees with the prescribed one because complementary
+$k$-sets in a full coloring have the same color, as proved above.
+Conversely that same symmetry forces the intermediate coloring in any
+extension, and both one-point additions are unique.
+\end{proof}
+
+At $k=16$ the reduction leaves 155,117,520 vertices out of 601,080,390.
+There are no extra constraints on the smaller coloring. The same
+calculation gives a useful interpretation of the odd cases.
+For odd $r\ge3$, $\chi(J(2r,r))\ge r+2$ since an $(r-2)$-set gives
+an odd complete graph on $r+2$ points whose edges need $r+2$ colors.
+Equality is equivalent to $P(r+1)$.
+The extension step is just the elementary rule for completing a
+matching on all but one point, applied simultaneously in every link.
+
+\section{Distance and concentration}
+
+The basic trade bound \eqref{trace} is attained by taking the
+transversals of a perfect matching with alternating signs.
+We quantify how far a trade can be from every such example.
+
+Let $H$ be the support of a nonzero balanced function $f$ taking
+values in $\{0,1,-1\}$ on the $k$-sets of a $2k$-set. Assume that
+each star contains at most one block of each sign. We call this
+a Steiner trade, with volume $|H|/2$. For a perfect matching $M$,
+write $T_H(M)$ for the number of blocks of $H$ meeting every pair
+once. Set
+\[
+ t=\max_M T_H(M),\qquad \rho=t/2^k,\qquad
+ \beta=\tfrac12\log_2(4/3).
+\]
+Here $0<\rho\le1$, since any block is a transversal of some matching.
+
+\begin{theorem}\label{concentration}
+Every such trade satisfies
+\[
+ \frac{|H|}{2^k}\ \ge\ \max\{3-2\rho,\ \rho^{-\beta}\}.
+\]
+\end{theorem}
+
+For $A\in H$ each deletion has exactly one other completion in $H$,
+of opposite sign. These $k$ exchanges match $A$ to its complement.
+Indeed two deletions using the same new point would give adjacent
+blocks of the same sign. Denote this matching by $M_A$.
+
+\begin{proof}[Proof of the first bound]
+Fix $A\in H$ and group $D\in H$ in rows according to $X=D\cap A$.
+Each row has odd size by \eqref{trace}. Suppose it consists of $D$
+alone. If $a\in X$ and $y$ is matched to $a$ in $M_A$, then
+\[
+ \sum_{\substack{E\cap A=X\\ y\in E}} f(E)
+ =\sum_{X\subseteq R\subseteq A}(-1)^{|R|-|X|}
+      \sum_{E\supseteq R\cup\{y\}} f(E)=0 .
+\]
+Terms with $|R|<k-1$ vanish by balance. At $|R|=k-1$ the only
+possible neighbor using $y$ deletes $a$, which belongs to $R$.
+The term $R=A$ is empty. Thus $y\notin D$.
+This rules out a full pair in $D$, so $D$ is a transversal.
+There are at most $t$ singleton rows, and all other rows have size
+at least three. In fact we have proved
+\begin{equation}\label{finite}
+ |H| \ge 3\cdot 2^k-2 T_H(M_A).
+\end{equation}
+\end{proof}
+
+We give the second proof in detail because its two counts use the
+same pairs of blocks in opposite orders.
+
+\begin{lemma}\label{iso}
+Any nonempty $U\subseteq H$ induces a graph of average degree at
+most $\log_2 |U|$ in the Johnson graph.
+\end{lemma}
+\begin{proof}
+Split $U$ according to membership of one point on which two blocks
+differ. The crossing edges form a matching because the exchanges
+at each vertex use each point once. If the parts have sizes
+$a\le b$, induction bounds twice the edge count by
+$a\log_2 a+b\log_2 b+2a$. This is at most
+$(a+b)\log_2(a+b)$, since the binary entropy at $a/(a+b)$ lies
+above the chord from $(0,0)$ to $(1/2,1)$. The one-vertex case
+starts the induction.
+\end{proof}
+
+\begin{proof}[Proof of the second bound in Theorem~\ref{concentration}]
+Let $j_M(A)$ be the number of pairs of $M$ missed by $A$, equal
+to the number contained in $A$. Put
+\[
+ P_M(z)=\sum_{A\in H}z^{j_M(A)}.
+\]
+We first show that some matching has $P_M(1/2)\ge2^k$.
+Fix $A\in H$ and again group $D$ by $D\cap A$. The degree of $D$
+within its row is $j_{M_D}(A)$, since an exchange must avoid $A$
+at both ends to preserve the intersection. For a row $U$,
+Lemma~\ref{iso} and convexity give
+\[
+ \sum_{D\in U}2^{-j_{M_D}(A)}
+ \ge |U|\,2^{-\log_2|U|}=1.
+\]
+All $2^k$ rows are nonempty. Summing over $A$ and then reversing
+the order gives $\sum_{D\in H}P_{M_D}(1/2)\ge |H|2^k$, as required.
+
+Fix this $M$ and write $P=P_M$. At a block $A$ with $j=j_M(A)$,
+call its $j$ full and $j$ empty pairs exceptional. Group the blocks
+by the exact lists of full and empty pairs. Each group has size at
+most $t$. To see this, match the $2j$ points in the full pairs
+bijectively to the $2j$ in the empty pairs, leaving all single pairs
+intact. Every block in the group is a transversal of the new matching.
+
+Let $s,u,d$ count moves at $A$ that stay in its group, raise $j$,
+or lower $j$, respectively. A move can change $j$ by at most one.
+A move between two distinct single pairs raises $j$. A move lowering
+$j$ uses two exceptional points, going from a full to an empty pair.
+Every move that preserves $j$ but changes the group uses an exceptional
+point. Since moves at $A$ are disjoint, we obtain
+\[
+ d\le 2j,\qquad k-s\le 4j+u-d.
+\]
+Write $D_0=k-\log_2 t$. Within a group the average of $s$ is at
+most $\log_2 t$ by Lemma~\ref{iso}, and $z^j$ is constant there.
+For $1/2\le z\le1$ it follows that
+\begin{align*}
+ D_0P(z)
+ &\le 4zP'(z)+\sum_{A\in H}(u-d)z^j\\
+ &=4zP'(z)+(z^{-1}-1)\sum_{A\in H}d z^j\\
+ &\le 2(1+z)P'(z).
+\end{align*}
+The equality counts an upward edge once at each end with weights
+$z^j$ and $z^{j+1}$. Integrating the logarithmic derivative yields
+\[
+ |H|=P(1)\ge P(1/2)(4/3)^{D_0/2}
+ \ge 2^k\rho^{-\beta}.
+\]
+\end{proof}
+
+\subsection*{An example with small transversal density}
+The concentration bound is nonvacuous for arbitrarily large trades
+even if there are no further Steiner systems of the required parameters.
+To see this, split eight points into two groups of four. In each group
+label the three perfect matchings $0,1,2$. Take one edge from each
+group, with distinct labels $a,b$. Give their union sign $+1$ for
+$b-a=1\bmod 3$ and $-1$ otherwise. A triple using both groups has
+two completions of opposite signs, and a triple inside one has none.
+This trade of size 24 is the eight-point example studied in \cite{notes}.
+
+A matching on these eight points has at most 12 transversals in the
+trade. If it crosses the partition in two or four pairs, a random
+transversal takes two points in the first group with probability at
+most $1/2$. Otherwise each group offers two possible labels, each
+equally likely. The label sets overlap, so the probability of distinct
+labels is at most $3/4$, attained when the overlap has size one.
+
+Take $r$ disjoint copies and form all unions, multiplying the signs.
+The trade condition follows by deleting a point in one copy.
+Here $k=4r$, $|H|/2^k=(3/2)^r$ and $\rho=(3/4)^r$.
+Indeed choose a uniform transversal of an arbitrary matching by
+independent fair bits on its pairs. In a copy with external pairs,
+the number of such pairs is positive and even. The probability of
+taking four points in that copy is at most $1/2$ by the central
+binomial probability. Each bit affects at most two copies, so the
+probability of satisfying all the copies with external pairs is at
+most $(1/\sqrt2)^s$ if there are $s$ such copies. To justify the
+product bound, integrate out one bit at a time in the product of the
+indicator functions. Cauchy--Schwarz replaces each of the at most
+two affected functions by its root mean square in that bit. Iteration
+gives the product of their $L^2$ norms. The remaining copies are
+independent and contribute at most $(3/4)^{r-s}$. Internal matchings
+attain $(3/4)^r$. This example leaves a gap between the exponent
+$\beta$ and the upper limit $\log(3/2)/\log(4/3)$ for any universal
+power bound of this form.
+
+
+\section{Application to full systems}
+
+Suppose $k$ is even. For a perfect matching let $T$ count the
+transversals in a single $S(k-1,k,2k)$, and $I$ its blocks that are
+unions of pairs. Put $C=\binom{k}{k/2}$ and $\epsilon=(-1)^{k/2}$.
+The matching identity \cite[Proposition 12.3]{notes} gives
+\[
+ (k+1)(T-\epsilon I)=2^k-\epsilon C .
+\]
+For completeness, sum the balanced function $1_{\cS}-1/(k+1)$
+over blocks meeting exactly $j$ pairs once, obtaining $a_j$.
+Summing the star equations over faces with $j$ single pairs gives
+$(j+1)a_{j+1}+(k-j+1)a_{j-1}=0$ for odd $j$. Deletion either
+removes a single point or breaks a full pair. Multiplication of
+the successive ratios gives $a_k=\epsilon a_0$, the stated identity.
+
+Since $0\le I\le C$, every matching satisfies $T\le U_k$, where
+\[
+ U_k=\begin{cases}
+ (2^k+kC)/(k+1)& k\equiv0\pmod4,\\
+ (2^k+C)/(k+1)& k\equiv2\pmod4.
+ \end{cases}
+\]
+\begin{corollary}\label{main-distance}
+For two distinct $S(k-1,k,2k)$ systems $\cS,\cT$ on the same points,
+put $h=|\cS\mathbin{\triangle}\cT|$. Then
+\[
+ h\ \ge\ 2^k\max\left\{3-\frac{4U_k}{2^k},
+          \left(\frac{2^k}{2U_k}\right)^\beta\right\}.
+\]
+In particular $h=\Omega(2^k k^{\beta/2})$, improving to
+$\Omega(2^k k^\beta)$ for $k\equiv2\pmod4$.
+Every component induced by two colors of a full coloring in
+Theorem~\ref{repair} satisfies the same bounds on its number of vertices.
+\end{corollary}
+\begin{proof}
+The difference is a Steiner trade and $t\le2U_k$.
+Apply Theorem~\ref{concentration} and use
+$C/2^k\sim\sqrt{2/(\pi k)}$ by Stirling's formula.
+In a two-color component the two extensions of each star occur
+together or are both absent, so it too is a trade inside those systems.
+\end{proof}
+
+The table gives lower bounds on $h/2$, the number of blocks lost from one system.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $U_k$ & Classical minimum & From \eqref{finite}\\
+\midrule
+16 & 15,968 & 32,768 & 66,368\\
+18 & 16,356 & 131,072 & 360,504\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a two-color component at $k=16$, disjointness gives the stronger
+$T_1+T_2\le 2(65\,536-12\,870)/17+12\,870=19\,066$, since a union
+of pairs cannot be in both colors. Thus each component has at least
+$158\,476$ vertices by \eqref{finite}.
+
+At $k=16$ the first entry in the last column can be raised to
+$69\,632$ using the spectrum of simple trades \cite[Corollary 26
+and Theorem 27]{G}. The difference is a simple $[15]$-trade by
+the cancellation preceding \eqref{trace}. The possible volumes strictly
+between $65\,536$ and $81\,920$ in that reference have the forms
+$65\,536+2^i$, $81\,920-2^i$, or $81\,920-3\cdot2^i$.
+For the first form $7\le i\le13$ and the corollary excludes
+$7\le i\le11$. In the second $i\le13$, and in the third $i\le12$.
+None lies strictly between $65\,536$ and $69\,632$.
+The earlier bound of $57\,344$ in \cite{notes} assumed a common
+cyclic action of order 17 and a prescribed orbit condition.
+
+\section{The four largest maximal packings}\label{four}
+
+For $n=2k$ there is a second gap after the first possible positive
+deficiency. We can count the maximal packings on both sides of that gap.
+
+\begin{theorem}\label{fourlargest}
+Suppose $k\ge16$ is even and $(2k,k)$ is admissible. Every packing
+$\cP$ of deficiency $b\le2k-3$ has a unique full system $\cS$
+with $|\cP\setminus\cS|\le2$.
+Among maximal packings in this range, the following table is exact.
+It gives the number on a fixed labeled ground set per full system,
+with $Q=\binom{2k}{k}-N$.
+\[
+\begin{array}{ccl}
+\toprule
+ b & |\cP\setminus\cS| & \text{Number per system}\\
+\midrule
+ 0&0&1\\
+ k-1&1&Q\\
+ 2k-4&2&Q\binom{k}{2}/2\\
+ 2k-3&2&Qk(k-1)(k-2)/2\\
+\bottomrule
+\end{array}
+\]
+In particular, if there is no full system then every packing has
+size at most $N-2k+2$.
+\end{theorem}
+
+\begin{proof}
+We first find a full system at a coarser distance.
+The average deficiency of a point link of $\cP$ is $b/2$ by
+\eqref{sumlinks}, applied to the leave. The link parameters
+$(2k-1,k-1)$ are admissible by restriction of the divisibility
+conditions. Choose a point $x$ with link deficiency at most $k-2$.
+By Corollary~\ref{maximal}, with $2k-1<3(k-1)$,
+this link can be turned into a full system $\mathcal D$ by removing
+at most one block and adding at most $k-1$.
+
+We recall why $\mathcal D$ lifts to a full system $\cS$ on $2k$ points.
+Write $W$ for the points other than $x$ and $r=k-1$. Use the blocks
+$\{x\}\cup D$ for $D\in\mathcal D$ and their complements.
+For each $r$-set $A$ in $W$, apply \eqref{trace} in $W$ to
+$1_{\mathcal D}-1/(k+1)$ with empty trace. The argument for
+\eqref{trace} works on any ground set. There are $k$ $r$-sets disjoint from $A$ and $r$ is odd, so exactly $1-[A\in\mathcal D]$ of them
+are blocks. This gives exactly one completion for $A$. Faces through
+$x$ already have their unique completion by construction.
+
+Put $t=|\cP\setminus\cS|$. At most one of these $t$ blocks contains
+$x$. For every other such block $A$, exactly one member of $\cS$
+in $A\cup\{x\}$ contains $x$. Indeed $\cS$ is closed under
+complementation, and the complements of the $k$-sets in this
+$(k+1)$-set form a star. That member conflicts with $A$, so its
+link block was among the additions. Each added block through $x$
+has at most $k$ neighbors avoiding $x$. Hence $t\le1+k(k-1)$.
+
+The graph on the symmetric difference has $2t+b$ vertices and exactly
+$kt$ edges. Each block on the smaller side has one neighbor in
+$\cS$ for every deletion, and none of these neighbors lies in $\cP$.
+An exchange at a given block cannot use the same point twice, since
+its two neighbors would then be adjacent in a packing. The proof of
+Lemma~\ref{iso} therefore applies. For $t>0$ it gives
+\[
+ 2kt\le (2t+b)\log_2(2t+b)\le (2t+b)\,2k/3 .
+\]
+Here $2t+b\le2k^2$ and $\log_2(2k^2)\le2k/3$ at $16$ and thereafter,
+as the derivative on the left is $2/(k\ln 2)$. Thus $t\le b$.
+
+Two blocks on the smaller side have at most two common neighbors
+in $\cS$, by the square argument in Theorem~\ref{repair}.
+If the degrees on the larger side are $d_j$, then
+$\sum d_j=kt$ and $\sum d_j(d_j-1)\le2t(t-1)$.
+Cauchy--Schwarz gives
+\[
+ b\ge \frac{k^2t}{k+2t-2}-t .
+\]
+The right side is concave in $t\ge0$. At $3$ it exceeds $2k-3$
+because $k>8$, and at $2k$ it exceeds $2k-3$ because
+$2k^3/(5k-2)>4k$. This excludes $3\le t\le b$.
+Two possible full systems would differ by at most $b+4$ blocks
+per side, contradicting $b+4<2^{k-1}$ in \eqref{trace}.
+
+For maximality all deleted blocks must be neighbors of the $t$
+inserted blocks. For $t=0,1$ this gives the first two rows.
+For $t=2$ let the inserted nonblocks be $A,C$. They are nonadjacent.
+If they have $s$ common neighbors in $\cS$, then $b=2k-2-s$,
+so $s=1$ or $2$. Conversely each such pair gives a maximal packing
+on deleting precisely its neighbors in $\cS$. No further old block
+can be added. If a third nonblock could be added, the same degree
+inequality at $t=3$ would contradict the new deficiency.
+
+Fix $A$. Any two of its $k$ neighbors in $\cS$ are at distance two.
+Of their four common neighbors, exactly one, opposite $A$ in the
+square, is nonadjacent to $A$ and distinct from it. All four are
+nonblocks. This counts $\binom{k}{2}$ choices of $C$ with $s=2$,
+each once. Counting instead through one specified neighbor of $A$
+gives $k(k-1)^2$ choices with multiplicity $s$, since the next
+exchange must avoid both points of the preceding exchange.
+Subtracting $2\binom{k}{2}$ leaves $k(k-1)(k-2)$ choices with
+$s=1$. Multiply by $Q$ and divide by two for the order of the pair.
+\end{proof}
+
+For $k=16$, a packing of size $35\,357\,641$ would suffice to obtain
+an $S(15,16,32)$. We may have to remove two blocks first.
+A single system would still leave the large set problem open.
+
+\section{Verification and scope}
+
+The Lean proof of \lean{Erdos835.Leave.small_boundary} gives the
+lower bound of Theorem~\ref{leave} directly. In the proof above,
+if $F$ is missing, every immediate subface of $F$ has positive degree.
+For $R\subset F$ put $r=k-|R|\ge2$. At $r=2$, divisibility gives
+$d_L(R)\ge2$. If $r>2$, sum the inductive bounds for $R\cup\{x\}$
+over $x\in F\setminus R$. Each face through $R$ misses at least one
+of those $r-1$ points. Hence $(r-2)d_L(R)\ge(r-1)^2(r-2)$.
+Rounding up to a multiple of $r$ gives $d_L(R)\ge r(r-1)$.
+The declaration \lean{Erdos835.Leave.completion} proves the existence
+part of Corollary~\ref{maximal}(1). At $k=16$ this lets us keep every
+block of a packing of size at least $35\,357\,656$. The equality
+classification and Theorem~\ref{fourlargest} are proved on paper.
+
+Theorem~\ref{short} is formalized at the level of existence in
+\lean{Erdos835.Shortening.property_iff_short}. The one-point step is
+\lean{Erdos835.Shortening.extend}. The uniqueness argument is on paper.
+
+The Lean file \lean{trade.lean} proves the matching estimate for
+differences of full systems and its numerical consequences in the table.
+The four declarations in \lean{Erdos835.Trade} are
+\lean{distance}, \lean{distance_matching}, \lean{distance16} and
+\lean{distance18}. The last two take arbitrary distinct systems
+on the same finite ordered point set. Neither theorem assumes a cyclic action.
+The coloring repair theorems, the spectrum refinement and the polynomial bound
+are proved on paper.
+
+The scripts \lean{check_completion.py}, \lean{check_shortening.py}
+and \lean{check_distance.py} test small examples. The proofs do not
+depend on these tests. The work was developed with AI assistance.
+
+The results concern the cost of completing a partial coloring and
+the separation between possible solutions. To settle the original
+question positively by Theorem~\ref{repair}, one would still have to
+reach the stated number of blanks. The distance bounds alone do not
+rule out even a single full system.
+
+\begin{thebibliography}{99}
+\bibitem{CRZ}
+C.~J. Colbourn, A. Rosa and \v S. Zn\'am,
+The spectrum of maximal partial Steiner triple systems,
+\emph{Des. Codes Cryptogr.} \textbf{3} (1993), 209--219.
+\href{https://doi.org/10.1007/BF01388482}{doi:10.1007/BF01388482}.
+\bibitem{E}
+T. F. Bloom, Erd\H{o}s problem 835,
+\url{https://www.erdosproblems.com/835}.
+\bibitem{G}
+E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov,
+On the volumes and affine types of trades,
+\emph{Electron. J. Combin.} \textbf{27} (2020), P1.29.
+Numbering from \href{https://arxiv.org/abs/1810.02296}{arXiv:1810.02296}.
+\bibitem{J}
+S. F. J{\o}rgensen, On the clique covering numbers of Johnson graphs,
+\href{https://doi.org/10.1007/s10623-025-01663-3}{\emph{Designs, Codes and Cryptography}} (2025).
+\href{https://arxiv.org/abs/2502.15019}{arXiv:2502.15019}.
+\bibitem{K}
+P. Keevash, The existence of designs II,
+\href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900}.
+\bibitem{notes}
+\'A. Lid\'on Murcia, Erd\H{o}s 835, research notes, Section 12,
+and the notes on the second trade volume and its eight-point core,
+\href{https://github.com/userfypp/loose-ends/tree/1c5e488/problems/erdos_0835}{\emph{loose-ends}, revision 1c5e488} (2026).
+\bibitem{MT}
+Ma and Tang,
+\href{https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf}{A note on Erd\H{o}s problem 835}, 2025.
+\end{thebibliography}
+\end{document}
