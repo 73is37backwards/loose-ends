@@ -4,6 +4,52 @@
 
 Does there exist a natural number k > 2 and a map from the k-subsets of a 2k-set to k+1 colors such that every (k+1)-set contains a k-set of every color? The target in Lean is `∃ k : ℕ, 2 < k ∧ Erdos835.Property k`. This remains open.
 
+## Repair and distance
+
+Follow-up on 12 December 2026, from revision 1c5e488. The target remains the statement above. No new k is decided. The studies below use all vertices and impose no permutation symmetry.
+
+**[VERIFICADO EN LEAN]** In the namespace Erdos835, the following declarations were checked against the pinned Mathlib. Their full types are in the linked modules.
+
+| Source | What is proved |
+|---|---|
+| [exceptional](lean/exceptional.lean) | For $k\ge32$ and $2k$ points, arbitrary integer weights with down sums one have either no exceptional entries or at least $2^{\lfloor k/32\rfloor}$ of them. The second conclusion of [the paper](stability.pdf) on signed colorings is checked as Exceptional.signed_to_property. It concludes the original Property k given Signed k w and fewer than the threshold number of vertices carrying any negative coordinate. |
+| [projection](lean/projection.lean) | Projection.exponential takes a local propagation rule as a hypothesis. The proof of Exceptional.exponential discharges that hypothesis using the integer equations. |
+| [shortening](lean/shortening.lean) | For even $k\ge2$ and distinct omitted points, Property k is equivalent to the existence of a proper coloring of the remaining $(k-1)$-sets using $k+1$ colors. |
+| [leave](lean/leave.lean) | A nonempty divisible family of fewer than $k(k-1)$ faces contains a boundary. A packing of deficiency below $k-1$ extends at admissible orders. Specializations cover 1,194 quintuples on 21 points and 35,357,656 blocks at k = 16. |
+| [trade](lean/trade.lean) | For two distinct full systems at k = 16 or 18 on the same ordered point type, at least 66,368 or 360,504 blocks respectively of the first are missing from the second. The general estimate takes an explicit arithmetic bound on transversal counts. |
+
+**[PENDIENTE]** Independent review of both papers. The reconstruction, the exponential repair theorem, the exact finite repair costs, the classification of maximal packings, uniqueness of the shortened extension, the polynomial factor in the distance theorem and the trade-spectrum refinement at 16 have written proofs. They are outside the Lean claims. A target for further formalization is to represent a partial coloring by a function on the k-sets valued in Option (Fin (k+1)), require distinct colors for adjacent assigned vertices, count the empty values as m and require at most m / 2000 disagreements on the assigned domain when $k\ge65536$ and $m^{1024}\le2^k$. This bound is a sufficient condition for the existence problem. We have no construction meeting it.
+
+### Audit of statements
+
+- Local definitions include Exceptional.up, down, q, exceptions, Signed and negatives, Projection.Propagates, Shortening.Proper, Leave.through, Divisible, Filled, Packing and uncovered, as well as the existing Property, IsSteiner and sng. Weights outside the relevant layers do not enter the equations. Signed requires both the face sums for every coordinate and the vertex sums. The bound counts distinct vertices, independent of how many coordinates are negative. The lower bound on exceptional entries needs only the face equations. The signed solution used for the nonvacuity discussion follows from the integral design theorem in the literature. This existence argument is separate from Lean.
+- Integer division k/32 is the intended floor and k is at least 32. The r−1 layer in Exceptional.identity is explicitly replaced by zero at r = 0. In Projection.reach the decreasing natural measure is bounded by the terminal sizes. The ratio estimate subtracts a number no larger than either size. In the leave results $k\ge2$, a face has size $k-1$, the divisibility test uses $j<k$, and the packing bound is stated before division. In Trade.distance the exponent $k/2-1$ uses even $k\ge4$. The finite caps use exact rational arithmetic with binomials checked by kernel reduction. The shortened graph removes two distinct points.
+- The existence of two full systems at the open orders is unknown. A theorem about two such systems could have no instances. The sharp costs and the counts per full system require existence too. The shortened equivalence asserts no existence on either side. At prime k+1 integral designs need not be ordinary designs. Checking signed equations alone cannot decide the problem.
+- The exact error thresholds for the first paper are in [repair.tex](repair.tex). For the exponential theorem the two quantities in the proof at $k=65536$, $b=2^{64}$ are $R=1568$ and $\lfloor k/32\rfloor=2048$. The median construction bounds all intermediate norms. The final support argument separately forces the right layer and the face sums, before applying the Lean-checked exception theorem.
+
+### Tests and failed variants
+
+**[VERIFICADO EN PYTHON]** These are small tests of proof steps. The only search dependency beyond Python is z3-solver for check_completion.py. No evolutionary optimizer was used. Reproduce from the repository root with assertions enabled.
+
+~~~sh
+python3 problems/erdos_0835/scripts/check_completion.py
+python3 problems/erdos_0835/scripts/check_distance.py
+python3 problems/erdos_0835/scripts/check_shortening.py
+python3 problems/erdos_0835/scripts/check_stability.py
+lake build
+lake env lean .github/axioms.lean
+tectonic -C problems/erdos_0835/repair.tex
+tectonic -C problems/erdos_0835/stability.tex
+~~~
+
+- Signed leaves with one fixed negative face through the equality threshold gave 6, 24, 0, 24 solutions for $(k,n)=(3,5),(3,6),(4,6),(4,7)$. Exhausted 792 single exchanges in the Witt system on 12 points. Fixing one nonblock gave 15, 120 and 626 pairs at deficiencies 8, 9 and 10. A constructed large set of Steiner triple systems on nine points passed all 3,570 single and double deletions. A recoloring with three blanks defeats extension without changes. Numerical inequalities were checked for $16\le k\le500$.
+- Tested 2, 29 and 6 differences at k = 2, 4 and 6. Replacing base two by three in the row estimate fails. Raising the nonsingleton row bound to five also fails. Tested 200 ordered pairs of omitted points across three systems. The parity step passes for the odd palettes tested through 99 and fails for an explicit even palette of size four.
+- Of 59,049 ternary rows on the pairs of five points, 26 had only Boolean up sums. At four points 33 counterexamples to the implication were found. There were 96 signed perturbations on eight points with exception counts 0, 4, 6, 10, 12 and 16 and 1,056 occurrences of the two-step case. Checked 6,561 median examples and 40 seeded reconstructions on 8 or 12 points. The even and odd halves of the four-cube have equal proper moments, so tied medians can give ambiguity. Fixed an initial submask enumeration error before the successful run.
+- A direct contraction estimate for arbitrary down maps loses a factor of the rank. An earlier recursive lift had 33 failures of a proposed factor-four squared norm saving in 60 small trials without a size restriction. A rotation bound for that approach deteriorated with the difference between ambient size and twice the rank. The final construction uses cube marginals instead. Counting the two successor levels separately loses a binomial factor at each iteration. Keeping the same test set throughout avoids that loss. Earlier search timeouts and local feasibility tests give no exclusions.
+- The lab OEIS searches found the familiar pronic numbers A002378 for the leave threshold. Searches for the sampled transversal caps and for the earlier two-step recurrence gave no exact match. These checks do not establish priority. See [the literature notes](README.md#additional-search-for-repair-and-distance).
+
+The full build completed with 8,013 jobs. All 113 central axiom checks gave only propext, Classical.choice and Quot.sound. The lab Lean audit approved all five new files. The pre-existing Palomar challenge templates have placeholders outside these modules. Both PDFs were compiled with Tectonic from the local cache and inspected as page images.
+
 ## What changed from 1202451
 
 **[VERIFICADO EN LEAN]** The matching identity and complement method already existed. Pairing the two fixed points of an involution changes the conclusion. A transversal meets its image exactly once, which is forbidden. An invariant design would contain every union of pairs. These two demands contradict the identity. The proof applies to a single design even if it cannot be extended to a coloring.

@@ -4,9 +4,29 @@ Is there a k > 2 for which the k-subsets of {1, …, 2k} can be colored with k+1
 
 It was known to fail for 3 ≤ k ≤ 9, for every odd k, and, by Ma and Tang, whenever k+1 is composite. That leaves k ≥ 10 with k+1 prime.
 
-**Status: partial.** k = 10 and k = 12 are impossible, so χ(J(20, 10)) ≥ 12 and χ(J(24, 12)) ≥ 14.
+**Status: partial.** The first open case is k = 16. The new results below do not settle any new k. Earlier work established that k = 10 and k = 12 are impossible, so χ(J(20, 10)) ≥ 12 and χ(J(24, 12)) ≥ 14.
 
 **Priority.** Both cases, and the case k+1 composite, were already in print: S. F. Jørgensen, *On the clique covering numbers of Johnson graphs*, [arXiv:2502.15019](https://arxiv.org/abs/2502.15019) (20 February 2025; Des. Codes Cryptogr. 2025, doi:10.1007/s10623-025-01663-3). A coloring with P(k) makes each color class an independent set of size $C_k=\binom{2k}{k}/(k+1)$, so $\alpha(J(2k,k))=C_k$. Proposition 4.5 there shows that this forces k+1 prime, and Example 4.6 rules out k = 10 and k = 12 by the bounds $A(20,4,10)\le16652<C_{10}$ and $A(24,4,12)\le207078<C_{12}$ from the table of Zeger, Vardy and Agrell. The paper does not mention Erdős #835 or the chromatic number. Our proof of k = 10, 12 by derived Steiner systems is independent and later; see [literature_and_barriers.md](literature_and_barriers.md).
+
+## Exponential gap, 12 December 2026
+
+[An exponential gap for partial colorings of Johnson graphs](stability.pdf) · [Source](stability.tex) · [Checks and limitations](PROBLEM.md#repair-and-distance)
+
+**Written proof, pending independent review.** For $k\ge65536$ any proper partial $(k+1)$-coloring with $m\le 2^{k/1024}$ blanks can be completed after changing at most $m/2000$ assigned colors. Exactly one full coloring lies within this cost bound. In particular, if a full coloring is impossible then every assignment of the colors to all vertices has more than $2^{k/1024}$ monochromatic edges. For prime $k+1$ the maximum packing size $A(2k,4,k)$ either attains $N=\binom{2k}{k}/(k+1)$ or falls short by more than $2^{k/1024}$. No symmetry is assumed. The threshold is exponentially small relative to the graph.
+
+**Checked in Lean.** For $k\ge32$, assign integer weights to the vertices with sum one through each $(k-1)$-set. If any weight lies outside $\{0,1\}$, at least $2^{\lfloor k/32\rfloor}$ do. In a signed coloring each vertex has $k+1$ integer coordinates summing to one, and each coordinate satisfies the same face equations. Fewer than $2^{\lfloor k/32\rfloor}$ vertices with any negative coordinate force the original property. Signed colorings exist for every prime $k+1$ by integral design theory. We have no construction with that few negative vertices.
+
+1. For a packing, prescribe the low-order moments of an integer correction using its uncovered faces. Reconstruct the higher moments one at a time by subtracting a median after a parity change of sign. The cube edge inequality bounds the growth of the total absolute weight. Small support then forces the right layer and all face equations.
+2. In an integer solution project exceptional blocks outside one of them. A quadratic identity for the up and down maps forces a new exceptional projection one or two levels higher. Following the projections with a fixed test set gives the exponential count. This is the part formalized in Lean.
+3. The correction is too small to leave any exceptional entries. Count the edges of the symmetric difference to bound the number of changes. The minimum support of a nonzero balanced function forces the separately repaired classes to partition the vertices.
+
+## Finite repair, shortening and distance, 12 December 2026
+
+[Repairing partial colorings of Johnson graphs and measuring the distance between Steiner systems](repair.pdf) · [Source](repair.tex)
+
+1. A nonempty divisible leave without a full boundary has at least $k(k-1)$ faces. The written proof classifies equality for $k\ge5$. For $k\ge9$ and fewer than $2k$ blanks a proper partial coloring has a unique repair at cost at most two. The worst-case costs, whenever a full coloring exists, are zero below $k$ blanks, one from $k$ to $2k-3$ and two thereafter in this range. For even admissible $k\ge16$ the first four deficiencies of maximal packings are $0,k-1,2k-4,2k-3$ if a full system exists.
+2. For even $k\ge2$ an arbitrary proper $(k+1)$-coloring of $J(2k-2,k-1)$ extends uniquely to the full graph by two missing-color steps and complementation. Existence in both directions is checked in Lean. At $k=16$ the smaller problem has 155,117,520 vertices instead of 601,080,390. It is still unsolved.
+3. A Steiner trade of small volume must contain many transversals of one matching. Counting induced edges in its intersection classes gives a lower bound $\Omega(2^k k^{\log_2(4/3)/4})$ on the symmetric difference of two full systems, and on every two-color component. This improves the $2^k$ bound in the research notes. At $k=16$ the matching argument gives 66,368 blocks per side, raised to 69,632 by the published trade spectrum. At $k=18$ it gives 360,504. All statements about distances between full systems require two distinct systems.
 
 ## Symmetry bound, 12 December 2026
 
@@ -37,6 +57,11 @@ The same two cases were found independently, a day earlier, in [formal-conjectur
 
 | File | Contents |
 |---|---|
+| [`exceptional.lean`](lean/exceptional.lean) | `Exceptional.identity` and `up_bad` for integer layers. `exponential` gives the exception bound from the lower equations alone. `signed_to_property` derives `Property k` from the two signed equations and the strict bound on negative vertices |
+| [`projection.lean`](lean/projection.lean) | `Projection.exponential` counts at least $2^h$ marked sets of sizes $2h,2h+1$ when $32h\le \#Y$ and the local rule holds |
+| [`leave.lean`](lean/leave.lean) | `Leave.small_boundary` and `completion` prove extension at admissible orders for deficiency below $k-1$. `quintuple21` and `completion16` keep every block at sizes at least 1,194 and 35,357,656 respectively |
+| [`shortening.lean`](lean/shortening.lean) | `Shortening.extend` adds a point. `property_iff_short` proves the equivalence for any two distinct omitted points |
+| [`trade.lean`](lean/trade.lean) | `Trade.distance_matching` gives a witnessing matching. `distance` uses an arithmetic cap, discharged in `distance16` and `distance18` for the bounds 66,368 and 360,504 per side |
 | `steiner.lean` | Steiner systems and derived designs |
 | `coloring.lean` | the property, and why each color class is a Steiner system |
 | `symmetry.lean` | Section 14 of the notes: fixed points of a symmetry carry a smaller Steiner system; Corollary 14.2 |
@@ -84,6 +109,10 @@ Section 10 of the notes uses a parity count mod 4, as for reverse Steiner triple
 
 | Script | Checks | Result |
 |---|---|---|
+| [`check_stability.py`](scripts/check_stability.py) | Up/down identity, signed perturbations, median, sparse reconstruction and finite constants | 59,049 weights, 96 perturbations, 6,561 median tests, 40 reconstructions. Controls fail as expected |
+| [`check_completion.py`](scripts/check_completion.py) | Signed leaves (requires z3-solver), exchanges in the Witt system, triple systems on nine points, numerical bounds through 500 | 792 single exchanges and 3,570 deletions tested |
+| [`check_shortening.py`](scripts/check_shortening.py) | Two missing points and parity | 200 ordered pairs, even-palette control fails |
+| [`check_distance.py`](scripts/check_distance.py) | Trade rows, matching counts and constants | 37 differences at k = 2, 4, 6. Both stronger variants fail |
 | [`check_structural.py`](scripts/check_structural.py) | Balanced identities, negative controls and prime-order cycle types for $2\le k\le100$ | Passed (17,635 cycle types) |
 | [`completed_matching.py`](scripts/completed_matching.py) | All matchings in three designs at k = 2, 4, 6, negative sign control and arithmetic checks | 10,503 matchings. Two-point involutions only at k = 2 |
 | [`stabilizer_checks.py`](scripts/stabilizer_checks.py) | Prime-order table at 16, fixed points through k = 500, field exponents through 100 and affine checks at 3 and 5 | Passed |
@@ -112,3 +141,7 @@ See the [problem page](https://www.erdosproblems.com/835), [forum](https://www.e
 
 
 The 12 December search included the [formal statement and history](https://github.com/google-deepmind/formal-conjectures/commits/main/FormalConjectures/ErdosProblems/835.lean), [issue 967](https://github.com/google-deepmind/formal-conjectures/issues/967), the [related MathOverflow question](https://mathoverflow.net/questions/490035/exact-team-splitting), and indexed searches of arXiv, GitHub, Palomar, Zenodo and Preprints.org. The accessible results did not identify this group bound. Indexes and cached histories may be incomplete. No priority claim is made. The matching identity, fixed-point descent argument and prime-order tables were already in this repository at `1202451`.
+
+### Additional search for repair and distance
+
+The 12 December follow-up covered maximal partial Steiner systems, signed designs, Johnson graph extensions, sparse marginals, and near-optimal constant-weight codes. The [integral design theorem](https://arxiv.org/abs/1401.3665) of Graver–Jurkat and Wilson supplies existence with unrestricted integer coefficients. The new argument needs a small correction. The [spectrum for triples](https://doi.org/10.1007/BF01388482) was determined by Colbourn, Rosa and Znám in 1993. The [trade volume results](https://arxiv.org/abs/1810.02296) of Ghorbani, Kamali, Khosrovshahi and Krotov (2020) are used explicitly at k = 16. The matching identity and the cyclic bounds already appear in the repository at `1c5e488`. The [large set theorem](https://arxiv.org/abs/1802.05900) for fixed block size gives examples for the general-order repair result. It does not give the needed large sets on $2k$ points. No equivalent exponential repair theorem was located in the accessible searches. Priority and independent review remain open.
