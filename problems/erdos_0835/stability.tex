@@ -1,0 +1,449 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[margin=1.04in,top=0.98in,bottom=0.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{1}
+\newcommand{\lean}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\title[An exponential gap for Johnson colorings]{An exponential gap for partial colorings of Johnson graphs}
+\author{Álex Lidón Murcia}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+Let $k\ge 65536$. Any proper partial $(k+1)$-coloring of $J(2k,k)$
+with $m\le 2^{k/1024}$ blank vertices extends to a full coloring
+after changing at most $m/2000$ assigned colors. We prove a corresponding
+result for a single packing of $(k-1)$-sets by $k$-sets.
+The proof first reconstructs a small integer correction from its
+marginals on $k/2$ points. We then show that an integer solution of
+the Steiner equations with even one entry outside $\{0,1\}$ has at
+least $2^{\lfloor k/32\rfloor}$ such entries.
+\end{abstract}
+\maketitle
+
+\section{The gap}
+
+Two $k$-subsets of a $2k$-set $V$ are adjacent in $J(2k,k)$ if they
+share $k-1$ points. The $k+1$ vertices through any $(k-1)$-set form a
+clique, as do the $k+1$ vertices inside any $(k+1)$-set.
+Erd\H{o}s problem 835 asks whether this graph has a proper coloring
+with $k+1$ colors for any $k>2$ \cite{E}. In a partial coloring we
+require different colors at the ends of every edge with both ends
+colored. Filling a blank is free.
+
+\begin{theorem}\label{color}
+Let $k\ge 65536$. Given a proper partial $(k+1)$-coloring with
+$m\le 2^{k/1024}$ blanks, there is exactly one full proper coloring
+that changes at most $m/2000$ of the assigned colors.
+\end{theorem}
+
+Thus if there is no full coloring, every partial one leaves more than
+$2^{k/1024}$ vertices blank. Every assignment of the $k+1$ colors to
+all vertices then has more than $2^{k/1024}$ monochromatic edges,
+since one could erase one endpoint of each. For instance, at
+$k=65536$ the threshold is $2^{64}$ blanks. This is still a tiny
+fraction of $\binom{2k}{k}$. We have no construction reaching the
+threshold and do not decide existence for any new value of $k$.
+
+A \emph{packing} is a family of $k$-sets in which each $(k-1)$-set
+occurs at most once. A full system has equality everywhere, so it is a
+Steiner system $S(k-1,k,2k)$. Counting incidences gives the bound
+\[
+ |\cP|\le N=\frac{1}{k}\binom{2k}{k-1}
+            =\frac{1}{k+1}\binom{2k}{k}.
+\]
+The integer $b=N-|\cP|$ is the deficiency. A full coloring partitions
+the vertices into $k+1$ full systems.
+
+\begin{theorem}\label{pack}
+Let $k\ge 65536$ and $k+1$ be prime. For every packing $\cP$ with
+$b\le 2^{k/1024}$ there is exactly one full system $\cS$ with
+$|\cP\setminus\cS|\le b/2000$. If $b>0$, this system satisfies
+\[
+ |\cP\setminus\cS|\le
+ \frac{b\log_2(2b)}{2(k-\log_2(2b))}.
+\]
+\end{theorem}
+
+In coding terminology, either $A(2k,4,k)=N$ or
+$A(2k,4,k)<N-2^{k/1024}$ under these hypotheses. The prime condition
+is the usual divisibility condition \cite{J,MT}. We handle composite
+$k+1$ directly for colorings.
+
+The difficulty is that the uncovered faces need not split into the
+boundaries of new blocks. We first allow negative multiplicities.
+The classical theory of integral designs goes back to Graver and
+Jurkat and independently to Wilson, see \cite[Section 1.2]{K}.
+Here we need control of the size of the correction as the block size
+grows. Sections~\ref{lift} and~\ref{bad} prove the two estimates that
+make this possible. The proofs of both main theorems are self-contained.
+
+\section{Reconstruction from small marginals}\label{lift}
+
+For integer weights $f$ on subsets of a finite set $X$, write
+$\norm{f}=\sum_B|f(B)|$ and
+\[
+ m_f(T)=\sum_{B\supseteq T} f(B).
+\]
+The marginal on $Y\subseteq X$ puts weight
+$\sum_{B\cap Y=A} f(B)$ at each $A\subseteq Y$. Its moments are
+$m_f(T)$ for $T\subseteq Y$. Given these moments, its value at $A$ is
+\begin{equation}\label{mob}
+ \sum_{A\subseteq T\subseteq Y}(-1)^{|T|-|A|}m_f(T).
+\end{equation}
+This is inclusion-exclusion. It also shows that arbitrary integer
+moments define compatible integer marginals wherever all the terms
+are prescribed.
+
+We use one elementary edge bound twice. A graph on $a$ distinct
+subsets of a finite set has at most $a\log_2 a/2$ edges if the edges
+crossing each coordinate cut form a matching. Indeed, split along a
+varying coordinate into parts of sizes $u\le a-u$. Induction bounds
+the internal edges and there are at most $u$ crossing edges. The
+required inequality is $H_2(u/a)\ge 2u/a$, where $H_2$ is binary
+entropy. This follows by concavity between $0$ and $1/2$. The cases
+$a=0,1$ are immediate, with $0\log_2 0=0$.
+In particular, $a$ vertices of the $t$-cube have at least
+$a(t-\log_2 a)$ edges to the rest of the cube.
+
+\begin{lemma}\label{median}
+Suppose all proper moments on a $t$-set are prescribed integers and
+every marginal on $t-1$ points has norm at most $M\ge1$.
+One can choose the last moment so that the resulting integer weights
+have norm $x$ satisfying
+\[
+ x\le tM,\qquad x(t-\log_2 x)\le tM .
+\]
+\end{lemma}
+\begin{proof}
+Start with the last moment zero and multiply the weight at $A$ by
+$(-1)^{t-|A|}$. Call the result $q(A)$. Changing the last moment
+adds a constant to $q$ by \eqref{mob}. Choose it to make zero a
+median, keeping the entries integral. On an edge in direction $i$,
+the absolute difference of $q$ is the absolute sum of the two
+original weights, hence the absolute value of one entry of the
+marginal omitting $i$. The total variation over edges is at most $tM$.
+
+For each positive integer $h$ take the two sets $\{q\ge h\}$ and
+$\{q\le-h\}$. Their sizes sum over all $h$ to $x=\norm{q}$. Their
+edge boundaries sum to the total variation, by counting the levels
+crossed on each edge. Each size $a$ is at most $2^{t-1}$, so its
+boundary has at least $a$ edges. Also $a\le x$, giving at least
+$a(t-\log_2 x)$ edges when $x>0$. Summing gives both bounds.
+\end{proof}
+
+\begin{lemma}\label{extension}
+Let $1\le s<n$. Suppose integer moments through order $s$ on $n$
+points give marginals of norm at most $M\ge1$ on every $s$-set.
+Put $A=\log_2(nM)$. If $A(n/s)^2\le n/2$, there are integer weights
+$f$ on the whole cube with the given moments and
+\[
+ n\max(1,\norm{f})\le 2^{A(n/s)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose moments in increasing order of size, applying
+Lemma~\ref{median} separately on each $t$-set. This preserves all
+overlaps, since the weights on every proper subset are already fixed
+by its moments. Write $M_t$ for the maximum of one and all the
+norms at order $t$, and $L_t=\log_2(nM_t)$. We claim
+$L_t\le A(t/s)^2$. This holds at $s$. For the next step
+$L_{t-1}/t\le1/2$ by induction and the hypothesis. Each new norm
+$x$ satisfies $x\le tM_{t-1}$, hence $\log_2 x\le L_{t-1}$ if
+$x>0$. The second bound of Lemma~\ref{median} gives
+\[
+ M_t\le\frac{M_{t-1}}{1-L_{t-1}/t},\qquad
+ L_t\le L_{t-1}(1+2/t)\le A(t/s)^2.
+\]
+Here $-\log_2(1-u)\le 2u$ on $[0,1/2]$ by convexity, and
+$(t-1)^2(1+2/t)\le t^2$. Take $t=n$.
+\end{proof}
+
+We will use the following uniqueness observation. If a nonzero
+function on the cube has vanishing moments through order $s$, its
+support has size at least $2^{s+1}$. Indeed, take a smallest set $T$
+with nonzero moment. By \eqref{mob}, every pattern on $T$ has
+nonzero weight in the marginal. Each pattern needs a distinct member
+of the support.
+
+For weights $f$ on the $r$-sets write $Df$ for the weights on
+$(r-1)$-sets obtained by summing over immediate supersets. We extend
+layer functions by zero when taking moments on the cube.
+
+\begin{theorem}\label{small}
+Let $k\ge 4$ be even and let $g$ be integer weights on the
+$(k-1)$-sets of $2k$ points with $G=\norm{g}\ge1$. Suppose
+\[
+ k-|T|\ \mid\ m_g(T)\quad (|T|<k),\qquad
+ R=16\log_2(4kG)<\lfloor k/32\rfloor .
+\]
+Then there are integer weights $f$ on the $k$-sets with $Df=g$
+and $2k\norm{f}\le 2^R$.
+\end{theorem}
+\begin{proof}
+Put $s=k/2$. Prescribe the moments $m(T)=m_g(T)/(k-|T|)$ for
+$|T|\le s$. To bound the norm of the marginal on an $s$-set $X$,
+consider the contribution of a single face $F$ of weight one in $g$.
+Put $t=|X\cap F|$. Only $A\subseteq X\cap F$ contribute.
+For $a=|A|$, the coefficient from \eqref{mob} is
+\[
+ \sum_{i=0}^{t-a}\frac{(-1)^i\binom{t-a}{i}}{k-a-i}
+ =\int_0^1 u^{k-t-1}(u-1)^{t-a}\,du
+ =\frac{(-1)^{t-a}}{(k-t)\binom{k-a}{t-a}} .
+\]
+The last equality follows by integration by parts. Since
+$k-a\ge t$, the sum of absolute coefficients is at most
+$(t+1)/(k-t)\le2$. Thus we can take $M=2G$ and $n=2k$ in
+Lemma~\ref{extension}. It gives weights $f$ on the cube with
+$2k\norm{f}\le 2^R$.
+
+We still have to prove that these weights are on the correct layer
+and give the prescribed face sums. For $|T|<s$,
+\[
+ \sum_{i\notin T}m(T\cup\{i\})
+ =\frac{(k-1-|T|)m_g(T)}{k-1-|T|}
+ =(k-|T|)m(T).
+\]
+Thus $B\mapsto (|B|-k)f(B)$ has vanishing moments through order
+$s-1$. Its support has size at most $\norm{f}<2^s$ by integrality.
+The uniqueness observation shows it is zero.
+Now $m_{Df}(T)=(k-|T|)m_f(T)=m_g(T)$ for $|T|\le s$.
+The support of $Df-g$ has size at most $k\norm{f}+G<2^{s+1}$,
+so the same observation gives $Df=g$.
+\end{proof}
+
+\section{An exceptional entry forces exponentially many others}\label{bad}
+
+For weights $w$ on the $r$-sets of $n$ points, $Uw$ sums over
+immediate subsets at each $(r+1)$-set. Write $Q(w)=\sum_B w(B)(w(B)-1)$.
+For integer weights this is nonnegative, with equality precisely for
+weights in $\{0,1\}$. We have
+\begin{align}
+ \|Uw\|_2^2-\|Dw\|_2^2 &=(n-2r)\|w\|_2^2,\label{du}\\
+ Q(Uw)-Q(Dw)&=(n-2r)Q(w).\label{q}
+\end{align}
+In the squared norms each adjacent pair occurs equally often.
+The diagonal counts are $n-r$ and $r$, also the factors by which
+the sums of the entries change. This proves both formulas, with
+$Dw=0$ at rank zero.
+
+\begin{theorem}\label{ex}
+Let $k\ge32$. Suppose integer weights $z$ on the $k$-sets of $2k$
+points satisfy $Dz=\one$. Either $z$ is the indicator of a full
+system or at least $2^{\lfloor k/32\rfloor}$ of its entries lie
+outside $\{0,1\}$.
+\end{theorem}
+\begin{proof}
+We have $Uz=\one$ as well. Indeed $w=z-\one/(k+1)$ has $Dw=0$,
+so \eqref{du} gives $Uw=0$.
+
+Call an entry outside $\{0,1\}$ exceptional and fix an exceptional
+$k$-set $A$. Put $Y=V\setminus A$. Express the entries at distance
+$j$ from $A$ as
+\[
+ w_j(I,J)=z((A\setminus I)\cup J),\qquad
+ I\subseteq A,\quad J\subseteq Y,\quad |I|=|J|=j.
+\]
+Mark $J$ if at least one entry in its column is exceptional.
+In particular $\varnothing$ is marked.
+
+\smallskip
+\noindent\emph{The local step.}
+Let $J$ be marked, $|J|=j$, and let $L\subseteq Y$ contain $J$
+with $|L|\ge2j+1$, where $j+2\le k$. Then there is a marked
+$(j+1)$-set inside $L$ or a marked $(j+2)$-set with at most one
+point outside $L$.
+
+To see this, choose $I$ witnessing the mark and restrict the row
+$w_j(I,\cdot)$ to the $j$-sets of $L$. Its $Q$ is positive. By
+\eqref{q} the up sums on $L$ also have positive $Q$. Thus for some
+$(j+1)$-set $K\subseteq L$,
+\[
+ s=\sum_{y\in K}w_j(I,K\setminus\{y\})\notin\{0,1\}.
+\]
+If $K$ is marked we are done. Otherwise the equation $Uz=\one$
+at $(A\setminus I)\cup K$ gives
+\[
+ \sum_{x\in A\setminus I} w_{j+1}(I\cup\{x\},K)=1-s .
+\]
+All summands are zero or one and the sum must be at least two.
+Choose two contributing points $x,x'$ and put $I'=I\cup\{x,x'\}$.
+In the equation $Dz=\one$ at $(A\setminus I')\cup K$ the extensions
+by points of $I'$ contribute at least two, since all belong to
+the unmarked column. Some $y\in Y\setminus K$ must therefore give
+$w_{j+2}(I',K\cup\{y\})<0$. This proves the local step.
+
+\smallskip
+\noindent\emph{Keeping one test set throughout.}
+Put $h=\lfloor k/32\rfloor$ and $d=2h$. Fix any $2d$-set
+$T\subseteq Y$. Starting at the empty set, while the current marked
+set $J$ has size $j<d$, apply the local step with $L=T\cup J$.
+A step of length one introduces no new point outside $T$, and a
+step of length two introduces at most one. Points may disappear
+during either step. Inductively $|J\setminus T|\le j/2$.
+We finish with a marked set of size $j=d$ or $d+1$ meeting $T$
+in at least $\lceil j/2\rceil$ points.
+
+Now choose $T$ uniformly. For any fixed $J$ of either size, the
+probability of such an intersection is at most
+\[
+ \binom{j}{\lceil j/2\rceil}(2d/k)^{\lceil j/2\rceil}
+ \le 2^j 8^{-\lceil j/2\rceil}\le 2^{-h}.
+\]
+Indeed, a specified $a$-set is included with probability at most
+$(2d/k)^a$. Every $T$ is accounted for, so there must be at least
+$2^h$ marked sets of the two sizes together. Distinct columns
+require distinct exceptional entries.
+\end{proof}
+
+\subsection*{The signed relaxation of the coloring problem}
+
+In a signed coloring we assign each vertex $B$ an integer vector
+$(z_1(B),\ldots,z_{k+1}(B))$ with coordinate sum one. For each
+color $i$ we require $Dz_i=\one$. A vertex is negative if at least
+one coordinate is negative.
+
+\begin{corollary}\label{signed}
+For $k\ge32$, every signed coloring with fewer than
+$2^{\lfloor k/32\rfloor}$ negative vertices is an ordinary proper
+coloring.
+\end{corollary}
+\begin{proof}
+Every nonnegative integer vector of sum one is a unit vector.
+Thus any exceptional entry of any $z_i$ occurs at a negative vertex.
+Theorem~\ref{ex} forces every entry to be zero or one, and the
+equations give the required coloring.
+\end{proof}
+
+There is an important distinction between this relaxation and a
+partial coloring. Signed colorings exist for every prime $k+1$.
+Indeed, the divisibility calculation in the next section gives the
+hypotheses of the integral design theorem \cite[Section 1.2]{K}.
+Given one integral solution $Dz=\one$, use $k$ copies of $z$ and
+one copy of $\one-kz$. To get examples with negative vertices, pair
+the $2k$ points and give each transversal sign $(-1)^a$, where $a$
+counts the second endpoints chosen. Use zero off the transversals.
+This function has down sums zero, since an extendible face has two
+opposite completions. Add a sufficiently large multiple to one color
+and subtract it from another. In particular the minimum number of
+negative vertices is well defined for prime $k+1$, even if the
+original problem has a negative answer. The corollary gives a gap
+above zero for this minimum.
+
+\section{Repair and uniqueness}
+
+\begin{proof}[Proof of Theorem~\ref{pack}]
+If $b=0$ the packing is full. Otherwise let
+$g=\one-D\one_{\cP}$ be the indicator of the uncovered faces.
+Then $\norm{g}=kb$. For $|T|=k-r<k$,
+\[
+ \frac{m_g(T)}{r}
+ =\frac{\binom{k+r}{r}}{k+1}-m_{\one_{\cP}}(T)
+\]
+is integral. The prime $k+1$ occurs in the numerator product for
+the binomial coefficient and does not divide $r!$.
+
+For $k\ge65536$ we have $2+2\log_2 k\le 34k/65536$ since the
+ratio of the left side to $k$ decreases. Hence
+\[
+ R=16\log_2(4k^2 b)
+ \le 16(34+64)k/65536 <\lfloor k/32\rfloor .
+\]
+Theorem~\ref{small} gives $Df=g$ with $\norm{f}<2^{\lfloor k/32\rfloor}$.
+Now $z=\one_{\cP}+f$ satisfies $Dz=\one$. Every exceptional entry
+lies in the support of $f$. By Theorem~\ref{ex}, $z=\one_{\cS}$
+for a full system $\cS$.
+
+Write $t=|\cP\setminus\cS|$ and
+$a=|\cP\mathbin{\triangle}\cS|=2t+b=\norm{f}$.
+Join adjacent blocks on opposite sides of this difference.
+Every block in $\cP\setminus\cS$ has exactly $k$ neighbors, one for
+each deletion. None belongs to $\cP$ and no two deletions can give
+the same neighbor. At either end of an edge, a given point can be
+removed in at most one exchange, by the packing condition on the
+other side. It can also be added at most once, since two such
+neighbors would share $k-1$ points. Thus each coordinate cut is a
+matching. The edge bound from Section~\ref{lift} gives
+\[
+ 2kt\le a\log_2 a,\qquad
+ t\le\frac{b\log_2 a}{2(k-\log_2 a)}.
+\]
+First $\log_2 a<k/32$ gives $t\le b/62$, hence $a<2b$.
+Substitution gives the stated bound. Since
+$\log_2(2b)\le 1+k/1024\le k/1001$, we obtain $t\le b/2000$.
+
+The difference of two full systems has all moments of orders less
+than $k$ zero, by summing the face equations through each set.
+If distinct they differ on at least $2^k$ blocks by the uniqueness
+observation. Two systems satisfying the cost bound would differ on
+at most $2(b+2b/2000)<2^k$ blocks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{color}]
+Write $p=k+1$. If $p$ is composite, take its smallest prime factor
+$q$. As in the divisibility obstruction of \cite{J,MT}, each
+$(k-q)$-set lies in
+\[
+ M=\binom{k+q}{q}=\frac p q\binom{k+q}{q-1}
+\]
+vertices. The last binomial is $1$ modulo $q$ by reducing its
+$q-1$ numerator factors. Each color occurs at most $\lfloor M/p\rfloor$
+times among those vertices, by counting their $(k-1)$-faces
+containing the fixed set. Thus each $(k-q)$-set needs a blank.
+Counting gives $m\ge\binom{2k}{k-q}/\binom{k}{k-q}\ge 2^{k-q}$,
+a contradiction since $q\le\sqrt{k+1}\le k/2$.
+
+Now $p$ is prime. The partial color classes $\cP_i$ are packings
+with deficiencies $b_i$ summing to $m$. Apply Theorem~\ref{pack}
+to each, obtaining full systems $\cS_i$. We must check that these
+independent repairs agree. The function
+\[
+ v=\sum_i\one_{\cS_i}-\one
+\]
+has $Dv=0$. Its support has size at most
+$m+\sum_i(b_i+2b_i/2000)<2^k$, so once again $v=0$ by the
+uniqueness observation. The systems therefore partition the vertices,
+and the cost is at most $\sum_i b_i/2000=m/2000$.
+
+Two full colorings within this bound differ on at most
+$m+2m/2000<2^k$ vertices. If they differ, some full systems of the
+same color are distinct, which requires at least $2^k$ vertices.
+\end{proof}
+
+\section*{Verification}
+\begingroup\raggedright
+Theorem~\ref{ex} and Corollary~\ref{signed} are checked in the Lean namespace
+\lean{Erdos835.Exceptional}. The declarations are \lean{exponential} and
+\lean{signed_to_property}. The conclusion of the second theorem is
+\lean{Erdos835.Property k}, the original statement at fixed $k$. The lemma
+\lean{Erdos835.Projection.exponential} uses a direct count. For a
+terminal column of size $2h+1$ it first discards one fixed element.
+At least $h$ elements of the resulting $2h$-set still lie in the test set.
+The reconstruction and the repair theorems are written proofs.
+The accompanying Python script \lean{check_stability.py} tests
+small instances. No proof depends on the tests.
+This work was developed with AI assistance.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{E}
+T. F. Bloom, Erd\H{o}s problem 835,
+\url{https://www.erdosproblems.com/835}.
+\bibitem{J}
+S. F. J{\o}rgensen, On the clique covering numbers of Johnson graphs,
+\href{https://doi.org/10.1007/s10623-025-01663-3}{\emph{Designs, Codes and Cryptography}} (2025).
+\href{https://arxiv.org/abs/2502.15019}{arXiv:2502.15019}.
+\bibitem{K}
+P. Keevash, The existence of designs,
+\href{https://arxiv.org/abs/1401.3665}{arXiv:1401.3665}, decennial edition.
+\bibitem{MT}
+Q. Ma and Q. Tang,
+\href{https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf}{A note on Erd\H{o}s problem 835}, 2025.
+\end{thebibliography}
+\end{document}
