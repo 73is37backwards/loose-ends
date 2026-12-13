@@ -6,6 +6,11 @@ import problems.dow_recurrence_index.lean.main
 import problems.erdos_0835.lean.main
 import problems.erdos_0835.lean.star_graph
 import problems.erdos_0835.lean.two_fixed
+import problems.erdos_0835.lean.trade
+import problems.erdos_0835.lean.shortening
+import problems.erdos_0835.lean.leave
+import problems.erdos_0835.lean.projection
+import problems.erdos_0835.lean.exceptional
 import problems.txgraffiti_0003.lean.main
 import problems.rivera_kth_roots.lean.main
 
@@ -89,6 +94,34 @@ import problems.rivera_kth_roots.lean.main
 #print axioms Erdos835.StarGraph.existsUnique_missedPairs
 #print axioms Erdos835.StarGraph.pairwise_disjoint_missedPairs
 #print axioms Erdos835.StarGraph.eq_starPairs_of_neg
+#print axioms Erdos835.color_class_steiner
+#print axioms Erdos835.IsSteiner.blocks_through
+#print axioms Erdos835.IsSteiner.complement
+#print axioms Erdos835.not_two_mod_three
+#print axioms Erdos835.steiner_transversal
+#print axioms Erdos835.steiner_no_two_fixed
+#print axioms Erdos835.no_involution_two_fixed_of_design
+#print axioms Erdos835.symmetry_odd_order_mod_four
+#print axioms Erdos835.no_involution_normalizing_even
+#print axioms Erdos835.orbit_descent
+#print axioms Erdos835.seven_fixed_descent
+#print axioms Erdos835.fixed_points_property
+#print axioms Erdos835.minimal_fixed_bound
+#print axioms Erdos835.Trade.distance_matching
+#print axioms Erdos835.Trade.distance
+#print axioms Erdos835.Trade.distance16
+#print axioms Erdos835.Trade.distance18
+#print axioms Erdos835.Shortening.extend
+#print axioms Erdos835.Shortening.property_iff_short
+#print axioms Erdos835.Leave.small_boundary
+#print axioms Erdos835.Leave.completion
+#print axioms Erdos835.Leave.quintuple21
+#print axioms Erdos835.Leave.completion16
+#print axioms Erdos835.Projection.exponential
+#print axioms Erdos835.Exceptional.identity
+#print axioms Erdos835.Exceptional.up_bad
+#print axioms Erdos835.Exceptional.exponential
+#print axioms Erdos835.Exceptional.signed_to_property
 #print axioms Txgraffiti3.main
 #print axioms Txgraffiti3.exists_regular_counterexample
 #print axioms Txgraffiti3.not_statement
