@@ -1,0 +1,26 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "os": "Linux",
+  "machine": "x86_64",
+  "compile": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "referee.cpp",
+    "-o",
+    "referee"
+  ],
+  "run": [
+    "./referee",
+    "14",
+    "18"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2277.957496438,
+  "user_seconds": 2271.520028,
+  "system_seconds": 6.042655,
+  "peak_rss_linux_kib": 2285112,
+  "source_sha256": "2aa904351520065b47ef4433b867fce05c9af4f189eeabba96c08cfa72ad297f",
+  "summary": "DONE up to 14 vertical<=18 candidates 396343605 states 30249492 cuts 7879993 endings 75906979 identities 951976 complete 0 oversize 0 t 2277.8"
+}

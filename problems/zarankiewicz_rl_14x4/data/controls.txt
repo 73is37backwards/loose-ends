@@ -1,0 +1,89 @@
+Manifest and archived source hashes: OK
+Both pairs of archived transcripts agree off the timing fields.
++ python3 verify37.py
+N: 37 transfers: 468 class-pair obligations: 666
+Three deliberately invalid traces rejected.
++ python3 layers.py
+Stage, grounded rectangles, newly identified labels:
+0 78 5 6 10 14 15 16 17 19
+1 180 13
+2 232 1 18
+3 304 2 4 7
+4 373
+5 397 8 9
+6 453 3
+7 494
+8 515
+9 527
+10 535
+11 539
+12 543
+13 544
+14 545
+15 546
+Negative control: identified, unresolved: 18 16
++ python3 checker.py
+{'valid': True, 'rows': 15, 'ones': 21, 'pairs': 19, 'holes': 1, 'N': 40, 'unknown': 0, 'unmerged': 0, 'unresolved_ids': [], 'trace': []}
+{'valid': True, 'rows': 16, 'ones': 22, 'pairs': 21, 'holes': 0, 'N': 43, 'unknown': 0, 'unmerged': 0, 'unresolved_ids': [], 'trace': []}
+14x4 from 15 minus row 8 {'valid': True, 'rows': 14, 'ones': 20, 'pairs': 17, 'holes': 2, 'N': 37, 'unknown': 0, 'unmerged': 0, 'unresolved_ids': [], 'trace': []}
+6x4: 10395 [((False, 0), 8), ((False, 1), 96), ((False, 2), 570), ((False, 3), 1580), ((False, 4), 3045), ((False, 5), 3372), ((False, 6), 1724)]
+14x4: 15 [(0, 0, 0, 8), (0, 0, 1, 7), (0, 0, 2, 6), (0, 0, 3, 5), (0, 0, 4, 4), (0, 1, 1, 6), (0, 1, 2, 5), (0, 1, 3, 4), (0, 2, 2, 4), (0, 2, 3, 3), (1, 1, 1, 5), (1, 1, 2, 4), (1, 1, 3, 3), (1, 2, 2, 3), (2, 2, 2, 2)]
++ python3 kernel_controls.py --sanitize
+referee : 10397 matches; lower37 and false38 (unknown rectangles, unresolved pairs): (0, 0) (16, 0)
+grammar4 : 10397 matches; lower37 and false38 (unknown rectangles, unresolved pairs): (0, 0) (16, 0)
+6 x 4: all 10395 perfect matchings fail, 8 despite full identification.
++ python3 tails.py
+counts: 1063 76
+0 1 12 12 12.0
+0 2 1 1 1.0
+1 1 28 28 28.0
+1 2 3 3 3.0
+2 1 28 36 29.6
+2 2 4 8 7.2
+3 1 0 12 7.2
+3 2 0 12 8.4
+4 1 0 0 0.0
+4 2 0 0 0.0
+5 1 0 0 0.0
+5 2 0 0 0.0
+6 1 0 0 0.0
+6 2 0 0 0.0
+Both auxiliary tables regenerated verbatim.
++ python3 pp_structure.py
+Structural count by (#loops, #single arcs, #two-leaf stars):
+(0, 0, 0) 1
+(0, 0, 1) 12
+(0, 0, 2) 6
+(0, 1, 0) 24
+(0, 1, 1) 48
+(0, 2, 0) 120
+(0, 3, 0) 64
+(1, 0, 0) 6
+(1, 1, 0) 72
+(1, 2, 0) 120
+Identical 473 patterns. Three closed traps and three dependency obstructions checked in all 24 orientations.
++ python3 reframe.py
+All disjoint displays on 2x4: 7193 C4 rejected: 221 compared: 6972
+Valid: 5675 invalid after C4: 1297 premature-identity false positives: 1102
++ python3 stress.py --full-core
+Vertical P-P counterexample test: two rows pass; adding the isolated P row obstructs.
+Malformed records rejected; empty support, one row, complementary pairs and circular diagonals tested.
+Negative 38 control: {'valid': False, 'rows': 14, 'ones': 20, 'pairs': 18, 'holes': 0, 'N': 38, 'unknown': 16, 'unmerged': 0, 'unresolved_ids': [], 'trace': []}
+160 random relabellings passed.
+Activation traces seed16 25 steps 475 simultaneous 50
+Activation traces false38 25 steps 400 simultaneous 50
+P-only partial matchings: 140152 [1, 30, 204, 232, 6, 0, 0]
++ python3 audit_components.py
+Direct 3 tried 1680 passed 16 orbits 2
+Direct 4 tried 30240 passed 0 orbits 0
+grammar4 3 orbits 2
+grammar4 4 orbits 0
+referee 3 orbits 2
+referee 4 orbits 0
+Exact agreement on the orbit SETS, not merely their cardinalities.
++ python3 audit_frontier.py
+Direct partials with open ports 54680 eligible 120 orbits 6
+grammar4 orbits 6
+referee orbits 6
+Exact agreement on the open-port orbit sets, including pending holes.
+Controls passed. These controls are NOT the full exclusion.

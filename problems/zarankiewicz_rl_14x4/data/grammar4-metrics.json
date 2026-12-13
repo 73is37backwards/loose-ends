@@ -1,0 +1,26 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "os": "Linux",
+  "machine": "x86_64",
+  "compile": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "grammar4.cpp",
+    "-o",
+    "grammar4"
+  ],
+  "run": [
+    "./grammar4",
+    "18",
+    "14",
+    "50000000"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 730.2883466519997,
+  "user_seconds": 726.878034,
+  "system_seconds": 3.100971,
+  "peak_rss_linux_kib": 1011792,
+  "source_sha256": "30ed413440805b539111efd32165de5f712790c4d0e34b586cc3ffbcd9d57983",
+  "summary": "DONE objects 2483968 groups 659605 attempts 6283643 PPpass 4643443 resolved 76749 complete 0 oversized 0"
+}

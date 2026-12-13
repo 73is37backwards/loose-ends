@@ -1,0 +1,3 @@
+After building audit_referee.cpp as in audit_deletions.txt:
+Command: python3 audit_core.py
+140152 partial pairings agreed exactly; admissible by size: [1, 30, 204, 232, 6, 0, 0]
