@@ -1,6 +1,8 @@
+> **Historical computation.** The current [paper](paper.pdf) replaces the exhaustive upper-bound calculation with an analytic proof. These instructions reproduce the earlier computation; its original manuscript is [archived at the computational commit](https://github.com/userfypp/loose-ends/blob/6c62725c1d745802bf4499cac15d0c2a413355c6/problems/zarankiewicz_rl_14x4/paper.pdf).
+
 # Reproducing the 14 × 4 recursive-line calculation
 
-This directory contains a computer-assisted proof, not a formalization. The lower bound has a short positive certificate. The upper bound depends on the coverage argument in §§4–7 of [the paper](paper.pdf) **and** the exhaustive computation in §8. The archived transcripts are audit records, not stand-alone negative certificates. If you have time for only one large run, use `reference`.
+The earlier computation used a short certificate for the lower bound. Its upper bound depended on the coverage argument in §§4–7 of the archived manuscript linked above and the exhaustive computation in §8. The archived transcripts are audit records, not stand-alone negative certificates. If you have time for only one large run, use `reference`.
 
 All commands below start in the directory containing `paper.tex`. No network access, model, solver, external dataset, or Python package is required. The C++ computations were run on Linux x86-64 with GCC 14.2.0. Use Python 3.10+ and a C++20 compiler supporting the GNU bit-count and trailing-zero builtins. The cross-check also uses the GNU `bits/stdc++.h` header. Keep both Python and C++ assertions enabled. Use a temporary directory on a filesystem that permits running compiled programs.
 

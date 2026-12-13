@@ -1,5 +1,6 @@
 module
 
+import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
 import problems.erdos_0727.lean.k3.formal_conjectures
 import problems.dow_recurrence_index.lean.main
@@ -127,3 +128,9 @@ import problems.rivera_kth_roots.lean.main
 #print axioms Txgraffiti3.not_statement
 #print axioms RiveraKthRoots.valuation
 #print axioms RiveraKthRoots.rivera_conjecture
+
+#print axioms ZarankiewiczRL.Packed.sixteen_le
+#print axioms ZarankiewiczRL.Packed.loop_below_eighteen
+#print axioms ZarankiewiczRL.no_perfect_fourteen
+#print axioms ZarankiewiczRL.exact14
+#print axioms ZarankiewiczRL.zarankiewicz14

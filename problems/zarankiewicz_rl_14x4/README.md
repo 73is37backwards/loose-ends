@@ -2,19 +2,20 @@
 
 **Source:** Zhiwei Chen and Yannan Chen, [Recursive-Line Zarankiewicz Numbers with Four Columns](https://arxiv.org/html/2609.11093v2#S5.SS1), Problem 5.1 (September 2026).
 
-**Status:** Exact value by computer-assisted proof, with two exhaustive implementations. Not formalized in Lean and not independently peer reviewed.
+**Status:** ✅ Exact value by an analytic upper bound and a checked construction. Both bounds are verified in Lean 4. Not peer reviewed.
 
 An admissible configuration consists of disjoint singleton cells and disjoint pairs of cells. Its singletons form a largest rectangle-free set, and the selected edges satisfy the strengthened recursive rectangle criterion `RW3+` of [Löfberg and Qi](https://arxiv.org/html/2608.30555v3). The number $z_{\mathrm{RL}}(m,n)$ is the maximum total number of selected edges on an $m$-by-$n$ grid.
 
-**Result:** $z_{\mathrm{RL}}(14,4)=37$. Consequently the least threshold $M$ such that $z_{\mathrm{RL}}(m,4)=\lfloor(5m+6)/2\rfloor$ for every $m\ge M$ is $M=15$, using Chen and Chen's Theorem 1.1. The computation does not determine $z_{\mathrm{SL}}(14,4)$, $z_2(14,4)$ or the general biquadratic SOS rank.
+**Result:** $z_{\mathrm{RL}}(14,4)=37$. Consequently the least threshold $M$ such that $z_{\mathrm{RL}}(m,4)=\lfloor(5m+6)/2\rfloor$ for every $m\ge M$ is $M=15$, using Chen and Chen's Theorem 1.1. This result does not determine $z_{\mathrm{SL}}(14,4)$, $z_2(14,4)$ or the general biquadratic SOS rank.
 
 ## Proof
 
-1. A maximum singleton set has size 20: six rows carry the six distinct column pairs, and the eight other rows each carry one singleton. Thus 38 selected edges would require a pairing of all 36 remaining cells.
-2. The manuscript translates `RW3+` into a closure on rectangle diagonals and proves that activation is local to one or two row components. At least one terminal component has more two-singleton rows than half as many one-singleton rows. Following its activation history gives a cut with at most two free ports, or a terminal case.
-3. Two programs enumerate the qualifying components and all relevant completions. Neither finds a solution with 38. A separate certificate verifies the 37-edge witness, obtained by deleting a row and whole incident selected edges from Chen and Chen's published 15-row example.
+1. An extremal dot skeleton has twenty dots. Thirty-eight selected edges would require a pairing of all thirty-six other cells.
+2. On a full board, activate pairs using the recursive rules. Each pair imposes linear constraints on a rational array and costs at most three dimensions. At fourteen rows this leaves at least two dimensions; choose a nonzero solution with sum zero.
+3. Groundedness forces the array to have rank one. An obstruction on two columns reduces its support to one horizontal pair on a double-dot row, whose two entries are equal. Their nonzero sum is a contradiction.
+4. The positive certificate checks a thirty-seven-edge configuration obtained by deletion from Chen and Chen’s published fifteen-row example.
 
-Read [the paper](paper.pdf) ([LaTeX source](paper.tex)) for the complete reduction and the finite checks. The enumerators use different implementations but share the mathematical reduction; passing their controls is not a formal verification.
+See the [paper](paper.pdf) ([LaTeX source](paper.tex)). The upper bound does not depend on combinatorial enumeration, a SAT certificate, or numerical bounds for smaller boards. The earlier enumerations are retained as independent implementations of a different proof route.
 
 ## Prior and independent work
 
@@ -22,7 +23,21 @@ Chen and Chen gave the interval $[37,38]$ and already proved stabilization by 15
 
 ## Lean
 
-The proof is not formalized in Lean. The exclusion of a 38-edge display is a statement about the finite exhaustive computation in the paper.
+From the repository root:
+
+```sh
+lake exe cache get
+lake build problems.zarankiewicz_rl_14x4.lean.main
+```
+
+| File | Result |
+|---|---|
+| [main.lean](lean/main.lean) | `zarankiewicz14 : PaperValue 14 37`, with each selected edge counted once. |
+| [arrow_exact.lean](lean/arrow_exact.lean) | `exact14 : Exact 14 37`; `Packed.sixteen_le` excludes full admissible arrays with $m+6$ extremal dots below sixteen rows, and `Packed.loop_below_eighteen` forces a horizontal pair on a double-dot row below eighteen. |
+| [arrow_rank.lean](lean/arrow_rank.lean), [arrow_terminal.lean](lean/arrow_terminal.lean) | Dimension bound and rank-one obstruction. |
+| [witness.lean](lean/witness.lean) | `lower37 : Attains 14 37`, checked by the kernel. |
+
+The five exported results are covered by the repository's axiom audit. The stabilization corollary additionally uses Chen and Chen’s published eventual formula; that formula is not assumed in the Lean exact-value theorem.
 
 ## Scripts
 
@@ -38,4 +53,4 @@ Run from this directory. The supplied programs need Python 3 and a C++20 compile
 
 Full-run transcripts and machine information are in [data](data). The [audit notes](audit.md) describe additional controls and their scope. The deterministic control scripts are not substitutes for the full enumerations.
 
-Detailed instructions: [REPRODUCE.md](REPRODUCE.md).
+Detailed instructions for the earlier computational proof: [REPRODUCE.md](REPRODUCE.md). The analytic upper bound does not use these programs.

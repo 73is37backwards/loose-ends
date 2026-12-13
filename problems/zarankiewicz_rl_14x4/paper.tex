@@ -6,7 +6,7 @@
 \usepackage[body={145mm,222mm},centering]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The recursive-line Zarankiewicz number at 14 by 4},
-  pdfauthor={Álex Lidón Murcia},pdfsubject={Extremal combinatorics; computer-assisted proof}}
+  pdfauthor={Álex Lidón Murcia},pdfsubject={Extremal combinatorics; formal proof}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,6 +26,7 @@
 \newcommand{\rp}{\rho}
 \newcommand{\blank}{\circ}
 \newcommand{\one}{\bullet}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\src}[1]{\texttt{#1}}
 \newcommand{\mstar}{M_*}
 \setlength{\emergencystretch}{1em}
@@ -35,21 +36,18 @@
 \date{13 December 2026}
 \subjclass[2020]{Primary 05C35; Secondary 05C70, 05C85}
 \keywords{Zarankiewicz number, recursive-line admissibility, extremal bipartite graph,
- computer-assisted proof}
+ linear obstruction, Lean formalization}
 \begin{document}
 \begin{abstract}
-We give a computer-assisted proof that the strengthened recursive-line
-Zarankiewicz number $\rl(14,4)$ is $37$, answering Problem~5.1 of
-Chen and Chen. Their eventual formula for four columns therefore starts
-at exactly $15$ rows. The upper bound requires excluding a perfect matching
-of the $36$ unused cells of \emph{every} extremal one-edge skeleton.
-We order the pairs by the first time their identifications can be justified
-and build connected components of a multigraph on the rows.
-At a suitable cut in the history of one component, at most two of its
-pair endpoints are still available. A finite enumeration of the resulting
-completions excludes the value $38$. The reference program is self-contained;
-it uses no numerical bounds from smaller boards. The assertion concerns
-the recursive closure, not the signed or second-order maximum.
+We prove that the strengthened recursive-line Zarankiewicz number
+$\rl(14,4)$ is $37$, answering Problem~5.1 of Chen and Chen.
+Consequently their eventual formula starts at exactly $15$ rows.
+The upper bound is analytic: homogeneous linear constraints along
+activated pairs leave a nonzero rational matrix with all $2\times2$
+minors zero. A two-column obstruction forces this matrix to be
+supported on a single horizontal pair, contradicting a zero-sum
+normalization. A concrete display certifies the matching lower
+bound. The exact value also has a Lean formalization.
 \end{abstract}
 \maketitle
 
@@ -77,8 +75,8 @@ Under the strengthened closure $\adm$, one has
 Chen and Chen established the lower bound and left the interval
 $[37,38]$ in \cite[Table 1 and Problem 5.1]{CC}. They also reported
 excluding the skeleton type $(0,0,0,8)$. The interval appears again
-in \cite{Leb,MQO,OQ}. We cover all fifteen types, including this one, by a
-single enumeration. We do not use that earlier exclusion.
+in \cite{Leb,MQO,OQ}. The argument below treats all dot skeletons at once
+and does not use that earlier exclusion.
 
 \begin{corollary}\label{cor:threshold}
 The stabilization threshold
@@ -97,13 +95,9 @@ Theorem~\ref{th:main}. This is precisely the alternative in
 
 The proof of Theorem~\ref{th:main} is independent of the cited eventual
 formula. We give an explicit verification of the lower bound in
-Section~\ref{sec:witness}. For the upper bound we first prove a
-locality statement for identifications on a full board. It gives a
-construction history with one or two new pairs per step. A degree count
-forces a particular kind of component and supplies the cut at which to
-stop building it. Sections~\ref{sec:tails}--\ref{sec:calc} specify the
-finite computations and prove that they suffice. The appendix describes
-the checks needed to reproduce them.
+Section~\ref{sec:witness}. The upper bound in Section~\ref{sec:linear} uses a rank
+obstruction for the entire display, independent of how the
+single-dot positions are distributed.
 
 \section{The closure and its rectangle form}\label{sec:rules}
 
@@ -197,23 +191,6 @@ enlarges a finite set and every stationary set containing $K_0$ contains
 every $K_i$. This also proves the assertion about the order.
 \end{proof}
 
-\begin{lemma}[Complete-edge deletion, {\cite[Lemma 2.4]{CC}}]\label{lem:delete}
-Deleting arbitrary whole selected edges, making every cell of their
-supports a hole, preserves $\adm$. Empty rows and columns may then be
-removed. The deleted display need not have the maximum number of dots.
-\end{lemma}
-\begin{proof}
-Replay the derivation for all facts on retained cells. In a substitution
-the old and the new representative belong to the same selected edge,
-so neither is lost if the conclusion is retained. A rectangle transfer
-either uses its old premise or acquires a hole on the opposite diagonal.
-If exactly one of two complementary pairs is removed, the other is now
-certified by a transfer from holes. Common lines are unchanged.
-Finally, a rectangle used to infer a fact on a retained diagonal only
-uses the two rows and columns of that diagonal, so discarding empty
-rows or columns has no effect.
-\end{proof}
-
 \section{Skeletons and the lower bound}\label{sec:witness}
 
 \begin{lemma}\label{lem:skeleton}
@@ -240,9 +217,7 @@ relative to the other rows. The cell bound gives
 \[
  |E_1|+|E_2|\le 20+36/2=38,
 \]
-with equality only for a display without holes. Even for a fixed labelled
-skeleton the number of untested perfect matchings would be
-$35!!=221\,643\,095\,476\,699\,771\,875$.
+with equality only for a display without holes.
 
 \begin{proposition}\label{prop:lower}
 There is a limited $14\times4$ display with $C_4$-free dots and
@@ -305,712 +280,169 @@ The supplement includes both the round calculation and a trace of
 the $546-78=468$ individual insertions.
 \end{proof}
 
-\section{Constructing pairs in an admissible order}\label{sec:locality}
+\section{A linear obstruction on a full display}\label{sec:linear}
 
-For the upper bound we henceforth seek a \emph{full} display, meaning
-one with no holes, and use the skeleton of Lemma~\ref{lem:skeleton}
-with $m=14$. Write $M$ for the perfect matching of the non-dot cells.
-A pair is called \emph{active} once its identification has been
-justified. The next construction separates this requirement from the
-subsequent completion of the orthogonality test.
+Assume for contradiction that a limited, admissible $m\times4$
+display with $C_4$-free dots and $6\le m<16$ is full. There are exactly $(3m-6)/2$
+selected pairs. We associate a nonzero vector in $\mathbb Q^{m\times4}$
+to the display and show that the vector cannot exist.
 
-For $A\subseteq M$ define an undirected graph $D(A)$ on
-$\{0\}\cup\cR$. For each $xy\in A$ put in the edges
-\begin{equation}\label{eq:edges}
- \{0,\rp(x,y)\},\qquad
- \{\rp(x,z),\rp(y,z)\}\quad (z\notin\{x,y\}).
+\subsection*{Activating the pairs}
+At any stage let $U$ be the set of already activated pairs. The
+current known facts are generated by lines, the pairs of $U$, rectangle
+transfer and substitution along pairs of $U$; in particular each
+activated pair can be used for substitution. If an unactivated pair
+is currently known, activate it. Two unactivated complementary pairs
+can also be activated together. When this procedure stops, every pair
+has been activated. In fact, the current facts are then closed under
+the full rules of Lemma~\ref{lem:fixed}: there are no holes; a
+complementary block is known if one of its pairs is active, and
+otherwise it would give a new double activation; any known pair is
+active by the stopping condition. Admissibility therefore makes all
+facts known. This also proves that the procedure can activate all pairs
+using only the two indicated operations.
+
+\subsection*{The invariant}
+Write $F_i(c)$ for the coordinate in column $c$ of row $i$ of a rational
+array $F$. For a pair $x=(i,a)$, $y=(j,b)$, impose the following homogeneous
+conditions when the pair is activated:
+\begin{equation}\label{eq:agree}
+\begin{cases}
+ F_i(c)=F_j(c)\quad(c\ne a), &a=b,\\
+ F_i(c)=F_j(c)=0\quad(c\notin\{a,b\}),\quad F_i(b)=F_j(a), &a\ne b .
+\end{cases}
 \end{equation}
-All $56$ cells are available as third cells, except for the two indicated
-endpoints. Loops may be ignored. Write $G(A)$ for the component of $0$,
-viewed as a set of vertices. The only pairs granted for substitutions
-in $D(A)$ are those of $A$.
-
-\begin{definition}\label{def:history}
-An activation history starts with $A=\varnothing$ and adds to $A$
-either
-\begin{enumerate}
-\item one unused pair $xy$ with $\rp(x,y)\in G(A)$; or
-\item both as yet unused pairs of a complementary rectangle.
-\end{enumerate}
-The endpoints have to be distinct and currently unused in both cases.
-In the first operation the test is made \emph{before} the pair is added.
-\end{definition}
-
-\begin{lemma}\label{lem:history}
-A full matching $M$ satisfies $\adm$ precisely when it has an activation
-history reaching $A=M$ and $G(M)=\{0\}\cup\cR$.
-\end{lemma}
-\begin{proof}
-If the pairs of $A$ have been justified, the first edges of
-\eqref{eq:edges} grant only those identifications. The second edges
-propagate facts in either direction by rule 2 and rectangle transfer:
-a third cell belongs to neither endpoint's selected edge. Every symbol
-in $G(A)$ is therefore justified, by following a path from $0$. This
-proves soundness of successive activations, including the direct use of
-rule 4. If the final graph is connected, all facts have been derived.
-
-Conversely, activate all pairs on lines and all complementary pairs at
-the start. These choices do not compete for a pair: a non-line pair is
-a diagonal of exactly one rectangle. Now $K_0\subseteq G(A)$ and all
-pairs whose symbols belong to $K_0$ are active. Inductively, if this
-holds for $K_i$, equation~\eqref{eq:edges} gives
-$K_{i+1}\subseteq G(A)$ even before any further activations.
-Activate the newly available pairs one at a time; reachability can only
-increase. By Lemma~\ref{lem:fixed} this reaches all pairs and all
-rectangle symbols if $\adm$ holds.
-\end{proof}
-
-In particular one must not start with the entire matching active.
-For instance on the two-row display with rows $(a,\one)$ and
-$(\one,a)$ the single rectangle has no seed; granting the identification
-of $a$ would certify it incorrectly.
-
-\subsection*{Localization by rows}
-Let $B(A)$ be the multigraph on the rows having an edge for each
-active pair. A horizontal pair gives a loop, counted twice in the
-degree. The endpoints carry their column numbers. We distinguish a
-\emph{row component} of $B(A)$ from a component of the fact graph $D(A)$.
-
-\begin{lemma}\label{lem:local}
-Suppose $x,y$ are free endpoints considered for a single activation.
-To test $\rp(x,y)\in G(A)$ it suffices to retain the row components
-containing $x$ and $y$, all four columns on them, and the active pairs
-in those components.
-\end{lemma}
-\begin{proof}
-The statement is immediate for a line. To any rectangle vertex assign
-the unordered pair, with repetition, of row components of its two rows.
-Both diagonals give the same assignment. An edge of the second kind in
-\eqref{eq:edges} between nonzero vertices preserves this assignment,
-since $x$ and $y$ in that equation are joined by an active pair.
-Take a path to $0$, stopping at its first visit there. All its nonzero
-vertices thus have the original assignment. Its final edge is either
-a granted identification internal to a retained component, or a
-substitution to a line, which also uses only rows of the retained
-components. Thus the whole path remains available after restriction.
-The converse follows by inclusion.
-\end{proof}
-
-Consequently one can construct a row component alone, starting with
-single rows. A step either acts internally, or joins two components by
-a single pair or by a complementary block. A block always uses just two
-rows. Conversely, histories on disjoint row sets can be concatenated
-before a join: the former paths to $0$ continue to exist. This is the
-reason partial components, rather than partial matchings on a fixed
-$14$-row board, suffice.
-
-\begin{lemma}[The two uses of a free cell]\label{lem:two}
-Let $A$ have an activation history on its rows.
-If one puts a temporary dot on every unpaired cell, the closure on this
-full temporary array has grounded set exactly $G(A)$.
-In contrast, removing all unselected future pairs from a proposed
-completion, leaving their cells as holes, gives a necessary admissibility
-test by Lemma~\ref{lem:delete}.
-\end{lemma}
-\begin{proof}
-On the temporary array all activation steps remain justified: they
-inspect only earlier active pairs and the geometry of the cells.
-The argument in Lemma~\ref{lem:history} therefore grounds $G(A)$.
-Conversely all complementary pairs present belong to $A$ and all
-substitutions use members of $A$, so \eqref{eq:fixed} cannot go beyond
-$G(A)$. The second statement follows by deleting complete edges.
-\end{proof}
-
-The temporary dots need not be $C_4$-free; they serve only to run
-the rules. In particular a hole used in a deletion test cannot provide
-a seed for the activation test.
-
-\section{A forced component and its first cut}\label{sec:cut}
-
-For a connected row component let $p,s$ be its numbers of $\PP$- and
-$\SSS$-rows, respectively, and write $n=p+s$. If it has $e$ active
-pairs set
+Let $W_U$ be the linear space of arrays satisfying these conditions for
+the pairs in $U$. For $a\ne b$ say that the diagonal
+$(i,a),(j,b)$ is \emph{null} for $F$ if
 \[
-                        \gamma=e-n+1 .
+ F_i(c)F_j(e)-F_i(e)F_j(c)=0,
+ \qquad \{c,e\}=[4]\setminus\{a,b\}.
 \]
-This is the cycle rank, with loops and parallel edges allowed.
-A \emph{port} is a cell of the component that is neither a skeleton
-dot nor incident to an active pair. These are precisely the available
-endpoints, not holes in the full display. Their number is
-\begin{equation}\label{eq:ports}
-                 h=2p+3s-2e=s-2\gamma+2.
-\end{equation}
-In particular $\gamma\le5$. Once $h=0$ the component is terminal:
-no pair can be added to it and no join can involve it. A component of
-the final row graph necessarily has $h=0$.
+Declare every same-column pair of cells null. Same-row diagonals are
+also null. The sign of the displayed minor depends on the order of its
+two columns, but nullity does not.
 
-\begin{lemma}\label{lem:ponly}
-In an admissible full display, at most one final row component consists
-entirely of $\PP$-rows. If present, it is one row carrying a loop.
-\end{lemma}
-\begin{proof}
-First, two $\PP$-rows cannot be paired vertically. If they shared
-a pair in column $a$, their dot sets would be two two-subsets of
-the other three columns, hence would have a common column $b$.
-There is a third $\PP$-row whose dots are exactly in $a,b$.
-Retain just these three rows in columns $a,b$. This retains four dots
-and a whole vertical pair; each of the six cells is accounted for.
-It is a valid complete-edge deletion followed by removal of empty lines.
-The two rectangles involving the third row have no starting fact.
-The only substitution on either of their diagonals changes the
-endpoint in column $a$ from one of the first two rows to the other.
-It leads to the other rectangle, never to a line or an initial seed.
-This contradicts Lemmas~\ref{lem:fixed} and~\ref{lem:delete}.
-The rectangle of the first two rows alone would not give a contradiction.
+For $F\in W_U$, nullity holds for every currently known diagonal.
+It holds on lines, and is invariant under symmetry and switching
+the two diagonals of any rectangle. Each pair of $U$ is null by
+\eqref{eq:agree}. It remains to check substitution along an active
+pair $x=(i,a),y=(j,b)$ against any cell $z=(t,d)$. If $a=b$, the
+projections of $F_i,F_j$ on the tested complementary columns coincide,
+or both facts are on a line. If $a\ne b$ and $d\in\{a,b\}$, one
+fact has a common column and the other tests the two columns away
+from $a,b$, on which the relevant row of $F$ vanishes. Otherwise let
+$e$ be the fourth column. The two minors with the row $F_t$ reduce,
+up to sign, to $F_i(b)F_t(e)$ and $F_j(a)F_t(e)$, respectively.
+They vanish together by \eqref{eq:agree}. This proves the invariant.
 
-A $\PP$-row has final degree two. Thus a loop on it isolates it.
-In a component consisting of at least two $\PP$-rows there can be no
-loop, no vertical pair by the preceding argument, and no complementary
-block: the latter would force the same two non-dot positions on two
-distinct $\PP$-rows. By Lemma~\ref{lem:local} the first activation
-in this component can use no other rows. It would have to be a line
-or a complementary block, a contradiction.
-
-Finally, suppose two isolated $\PP$-loops were present. Keep the two
-whole rows. On the four columns draw the two edges given by the two
-horizontal pairs. This graph is disconnected. In a rectangle across
-the two rows with columns in different column components, substitution
-keeps the rows distinct and keeps the columns in different components;
-a rectangle transfer only interchanges the columns. No such rectangle
-can reach a line or a complementary pair. Both rows are full, so there
-is also no hole seed. Again this contradicts admissibility.
-\end{proof}
-
-\begin{proposition}[Cut alternative]\label{prop:cut}
-If an admissible full display exists, at least one of the following
-events occurs in the construction of a connected component.
-\begin{enumerate}
-\item\label{it:direct} A terminal component occurs with
-$2\le\gamma\le5$ and $n\ge3\gamma-2$, constructed from predecessors
-of cycle rank at most three.
-\item\label{it:open} A component with $\gamma=4$ and $h=1$ or $2$
-is constructed from predecessors of cycle rank at most three, and
-its ports and the outside rows can be completed to an admissible
-full display.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Among final components containing an $\SSS$-row, choose one with
-$p>s/2$. Such a choice is forced: otherwise Lemma~\ref{lem:ponly}
-would give at most $1+8/2=5$ rows of type $\PP$, rather than six.
-For this component $s=2\gamma-2$ by \eqref{eq:ports}, so
-$\gamma\ge2$ and $n\ge3\gamma-2$.
-
-Consider only its history, with internal additions as unary nodes and
-joins as binary nodes. With $b=1$ or $2$ new pairs the rank changes as
-follows:
-\begin{equation}\label{eq:rank}
- \gamma'=\gamma+b\quad\text{(internal)},\qquad
- \gamma'=\gamma_1+\gamma_2+b-1\quad\text{(join)} .
-\end{equation}
-Thus rank does not decrease along any branch. If the final rank is at
-most three, we have case~\ref{it:direct}. Otherwise take the first node in
-chronological order \emph{within this history} whose rank is at least
-four. Both predecessors, or its only predecessor, have rank at most
-three. A jump directly to five is possible, but then
-$h=s-8=0$ and $s=8$. In every case with $h=0$ the node must be the
-chosen final component itself, so the size condition just proved
-applies. This yields case~\ref{it:direct}, including the rank-four case
-with no ports. In the remaining case $\gamma=4$ and $h=s-6\in\{1,2\}$.
-The given display supplies a completion, giving case~\ref{it:open}.
-\end{proof}
-
-The size condition in case~\ref{it:direct} is not asserted for every
-terminal component. We discard smaller ones only because they are
-terminal and cannot be the chosen component or a proper ancestor
-of it in the construction.
-
-\section{Completion patterns with one or two ports}\label{sec:tails}
-
-Consider case~\ref{it:open}. Write $U\subseteq\cP$ for the types of
-$\PP$-rows \emph{outside} the component, and number the $h$ ports by
-increasing cell position in any fixed order. They are distinguished.
-If $h=1$ there is exactly one $\SSS$-row outside; if $h=2$ there is
-none, by \eqref{eq:ports}. The number of rows already inside is
-\begin{equation}\label{eq:inside}
-                 n=6-|U|+6+h=12+h-|U| .
-\end{equation}
-
-For $U,h$ construct a list $\cT(U,h)$ as follows:
-\begin{enumerate}
-\item Fix all six $\PP$-rows with their dots. If $h=1$, add one
-$\SSS$-row and try all four choices for its dot.
-\item Form a set $V$ consisting of the two non-dot cells in each
-row of $U$, the three non-dot cells of the extra $\SSS$-row if
-present, and $h$ distinct formal port symbols. Enumerate perfect
-matchings of $V$ by choosing the first remaining element and trying
-every possible partner. In particular with two ports they may be
-paired to each other.
-\item Keep the dots from step 1 and the matching edges between actual
-outside cells only. All unoccupied positions, including any non-dot
-positions on the other $\PP$-rows, are holes. Test $\adm$ by
-\eqref{eq:fixed}. If it holds, save the whole matching with its
-distinguished ports and the dot choice.
-\end{enumerate}
-One may make the test after each newly chosen edge between outside
-cells and stop a branch immediately if it fails.
-
-\begin{lemma}\label{lem:tails}
-For any admissible full completion the restriction to $V$ appears in
-$\cT(U,h)$. Conversely, attaching a listed matching to the given
-component fills the board consistently with the skeleton; admissibility
-must still be checked on the full board.
-\end{lemma}
-\begin{proof}
-The unpaired positions in the proposed component and the available
-outside cells are exactly $V$, so their final pairing is enumerated.
-At any intermediate time the dots and actual edges used by the test
-are whole selected edges of the proposed full display, hence the test
-cannot fail by Lemma~\ref{lem:delete}. In the other direction the
-listed matching uses every outstanding position exactly once. No edge
-of the component or existing dot can be displaced. An obstruction
-involving the interior may, however, be invisible to the test.
-\end{proof}
-
-\begin{calculation}\label{calc:tails}
-Summed over all labelled $U$ of each size, the numbers of retained
-patterns are
+\subsection*{The dimension count}
+A single currently known pair costs at most three dimensions. For a
+vertical pair this is immediate from the three equations
+in~\eqref{eq:agree}. For a pair on distinct columns $a,b$, write
 \[
-\begin{array}{c|rrrrrrr|r}
- |U|&0&1&2&3&4&5&6&\text{total}\\ \hline
- h=1&12&168&444&144&0&0&0&768\\
- h=2&1&18&108&168&0&0&0&295 .
-\end{array}
+ (A,B,C,D)=(F_i(c),F_i(e),F_j(c),F_j(e)),
+ \qquad\{c,e\}=[4]\setminus\{a,b\}.
 \]
-\end{calculation}
-The recurrence above is implemented in \src{tails} and \src{tailsRec}
-in \src{referee.cpp}. For each fixed $U$ of size $u$, before deletion
-tests the search has $4(2u+3)!!$ possibilities at $h=1$ and
-$(2u+1)!!$ at $h=2$, since $V$ then has $2u+4$ or $2u+2$ elements,
-respectively. For $U$ empty all $12+1$ possibilities pass. These lists
-are not classification counts up to symmetry. All $64$ subsets are
-tried before using any zeros of the table. In particular
-\eqref{eq:inside} now permits the shortcut $n\ge10$ at rank four
-with ports; the sharper minimum for two ports is $11$. At rank four
-without ports $n\ge10$ was already required by
-case~\ref{it:direct} of Proposition~\ref{prop:cut}.
+The invariant gives $AD=BC$ throughout the old space $W_U$. On that
+space impose just the three linear conditions
+\[
+ A=D,\qquad B=-C,\qquad F_i(b)=F_j(a).
+\]
+They imply $A^2+B^2=0$, so $A=B=C=D=0$ over $\mathbb Q$. Thus they
+imply all the constraints of the new pair, costing at most three
+dimensions. This argument also covers a horizontal pair ($i=j$).
+For a double activation, the two complementary pairs use the same
+two rows and columns. Their combined constraints are the four
+common zero coordinates off those columns and the two exchange
+equalities; the cost is at most six.
 
-\section{Exhaustion of the construction histories}\label{sec:enumeration}
+The initial space has dimension $4m$. After all pairs have been
+activated the dimension is at least $4m-3(3m-6)/2=(18-m)/2$.
+Since $m<16$, this integer dimension is at least two.
+We may therefore choose $0\ne F$ satisfying all constraints and
+\begin{equation}\label{eq:zerosum}
+ \sum_{i,c} F_i(c)=0 .
+\end{equation}
+All diagonals are known in the final display. Taking as endpoints
+the two complementary columns to any chosen $c,e$, the invariant
+shows that every $2\times2$ minor of $F$ vanishes. Hence its rows are
+proportional: there is a fixed $q\in\mathbb Q^4\setminus\{0\}$ and
+there are scalars $u_i$ such that $F_i=u_iq$ for all $i$.
 
-\subsection*{States and admission}
-A state consists of $n$ rows with four labelled cells per row.
-Each cell records a dot, a port, or the address of its mate in an active
-pair. Mates are reciprocal. A row has one or two dots; two-dot types are
-distinct and there are at most eight one-dot rows. The row multigraph
-is connected. In particular we know the set of $\PP$-types used and
-can recover the numbers $s,p,e,\gamma,h$. No distribution of the
-remaining single-dot types is imposed.
+\subsection*{The two-column obstruction}
+Call a column $a$ suitable if $q_a=0$, or if for each $b\ne a$
+some nonzero coordinate of $q$ is outside $\{a,b\}$. There exist
+two distinct suitable columns $a,b$: if $q$ has two zero coordinates,
+use them; otherwise $q$ has at least three nonzero coordinates and
+every column is suitable. Put $X=\{i:u_i\ne0\}$.
 
-For a proposed state $X$ define its \emph{deletion test} as follows.
-Turn all ports into holes. Adjoin a row for each of the missing
-$\PP$-types, putting in only its two dots, with two holes. Require
-$\adm$ on this display by \eqref{eq:fixed}. If $X$ came from a full
-solution, the test would keep precisely the dots of all six $\PP$-rows,
-the dots of the $\SSS$-rows of $X$, and the active pairs of $X$.
-It is necessary by Lemma~\ref{lem:delete}. In particular the adjoined
-rows are not arbitrary extra assumptions about the solution.
+For any pair incident to a cell of $X$ in a suitable column, the pair
+is vertical and stays in $X$. To see this, suppose the first endpoint
+is $(i,a)$ and the second is $(j,d)$ with $a\ne d$. The zero
+constraints in~\eqref{eq:agree} force all coordinates of $q$
+outside $\{a,d\}$ to vanish. By suitability this is impossible
+unless $q_a=0$, in which case $q_d\ne0$ and the exchange equality
+$u_iq_d=u_jq_a$ is impossible. A vertical pair gives $u_j=u_i$,
+since suitability ensures at least one nonzero coordinate of $q$
+away from its column.
 
-Use banks $\cF(n,\gamma)$ for states with $h>0$, $\gamma\le3$,
-indexed further by the set of $\PP$-types used. The following instruction
-\emph{admit} is applied to every proposed state.
-\begin{enumerate}
-\item Discard invalid row roles, $h<0$, or $\gamma>5$. For $h=0$
-retain for testing only $2\le\gamma\le5$ and $n\ge3\gamma-2$.
-For $h>0,\gamma=4$ discard when $\cT(U,h)$ is empty.
-\item Require the deletion test. Repeated isomorphic records at this
-level may now be suppressed as specified below.
-\item If $h=0$, report a terminal exception. This is a conservative
-alarm, not necessarily a full solution.
-\item Otherwise, if $\gamma=4$, attach every pattern of $\cT(U,h)$
-and test each resulting board from scratch by \eqref{eq:fixed}.
-Report a success if the full test passes. Do not retain $X$ for any
-further construction.
-\item In the remaining case insert $X$ into $\cF(n,\gamma)$.
-\end{enumerate}
-The last case has $\gamma\le3$ because $h>0$ rules out $\gamma=5$.
+Take the double-dot row $r$ with its two dots in $a,b$. If there
+were a row $t\in X\setminus\{r\}$, consider all diagonals of
+rectangles on $r$ and any row in $X\setminus\{r\}$, using only
+columns $a,b$. No such diagonal can become known. None is a line,
+has a hole or is itself a selected pair (one endpoint is always a
+dot). Transfer and reversal stay in the set. Substitution cannot
+move the dot, and at its other endpoint can only move vertically
+to another row of $X\setminus\{r\}$. Thus these diagonals remain
+uncertified under the closure, contradicting admissibility.
+Consequently $X=\{r\}$.
 
-\subsection*{Generation}
-For a single row try each of the four possible one-dot and six
-possible two-dot choices, marking all other cells as ports.
-These are the initial proposals at $(n,\gamma)=(1,0)$. Run through
-$n=1,\ldots,14$ and, for each $n$, through $\gamma=0,\ldots,5$
-in order. At each level make both kinds of proposals below for
-$b\in\{1,2\}$; an unavailable bank is interpreted as empty.
-\begin{itemize}
-\item \emph{Internal.} Take a state from $\cF(n,\gamma-b)$ and
-add $b$ pairs within it.
-\item \emph{Join.} Take one state from each of
-$\cF(n_1,\gamma_1)$ and $\cF(n_2,\gamma_2)$, where
-$n_1+n_2=n$ and $\gamma_1+\gamma_2+b-1=\gamma$. Take every
-relative column permutation. Require disjoint sets of $\PP$-types
-and at most eight $\SSS$-rows in total. Add $b$ pairs crossing
-between the two states.
-\end{itemize}
-When $b=1$ try every allowed pair of ports passing the first test
-in Definition~\ref{def:history}, on the one or two input components.
-When $b=2$ choose two distinct rows, one from each side in a join,
-and two distinct columns in which both rows have ports. Fill their
-four positions by both diagonals. In particular this generation admits
-horizontal, vertical and complementary pairs. The ranks are exactly
-those in \eqref{eq:rank}. Immediate size and role checks can be made
-before attempting the pair insertion when they depend only on the
-target level and the rows. The loops skip $\gamma=4$ for $n<10$
-by Calculation~\ref{calc:tails} and the terminal test, and
-$\gamma=5$ for $n<13$ by the terminal test.
+Row $r$ has two paired cells, in the two columns away from its
+dots. At least one of those columns, say $c$, has some nonzero
+coordinate $q_k$ with $k\ne c$. Its mate must lie on row $r$:
+for a vertical mate the equality in column $k$ forces its row
+coefficient to be nonzero; for a different column $d$, either
+$k\ne d$ (impossible by the zero constraints) or the exchange
+equality forces a nonzero coefficient at its mate. Therefore the
+two remaining cells in row $r$ are paired together. Their
+exchange equality makes their two coordinates of $F$ equal,
+and the other two row coordinates vanish by~\eqref{eq:agree}.
+Since $F\ne0$, its sum is twice a nonzero rational, contrary
+to~\eqref{eq:zerosum}.
 
-\subsection*{Symmetry}
-The following reductions explain both the mathematical quotient and
-the implementation. State equality after permuting rows and permuting
-columns preserves activation, the deletion test, and the set of
-completions up to the corresponding relabelling. An arbitrary
-permutation of the port numbering at a cut is harmless, because all
-matchings of the distinguished port symbols are tried.
+Thus no limited, admissible four-column display with $C_4$-free dots
+can be full for $6\le m<16$. The threshold is attained by Chen and
+Chen's sixteen-row example~\cite[Figure 2]{CC}. In particular the
+fourteen-row case cannot attain the cell bound. Proposition~\ref{prop:lower}
+and the cell count now prove Theorem~\ref{th:main}.
 
-For each fixed ordering of columns, choose a starting row and traverse
-the connected graph in breadth-first order. In each row inspect the
-four cells in fixed column order and number previously unseen rows on
-their first encounter across a pair, starting with the chosen row.
-Write the entire array in the new numbering, retaining the two special
-symbols for dot and port and the new address for each mate. One may
-take the lexicographically least resulting string over any nonempty
-choice of starting rows. Equal strings necessarily give a row
-isomorphism: the string encodes the whole numbered array. The reference
-program first puts columns in an order determined by short profiles
-and chooses starting rows with a maximal local signature.
-Neither the profile nor the signature is used as a test of equality.
-In particular arbitrary tie breaking can leave extra copies but cannot
-identify nonisomorphic states. Hashes index a set of full strings;
-a hash collision is not a reason to discard a state.
+The same argument also gives a structural constraint at the threshold.
+At $m=16$ the vector space has positive dimension without the zero-sum
+normalization. A nonzero vector then forces a horizontal pair on a
+double-dot row. Every full limited admissible display with $C_4$-free
+dots at this order therefore contains such a pair.
 
-In a join it is enough to order the two levels lexicographically,
-allowing two copies of a state, and to take all $24$ column permutations
-of the first input with the second fixed. Indeed, apply one common
-permutation to put the second state in its stored orientation. Whatever
-relative permutation this leaves on the first input is tried. For the
-rotated inputs one may discard exact repetitions \emph{under row
-permutation alone}, keeping columns fixed at this step. This argument
-does not impose a common preferred orientation on the two components.
+The upper bound is analytic; it does not use a matching enumeration
+or a numerical bound for a smaller board. No upper bound for the
+signed or second-order number is claimed.
 
-\begin{theorem}[Coverage]\label{th:coverage}
-If a full admissible $14\times4$ display exists, the above enumeration
-reports a terminal exception or a success.
-\end{theorem}
-\begin{proof}
-Take the construction history singled out in
-Proposition~\ref{prop:cut} and truncate it at the indicated node.
-Every proper predecessor in this truncated history has positive port
-count and rank at most three. It is a connected state satisfying the
-row-role restrictions. Its deletion test passes by the explanation
-above.
+\section*{Proof artifacts}
+The companion source formalizes the activation and dimension arguments
+and checks the $37$-edge display against the same recursive rules.
+The key statements are the absence of an admissible full packed board
+below sixteen rows (\lean{Packed.sixteen_le}) and the exact value
+$37$ at fourteen rows (\lean{exact14}, \lean{zarankiewicz14}). The
+upper bound needs no decision procedure beyond the elementary
+finite-coordinate identities in the proof.
 
-Induct on the construction of these nodes. A leaf has a prescribed
-dot choice, which was tried. For an internal addition its predecessor
-bank is earlier at the same $n$, and for a join both predecessor banks
-are at smaller $n$. By induction the states are present up to symmetry;
-the relative orientation argument realizes the intended simultaneous
-labelling. If the step adds a single pair, Lemma~\ref{lem:local}
-makes its activation test local to precisely these inputs, and
-Lemma~\ref{lem:two} permits the temporary full-array test. If it
-adds a block, all four endpoints are available ports and both
-diagonals are tried together. Each proper predecessor therefore
-has a representative in the appropriate bank.
-
-The last proposal is reached in the same way. A terminal node of the
-chosen size must be reported. At a cut with ports, the actual completion
-is in the list by Lemma~\ref{lem:tails}. No zero entry can discard it.
-It passes the final test by Lemma~\ref{lem:fixed}. These are exactly the
-two stated alternatives.
-\end{proof}
-
-\section{The finite exclusion}\label{sec:calc}
-
-\begin{calculation}\label{calc:full}
-With all four columns and fourteen rows, there are no terminal
-exceptions and no successes in the enumeration of
-Section~\ref{sec:enumeration}.
-\end{calculation}
-
-\noindent
-Here and in Calculation~\ref{calc:tails} we use the attached finite
-program as part of the proof. It implements the following loop;
-\emph{extend} uses the port tests of Section~\ref{sec:enumeration}.
-The reference run is \src{referee.cpp} with parameters \src{14 18}.
-The first parameter is the largest component size and the second is
-a bound on the number of vertical pairs. At $18$ this last bound is
-disabled. There is no state limit, time cut, randomized choice, or
-table of previous Zarankiewicz values in the reference program.
-\begin{center}
-\begin{minipage}{0.96\linewidth}
-\small
-\begin{verbatim}
-Build T(U,h) for all U and h = 1,2.
-For n = 1,...,14 and then g = 0,...,5:
-    Start a fresh set of encoded states at (n,g).
-    If (n,g) = (1,0), admit each one-row proposal.
-    For b = 1,2:
-        For X in F(n,g-b): admit each extend(X,b).
-        For each ordered split n1+n2=n, g1+g2+b-1=g:
-            For each rotated left state X and right state Y:
-                If roles compatible:
-                    admit each extend(X,Y,b).
-    Release the set of encodings; keep the positive-port
-    banks of ranks 0 through 3 for subsequent levels.
-\end{verbatim}
-\end{minipage}
-\end{center}
-
-Table~\ref{tab:prefix} reports the actual number of records after
-the tests and suppression of repetitions. Entries for ranks zero
-through three are bank sizes, those in rank four are states for which
-the completion loop was run. There were no retained terminal states,
-in particular none of rank five. The program accumulated $396\,343\,605$
-calls to its admission routine before the internal filters, and
-$30\,249\,492$ records after filtering.
-
-\begin{table}[htbp]
-\caption{Reference run: retained records by row count and cycle rank.
-The last column counts cuts, not their completions.}\label{tab:prefix}
-\centering\small
-\begin{tabular}{r@{\quad}rrrrr}
-\toprule
-$n$ & $\gamma=0$ & $1$ & $2$ & $3$ & $4$\\
-\midrule
-1&2&1&0&0&0\\
-2&2&5&0&0&0\\
-3&3&12&11&0&0\\
-4&9&35&88&0&0\\
-5&24&107&489&522&0\\
-6&56&327&3\,107&7\,287&0\\
-7&129&942&18\,528&69\,163&0\\
-8&303&2\,716&110\,276&618\,598&0\\
-9&88&2\,133&411\,126&3\,006\,662&0\\
-10&0&0&814\,288&6\,849\,094&178\,223\\
-11&0&0&732\,367&6\,680\,360&6\,041\,854\\
-12&0&0&235\,311&2\,482\,664&1\,588\,725\\
-13&0&0&29\,274&285\,806&70\,971\\
-14&0&0&480&7\,104&220\\
-\midrule
-Total &616&6\,278&2\,355\,345&20\,007\,260&7\,879\,993\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The disaggregated completion counts are in Table~\ref{tab:ends}.
-A completion enters the penultimate column only when every pair is
-identified. This weaker test passes often, but none of those cases
-grounds every rectangle. The counts in both tables include possible
-duplicates of the same isomorphism class. Their purpose is to make
-a replay or a discrepancy easy to localize, not to count inequivalent
-objects.
-
-\begin{table}[htbp]
-\caption{Reference run: full boards tested at the rank-four cuts.
-Rows give increments, not cumulative counters.}\label{tab:ends}
-\centering\small
-\begin{tabular}{rrrrr}
-\toprule
-$n$ & Cuts & Full boards & All pairs identified & $\adm$\\
-\midrule
-10&178\,223&1\,545\,140&5\,674&0\\
-11&6\,041\,854&63\,092\,634&423\,998&0\\
-12&1\,588\,725&11\,056\,072&484\,447&0\\
-13&70\,971&212\,913&37\,759&0\\
-14&220&220&98&0\\
-\midrule
-Total&7\,879\,993&75\,906\,979&951\,976&0\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{proof}[Proof of Theorem~\ref{th:main}]
-Proposition~\ref{prop:lower} gives the lower bound. If a larger value
-were attained, the cell count would force $38$ and a full matching.
-Theorem~\ref{th:coverage} would then imply one of the two outcomes
-excluded by Calculation~\ref{calc:full}.
-\end{proof}
-
-The conclusion uses the strengthened recursive rules. Their failure
-is not a proof of reducibility of the corresponding sum-of-squares
-representation; in particular this argument does not exclude $38$
-for the signed parameter $z_{\mathrm{SL}}$ or the second-order
-parameter $z_2$.
-
-\appendix
-\section{Implementation and verification}\label{app:program}
-
-\subsection*{Computational dependency}
-The reference exclusion needs only the supplied \src{scripts/referee.cpp}
-and a C++20 compiler supporting the usual GCC population-count and
-trailing-zero builtins. The lower-bound verification can be done from
-the printed array and \eqref{eq:fixed}. The $473$-pattern catalogue
-mentioned below, the cross-check program, and the previous numerical
-upper bounds are not inputs to the reference exclusion.
-The repository
-\href{https://github.com/userfypp/loose-ends}{\src{userfypp/loose-ends}}
-contains the supplement in \src{problems/zarankiewicz\_rl\_14x4}.
-The file \src{MANIFEST.sha256} gives the individual source and data
-digests. The SHA-256 digest of the
-reference source, split across two lines, is
-\begin{center}\small\ttfamily
-2aa904351520065b47ef4433b867fce0\\
-5c9af4f189eeabba96c08cfa72ad297f
-\end{center}
-
-\subsection*{Translation of the closure}
-For rows $i\ne j$, \src{Rules::run} stores a symmetric $4\times4$
-bit mask $V_{ij}$ of the \emph{ungrounded} rectangles. Both the row
-indices and column indices start at zero in the program.
-Bit $4a+b$ is one precisely when the rectangle on rows $i,j$ and
-columns $a,b$ is still ungrounded. Thus $V_{ij}=V_{ji}$, opposite
-orientations $4a+b$ and $4b+a$ agree, and repeated rows or columns
-give zero. Initialization uses the intersection of the occupied-column
-masks of the two rows. It sets just the off-diagonal bits of that
-intersection, then clears both orientations for each complementary
-block. This is the complement of $K_0$.
-
-For a pair $x=(r,a),\,y=(s,b)$, the test \src{sees(x,y)} reads the
-complement of its bit. Only if it passes can a substitution be used.
-For each third row index $t$ (also allowing $t=r,s$), the program
-takes the exclusive-or of the $a$-slice of $V_{tr}$ and the $b$-slice
-of $V_{ts}$. A set bit $c$ means that precisely one of the symbols
-for $x,(t,c)$ and $y,(t,c)$ is still unknown. It clears that bit and
-its transpose in both masks, and copies the result to the reverse
-row orders. This is exactly a single-endpoint substitution and
-rectangle transfer. If $(t,c)$ is a hole both bits were zero. If it
-is itself $x$ or $y$, the other bit was zero by the activation test.
-When the masks coincide the operations only clear bits, so the two
-clearings are compatible. A complete unchanged sweep gives the least
-closure by Lemma~\ref{lem:fixed}. The count \src{outstanding} is the
-number of ungrounded two-edges on that last sweep; a zero value is
-not the full acceptance predicate.
-
-For \src{step} the flag \src{completeGrid} makes a port occupied
-for the test of Lemma~\ref{lem:two}; it does not add a pair.
-In \src{storeState} the ports are instead holes and \src{appendP}
-adjoins the missing two-dot rows. In \src{replay} all positions
-are filled, and the rules are recomputed from the initial seeds
-without granting any identification from the construction history.
-The presence of the sole exterior $\SSS$-row in the one-port case
-is encoded by the three cells of that row appearing in its matching:
-the remaining cell is its dot.
-
-\subsection*{Translation of the enumeration}
-\src{generate} loops over both kinds of steps. For a join it enumerates
-the smaller row count first, breaking ties by rank. The bank
-\src{F} stores retained states and \src{left} generates the cache of
-column orientations on the first input. The six bits of a type mask
-encode the used dot pairs; disjointness and population count implement
-the row-role tests. The function \src{name} serializes a connected state
-as described in Section~\ref{sec:enumeration}; \src{orderCols} merely
-chooses a permutation. A level's duplicate set holds complete strings,
-including any zero bytes. Initial rows and unions of two connected
-states joined by a pair or block are connected; internal additions
-preserve this invariant.
-
-The test for $h=0$ in \src{storeState} and its early counterparts in
-\src{generate} use the size bound of Proposition~\ref{prop:cut}.
-A retained terminal record increments \src{oversize} in the transcript.
-At rank four with ports, \src{replay} maps each port in increasing
-cell order to its formal position in the matching. In \src{tailsRec}
-the actual cells precede the formal symbols, so, when the first two
-chosen positions are $x<y$, the pair is internal to the retained
-display precisely if $y$ is an actual cell. The early deletion test
-therefore never demands an unassigned internal endpoint for a port.
-A successful full board prints a witness and interrupts the enumeration.
-
-The largest display, even after adjoining missing $\PP$-rows, has
-$6+8=14$ rows. A 64-bit unsigned integer suffices for the $56$ cell
-positions. Zero-based mate addresses lie in $[0,55]$, separate from
-the port and dot tags $77$ and $99$. There are at most $28$ disjoint
-pairs even without dots. The largest matching in the formal completion
-calculation has at most $(12+3+1)/2=8$ pairs. A column mask for a pair
-of rows has $16$ bits; the shifts constructing it are at most $15$.
-The reported aggregate counts are accumulated in 64-bit integers.
-The algorithm does not use a floating-point tolerance.
-
-\subsection*{Replay}
-From the directory of the paper, the direct commands for the reference
-run are
-\begin{center}
-\begin{minipage}{0.96\linewidth}
-\small
-\begin{verbatim}
-g++ -std=c++20 -O3 -march=native scripts/referee.cpp -o referee
-./referee 14 18
-\end{verbatim}
-\end{minipage}
-\end{center}
-Assertions are left enabled. The expected result requires normal
-termination with exit code zero, empty standard output, no positive
-diagnostic, and a final \src{DONE} record on standard error with both
-\src{complete 0} and \src{oversize 0}. A stopped run is inconclusive.
-On Linux x86-64 with GCC 14.2.0 the measured run took $2\,278$ seconds
-of wall time with a peak resident set of about $2.18$ GiB. The file
-\src{data/referee-run.txt} gives the full transcript. Levels at which
-the admission routine was never called do not print a progress line.
-An instrumented run saving a restartable frontier after each level gave
-the same counters. In particular the uninstrumented run finished without
-needing a restart. Another compiler may order equal column profiles
-differently; an exact-counter mismatch calls for inspection.
-
-The following commands require Python 3.10 or later and, except for the first two,
-a C++ compiler. The first replays the individual insertions, the second
-recomputes the round sizes, and the last two run the small controls and
-the reference search, respectively.
-\begin{center}
-\begin{minipage}{0.96\linewidth}
-\small
-\begin{verbatim}
-python3 scripts/verify37.py
-python3 scripts/layers.py
-python3 scripts/replay.py controls --sanitize
-python3 scripts/replay.py reference
-\end{verbatim}
-\end{minipage}
-\end{center}
-In \src{data/proof37.json}, a triple $(x,y,z)$ uses zero-based
-row-major cell addresses. It says that the selected pair $xy$ is
-already identified and $\rp(y,z)$ already grounded, so $\rp(x,z)$
-can be inserted. The verifier checks the dots, pair multiplicities,
-holes, every premise, and exhaustion of the set of unknown rectangles.
-
-\subsection*{Cross-checks and their limits}
-A different implementation, \src{grammar4.cpp}, was developed first.
-It uses connected components of the graph \eqref{eq:edges}, keeps sets
-of possible port assignments rather than committing to all row roles
-at the outset, and uses additional pruning, including the smaller
-values in \cite[Table 1]{CC}. Its cross-check can be run with
-\src{python3 scripts/replay.py cross}. It tested $4\,643\,443$ full
-boards after its preliminary filters, found $76\,749$ with all pairs
-identified, and found neither a fully grounded board nor a terminal
-exception. Its counters are not comparable term by term with the
-reference counters.
-
-The controls compare the two C++ closure kernels with a Python
-rectangle test on the $37$-edge display, on an invalid full $38$-edge
-display, and on all $10\,395$ perfect matchings of the twelve non-dot
-cells of the six $\PP$-rows alone. The harness calls
-\src{Rules::run} directly. For the other program it uses the
-\src{Known} data structure, supplying hole seeds for the lower bound
-because the search itself is specialized to full boards. The
-unknown-rectangle and unidentified-pair counts agree in all cases. In the invalid $38$-edge
-display all $18$ pairs are identified but $16$ rectangles remain
-ungrounded. On six rows all matchings fail, eight despite identifying
-every pair. The supplement also checks small construction frontiers
-by direct enumeration and reproduces the completion list by a different
-generation order. These comparisons test the implementations; the
-mathematical coverage argument is Theorem~\ref{th:coverage}, not an
-inference from agreement. The proof is computer-assisted, not verified
-by a formal proof assistant.
-
-\subsection*{Acknowledgment and disclosure}
-The problem and the starting construction are due to Chen and Chen,
-using the strengthened definition of L\"ofberg and Qi. OpenAI's
-GPT-6.3 Astra, run in persistent mode, was used extensively in this
-work: it developed the component reduction, wrote and ran the search
-programs and checks, and drafted the manuscript. Additional AI-assisted
-checks were performed separately. The two programs share the same
-mathematical reduction and are not independent human reviews.
+\section*{AI assistance disclosure}
+OpenAI models were used in exploring this problem, finding the
+rank obstruction, producing and checking the Lean formalization,
+and drafting the manuscript. The mathematical argument above does
+not rely on the correctness of a model's output or of the exploratory
+exhaustive searches. The source and a fixed toolchain version are
+included for independent verification.
 
 \begin{thebibliography}{9}
 \bibitem{CC}
