@@ -1,0 +1,39 @@
+outside-P=0: 12,1
+outside-P=1: 168,18
+outside-P=2: 444,108
+outside-P=3: 144,168
+outside-P=4: 0,0
+outside-P=5: 0,0
+outside-P=6: 0,0
+1.0 generated=10 hereditary=10 unique=2 cuts=0 tails=0 identities=0 oversize=0 time=0.0409891
+1.1 generated=3 hereditary=3 unique=1 cuts=0 tails=0 identities=0 oversize=0 time=0.0410522
+2.0 generated=28 hereditary=0 unique=0 cuts=0 tails=0 identities=0 oversize=0 time=0.0410779
+2.1 generated=17 hereditary=11 unique=3 cuts=0 tails=0 identities=0 oversize=0 time=0.0411018
+3.1 generated=30 hereditary=0 unique=0 cuts=0 tails=0 identities=0 oversize=0 time=0.0411335
+3.2 generated=20 hereditary=8 unique=4 cuts=0 tails=0 identities=0 oversize=0 time=0.04116
+4.2 generated=147 hereditary=62 unique=17 cuts=0 tails=0 identities=0 oversize=0 time=0.0412908
+5.2 generated=240 hereditary=89 unique=83 cuts=0 tails=0 identities=0 oversize=0 time=0.0415274
+5.3 generated=314 hereditary=183 unique=87 cuts=0 tails=0 identities=0 oversize=0 time=0.0419283
+6.2 generated=1455 hereditary=376 unique=311 cuts=0 tails=0 identities=0 oversize=0 time=0.0430792
+6.3 generated=3550 hereditary=1669 unique=1075 cuts=0 tails=0 identities=0 oversize=0 time=0.0482908
+7.2 generated=7020 hereditary=1450 unique=950 cuts=0 tails=0 identities=0 oversize=0 time=0.053036
+7.3 generated=29128 hereditary=11008 unique=7148 cuts=0 tails=0 identities=0 oversize=0 time=0.101291
+8.2 generated=26033 hereditary=4411 unique=2873 cuts=0 tails=0 identities=0 oversize=0 time=0.117835
+8.3 generated=197751 hereditary=64057 unique=41568 cuts=0 tails=0 identities=0 oversize=0 time=0.439662
+9.2 generated=81791 hereditary=11423 unique=6878 cuts=0 tails=0 identities=0 oversize=0 time=0.500677
+9.3 generated=998275 hereditary=279205 unique=167148 cuts=0 tails=0 identities=0 oversize=0 time=2.29931
+10.2 generated=153600 hereditary=14691 unique=8346 cuts=0 tails=0 identities=0 oversize=0 time=2.43229
+10.3 generated=2799460 hereditary=603010 unique=326702 cuts=0 tails=0 identities=0 oversize=0 time=7.97505
+10.4 generated=1136436 hereditary=27208 unique=19266 cuts=19266 tails=133980 identities=336 oversize=0 time=9.73451
+11.2 generated=132553 hereditary=5845 unique=2880 cuts=19266 tails=133980 identities=336 oversize=0 time=9.81374
+11.3 generated=3709242 hereditary=552348 unique=269426 cuts=19266 tails=133980 identities=336 oversize=0 time=17.1792
+11.4 generated=1978164 hereditary=443513 unique=331100 cuts=350366 tails=2073076 identities=4013 oversize=0 time=31.8232
+12.2 generated=34560 hereditary=0 unique=0 cuts=350366 tails=2073076 identities=4013 oversize=0 time=31.9135
+12.3 generated=2107209 hereditary=192927 unique=78706 cuts=350366 tails=2073076 identities=4013 oversize=0 time=35.8249
+12.4 generated=763526 hereditary=114847 unique=90868 cuts=441234 tails=2415507 identities=4851 oversize=0 time=40.2176
+13.3 generated=392192 hereditary=22459 unique=8818 cuts=441234 tails=2415507 identities=4851 oversize=0 time=40.9868
+13.4 generated=77478 hereditary=4207 unique=3703 cuts=444937 tails=2420247 identities=4890 oversize=0 time=41.3174
+13.5 generated=1648 hereditary=0 unique=0 cuts=444937 tails=2420247 identities=4890 oversize=0 time=41.3333
+14.3 generated=25171 hereditary=305 unique=112 cuts=444937 tails=2420247 identities=4890 oversize=0 time=41.3701
+14.4 generated=1571 hereditary=0 unique=0 cuts=444937 tails=2420247 identities=4890 oversize=0 time=41.3942
+DONE up to 14 vertical<=0 candidates 14658622 states 1368075 cuts 444937 endings 2420247 identities 4890 complete 0 oversize 0 t 41.3944

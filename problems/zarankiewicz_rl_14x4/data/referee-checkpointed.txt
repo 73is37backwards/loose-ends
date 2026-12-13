@@ -1,0 +1,120 @@
+outside-P=0: 12,1
+outside-P=1: 168,18
+outside-P=2: 444,108
+outside-P=3: 144,168
+outside-P=4: 0,0
+outside-P=5: 0,0
+outside-P=6: 0,0
+1.0 generated=10 hereditary=10 unique=2 cuts=0 tails=0 identities=0 oversize=0 time=0.0374009
+SAVED 1.0 candidates=10 stored=2 t=0.0375234
+1.1 generated=3 hereditary=3 unique=1 cuts=0 tails=0 identities=0 oversize=0 time=0.0376203
+SAVED 1.1 candidates=13 stored=3 t=0.037666
+SAVED 1.2 candidates=13 stored=3 t=0.0377129
+SAVED 1.3 candidates=13 stored=3 t=0.0377861
+2.0 generated=28 hereditary=11 unique=2 cuts=0 tails=0 identities=0 oversize=0 time=0.037842
+SAVED 2.0 candidates=41 stored=5 t=0.0378782
+2.1 generated=21 hereditary=17 unique=5 cuts=0 tails=0 identities=0 oversize=0 time=0.0379135
+SAVED 2.1 candidates=62 stored=10 t=0.0380013
+SAVED 2.2 candidates=62 stored=10 t=0.0380539
+SAVED 2.3 candidates=62 stored=10 t=0.0381783
+3.0 generated=41 hereditary=10 unique=3 cuts=0 tails=0 identities=0 oversize=0 time=0.0382218
+SAVED 3.0 candidates=103 stored=13 t=0.0383142
+3.1 generated=87 hereditary=42 unique=12 cuts=0 tails=0 identities=0 oversize=0 time=0.0383906
+SAVED 3.1 candidates=190 stored=25 t=0.038449
+3.2 generated=40 hereditary=30 unique=11 cuts=0 tails=0 identities=0 oversize=0 time=0.038511
+SAVED 3.2 candidates=230 stored=36 t=0.0385534
+SAVED 3.3 candidates=230 stored=36 t=0.0386011
+4.0 generated=223 hereditary=41 unique=9 cuts=0 tails=0 identities=0 oversize=0 time=0.0387288
+SAVED 4.0 candidates=453 stored=45 t=0.038763
+4.1 generated=451 hereditary=156 unique=35 cuts=0 tails=0 identities=0 oversize=0 time=0.0390646
+SAVED 4.1 candidates=904 stored=80 t=0.0392279
+4.2 generated=571 hereditary=315 unique=88 cuts=0 tails=0 identities=0 oversize=0 time=0.0397951
+SAVED 4.2 candidates=1475 stored=168 t=0.0400037
+SAVED 4.3 candidates=1475 stored=168 t=0.0400896
+5.0 generated=597 hereditary=92 unique=24 cuts=0 tails=0 identities=0 oversize=0 time=0.0404703
+SAVED 5.0 candidates=2072 stored=192 t=0.0405241
+5.1 generated=2130 hereditary=535 unique=107 cuts=0 tails=0 identities=0 oversize=0 time=0.0428286
+SAVED 5.1 candidates=4202 stored=299 t=0.0429564
+5.2 generated=3265 hereditary=1411 unique=489 cuts=0 tails=0 identities=0 oversize=0 time=0.0483341
+SAVED 5.2 candidates=7467 stored=788 t=0.0486871
+5.3 generated=1783 hereditary=1169 unique=522 cuts=0 tails=0 identities=0 oversize=0 time=0.0522669
+SAVED 5.3 candidates=9250 stored=1310 t=0.0525573
+6.0 generated=2970 hereditary=348 unique=56 cuts=0 tails=0 identities=0 oversize=0 time=0.0546062
+SAVED 6.0 candidates=12220 stored=1366 t=0.0546719
+6.1 generated=10170 hereditary=1961 unique=327 cuts=0 tails=0 identities=0 oversize=0 time=0.0643409
+SAVED 6.1 candidates=22390 stored=1693 t=0.0644981
+6.2 generated=25601 hereditary=9065 unique=3107 cuts=0 tails=0 identities=0 oversize=0 time=0.101479
+SAVED 6.2 candidates=47991 stored=4800 t=0.101876
+6.3 generated=28181 hereditary=15692 unique=7287 cuts=0 tails=0 identities=0 oversize=0 time=0.169445
+SAVED 6.3 candidates=76172 stored=12087 t=0.170197
+7.0 generated=9486 hereditary=874 unique=129 cuts=0 tails=0 identities=0 oversize=0 time=0.177535
+SAVED 7.0 candidates=85658 stored=12216 t=0.177624
+7.1 generated=44740 hereditary=6888 unique=942 cuts=0 tails=0 identities=0 oversize=0 time=0.22241
+SAVED 7.1 candidates=130398 stored=13158 t=0.222661
+7.2 generated=164831 hereditary=53104 unique=18528 cuts=0 tails=0 identities=0 oversize=0 time=0.518372
+SAVED 7.2 candidates=295229 stored=31686 t=0.52103
+7.3 generated=329025 hereditary=160460 unique=69163 cuts=0 tails=0 identities=0 oversize=0 time=1.38681
+SAVED 7.3 candidates=624254 stored=100849 t=1.40383
+8.0 generated=37952 hereditary=2724 unique=303 cuts=0 tails=0 identities=0 oversize=0 time=1.43666
+SAVED 8.0 candidates=662206 stored=101152 t=1.4368
+8.1 generated=179513 hereditary=22090 unique=2716 cuts=0 tails=0 identities=0 oversize=0 time=1.64968
+SAVED 8.1 candidates=841719 stored=103868 t=1.65011
+8.2 generated=1181312 hereditary=348323 unique=110276 cuts=0 tails=0 identities=0 oversize=0 time=4.05357
+SAVED 8.2 candidates=2023031 stored=214144 t=4.08067
+8.3 generated=3504082 hereditary=1557035 unique=618598 cuts=0 tails=0 identities=0 oversize=0 time=14.2914
+SAVED 8.3 candidates=5527113 stored=832742 t=14.5254
+9.0 generated=50327 hereditary=688 unique=88 cuts=0 tails=0 identities=0 oversize=0 time=14.5756
+SAVED 9.0 candidates=5577440 stored=832830 t=14.5758
+9.1 generated=345431 hereditary=19330 unique=2133 cuts=0 tails=0 identities=0 oversize=0 time=15.0246
+SAVED 9.1 candidates=5922871 stored=834963 t=15.0252
+9.2 generated=5102712 hereditary=1292773 unique=411126 cuts=0 tails=0 identities=0 oversize=0 time=27.1244
+SAVED 9.2 candidates=11025583 stored=1246089 t=27.2862
+9.3 generated=21316267 hereditary=7823517 unique=3006662 cuts=0 tails=0 identities=0 oversize=0 time=103.541
+SAVED 9.3 candidates=32341850 stored=4252751 t=105.46
+10.0 generated=15152 hereditary=0 unique=0 cuts=0 tails=0 identities=0 oversize=0 time=105.48
+SAVED 10.0 candidates=32357002 stored=4252751 t=105.481
+10.1 generated=196738 hereditary=0 unique=0 cuts=0 tails=0 identities=0 oversize=0 time=105.774
+SAVED 10.1 candidates=32553740 stored=4252751 t=105.774
+10.2 generated=13053578 hereditary=2686455 unique=814288 cuts=0 tails=0 identities=0 oversize=0 time=141.634
+SAVED 10.2 candidates=45607318 stored=5067039 t=141.926
+10.3 generated=65914798 hereditary=18673214 unique=6849094 cuts=0 tails=0 identities=0 oversize=0 time=401.804
+SAVED 10.3 candidates=111522116 stored=11916133 t=404.941
+10.4 generated=20165295 hereditary=293943 unique=178223 cuts=178223 tails=1545140 identities=5674 oversize=0 time=437.318
+SAVED 10.4 candidates=131687411 stored=12094356 t=437.358
+SAVED 11.0 candidates=131687411 stored=12094356 t=437.358
+11.1 generated=21052 hereditary=0 unique=0 cuts=178223 tails=1545140 identities=5674 oversize=0 time=437.393
+SAVED 11.1 candidates=131708463 stored=12094356 t=437.394
+11.2 generated=17278018 hereditary=2630898 unique=732367 cuts=178223 tails=1545140 identities=5674 oversize=0 time=492.02
+SAVED 11.2 candidates=148986481 stored=12826723 t=492.335
+11.3 generated=96651748 hereditary=19574568 unique=6680360 cuts=178223 tails=1545140 identities=5674 oversize=0 time=976.888
+SAVED 11.3 candidates=245638229 stored=19507083 t=980.683
+11.4 generated=42707267 hereditary=9965248 unique=6041854 cuts=6220077 tails=64637774 identities=429672 oversize=0 time=1526.94
+SAVED 11.4 candidates=288345496 stored=25548937 t=1529.51
+SAVED 12.0 candidates=288345496 stored=25548937 t=1529.51
+SAVED 12.1 candidates=288345496 stored=25548937 t=1529.51
+12.2 generated=9963214 hereditary=928194 unique=235311 cuts=6220077 tails=64637774 identities=429672 oversize=0 time=1570.77
+SAVED 12.2 candidates=298308710 stored=25784248 t=1571.01
+12.3 generated=59312577 hereditary=7836248 unique=2482664 cuts=6220077 tails=64637774 identities=429672 oversize=0 time=1881.86
+SAVED 12.3 candidates=357621287 stored=28266912 t=1883.43
+12.4 generated=20062026 hereditary=2443151 unique=1588725 cuts=7808802 tails=75693846 identities=914119 oversize=0 time=2051.35
+SAVED 12.4 candidates=377683313 stored=29855637 t=2052.3
+SAVED 13.0 candidates=377683313 stored=29855637 t=2052.3
+SAVED 13.1 candidates=377683313 stored=29855637 t=2052.3
+13.2 generated=1881917 hereditary=127230 unique=29274 cuts=7808802 tails=75693846 identities=914119 oversize=0 time=2060.68
+SAVED 13.2 candidates=379565230 stored=29884911 t=2060.7
+13.3 generated=12777409 hereditary=966314 unique=285806 cuts=7808802 tails=75693846 identities=914119 oversize=0 time=2132.42
+SAVED 13.3 candidates=392342639 stored=30170717 t=2132.54
+13.4 generated=3092810 hereditary=99961 unique=70971 cuts=7879773 tails=75906759 identities=951878 oversize=0 time=2155.65
+SAVED 13.4 candidates=395435449 stored=30241688 t=2155.66
+13.5 generated=8000 hereditary=0 unique=0 cuts=7879773 tails=75906759 identities=951878 oversize=0 time=2155.82
+SAVED 13.5 candidates=395443449 stored=30241688 t=2155.82
+SAVED 14.0 candidates=395443449 stored=30241688 t=2155.82
+SAVED 14.1 candidates=395443449 stored=30241688 t=2155.82
+14.2 generated=99844 hereditary=2280 unique=480 cuts=7879773 tails=75906759 identities=951878 oversize=0 time=2156.26
+SAVED 14.2 candidates=395543293 stored=30242168 t=2156.26
+14.3 generated=646047 hereditary=23312 unique=7104 cuts=7879773 tails=75906759 identities=951878 oversize=0 time=2159.96
+SAVED 14.3 candidates=396189340 stored=30249272 t=2159.97
+14.4 generated=154265 hereditary=368 unique=220 cuts=7879993 tails=75906979 identities=951976 oversize=0 time=2161.9
+SAVED 14.4 candidates=396343605 stored=30249492 t=2161.9
+SAVED 14.5 candidates=396343605 stored=30249492 t=2161.9
+DONE up to 14 vertical<=18 candidates 396343605 states 30249492 cuts 7879993 endings 75906979 identities 951976 complete 0 oversize 0 t 2161.9

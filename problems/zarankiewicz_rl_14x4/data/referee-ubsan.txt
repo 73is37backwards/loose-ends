@@ -1,0 +1,30 @@
+outside-P=0: 12,1
+outside-P=1: 168,18
+outside-P=2: 444,108
+outside-P=3: 144,168
+outside-P=4: 0,0
+outside-P=5: 0,0
+outside-P=6: 0,0
+1.0 generated=10 hereditary=10 unique=2 cuts=0 tails=0 identities=0 oversize=0 time=0.149181
+1.1 generated=3 hereditary=3 unique=1 cuts=0 tails=0 identities=0 oversize=0 time=0.149253
+2.0 generated=28 hereditary=11 unique=2 cuts=0 tails=0 identities=0 oversize=0 time=0.1493
+2.1 generated=21 hereditary=17 unique=5 cuts=0 tails=0 identities=0 oversize=0 time=0.149337
+3.0 generated=41 hereditary=10 unique=3 cuts=0 tails=0 identities=0 oversize=0 time=0.149396
+3.1 generated=87 hereditary=42 unique=12 cuts=0 tails=0 identities=0 oversize=0 time=0.157343
+3.2 generated=40 hereditary=30 unique=11 cuts=0 tails=0 identities=0 oversize=0 time=0.157433
+4.0 generated=223 hereditary=41 unique=9 cuts=0 tails=0 identities=0 oversize=0 time=0.158329
+4.1 generated=451 hereditary=156 unique=35 cuts=0 tails=0 identities=0 oversize=0 time=0.160401
+4.2 generated=571 hereditary=315 unique=88 cuts=0 tails=0 identities=0 oversize=0 time=0.164427
+5.0 generated=597 hereditary=92 unique=24 cuts=0 tails=0 identities=0 oversize=0 time=0.165348
+5.1 generated=2130 hereditary=535 unique=107 cuts=0 tails=0 identities=0 oversize=0 time=0.169572
+5.2 generated=3265 hereditary=1411 unique=489 cuts=0 tails=0 identities=0 oversize=0 time=0.179967
+5.3 generated=1783 hereditary=1169 unique=522 cuts=0 tails=0 identities=0 oversize=0 time=0.189163
+6.0 generated=2970 hereditary=348 unique=56 cuts=0 tails=0 identities=0 oversize=0 time=0.19756
+6.1 generated=10170 hereditary=1961 unique=327 cuts=0 tails=0 identities=0 oversize=0 time=0.220419
+6.2 generated=25601 hereditary=9065 unique=3107 cuts=0 tails=0 identities=0 oversize=0 time=0.395547
+6.3 generated=28181 hereditary=15692 unique=7287 cuts=0 tails=0 identities=0 oversize=0 time=0.709419
+7.0 generated=9486 hereditary=874 unique=129 cuts=0 tails=0 identities=0 oversize=0 time=0.726418
+7.1 generated=44740 hereditary=6888 unique=942 cuts=0 tails=0 identities=0 oversize=0 time=0.839767
+7.2 generated=164831 hereditary=53104 unique=18528 cuts=0 tails=0 identities=0 oversize=0 time=1.77756
+7.3 generated=329025 hereditary=160460 unique=69163 cuts=0 tails=0 identities=0 oversize=0 time=4.13007
+DONE up to 7 vertical<=18 candidates 624254 states 100849 cuts 0 endings 0 identities 0 complete 0 oversize 0 t 4.1411

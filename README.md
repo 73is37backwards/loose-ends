@@ -16,6 +16,7 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 | 🧩 | [Erdős #727](problems/erdos_0727) | The cases k = 2 and k = 3 | [📄](problems/erdos_0727/paper.pdf)&nbsp;[🔷](problems/erdos_0727/lean)&nbsp;[🧪](problems/erdos_0727/scripts) |
 | 🧩 | [Erdős #835](problems/erdos_0835) | Exponential gap for partial colorings (paper), signed gap and two-point reduction (Lean). First open k = 16 | [Gap](problems/erdos_0835/stability.pdf) · [Repair](problems/erdos_0835/repair.pdf) · [Symmetries](problems/erdos_0835/symmetries.pdf) · [📄](problems/erdos_0835/paper.pdf) · [🔷](problems/erdos_0835/lean) · [🧪](problems/erdos_0835/scripts) |
 | 🚧 | [Shankar's lattice-path Conjecture 4.1](problems/shankar_eventown_paths) | Proof sketch: the extremal even-intersecting families are exactly the C_n families F_M. Claimed earlier by D. Bhattacharjee (Zenodo, Oct 2026) | [🧪](problems/shankar_eventown_paths/scripts) |
+ | ✅ | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | [📄](problems/zarankiewicz_rl_14x4/paper.pdf)&nbsp;[🔷](problems/zarankiewicz_rl_14x4/lean/main.lean)&nbsp;[🧪](problems/zarankiewicz_rl_14x4/scripts) |
 
 | Icon | Meaning |
 |:-:|---|

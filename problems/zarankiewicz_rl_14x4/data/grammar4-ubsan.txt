@@ -1,0 +1,36 @@
+1.0 prop=1 raw=1 uniq=1 kept=1 full=0 holes=10/10 imgs=7/7 tail=0/0/0 resolved=0 oversized=0 t=0.00135109
+1.1 prop=6 raw=6 uniq=1 kept=1 full=1 holes=2/2 imgs=1/1 tail=0/0/0 resolved=0 oversized=0 t=0.00146877
+2.1 prop=6 raw=6 uniq=1 kept=1 full=0 holes=8/8 imgs=2/2 tail=0/0/0 resolved=0 oversized=0 t=0.00150209
+2.2 prop=4 raw=0 uniq=0 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=0.00152527
+3.2 prop=8 raw=8 uniq=2 kept=2 full=2 holes=4/2 imgs=2/1 tail=0/0/0 resolved=0 oversized=0 t=0.00155531
+4.2 prop=20 raw=16 uniq=1 kept=1 full=0 holes=8/8 imgs=3/3 tail=0/0/0 resolved=0 oversized=0 t=0.00161132
+4.3 prop=27 raw=0 uniq=0 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=0.00163927
+5.2 prop=2 raw=2 uniq=1 kept=1 full=0 holes=16/16 imgs=5/5 tail=0/0/0 resolved=0 oversized=0 t=0.00166424
+5.3 prop=68 raw=1 uniq=1 kept=1 full=1 holes=2/2 imgs=1/1 tail=0/0/0 resolved=0 oversized=0 t=0.00171975
+6.2 prop=2 raw=2 uniq=2 kept=2 full=0 holes=74/43 imgs=12/6 tail=0/0/0 resolved=0 oversized=0 t=0.00175863
+6.3 prop=66 raw=50 uniq=20 kept=19 full=5 holes=141/8 imgs=48/3 tail=0/0/0 resolved=0 oversized=0 t=0.00203509
+7.2 prop=4 raw=4 uniq=2 kept=2 full=0 holes=190/107 imgs=14/8 tail=0/0/0 resolved=0 oversized=0 t=0.00228015
+7.3 prop=137 raw=126 uniq=63 kept=59 full=0 holes=975/24 imgs=278/8 tail=0/0/0 resolved=0 oversized=0 t=0.00296685
+8.2 prop=4 raw=4 uniq=3 kept=3 full=0 holes=678/255 imgs=22/8 tail=0/0/0 resolved=0 oversized=0 t=0.00322839
+8.3 prop=318 raw=259 uniq=146 kept=139 full=0 holes=5667/62 imgs=887/12 tail=0/0/0 resolved=0 oversized=0 t=0.00585781
+9.2 prop=6 raw=6 uniq=3 kept=3 full=0 holes=1386/495 imgs=19/7 tail=0/0/0 resolved=0 oversized=0 t=0.00627121
+9.3 prop=644 raw=555 uniq=334 kept=323 full=0 holes=23827/122 imgs=2524/19 tail=0/0/0 resolved=0 oversized=0 t=0.0159865
+10.2 prop=6 raw=6 uniq=4 kept=4 full=0 holes=1985/596 imgs=14/4 tail=0/0/0 resolved=0 oversized=0 t=0.0167781
+10.3 prop=1378 raw=1266 uniq=664 kept=647 full=0 holes=41884/160 imgs=4056/27 tail=0/0/0 resolved=0 oversized=0 t=0.0409856
+10.4 prop=25372 raw=18104 uniq=10183 kept=1282 full=0 holes=0/0 imgs=0/0 tail=2026/18588/2852 resolved=26 oversized=0 t=0.25962
+11.2 prop=7 raw=7 uniq=3 kept=3 full=0 holes=592/276 imgs=3/1 tail=2026/18588/2852 resolved=26 oversized=0 t=0.260673
+11.3 prop=2490 raw=2359 uniq=1156 kept=1100 full=0 holes=30477/108 imgs=3911/18 tail=2026/18588/2852 resolved=26 oversized=0 t=0.309678
+11.4 prop=39731 raw=31854 uniq=18475 kept=1329 full=0 holes=0/0 imgs=0/0 tail=8466/93892/29098 resolved=275 oversized=0 t=0.88898
+12.3 prop=2442 raw=2416 uniq=1019 kept=709 full=0 holes=6788/44 imgs=1457/10 tail=8466/93892/29098 resolved=275 oversized=0 t=0.932973
+12.4 prop=24176 raw=22891 uniq=12227 kept=993 full=0 holes=0/0 imgs=0/0 tail=10627/109364/31130 resolved=287 oversized=0 t=1.24385
+13.3 prop=852 raw=852 uniq=412 kept=131 full=0 holes=393/10 imgs=139/3 tail=10627/109364/31130 resolved=287 oversized=0 t=1.26469
+13.4 prop=4176 raw=4138 uniq=2114 kept=20 full=0 holes=0/0 imgs=0/0 tail=10655/109448/31138 resolved=287 oversized=0 t=1.34474
+13.5 prop=2 raw=2 uniq=2 kept=0 full=0 holes=0/0 imgs=0/0 tail=10655/109448/31138 resolved=287 oversized=0 t=1.34863
+14.3 prop=19 raw=19 uniq=19 kept=0 full=0 holes=0/0 imgs=0/0 tail=10655/109448/31138 resolved=287 oversized=0 t=1.34924
+14.4 prop=224 raw=224 uniq=106 kept=0 full=0 holes=0/0 imgs=0/0 tail=10655/109448/31138 resolved=287 oversized=0 t=1.35343
+DONE objects 6776 groups 10655 attempts 109448 PPpass 31138 resolved 287 complete 0 oversized 0
+tails 1 n 10 groups 2026 attempts 18588
+tails 1 n 11 groups 372 attempts 10896
+tails 2 n 11 groups 6068 attempts 64408
+tails 2 n 12 groups 2161 attempts 15472
+tails 2 n 13 groups 28 attempts 84

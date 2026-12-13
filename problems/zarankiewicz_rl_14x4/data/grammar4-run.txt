@@ -1,0 +1,59 @@
+1.0 prop=1 raw=1 uniq=1 kept=1 full=0 holes=10/10 imgs=7/7 tail=0/0/0 resolved=0 oversized=0 t=0.000682137
+1.1 prop=6 raw=6 uniq=1 kept=1 full=1 holes=2/2 imgs=1/1 tail=0/0/0 resolved=0 oversized=0 t=0.000733808
+2.0 prop=4 raw=4 uniq=1 kept=1 full=0 holes=12/12 imgs=4/4 tail=0/0/0 resolved=0 oversized=0 t=0.000761889
+2.1 prop=17 raw=17 uniq=3 kept=3 full=0 holes=13/8 imgs=5/2 tail=0/0/0 resolved=0 oversized=0 t=0.000790922
+2.2 prop=14 raw=0 uniq=0 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=0.000814878
+3.0 prop=6 raw=6 uniq=1 kept=1 full=0 holes=10/10 imgs=5/5 tail=0/0/0 resolved=0 oversized=0 t=0.000838999
+3.1 prop=48 raw=48 uniq=6 kept=4 full=0 holes=16/9 imgs=8/4 tail=0/0/0 resolved=0 oversized=0 t=0.000893611
+3.2 prop=57 raw=57 uniq=14 kept=7 full=6 holes=10/2 imgs=7/1 tail=0/0/0 resolved=0 oversized=0 t=0.000965744
+4.0 prop=44 raw=44 uniq=3 kept=3 full=0 holes=19/10 imgs=6/3 tail=0/0/0 resolved=0 oversized=0 t=0.00104965
+4.1 prop=181 raw=181 uniq=25 kept=16 full=0 holes=63/8 imgs=24/2 tail=0/0/0 resolved=0 oversized=0 t=0.0012776
+4.2 prop=444 raw=384 uniq=65 kept=29 full=0 holes=65/8 imgs=44/3 tail=0/0/0 resolved=0 oversized=0 t=0.00177729
+4.3 prop=116 raw=0 uniq=0 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=0.00187343
+5.0 prop=77 raw=77 uniq=6 kept=6 full=0 holes=29/10 imgs=14/5 tail=0/0/0 resolved=0 oversized=0 t=0.00199388
+5.1 prop=607 raw=607 uniq=81 kept=37 full=0 holes=116/9 imgs=63/4 tail=0/0/0 resolved=0 oversized=0 t=0.00284143
+5.2 prop=1274 raw=1082 uniq=297 kept=116 full=0 holes=372/16 imgs=223/5 tail=0/0/0 resolved=0 oversized=0 t=0.0047799
+5.3 prop=1159 raw=275 uniq=183 kept=96 full=78 holes=101/2 imgs=96/1 tail=0/0/0 resolved=0 oversized=0 t=0.0059777
+6.0 prop=335 raw=335 uniq=29 kept=24 full=0 holes=85/10 imgs=34/3 tail=0/0/0 resolved=0 oversized=0 t=0.00669033
+6.1 prop=2366 raw=2366 uniq=367 kept=129 full=0 holes=369/8 imgs=188/2 tail=0/0/0 resolved=0 oversized=0 t=0.0111322
+6.2 prop=6837 raw=6394 uniq=1621 kept=527 full=0 holes=2159/43 imgs=1165/8 tail=0/0/0 resolved=0 oversized=0 t=0.0251922
+6.3 prop=8506 raw=5236 uniq=2417 kept=1124 full=157 holes=2529/8 imgs=1697/3 tail=0/0/0 resolved=0 oversized=0 t=0.0422791
+7.0 prop=1012 raw=1012 uniq=113 kept=71 full=0 holes=174/10 imgs=101/5 tail=0/0/0 resolved=0 oversized=0 t=0.0457702
+7.1 prop=8946 raw=8946 uniq=1606 kept=373 full=0 holes=1055/9 imgs=617/4 tail=0/0/0 resolved=0 oversized=0 t=0.0673962
+7.2 prop=27882 raw=25468 uniq=7524 kept=2070 full=0 holes=11925/107 imgs=5388/14 tail=0/0/0 resolved=0 oversized=0 t=0.152537
+7.3 prop=59898 raw=45703 uniq=20692 kept=8954 full=0 holes=30211/25 imgs=17488/8 tail=0/0/0 resolved=0 oversized=0 t=0.328838
+8.0 prop=5235 raw=5235 uniq=494 kept=184 full=0 holes=376/10 imgs=212/3 tail=0/0/0 resolved=0 oversized=0 t=0.354058
+8.1 prop=34805 raw=34805 uniq=7177 kept=1129 full=0 holes=2998/8 imgs=1674/2 tail=0/0/0 resolved=0 oversized=0 t=0.463655
+8.2 prop=141784 raw=135772 uniq=36984 kept=8745 full=0 holes=68549/255 imgs=25426/20 tail=0/0/0 resolved=0 oversized=0 t=0.940791
+8.3 prop=382045 raw=330419 uniq=139578 kept=55986 full=0 holes=279568/65 imgs=132983/14 tail=0/0/0 resolved=0 oversized=0 t=2.51058
+9.0 prop=14576 raw=14576 uniq=2148 kept=54 full=0 holes=110/4 imgs=110/4 tail=0/0/0 resolved=0 oversized=0 t=2.63761
+9.1 prop=95940 raw=95940 uniq=22911 kept=1512 full=0 holes=2274/5 imgs=1788/3 tail=0/0/0 resolved=0 oversized=0 t=3.09895
+9.2 prop=414725 raw=407001 uniq=131819 kept=26124 full=0 holes=238881/495 imgs=80630/27 tail=0/0/0 resolved=0 oversized=0 t=5.20574
+9.3 prop=1802519 raw=1659758 uniq=712020 kept=238067 full=0 holes=1340951/133 imgs=612999/25 tail=0/0/0 resolved=0 oversized=0 t=15.1463
+10.0 prop=17724 raw=17724 uniq=4201 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=15.6684
+10.1 prop=107628 raw=107628 uniq=34297 kept=0 full=0 holes=0/0 imgs=0/0 tail=0/0/0 resolved=0 oversized=0 t=16.4654
+10.2 prop=902205 raw=902205 uniq=315290 kept=47326 full=0 holes=440434/596 imgs=142218/33 tail=0/0/0 resolved=0 oversized=0 t=22.2412
+10.3 prop=5407067 raw=5184507 uniq=2409062 kept=553621 full=0 holes=2642706/174 imgs=1286624/28 tail=0/0/0 resolved=0 oversized=0 t=63.2145
+10.4 prop=9853880 raw=8039131 uniq=1354145 kept=49522 full=0 holes=0/0 imgs=0/0 tail=58595/514696/186208 resolved=2246 oversized=0 t=141.268
+11.1 prop=21170 raw=21170 uniq=10432 kept=0 full=0 holes=0/0 imgs=0/0 tail=58595/514696/186208 resolved=2246 oversized=0 t=142.187
+11.2 prop=1172998 raw=1172998 uniq=489514 kept=48729 full=0 holes=374636/353 imgs=125627/25 tail=58595/514696/186208 resolved=2246 oversized=0 t=151.97
+11.3 prop=9056412 raw=8862678 uniq=4669617 kept=656863 full=0 holes=2197104/144 imgs=1253972/26 tail=58595/514696/186208 resolved=2246 oversized=0 t=235.966
+11.4 prop=10973271 raw=9931552 uniq=3350215 kept=284213 full=0 holes=0/0 imgs=0/0 tail=503078/5287374/4303403 resolved=56492 oversized=0 t=374.51
+12.2 prop=932063 raw=932063 uniq=443253 kept=23496 full=0 holes=114324/120 imgs=47384/15 tail=503078/5287374/4303403 resolved=56492 oversized=0 t=386.756
+12.3 prop=7276870 raw=7186171 uniq=4435573 kept=309059 full=0 holes=679685/80 imgs=462275/13 tail=503078/5287374/4303403 resolved=56492 oversized=0 t=482.569
+12.4 prop=5173704 raw=4955743 uniq=3478667 kept=116689 full=0 holes=0/0 imgs=0/0 tail=652960/6263790/4634570 resolved=75359 oversized=0 t=555.563
+13.2 prop=310805 raw=310805 uniq=178402 kept=4615 full=0 holes=11236/25 imgs=6121/6 tail=652960/6263790/4634570 resolved=75359 oversized=0 t=562.698
+13.3 prop=2191653 raw=2188087 uniq=1593546 kept=37382 full=0 holes=53954/24 imgs=43258/7 tail=652960/6263790/4634570 resolved=75359 oversized=0 t=596.265
+13.4 prop=869822 raw=856696 uniq=637472 kept=6093 full=0 holes=0/0 imgs=0/0 tail=659564/6283602/4643402 resolved=76749 oversized=0 t=616.94
+13.5 prop=1365 raw=1365 uniq=1362 kept=0 full=0 holes=0/0 imgs=0/0 tail=659564/6283602/4643402 resolved=76749 oversized=0 t=631.745
+14.2 prop=27794 raw=27794 uniq=19845 kept=112 full=0 holes=112/1 imgs=112/1 tail=659564/6283602/4643402 resolved=76749 oversized=0 t=633.242
+14.3 prop=132221 raw=132205 uniq=108702 kept=813 full=0 holes=950/4 imgs=813/1 tail=659564/6283602/4643402 resolved=76749 oversized=0 t=639.904
+14.4 prop=46415 raw=46415 uniq=38342 kept=41 full=0 holes=0/0 imgs=0/0 tail=659605/6283643/4643443 resolved=76749 oversized=0 t=662.956
+DONE objects 2483968 groups 659605 attempts 6283643 PPpass 4643443 resolved 76749 complete 0 oversized 0
+tails 1 n 10 groups 58595 attempts 514696
+tails 1 n 11 groups 8454 attempts 255096
+tails 1 n 12 groups 34 attempts 952
+tails 2 n 11 groups 436029 attempts 4517582
+tails 2 n 12 groups 149848 attempts 975464
+tails 2 n 13 groups 6604 attempts 19812
+tails 2 n 14 groups 41 attempts 41
