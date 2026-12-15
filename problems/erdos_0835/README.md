@@ -145,3 +145,7 @@ The 12 December search included the [formal statement and history](https://githu
 ### Additional search for repair and distance
 
 The 12 December follow-up covered maximal partial Steiner systems, signed designs, Johnson graph extensions, sparse marginals, and near-optimal constant-weight codes. The [integral design theorem](https://arxiv.org/abs/1401.3665) of Graver–Jurkat and Wilson supplies existence with unrestricted integer coefficients. The new argument needs a small correction. The [spectrum for triples](https://doi.org/10.1007/BF01388482) was determined by Colbourn, Rosa and Znám in 1993. The [trade volume results](https://arxiv.org/abs/1810.02296) of Ghorbani, Kamali, Khosrovshahi and Krotov (2020) are used explicitly at k = 16. The matching identity and the cyclic bounds already appear in the repository at `1c5e488`. The [large set theorem](https://arxiv.org/abs/1802.05900) for fixed block size gives examples for the general-order repair result. It does not give the needed large sets on $2k$ points. No equivalent exponential repair theorem was located in the accessible searches. Priority and independent review remain open.
+
+## Astra research record, 14–15 December 2026
+
+See the [research record](astra_research/README.md) for conditional gluing and cut reductions, reproducible local compatibility controls, and an inventory of remaining barriers. It does not settle a new value of k or change the problem's status.
