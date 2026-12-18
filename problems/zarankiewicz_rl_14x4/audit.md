@@ -1,5 +1,9 @@
 # Verification notes
 
+The component and search coverage checkpoints below describe the earlier
+computational route. The current upper bound is analytic and does not
+need an exhaustive search.
+
 These checks supplement the argument in the paper. They do not replace the proof of coverage, and the two exhaustive programs do not count isomorphism classes.
 
 ## Coverage checkpoints

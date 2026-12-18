@@ -4,6 +4,7 @@ Use: python stress.py [--full-core]
 from collections import defaultdict,deque,Counter
 from itertools import combinations as choose, permutations
 from random import Random
+from pathlib import Path
 import json,sys
 from checker import check,seed16,seed15,rect_table,skeleton,set_pairs,free
 from graph import components
@@ -101,7 +102,12 @@ def main():
     assert not check([[1,0,-1,-1],[0,1,-1,-1]],False)
     print('Malformed records rejected; empty support, one row, complementary pairs and circular diagonals tested.',flush=True)
     rng=Random(835)
-    W=json.load(open('lower37.json'));F=json.load(open('false38.json'))
+    here = Path(__file__).resolve().parent
+    data = here.parent / "data"
+    if not (data / "lower37.json").is_file():
+        data = here  # The replay driver stages code and data together.
+    W = json.loads((data / "lower37.json").read_text())
+    F = json.loads((data / "false38.json").read_text())
     print('Negative 38 control:',check(F,details=True),flush=True)
     for XX in [W,seed15,seed16,F]:
         for _ in range(40):

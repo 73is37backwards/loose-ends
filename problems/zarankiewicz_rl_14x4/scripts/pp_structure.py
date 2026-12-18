@@ -55,7 +55,10 @@ if __name__=='__main__':
     print('Structural count by (#loops, #single arcs, #two-leaf stars):')
     for f,n in sorted(groups.items()):print(f,n)
     assert all(check(set_pairs(P,Q)) for Q in found)
-    file=Path(__file__).with_name('ppcodes.txt')
+    here = Path(__file__).resolve().parent
+    file = here.parent / "data" / "ppcodes.txt"
+    if not file.is_file():
+        file = here / "ppcodes.txt"  # Flat layout used by replay.py.
     actual=set()
     for line in file.read_text().splitlines():
         p,*entry=map(int,line.split());assert len(entry)==2*p
