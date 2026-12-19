@@ -18,6 +18,8 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 | ✅ | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | [📄](problems/zarankiewicz_rl_14x4/paper.pdf)&nbsp;[🔷](problems/zarankiewicz_rl_14x4/lean/main.lean)&nbsp;[🧪](problems/zarankiewicz_rl_14x4/scripts) |
 | 📝 | [Xu–He–Lu: bipartite even-cycle saturation](problems/xu_he_lu_cycle_saturation) | Conjecture 6.2 false for all parameters; optimal linear worst-host excess and logarithmic large-host excess | [📄](problems/xu_he_lu_cycle_saturation/paper.pdf) · [Ring](problems/xu_he_lu_cycle_saturation/ring.pdf) · [🧪](problems/xu_he_lu_cycle_saturation/scripts) |
 
+| 🚧 | [Six-cycle saturation](problems/six_cycle_saturation) | Open: determine the exact minimum for all orders; initial reductions for long degree-two paths | [🧪](problems/six_cycle_saturation/scripts) |
+
 | Icon | Meaning |
 |:-:|---|
 | ✅ | **Proved**: the statement is true, and the proof is checked in Lean |
