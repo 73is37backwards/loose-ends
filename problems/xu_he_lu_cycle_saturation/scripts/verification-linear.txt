@@ -1,0 +1,3 @@
+ell=40 m=42 n=42 J_5: 146 edges; 1618 missing edges checked; {'far': 1345, 'leaf_far': 64, 'leaf_home_other': 2, 'leaf_home_port': 2, 'leaf_near': 12, 'leaves': 1, 'near': 192}
+ell=55 m=59 n=61 J_5: 227 edges; 3372 missing edges checked; {'far': 2505, 'leaf_far': 360, 'leaf_home_other': 8, 'leaf_home_port': 8, 'leaf_near': 64, 'leaves': 15, 'near': 412}
+ell=56 m=58 n=59 J_7: 203 edges; 3219 missing edges checked; {'far': 2785, 'leaf_far': 144, 'leaf_home_other': 3, 'leaf_home_port': 3, 'leaf_near': 18, 'leaves': 2, 'near': 264}

@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sat}{\operatorname{sat}}
+\title{A logarithmic excess for even-cycle saturation in large complete bipartite hosts}
+\author{\'Alex Lid\'on Murcia}
+\date{13 December 2026}
+\begin{document}
+\begin{abstract}
+We determine the order of the additive excess for even-cycle saturation
+in sufficiently large complete bipartite hosts. A ring of length-adjustable
+pieces gives the logarithmic upper bound, and the cycle-space dimension
+gives the matching order below.
+\end{abstract}
+\maketitle
+
+A spanning subgraph of \(K_{m,n}\) is \(C_{2\ell}\)-saturated if it is
+\(C_{2\ell}\)-free and the endpoints of every missing cross-edge are
+joined by a simple path of length \(2\ell-1\). Its minimum possible number
+of edges is denoted by \(\sat(K_{m,n},C_{2\ell})\). We call the number of
+edges minus the number of vertices the \emph{excess}. This note studies
+the additive term in the problem of Xu, He and Lu~\cite{XHL}, not the
+ordinary saturation number in a complete nonbipartite host.
+
+\begin{theorem}\label{th:main}
+Uniformly for \(m,n\ge 4\ell\), as \(\ell\to\infty\),
+\[
+  \sat(K_{m,n},C_{2\ell})=m+n+\Theta(\log\ell).
+\]
+In fact the lower bound on the excess is
+\(\log_2\ell-\log_2\log_2\ell-O(1)\) even for \(m,n\ge\ell+2\).
+For \(\ell\ge431\) and \(m,n\ge4\ell\) the construction below has
+excess at most \(120\log_2\ell+2\).
+\end{theorem}
+
+\section{The lower bound}
+
+Suppose \(\ell\ge4\), \(m,n\ge\ell+2\) and \(G\) is a saturated graph.
+It is connected since every cross-pair is linked by a path. Put
+\(r=e(G)-|V(G)|+1\), its cycle rank.
+The graph is not complete bipartite since \(K_{m,n}\) contains a
+\(C_{2\ell}\); in particular it contains a path of length \(2\ell-1\).
+It cannot be a tree: the endpoints of any three-edge subpath of a
+tree are nonadjacent and have no alternative simple path.
+
+Let \(B\) be its \(2\)-core, obtained by pruning leaves. This is
+connected, nonempty, and has the same cycle rank. At each vertex of
+\(B\), the tree consisting of that root and the branches pruned there
+has diameter at most two: the endpoints of any three-edge subpath
+in this tree would again have a unique simple path in \(G\).
+A path of length \(2\ell-1\) therefore contains at least \(2\ell-4\)
+vertices of \(B\), since it can use at most two edges of pruned trees
+at each end.
+
+Suppose first \(r\ge2\). The core has at most \(2r-2\) vertices of
+degree at least three, since its sum of degrees minus two per vertex
+is \(2r-2\). Suppress all degree-two chains, retaining loops and
+parallel edges. The resulting connected multigraph has at most
+\(3r-3\) edges, each representing a chain with degree-two internal
+vertices. We claim every chain has length
+\[
+  d\le 2^{r+1}+4.
+\]
+Indeed, for each odd integer \(3\le q\le d-2\), take a subpath of
+the chain of length \(q\) with both endpoints internal. They are
+opposite, nonadjacent vertices. Any witness of length \(2\ell-1\)
+between them lies in \(B\), since a simple path between core vertices
+cannot make a detour into a pruned tree. If \(q\ne 2\ell-1\),
+the witness is not the chosen subpath. Since all internal vertices
+of that subpath have degree two in \(B\), it cannot use even one
+of its edges, nor any of its internal vertices. Their union is a
+cycle of length \(2\ell-1+q\). These lengths are all distinct.
+There are at most \(2^r-1\) simple cycles, since their edge sets
+give distinct nonzero vectors in the binary cycle space of dimension
+\(r\) (equivalently, record just the edges off a spanning tree).
+Thus \(\max(0,\lfloor(d-3)/2\rfloor)\le 2^r\). This gives \(d\le 2^{r+1}+4\).
+
+For \(r=1\) the core is a cycle. Cut it at one vertex and use exactly
+the same argument on the chain whose endpoints are the two copies
+of that vertex, using only subpaths strictly inside the chain.
+Thus in all cases
+\[
+ 2\ell-4\le |V(B)|\le 2r+3r(2^{r+1}+4).
+\]
+It follows that \(r\ge\log_2\ell-\log_2\log_2\ell-O(1)\):
+this is immediate if \(r\ge\log_2\ell\), and otherwise insert
+\(r<\log_2\ell\) in the multiplicative factor on the right.
+The excess is \(r-1\).
+
+\section{The ring and its possible lengths}
+
+Put \(L=\ell-1\) and \(D=2L\), and assume \(L\ge430\).
+Our core is a circular chain of two-terminal graphs, called pieces.
+The right terminal of each piece is identified with the left
+terminal of the next, cyclically. There are no other identifications
+or edges between pieces. We use the following three types.
+
+\begin{itemize}
+\item A connector is a single edge.
+\item A twin gate has terminals \(l,r\) and two internal vertices
+\(x,x'\), with the two paths \(l,x,r\) and \(l,x',r\).
+\item A regular piece of weight \(w\ge2\) has terminals \(l,r\),
+two vertices \(A_1,A_2\) adjacent to \(l\), and two vertices
+\(B_1,B_2\) adjacent to \(r\). Between each \(A_i,B_j\) put a
+path of \(w\) edges. These four paths, called links, have disjoint
+interiors and no other vertices in common except their prescribed
+ends. No further edges are included. A simple terminal-to-terminal
+path uses either one or three links, hence has length \(w+2\) or
+\(3w+2\), and both lengths are realized. Every vertex belongs to
+a shortest terminal-to-terminal path.
+\end{itemize}
+
+The length of a piece means its shortest terminal-to-terminal length.
+Assign to its vertices layer numbers starting at zero on the left,
+increasing by one along every link from left to right, and ending
+at its length on the right. Thus the \(A\)'s have layer one,
+the \(B\)'s layer \(w+1\), and the twin midpoints have layer one.
+Placing the pieces consecutively gives coordinates modulo the total
+length \(D\) specified below. Every edge joins consecutive coordinates,
+so parity gives a bipartition.
+
+Choose the largest integer \(t\ge4\) for which
+\[
+ W=2^{t+1}+1,\qquad P=W+2(t+1)\le L/10.
+\]
+One period consists of the \(t+1\) regular pieces of weights
+\(2,3,4,8,\ldots,2^t\) in that order. The weights sum to \(W\) and
+the lengths to \(P\). Take
+\(k=\lfloor(2L-7)/P\rfloor\) consecutive periods. The remaining
+section consists of a twin gate, three consecutive connectors,
+a second twin gate, and \(2L-7-kP\) more connectors. In particular
+the total length is \(D\). Choose one midpoint of each gate, denoted
+by \(x,y\), respectively. Their shorter coordinate distance is five,
+so they have opposite colors.
+
+Every simple cycle contained in a single piece has length less than
+\(2\ell\), since even a regular piece has just \(4w+2\le4P+2<2\ell\)
+vertices. A simple cycle not contained in a piece traverses the
+entire ring, following a simple terminal-to-terminal path in each
+piece. Indeed each piece is attached to the rest only at its two
+terminals, so any such cycle using an edge in the piece must enter
+and leave at distinct terminals, and the same holds successively
+around the ring. Its length is therefore \(D\) plus twice a subset
+sum of the weights. This cannot equal \(2\ell=D+2\), since all
+weights are at least two.
+
+\begin{lemma}\label{lem:arc}
+Every coordinate arc of length at least \(L\) contains enough whole
+regular pieces to increase the length of a shortest traversal by
+any prescribed even amount from \(4\) to \(2\lfloor\ell/2\rfloor\).
+Only pieces wholly contained in the arc need be changed.
+\end{lemma}
+\begin{proof}
+One period has subset sums including \(0,W\) and every integer from
+\(2\) through \(W-2\). This holds for \(2,3\) with total \(5\);
+given a partial total \(U\), the next weight is \(U-1\).
+The old interval ends at \(U-2\), the values \(U-1,U\) are
+available, and the translated interval starts at \(U+1\), proving
+the assertion by induction. Combining periods preserves this
+property: if two totals are \(U,V\ge5\), use the intervals for the
+first, the second, and their sum. The latter covers
+\([4,U+V-4]\); complementing subsets also gives \(U+V-3,U+V-2\).
+
+Discard the nonperiodic section of length less than \(P+7\) and
+at most two partial periods cut by the arc ends. The complete
+periods remaining have total length at least \(L-3P-7\).
+Since \(W/P\ge33/43\) (the ratio is increasing for \(t\ge4\)),
+their total weight is at least
+\[
+ \frac{33}{43}\left(\frac{7L}{10}-7\right)
+ \ \ge\ \lfloor\ell/2\rfloor+2
+ \qquad(L\ge430).
+\]
+Choosing three-link traversals instead of one-link traversals
+accordingly adds twice the desired subset sum.
+\end{proof}
+
+\section{Saturation}
+
+For two coordinates let \(d\) denote their shorter circular distance,
+so \(0\le d\le L\). A coordinate arc of positive length less than
+\(D\) with distinct endpoints lifts to a simple path between any
+prescribed vertices at those coordinates when it follows the long
+way around the ring and has length at least \(L\). To see this,
+use shortest paths in each complete piece, and the appropriate
+partial shortest paths at the ends. If both endpoints occur in
+a single piece, that piece has length less than \(L\), and the
+two partial paths go from the lower layer to the left terminal
+and from the upper layer to the right terminal. Their layer ranges
+are disjoint. A partial path of length zero is allowed at a terminal.
+The same reasoning allows any complete pieces in this traversal
+to be lengthened as in Lemma~\ref{lem:arc}, without compromising
+simplicity. In particular a whole piece cut off precisely at an
+endpoint terminal may be traversed either way internally, with the
+same two terminal ends.
+
+\paragraph{Core gaps.}
+Consider opposite nonadjacent vertices of the core. Their \(d\)
+is odd. If \(d\ge3\), use the arc of length \(D-d\), supplementing
+it by \(d+1\) using Lemma~\ref{lem:arc}. This is allowed because
+\(d+1\) is even and \(4\le d+1\le\ell\). The resulting path has
+length \(D+1=2\ell-1\).
+
+If \(d=1\), a nonedge can only occur inside a regular piece, on
+two consecutive layers strictly between its terminals. Call the
+lower vertex \(u\) and the higher one \(v\). Take \(u\) to the
+right terminal along its link and then through its \(B\)-end;
+take \(v\) to the left terminal via its \(A\)-end. At a shared
+layer vertex any incident link in the indicated direction can
+be chosen. These two paths are disjoint: their links are distinct,
+since consecutive vertices on a common link are adjacent. Any
+intersection at an \(A\)-end or a \(B\)-end would mean that
+\(u\) or \(v\) is that end and adjacent to the other vertex.
+Join the two paths around the outside of the piece, using shortest
+traversals. If its length is \(p\) and \(u\) is on layer \(a\),
+the total is \((p-a)+(D-p)+(a+1)=D+1\).
+
+\paragraph{Leaves.}
+There is room to attach as many leaves at \(x\) and \(y\) as are
+needed to obtain sides of sizes \(m,n\). Indeed, counting one
+terminal per piece (say its left terminal), each side of the
+bipartition receives at most twice the piece length: a regular
+piece has \(2w\) internal vertices on each side, a twin gate has
+two internal vertices in total, and a connector none. Each side
+of the core is thus at most \(2D<4\ell\). Leaves create no cycles.
+
+For a leaf attached at \(x\) and a core target \(v\ne x\) on the
+side of \(x\), we need a path of length \(D\) from \(x\) to \(v\).
+Here \(d\) is even. For \(d\ge4\) supplement the long arc by \(d\)
+as in the lemma. For \(d=0\) the target is \(x'\), its twin:
+go from \(x\) to one terminal, around the rest of the ring via
+shortest paths, and from the other terminal to \(x'\). For \(d=2\),
+suppose the shorter arc goes through the right gate terminal \(r\).
+The long arc starts \(x,l\). Replace this first edge by
+\(x,r,x',l\). The rest of the long arc does not meet \(r\) or
+\(x'\), since \(v\) lies one step beyond \(r\) on the short arc.
+The resulting simple path has length \(D-2+2=D\).
+Interchange left and right for the other direction, and use the same
+argument at the other gate for leaves at \(y\).
+
+For opposite leaves, the two anchors have \(d=5\). Increase their
+long arc of length \(D-5\) by four as in the lemma. This gives
+\(D-1\); the leaf edges complete the required length \(D+1\).
+All missing cross-edges are therefore saturated.
+
+\paragraph{Counting.}
+A regular piece contributes \(4w+4\) edges and \(4w+1\) vertices
+when only its left terminal is counted. A twin gate contributes
+four edges and three vertices, and a connector contributes one
+edge and one vertex. Leaves do not change the excess. Thus it is
+exactly \(3k(t+1)+2\). Maximality of \(t\) and \(P_{t+1}<2P_t\)
+imply \(P>L/20\), so \(k<40\). Also \(t+1<\log_2\ell\).
+This proves Theorem~\ref{th:main}.
+
+\paragraph{Scope.}
+The proof is independent of the accompanying finite verifier.
+The estimate gives the order of growth, not the leading constant
+or the exact excess. It does not assert logarithmic excess throughout
+the range \(\ell+2\le\min(m,n)<4\ell\).
+
+\paragraph{AI assistance and review.}
+The maintainer commissioned the investigation. A native GPT-6.3 Astra
+persistent agent devised the construction and prepared the initial proof;
+the project checked the proof and replayed the finite verification.
+This note is unrefereed and does not claim a Lean formalization.
+
+\begin{thebibliography}{1}
+\bibitem{XHL} Y.~Xu, Z.~He and M.~Lu.
+\newblock Partite saturation number of cycles.
+\newblock \emph{Discrete Mathematics} 349 (2026), 114802.
+\newblock \href{https://doi.org/10.1016/j.disc.2025.114802}{doi:10.1016/j.disc.2025.114802}.
+\end{thebibliography}
+\end{document}

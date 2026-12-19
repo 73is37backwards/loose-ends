@@ -1,7 +1,7 @@
 # loose-ends
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24733863.svg)](https://doi.org/10.5281/zenodo.24733863)
-[![CI](https://github.com/userfypp/loose-ends/actions/workflows/ci.yml/badge.svg)](https://github.com/userfypp/loose-ends/actions/workflows/ci.yml)
+[![CI](https://github.com/73is37backwards/loose-ends/actions/workflows/ci.yml/badge.svg)](https://github.com/73is37backwards/loose-ends/actions/workflows/ci.yml)
 
 Proofs, counterexamples and partial results on open problems, checked in Lean 4 with Mathlib where possible.
 
@@ -12,11 +12,11 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 | ✅ | [Rivera's kth-roots conjecture](problems/rivera_kth_roots) | True for every k. Also proved independently by A. Curtis | [📄](problems/rivera_kth_roots/paper.pdf)&nbsp;[🔷](problems/rivera_kth_roots/lean)&nbsp;[🧪](problems/rivera_kth_roots/scripts) |
 | ✅ | [Double occurrence words of index two](problems/dow_recurrence_index) | True: the count of index-2 words is 7n³/3 − 6n² − 7n/3 + 10. Also a formula for index 3 | [📄](problems/dow_recurrence_index/paper.pdf)&nbsp;[🔷](problems/dow_recurrence_index/lean)&nbsp;[🧪](problems/dow_recurrence_index/scripts) |
 | ❌ | [TxGraffiti Conjecture 3](problems/txgraffiti_0003) | False in every degree divisible by 3 | [🔷](problems/txgraffiti_0003/lean)&nbsp;[🧪](problems/txgraffiti_0003/scripts) |
-| 📝 | [Erdős #176](problems/erdos_0176) | Partial: N(k, c√k) = O(k²) for fixed c < 1, so p² − p + 2 ≤ N(p, 2) ≤ 2p² + 2p − 4 for odd primes p (previously O(k³)) | [📄](problems/erdos_0176/paper.pdf)&nbsp;[🧪](problems/erdos_0176/scripts) |
+| 📝 | [Erdős #176](problems/erdos_0176) | Proportional case resolved negatively in the [Davis collection](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/); our quadratic Gram bounds at smaller thresholds are separate | [📄](problems/erdos_0176/paper.pdf)&nbsp;[🧪](problems/erdos_0176/scripts) |
 | 🧩 | [Erdős #727](problems/erdos_0727) | The cases k = 2 and k = 3 | [📄](problems/erdos_0727/paper.pdf)&nbsp;[🔷](problems/erdos_0727/lean)&nbsp;[🧪](problems/erdos_0727/scripts) |
 | 🧩 | [Erdős #835](problems/erdos_0835) | Exponential gap for partial colorings (paper), signed gap and two-point reduction (Lean). First open k = 16 | [Gap](problems/erdos_0835/stability.pdf) · [Repair](problems/erdos_0835/repair.pdf) · [Symmetries](problems/erdos_0835/symmetries.pdf) · [📄](problems/erdos_0835/paper.pdf) · [🔷](problems/erdos_0835/lean) · [🧪](problems/erdos_0835/scripts) |
-| 🚧 | [Shankar's lattice-path Conjecture 4.1](problems/shankar_eventown_paths) | Proof sketch: the extremal even-intersecting families are exactly the C_n families F_M. Claimed earlier by D. Bhattacharjee (Zenodo, Oct 2026) | [🧪](problems/shankar_eventown_paths/scripts) |
- | ✅ | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | [📄](problems/zarankiewicz_rl_14x4/paper.pdf)&nbsp;[🔷](problems/zarankiewicz_rl_14x4/lean/main.lean)&nbsp;[🧪](problems/zarankiewicz_rl_14x4/scripts) |
+| ✅ | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | [📄](problems/zarankiewicz_rl_14x4/paper.pdf)&nbsp;[🔷](problems/zarankiewicz_rl_14x4/lean/main.lean)&nbsp;[🧪](problems/zarankiewicz_rl_14x4/scripts) |
+| 📝 | [Xu–He–Lu: bipartite even-cycle saturation](problems/xu_he_lu_cycle_saturation) | Conjecture 6.2 false for all parameters; optimal linear worst-host excess and logarithmic large-host excess | [📄](problems/xu_he_lu_cycle_saturation/paper.pdf) · [Ring](problems/xu_he_lu_cycle_saturation/ring.pdf) · [🧪](problems/xu_he_lu_cycle_saturation/scripts) |
 
 | Icon | Meaning |
 |:-:|---|
@@ -31,7 +31,7 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 
 Each problem folder has a README with the statement, the result, what was known before and what each file contains.
 
-Done with the help of Claude (Anthropic). The theorems in [`.github/axioms.lean`](.github/axioms.lean) use only Lean's standard axioms. Corrections are welcome in the [issues](https://github.com/userfypp/loose-ends/issues).
+AI assistance is described in the individual problem records. The theorems in [`.github/axioms.lean`](.github/axioms.lean) use only Lean's standard axioms. Corrections are welcome in the [issues](https://github.com/73is37backwards/loose-ends/issues).
 
 ## Structure
 

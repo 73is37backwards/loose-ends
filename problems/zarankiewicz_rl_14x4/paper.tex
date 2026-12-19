@@ -41,13 +41,13 @@
 \begin{abstract}
 We prove that the strengthened recursive-line Zarankiewicz number
 $\rl(14,4)$ is $37$, answering Problem~5.1 of Chen and Chen.
-Consequently their eventual formula starts at exactly $15$ rows.
-The upper bound is analytic: homogeneous linear constraints along
-activated pairs leave a nonzero rational matrix with all $2\times2$
-minors zero. A two-column obstruction forces this matrix to be
-supported on a single horizontal pair, contradicting a zero-sum
-normalization. A concrete display certifies the matching lower
-bound. The exact value also has a Lean formalization.
+Together with their eventual formula, this shows that its range of
+validity starts at $15$ rows. The new ingredient is the upper bound.
+If a $38$-edge display existed, a dimension count would give a nonzero
+rational matrix whose entries sum to zero. The recursive rules instead
+force its only nonzero entries to be two equal numbers. We verify the
+known lower bound on an explicit display and formalize both bounds
+in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -74,8 +74,10 @@ Under the strengthened closure $\adm$, one has
 
 Chen and Chen established the lower bound and left the interval
 $[37,38]$ in \cite[Table 1 and Problem 5.1]{CC}. They also reported
-excluding the skeleton type $(0,0,0,8)$. The interval appears again
-in \cite{Leb,MQO,OQ}. The argument below treats all dot skeletons at once
+excluding the skeleton type $(0,0,0,8)$, where the entries count the
+single-dot rows by column, up to relabeling. The interval is also recorded by Lebedev~\cite[Section 9.1, proof of
+Corollary 9.2]{Leb}, by Ouyang and Qi~\cite[Table 2]{OQ}, and in the
+survey of known four-column values in~\cite[Section 1]{MQO}. The argument below treats all dot skeletons at once
 and does not use that earlier exclusion.
 
 \begin{corollary}\label{cor:threshold}
@@ -193,6 +195,8 @@ every $K_i$. This also proves the assertion about the order.
 
 \section{Skeletons and the lower bound}\label{sec:witness}
 
+The formula goes back to \v{C}ulik~\cite{Culik}; the row classification
+is Chen and Chen's Lemma~4.1~\cite{CC}. We include the counting proof.
 \begin{lemma}\label{lem:skeleton}
 For $m\ge6$, $z(m,4)=m+6$. Every extremal display of dots has exactly
 six rows with two dots, one for each pair of columns, and the remaining
@@ -224,11 +228,13 @@ There is a limited $14\times4$ display with $C_4$-free dots and
 $37$ selected edges satisfying $\adm$.
 \end{proposition}
 \begin{proof}
-The following is a deletion from the $15$-row display of
-\cite[Figure 2]{CC}. Remove row eight and both pairs touching it,
-numbered $11,12$, retaining all other labels. A bullet denotes a dot, an
-open circle a hole, and equal numbers specify a pair. The two panels
-belong to one board.
+Start with Chen and Chen's $15$-row display~\cite[Figure 2]{CC}.
+Its eighth row contains one dot, a hole, and one endpoint of each of
+pairs $11$ and $12$. Delete the dot and both complete pairs, then omit
+the now empty row. This preserves $\adm$ by their deletion lemma
+\cite[Lemma 2.4]{CC}. The other $20$ dots still form a $C_4$-free set and
+are extremal by Lemma~\ref{lem:skeleton}; the $17$ retained pairs give
+$37$ selected edges in all.
 \[
 \begin{array}{c|rrrr}
  i&1&2&3&4\\ \hline
@@ -252,8 +258,10 @@ belong to one board.
 14&18&19&\one&19
 \end{array}
 \]
-The dots have the form in Lemma~\ref{lem:skeleton}. There are $17$
-pairs. For a direct check, of the $546=6\binom{14}{2}$ rectangles, each
+The two panels show one board. Row $8$ was row $9$; labels are unchanged.
+Bullets mark dots, circles mark holes, and repeated numbers mark pairs.
+We can also check the board directly, without invoking the deletion
+lemma. Of the $546=6\binom{14}{2}$ rectangles, each
 hole belongs to $39$ and they share one. The complementary pairs $14,15$
 supply one further seed. Thus $|K_0|-1=78$. The successive values
 of $|K_i|-1$, starting at $i=0$ and using simultaneous updates
@@ -264,17 +272,20 @@ in \eqref{eq:fixed}, are
  515&527&535&539&543&544&545&546 .
 \end{array}
 \]
-For a second way to reproduce the bookkeeping, the newly identified
-labels in rounds $0$ through $6$ are
+As a check on the intermediate rounds, the newly identified labels
+in rounds $0$ through $6$ are
 \[
  \{5,6,10,14,15,16,17,19\},\quad
  \{13\},\quad\{1,18\},\quad\{2,4,7\},\quad
  \varnothing,\quad\{8,9\},\quad\{3\}.
 \]
-For example, the companion of pair $13$ joins $(8,3)$ to $(11,1)$.
-Replace $(8,3)$ by $(12,4)$ using pair $14$; the resulting rectangle
-contains the hole $(11,4)$. Thus $13$ is identified at the first
-update. The last nine rounds add orthogonality facts only. All
+For instance, the diagonal from $(11,1)$ to $(12,4)$ is grounded by
+the hole at $(11,4)$. Pair $14$ is already certified, so we may replace
+$(12,4)$ with $(8,3)$. The resulting diagonal is certified orthogonal:
+its cells have different labels. The opposite diagonal joins the cells
+of pair $13$, so rectangle transfer certifies their identification.
+The transfer gives each diagonal its own fact; it does not transfer
+orthogonality to pair $13$. In the last nine rounds no new pair is identified. All
 rectangles are grounded, proving the claim by Lemma~\ref{lem:fixed}.
 The supplement includes both the round calculation and a trace of
 the $546-78=468$ individual insertions.
@@ -282,10 +293,16 @@ the $546-78=468$ individual insertions.
 
 \section{A linear obstruction on a full display}\label{sec:linear}
 
-Assume for contradiction that a limited, admissible $m\times4$
-display with $C_4$-free dots and $6\le m<16$ is full. There are exactly $(3m-6)/2$
-selected pairs. We associate a nonzero vector in $\mathbb Q^{m\times4}$
-to the display and show that the vector cannot exist.
+Suppose a limited, admissible $m\times4$ display with $C_4$-free dots
+and $6\le m<16$ has no holes. Call such a display \emph{full}.
+Its $3m-6$ non-dot cells are paired, so $m$ is even and there are
+$(3m-6)/2$ pairs. Put an auxiliary rational variable at every cell,
+including the dots. The variables are not the labels of the display.
+The recursive rules will force the solutions of certain linear equations
+to be very sparse. The contradiction is that the equations leave at
+least two degrees of freedom, enough to choose a nonzero solution with
+zero total sum, but the only nonzero solutions have two equal entries
+and hence nonzero sum.
 
 \subsection*{Activating the pairs}
 At any stage let $U$ be the set of already activated pairs. The
@@ -319,9 +336,10 @@ $(i,a),(j,b)$ is \emph{null} for $F$ if
  F_i(c)F_j(e)-F_i(e)F_j(c)=0,
  \qquad \{c,e\}=[4]\setminus\{a,b\}.
 \]
-Declare every same-column pair of cells null. Same-row diagonals are
-also null. The sign of the displayed minor depends on the order of its
-two columns, but nullity does not.
+Declare every same-column pair null. A same-row pair is null because
+its two rows in the minor are equal. The two diagonals of a rectangle
+use the same row set and the same column set, so they test the same
+minor up to sign. This is why we use the complementary columns.
 
 For $F\in W_U$, nullity holds for every currently known diagonal.
 It holds on lines, and is invariant under symmetry and switching
@@ -349,9 +367,10 @@ space impose just the three linear conditions
 \[
  A=D,\qquad B=-C,\qquad F_i(b)=F_j(a).
 \]
-They imply $A^2+B^2=0$, so $A=B=C=D=0$ over $\mathbb Q$. Thus they
-imply all the constraints of the new pair, costing at most three
-dimensions. This argument also covers a horizontal pair ($i=j$).
+On their common kernel, $AD=BC$ becomes $A^2+B^2=0$.
+Over $\mathbb Q$ this gives $A=B=C=D=0$. The kernel is therefore
+contained in the new space. Since three linear forms have a common
+kernel of codimension at most three, the loss is at most three. This argument also covers a horizontal pair ($i=j$).
 For a double activation, the two complementary pairs use the same
 two rows and columns. Their combined constraints are the four
 common zero coordinates off those columns and the two exchange
@@ -382,7 +401,8 @@ is vertical and stays in $X$. To see this, suppose the first endpoint
 is $(i,a)$ and the second is $(j,d)$ with $a\ne d$. The zero
 constraints in~\eqref{eq:agree} force all coordinates of $q$
 outside $\{a,d\}$ to vanish. By suitability this is impossible
-unless $q_a=0$, in which case $q_d\ne0$ and the exchange equality
+unless $q_a=0$. Because $q\ne0$ and all coordinates outside
+$\{a,d\}$ vanish, this leaves $q_d\ne0$, and the exchange equality
 $u_iq_d=u_jq_a$ is impossible. A vertical pair gives $u_j=u_i$,
 since suitability ensures at least one nonzero coordinate of $q$
 away from its column.
@@ -392,15 +412,18 @@ were a row $t\in X\setminus\{r\}$, consider all diagonals of
 rectangles on $r$ and any row in $X\setminus\{r\}$, using only
 columns $a,b$. No such diagonal can become known. None is a line,
 has a hole or is itself a selected pair (one endpoint is always a
-dot). Transfer and reversal stay in the set. Substitution cannot
-move the dot, and at its other endpoint can only move vertically
-to another row of $X\setminus\{r\}$. Thus these diagonals remain
-uncertified under the closure, contradicting admissibility.
-Consequently $X=\{r\}$.
+dot). Take the first derivation of a fact on one of these diagonals.
+Reversal and rectangle transfer would need an earlier fact in the same
+set. Substitution cannot move the dot. It can only move the other
+endpoint vertically within $X$, and cannot move it to row $r$ because
+the corresponding cell in row $r$ is a dot, not the endpoint of a pair.
+Thus substitution would also need an earlier fact in the set. There is
+no first derivation, a contradiction to admissibility. Since $F\ne0$,
+$X$ is nonempty, and therefore $X=\{r\}$.
 
 Row $r$ has two paired cells, in the two columns away from its
-dots. At least one of those columns, say $c$, has some nonzero
-coordinate $q_k$ with $k\ne c$. Its mate must lie on row $r$:
+dots. Choose a nonzero coordinate $q_k$, and choose a non-dot column
+$c$ of row $r$ different from $k$. The mate of $(r,c)$ must lie on row $r$:
 for a vertical mate the equality in column $k$ forces its row
 coefficient to be nonzero; for a different column $d$, either
 $k\ne d$ (impossible by the zero constraints) or the exchange
@@ -412,9 +435,12 @@ Since $F\ne0$, its sum is twice a nonzero rational, contrary
 to~\eqref{eq:zerosum}.
 
 Thus no limited, admissible four-column display with $C_4$-free dots
-can be full for $6\le m<16$. The threshold is attained by Chen and
-Chen's sixteen-row example~\cite[Figure 2]{CC}. In particular the
-fourteen-row case cannot attain the cell bound. Proposition~\ref{prop:lower}
+can be full for $6\le m<16$. Chen and Chen's sixteen-row
+example~\cite[Figure 2]{CC} shows that $16$ is the smallest row count
+$m\ge6$ for a full admissible display with extremal dots. This is different from the
+stabilization index $15$: the $15$-row display attains its cell bound
+with one hole. In particular the fourteen-row case cannot attain its
+cell bound. Proposition~\ref{prop:lower}
 and the cell count now prove Theorem~\ref{th:main}.
 
 The same argument also gives a structural constraint at the threshold.
@@ -427,14 +453,16 @@ The upper bound is analytic; it does not use a matching enumeration
 or a numerical bound for a smaller board. No upper bound for the
 signed or second-order number is claimed.
 
+\newpage
 \section*{Proof artifacts}
-The companion source formalizes the activation and dimension arguments
-and checks the $37$-edge display against the same recursive rules.
-The key statements are the absence of an admissible full packed board
-below sixteen rows (\lean{Packed.sixteen_le}) and the exact value
-$37$ at fourteen rows (\lean{exact14}, \lean{zarankiewicz14}). The
-upper bound needs no decision procedure beyond the elementary
-finite-coordinate identities in the proof.
+The \href{https://github.com/73is37backwards/loose-ends/tree/c43d51b03df21d549b9245ccd05d7fe7e57928a6/problems/zarankiewicz_rl_14x4}{companion repository snapshot}
+includes the Lean~4~\cite{Lean} formalization, using Mathlib~\cite{Mathlib},
+and the independent replay of the $37$-edge witness. The formal theorem
+\lean{Packed.sixteen_le} excludes full admissible boards with $m+6$ dots
+for $m<16$. Theorems \lean{exact14} and \lean{zarankiewicz14} certify
+attainment and optimality at $14$ rows. The stabilization corollary
+uses Chen and Chen's eventual formula and is not included in that
+formalization. The upper bound does not search for pairings.
 
 \section*{AI assistance disclosure}
 OpenAI models were used in exploring this problem, finding the
@@ -445,10 +473,21 @@ exhaustive searches. The source and a fixed toolchain version are
 included for independent verification.
 
 \begin{thebibliography}{9}
+\raggedright
 \bibitem{CC}
 Z.~Chen and Y.~Chen,
 \emph{Recursive-Line Zarankiewicz Numbers with Four Columns},
 preprint (2026), \href{https://arxiv.org/abs/2609.11093v2}{arXiv:2609.11093v2}.
+\bibitem{Culik}
+K.~\v{C}ulik,
+\emph{Teilweise L\"osung eines verallgemeinerten Problems von K.\ Zarankiewicz},
+Ann. Polon. Math. \textbf{3} (1956), 165--168,
+\href{https://doi.org/10.4064/ap-3-1-165-168}{doi:10.4064/ap-3-1-165-168}.
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 Theorem Prover and Programming Language},
+CADE 28 (2021), 625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 \bibitem{Leb}
 N.~Lebedev,
 \emph{Asymptotic equivalence and exact values for second-order
@@ -459,11 +498,17 @@ J.~L\"ofberg and L.~Qi,
 \emph{Second Order Zarankiewicz Number},
 preprint (2026), \href{https://arxiv.org/abs/2608.30555v3}{arXiv:2608.30555v3}.
 \bibitem{MQO}
-C.~Mar\'in, L.~Qi and C.~Ouyang,
+C.~Mar\'in Mu\~noz, L.~Qi and C.~Ouyang,
 \emph{Every $m\times4$ biquadratic sum of squares is a sum of $3m-1$
 squares $(5\le m\le16)$},
-\href{https://karlesmarin.github.io/blueprints/bsr-m-four/completo/index.html}{online blueprint},
-Section~1, consulted 13 December 2026.
+Zenodo preprint, version~1 (25 November 2026),
+\href{https://doi.org/10.5281/zenodo.24522234}{doi:10.5281/zenodo.24522234};
+see also \href{https://karlesmarin.github.io/blueprints/bsr-m-four/completo/index.html}{the companion blueprint}, Section~1.
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean Mathematical Library},
+CPP (2020), 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \bibitem{OQ}
 C.~Ouyang and L.~Qi,
 \emph{Overtake and the recursive-line equality for second-order

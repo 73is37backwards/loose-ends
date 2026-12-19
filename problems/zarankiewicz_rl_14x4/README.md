@@ -13,13 +13,13 @@ An admissible configuration consists of disjoint singleton cells and disjoint pa
 1. An extremal dot skeleton has twenty dots. Thirty-eight selected edges would require a pairing of all thirty-six other cells.
 2. On a full board, activate pairs using the recursive rules. Each pair imposes linear constraints on a rational array and costs at most three dimensions. At fourteen rows this leaves at least two dimensions; choose a nonzero solution with sum zero.
 3. Groundedness forces the array to have rank one. An obstruction on two columns reduces its support to one horizontal pair on a double-dot row, whose two entries are equal. Their nonzero sum is a contradiction.
-4. The positive certificate checks a thirty-seven-edge configuration obtained by deletion from Chen and Chen’s published fifteen-row example.
+4. The positive certificate checks a thirty-seven-edge configuration obtained by deletion from the fifteen-row example in Figure 2 of Chen and Chen’s preprint.
 
 See the [paper](paper.pdf) ([LaTeX source](paper.tex)). The upper bound does not depend on combinatorial enumeration, a SAT certificate, or numerical bounds for smaller boards. The earlier enumerations are retained as independent implementations of a different proof route.
 
 ## Prior and independent work
 
-Chen and Chen gave the interval $[37,38]$ and already proved stabilization by 15. The subsequent works of [Lebedev](https://arxiv.org/html/2610.05442) and [Ouyang and Qi](https://arxiv.org/html/2610.22875) still leave the recursive-line value at $(14,4)$ undetermined. The [Marín–Qi–Ouyang blueprint](https://karlesmarin.github.io/blueprints/bsr-m-four/completo/index.html) also lists the interval; its main result concerns biquadratic SOS rank. A December 2026 search for the exact dimensions, the source arXiv identifier, problem number, and variants of the parameter name in scholarly and public indexes did not find an earlier resolution of this instance. This is not a claim of publication priority. Construction and computational development received assistance from OpenAI GPT-6.3 Astra.
+Chen and Chen gave the interval $[37,38]$ and already proved stabilization by 15. The subsequent works of [Lebedev](https://arxiv.org/html/2610.05442) and [Ouyang and Qi](https://arxiv.org/html/2610.22875) still leave the recursive-line value at $(14,4)$ undetermined. The [Marín–Qi–Ouyang blueprint](https://karlesmarin.github.io/blueprints/bsr-m-four/completo/index.html) also lists the interval; its main result concerns biquadratic SOS rank. A December 2026 search for the exact dimensions, the source arXiv identifier, problem number, and variants of the parameter name in scholarly and public indexes did not find an earlier resolution of this instance. This is not a claim of publication priority. OpenAI models assisted with exploring the problem, finding the rank obstruction, developing and checking the Lean formalization, and drafting the manuscript. The mathematical claims are stated separately from the exploratory computations.
 
 ## Lean
 
@@ -37,7 +37,7 @@ lake build problems.zarankiewicz_rl_14x4.lean.main
 | [arrow_rank.lean](lean/arrow_rank.lean), [arrow_terminal.lean](lean/arrow_terminal.lean) | Dimension bound and rank-one obstruction. |
 | [witness.lean](lean/witness.lean) | `lower37 : Attains 14 37`, checked by the kernel. |
 
-The five exported results are covered by the repository's axiom audit. The stabilization corollary additionally uses Chen and Chen’s published eventual formula; that formula is not assumed in the Lean exact-value theorem.
+The five exported results are covered by the repository's axiom audit. The stabilization corollary additionally uses the eventual formula in Chen and Chen’s preprint; that formula is not assumed in the Lean exact-value theorem.
 
 ## Scripts
 

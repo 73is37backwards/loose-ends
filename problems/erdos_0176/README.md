@@ -4,7 +4,9 @@ Source: [erdosproblems.com/176](https://www.erdosproblems.com/176), from Erdős 
 
 Let $N(k,\ell)$ be the least $N$ such that every $f\colon\{1,\dots,N\}\to\{-1,1\}$ has a $k$-term arithmetic progression $P$ with $|\sum_{n\in P}f(n)|\ge\ell$. The problem asks for good upper bounds. In particular, is $N(k,ck)\le C^k$, and what about $N(k,2)$ and $N(k,\sqrt k)$? Erdős and Graham wrote that "no decent bound" was known even for $N(k,2)$.
 
-**Status: proved on paper (📝), a partial result.** For fixed $0<c<1$ we have $N(k,c\sqrt k)=O_c(k^2)$. In particular, $p^2-p+2\le N(p,2)\le 2p^2+2p-4$ for odd primes $p$, so $N(p,2)$ grows quadratically. This comes from a short Gram-matrix argument (4 December 2026, [gram_carry_rank.md](gram_carry_rank.md)) and supersedes the bound $C_\delta k^{2+\delta}$ of the paper. The main question, whether $N(k,ck)\le C^k$, remains open. Nothing here has been formalised or checked by anyone else.
+**Status: proportional-discrepancy question resolved negatively by external work (📝, written proof).** On 12 December 2026 [the Davis collection published a proof by OpenAI Codex](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/) that for each fixed $0<c<1$ there is $b_c>0$ with $N(k,ck)>\lfloor\exp(b_c k^{3/2}/\sqrt{\log k})\rfloor$ for all sufficiently large $k$. Thus no fixed exponential base suffices. We checked the written paired-scales argument internally; it is not formalized in Lean and we make no priority claim.
+
+**Our contribution is separate and partial.** For fixed $0<c<1$, $N(k,c\sqrt k)=O_c(k^2)$. In particular, $p^2-p+2\le N(p,2)\le 2p^2+2p-4$ for odd primes $p$. The 4 December 2026 [Gram-matrix argument](gram_carry_rank.md) supersedes the older bounds in our paper. The external proof does not settle the small or square-root thresholds.
 
 ## Result
 
@@ -15,7 +17,7 @@ Let $N(k,\ell)$ be the least $N$ such that every $f\colon\{1,\dots,N\}\to\{-1,1\
 - **Paper** ([paper.pdf](paper.pdf), now superseded by the Gram bound):
   - Theorem 1: $N(k,\ell)\le 7k^{5/2}$ for $k\ge20$ and $\ell\le1+\sqrt{k/20}$;
   - Theorem 2: $N(k,\ell)\le C_\delta k^{2+\delta}$ in the same range.
-- **Linear threshold.** Partial steps towards "is $N(k,ck)\le C^k$?" are in Sections 2–5 of the note. They build on a preprint of OpenAI on van der Waerden numbers, and they do not settle the question:
+- **Linear threshold (historical).** Our earlier partial steps towards "is $N(k,ck)\le C^k$?" are in Sections 2–5 of the note. They build on a preprint of OpenAI on van der Waerden numbers, and were not a solution to the proportional question:
   - a balance result for progressions of low carry rank;
   - an obstruction to extending it;
   - an open sufficient condition for a negative answer.
@@ -62,6 +64,8 @@ The exponent $2$ cannot be improved in general, because $N(p,2)\ge p^2-p+2$. The
 All scripts need only Python 3; `fourier_lemmas.py` also needs NumPy. These are numerical sanity checks. The lemmas are proved in the paper.
 
 ## Prior and independent work
+
+- **Davis collection / OpenAI Codex (12 December 2026):** [overview](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/), [fixed-length proof](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/), and [bibliographic audit](https://github.com/1337isnot1337/solved-conjectures/issues/1498). The construction rules out every fixed proportional exponential bound; it does not determine the true growth or the bounds at the other thresholds.
 
 - A. Adenwalla (forum, March 2026): parity gives $N(k,2)=N(k,1)$ for even $k$.
 - **Z. Hunter** (forum, 1 April 2026) announced a simple argument giving $N(k,c\sqrt k)=O(k^3)$, with others, "to appear in a note". Steps 1–2 above are presumably that argument; we have not seen the note.
