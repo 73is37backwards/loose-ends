@@ -1,0 +1,204 @@
+Finite insertion certificate
+Old vertices are 0,...,18, and x is the adjoined vertex.
+Every premise mentioning only old vertices is read directly from the witness.
+P means a monochromatic consecutive path on a five-tuple is forbidden.
+T means equal endpoint triples of a quartet force both middle triples.
+Each step cites only old colours or earlier deductions in the same gap.
+
+Gap 0: insert x after 0 old vertices.
+  01. P [x 0 1 2 9]: (0,1,2)=red; (1,2,9)=red => (x,0,1)=blue
+  02. P [x 0 1 3 4]: (x,0,1)=blue; (0,1,3)=blue; (1,3,4)=blue => contradiction
+
+Gap 1: insert x after 1 old vertices.
+  01. P [x 1 2 3 4]: (1,2,3)=blue; (2,3,4)=blue => (x,1,2)=red
+  02. P [0 x 1 2 9]: (x,1,2)=red; (1,2,9)=red => (0,x,1)=blue
+  03. P [x 1 3 5 9]: (1,3,5)=red; (3,5,9)=red => (x,1,3)=blue
+  04. P [0 x 1 3 4]: (0,x,1)=blue; (x,1,3)=blue; (1,3,4)=blue => contradiction
+
+Gap 2: insert x after 2 old vertices.
+  01. P [x 2 3 5 9]: (2,3,5)=red; (3,5,9)=red => (x,2,3)=blue
+  02. P [1 x 2 3 4]: (x,2,3)=blue; (2,3,4)=blue => (1,x,2)=red
+  03. P [x 2 9 10 11]: (2,9,10)=blue; (9,10,11)=blue => (x,2,9)=red
+  04. P [0 1 x 2 9]: (1,x,2)=red; (x,2,9)=red => (0,1,x)=blue
+  05. P [x 3 5 12 13]: (3,5,12)=blue; (5,12,13)=blue => (x,3,5)=red
+  06. P [1 x 3 5 9]: (x,3,5)=red; (3,5,9)=red => (1,x,3)=blue
+  07. P [x 3 4 5 9]: (3,4,5)=red; (4,5,9)=red => (x,3,4)=blue
+  08. P [0 1 x 3 4]: (0,1,x)=blue; (1,x,3)=blue; (x,3,4)=blue => contradiction
+
+Gap 3: insert x after 3 old vertices.
+  01. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  02. P [2 x 9 10 11]: (x,9,10)=blue; (9,10,11)=blue => (2,x,9)=red
+  03. P [0 1 2 x 9]: (0,1,2)=red; (2,x,9)=red => (1,2,x)=blue
+  04. P [x 3 5 12 13]: (3,5,12)=blue; (5,12,13)=blue => (x,3,5)=red
+  05. P [2 x 3 5 9]: (x,3,5)=red; (3,5,9)=red => (2,x,3)=blue
+  06. P [x 3 4 5 9]: (3,4,5)=red; (4,5,9)=red => (x,3,4)=blue
+  07. P [1 2 x 3 4]: (1,2,x)=blue; (2,x,3)=blue; (x,3,4)=blue => contradiction
+
+Gap 4: insert x after 4 old vertices.
+  01. P [x 4 5 12 13]: (4,5,12)=blue; (5,12,13)=blue => (x,4,5)=red
+  02. P [3 x 4 5 9]: (x,4,5)=red; (4,5,9)=red => (3,x,4)=blue
+  03. P [0 1 3 x 4]: (0,1,3)=blue; (3,x,4)=blue => (1,3,x)=red
+  04. P [x 5 9 10 11]: (5,9,10)=blue; (9,10,11)=blue => (x,5,9)=red
+  05. P [1 3 x 5 9]: (1,3,x)=red; (x,5,9)=red => (3,x,5)=blue
+  06. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  07. P [2 x 9 10 11]: (x,9,10)=blue; (9,10,11)=blue => (2,x,9)=red
+  08. P [0 1 2 x 9]: (0,1,2)=red; (2,x,9)=red => (1,2,x)=blue
+  09. P [x 5 6 7 9]: (5,6,7)=red; (6,7,9)=red => (x,5,6)=blue
+  10. P [1 2 x 5 6]: (1,2,x)=blue; (x,5,6)=blue => (2,x,5)=red
+  11. P [2 x 5 12 15]: (2,x,5)=red; (5,12,15)=red => (x,5,12)=blue
+  12. P [3 x 5 12 13]: (3,x,5)=blue; (x,5,12)=blue; (5,12,13)=blue => contradiction
+
+Gap 5: insert x after 5 old vertices.
+  01. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  02. P [2 x 9 10 11]: (x,9,10)=blue; (9,10,11)=blue => (2,x,9)=red
+  03. P [0 1 2 x 9]: (0,1,2)=red; (2,x,9)=red => (1,2,x)=blue
+  04. P [x 5 6 7 9]: (5,6,7)=red; (6,7,9)=red => (x,5,6)=blue
+  05. P [1 2 x 5 6]: (1,2,x)=blue; (x,5,6)=blue => (2,x,5)=red
+  06. P [0 1 3 4 x]: (0,1,3)=blue; (1,3,4)=blue => (3,4,x)=red
+  07. P [x 5 9 10 11]: (5,9,10)=blue; (9,10,11)=blue => (x,5,9)=red
+  08. P [3 4 x 5 9]: (3,4,x)=red; (x,5,9)=red => (4,x,5)=blue
+  09. P [4 x 5 12 13]: (4,x,5)=blue; (5,12,13)=blue => (x,5,12)=red
+  10. P [2 x 5 12 15]: (2,x,5)=red; (x,5,12)=red; (5,12,15)=red => contradiction
+
+Gap 6: insert x after 6 old vertices.
+  01. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  02. P [5 x 9 10 11]: (x,9,10)=blue; (9,10,11)=blue => (5,x,9)=red
+  03. P [0 3 5 x 9]: (0,3,5)=red; (5,x,9)=red => (3,5,x)=blue
+  04. P [0 1 3 4 x]: (0,1,3)=blue; (1,3,4)=blue => (3,4,x)=red
+  05. P [x 6 9 10 11]: (6,9,10)=blue; (9,10,11)=blue => (x,6,9)=red
+  06. P [3 4 x 6 9]: (3,4,x)=red; (x,6,9)=red => (4,x,6)=blue
+  07. P [4 x 6 7 8]: (4,x,6)=blue; (6,7,8)=blue => (x,6,7)=red
+  08. P [5 x 6 7 9]: (x,6,7)=red; (6,7,9)=red => (5,x,6)=blue
+  09. P [0 1 5 x 6]: (0,1,5)=blue; (5,x,6)=blue => (1,5,x)=red
+  10. P [4 x 6 12 13]: (4,x,6)=blue; (6,12,13)=blue => (x,6,12)=red
+  11. T [x 6 12 15]: (x,6,12)=red; (6,12,15)=red => (x,12,15)=red
+  12. P [1 5 x 12 15]: (1,5,x)=red; (x,12,15)=red => (5,x,12)=blue
+  13. P [x 12 13 14 15]: (12,13,14)=red; (13,14,15)=red => (x,12,13)=blue
+  14. P [3 5 x 12 13]: (3,5,x)=blue; (5,x,12)=blue; (x,12,13)=blue => contradiction
+
+Gap 7: insert x after 7 old vertices.
+  01. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  02. P [6 x 9 10 11]: (x,9,10)=blue; (9,10,11)=blue => (6,x,9)=red
+  03. P [0 4 6 x 9]: (0,4,6)=red; (6,x,9)=red => (4,6,x)=blue
+  04. P [0 1 3 6 x]: (0,1,3)=blue; (1,3,6)=blue => (3,6,x)=red
+  05. P [x 7 9 10 11]: (7,9,10)=blue; (9,10,11)=blue => (x,7,9)=red
+  06. P [3 6 x 7 9]: (3,6,x)=red; (x,7,9)=red => (6,x,7)=blue
+  07. P [4 6 x 7 8]: (4,6,x)=blue; (6,x,7)=blue => (x,7,8)=red
+  08. P [5 x 7 8 9]: (x,7,8)=red; (7,8,9)=red => (5,x,7)=blue
+  09. P [0 1 5 x 7]: (0,1,5)=blue; (5,x,7)=blue => (1,5,x)=red
+  10. P [0 1 5 6 x]: (0,1,5)=blue; (1,5,6)=blue => (5,6,x)=red
+  11. T [4 6 x 11]: (4,6,x)=blue; (4,6,11)=red => (6,x,11)=red
+  12. T [5 6 x 11]: (5,6,x)=red; (6,x,11)=red => (5,x,11)=red
+  13. T [1 5 x 11]: (1,5,x)=red; (1,5,11)=blue; (5,x,11)=red => contradiction
+
+Gap 8: insert x after 8 old vertices.
+  01. P [0 1 3 7 x]: (0,1,3)=blue; (1,3,7)=blue => (3,7,x)=red
+  02. P [x 8 9 10 11]: (8,9,10)=blue; (9,10,11)=blue => (x,8,9)=red
+  03. P [3 7 x 8 9]: (3,7,x)=red; (x,8,9)=red => (7,x,8)=blue
+  04. P [4 6 7 x 8]: (4,6,7)=blue; (7,x,8)=blue => (6,7,x)=red
+  05. P [5 6 7 x 9]: (5,6,7)=red; (6,7,x)=red => (7,x,9)=blue
+  06. P [x 9 10 12 15]: (9,10,12)=red; (10,12,15)=red => (x,9,10)=blue
+  07. P [7 x 9 10 11]: (7,x,9)=blue; (x,9,10)=blue; (9,10,11)=blue => contradiction
+
+Gap 9: insert x after 9 old vertices.
+  01. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  02. P [2 6 8 x 9]: (2,6,8)=red; (6,8,x)=red => (8,x,9)=blue
+  03. P [8 x 9 10 11]: (8,x,9)=blue; (9,10,11)=blue => (x,9,10)=red
+  04. P [x 9 10 12 15]: (x,9,10)=red; (9,10,12)=red; (10,12,15)=red => contradiction
+
+Gap 10: insert x after 10 old vertices.
+  01. P [0 1 2 9 x]: (0,1,2)=red; (1,2,9)=red => (2,9,x)=blue
+  02. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  03. P [2 6 8 x 10]: (2,6,8)=red; (6,8,x)=red => (8,x,10)=blue
+  04. P [8 x 10 12 13]: (8,x,10)=blue; (10,12,13)=blue => (x,10,12)=red
+  05. P [9 x 10 12 15]: (x,10,12)=red; (10,12,15)=red => (9,x,10)=blue
+  06. P [x 10 11 12 15]: (10,11,12)=red; (11,12,15)=red => (x,10,11)=blue
+  07. P [2 9 x 10 11]: (2,9,x)=blue; (9,x,10)=blue; (x,10,11)=blue => contradiction
+
+Gap 11: insert x after 11 old vertices.
+  01. P [0 3 5 10 x]: (0,3,5)=red; (3,5,10)=red => (5,10,x)=blue
+  02. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  03. P [2 6 8 x 11]: (2,6,8)=red; (6,8,x)=red => (8,x,11)=blue
+  04. P [8 x 11 12 13]: (8,x,11)=blue; (11,12,13)=blue => (x,11,12)=red
+  05. P [10 x 11 12 15]: (x,11,12)=red; (11,12,15)=red => (10,x,11)=blue
+  06. P [0 1 10 x 11]: (0,1,10)=blue; (10,x,11)=blue => (1,10,x)=red
+  07. P [2 6 8 x 12]: (2,6,8)=red; (6,8,x)=red => (8,x,12)=blue
+  08. P [8 x 12 15 16]: (8,x,12)=blue; (12,15,16)=blue => (x,12,15)=red
+  09. P [1 10 x 12 15]: (1,10,x)=red; (x,12,15)=red => (10,x,12)=blue
+  10. P [x 12 13 14 15]: (12,13,14)=red; (13,14,15)=red => (x,12,13)=blue
+  11. P [5 10 x 12 13]: (5,10,x)=blue; (10,x,12)=blue; (x,12,13)=blue => contradiction
+
+Gap 12: insert x after 12 old vertices.
+  01. P [0 4 6 11 x]: (0,4,6)=red; (4,6,11)=red => (6,11,x)=blue
+  02. P [0 1 10 11 x]: (0,1,10)=blue; (1,10,11)=blue => (10,11,x)=red
+  03. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  04. P [2 6 8 x 12]: (2,6,8)=red; (6,8,x)=red => (8,x,12)=blue
+  05. P [8 x 12 15 16]: (8,x,12)=blue; (12,15,16)=blue => (x,12,15)=red
+  06. P [10 11 x 12 15]: (10,11,x)=red; (x,12,15)=red => (11,x,12)=blue
+  07. P [x 12 13 14 15]: (12,13,14)=red; (13,14,15)=red => (x,12,13)=blue
+  08. P [6 11 x 12 13]: (6,11,x)=blue; (11,x,12)=blue; (x,12,13)=blue => contradiction
+
+Gap 13: insert x after 13 old vertices.
+  01. P [0 4 7 12 x]: (0,4,7)=red; (4,7,12)=red => (7,12,x)=blue
+  02. P [x 15 16 17 18]: (15,16,17)=red; (16,17,18)=red => (x,15,16)=blue
+  03. P [7 12 x 15 16]: (7,12,x)=blue; (x,15,16)=blue => (12,x,15)=red
+  04. P [9 10 12 x 15]: (9,10,12)=red; (12,x,15)=red => (10,12,x)=blue
+  05. T [3 10 12 x]: (3,10,12)=blue; (10,12,x)=blue => (3,12,x)=blue
+  06. P [0 4 6 11 x]: (0,4,6)=red; (4,6,11)=red => (6,11,x)=blue
+  07. P [0 1 10 11 x]: (0,1,10)=blue; (1,10,11)=blue => (10,11,x)=red
+  08. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  09. P [2 6 8 x 13]: (2,6,8)=red; (6,8,x)=red => (8,x,13)=blue
+  10. P [8 x 13 15 16]: (8,x,13)=blue; (13,15,16)=blue => (x,13,15)=red
+  11. P [10 11 x 13 15]: (10,11,x)=red; (x,13,15)=red => (11,x,13)=blue
+  12. P [6 11 x 13 14]: (6,11,x)=blue; (11,x,13)=blue => (x,13,14)=red
+  13. P [12 x 13 14 15]: (x,13,14)=red; (13,14,15)=red => (12,x,13)=blue
+  14. P [0 3 12 x 13]: (0,3,12)=blue; (3,12,x)=blue; (12,x,13)=blue => contradiction
+
+Gap 14: insert x after 14 old vertices.
+  01. P [0 4 7 13 x]: (0,4,7)=red; (4,7,13)=red => (7,13,x)=blue
+  02. P [0 1 10 13 x]: (0,1,10)=blue; (1,10,13)=blue => (10,13,x)=red
+  03. P [0 1 6 8 x]: (0,1,6)=blue; (1,6,8)=blue => (6,8,x)=red
+  04. P [2 6 8 x 14]: (2,6,8)=red; (6,8,x)=red => (8,x,14)=blue
+  05. P [8 x 14 15 16]: (8,x,14)=blue; (14,15,16)=blue => (x,14,15)=red
+  06. P [10 13 x 14 15]: (10,13,x)=red; (x,14,15)=red => (13,x,14)=blue
+  07. P [0 3 13 x 14]: (0,3,13)=blue; (13,x,14)=blue => (3,13,x)=red
+  08. P [1 3 13 x 15]: (1,3,13)=red; (3,13,x)=red => (13,x,15)=blue
+  09. P [x 15 16 17 18]: (15,16,17)=red; (16,17,18)=red => (x,15,16)=blue
+  10. P [7 13 x 15 16]: (7,13,x)=blue; (13,x,15)=blue; (x,15,16)=blue => contradiction
+
+Gap 15: insert x after 15 old vertices.
+  01. P [1 3 8 14 x]: (1,3,8)=red; (3,8,14)=red => (8,14,x)=blue
+  02. P [0 1 4 14 x]: (0,1,4)=blue; (1,4,14)=blue => (4,14,x)=red
+  03. P [2 4 14 x 15]: (2,4,14)=red; (4,14,x)=red => (14,x,15)=blue
+  04. P [8 14 x 15 16]: (8,14,x)=blue; (14,x,15)=blue => (x,15,16)=red
+  05. P [x 15 16 17 18]: (x,15,16)=red; (15,16,17)=red; (16,17,18)=red => contradiction
+
+Gap 16: insert x after 16 old vertices.
+  01. P [0 4 12 15 x]: (0,4,12)=red; (4,12,15)=red => (12,15,x)=blue
+  02. P [7 12 15 x 16]: (7,12,15)=blue; (12,15,x)=blue => (15,x,16)=red
+  03. P [1 3 8 14 x]: (1,3,8)=red; (3,8,14)=red => (8,14,x)=blue
+  04. P [0 1 4 14 x]: (0,1,4)=blue; (1,4,14)=blue => (4,14,x)=red
+  05. P [2 4 14 x 16]: (2,4,14)=red; (4,14,x)=red => (14,x,16)=blue
+  06. P [8 14 x 16 17]: (8,14,x)=blue; (14,x,16)=blue => (x,16,17)=red
+  07. P [15 x 16 17 18]: (15,x,16)=red; (x,16,17)=red; (16,17,18)=red => contradiction
+
+Gap 17: insert x after 17 old vertices.
+  01. P [0 1 12 16 x]: (0,1,12)=blue; (1,12,16)=blue => (12,16,x)=red
+  02. P [0 6 13 16 x]: (0,6,13)=red; (6,13,16)=red => (13,16,x)=blue
+  03. P [4 13 16 x 17]: (4,13,16)=blue; (13,16,x)=blue => (16,x,17)=red
+  04. P [1 3 8 14 x]: (1,3,8)=red; (3,8,14)=red => (8,14,x)=blue
+  05. P [0 1 4 14 x]: (0,1,4)=blue; (1,4,14)=blue => (4,14,x)=red
+  06. P [2 4 14 x 17]: (2,4,14)=red; (4,14,x)=red => (14,x,17)=blue
+  07. P [8 14 x 17 18]: (8,14,x)=blue; (14,x,17)=blue => (x,17,18)=red
+  08. P [12 16 x 17 18]: (12,16,x)=red; (16,x,17)=red; (x,17,18)=red => contradiction
+
+Gap 18: insert x after 18 old vertices.
+  01. P [0 6 13 17 x]: (0,6,13)=red; (6,13,17)=red => (13,17,x)=blue
+  02. P [0 3 12 17 x]: (0,3,12)=blue; (3,12,17)=blue => (12,17,x)=red
+  03. P [1 12 17 x 18]: (1,12,17)=red; (12,17,x)=red => (17,x,18)=blue
+  04. P [4 13 17 x 18]: (4,13,17)=blue; (13,17,x)=blue; (17,x,18)=blue => contradiction
+
+Gap 19: insert x after 19 old vertices.
+  01. P [0 3 12 18 x]: (0,3,12)=blue; (3,12,18)=blue => (12,18,x)=red
+  02. P [1 5 12 18 x]: (1,5,12)=red; (5,12,18)=red; (12,18,x)=red => contradiction
+

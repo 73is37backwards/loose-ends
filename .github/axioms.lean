@@ -16,6 +16,7 @@ import problems.txgraffiti_0003.lean.main
 import problems.rivera_kth_roots.lean.main
 import problems.oneill_spiro_s3.lean.main
 import problems.edge_ordered_diamond_d0.lean.main
+import problems.ddzs_transitive_saturation.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -143,3 +144,5 @@ import problems.edge_ordered_diamond_d0.lean.main
 
 #print axioms EdgeOrderedDiamond.factorial_bounds
 #print axioms EdgeOrderedDiamond.ordered_diamond_asymptotic
+
+#print axioms TransitiveSaturation.maximalFamily
