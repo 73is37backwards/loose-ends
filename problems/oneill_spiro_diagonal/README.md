@@ -1,6 +1,6 @@
 # O’Neill–Spiro Question 1: opposite density gaps for two shared-chord patterns
 
-[Jason O’Neill and Sam Spiro, *Saturation problems in convex geometric hypergraphs*](https://doi.org/10.1016/j.ejc.2023.103702), European Journal of Combinatorics 110 (2023), 103702. [Question 1 in §4](https://arxiv.org/html/2109.09931#S4); the patterns appear in Figure 1. The first arXiv version is dated 22 September 2021.
+[Jason O’Neill and Sam Spiro, *Saturation problems in convex geometric hypergraphs*](https://doi.org/10.1016/j.ejc.2023.103702), European Journal of Combinatorics 110 (2023), 103702. [Question 1 in §4](https://arxiv.org/html/2109.09931#S4); the patterns appear in Figure 1. The first arXiv version is dated 21 September 2021.
 
 **Status:** Both branches answered negatively and checked in Lean 4.
 
