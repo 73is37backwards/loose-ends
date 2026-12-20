@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=27mm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\widehat{\mathcal V}}
+\newcommand{\sat}{\operatorname{sat}^{*}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\nc}{\mathrel{\|}}
+\title[Exact saturation for a fork and an isolated point]{The exact induced saturation number\\ of a fork and an isolated point}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\V$ consist of a point below two incomparable points, together with a fourth point incomparable to all three. We prove that the smallest maximal induced-$\V$-free family in the Boolean lattice on $n$ elements has exactly $n+2$ members for every $n\ge2$. Ivan and Jaffe had established linear growth and given a family of this size. The difficulty in matching their construction is that two natural counts can use the same set. We choose representatives along a chain so that each overlap uses up a different step of the chain. The upper endpoint of that step has not yet been counted and pays for the overlap.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Write $[n]=\{1,\ldots,n\}$ and order its subsets by inclusion. Two sets are \emph{incomparable}, written $A\nc B$, when neither contains the other. Four distinct sets form an \emph{induced} copy of $\V$ if they can be named $b,p,q,z$ so that
+\[
+ b\subsetneq p,\quad b\subsetneq q,\quad p\nc q,\qquad
+ z\nc b,\quad z\nc p,\quad z\nc q .
+\]
+These last three conditions are essential: the fourth point is isolated in the order on the four selected sets, not necessarily in the whole family.
+
+A family $\F\subseteq 2^{[n]}$ is \emph{saturated} for $\V$ if it contains no such copy but adding any one missing subset creates one. The least size of a saturated family is $\sat(n,\V)$. Ferrara et al.~\cite{ferrara} introduced this induced saturation parameter. For the present poset Ivan and Jaffe~\cite[Theorem~9]{ij} proved that $n/2+2\le\sat(n,\V)\le n+2$ and asked in their concluding remarks whether overlaps between two counts could be overcome to give equality. We prove that the upper bound is exact.
+
+\begin{theorem}\label{main}
+For every $n\ge2$, $\sat(n,\V)=n+2$.
+\end{theorem}
+
+The upper bound is their construction: take $\emptyset$, $[n]$, and all $n$ sets $[n]\setminus\{i\}$. The latter, called \emph{coatoms}, are pairwise incomparable. Neither endpoint can occur in an induced copy, since it is comparable to all its members. Thus the family contains no copy. For a missing $X$, choose distinct $i,j\notin X$ and $k\in X$. The two coatoms omitting $i,j$ are above $X$, while the coatom omitting $k$ is incomparable to $X$ and to both of them. Indeed, it omits $k\in X$ and contains $i\notin X$.
+
+For the converse, we first reduce to families that have no internal cut. We then construct a chain with one representative for each coordinate outside its lowest member. The issue is that some of those representatives can also represent coordinates \emph{inside} that member. Section~\ref{count} accounts for these possible overlaps.
+
+\section{Separators and antichains}
+
+Both endpoints belong to every saturated family, since adding a missing endpoint could not create a copy. A \emph{separator} is a set $S$ with $\emptyset\subsetneq S\subsetneq[n]$ comparable to every member of $\F$. It too belongs to $\F$, for the same reason. Call $\F$ \emph{inseparable} if it has no separator. An \emph{antichain} is a collection of pairwise incomparable sets.
+
+At a separator, the two families below and above $S$ are saturated in their respective Boolean intervals. Indeed, after adding any missing set in either interval, a new copy must stay within that interval: elements on opposite sides are comparable to one another, whereas the incomparability graph of $\V$ is connected through its isolated point. The two intervals have dimensions $|S|$ and $n-|S|$ and their restricted families share only $S$. This is the separator reduction of~\cite[\S2]{ij}.
+
+Consequently it suffices to prove the lower bound for inseparable families. To see the small cases in this induction, a dimension-one interval needs both its endpoints. In dimension two the full square is free (it has no three-element antichain), so it is the only saturated family and has size four. For $n\ge3$, splitting into two intervals of dimension at least two gives at least $|S|+2+(n-|S|)+2-1=n+3$ members. If one side has dimension one, its two members and the other side's $(n-1)+2$ give at least $n+2$ after subtracting the shared separator.
+
+\begin{lemma}[Ivan--Jaffe, {\cite[Lemma~5]{ij}}]\label{three}
+In an inseparable saturated family no nonempty member lies below two members of a three-element antichain.
+\end{lemma}
+\begin{proof}
+Suppose $A,B,C$ form an antichain. A family member below two of them is below all three: if it were incomparable to the third, these four sets would form $\V$; it cannot contain the third either. Suppose there is a nonempty common lower member. Let $S$ be the union of all members below all three. Then $\emptyset\subsetneq S\subsetneq[n]$. If $X\in\F$ were incomparable to $S$, some common lower member $T$ would not be a subset of $X$. Since $X\not\subseteq S$, also $X\not\subseteq T$. Now $X$ cannot be above any of $A,B,C$, since then it would contain $T$. It cannot be below two, since then it would be below all three and hence contained in $S$. So $X$ is incomparable to at least two of $A,B,C$, and these two sets, $T$ and $X$ form $\V$. This contradiction makes $S$ a separator.
+\end{proof}
+
+\section{Representatives along a chain}
+
+In what follows assume $\F$ is inseparable. Write $B\prec D$ if $B,D\in\F$, $B\subsetneq D$, and there is no member strictly between them. An \emph{atom} is a minimal nonempty member of $\F$. A step $B\prec D$ is \emph{good} if for every $t\in D\setminus B$ some $W_t\in\F$ satisfies $W_t\setminus B=\{t\}$. In particular $W_t\subseteq B\cup\{t\}\subseteq D$.
+
+\begin{lemma}\label{child}
+If $D\in\F$ is nonempty and not an atom, then $D$ covers a nonempty $B$ such that $B\prec D$ is good.
+\end{lemma}
+\begin{proof}
+Let $\mathcal U_D$ consist of the members $T\nc D$ for which $T\cap D$ contains a nonempty family member. This is a chain: if two of its members $T,T'$ were incomparable, a nonempty lower member of $T,D$ would violate Lemma~\ref{three} for $T,T',D$. Among the nonempty $B\prec D$, choose one minimizing the number of sets in $\mathcal U_D$ containing $B$.
+
+Suppose $t\in D\setminus B$ has no witness. Then $X=B\cup\{t\}$ lies strictly between $B$ and $D$ and is absent. Any family member contained in $X$ must be contained in $B$. We distinguish the three possible roles of $X$ in a copy created by its insertion.
+
+\smallskip\noindent\emph{Bottom.}
+The two tops above $X$ and the isolated vertex form a three-element antichain with $B$ below both tops, contrary to Lemma~\ref{three}.
+
+\smallskip\noindent\emph{Isolated vertex.}
+Write $R\subsetneq P,Q$ for the other three sets. $B$ must lie below $P$ or $Q$; otherwise $B$ is incomparable to each of $R,P,Q$ and can replace $X$. A top above $B$ is incomparable to $D$: it cannot contain $D$ because it is incomparable to $X$, and it cannot lie strictly between $B$ and $D$. Hence $B$ cannot be below both tops, by Lemma~\ref{three} for $P,Q,D$. Suppose $B\subsetneq P$ only. Then $Q\nc B$, and if $Q\nc D$ as well, the four sets $B,P,D,Q$ form $\V$. Thus $Q\subsetneq D$.
+
+\smallskip\noindent\emph{Top.}
+Write $R\subsetneq X,T$ and let $Z$ be the isolated vertex. Since $R$ is a family member contained in $X$, we have $R\subseteq B$. Also $Z\nc B$: containment in $B$ would place $Z$ in $X$, and containing $B$ would place $Z$ above $R$. If $T\nc B$, then $R\subsetneq B$ and $B$ can replace $X$ in the copy. Thus $B\subsetneq T$, since $T$ is incomparable to $X$. As in the preceding case $T\nc D$. Hence $Z\subsetneq D$: otherwise $Z\nc D$, and $B,T,D,Z$ form $\V$.
+
+In the second case take $(U,K)=(P,Q)$, and in the third take $(U,K)=(T,Z)$. In both cases $B\subset U\in\mathcal U_D$, while $K\subsetneq D$ and $K\not\subseteq U$. Choose $B'\prec D$ containing $K$. It is nonempty and not contained in $U$. Every member of $\mathcal U_D$ containing $B'$ must lie strictly above $U$, since $\mathcal U_D$ is a chain. Hence strictly fewer members contain $B'$ than contain $B$, contrary to the choice of $B$.
+\end{proof}
+
+Starting at $[n]$ and repeatedly applying Lemma~\ref{child}, we obtain a chain of good steps
+\[
+ M=C_0\prec C_1\prec\cdots\prec C_\ell=[n]
+\]
+with $M$ an atom. This gives a direct form of the chain obtained in the proof of~\cite[Proposition~4, Lemmas~7--8]{ij}.
+
+\begin{lemma}\label{rep}
+If $B\prec D$ is a step of this chain with $|D\setminus B|\ge2$, a witness for each $t\in D\setminus B$ can be chosen to be an atom.
+\end{lemma}
+\begin{proof}
+Choose distinct $t,u\in D\setminus B$ and any witnesses $W_t,W_u$. These two sets are incomparable, since each contains its own new coordinate but not the other one. Neither contains $B$, since $B\cup\{t\}$ and $B\cup\{u\}$ lie strictly between $B$ and $D$. Thus $B,W_t,W_u$ form an antichain. Any nonempty family member inside $W_t$ must contain $t$: otherwise it lies in both $B$ and $W_t$, contradicting Lemma~\ref{three}. A minimal nonempty family member inside $W_t$ therefore still has difference $\{t\}$ from $B$.
+\end{proof}
+
+We will also need representatives obtained by \emph{removing} a coordinate. This is the ingredient of~\cite[Lemma~2]{ij}; we include the singleton endpoint explicitly.
+\begin{lemma}\label{erase}
+If $S$ is an atom and $b\in S$, there is a nonempty $Q_b\in\F$ which contains $S\setminus\{b\}$ but not $b$.
+\end{lemma}
+\begin{proof}
+If $S=\{b\}$, it is a proper subset of $[n]$ since $n\ge2$. It cannot be a separator, so some nonempty member omits $b$.
+
+Otherwise $X=S\setminus\{b\}$ is nonempty and absent. In any new copy, $X$ cannot be a top, since its fork bottom would be a nonempty proper subset of $S$. It cannot be the isolated vertex either: any member incomparable to $X$ is incomparable to $S$ (it can neither contain $S$ nor be a nonempty proper subset of $S$). Thus $S$ would already serve as the isolated vertex. So $X$ is the bottom. Its two incomparable tops cannot both contain $S$, since again the isolated vertex is incomparable to $S$ by the same minimality argument, and $S$ would already be a bottom for these two tops. A top not containing $S$ has the required property.
+\end{proof}
+
+\section{Counting without double use}\label{count}
+
+Put $s=|M|$. Assign each of the $n-s$ coordinates $t$ outside $M$ one witness $W_t$ at the step where $t$ enters the chain. At a step of size one choose the upper endpoint itself. At a step of size at least two choose an atom by Lemma~\ref{rep}. The witnesses are distinct: witnesses from different steps are distinguished by a coordinate that has not yet entered the earlier step, and at a single step they contain different new coordinates.
+
+Call a step of size at least two a \emph{jump}, and let $j$ be the number of jumps. None of their upper endpoints is assigned. At its own jump an endpoint contains at least two new coordinates; at an earlier step it is not yet contained in the chain member then reached, and a later witness contains a coordinate outside it. Thus the assigned witnesses, the $j$ jump endpoints, and $\emptyset,M$ give
+\[
+                       n-s+j+2
+\]
+different members of $\F$. We need only account for the $s$ coordinates of $M$ without losing more than $j$ of them to overlaps.
+
+Start at the atom $S=M$ and mark all coordinates of $M$, writing $P=M$ for this set of marks. Maintain $P\subseteq S\cap M$. For each $b\in P$ take the nonempty witness $Q_b$ of Lemma~\ref{erase}. These witnesses are pairwise distinct: on $S$, $Q_b$ misses exactly $b$. Each omits a coordinate of $M$, so it is neither $M$ nor any jump endpoint.
+
+If none of these $Q_b$ is assigned, stop. Otherwise choose a collision $Q_b=W_t$. Its step must be a jump, since every upper endpoint contains $M$. Hence $W_t$ is an atom. Move to $S=W_t$ and erase $b$ from $P$. The other marks belong to the new atom, since the old $S$ loses only $b$ when intersected with $Q_b$.
+
+At every move after the first, the witness $Q_b$ contains the coordinate of the preceding move. Indeed, that coordinate belongs to the current $S$ and lies outside $M$, so it is not the mark just erased. No witness assigned to an earlier step contains that coordinate. The only assigned witness at the same step containing it is the current $S$, which is not $Q_b$ because $b\in S\setminus Q_b$. Thus successive moves reach \emph{strictly later jumps}. There can be no more than $j$ moves.
+
+At termination, after $r\le j$ moves, the remaining $s-r$ witnesses are new: they were not assigned, and are not among the other members previously counted. This includes the case $P=\emptyset$. The total is at least
+\[
+                (n-s)+j+2+(s-r)=n+2+(j-r)\ge n+2.
+\]
+This proves the inseparable case and hence Theorem~\ref{main}.
+
+\paragraph{Formal verification.}
+The Lean~4 theorem \lean{VHat.fork\_isolate\_exact} establishes the upper and lower bounds: $n+2$ is the least cardinality of a saturated family of subsets of an $n$-element set for every $n\ge2$. The theorem \lean{VHat.exact\_interval} extends the result to every Boolean interval $[L,H]$ of dimension $|H\setminus L|\ge 2$: deleting the coordinates in $L$ identifies this interval with the Boolean lattice on $H\setminus L$. The finite order lemmas used above are proved in the development, without numerical search.
+
+\begin{thebibliography}{9}
+\bibitem{ferrara}
+M.~Ferrara, B.~Kay, L.~Kramer, R.~R.~Martin, B.~Reiniger, H.~C.~Smith and E.~Sullivan,
+\emph{The saturation number of induced subposets of the Boolean lattice},
+Discrete Math. \textbf{340} (2017), 2479--2487.
+\href{https://doi.org/10.1016/j.disc.2017.06.010}{doi:10.1016/j.disc.2017.06.010}.
+\bibitem{ij}
+M.-R.~Ivan and S.~Jaffe, \emph{The bounded-linear dichotomy holds for all 4 point posets},
+\href{https://arxiv.org/abs/2610.06527v1}{arXiv:2610.06527v1} (2026).
+\end{thebibliography}
+\end{document}
