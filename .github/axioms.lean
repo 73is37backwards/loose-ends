@@ -21,6 +21,7 @@ import problems.edge_ordered_diamond_family.lean.main
 import problems.oneill_spiro_matching.lean.main
 import problems.ivan_jaffe_fork_isolate.lean.main
 import problems.oneill_spiro_diagonal.lean.main
+import problems.boskovic_keszegh_oriented_saturation.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -164,3 +165,7 @@ import problems.oneill_spiro_diagonal.lean.main
 #print axioms ConvexDiagonal.oneill_spiro_D2_arbitrarily_large
 #print axioms ConvexDiagonal.oneill_spiro_D2_not_asymptotic
 #print axioms ConvexDiagonal.oneill_spiro_question_1
+
+#print axioms OriSat.seed_principle
+#print axioms OriSat.universal
+#print axioms OriSat.uniform_deficit
