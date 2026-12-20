@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Saturation of the six central-minimum ordered diamonds}}
+\setlength{\emergencystretch}{2em}
+\addtolength{\textheight}{41pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sat}{sat}
+\DeclareMathOperator{\ssat}{ssat}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\title{Saturation of the six central-minimum ordered diamonds}
+\author{}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We study the six edge orderings of the diamond in which the central edge is
+smallest. When missing edges are inserted first, three patterns have saturation
+and semisaturation number \(2n-3\) for \(n\geq2\), and stay linear when
+every insertion position is required. The three remaining patterns have
+leading term \(n\log n/\log\log n\) in both conventions. The lower bound counts compatible permutations of common neighbors.
+The upper bound uses a matrix with \(k!\) columns.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+An edge-ordered graph is a finite simple graph with a total order on its edges.
+A copy is an order-preserving subgraph, not necessarily an induced subgraph.
+Given a missing edge of a host, one can insert it at any cut in the edge order.
+Minimum-position semisaturation requires every such edge, inserted first, to belong to a
+new copy of the pattern. Every-position semisaturation imposes this at every cut.
+Saturation adds the requirement that the original host contain no copy.
+Write \(\sat_m,\ssat_m,\sat_e,\ssat_e\) for the corresponding minimum edge counts.
+
+The diamond has vertices \(a,b,v,w\) and every edge except \(vw\).
+Its center is \(ab\), the common edge of its two triangles. We use the notation of
+Bo\v{s}kovi\'c and Keszegh \cite[Fig.~1]{BK}.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Pattern & Edge order & Relative orders at \(a\) and \(b\)\\
+\midrule
+\(D_0\) & \(ab<av<aw<bw<bv\) & opposite\\
+\(D_1\) & \(ab<av<bw<aw<bv\) & opposite\\
+\(D_2\) & \(ab<av<bw<bv<aw\) & opposite\\
+\(D_3\) & \(ab<av<aw<bv<bw\) & the same\\
+\(D_4\) & \(ab<av<bv<aw<bw\) & the same\\
+\(D_5\) & \(ab<av<bv<bw<aw\) & the same\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bo\v{s}kovi\'c and Keszegh prove a lower bound of
+\(\Omega(n\sqrt{\log n})\) for \(D_0,D_1,D_2\). They give an
+\(O(n\log n/\log\log n)\) upper bound for \(D_0\) in both insertion
+conventions, leaving its exact order open, and linear minimum-position
+bounds for \(D_3,D_4,D_5\)
+\cite[Cor.~19, Thms.~23 and~54, and Claim~26]{BK}.
+An earlier formalized proof \cite{D0note} established the opposite-order
+lower bound and the sharp asymptotic for \(D_0\).
+Here the upper construction also covers \(D_1,D_2\), and the lower bound
+for the three remaining patterns matches their known minimum-position
+constructions. A separate construction proves their every-position counts
+are linear.
+
+\begin{theorem}
+Let \(k\) be the least nonnegative integer for which \(k!\geq n\).
+For \(i=0,1,2\), if \(k\geq16\), each of the four functions at \(D_i\) lies
+between \(n(k-12)\) and \(n(k+2)\). In particular all four are asymptotic to
+\(n\log n/\log\log n\).
+For \(i=3,4,5\) and every \(n\geq2\),
+\[
+\ssat_m(n,D_i)=\sat_m(n,D_i)=2n-3.
+\]
+For \(i=3,4,5\) and \(n\geq4\), the every-position counts satisfy
+\[
+ 2n-3\leq \ssat_e(n,D_i)\leq\sat_e(n,D_i)
+ \leq 4n+\left\lfloor\frac{n-4}{2}\right\rfloor.
+\]
+\end{theorem}
+\noindent Lean: \lean{OrderedDiamondFamily.figure1_classification}.
+
+\section{The opposite-order lower bound}
+
+Suppose a host \(J\) on \(n\) vertices has \(m\) edges and minimum-position
+semisaturates one of \(D_0,D_1,D_2\). If \(uv\) is missing, its insertion
+first must be the central edge of its new copy. Hence \(u,v\) have two
+common neighbors whose incident-edge labels occur in opposite orders
+at \(u\) and \(v\). The proof below applies to any host with this property.
+
+Assume \(m<nk\), since otherwise the lower bound is automatic. Put
+\(H=\{v:d_J(v)>k^2\}\) and \(U=V(J)\setminus H\). The degree sum gives
+\(k|H|\leq2n\).
+Make an auxiliary graph \(B\) on \(U\): two vertices are adjacent in \(B\)
+if they are adjacent in \(J\) or have a common neighbor in \(U\). Thus
+\[
+ e(B)\leq m+\sum_{v\in U}\binom{d_J(v)}2\leq mk^2.
+\]
+Let \(R\) consist of vertices of \(B\) whose degree in \(B\) exceeds \(k^4\).
+The degree sum in \(B\) gives \(k|R|\leq2n\).
+
+Order \(H\) uniformly at random. Call a vertex \(u\in U\setminus R\)
+compatible if this order agrees with its incident-edge order on \(N_J(u)\cap H\).
+If \(d=|N_J(u)\cap H|\), its compatibility probability is \(1/d!\), because all
+orders of these \(d\) vertices are equally frequent. Two vertices nonadjacent in \(B\)
+cannot be compatible together: their opposite-order witness has both common neighbors
+in \(H\). Thus compatible vertices form a clique of \(B\), with at most \(k^4+1\)
+members among \(U\setminus R\).
+
+Let \(X=\{u\in U\setminus R:|N_J(u)\cap H|\leq k-8\}\).
+Counting the expected number of compatible vertices of \(X\) yields
+\[
+ |X|\leq(k^4+1)(k-8)!.
+\]
+For \(k\geq16\), the seven factors from \(k-7\) through \(k-1\) have
+product at least \(k^7/128\), which is at least \(2k^5\).
+Also \(k(k^4+1)\leq2k^5\). Hence \(k|X|\leq(k-1)!<n\).
+There remain at least \(n-5n/k\) vertices outside \(H\cup R\cup X\), each
+with at least \(k-7\) neighbors in \(H\). Counting each of those cross
+edges once gives
+\[
+ m\geq(k-7)(n-5n/k)\geq n(k-12).
+\]
+
+\section{Matrices and every-position saturation}
+
+The factorial grid for \(D_0\) and the two-hub extension in that case
+are due to Bo\v{s}kovi\'c and Keszegh \cite[Thms.~23 and~54]{BK}.
+The refined grid below treats all three reversed orders in one induction.
+
+\begin{lemma}
+For each of \(D_0,D_1,D_2\) and each \(k\), there is a matrix of distinct
+nonnegative integer labels with \(k\) rows and \(k!\) columns such that
+any two columns contain a witness to the pattern when their joining edge
+is inserted before the grid. The rows and columns are the vertex classes
+of a complete bipartite graph.
+\end{lemma}
+
+\begin{proof}
+Start with zero rows and one column. At stage \(i\), let \(Q=(i-1)!\)
+be the number of old columns and put \(M=2i+2\). Replace each column \(x\)
+by \(i\) children \(x_0,\dots,x_{i-1}\). An old label \(A\) in column
+\(x\) becomes \(Q+MA+o_s\) in its row in \(x_s\), where
+\[
+ o_s=
+ \begin{cases}
+ 2(s+1),&D_0,\\
+ 2(i-s),&D_1,D_2.
+ \end{cases}
+\]
+The labels in the new row are chosen as follows. Under \(x_0\), use the
+index of its parent, an integer in \([0,Q-1]\). For \(s\geq1\), use
+the \(s\)-th smallest old entry \(A_s\) of column \(x\) as an anchor.
+Give the new row label \(Q+MA_s+2i+1\) for \(D_0,D_1\), and
+\(Q+MA_s+o_s+1\) for \(D_2\).
+
+All labels associated with different old entries lie in disjoint
+blocks of length \(M\), in the order of those entries. Within a block
+the old-row labels have even offsets, and any anchoring new label
+has an odd offset. The anchoring entries are distinct, and the unanchored
+labels are distinct and below all blocks. This proves injectivity and
+preserves the witness for any pair of children of different parents.
+
+For children \(x_r,x_s\) of the same parent with \(r<s\), take the old row
+containing \(A_s\) and the new row. The new label in \(x_r\) is below that
+entire anchor block. For \(D_0\), the two old-row labels then occur in
+the order \(x_r,x_s\), followed by the new label in \(x_s\).
+For \(D_1\), the old-row labels occur in the opposite order and still
+precede the new label in \(x_s\).
+For \(D_2\), the new label in \(x_s\) is one more than the old label in \(x_s\)
+and is still below the old label in \(x_r\).
+Thus the column indices of the four entries in increasing label order are
+\(rrss\), \(rsrs\), and \(rssr\), respectively. In all three cases the new
+row is the lower neighbor at \(x_r\) and the higher neighbor at \(x_s\).
+These are the orders for \(D_0,D_1,D_2\) once the column pair is inserted first.
+\end{proof}
+This grid lemma is \lean{OrderedDiamondFamily.matrices}.
+
+For the upper bound assume \(k\geq16\), so \(n\geq k+2\).
+Use \(k\) rows and \(N=n-k-2\) of the columns, adding one to all grid labels
+to make them positive. The column vertices are \(c_1,\dots,c_N\).
+Add two more hubs \(P,Q\), their joining edge, and their edges to all
+columns. Write \(p_i\) for the label of \(Pc_i\), \(q_i\) for that of
+\(Qc_i\), and \(h\) for \(PQ\). The table gives their relative orders,
+and the vertex assignment for a new leaf edge \(c_ic_j\), \(i<j\),
+placed above every auxiliary edge. For \(D_0,D_1\), use distinct,
+decreasing sequences \(p_i,q_i\) in the indicated intervals. For \(D_2\),
+order the auxiliary pairs by increasing \(i\).
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Pattern & Auxiliary order & Assignment \((a,b,v,w)\)\\
+\midrule
+\(D_0\) & \(p_i<h<q_j<0\) for all \(i,j\) & \((P,c_j,c_i,Q)\)\\
+\(D_1\) & \(p_i<q_j<h<0\) for all \(i,j\) & \((P,c_j,c_i,Q)\)\\
+\(D_2\) & \(p_i<q_i<p_j<q_j<h<0\) for \(i<j\) & \((c_i,P,Q,c_j)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Deleting \(PQ\) leaves a bipartite graph, so both triangles of any
+diamond in the base host must use \(PQ\). This forces \(PQ\) to be its
+center. Since \(P\)'s spokes are below \(PQ\), it cannot be smallest.
+
+If a missing column edge is placed below all grid labels, the matrix
+lemma witnesses it. Otherwise its label is above some positive grid
+label and hence above all auxiliary labels. The assignment in the table
+gives the desired copy directly. For example, for \(D_2\) the five labels
+are \(p_i<q_i<p_j<h<\ell(c_ic_j)\), in the order
+\(ab,av,bw,bv,aw\). Thus all positions of every missing column edge are
+already witnessed. Every hub-column pair is present. Greedily add edges
+among hubs whenever any insertion preserves freeness. Choose a fresh
+rational label at each step, keeping all old labels fixed. A later
+insertion cut restricts to a cut in the original host, so the old
+column-pair witnesses continue to apply. At termination every remaining
+hub pair is saturated at every position. Each edge has a hub endpoint,
+so the final count is at most \(n(k+2)\).
+
+The factorial bounds give \(\log n\sim k\log k\), by comparison of
+\(\sum_{j=1}^k\log j\) with its integral. Thus
+\(\log\log n\sim\log k\), and the finite bounds give the stated asymptotics.
+The precise limit is \lean{OrderedDiamondFamily.reversed_diamonds_asymptotic}.
+
+\section{The three same-order patterns}
+
+We prove the exact formula even for semisaturation. The cases
+\(n=2,3\) are immediate because a new diamond needs four vertices,
+so only the complete host qualifies. Assume \(n\geq4\). Every missing
+edge has at least two common neighbors by the central-minimum property.
+Thus the host has minimum degree at least two. A vertex of degree two
+forces a spanning \(K_{2,n-2}\): all vertices other than its two neighbors
+must be adjacent to both neighbors. If the total count is at most
+\(2n-4\), the host is exactly this complete bipartite graph.
+
+If minimum degree is at least three and \(n\leq6\), the degree sum
+already gives \(m\geq2n-3\). Minimum degree at least four also suffices.
+In the remaining case \(n\geq7\), take a vertex \(x\) of degree three,
+set \(A=N(x)\), and let \(B=V\setminus(A\cup\{x\})\), of size \(t=n-4\).
+Each vertex of \(B\) sends at least two edges to \(A\). The sum of
+degrees on \(A\) is therefore at least \(3+2t\), and on \(B\) it
+is at least \(3t\). Hence \(2m\geq6+5t\). For \(t\geq4\) this gives
+\(m\geq2n-3\) directly; for \(t=3\), \(2m\geq21\) and integrality gives it.
+
+To exclude \(K_{2,n-2}\), suppose first that all missing leaf pairs
+are witnessed. Since \(D_3,D_4,D_5\) require the same relative orders
+at the two central endpoints, all leaf columns must rank their two
+hubs in the same order. Write \(x_i<y_i\) for the two spoke labels at
+leaf \(i\), with \(x_i\) at the first hub. The witness for each leaf pair
+requires the intervals \([x_i,y_i]\) to be disjoint for \(D_3\),
+crossing for \(D_4\), and nested for \(D_5\).
+If the missing hub pair is inserted first, the smallest spoke of
+any proposed copy is an \(x\)-label, so \(a\) is the first hub and \(b\)
+the second. The order for \(D_3\) now requires
+\(x_v<x_w<y_v<y_w\), crossing; for \(D_4\) it requires
+\(x_v<y_v<x_w<y_w\), disjoint; and for \(D_5\) it requires
+\(x_v<y_v<y_w<x_w\), impossible. Thus the hub pair cannot be witnessed
+in any of the three patterns. This establishes the lower bound.
+
+For the matching upper bound, choose respectively disjoint, crossing,
+or nested leaf intervals, and place the hub edge last, as in
+\cite[Claim~26]{BK}. Concrete choices for leaf \(i\), \(1\leq i\leq N=n-2\),
+are \((2i-1,2i)\), \((i,N+i)\), and \((i,2N+1-i)\).
+The only possible common edge of both triangles of a diamond in this
+host is the hub edge. Since it is largest rather than smallest,
+the host avoids the pattern. Every missing leaf pair already has a
+minimum-position witness from its two intervals. The edge count is \(2(n-2)+1=2n-3\).
+The exact count is \lean{OrderedDiamondFamily.linear_min_count}.
+
+
+\section{Every-position saturation for the same-order patterns}
+
+The minimum-position lower bound applies also when every position is
+required. For a linear upper bound, use four hubs and \(m=n-4\) leaves.
+Join each hub to each leaf, put no edges between hubs, and match the
+leaves in groups of two, leaving a final singleton if necessary.
+Number the groups by \(g=0,1,\dots\), and the slots in a group by \(s=0,1\)
+(with slot \(0\) for the singleton). In the two \emph{low} hubs use the
+spoke labels
+\[
+ 20g+4s,\qquad 20g+4(1-s)+1.
+\]
+Thus both low hubs order the groups increasingly, but give opposite
+orders within each pair. The match in group \(g\) and the two
+\emph{high} spokes have the following labels. The first high spoke
+always has label \(100n+20g+s\).
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Pattern & Match in group \(g\) & Second high spoke\\
+\midrule
+\(D_3\) & \(20n+g\) & \(100n+20g+8+s\)\\
+\(D_4\) & \(20g+10\) & \(140n+20g+1-s\)\\
+\(D_5\) & \(20g+2\) & \(140n-20g+s\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All labels are distinct and all high spokes follow every low spoke and
+match. The high intervals of leaves from different groups are respectively
+disjoint, crossing, or nested for \(D_3,D_4,D_5\). For two leaves in the same
+group they are instead crossing, nested, or crossing, respectively.
+
+Any possible diamond center in this base graph is a match:
+a hub-leaf edge has at most one common neighbor. For a matched pair,
+neither low hub can occur as a common neighbor of an ordered copy,
+since at least one of its two spokes precedes the match. The two high
+hubs cannot witness a copy either, because their two intervals for mates
+have the wrong relation. The base host is therefore free.
+
+Consider a missing leaf edge \(xy\), with \(x\) in the earlier group.
+If it is inserted before all high spokes, the two high hubs witness it
+as the smallest edge of the pattern. Otherwise its label \(z\) follows
+all low spokes and matches. The earlier group is a pair, so \(x\) has
+a mate \(q\). Choose the low hub \(P\) at which \(Px<Pq\).
+For \(D_3,D_4\), use \((a,b,v,w)=(P,x,q,y)\).
+The required inequalities for those two patterns are, respectively,
+\[
+ \begin{gathered}
+ \ell(Px)<\ell(Pq)<\ell(Py)<\ell(xq)<z,\\
+ \ell(Px)<\ell(Pq)<\ell(xq)<\ell(Py)<z.
+ \end{gathered}
+\]
+They hold because the \(D_3\) matches follow every low spoke, whereas
+the \(D_4\) match follows the spokes of its own group but precedes those
+of later groups. For \(D_5\), use \((a,b,v,w)=(x,P,q,y)\).
+Its order is \(\ell(Px)<\ell(xq)<\ell(Pq)<\ell(Py)<z\), since the
+match label is between the two low spokes of its pair.
+
+Every missing leaf edge now has a witness for every insertion position,
+and all hub-leaf pairs are present. Complete the graph among hubs,
+keeping existing labels fixed and avoiding the pattern, just as above.
+The final host has at most \(4n\) edges with a hub endpoint and
+\(\lfloor(n-4)/2\rfloor\) matched leaf edges. The construction is
+\lean{OrderedDiamondFamily.linear_every_upper}, and the two-sided
+estimate is \lean{OrderedDiamondFamily.linear_every_counts}.
+
+\begin{thebibliography}{2}
+\bibitem{BK}
+V.~Bo\v{s}kovi\'c and B.~Keszegh.
+Saturation of edge-ordered graphs.
+\emph{The Electronic Journal of Combinatorics}, 33(3):P3.62, 2026.
+\href{https://doi.org/10.37236/13742}{doi:10.37236/13742}.
+\bibitem{D0note}
+\emph{Sharp first-order saturation for an edge-ordered diamond}.
+Loose-ends, 2026.
+\href{https://github.com/73is37backwards/loose-ends/blob/5e7310f9c79d337b0da7bd45d29c8a7f64df7a01/problems/edge_ordered_diamond_d0/paper.tex}{Pinned manuscript source}.
+\end{thebibliography}
+\end{document}
+
