@@ -7,7 +7,7 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 
 ## Attribution
 
-For new results, an absent author byline means the result was obtained entirely with AI. Repository maintenance does not imply authorship or audit credit. Earlier work retains its original attribution.
+If no author is listed, the result was obtained entirely with AI.
 
 ## Results
 

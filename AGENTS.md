@@ -137,11 +137,7 @@ result); `## Prior and independent work`. Add the problem to the top-level READM
 
 `paper.tex` uses `amsart` and cites the Lean theorem names with `\lean{...}`.
 
-For new results, an absent author byline means the result was obtained entirely
-with AI. Do not list the maintainer or another person as an author or auditor
-unless their contribution is confirmed and they explicitly agree to the credit.
-Registry and repository ownership do not imply authorship or audit credit.
-Do not change the attribution of earlier work without explicit approval. Build with `pdflatex paper.tex` (twice for references) and commit `paper.pdf`
+If no author is listed, the result was obtained entirely with AI. Build with `pdflatex paper.tex` (twice for references) and commit `paper.pdf`
 next to the source. Do not commit `.aux`, `.log`, `.out`.
 
 ## Scripts
