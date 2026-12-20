@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sat}{sat}
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{54pc}
+\calclayout
+\title[Convex geometric matching saturation]{The unique minimum for saturation by a convex geometric matching of size two}
+\begin{document}
+\begin{abstract}
+O'Neill and Spiro conjectured that their construction for saturation by two geometrically disjoint \(r\)-edges is the unique minimum, up to rotation, for all sufficiently large polygons. We prove this for \(r\ge3\) and \(n\ge2r^5\). An exact counting formula in the gap lengths of the classified saturated families yields a strict exchange inequality. This reduces the global comparison to one consecutive core and competitors with a bounded region of vertices outside a single large gap.
+\end{abstract}
+\maketitle
+
+\section{Problem and result}
+Place \(n\) vertices in strictly convex position and list them clockwise. An \(r\)-edge is an \(r\)-element set of vertices. Two edges are \emph{geometrically disjoint} if their convex hulls are disjoint. Equivalently, two disjoint edges form such a pair if they lie in complementary contiguous parts of the cyclic order. Write \(M_1^{(r)}\) for this pair of edges. A family is \(M_1^{(r)}\)-saturated if it contains no such pair, but adding any missing \(r\)-edge creates one. The least size of such a family is denoted by \(\sat_\circ(n,M_1^{(r)})\).
+
+For integers \(r\ge3\) and \(n\ge2r\), choose \(2r-1\) consecutive vertices \(v_{-r+1},\ldots,v_{r-1}\), labeled in clockwise order. Let \(\mathcal H^\ast\) contain all \(r\)-edges containing \(v_0\), together with the \(r\)-edges containing a pair \(v_j,v_{-r+i}\) with \(1\le j\le i\le r-1\). This is O'Neill and Spiro's construction~\cite[(1)]{os}. They determined the leading term for each fixed \(r\) and settled the case \(r=3\) in~\cite[Theorem~1.1]{os}. They asked whether \(\mathcal H^\ast\) is the unique minimum for every fixed \(r\) and all sufficiently large \(n\).
+
+\begin{theorem}
+For \(r\ge3\) and \(n\ge2r^5\), the unique smallest \(M_1^{(r)}\)-saturated family, up to cyclic rotation, is \(\mathcal H^\ast\). Its size is
+\[
+  \sat_\circ(n,M_1^{(r)})
+    =\binom nr-\binom{n-r}{r}-(r-1)\binom{n-r-1}{r-1}.
+\]
+\end{theorem}
+No optimality of the threshold \(2r^5\) is asserted.
+
+\section{An exact gap count}
+We use the classification of saturated families in~\cite[Theorem~3.2]{os}. In clockwise order its core is \(u_0,\ldots,u_{2\ell}\), where \(\ell\ge1\). The family consists of the \(r\)-edges meeting every closed clockwise interval \(I_i=[u_i,u_{i+\ell}]\). To see the indexing in the original statement, the clockwise sequence of its core points is \(w_1,w_3,\ldots,w_{2\ell+1},w_2,\ldots,w_{2\ell}\); taking the predecessor in the \(w\) indices moves forward \(\ell\) core positions. The classification requires that each interval have at least \(r\) vertices.
+
+Write \(m=2\ell+1\), let \(\delta_i\) be the number of ambient steps from \(u_i\) to \(u_{i+1}\) and put
+\[
+   s_i=\delta_i+\cdots+\delta_{i+\ell-1}.
+\]
+All indices are modulo \(m\). The admissible widths are exactly the positive integer vectors summing to \(n\) with \(s_i\ge r-1\) for all \(i\). Such a vector is realized by starting at any vertex and advancing by its widths.
+
+\begin{lemma}
+The size of the family specified by \(\delta\) is
+\[
+  H(\delta)=\binom nr+
+       \sum_i\left[\binom{s_i-1}{r}-\binom{n-s_i-1}{r}\right].
+\]
+\end{lemma}
+\begin{proof}
+A missing edge has an open clockwise gap between successive chosen vertices that contains at least \(\ell+1\) core vertices. Conversely such a gap contains a whole interval \(I_i\). There is at most one such gap, since the total core has \(2\ell+1\) vertices. We count missing edges by the left endpoint \(a\) of this gap.
+
+Let \(d(a)\) be the clockwise distance from \(a\) to the \((\ell+1)\)-st core vertex strictly after \(a\). The right endpoint \(b\) of the gap must be at distance \(j>d(a)\). The other \(r-2\) vertices are chosen from the \(n-j-1\) vertices strictly clockwise from \(b\) to \(a\). Summing over \(j\) gives \(\binom{n-d(a)-1}{r-1}\) by Pascal's identity, with the convention that \(\binom xy=0\) for \(0\le x<y\).
+
+For \(a\) at offset \(q\) in \([u_i,u_{i+1})\), \(0\le q<\delta_i\), the distance is \(d(a)=\delta_i+s_{i+1}-q\). Summing the count over these offsets gives
+\[
+ \binom{n-s_{i+1}-1}{r}
+ -\binom{n-s_{i+1}-\delta_i-1}{r}
+ =\binom{n-s_{i+1}-1}{r}-\binom{s_{i+\ell+1}-1}{r}.
+\]
+Sum over \(i\) and subtract from \(\binom nr\).
+\end{proof}
+
+\section{A strict exchange and large cores}
+Set \(f(s)=\binom{s-1}{r}-\binom{n-s-1}{r}\). Suppose both unit transfers between two distinct coordinates of \(\delta\) leave admissible vectors \(\delta^+\) and \(\delta^-\). After rotation and, if necessary, switching the names of the coordinates, take them to be \(0\) and \(d\) with \(1\le d\le\ell\). Windows containing both or neither do not change. The windows containing \(0\) but not \(d\) start at \(i=1-\ell,\ldots,d-\ell\); pair each with the window starting at \(i+\ell\), which contains \(d\) but not \(0\). The paired windows are disjoint in width coordinates and omit at least one width. If their lengths are \(s,t\), then \(s+t\le n-1\).
+
+Pascal's identity gives
+\[
+ f(z+1)+f(z-1)-2f(z)
+   =\binom{z-2}{r-2}-\binom{n-z-2}{r-2}.
+\]
+For a paired \(s,t\), we have \(n-t-2\ge s-1\ge r-2\) and \(n-s-2\ge t-1\ge r-2\). Since \(r-2\ge1\), the sum of the two second differences is strictly negative. At least one pair is affected, so
+\[
+    H(\delta^+)+H(\delta^-)<2H(\delta).
+\]
+In particular a minimizing vector cannot admit both transfers.
+
+If \(\ell\ge r-1\), admissibility is automatic for positive widths. The exchange forces a minimizing vector to have at most one width greater than one. Its core is therefore consecutive. Denote the size for a consecutive core of parameter \(\ell\) by \(H_\ell\). There are \(\ell+1\) windows of length \(\ell\) and \(\ell\) of length \(n-\ell-1\), so
+\[
+ H_\ell=\binom nr+
+   (\ell+1)\left[\binom{\ell-1}{r}-\binom{n-\ell-1}{r}\right]
+     +\ell\left[\binom{n-\ell-2}{r}-\binom{\ell}{r}\right].
+\]
+Taking the difference and using Pascal's identity yields
+\[
+ H_{\ell+1}-H_\ell=(\ell+1)
+ \left[\binom{n-\ell-3}{r-2}-\binom{\ell-1}{r-2}\right]>0
+\]
+whenever \(\ell\ge r-1\) and \(n\ge2\ell+3\). Thus among the large cores only the consecutive core with \(\ell=r-1\) minimizes.
+
+\section{Smaller cores}
+Suppose \(\ell<r-1\). Decreasing any width greater than \(r-\ell\) by one keeps all affected windows admissible: the decreased coordinate still contributes at least \(r-\ell\) and the other \(\ell-1\) coordinates contribute at least one each. By the exchange, a minimizing vector has at most one such width. There is exactly one for \(n\ge2r^5\), since otherwise the sum of all widths is at most \((2\ell+1)(r-\ell)\). Rotate so that this large gap goes from \(u_{2\ell}\) to \(u_0\). Let \(M\) be the number of vertices outside its open interior. Set
+\[
+ B=1+2\lfloor r^2/4\rfloor,\qquad
+ s=r-1,\qquad K=\binom r2 .
+\]
+Then \(M=1+\sum_{i=0}^{2\ell-1}\delta_i\le1+2\ell(r-\ell)\le B\le r^2\).
+
+Let \(v=u_\ell\). Once an edge contains a vertex in the large open gap it hits every wrapped window. The unwrapped windows, those that do not contain this gap, intersect precisely at \(v\). Consider a pair of vertices in the small region that avoids \(v\). To meet every unwrapped window it must use one vertex on each side of \(v\). A left vertex in \([u_{i-1},u_i)\) and a right vertex in \((u_{\ell+j-1},u_{\ell+j}]\) work together exactly when \(j\le i\): the left vertex hits the windows with starts \(0,\ldots,i-1\), and the right one hits those with starts \(j,\ldots,\ell\).
+
+Let \(L_i=\delta_{i-1}\), \(R_i=\delta_{\ell+i-1}\) for \(1\le i\le\ell\). Let \(x_i,y_i\) be the corresponding prefix sums, with \(x_0=y_0=0\). The number of pairs is \(A=\sum_i L_i y_i\), and admissibility of the unwrapped windows gives
+\[
+      x_\ell-x_i+y_i\ge s\quad(0\le i\le\ell).
+\]
+View \(A\) as an area of integer columns, of height \(y_i\) for \(x_{i-1}<x\le x_i\). The column of index \(x\) has height at least \(\max(1,x+s-x_\ell)\). The last \(s\) columns therefore contribute at least \(1+\cdots+s=K\); all earlier columns contribute positively. If equality holds, there are exactly \(s\) columns, and the column heights are \(1,\ldots,s\). Heights are constant within each block of \(L_i\) columns. Hence \(L_i=1\) for every \(i\), \(y_i=i\), and \(\ell=s\). Thus \(A\ge K+1\) in the smaller-core case. For the consecutive core with parameter \(\ell=s\), all these widths are one and \(A=K\).
+
+\section{The explicit threshold}
+Let \(M_0=2r-1\), the size of the small region for the canonical consecutive core, and write \(S=\binom{n-1}{r-1}\). Every edge through \(v\) with at least one large-gap vertex lies in the family. For each of the \(A\) small-region pairs avoiding \(v\), adjoining \(r-2\) large-gap vertices gives more edges. Thus a smaller-core competitor has at least
+\[
+     S-\binom{M-1}{r-1}+(K+1)\binom{n-M}{r-2}
+\]
+edges. The consecutive candidate has at most
+\[
+     S+K\binom{n-M_0}{r-2}+\binom{M_0-1}{3}\binom{n}{r-3}
+\]
+edges: a counting contribution of at most \(S\) comes from edges through \(v\). For edges avoiding \(v\), fewer than two small-region vertices fail the window test; exactly two must be a working pair. The last term overcounts all remaining edges by choosing three small-region vertices different from \(v\).
+
+Put \(k=r-2\) and \(E=KB+\binom{B-1}{2}+\binom{2r-2}{3}\). Since \(M,M_0\le B\), we have
+\[
+ \binom{M-1}{r-1}\le\binom{B-1}{2}\binom{n}{k-1},\qquad
+ \binom{n-M_0}{k}-\binom{n-B}{k}\le B\binom{n}{k-1}.
+\]
+The first bound marks two vertices in a chosen small-region set; the second marks one of the removed vertices. Subtracting the upper estimate from the lower estimate gives at least
+\[
+ \binom{n-B}{k}-E\binom{n}{k-1}
+ \ \ge\ \binom nk-(E+B)\binom{n}{k-1}.
+\]
+The last inequality is the same one-mark count, applied to all \(k\)-sets. Since \(k\binom nk=(n-k+1)\binom{n}{k-1}\), positivity follows for \(n>k(E+B)+k-1\). For \(r\ge3\),
+\[
+ E+B
+ \le \frac{r^4}{2}+\frac{r^4}{2}+\frac{4r^3}{3}+r^2
+ \le \frac{14}{9}r^4 .
+\]
+In particular \(n\ge2r^5\) suffices. No smaller core can attain the minimum.
+
+\section{The canonical family}
+For the consecutive core, index its vertices as \(v_{-r+1},\ldots,v_{r-1}\), with pivot \(v_0\). For edges meeting the large gap, the unwrapped-window test reduces to containing the pivot or one of the pairs \(v_j,v_{-r+i}\) with \(1\le j\le i\le r-1\), as above. An \(r\)-edge contained entirely in the core meets every window, since every window contains \(r\) core vertices. Such an edge also passes that same unwrapped-window test. This identifies the window family with \(\mathcal H^\ast\). The expression for \(H_\ell\) at \(\ell=r-1\), simplified by Pascal's identity, gives the value in Theorem 1. The unique minimizing width type determines its core and family up to rotation.
+
+\section*{Formal verification}
+The formalization includes the classification of saturated families, the exact cardinality formula, the universal lower bound, and uniqueness up to rotation. The complete result is in the namespace \lean{ConvexMatching}.
+\begin{description}
+\item[\lean{oneill\_spiro\_conjecture1}] states the theorem with its original canonical family.
+\end{description}
+
+\begin{thebibliography}{1}
+\bibitem{os} J.~O'Neill and S.~Spiro, \emph{Saturation problems in convex geometric hypergraphs}, European J. Combin. \textbf{110} (2023), 103702. \href{https://doi.org/10.1016/j.ejc.2023.103702}{doi:10.1016/j.ejc.2023.103702}. \href{https://arxiv.org/abs/2109.09931}{arXiv:2109.09931}.
+\end{thebibliography}
+\end{document}
