@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=27mm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title{Nearly-Ramsey triangles on a circle}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+A triangle on a circle is nearly-Ramsey if every two-colouring has
+monochromatic triangles arbitrarily close to an exact copy, with
+closeness measured vertex by vertex. Dam\'asdi, Frankl, Pach, and
+P\'alv\"olgyi identified four nearly-Ramsey triangles and the family
+with a diametrically opposite pair, and conjectured that their list
+is complete. We prove that every other triangle admits a uniform
+alternating colouring with a positive margin of avoidance. The key
+is to find an integer multiplier that puts all three fractional arc
+lengths strictly between zero and one half.
+\end{abstract}
+\maketitle
+
+\section{Statement and representation}
+
+Use a circle of circumference one. Up to rotation and reflection, a
+triangle is specified by its three positive consecutive arc lengths
+$a\le b\le c$ with $a+b+c=1$. Exact copies, with a choice of cyclic
+starting point, have coordinates
+\[
+             x,\qquad x+u,\qquad x+u+v\pmod 1 ,
+\]
+where $(u,v,w)$ is any permutation of $(a,b,c)$. Indeed, cycling the
+starting point and reversing the orientation together generate all
+permutations of three gaps. A triangle is \emph{nearly-Ramsey} if for
+every positive tolerance and every red-blue colouring there are three
+same-colour points each within the tolerance of the corresponding
+vertex of some exact copy. There is no regularity or measurability
+assumption on the colouring. The witnessing copy can vary with the
+tolerance; no exact monochromatic triangle is required.
+
+\begin{theorem}\label{main}
+Suppose $0<a\le b\le c$ and $a+b+c=1$. The triangle with these gaps is
+nearly-Ramsey if and only if $c=1/2$ or $(a,b,c)$ is one of
+\[
+       \tfrac17(1,2,4),\qquad \tfrac18(1,2,5),\qquad
+       \tfrac1{12}(1,2,9),\qquad \tfrac1{12}(2,3,7).
+\]
+\end{theorem}
+
+This is Conjecture~4.1 of Dam\'asdi, Frankl, Pach, and
+P\'alv\"olgyi~\cite{dfpp}, with the order of the gaps reversed. The
+positive direction is their Theorem~1.6. We include it below to give
+the full classification, and distinguish it from the exact Ramsey
+problem studied in the same paper.
+
+For the proof use $\T$ and the shorter-arc metric
+$\min_{k\in\mathbb Z}|x+k-y|$ on real lifts. The chord distance on
+the circumference-one circle is $\sin(\pi d)/\pi$, where $d$ is
+the shorter-arc distance. This is continuous and strictly increasing
+on $[0,1/2]$. Thus the property quantified over every positive
+tolerance is the same in either metric, and strict or weak tolerance
+inequalities give the same property by choosing a smaller tolerance.
+The three approximating points can be assumed distinct by choosing
+the shorter-arc tolerance less than one third of the least gap of
+the exact triangle.
+
+\section{A colouring from a multiplier}
+
+Write $\{y\}$ for the fractional part of $y$. Suppose there is
+$t\in\mathbb Z$ such that
+\begin{equation}\label{eq:short}
+             0<\{ta\},\{tb\},\{tc\}<1/2 .
+\end{equation}
+The three fractions sum to an integer, since $t(a+b+c)=t$.
+Their sum is positive and less than $3/2$, so it is one. When an exact
+triangle is mapped by $x\mapsto tx$ on $\T$, its three gaps are these
+fractions, in the order of its original gaps. Indeed all three cyclic
+increments are positive, and together they make precisely one turn.
+Its image therefore cannot lie in a closed semicircle: the empty
+complementary arc of a containing semicircle would force a gap of at
+least $1/2$.
+
+Colour a point according to which of $[0,1/2)$ and $[1/2,1)$ contains
+$\{tx\}$. By continuity of multiplication on $\T$, the closure of
+each colour class is mapped into its corresponding closed semicircle.
+Hence no exact triple belongs to the cube of either closed colour
+class. The set of exact triples is compact: it is the union, over
+the six orders of the gaps, of the images of one circle of starting
+points. Its distance, for the maximum of the three coordinate
+distances, from the union of the two closed cubes is positive.
+Any smaller tolerance excludes all monochromatic approximate
+copies. The colouring has alternating equal intervals, and can be
+taken with a positive multiplier by reflecting the image when $t<0$.
+
+\section{The rational multiplier problem}
+
+Put $\eta=10^{-4}$ and let
+\[
+ T_*=\{(x,y):x,y<1/2-\eta,\quad x+y>1/2+2\eta\}.
+\]
+It lies inside $T=\{(x,y):x,y<1/2,\ x+y>1/2\}$, and perturbing each
+coordinate of a point in $T_*$ by less than $\eta$ keeps it in $T$.
+A point of $\mathbb Z^2+\mathbb Z(a,b)$ in $T$ gives \eqref{eq:short}:
+it has coordinates $\{ta\},\{tb\}$ because each lies in $(0,1/2)$,
+and $\{tc\}=1-x-y$ lies in the same interval. We first find a point
+in the smaller region $T_*$ for rational gaps outside the list.
+
+\subsection*{Avoidance forces a small integral normal}
+Write $(a,b,c)=(A,B,C)/q$ with positive integer entries, $A+B+C=q$,
+and $\gcd(A,B,C)=1$. The lattice
+$\Lambda=\mathbb Z^2+\mathbb Z(A/q,B/q)$ contains $\mathbb Z^2$ with
+index $q$: its additional generator has order $q$ modulo $\mathbb Z^2$.
+Thus $\Lambda$ has a fundamental parallelogram of area $1/q$.
+
+Choose a shortest nonzero lattice vector $u=(u_1,u_2)$.
+It is primitive in $\Lambda$, since a nontrivial integer divisor
+in the lattice would be shorter. In coordinates relative to any
+lattice basis this says the two integer entries are coprime; B\'ezout's
+identity extends $u$ to a basis $(u,v)$ of determinant $1/q$.
+Write $\rho=1/(q\|u\|)$ for the perpendicular spacing between consecutive
+lattice lines parallel to $u$. By subtracting an integer multiple of
+$u$ from $v$, arrange that its component along $u$ has length at most
+$\|u\|/2$. Shortness gives
+\[
+       \|u\|^2\le\|v\|^2\le\rho^2+\|u\|^2/4,
+       \qquad \|u\|^2\le4\rho^2/3 .
+\]
+From any point in the plane, go to the nearest parallel lattice
+line and then to the nearest lattice point on it. The perpendicular
+and parallel displacements are at most $\rho/2$ and $\|u\|/2$.
+Their squared sum is at most $7\rho^2/12$.
+
+The open disk about $(7/20,7/20)$ of squared radius $1/51$ lies in
+$T_*$: a coordinate changes by less than $\sqrt{1/51}$ and their sum
+by less than $\sqrt{2/51}$. If $\Lambda$ avoids $T_*$, the squared
+distance bound implies $1/51\le7\rho^2/12$. The normal
+\[
+                H=(r,s)=(-q u_2,q u_1)
+\]
+satisfies $H\cdot u=0$ and $H\cdot v=1$. It takes integer values on
+$\Lambda$, and since $\mathbb Z^2\subseteq\Lambda$, its own coordinates
+are integers. Moreover
+\[
+               0<r^2+s^2 = \rho^{-2}\le119/4,
+               \qquad r^2+s^2\le29 .
+\]
+The six pairs
+\[
+           (1,0),(2,0),(0,1),(0,2),(1,1),(2,2)
+\]
+and their simultaneous negatives are excluded. In fact $H\cdot(a,b)$
+must be integral, and $a,b,a+b$ are strictly between zero and one.
+The doubled versions would force one of $a,b,a+b$ to be $1/2$.
+In the first two cases positivity and sortedness forbid a gap
+$1/2$ other than the largest; the last case gives $c=1/2$ as well.
+All are outside the current case.
+
+\subsection*{Large denominators}
+The finite check in Section~\ref{sec:finite} gives, for each of the
+$84$ remaining normals, an integer $j$ and a point $z$ on
+$H\cdot z=j$ such that the segment
+\begin{equation}\label{eq:segment}
+                z+\lambda(s,-r), \qquad |\lambda|\le1/198 ,
+\end{equation}
+lies in $x,y<9/20,\ x+y>11/20$. This latter region lies inside $T_*$.
+On the line $H\cdot z=j$, the lattice points are exactly
+$jv+\mathbb Z u$, because $(u,v)$ is a lattice basis and the normal
+takes values $0,1$ on it. Since $u=(s,-r)/q$, any point of the line
+can be moved to a lattice point with $|\lambda|\le1/(2q)$. For
+$q\ge99$ this is at most $1/198$. The resulting point lies in $T_*$,
+contradicting avoidance. Thus all those denominators give a hit.
+
+\subsection*{Small denominators}
+For $q\le98$ the finite check considers each positive primitive
+sorted $(A,B,C)$ with sum $q$ and $2C\ne q$. It looks for
+$1\le t<q$ with all three residues $tA,tB,tC$ modulo $q$ strictly
+between $0$ and $q/2$. The only failures are the four triples in
+Theorem~\ref{main}. For any success each short fractional residue
+is at least $1/(2q)$ below $1/2$. Because the three fractions sum
+to one, the sum of the first two is at least $1/2+1/(2q)$.
+As $1/(2q)>2\eta$, the resulting lattice point is in $T_*$.
+
+\section{Real gaps}
+
+Let $(a,b,c)$ be a real triple outside the list. Choose $\delta>0$
+smaller than $\eta$, $a$, $b$, and $c/2$, with $3\delta<1$.
+Choose it also so that every triple differing by less than $2\delta$
+in each coordinate still avoids the four isolated triples and
+$c=1/2$. This is possible because the exceptional set is closed.
+
+Simultaneous approximation provides a positive integer $q$ and
+integers $A,B$ with $|qa-A|,|qb-B|<\delta$: partition the unit square
+into $M^2$ squares of side $1/M<\delta$ and take two of the $M^2+1$
+points $(\{ja\},\{jb\})$ in the same square. Put $C=q-A-B$ and
+divide $q,A,B,C$ by their common divisor if necessary. The two
+strict error inequalities persist. Positivity follows by comparing
+$A,B,C$ with $qa,qb,qc$; the errors are at most $\delta,\delta,2\delta$.
+The integer differences satisfy $A-B<2\delta<1$ and
+$B-C<3\delta<1$, so $A\le B\le C$. The normalized triple has sum
+one and is still outside the list.
+
+By the rational argument there is an integer $t$ giving a point in
+$T_*$ for $(A/q,B/q)$. Replace it by its residue modulo $q$ so
+$0\le t<q$, absorbing the change into the integer shifts in the
+coordinates. Replacing $(A/q,B/q)$ by $(a,b)$ then moves each
+coordinate by at most $(t/q)\delta<\delta$.
+Thus the real lattice has a point in $T$, giving \eqref{eq:short}.
+Section~2 proves that the real triangle is not nearly-Ramsey.
+
+\section{The known positive direction}
+
+In a nonconstant two-colouring there is a point $p$ in the closure
+of both colour classes. This follows from connectedness: otherwise
+the two nonempty closed classes would separate the circle.
+At such a point a prescribed colour can be obtained arbitrarily
+close to $p$, while keeping the other vertices of an exact triangle
+fixed. A constant colouring needs no argument.
+
+If $c=1/2$, then among $p+a,p+c,p+a+c$ two points have the same
+colour. Those two points and $p$ form an exact copy: the three
+possible gap orders are $(a,b,c)$, $(a,c,b)$, and $(c,a,b)$, since
+$a+b=c$. Adjust $p$ to the chosen colour within the tolerance.
+For the remaining four triples, take a regular $q$-gon with $p$
+as vertex $0$. The finite check below says that some triangle of
+the desired gaps has all its vertices other than $0$ of the same
+colour, for every colouring of the $q-1$ other vertices. If it
+uses $0$, replace it by a sufficiently close point of the required
+colour. This recovers the positive direction of~\cite[Theorem~1.6]{dfpp}.
+
+\section{The finite checks}\label{sec:finite}
+
+All the tests here are exact. The following descriptions specify
+the full loops and the conditions they test.
+
+\begin{enumerate}
+\item \textbf{Normals.}
+For each $r,s\in\{-5,\ldots,5\}$ with $0<r^2+s^2\le29$, omit the
+twelve excluded pairs above. For each integer $-10\le j\le10$,
+intersect $rx+sy=j$ with the three sides of the closed triangle
+with vertices
+\[
+               (1/2,0),\qquad (0,1/2),\qquad (1/2,1/2).
+\]
+On a side with endpoints $e,f$ of different normal values,
+compute $t=(j-H\cdot e)/(H\cdot f-H\cdot e)$ and include
+$e+t(f-e)$ if $0\le t\le1$. Omit parallel sides and deduplicate
+intersections. When there are two endpoints, use their midpoint $z$
+and test the two points $z\pm(s,-r)/198$ in the three strict inequalities
+following \eqref{eq:segment}. Linearity then checks the entire segment.
+There are $96$ nonzero normals in the norm bound, of which $84$
+remain after the exclusions; all $84$ pass. For instance for
+$(r,s)=(4,-3)$ one can use $j=0$ and $z=(33/112,11/28)$.
+\item \textbf{Small denominators.}
+For $3\le q\le98$, loop over $1\le A\le\lfloor q/3\rfloor$ and
+$A\le B\le\lfloor(q-A)/2\rfloor$. Set $C=q-A-B$; skip
+$\gcd(A,B,C)>1$ and $2C=q$. This gives $21687$ tests. For each,
+loop over $1\le t<q$ and test the three inequalities
+$0<2(tX\bmod q)<q$, for $X=A,B,C$. The failure list, recording
+$(q,A,B,C)$, is
+\[
+                  (7,1,2,4),\quad (8,1,2,5),\quad
+                  (12,1,2,9),\quad (12,2,3,7).
+\]
+\item \textbf{Positive polygon checks.}
+For each row of that list, enumerate $0\le i<j<\ell<q$ and keep
+those whose gaps $(j-i,\ell-j,q+i-\ell)$ sort to $(A,B,C)$.
+Loop over all $2^{q-1}$ binary colourings of the
+nonzero vertices and test whether at least one retained triple
+has equal colours on its nonzero vertices. The results are
+\[
+\begin{array}{c|r|r|r}
+ (q,A,B,C)&\text{triangles}&\text{colourings}&\text{failures}\\\hline
+ (7,1,2,4)&14&64&0\\
+ (8,1,2,5)&16&128&0\\
+ (12,1,2,9)&24&2048&0\\
+ (12,2,3,7)&24&2048&0
+\end{array}
+\]
+\end{enumerate}
+
+\section*{Formal verification}
+The Lean theorem \lean{NearlyRamseyCircle.conjecture41} uses the
+descending gap order and the list as printed in the original conjecture.
+It quantifies over arbitrary two-colourings of the circle and every
+positive weak tolerance for chord distance, with three distinct
+approximating points. The circle is scaled to circumference one.
+The intermediate theorem \lean{classification\_chord} uses the
+ascending gap order of Theorem~\ref{main}. The metric comparison
+and distinctness of the approximating points are included in Lean.
+All the finite decisions needed in the proof are checked by the kernel;
+the accompanying Python program independently reproduces the tables.
+
+\begin{thebibliography}{9}
+\bibitem{dfpp}
+G.~Dam\'asdi, N.~Frankl, J.~Pach, and D.~P\'alv\"olgyi,
+\emph{Monochromatic configurations on a circle},
+Combinatorial Theory \textbf{6} (2026), no.~2.
+\href{https://doi.org/10.5070/C6.68671}{doi:10.5070/C6.68671}.
+\href{https://arxiv.org/abs/2504.10687v2}{arXiv:2504.10687v2}.
+\end{thebibliography}
+\end{document}
