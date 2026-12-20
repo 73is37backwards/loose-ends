@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=27mm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sat}{\operatorname{sat}_{\rightarrow}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title[A quadratic saving in oriented graph saturation]{A quadratic saving in oriented graph saturation}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $F$ be an oriented graph with $h$ vertices and at least one arc.
+For all sufficiently large $n$, there is an $F$-saturated oriented graph
+on $n$ vertices with fewer than
+$\binom n2-\lfloor n/(20(h+1))\rfloor^2$ arcs. The bound also gives a
+saving of more than $n\lfloor\sqrt n\rfloor$, independent of $F$ except
+for the threshold on $n$. This answers the universal upper-bound
+question of Bo\v skovi\'c and Keszegh. The construction starts with an
+$F$-free graph that realizes prescribed small orientations in any
+sufficiently large lists of vertices. Any extension with too few
+missing pairs would use this property to assemble a copy of $F$.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+An oriented graph has no loops and at most one arc on each unordered
+pair. A copy of $F$ need not be induced: it is an injective map of
+vertices carrying each arc of $F$ to an arc. Additional arcs are
+allowed. An oriented graph $H$ is $F$-saturated if it is $F$-free and
+adding an arc in either direction at any unoccupied pair creates a
+copy of $F$. Write $\sat(n,F)$ for the minimum number of arcs in such
+a graph on $n$ vertices. When $F$ has no arcs and $n\ge |V(F)|$, no
+$F$-free host exists; we exclude that case.
+
+Jacobson and Tennenhouse~\cite{jt} showed that $\sat(n,F)$ is defined
+and below $\binom n2$ for all sufficiently large $n$. Bo\v skovi\'c and
+Keszegh~\cite[Question~4.1]{bk} asked for a nontrivial universal upper
+bound, suggesting a linear saving for a class of forbidden graphs.
+
+\begin{theorem}\label{main}
+Let $F$ have $h$ vertices and at least one arc. For all sufficiently
+large $n$,
+\[
+     \sat(n,F)+\left\lfloor\frac{n}{20(h+1)}\right\rfloor^2
+             < \binom n2.
+\]
+In particular, for each fixed $F$ and all sufficiently large $n$,
+\[
+                \sat(n,F)+n\lfloor\sqrt n\rfloor<\binom n2.
+\]
+\end{theorem}
+The first saving is quadratic, with a coefficient depending on $h$.
+The second is a single explicit saving as a function of $n$ alone.
+Neither assertion gives a threshold in $n$ that works for all $F$
+simultaneously, and neither is claimed to be optimal.
+
+\section{An assembly parameter}
+
+An assembly of width $k$ for $F$ starts with one vertex of $F$. Each
+step adds a nonempty set $W$ of at most $k$ vertices. All arcs joining
+$W$ to the old vertices, in either direction, must meet a single
+old vertex, called the anchor; a step with no such arcs is allowed.
+The arcs inside $W$ are unrestricted. Let $k$ be the least width of
+an assembly that reaches all $h$ vertices. It exists: start with one
+vertex and add the other $h-1$ in a single step. Since $F$ has an arc,
+$h\ge2$ and $k\ge1$.
+
+We need the following sufficient condition for an assembly. Suppose
+a collection of sets, called bags, covers every arc of $F$ in the
+sense that both endpoints are together in some bag. Suppose each bag
+has at most $k$ vertices, and every nonempty subcollection has a bag
+meeting the union of the other bags in at most one vertex. Then $F$
+has an assembly of width $k-1$, provided $k\ge2$.
+
+Indeed, order the bags recursively by removing one of the indicated
+bags and putting it last. The remaining bags still cover every arc
+of $F$ with both endpoints in their union: an arc covered only by
+the removed bag would otherwise have two vertices in its intersection
+with that union. Reinsert the removed bag $B$ once the remaining union
+is assembled. If $B$ meets that union in one vertex, use it as anchor
+to add the at most $k-1$ new vertices. Every arc from those vertices
+to the old union must be covered by $B$, and so can only join its
+anchor. If $B$ is disjoint from the union, insert one new vertex of
+$B$ first, then use it to add the rest; there are no arcs between
+the two disjoint parts. If the union was empty, the first vertex of
+$B$ simply starts the assembly. Steps with no new vertices can be
+omitted. All vertices outside every bag are isolated and can be
+added one at a time.
+
+\section{A finite random construction}
+
+We first construct suitably distributed bags in the host, without
+reference to the arcs of $F$. Fix integers $h,k\ge2$ and $K\ge1$, and
+put $d=\lfloor n/K\rfloor$. A row is a $k$-tuple of host vertices
+together with a $k$-by-$k$ matrix of bits. For each pair of distinct
+positions the bit with smaller position first specifies the unique
+direction of an arc on that pair. For example, on positions $i<j$
+a bit $1$ specifies $i\to j$. The other bits are ignored in forming
+arcs; we retain them as part of the row label.
+
+\begin{lemma}\label{rows}
+For all sufficiently large $n$, there is a collection of indexed
+rows on $[n]$ satisfying the following conditions.
+\begin{enumerate}
+\item Every row has distinct entries. For every choice of lists
+$A_1,\ldots,A_k\subseteq[n]$ of size at least $d$ and every bit
+matrix, some row with that matrix has its $i$th entry in $A_i$
+for each $i$.
+\item There do not exist a set $P$ of at most $h$ vertices and a
+set $Q$ of between $2$ and $h^2+2$ row indices such that every
+vertex of $P$ belongs to at least two rows in $Q$ and every row
+in $Q$ contains at least two distinct vertices of $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take $m=Cn$ independent rows with all entries and bits uniform and
+independent. The constant $C$ will depend only on $k,K$. For the given
+lists and label, greedily choose disjoint subsets of the lists of
+size $b=\lfloor n/(2Kk)\rfloor$: the total size ever selected is
+at most $kb\le d$. When $n\ge4Kk$, we have $b/n\ge1/(4Kk)$.
+A row landing in the product of those disjoint subsets and bearing
+the specified label is an injective hit. Hence the probability
+of an injective hit is at least
+\[
+           p_0=(4Kk)^{-k}2^{-k^2}>0 .
+\]
+For the number $X$ of injective hits of a fixed choice of lists and
+label, independence gives
+\[
+     \mathbb E[2^{-X}]\le(1-p_0/2)^m,
+     \qquad
+     \Pr(X\le n)\le 2^n(1-p_0/2)^m .
+\]
+Choose an integer $L$ with $(1-p_0/2)^L\le1/2$ and take $C=L(k+3)$.
+There are at most $2^{kn+k^2}$ choices of lists and label. Thus the
+probability that any has at most $n$ injective hits is at most
+$2^{k^2-2n}$, which is at most $1/4$ for large $n$.
+
+Now consider a violation of the second condition in the whole table
+before deletion, with $p=|P|$ and $q=|Q|$. Among the $qk$ entries
+of its rows, at least $2q$ slots hold values in $P$. There are also
+at least $2p$ such slots, since each vertex in $P$ occurs in at
+least two different rows. In particular at least $p+q$ slots hold
+values in $P$. Choose exactly $p+q$ of them. The lists of the $p$
+vertices and $q$ row indices, the chosen slots, and their prescribed
+values in $P$ form a certificate of that occurrence. For fixed $p,q$
+there are at most
+\[
+      n^p m^q 2^{qk} p^{qk}
+\]
+possible certificates: choose ordered vertices and rows, a subset
+of slots, and a map from slots to the $p$ labels (fill unused slots
+arbitrarily). Any one fixes $p+q$ distinct table entries and so has
+probability $n^{-(p+q)}$ of occurring. Consequently the expected
+number of occurring certificates is at most
+\[
+       B=\sum_{p=2}^h\ \sum_{q=2}^{h^2+2} 2^{qk}p^{qk}C^q ,
+\]
+which is independent of $n$. The vertex lower bound $p\ge2$ follows
+from the requirement of two distinct vertices in every selected row.
+
+For sufficiently large $n$, the probability of more than $n$
+certificates is at most $B/n\le1/4$. We can therefore choose a table
+where every labelled choice of lists has more than $n$ injective
+hits and at most $n$ certificates occur. Discard rows with repeated
+entries and discard the first named row of each occurring certificate.
+At most $n$ of the injective rows are lost, so each choice retains
+a hit. A violation on surviving rows would have produced one of
+the original certificates and lost its first row. Both conditions
+follow.
+\end{proof}
+
+\section{A free graph with many local choices}
+
+Suppose the minimum assembly width of $F$ is $k\ge2$. Use
+Lemma~\ref{rows} and place the tournament specified by each retained
+row on its entries. Let $J$ be the union of these arcs. Distinct
+rows cannot share two vertices: two such rows on a common pair
+are excluded by the second condition of Lemma~\ref{rows}. Hence $J$
+is oriented.
+
+In addition, $J$ has the following list property: for any set of
+at most $k$ vertices of $F$, and a list of at least $d$ possible
+images for each, one can embed the arcs on that set into $J$ using
+those lists. To see it, assign the vertices to distinct row positions,
+extend the lists in unused positions to $[n]$, and complete the
+prescribed arcs to a tournament on the positions. The first
+condition of Lemma~\ref{rows} gives a row with that label and the
+required entries.
+
+We show that $J$ is $F$-free. A copy would induce bags on $V(F)$ by
+intersecting each row with its image and pulling that intersection back.
+They have size at most $k$ and cover every arc. They also meet
+pairwise in at most one vertex. If some nonempty subcollection could
+not be peeled as in Section~2, choose two of the shared vertices in
+each of its bags. Two bags cannot use the same pair; even counting
+ordered pairs gives at most $h^2$ bags in this subcollection.
+Let $P$ consist of vertices belonging to two or more of these bags
+and $Q$ be its row indices. Each bag meets $P$ in at least two
+vertices, and each vertex in $P$ belongs to at least two rows in $Q$.
+There are at least two rows, so this is excluded by Lemma~\ref{rows}.
+The bags must therefore give an assembly of width $k-1$, contradicting
+the definition of $k$.
+
+When $k=1$, take $J$ to be empty. It is $F$-free because $F$ has
+an arc. The list property holds for sets of size at most one when
+$d\ge1$, as there are no internal arcs to realize.
+
+\section{Dense extensions and saturation}
+
+Fix $t$ with $d+h\le t$ and $h(8t+2)<n$. We claim that if an oriented
+extension $H\supseteq J$ has at most $t^2$ unoccupied unordered pairs,
+then it contains $F$. Starting from all vertices, repeatedly prune:
+from each current set keep only vertices with both at least $t$
+incoming and at least $t$ outgoing neighbors in that set.
+Write $V_i$ for the vertex set after $i$ rounds.
+
+At any round, consider a group of $x$ vertices with too few incoming
+neighbors in the current set. The group contains at most $xt$ arcs,
+and hence has at least $\binom x2-xt$ unoccupied pairs. This is at
+most $t^2$, which forces $x\le4t+1$ (for $x\ge4t+2$,
+$x((x-1)/2-t)>t^2$). The same holds for the group with too few outgoing
+neighbors. Thus each round removes at most $8t+2$ vertices, and $V_h$
+is nonempty.
+
+Use an assembly of width $k$ for $F$ with $j\le h-1$ steps. Place its
+first vertex in $V_j$. At a step where old images are in $V_{i+1}$,
+place the new set $W$ in $V_i$. For each new vertex, its only
+possible old neighbor is the anchor. Use as its list the appropriate
+in- or outneighbors of the anchor image in $V_i$, or all of $V_i$
+if there is no arc to the anchor. In each case at least $t$ vertices
+are available before excluding the at most $h$ images already used.
+All these lists have size at least $d$. The arcs inside $W$ can
+therefore be realized in $J$ by the list property, while the lists
+themselves guarantee the arcs to the anchor in $H$. This embeds
+the larger part of $F$ injectively. Since $V_{i+1}\subseteq V_i$,
+all images now belong to $V_i$; continue until all of $F$ is placed.
+
+Extend $J$ by legal arcs to an inclusion-maximal $F$-free oriented graph
+$H$. This finite process yields an $F$-saturated graph, since either
+legal direction at an unoccupied pair would otherwise be another
+possible extension. The dense extension claim shows that $H$ leaves
+strictly more than $t^2$ pairs unoccupied.
+
+To complete the proof, put $D=20(h+1)$, $t=\lfloor n/D\rfloor$, and
+take $K=2D$ in Lemma~\ref{rows}. Then $d=\lfloor t/2\rfloor$.
+For all sufficiently large $n$, $t\ge2(h+1)$, so $d+h\le t$ and
+$h(8t+2)<Dt\le n$. This gives the first inequality of
+Theorem~\ref{main}. For $n\ge16D^4$, we have
+$t\ge n/(2D)$ and $\sqrt n\ge4D^2$, so
+$t^2\ge n^2/(4D^2)\ge n\sqrt n\ge n\lfloor\sqrt n\rfloor$.
+The second inequality follows with a threshold still depending on $F$.
+
+\section{Formal verification}
+
+The Lean theorems \lean{OriSat.universal} and
+\lean{OriSat.uniform\_deficit} state the two bounds as existence of
+literal saturated hosts, with the strict inequality on the number of
+arcs. The finite-table construction is included in the verification
+as \lean{OriSat.seed\_principle}; the argument does not assume a
+separate random construction or depend on external numerical
+experiments.
+
+\begin{thebibliography}{9}
+\bibitem{bk}
+V.~Bo\v skovi\'c and B.~Keszegh, \emph{Saturation and semisaturation of
+oriented graphs}, \href{https://arxiv.org/abs/2610.18600v1}{arXiv:2610.18600v1}
+(2026).
+\bibitem{jt}
+M.~S.~Jacobson and C.~M.~Tennenhouse, \emph{Oriented graph saturation},
+J. Combin. Math. Combin. Comput. \textbf{80} (2012), 157--169.
+\href{https://combinatorialpress.com/jcmcc-articles/volume-080/oriented-graph-saturation/}{Publisher's archive}.
+\end{thebibliography}
+\end{document}
