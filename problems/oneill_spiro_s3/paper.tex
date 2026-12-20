@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sat}{\operatorname{sat}_{\circ}}
+\title{Linear saturation for the convex geometric pattern \(S_3\)}
+\date{}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+
+\begin{abstract}
+In a strictly convex polygon, two triangles form \(S_3\) if they share
+exactly one vertex and their opposite sides cross. O'Neill and Spiro conjectured
+that the minimum size of an \(S_3\)-saturated family of triangles is
+of order \(n\log_2 n\). We construct such a family of \(3n-8\) triangles
+on every \(n\)-gon with \(n\ge 3\). Together with the elementary lower
+bound \(n\) for \(n\ge 4\), this gives order \(n\).
+\end{abstract}
+\maketitle
+
+Let \(0,1,\dots,n-1\) label the vertices of a strictly convex \(n\)-gon
+in cyclic order. A triangle is a three-element subset of the vertices.
+Two triangles form \(S_3\) if they share exactly one vertex and the two
+sides opposite that vertex cross in their interiors. Equivalently, on
+deleting the shared vertex, the four remaining vertices alternate
+between the two triangles around the polygon. This is \(S_3\) in
+Figure~1 of O'Neill and Spiro~\cite{OS}. For instance, when \(n\ge 5\),
+\(\{0,1,3\}\) and \(\{0,2,4\}\) form \(S_3\), since the opposite
+sides have endpoints \(1,2,3,4\) in alternating order.
+
+A family is \emph{\(S_3\)-saturated} if it contains no \(S_3\) but
+adding any missing triangle creates one. Write \(\sat(n,S_3)\) for
+its minimum possible size. O'Neill and Spiro proved a linear lower
+bound and an \(O(n\log n)\) upper bound, and conjectured that the
+logarithmic factor is necessary \cite[Conjecture~2 of the preprint]{OS}.
+The problem is about the \emph{smallest maximal} \(S_3\)-free family,
+not the largest \(S_3\)-free family studied, for example, by Lin~\cite{Lin}.
+
+\begin{theorem}
+For every \(n\ge 3\) there is an \(S_3\)-saturated family of size
+\(3n-8\). For \(n\ge 4\) we have
+\[
+  n \le \sat(n,S_3)\le 3n-8 .
+\]
+In particular, \(\sat(n,S_3)=\Theta(n)\).
+\end{theorem}
+
+\begin{proof}
+Use the following three disjoint families:
+\[
+\begin{aligned}
+ \mathcal A &= \bigl\{\{0,1,j\}: 2\le j\le n-1\bigr\},\\
+ \mathcal B &= \bigl\{\{0,i,i+1\}: 2\le i\le n-2\bigr\},\\
+ \mathcal C &= \bigl\{\{i,i+1,i+2\}: 1\le i\le n-3\bigr\}.
+\end{aligned}
+\]
+They have \(n-2,n-3,n-3\) members, respectively. Put
+\(\mathcal H=\mathcal A\cup\mathcal B\cup\mathcal C\).
+
+\smallskip\noindent\textbf{No forbidden pair.}
+A triangle consisting of three cyclically consecutive vertices
+cannot form \(S_3\) with any other triangle. If the common vertex is
+at one end of the run of three, the other two vertices are consecutive.
+If it is in the middle, the open arc between the other two vertices
+along that run contains only the common vertex. In either case,
+one of the two arcs between the exclusive endpoints contains no
+exclusive endpoint of the other triangle, so the four cannot alternate.
+This deals with every triangle in \(\mathcal C\).
+
+Any two triangles in \(\mathcal A\cup\mathcal B\) share \(0\).
+If they share another vertex, they do not form \(S_3\). Otherwise
+we need only examine their sides opposite \(0\). For two triangles
+in \(\mathcal A\), those sides would share \(1\), so this case
+does not occur. A triangle in \(\mathcal B\) has consecutive
+endpoints on its side opposite \(0\), which cannot cross any side
+properly. Thus \(\mathcal H\) is \(S_3\)-free.
+
+\newpage\noindent\textbf{Adding a missing triangle.}
+First let the missing triangle be \(\{0,b,c\}\), where \(b<c\).
+Its absence from \(\mathcal A\cup\mathcal B\) implies \(b\ge 2\)
+and \(b+1<c\). The triangle \(\{0,1,b+1\}\) belongs to \(\mathcal A\).
+Their exclusive endpoints occur in the order \(1<b<b+1<c\), so the
+two triangles form \(S_3\) with shared vertex \(0\).
+
+Now let the missing triangle be \(\{a,b,c\}\), where \(0<a<b<c\).
+Because it does not belong to \(\mathcal C\), at least one of the gaps
+\(b-a\) and \(c-b\) exceeds \(1\). If \(c-b\ge 2\), take \(d=b+1\);
+otherwise take \(d=b-1\). Then \(a<d<c\), \(d\ne b\), and \(d\)
+and \(b\) are consecutive and both at least \(2\). Thus
+\(\{0,b,d\}\in\mathcal B\). The two triangles share just \(b\),
+and their exclusive endpoints alternate in the order \(0<a<d<c\).
+This gives an \(S_3\) in the second case as well.
+
+\smallskip\noindent\textbf{Lower bound.}
+For \(n\ge 4\) there are \(n\) distinct triangles consisting of three
+cyclically consecutive vertices. As noted above, no such triangle can
+form \(S_3\) with any other. Hence none can be missing from a saturated
+family, which gives the lower bound.
+\end{proof}
+
+Since \(n\log n\) grows faster than \(3n-8\), the construction
+refutes the conjecture. The proof does not determine the sharp
+linear coefficient or the exact minimum.
+
+\smallskip\noindent\textbf{Formal verification.}
+The accompanying Lean~4 file \texttt{lean/main.lean} represents each
+triangle by its strictly increasing triple of vertex labels.
+The predicate \texttt{Pattern} expresses alternation of the four
+exclusive endpoints, in either orientation, together with a shared
+vertex. Thus it depends only on the cyclic order, not on coordinates.
+The formalization proves the two bounds above by constructing a
+duplicate-free family and showing that each saturated family contains all
+cyclically consecutive triples. It also shows that for any natural numbers \(k,N\) there is an \(n\ge N\) with a saturated
+family of size \(m\) satisfying \(km<n\lfloor\log_2 n\rfloor\).
+This rules out any positive eventual lower constant in the conjecture.
+The principal Lean theorems are listed below.
+\begin{quote}\small
+\lean{ConvexS3.exists_saturated_fan}\\
+\lean{ConvexS3.linear_order_of_growth}\\
+\lean{ConvexS3.refutes_logarithmic_lower_bound}
+\end{quote}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{OS}
+J.~O'Neill and S.~Spiro,
+\emph{Saturation problems in convex geometric hypergraphs},
+European Journal of Combinatorics \textbf{110} (2023), 103702.
+\href{https://doi.org/10.1016/j.ejc.2023.103702}{DOI: 10.1016/j.ejc.2023.103702};
+\href{https://arxiv.org/abs/2109.09931}{arXiv:2109.09931}.
+
+\bibitem{Lin}
+Q.~Lin, \emph{The odd-order convex geometric \(S_3\) extremal problem},
+preprint (2026), \href{https://arxiv.org/abs/2612.28583}{arXiv:2612.28583}.
+\end{thebibliography}
+\end{document}

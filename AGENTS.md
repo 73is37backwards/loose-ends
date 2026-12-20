@@ -135,8 +135,9 @@ result); `## Prior and independent work`. Add the problem to the top-level READM
 
 ## Papers
 
-`paper.tex` uses `amsart`, author "Álex Lidón Murcia", and cites the Lean theorem names with
-`\lean{...}`. Build with `pdflatex paper.tex` (twice for references) and commit `paper.pdf`
+`paper.tex` uses `amsart` and cites the Lean theorem names with `\lean{...}`.
+
+If no author is listed, the result was obtained entirely with AI. Build with `pdflatex paper.tex` (twice for references) and commit `paper.pdf`
 next to the source. Do not commit `.aux`, `.log`, `.out`.
 
 ## Scripts

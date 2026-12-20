@@ -14,6 +14,7 @@ import problems.erdos_0835.lean.projection
 import problems.erdos_0835.lean.exceptional
 import problems.txgraffiti_0003.lean.main
 import problems.rivera_kth_roots.lean.main
+import problems.oneill_spiro_s3.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -134,3 +135,7 @@ import problems.rivera_kth_roots.lean.main
 #print axioms ZarankiewiczRL.no_perfect_fourteen
 #print axioms ZarankiewiczRL.exact14
 #print axioms ZarankiewiczRL.zarankiewicz14
+
+#print axioms ConvexS3.exists_saturated_fan
+#print axioms ConvexS3.linear_order_of_growth
+#print axioms ConvexS3.refutes_logarithmic_lower_bound
