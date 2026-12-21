@@ -1,5 +1,6 @@
 module
 
+import problems.oriented_transitive_weight_saturation.lean.main
 import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
 import problems.erdos_0727.lean.k3.formal_conjectures
@@ -259,3 +260,5 @@ import problems.oriented_double_weight_saturation.lean.main
 #print axioms OrientedBlowup.weighted_card_shape_rigid
 #print axioms OrientedBlowup.distinct_prime_certificate_rigid
 #print axioms OrientedBlowup.weighted_distinct_prime_linear
+
+#print axioms OrientedBlowup.transitive_weighted_exact_at_order
