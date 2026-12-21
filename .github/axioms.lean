@@ -1,5 +1,6 @@
 module
 
+import problems.oriented_prime_near_uniform_saturation.lean.bounded
 import problems.oriented_transitive_weight_saturation.lean.main
 import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
@@ -262,3 +263,7 @@ import problems.oriented_double_weight_saturation.lean.main
 #print axioms OrientedBlowup.weighted_distinct_prime_linear
 
 #print axioms OrientedBlowup.transitive_weighted_exact_at_order
+
+#print axioms OrientedBlowup.near_uniform_unequal_bounded_iff
+#print axioms OrientedBlowup.near_uniform_unequal_exact_at_order
+#print axioms OrientedBlowup.near_uniform_unequal_linear
