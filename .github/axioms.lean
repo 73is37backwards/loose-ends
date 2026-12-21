@@ -25,6 +25,8 @@ import problems.boskovic_keszegh_oriented_saturation.lean.main
 import problems.dfpp_nearly_ramsey_triangles.lean.main
 import problems.fo_sparse_graph_minima.lean.main
 
+import problems.dfpp_circular_reconfiguration.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -182,3 +184,8 @@ import problems.fo_sparse_graph_minima.lean.main
 #print axioms FiniteFO.component_semantics
 #print axioms FiniteFO.finite_family_saturation_periodicity
 #print axioms FiniteFO.ordinary_FO_sparse_periodicity
+
+#print axioms PiecewiseRamsey.rational_reconfiguration_criterion
+#print axioms PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path
+#print axioms PiecewiseRamsey.rational_families_near_iff_no_cyclic_path
+#print axioms PiecewiseRamsey.half_classification_chord
