@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sat}{\operatorname{sat}_{\to}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\title[Near-uniform weights in oriented saturation]{Oriented saturation of prime tournament blow-ups with near-uniform weights}
+\subjclass[2020]{05C20, 05C35}
+\keywords{oriented saturation, prime tournament, vertex-transitivity}
+\begin{document}
+\begin{abstract}
+Let \(F\) be an independent blow-up of a prime tournament, with unequal positive part sizes and with the largest size less than twice the smallest. Write \(e\) for a disjoint directed edge. We prove that the oriented saturation number of \(F+e\) grows linearly except when the base is vertex-transitive and exactly one part is smaller than the others, which all have the same size. In the exceptional case we determine the exact eventual value.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+An oriented graph has no loops or opposite arcs. A host is \(P\)-saturated if it contains no copy of \(P\) but adding an arc in either direction between any nonadjacent pair creates a copy. Copies are ordinary, not induced: extra arcs in the host are allowed. Write \(\sat(n,P)\) for the minimum number of arcs of an \(n\)-vertex \(P\)-saturated host.
+
+A tournament is \emph{prime} if it has no proper module of size at least two. A module is a set whose vertices all look the same to any vertex outside it: that vertex sends arcs to all of the set, or receives from all of it. A tournament is \emph{vertex-transitive} if for any two vertices there is a direction-preserving automorphism sending one to the other.
+
+\begin{theorem}\label{thm:main}
+Let \(Q\) be a prime tournament on \(q\ge3\) vertices. Replace each vertex \(i\) of \(Q\) by an independent set of positive size \(w_i\), and orient every cross arc according to \(Q\). Call the result \(F\), and let \(e\) be a disjoint directed edge. Set \(r=\sum_i w_i\), \(u=\min_i w_i\), and \(M=\max_i w_i\). Assume \(u<M<2u\).
+
+The number \(\sat(n,F+e)\) is bounded as \(n\) grows if and only if \(Q\) is vertex-transitive and the weight profile has exactly one part of size \(u\) and \(q-1\) parts of a common size \(s>u\). In this case put
+\[
+E=
+\begin{cases}
+\binom{qs}{2},&s=u+1,\\
+s^2\binom q2,&s\ge u+2 .
+\end{cases}
+\]
+Then \(\sat(n,F+e)=E\) for all \(n\ge\max\{qs,2E\}\). In every other case \(\sat(n,F+e)=\Theta(n)\).
+\end{theorem}
+
+For example, in the five-vertex cyclic tournament each vertex points to the next two. For this base, sizes \((2,3,3,3,3)\) eventually give \(105\) arcs, while \((3,5,5,5,5)\) eventually give \(250\). The theorem assumes the weights are unequal. The balanced family has the earlier common-card criterion \cite{Balanced}. For \(q=3\), the unequal case is already covered by the exact classification for directed triangles \cite{Triangle}. Bo\v{s}kovi\'c and Keszegh \cite{BK} give a finite decision procedure for the more general \(F+e\) problem. Their Claim~3.8 and Proposition~3.10 also yield boundedness for the construction in the case \(s=u+1\). The result here is the explicit criterion and exact cost in the stated unequal-weight range. It does not settle their Question~4.4 for arbitrary patterns.
+
+\section{What two isolates imply}
+
+Assume \(H\) is a saturated host with two isolated vertices. Every vertex of \(F\) has at least two neighbours because \(q\ge3\) and all weights are positive. Adding an arc between the isolates therefore forces an old \(F\)-copy, with the added arc serving as \(e\). Likewise, adding an arc between any active vertex \(x\) and an isolate forces an old \(F\)-copy avoiding \(x\). In fact the isolate cannot belong to \(F\) even after the insertion. Here an active vertex means one incident with an arc.
+
+The complement of every \(F\)-copy is independent, since otherwise it contains an arc disjoint from the copy. In particular any neighbour of an omitted vertex lies in the copy. Every active vertex belongs to some copy: choose a copy avoiding one of its neighbours. Let the active order be \(r+t\). The avoiding copy for an active vertex shows \(t\ge1\). For any copy \(C\) its omitted active vertices \(W_C\) form an independent \(t\)-set, and all these sets cover the active vertices.
+
+\section{Small omissions: \(t<u\)}
+
+For copies \(C,D\) on different vertex sets, put \(m=|C\setminus D|=|D\setminus C|\). The lost vertices belong to a single old part \(i\), and the gained vertices to a single new part \(j\), by independence of the omissions. Since \(m\le t<u\), every part from either copy survives in \(C\cap D\).
+
+The two partitions of \(C\cap D\) have the same prime quotient \(Q\). We use the overlap rigidity from \cite{Cards}; the argument is included here. Their parts coincide up to a direction-preserving automorphism \(\sigma\) of \(Q\). To see the rigidity, any proper module in a graph partitioned over \(Q\) is contained in one part. Otherwise the labels it meets form a nontrivial module by comparing arcs from a representative of any outside part. Primeness forces it to meet all parts, but an outside vertex in any part then sees both directions: every vertex of a prime tournament of order at least three has an in-neighbour and an out-neighbour. This is impossible for a module. Applying rigidity to both partitions gives the claimed correspondence.
+
+In old labels let \(a=\sigma^{-1}j\), the class in which the gain appears after alignment. Equality of the sizes of the intersected parts gives, for every old label \(k\),
+\[
+w_k+m{\bf1}_{k=a}=w_{\sigma k}+m{\bf1}_{k=i}.
+\tag{1}\label{eq:balance}
+\]
+The reverse alignment uses \(\sigma^{-1}\).
+
+Fix \(v\in W_C\). Choose any neighbour \(x\) in \(C\), and a copy \(D\) avoiding \(x\). This copy contains \(v\) since its complement is independent. The aligned label \(a\) of the entering vertex \(v\) certifies its orientation toward surviving vertices of all old classes except \(a\). Thus \(v\) has neighbours in at least \(q-1\) old classes.
+
+This label \(a\) does not depend on the avoiding copy. First compare copies avoiding neighbours in different old classes. If the aligned labels differed, primeness would give a third class whose direction to those two labels differs; otherwise the pair of labels would be a module. One of the two copies retains the entire third class, and the other retains a vertex there. Their forced orientations to \(v\) would disagree on that vertex. For two avoidances with the same loss class, compare both to an avoidance at a neighbour in a different old class. This exists because \(q-1\ge2\). Denote the common label by \(a(v)\). In fact \(v\) has the prescribed orientation to every vertex in each old class other than \(a(v)\): to see an entire such class, avoid a neighbour in a different class.
+
+For any \(i\ne a(v)\), choose a neighbour of \(v\) in \(C_i\) and avoid it. Equation \eqref{eq:balance} gives \(w_{\sigma i}<w_i\). Thus no label except \(a(v)\) can have minimum weight in its automorphism orbit. As each orbit has a minimizer, there is just one orbit and the minimum label \(h=a(v)\) is unique. The same label is determined for every omitted vertex and for every original copy, since the base weights are fixed.
+
+Now fix \(i\ne h\), choose \(x\in C_i\), and let \(D\) avoid it. Every \(v\in W_C\) is adjacent to \(x\), hence every such \(v\) is in \(D\). Therefore \(m=t\). Compare \(D\) to \(C\): \(C\) avoids a neighbour \(v\in D\) of \(x\), and \(x\) enters. Its aligned label in \(D\) is \(\sigma(i)\), so \(\sigma(i)=h\). Equation \eqref{eq:balance} now yields \(w_i=u+t\). This holds for every \(i\ne h\).
+
+Put \(s=u+t\). The \(q\) blocks \(C_h\cup W_C\) and \(C_i\) for \(i\ne h\) all have size \(s\). Their cross orientations are those of \(Q\), by the uniform adjacencies just proved. If \(t\ge2\), any \(t\)-subset of any block can be omitted from an \(F\)-copy: use a base automorphism to place the unique small class there. Independence of omissions implies every block is independent. The cost is \(s^2\binom q2\). If \(t=1\), the active order is \(r+1\). Inserting an arc between active vertices cannot increase it to the \(r+2\) vertices needed for \(F+e\); hence no such missing pair exists. The active host is a tournament and the cost is \(\binom{qs}{2}\).
+
+\section{Large omissions: \(t\ge u\)}
+
+Let \(L\) be the simple graph of missing adjacencies on the active vertices. Every omission is a clique in \(L\), hence is contained in a single component. Coverage shows each component has size at least \(t\). The general missing-component bound \cite{Doubled} gives size at most \(M\): after an omission each remaining component is contained in one copy part, and \(\Delta(L)\le M+t-1\) because every active vertex occurs in a copy and so has at least \(r-M\) neighbours in the host. The mass hypothesis \(r\ge2M\) follows from \(r\ge M+2u>2M\).
+
+Take a copy omitting in component \(X\) of \(L\). The residual part of \(X\) has size at most \(M-t<u\), so every class of the copy contains an intact component. Each intact component sits in one class by connectivity in \(L\), and a class cannot contain two such components because \(2t\ge2u>M\). There are therefore exactly \(q+1\) components of \(L\), including \(X\). Any two have uniform cross orientations: omit in a third, which is possible by coverage, and the specified two belong to distinct classes of that copy. Thus the quotient is a tournament \(R\), and every deletion \(R-X\) is isomorphic to \(Q\).
+
+The tournament \(R\) is prime. Indeed, a proper module of size between \(2\) and \(q-1\) stays proper and nontrivial when one deletes a vertex outside it. A proper module of size \(q\) stays proper of size \(q-1\ge2\) when one deletes a vertex inside it. In either case a prime deletion card would have a nontrivial proper module. Now if a residual vertex of \(X\) survives an omission in \(X\), it joins the class of some intact component \(Y\). The directions from \(X,Y\) to all other components agree, by comparing that residual vertex and a vertex of \(Y\) to the other copy classes and using the quotient directions. Then \(\{X,Y\}\) would be a module in \(R\). So nothing in \(X\) survives. Coverage gives that all components have size \(t\), and every class of a copy has this size. Since the weights are unequal, this case is impossible.
+
+\section{Constructions and eventual values}
+
+When \(Q\) is vertex-transitive and the weights are \(u,s,\ldots,s\), start with \(q\) blocks of size \(s\), oriented between blocks according to \(Q\). Leave every block independent if \(t=s-u\ge2\); use any tournament in each block if \(t=1\). Add isolates to get order \(n\ge qs\). For \(t\ge2\), any copy of \(F\) uses all \(q\) blocks (its order exceeds \((q-1)s\)), and each block meets at most one class because its interior is independent. The classes therefore line up with the blocks, and the only omitted active vertices lie in a single independent block. For \(t=1\), the host instead has only \(r+1\) active vertices. In both cases the host avoids \(F+e\).
+
+For any inserted arc keep it as the separate \(e\). When one or both of its endpoints are active, those active endpoints belong to a single block; both can be active only when \(t\ge2\). Place the unique small class in this block by vertex transitivity, and choose its \(u\) vertices avoiding the endpoints. There is room because the block has \(t\) spare places. If both endpoints were isolated, any copy of \(F\) works. This proves literal saturation in both orientations. The constructed host has the claimed cost \(E\). If \(n\ge2E\), any cheaper host would have at least \(n-2(E-1)\ge2\) isolates, and the preceding classification shows that it cannot have fewer than \(E\) arcs.
+
+Finally, if the exceptional profile is absent then a saturated host has at most one isolate and at least \(\lceil(n-1)/2\rceil\) arcs. For \(n\ge r\), start instead with one copy of \(F\) and \(n-r\) isolates. Maximize by adding arcs while continuing to avoid \(F+e\). Every arc meets the initial copy, because a disjoint arc would already yield \(F+e\). This gives a saturated host with at most \(rn\) arcs and proves the linear order.
+
+\section{Formal verification}
+
+The boundedness criterion, exact-value theorem and linear bounds are checked in
+Lean 4.36 with Mathlib. The declaration names are
+\begin{center}
+\small\ttfamily
+near\_uniform\_unequal\_bounded\_iff\\
+near\_uniform\_unequal\_exact\_at\_order\\
+near\_uniform\_unequal\_linear.
+\end{center}
+The exact-value theorem contains both a saturated witness and a lower
+bound for every host at the stated orders. The linear result checks
+the explicit bounds \(\lceil(n-1)/2\rceil\) and \(rn\) for \(n\ge r\).
+The description of all possible orientations inside the complete
+blocks when \(s=u+1\) is a refinement in the written argument; the
+exact-value theorem uses one canonical witness.
+
+\begin{thebibliography}{9}
+\bibitem{BK} V. Bo\v{s}kovi\'c and B. Keszegh, \emph{Saturation and semisaturation of oriented graphs}, arXiv:2610.18600v1, 2026. \url{https://arxiv.org/abs/2610.18600v1}.
+\bibitem{Balanced} \emph{Oriented saturation of balanced tournament blow-ups}, \texttt{loose-ends}, 2026. \href{https://github.com/73is37backwards/loose-ends/pull/40}{PR~40}.
+\bibitem{Doubled} \emph{Oriented saturation of prime tournament blow-ups with one doubled class}, \texttt{loose-ends}, 2026. \href{https://github.com/73is37backwards/loose-ends/pull/44}{PR~44}.
+\bibitem{Triangle} \emph{Saturation of unequal blow-ups of a directed triangle with a disjoint arc}, \texttt{loose-ends}, 2026. \href{https://github.com/73is37backwards/loose-ends/pull/42}{PR~42}.
+\bibitem{Cards} \emph{Linear oriented saturation from two prime deletion cards}, \texttt{loose-ends}, 2026. \href{https://github.com/73is37backwards/loose-ends/pull/43}{PR~43}.
+\end{thebibliography}
+\end{document}
