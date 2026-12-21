@@ -27,6 +27,8 @@ import problems.fo_sparse_graph_minima.lean.main
 
 import problems.dfpp_circular_reconfiguration.lean.main
 
+import problems.li_xu_gerbner_liu_unique_diamond.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -189,3 +191,9 @@ import problems.dfpp_circular_reconfiguration.lean.main
 #print axioms PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path
 #print axioms PiecewiseRamsey.rational_families_near_iff_no_cyclic_path
 #print axioms PiecewiseRamsey.half_classification_chord
+
+#print axioms UniqueDiamond.copyEquivActual
+#print axioms UniqueDiamond.actual_count_formula
+#print axioms UniqueDiamond.square_formula
+#print axioms UniqueDiamond.degree_identity
+#print axioms UniqueDiamond.conjecture11
