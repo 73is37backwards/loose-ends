@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title[Triangulation extension on the moment curve]{Optimal triangulation extension on the moment curve in dimensions three and four}
+\subjclass[2020]{52B12, 68U05, 05C85}
+\keywords{cyclic polytope, triangulation, moment curve, range minimum}
+\begin{document}
+\begin{abstract}
+Let \(\Delta\) be a geometric simplicial complex on \(n\) vertices
+of the moment curve in dimension three or four. An extension of
+\(\Delta\) to a triangulation of their convex hull, without new
+vertices, can be computed in \(\Theta(n^2)\) worst-case word-RAM
+time when the vertices are given in curve order and the top
+simplices are listed explicitly. This answers the running-time
+problem of Lee and Nevo in both dimensions. We summarize the
+previously documented three-dimensional algorithm. In dimension
+four, we give a quadratic algorithm for completing the triangle
+family and for recovering the full triangulation from that family.
+\end{abstract}
+\maketitle
+
+\section{The extension problem}
+Place \(n\ge d+1\) vertices in parameter order on
+\(\gamma_d(t)=(t,t^2,\ldots,t^d)\), and label them
+\(0,\ldots,n-1\). Their convex hull is the cyclic polytope
+\(C(n,d)\). A geometric simplicial complex \(\Delta\) on
+these vertices is given by its maximal faces, or by an
+unduplicated list of faces. The task is to list the
+\(d\)-simplices of a triangulation of \(C(n,d)\) containing
+\(\Delta\), without new vertices.
+
+Lee and Nevo proved that such an extension always exists for
+\(d=3,4\) \cite[Theorem~1.2(i)]{LN}. They asked how fast it can
+be found in the worst case \cite[Problem~5.1]{LN};
+the same question is Problem~4.1 in the proceedings version
+\cite{LNproc}. Their greedy algorithm takes \(O(n^5)\)
+time in both dimensions \cite[Proposition~5.2]{LN}.
+We address this running-time question, not the existence theorem.
+
+\begin{theorem}\label{thm:main}
+For \(d=3,4\), the worst-case time to compute an explicit
+extending triangulation is \(\Theta(n^2)\) on a word RAM,
+with \(O(n^2)\) auxiliary words, when the vertices are given
+by their ranks along the moment curve.
+\end{theorem}
+
+A word has \(\Theta(\log n)\) bits, enough for polynomial-size
+array addresses and counts. We use unit-cost word arithmetic,
+shifts, bit operations, and word array access. If the ranks
+are not supplied, sorting by curve parameter adds
+\(O(n\log n)\) comparisons. There is no claim of a bit bound
+for arbitrary input coordinates. The input has \(O(n^2)\)
+faces if it is unduplicated: by the existence theorem it is a
+subcomplex of a triangulation, and in either dimension a
+triangulation has \(O(n^2)\) top simplices. Repeated input
+records would add their reading cost.
+
+\section{Dimension three in brief}
+The dimension-three algorithm has a separate account
+\cite{D3}. A prescribed triangle \(abc\), with \(a<b<c\),
+requires its three edges and forbids the pairs \(uv\) with
+\(a<u<b<v<c\); those are precisely the edges that pierce it.
+The circuit criterion of Lee and Nevo
+\cite[Proposition~2.2]{LN} shows that these conditions, together
+with the prescribed edges, enforce the given triangles.
+Their Proposition~3.3 then enforces the prescribed tetrahedra.
+All forbidden pairs are marked in quadratic time by adding
+one rectangular range update per prescribed triangle.
+
+Froese and Renken encode a cyclic three-dimensional triangulation
+by a persistent graph on the ordered interior vertices
+\cite[Definition~2.1 and Theorem~2.8]{FR}. Above, the graph of
+allowed edges contains the consecutive path and obeys their
+X-property: for \(a<b<c<d\), allowed \(ac,bd\) imply allowed
+\(ad\). The greatest subgraph in which each nonconsecutive
+edge has a two-edge split is still X-closed. It can be
+computed row by row using the largest earlier right
+neighbor in the current row as its only candidate split, by the consecutive-neighbor rule
+\cite[Lemma~1.5]{FR}. It contains the edge set of every
+extension, so it contains the prescribed edges. Two sweeps
+implement Froese and Renken's inverse formula in quadratic
+time. For the lower bound here, prescribing the complete
+one-dimensional complex forces \(\binom{n-2}{2}\)
+tetrahedra, one for each edge on the interior vertices.
+The segments of this input meet properly, since any at most
+four distinct moment-curve points are affinely independent.
+
+\section{Dimension four: the triangle skeleton}
+Cyclic four-polytopes are \(2\)-neighborly, so every pair
+of vertices occurs in every triangulation. It suffices to
+extend the set \(P\) of input triangles, including the
+triangular faces of higher-dimensional input simplices
+\cite[Proposition~3.3]{LN}.
+For two triangles, the six-point alternating circuit is the
+only obstruction to meeting in a common face
+\cite[Proposition~2.2]{LN}; it is Proposition~2.1 of
+\cite{LNproc}.
+
+Call the triples \((x,y,z)\) with first label \(x\) \emph{row
+\(x\)}. Process the rows in increasing \(x\). Accept a triple if
+it is compatible with every earlier accepted triple and every
+prescribed triple in a later row. No two triples in one row
+interfere, since they share \(x\). Every prescribed triple
+is accepted: earlier rows were checked against it, and
+prescribed triples are mutually compatible. Thus the accepted
+family \(H\) is compatible, and any omitted triangle has an
+alternating partner in \(H\) (either accepted earlier or
+prescribed later). The existence theorem extends \(H\)
+to a triangulation, whose triangles must be exactly \(H\)
+by this maximality. In particular \(|H|=O(n^2)\).
+The challenge is to carry out the rule without scanning all
+\(\binom n3\) candidates.
+
+\subsection{Two tests for a candidate}
+Fix \(x<y<z\). An earlier accepted triple can obstruct
+\((x,y,z)\) only in the order \(a<x<b<y<c<z\).
+A later prescribed triple can obstruct it only in the order
+\(x<a<y<b<z<c\). Introduce the following quantities:
+\begin{align*}
+ M(y,z)&=\max\{a:\ (a,b,c)\in P,\ a<y<b<z<c\},\\
+ B_x(c)&=\min\{b:\ (a,b,c)\text{ was accepted},\ a<x<b\},\\
+ U_x(y)&=\min\{c:\ y<c,\ B_x(c)<y\}.
+\end{align*}
+An empty maximum for \(M\) is \(-1\); empty minima for
+\(B_x\) and \(U_x\) are \(n\) and \(n-1\), respectively.
+The acceptance test is now
+\begin{equation}\label{eq:test}
+   y<z\le U_x(y)\quad\text{and}\quad M(y,z)\le x.
+\end{equation}
+The equality cases matter. For example, \(z=U_x(y)\)
+shares the last label with a putative earlier witness,
+so that witness does not obstruct it.
+
+\subsection{Static rows and output-sensitive reporting}
+To compute \(M\), let \(C(a,b)\) be the largest last label
+of a prescribed triple with first two labels \(a,b\), or
+\(-1\). For each \(a\), sweep \(z\) upward and compute
+\[
+ L(a,z)=\max\{b<z:C(a,b)>z\}, 
+\]
+with empty value \(-1\). At step \(z\), push
+\(b=z-1\) if it has not expired, and discard expired
+entries at the top until the stack is empty or the top
+survives. Keys are pushed in increasing order and their
+expiry is permanent. The surviving top is thus the largest
+valid key. For each fixed \(z\), sweep \(y\) upward in the
+same way, pushing \(a=y-1\) with expiration threshold
+\(L(a,z)\). The resulting maximum is \(M(y,z)\).
+These two sweeps take \(O(n^2)\) time.
+
+Build a static range-minimum structure on each row
+\(M(y,\cdot)\), with \(O(n)\) preprocessing per row and
+constant query time \cite{BFC}. For fixed \((x,y)\), query a
+minimizer on the interval \([y+1,U_x(y)]\). If its value
+exceeds \(x\), report nothing there. Otherwise report that
+position and recurse on the two subintervals on its sides.
+This uses at most \(2k+1\) nonempty interval queries when
+\(k\) triangles are reported, even if the acceptable
+positions do not form an interval.
+
+\subsection{The row bound and the online schedule}
+Once the values \(B_x(c)\) are available, obtain all
+\(U_x(y)\) by a descending sweep of \(y\). At step \(y\),
+introduce \(c=y+1\) if \(B_x(c)<y\). Pop stack entries
+at the top while \(B_x(c)\ge y\). Introduced keys \(c\)
+decrease, and a discarded key never becomes valid at a
+smaller \(y\). Thus the top, when present, is the smallest
+valid \(c\). Each key is pushed and popped at most once;
+the sweep costs \(O(n)\) for one \(x\).
+
+For each last label \(c\), maintain an independent calendar
+of middle labels \(b\). On entering row \(x\), read the
+smallest previously inserted \(b>x\) from each calendar;
+this gives all of \(B_x\). Use these values to complete
+the entire row, and only then insert \(b\) into calendar
+\(c\) for each newly accepted triangle \((x,b,c)\).
+The same key may be inserted more than once.
+A calendar needs to support a unit-step clock, insertion
+of a key strictly after the clock, and a reading of the
+least inserted key strictly after the clock.
+
+\smallskip
+\noindent\emph{A row in action.}
+Take eight labels \(0,\ldots,7\) and prescribe \(136\) and
+\(246\), where \(abc\) abbreviates \((a,b,c)\).
+In row \(x=1\), consider \(y=3\). Row zero has accepted
+\(026\), giving \(B_1(6)=2\). The analogous keys at last
+labels \(4\) and \(5\) were blocked by \(136\) in row zero,
+so \(U_1(3)=6\). Hence \(137\) is ruled out by the past
+witness \(026\). Of the three positions \(4,5,6\) in the
+remaining interval, the future prescribed triple \(246\)
+rules out \(5\) through \(1<2<3<4<5<6\), but leaves \(4\)
+and \(6\). The reporting procedure therefore emits \(134\)
+and \(136\). Their keys \(3\) are inserted at the end of row
+one, in calendars \(4\) and \(6\), respectively.
+They can affect later rows, not their own row.
+
+\section{A calendar with linear total work}
+We give the calendar construction because charging a
+logarithmic search to every read or every triangle would
+lose the desired time bound. One calendar with \(n\) ticks,
+\(n\) reads, and \(I\) insertion calls takes \(O(n+I)\) total
+time and \(O(n)\) words. Its historical information does not
+need deletions: a key expires exactly when the clock
+reaches it.
+
+Pad the universe of ranks to \([0,N)\), with \(N=2^K\) and
+\(n\le N<2n\); padded ranks are never inserted. Choose leaf
+size \(S_0=2^h=\Theta(\log n)\) with \(S_0\le K/2\).
+Above a level of blocks of size \(2^u\), use blocks of
+size \(2^{\min(K,\lfloor3u/2\rfloor)}\). These are aligned
+partitions of the padded universe, each block comprised of
+consecutive children. Handle bounded small \(n\) directly,
+so the exponents strictly increase. There are
+\(D=O(\log\log n)\) levels and \(O(n/S_0)\) tree edges.
+If a block has size \(S\) and its children have size \(B\),
+then \(B\ge S^{2/3}\).
+
+Each leaf stores a bitmap of all keys ever inserted there.
+Each internal block stores a pointer to its leftmost child
+that has ever received an insertion, or records that it
+is empty. When a child becomes occupied for the first
+time it updates its parent's pointer, if necessary, and
+the parent announces occupation upward only if the parent
+was itself empty. Thus each tree edge contributes at most
+one announcement. If a whole block lies strictly in the
+future, its historical occupancy is current occupancy;
+following these pointers to a leaf and finding its first
+set bit recovers its least occupied key.
+
+At clock \(x\) the blocks containing \(x\) form its active
+path. At each internal level cache the numeric minimum in
+the children \emph{strictly to the right} of the active
+child, or an empty sentinel. These sibling ranges
+partition the part of the future outside the active leaf.
+Keep a word of occupancy bits for the cached levels.
+A read first looks for a set bit strictly after \(x\) in
+the active leaf. If none exists, the lowest nonempty cache
+gives the answer, because the future siblings lower in
+the tree precede those higher in the tree.
+
+\smallskip
+\noindent\emph{Insertion.}
+Insert the key's leaf bit and make any first-occupation
+announcements. The only possible change to the path caches
+is at the least common block containing \(x\) and the
+inserted \(b>x\): only there does \(b\) belong to a future
+sibling. Replace its numeric minimum if \(b\) improves it.
+There is no cache change if the two ranks are in the same
+leaf. One can find this level in constant time from the
+highest set bit of \(x\mathbin{\mathrm{xor}}b\) and a shared
+table taking a bit position to the first block exponent
+exceeding it. Shared tables for the highest and lowest set
+positions use \(O(n)\) words and are filled by shifts in
+\(O(n)\) time. They cover rank differences below \(N\),
+leaf bitmaps with at most \(S_0\le K/2\) bits, and the
+\(D=O(\log\log n)\)-bit occupancy word on levels.
+
+\smallskip
+\noindent\emph{Advance.}
+On moving the clock by one, use the same XOR lookup
+to find the least common block of the old and new ranks.
+If the clock stays in its leaf, no cache changes.
+Otherwise all ancestors above the common block keep
+their active child, and hence their cache. At that common block
+rebuild only if the cached minimum is in the newly active
+child. At lower levels initialize the caches of the
+newly entered blocks. To rebuild or initialize, scan future
+children up to the first occupied one and recover its
+minimum by the historical descent. No scan examines a
+subtree that includes the current rank or a past rank.
+The active leaf itself needs no rebuilding: mask away
+positions at or before the clock when reading it.
+
+\smallskip
+\noindent\emph{Total cost.}
+A block of size \(S\) sees at most \(S/B\) child entries
+and one initialization, and each rebuild tests at most
+\(S/B\) child pointers. Summed over the \(N/S\) blocks
+at that level, this is \(O(NS/B^2)\). Since
+\(B\ge S^{2/3}\), the sum over levels is
+\(O(\sum_S NS^{-1/3})=O(n)\). This bound allows repeated
+scans of the same empty child; it does not rely on every
+child being scanned only once. There is at most one
+\(O(D)\)-time descent per rebuild and \(O(n/S_0)\)
+rebuilds in total, so descents take \(O(nD/S_0)=O(n)\)
+time. Announcements are bounded by the number of tree
+edges; all other insertion, tick, and read work takes
+\(O(n+I)\) time. Storage is at most linear in a calendar,
+and the bit tables are shared.
+
+There are \(n\) calendars, with \(n\) ticks and reads per
+calendar and \(|H|\) insertion calls in total. The number
+of examined intervals outside reported triangles is at most
+a constant times \(n^2+|H|\). Along with the static and local
+sweeps, this establishes the \(O(n^2)\) bound for constructing
+\(H\).
+
+\section{Dimension four: recovering the top simplices}
+It is not enough to output \(H\): the problem asks for
+the top simplices of a triangulation. We recover them from
+successive vertex links. This uses the adjacent-vertex
+contraction of Rambau and Santos
+\cite[Theorems~3.3 and 3.5]{RS}; see also the contraction
+and vertex-figure reconstruction of Oppermann and Thomas
+\cite[Section~2.2]{OT}. We describe how to implement
+the required links and inverse operations in quadratic time.
+
+\subsection{Each contracted skeleton and each link}
+Start with the exact skeleton \(H\). At stage \(w=1,\ldots,n-5\)
+the vertex set is \(0,w,w+1,\ldots,n-1\). Contract \(w\)
+to its immediate predecessor \(0\). The simplices not using
+\(w\) stay unchanged, those using \(w\) but not \(0\) project
+by replacing \(w\) with \(0\), and the top simplices
+containing both collapse to lower dimension.
+The new triangles are exactly the nondegenerate projected old
+triangles. Even if an old top simplex collapses, a triangle
+with three distinct projected vertices is a face of its
+projected simplex, which lies in the contracted complex
+by the contraction theorem. Conversely every triangle
+of a projected top simplex has an old triangle as a preimage. Surviving top simplices have distinct images.
+In fact a duplicate would have to come from \(0\) and \(w\)
+joined to the same four vertices. The two apices are on the
+same side of their common tetrahedron's hyperplane, since the
+defining affine functional on the moment curve is a polynomial
+with precisely those four roots and there is no intervening
+rank between the apices. Two different full-dimensional
+simplices sharing a facet on the same side cannot be cells
+of a triangulation.
+
+At stage \(w\), the link of \(w\) is a triangulation of a cyclic
+three-polytope with vertex order \((w+1,\ldots,n-1,0)\).
+Here is a way to see the order without assuming a geometric
+symmetry. Rotate the ranks to put \(w\) first. Alternation on
+six distinct ranks is invariant under cyclic rotation, so
+the rotated triangle family is still maximal and compatible.
+By Lee and Nevo it is the full skeleton of a triangulation;
+their Proposition~3.3 implies that the same labeled top
+simplices occur after rotation. In this realization, for
+first parameter \(t_w\), intersect the rays from \(w\) with
+a nearby slice of constant first coordinate. Dividing the
+coordinate differences by \(t-t_w\) gives the other three
+coordinates as monic polynomials in \(t\) of degrees
+\(1,2,3\). An invertible triangular affine change identifies
+these points with the three-dimensional moment curve in
+increasing order. All rays occur by \(2\)-neighborliness;
+a sufficiently close slice meets precisely the top
+simplices incident to \(w\). This establishes the link claim.
+
+Bucket the original triangles not containing \(0\) by their
+least label. They survive unchanged until that label is
+contracted, and no new nonroot triangle is created.
+Maintain a Boolean table \(R[a,b]\) for root triangles
+\(0ab\) in the current skeleton. The edges of the link of
+\(w\) are exactly the pairs in bucket \(w\), and the edges
+\(0a\) for which \(R[w,a]\) is true. After processing the
+link, add \(R[a,b]\) for each pair \((a,b)\) in bucket \(w\);
+entries containing a contracted label are no longer used.
+Every original bucket entry is processed once, and scanning
+all rows of \(R\) costs \(O(n^2)\).
+
+\subsection{Tetrahedra in the links}
+Apply Froese and Renken's inverse formula
+\cite[Definition~2.4 and Theorem~2.8]{FR}. For each edge
+\(i<j\) between interior ranks of the link, the tetrahedron
+is \(\{\ell,i,j,r\}\), where \(\ell\) is the last neighbor of
+\(j\) before \(i\) and \(r\) is the first neighbor of \(i\)
+after \(j\). To find these neighbors, stable counting-sort
+the complete link edge list by \((j,i)\) and by \((i,-j)\),
+and scan the corresponding columns and rows, reading each
+previous or next neighbor before updating it. The endpoints
+of the link are included in these scans, though an edge
+incident with one is not used as a middle pair.
+For a link of \(m_w\) vertices and \(e_w\) edges this uses
+\(O(m_w+e_w)\) work, not a dense scan for every link.
+Reattaching \(w\) gives all incident \(4\)-simplices at
+stage \(w\). The total of the \(m_w+e_w\) terms is
+\(O(n^2)\) by the root-row and bucket accounting above.
+
+\subsection{Undoing contractions without replaying the triangulation}
+After the last contraction the base case consists of five
+vertices, with a single \(4\)-simplex. Undo the contractions
+in reverse order conceptually. A cell from the link of \(w\)
+that did not use \(0\) gives an original nonroot cell once
+\(w\) is reattached: further inverse operations only change
+root cells, so output this nonroot cell. Its projection was
+a root cell in the contracted triangulation, so record a
+deletion of its root key. A link cell using \(0\) instead
+gives an addition of the incident root cell. No other change
+is required, by the exact contraction and distinctness of
+the surviving projections. Here the key of a root cell is
+its ordered list of four nonroot labels.
+
+Include the base root cell among the added keys. A key can
+be added only once, at the stage of its least nonroot label
+or at the base, and thus deleted at most once. Sort the
+addition and deletion lists by four stable counting sorts
+each, one per rank coordinate. A merge discards each deleted
+key from the additions. The remaining root cells, together
+with the nonroot output, are the original triangulation.
+This costs \(O(n^2)\) time and space.
+
+\section{Optimality and verification scope}
+Every triangulation of \(C(n,4)\) has
+\(\binom{n-3}{2}\) top simplices \cite[Lemma~2.10]{OT}.
+Thus an explicit list has quadratic size even with no
+prescribed triangles. Together with the dimension-three
+example and the algorithms above, this proves
+Theorem~\ref{thm:main}. The lower bounds are for explicit
+output, not compressed encodings.
+
+The accompanying dimension-three Lean development
+\cite{D3} verifies the ordered-graph core and the one-split
+row rule, not the geometric theorems or word-RAM costs.
+For dimension four, Lean verifies greedy maximality
+(\lean{greedy_maximal}) and both threshold tests
+(\lean{threshold_test}). It also verifies the calendar's
+minimum invariants and their use in \lean{actual_calendar_test}. Geometry, word-RAM cost, range-minimum
+implementation and sparse link reconstruction are justified
+by the written argument; they are not Lean claims.
+The existence theorem, geometric circuit test and
+contraction are earlier results. The contribution in
+dimension four is the quadratic construction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BFC}
+M. A. Bender and M. Farach-Colton,
+\emph{The LCA problem revisited},
+LATIN 2000, Lecture Notes in Comput. Sci. \textbf{1776},
+88--94. \href{https://doi.org/10.1007/10719839_9}{DOI}.
+\bibitem{FR}
+V. Froese and M. Renken,
+\emph{Persistent graphs and cyclic polytope triangulations},
+Combinatorica \textbf{41} (2021), no.~3, 407--423.
+\href{https://doi.org/10.1007/s00493-020-4369-5}{DOI}.
+\href{https://arxiv.org/abs/1911.05012v2}{arXiv:1911.05012v2}.
+\bibitem{LN}
+S. Lee and E. Nevo,
+\emph{On an extension problem on the moment curve},
+\href{https://arxiv.org/abs/2511.14176v2}{arXiv:2511.14176v2}, 2025.
+\bibitem{LNproc}
+S. Lee and E. Nevo,
+\emph{On an extension problem on the moment curve},
+S\'em. Lothar. Combin. \textbf{95B} (2026), Article~11, 12~pp.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2026/11.html}{Proceedings}.
+\bibitem{OT}
+S. Oppermann and H. Thomas,
+\emph{Higher-dimensional cluster combinatorics and representation theory},
+J. Eur. Math. Soc. \textbf{14} (2012), 1679--1737.
+\href{https://doi.org/10.4171/JEMS/345}{DOI}.
+\bibitem{RS}
+J. Rambau and F. Santos,
+\emph{The generalized Baues problem for cyclic polytopes I},
+European J. Combin. \textbf{21} (2000), no.~1, 65--83.
+\href{https://doi.org/10.1006/eujc.1999.0321}{DOI}.
+\bibitem{D3}
+\emph{Quadratic triangulation extension on the three-dimensional
+moment curve}, \texttt{loose-ends}, 2026.
+\href{https://github.com/73is37backwards/loose-ends/tree/0256723a36357aaa263cb6d4fd272b5076f01d8b/problems/moment_curve_triangulation_extension}{Archived manuscript, source and Lean development}.
+\end{thebibliography}
+\end{document}

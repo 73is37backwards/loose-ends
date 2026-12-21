@@ -2,7 +2,7 @@
 
 **Source:** Seunghun Lee and Eran Nevo, [arXiv:2511.14176v2](https://arxiv.org/abs/2511.14176v2) (2025), Problem 5.1; Problem 4.1 in the [FPSAC 2026 version](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2026/11.html).
 
-**Status:** The worst-case running time is settled in dimension 3 for ranked input and explicit output. This does not settle dimension 4.
+**Status:** The worst-case running time is settled in dimension 3 for ranked input and explicit output. For dimension 4 and the combined statement, see the [companion result](../moment_curve_triangulation_extension_4d).
 
 The input is a geometric simplicial complex on $n$ points of the moment curve $t\mapsto(t,t^2,t^3)$. Extend it to a triangulation of their convex hull, without adding points. Given the vertex ranks and a list of the input's maximal simplices or distinct faces, the algorithm runs in deterministic $O(n^2)$ time and uses $O(n^2)$ auxiliary words. For an explicit list of tetrahedra, some inputs require $\Omega(n^2)$ output. Sorting unranked vertices adds $O(n\log n)$ coordinate comparisons; arbitrary-precision coordinate costs are not included.
 
