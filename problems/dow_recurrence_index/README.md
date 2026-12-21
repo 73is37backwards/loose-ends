@@ -1,73 +1,16 @@
 # Double occurrence words of pattern recurrence index two
 
-T. Cohen-Rider, M. Riehl and K. Wang Hu, *Pattern recurrence indices of double occurrence words*, [arXiv:2612.00880](https://arxiv.org/abs/2612.00880) (1 December 2026), Conjecture 6.1.
+**Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).  
+**Status:** Proved; checked in Lean.
 
-A double occurrence word (DOW) is a word in which every symbol occurs exactly twice; its size is the number of symbols. A repeat reduction turns $u\alpha v\alpha z$ into $uvz$, and a return reduction turns $u\alpha v\alpha^R z$ into $uvz$. The pattern recurrence index $\mathrm{PI}(w)$ is the least number of reductions that empty $w$. A leximin DOW is the representative of a class of DOWs under relabeling whose first occurrences read $1, 2, \dots, n$.
+## Statement and result
 
-> **Conjecture 6.1.** For every $n \ge 3$, the number of leximin DOWs of size $n$ with pattern recurrence index two is $\frac73 n^3 - 6n^2 - \frac73 n + 10$.
-
-The authors checked it for $3 \le n \le 20$.
-
-**Status: proved, and checked in Lean.** [paper.pdf](paper.pdf) has the proof.
-
-## Larger indices
-
-The authors ask whether similar formulas exist for larger fixed indices. They do. For every $k$, the index depends only on the chain skeleton, a word of index $k$ has between $k$ and $3k-2$ maximal chains, and the number $a_{n,k}$ of leximin DOWs of size $n$ with index $k$ is a polynomial in $n$ of degree at most $3k-3$ for $n \ge 3k-1$. For $k = 3$, from 157,967 skeletons with 3 to 7 chains, for every $n \ge 5$:
-
-$$a_{n,3} = \frac{121n^6 - 1119n^5 + 2935n^4 - 805n^3 + 4504n^2 - 42956n + 56040}{120}.$$
-
-It gives 1, 48, 678, 4453, 18128, 55519, 141104 for $n = 3, \dots, 9$, the values in Table 1 of the paper.
-
-## Proof
-
-1. A DOW of size $n$ is a perfect matching of the positions $1, \dots, 2n$. Its chords split uniquely into maximal chains, each parallel, nested or a single chord. Repeat and return patterns are exactly the chains.
-2. $\mathrm{PI}(w) = 2$ exactly when $w$ is not a single chain and deleting one maximal chain leaves a single chain. Deleting symbols from a word $\alpha\alpha$ or $\alpha\alpha^R$ leaves a word of the same kind, so the first reduction can always remove a whole maximal chain.
-3. Such a word has at most four maximal chains: the deleted chain leaves only two gaps, and each gap joins at most two of the remaining chains.
-4. Contract each chain to one chord. Whether the resulting skeleton, with the type of each chain, has index two does not depend on the chain lengths. A finite enumeration finds 275 skeletons with index two, and the count is a sum of binomial coefficients in $n$, which equals the cubic.
-
-## Lean
-
-```lean
-def leximinOfIndex (n k : ℕ) : Set (List ℕ+) :=
-  {w | IsLeximin w ∧ size w = n ∧ patternIndex w = k}
-
-theorem ncard_leximinOfIndex_two {n : ℕ} (hn : 3 ≤ n) :
-    3 * (leximinOfIndex n 2).ncard + 18 * n ^ 2 + 7 * n = 7 * n ^ 3 + 30
-
-theorem conjecture61 : Conjecture61
-```
-
-`defs.lean` states the definitions as in Section 2 of the paper: words over $\mathbb{Z}^+$, both reductions, the index as the least length of a reduction sequence, and leximin as lexicographically least under all permutations of the symbols. Both theorems use only the standard axioms. The finite enumeration of step 4 is checked by the kernel (`decide +kernel`, no `native_decide`) in about a minute.
-
-| File | Contents |
-|---|---|
-| `defs.lean` | the definitions and the statement |
-| `reduction.lean`, `adj.lean` | index two through single chains; renaming symbols; adjacent entries |
-| `skeleton.lean`, `links.lean` | typed skeletons, their expansions, and which block boundaries can carry a chain |
-| `criterion.lean` | step 2 |
-| `fourchains.lean` | step 3 |
-| `merge.lean` | merging chains: every DOW has a valid skeleton, and being a single chain depends only on the skeleton |
-| `unique.lean` | the valid skeleton of a word is unique (step 1) |
-| `canon.lean` | leximin words are the DOWs whose symbols first appear in the order 1, 2, 3, … |
-| `enum.lean`, `count.lean` | step 4: the 275 skeletons and the number of length vectors |
-| `main.lean` | the bijection and the count |
-
-## Scripts
-
-```bash
-python3 scripts/families.py   # the finite part of the proof, about 1.5 minutes
-python3 scripts/check.py 40   # independent checks, about 30 seconds
-python3 scripts/higher.py     # index 3, about 2 minutes on four cores
-```
-
-| Script | Checks | Result |
-|---|---|---|
-| `families.py` | all 238,575 skeletons with at most five chains and their types: validity and index two, invariance under longer chains, and a brute-force index for the 79,651 valid ones of size at most 8 | 275 skeletons with index two, none with five chains; the sum equals the cubic |
-| `check.py` | the distribution of the index from the definition for $n \le 7$ (it reproduces Table 1 of the paper), and the count for $n \le 40$ with a generator that inserts one pattern into a single chain | no mismatch |
-| `higher.py` | the index from the skeleton against the definition for all 146,599 leximin DOWs of size at most 7; the skeletons of index 2 and 3, generated by inserting one chain | no mismatch; 275 and 157,967 skeletons; $a_{n,3}$ agrees with Table 1 for $n \le 9$ |
-
-The generator in `check.py` also confirms the formula for every $n \le 80$.
+A double occurrence word contains each symbol twice. Count words up to relabeling by how many repeat or return reductions they need to become empty. The number of size-$n$ words with index two is $7n^3/3-6n^2-7n/3+10$ for $n\ge3$. The paper also treats index three and eventual polynomiality.
 
 ## Prior work
 
-The conjecture was posed on 1 December 2026. On 2 December 2026 I found no proof on arXiv. Cruz, Ferrari, Jonoska, Nabergall and Saito studied when different insertions give equivalent DOWs ([arXiv:1811.11739](https://arxiv.org/abs/1811.11739)), which is the question the authors suggest for a proof.
+The source checked $3\le n\le20$. [Earlier insertion work](https://arxiv.org/abs/1811.11739) treats when different insertions give equivalent words.
+
+## Verification and files
+
+[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)

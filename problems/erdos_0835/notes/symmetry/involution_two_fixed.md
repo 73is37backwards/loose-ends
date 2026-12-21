@@ -143,7 +143,7 @@ complement invariance (Lemma 15.1) holds; derived systems are not complement-clo
 
 ## 5. Checks (Computed)
 
-Script: [`scripts/check_two_fixed.py`](scripts/check_two_fixed.py)
+Script: [`scripts/check_two_fixed.py`](../../scripts/check_two_fixed.py)
 (standard library). Command: `python3 check_two_fixed.py` (about 4 s). Output:
 
     k=2: 24 symmetries, 6 involutions with two fixed points, all checks pass

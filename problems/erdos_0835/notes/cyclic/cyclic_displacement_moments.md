@@ -63,7 +63,7 @@ $-2a^2/9\ne0$ at the zero solution, since $p\ge5$.
 
 ## Exact checks at p = 17
 
-The [independent checker](scripts/check_displacement_ranks.py) constructs
+The [independent checker](../../scripts/check_displacement_ranks.py) constructs
 the matrices both by extending $t$-sets and by deleting a point from
 each block representative, then performs elimination over $\mathbb F_{17}$.
 
