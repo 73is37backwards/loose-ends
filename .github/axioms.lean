@@ -40,6 +40,7 @@ import problems.oriented_tournament_blowup_saturation.lean.main
 import problems.haar_induced_cycles.lean.main
 
 import problems.oriented_weighted_triangle_saturation.lean.main
+import problems.oriented_distinct_weight_saturation.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -234,3 +235,6 @@ import problems.oriented_weighted_triangle_saturation.lean.main
 #print axioms OrientedBlowup.weighted_two_low_exact_all_labels
 #print axioms OrientedBlowup.weighted_remaining_linear
 #print axioms OrientedBlowup.weight_patterns
+
+#print axioms OrientedBlowup.weighted_distinct_two_good_linear
+#print axioms OrientedBlowup.two_good_not_all_good
