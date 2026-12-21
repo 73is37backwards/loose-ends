@@ -195,11 +195,12 @@ Let \(A\subseteq C_1\) and \(B\subseteq C_q\) be the
 nonempty sets of such endpoints in the two classes.
 
 Take an admissible \(X\) in an \(L\)-component outside \(P\).
-If \(a\in A\) and \(b\in B\) both survive, then in \(D-X\)
-one can go from \(a\) to \(b\) through every surviving vertex
-of any middle class and return from \(b\) to \(a\) through
-\(W\). All these vertices are in one strongly connected
-component, of size at least
+If \(a\in A\) and \(b\in B\) both survive, the direct arc
+\(a\to b\) and the route from \(b\) through \(W\) back to \(a\)
+lie in \(D-X\). Every surviving middle vertex \(v\) also lies
+on a route \(a\to v\to b\). Thus these vertices are in one
+strongly connected component, even if no middle vertex survives.
+Its size is at least
 \[
  t+2+(q-2)s-t=(q-2)s+2>s.
 \]

@@ -164,7 +164,7 @@ If the proposed middle matrix is rational, the lift can instead be
 computed rationally, without square roots. The down row equation
 (X_{r-1}B^F_{r-1}=mathbf1-B^O_rX_r) can be multiplied on the right
 by an integer (H) with (B^F_{r-1}H=(r-1)!I), using the explicit
-factorial inverse from [the signed transversal construction](https://github.com/userfypp/loose-ends/blob/research/erdos-0835-cyclic-rigidity/problems/erdos_0835/cyclic_signed_transversals.md).
+factorial inverse from [the signed transversal construction](cyclic_signed_transversals.md).
 Then divide each entry by ((r-1)!). This gives a finite exact
 divisibility check for an integer lift. The Johnson equation alone
 over the reals gives no such integrality promise.

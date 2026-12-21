@@ -4,11 +4,11 @@
 
 TxGraffiti conjectured that every r-regular graph G with r ≥ 1 satisfies i(G) ≤ μ*(G). Here i is the independent domination number and μ* is the size of a smallest maximal matching, which equals the edge domination number γₑ ([Davila, Brimkov and Pepper, arXiv:2507.17780](https://arxiv.org/abs/2507.17780), Conjecture 3). [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2507.17780/3.lean) lists it as open.
 
-μ*(G) ≤ 15t < 16t ≤ i(G),
+For each integer $t\ge1$, the construction gives a $3t$-regular graph $G$ on $50t$ vertices with
 
-and in fact i(G) = 16t.
+$\mu^*(G)\le15t<16t=i(G).$
 
-So the inequality fails in **every degree divisible by 3**. The Lean proof covers all t at once.
+So the conjecture fails in **every positive degree divisible by 3**. Lean verifies the construction for all $t$.
 
 ## What was known
 
