@@ -13,11 +13,8 @@ project:
     every n ≥ 3. The proof splits a DOW into maximal chains, shows that a word
     of index two has at most four of them and that its index depends only on
     the chain skeleton, and counts the 275 skeletons of index two.
-  authors:
-    - "Álex Lidón Murcia"
+  authors: ["No human author (AI-generated formalization)"]
   license: "Apache-2.0"
-  responsible_maintainers:
-    - "Álex Lidón Murcia"
 
 classification:
   arxiv: ["math.CO"]
@@ -25,8 +22,7 @@ classification:
 
 sources:
   - title: "Double occurrence words of pattern recurrence index two"
-    authors:
-      - "Álex Lidón Murcia"
+    authors: []
     id: "https://github.com/userfypp/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
     type: "paper"
     location: "https://github.com/userfypp/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
@@ -36,7 +32,7 @@ sources:
       gives a formula for index three and the structure for every index, which
       are not formalized.
     license: "Apache-2.0"
-    author_endorsement: "participated"
+    author_endorsement: "n/a"
   - title: "Pattern recurrence indices of double occurrence words"
     authors:
       - "Tristan Cohen-Rider"
@@ -79,8 +75,6 @@ automation:
       tool_setup: >-
         AI-assisted: the proof strategy, the Lean code and the written account
         were developed with Claude Code, with Lean and Mathlib as the checker.
-        The human author chose the problem, directed the work and reviewed the
-        statements.
       cost:
         wall_time: "under two days"
         spend_usd: "subscription-based"

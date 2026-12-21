@@ -61,7 +61,7 @@ $F=X^{17}-X+cA=A(B+c)$ for some $c\ne0$, because $g+X$ vanishes on the
 nine roots and has degree at most nine. It suffices to check all
 $\binom{17}{9}$ sets of distinct roots and constants $c$ for which
 $B+c$ splits on those roots with multiplicity. The
-[checker](scripts/check_half_moment_boundary.py) finds 68 exceptions,
+[checker](../../scripts/check_half_moment_boundary.py) finds 68 exceptions,
 including the example above. This does not claim optimality of the
 eight equations for the *coupled* design problem, and it is not an
 existence result. No Lean formalization is claimed.

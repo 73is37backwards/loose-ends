@@ -12,11 +12,8 @@ project:
     and van der Corput's test, and the prime number theorem. For k = 3 it extends
     the method to n = 210t^2 + 391t + 179, using the prime number theorem in
     arithmetic progressions for the large primes.
-  authors:
-    - "Álex Lidón Murcia"
+  authors: ["No human author (AI-generated formalization)"]
   license: "Apache-2.0"
-  responsible_maintainers:
-    - "Álex Lidón Murcia"
 
 classification:
   arxiv: ["math.NT"]
@@ -39,9 +36,8 @@ sources:
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Infinitely many n with ((n+3)!)^2 | (2n)!"
-    authors:
-      - "Álex Lidón Murcia"
-    id: "doi:10.5281/zenodo.24733864"
+    authors: []
+    id: "https://github.com/userfypp/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
     type: "paper"
     location: "https://github.com/userfypp/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
     relationship: "formalizes"
@@ -49,7 +45,7 @@ sources:
       The informal account of both proofs, written alongside this formalization.
       The case k = 3 and its family of n are new there.
     license: "Apache-2.0"
-    author_endorsement: "participated"
+    author_endorsement: "n/a"
   - title: "Erdős Problem #727"
     authors:
       - "Thomas Bloom"
@@ -94,8 +90,7 @@ automation:
       tool_setup: >-
         AI-assisted: the Lean code, the extension to k = 3 and the written
         account were developed with Claude Code, with Lean and Mathlib as the
-        checker. The human author chose the problem, directed the work and
-        reviewed the statements.
+        checker. 
       cost:
         wall_time: "several days"
         spend_usd: "subscription-based"

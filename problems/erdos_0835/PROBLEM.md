@@ -1,6 +1,6 @@
-# Erdős 835 · Research record, 12 December 2026
+# Erdős #835: verification record
 
-[Statement](https://www.erdosproblems.com/835) · [Paper](symmetries.pdf) · [Source](symmetries.tex) · [Prior work](README.md#prior-and-independent-work)
+[Statement](https://www.erdosproblems.com/835) · [Paper](symmetries.pdf) · [Source](symmetries.tex) · [Prior work](notes/prior_work.md#prior-and-independent-work)
 
 Does there exist a natural number k > 2 and a map from the k-subsets of a 2k-set to k+1 colors such that every (k+1)-set contains a k-set of every color? The target in Lean is `∃ k : ℕ, 2 < k ∧ Erdos835.Property k`. This remains open.
 
@@ -46,7 +46,7 @@ tectonic -C problems/erdos_0835/stability.tex
 - Tested 2, 29 and 6 differences at k = 2, 4 and 6. Replacing base two by three in the row estimate fails. Raising the nonsingleton row bound to five also fails. Tested 200 ordered pairs of omitted points across three systems. The parity step passes for the odd palettes tested through 99 and fails for an explicit even palette of size four.
 - Of 59,049 ternary rows on the pairs of five points, 26 had only Boolean up sums. At four points 33 counterexamples to the implication were found. There were 96 signed perturbations on eight points with exception counts 0, 4, 6, 10, 12 and 16 and 1,056 occurrences of the two-step case. Checked 6,561 median examples and 40 seeded reconstructions on 8 or 12 points. The even and odd halves of the four-cube have equal proper moments, so tied medians can give ambiguity. Fixed an initial submask enumeration error before the successful run.
 - A direct contraction estimate for arbitrary down maps loses a factor of the rank. An earlier recursive lift had 33 failures of a proposed factor-four squared norm saving in 60 small trials without a size restriction. A rotation bound for that approach deteriorated with the difference between ambient size and twice the rank. The final construction uses cube marginals instead. Counting the two successor levels separately loses a binomial factor at each iteration. Keeping the same test set throughout avoids that loss. Earlier search timeouts and local feasibility tests give no exclusions.
-- The lab OEIS searches found the familiar pronic numbers A002378 for the leave threshold. Searches for the sampled transversal caps and for the earlier two-step recurrence gave no exact match. These checks do not establish priority. See [the literature notes](README.md#additional-search-for-repair-and-distance).
+- The lab OEIS searches found the familiar pronic numbers A002378 for the leave threshold. Searches for the sampled transversal caps and for the earlier two-step recurrence gave no exact match. These checks do not establish priority. See [the literature notes](notes/prior_work.md#additional-search-for-repair-and-distance).
 
 The full build completed with 8,013 jobs. All 113 central axiom checks gave only propext, Classical.choice and Quot.sound. The lab Lean audit approved all five new files. The pre-existing Palomar challenge templates have placeholders outside these modules. Both PDFs were compiled with Tectonic from the local cache and inspected as page images.
 

@@ -34,7 +34,7 @@ For $p=17$ the weights are constant on multiplicative scaling orbits.
 | 1,3,15 | 0 |
 | 1,4,11 | 0 |
 
-The weighted sum is 192. The independent [exact checker](scripts/check_additive_gram.py)
+The weighted sum is 192. The independent [exact checker](../../scripts/check_additive_gram.py)
 uses only rational Gaussian elimination and verifies the 36 unordered
 basis-pair identities. It also checks certificates for $p=11,13,19$.
 The negative control changes one weight by 1 and is rejected.

@@ -191,4 +191,4 @@ both integrality and nonnegativity.
 
 See also [the one-step congruences](cyclic_middle_congruences.md),
 [automatic integrality at the two smallest controls](cyclic_middle_small_integrality.md),
-and the [exact checker](scripts/check_middle_slice.py).
+and the [exact checker](../../scripts/check_middle_slice.py).
