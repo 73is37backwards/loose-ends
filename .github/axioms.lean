@@ -31,6 +31,8 @@ import problems.li_xu_gerbner_liu_unique_diamond.lean.main
 
 import problems.prime_tournament_blowup_saturation.lean.main
 
+import problems.moment_curve_triangulation_extension.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -205,3 +207,7 @@ import problems.prime_tournament_blowup_saturation.lean.main
 #print axioms OrientedBlowup.literal_sat_forward
 #print axioms OrientedBlowup.literal_sat_converse
 #print axioms OrientedBlowup.classified_literal_saturation
+
+#print axioms MomentCurve3.greatest_persistent_subgraph
+#print axioms MomentCurve3.scanRow_correct
+#print axioms MomentCurve3.persistent_completion_iff
