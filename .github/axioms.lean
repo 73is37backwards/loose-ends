@@ -37,6 +37,8 @@ import problems.moment_curve_triangulation_extension_4d.lean.main
 
 import problems.oriented_tournament_blowup_saturation.lean.main
 
+import problems.haar_induced_cycles.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -223,3 +225,5 @@ import problems.oriented_tournament_blowup_saturation.lean.main
 #print axioms OrientedBlowup.classified_transitive_literal_saturation
 #print axioms OrientedBlowup.nontransitive_core_size
 #print axioms OrientedBlowup.classified_nontransitive_literal_saturation
+
+#print axioms HaarArithmetic.certified_arithmetic
