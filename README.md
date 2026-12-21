@@ -9,7 +9,7 @@ Proofs, counterexamples and partial results on open problems, checked in Lean 4 
 
 **[View all results →](RESULTS.md)**
 
-The index tells you what's proved, what's refuted, and what's still partial. Each problem page explains the statement, what was already known, and exactly what the proof establishes.
+The index groups proofs, refutations, and partial results into separate tables. Each problem page explains the statement, what was already known, and exactly what the proof establishes.
 
 ## Build
 

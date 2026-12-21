@@ -79,15 +79,16 @@ every `#print axioms` line in `.github/axioms.lean` reports exactly
 
 ## Status and honesty
 
-The status markers in [`RESULTS.md`](RESULTS.md) mean exactly this:
+Group each entry in [`RESULTS.md`](RESULTS.md) by what it settles: **Proofs**,
+**Refutations**, or **Partial results and specific cases**. The verification
+column describes the evidence, not the outcome:
 
-| Icon | Meaning |
-|:-:|---|
-| ✅ | the statement is proved and the proof is checked in Lean |
-| 📝 | proved on paper with computer checks, not yet in Lean |
-| ❌ | disproved, counterexample checked in Lean |
-| 🧩 | a checked partial result that does not settle the whole problem |
-| 🚧 | work in progress: a proof sketch or unfinished write-up, recorded in its current state |
+| Label | Meaning |
+|---|---|
+| Lean | statement or disproof checked in Lean |
+| Paper + checks | written proof with computer checks, not yet in Lean |
+| Checked partial | checked result that does not settle the whole problem |
+| In progress | proof sketch or unfinished write-up |
 
 - Never upgrade a status without the corresponding artefact. "Checked in Lean" means `lake build`
   succeeded and the axioms check passed in this session or in CI, not "should compile".
@@ -132,8 +133,8 @@ Check, in this order, and record what you found in the problem README:
 Follow the existing ones: title; source with link and date; statement (LaTeX in `$...$`);
 **Status:** line in bold; result; proof sketch in numbered steps; `## Lean` with the main
 theorem signatures and a file table; `## Scripts` with a table (script, what it checks,
-result); `## Prior and independent work`. Add the problem to the table in [`RESULTS.md`](RESULTS.md)
-(status, problem link, one-line result, and links to the paper, Lean proof and scripts that exist).
+result); `## Prior and independent work`. Add the problem to the matching table in [`RESULTS.md`](RESULTS.md)
+(problem link, one-line result, verification, and links to the paper, Lean proof and scripts that exist).
 Keep the root `README.md` short and point it to the complete index; do not copy result rows there.
 
 ## Papers
