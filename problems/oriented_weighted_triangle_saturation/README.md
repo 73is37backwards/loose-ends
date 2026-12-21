@@ -13,4 +13,6 @@ The [balanced result](../oriented_tournament_blowup_saturation/) includes equal 
 
 ## Verification and files
 
+For the linear cases, the paper proves an upper bound of $rn$, where $r=a+b+c$. The [Lean theorem](lean/main.lean) checks $2rn$ and the same linear lower bound.
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
