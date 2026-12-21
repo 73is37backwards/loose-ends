@@ -23,6 +23,7 @@ Statements proved here, including exact values and classifications.
 | [Rivera's kth-roots conjecture](problems/rivera_kth_roots) | True for every k. Also proved independently by A. Curtis | Lean | [Paper](problems/rivera_kth_roots/paper.pdf) · [Lean](problems/rivera_kth_roots/lean) · [Scripts](problems/rivera_kth_roots/scripts) |
 | [Sparse edge minima in first-order graph classes](problems/fo_sparse_graph_minima) | A finite periodic list of exact formulas below $n-B$; implies finiteness of sparse slopes for finite-family saturation | Lean | [Paper](problems/fo_sparse_graph_minima/paper.pdf) · [Lean](problems/fo_sparse_graph_minima/lean) |
 | [Robust circle colourings and half-gap quadrilaterals](problems/dfpp_circular_reconfiguration) | Exact recolouring test for rational families; full classification for unordered four-gap lists with a half-circle gap | Lean | [Paper](problems/dfpp_circular_reconfiguration/paper.pdf) · [Lean](problems/dfpp_circular_reconfiguration/lean) · [Scripts](problems/dfpp_circular_reconfiguration/scripts) |
+| [Li–Xu–Gerbner–Liu Conjecture 1.1](problems/li_xu_gerbner_liu_unique_diamond) | The paw and triangle-free strongly regular graphs with codegree two on nonedges are the only nontrivial uniquely diamond-saturated graphs | Lean | [Paper](problems/li_xu_gerbner_liu_unique_diamond/paper.pdf) · [Lean](problems/li_xu_gerbner_liu_unique_diamond/lean) · [Scripts](problems/li_xu_gerbner_liu_unique_diamond/scripts) |
 
 ## Refutations
 
