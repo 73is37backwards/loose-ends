@@ -36,3 +36,5 @@ Run `python3 scripts/check_examples.py`. These checks illustrate the two cases; 
 [Bošković and Keszegh, *Saturation and semisaturation of oriented graphs*](https://arxiv.org/abs/2610.18600v1), Lemma 1.5 gives the bounded-or-linear dichotomy and Section 3.1 treats tournament patterns and earlier constructions. This is a complete classification for the balanced prime-tournament blow-up family in the stated range, **not an answer to Question 4.4 for arbitrary oriented patterns**. Identification of a deletion-homogeneous tournament from its common card is due to [El-Issawi](https://www.persee.fr/doc/cras_0764-4442_1996_num_322_11_25928); the new result is the structure and exact saturation count of the blown-up hosts.
 
 Searches by the source identifier, the question, and the blow-up and modular-decomposition formulations did not identify this exact classification in earlier work. This is not a priority guarantee.
+
+For arbitrary tournament bases, including transitive and decomposable tournaments, see the [combined classification](../oriented_tournament_blowup_saturation).

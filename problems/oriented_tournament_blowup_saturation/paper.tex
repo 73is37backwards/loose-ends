@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\sat}{sat}
+\title{Oriented saturation of balanced tournament blow-ups}
+\subjclass[2020]{05C35, 05C20}
+\keywords{oriented saturation, tournament, balanced blow-up, vertex deletion}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let \(F\) be the independent \(s\)-blow-up of a tournament \(Q\)
+of order \(q\), where \(q,s\ge2\), and let \(e\) be a disjoint
+arc. We determine when the oriented saturation function of
+\(F+e\) is bounded or linear, and give the exact eventual value
+in every bounded case. When \(Q\) is transitive, the value is
+\(\binom{qs+1}{2}\). For nontransitive \(Q\), it is bounded
+exactly when \(Q\) is the common vertex-deleted tournament of
+a tournament \(R\) on \(q+1\) vertices with no two-element
+module; the eventual value is then \(s^2\binom{q+1}{2}\).
+\end{abstract}
+\maketitle
+
+\section{Statement}
+An oriented graph has no loops and at most one arc on any
+unordered pair. Copies are subgraphs, not necessarily
+induced. A host is \(P\)-saturated if it is \(P\)-free and
+adding an arc in either direction between any nonadjacent
+pair creates a copy of \(P\). Let \(\sat_{\to}(n,P)\) be the
+minimum number of arcs in an \(n\)-vertex \(P\)-saturated host.
+The independent \(s\)-blow-up of a tournament \(Q\) replaces
+each vertex by an independent \(s\)-set, with every pair of
+sets joined in the direction prescribed by \(Q\). Write \(F+e\)
+for its disjoint union with one arc.
+
+A \emph{module} of a tournament is a set which each outside
+vertex sees in a uniform direction. Two vertices are called
+\emph{twins} if they form a two-element module. A tournament is
+\emph{prime} if it has no proper module of size at least two.
+A tournament \(R\) is \emph{deletion-homogeneous} if the
+tournaments obtained by deleting its individual vertices
+are all isomorphic. We call each such tournament a \emph{card}.
+
+\begin{theorem}\label{thm:main}
+Let \(F\) be the independent \(s\)-blow-up of a tournament
+\(Q\) on \(q\) vertices, where \(q,s\ge2\). The eventual saturation
+behavior is as follows:
+\[
+\begin{array}{ll}
+\text{Base tournament } Q & \sat_{\to}(n,F+e)\\[2pt]
+\hline\\[-5pt]
+\text{Transitive} & \binom{qs+1}{2}\\[4pt]
+\text{Nontransitive and strongly connected}
+   & \begin{cases}
+       s^2\binom{q+1}{2} & \text{if a twin-free completion exists},\\
+       \Theta(n) & \text{otherwise};
+     \end{cases}\\[12pt]
+\text{Nontransitive and not strongly connected} & \Theta(n).
+\end{array}
+\]
+Here a completion means a tournament \(R\) on \(q+1\) vertices
+with \(R-v\cong Q\) for every \(v\).
+\end{theorem}
+
+Bo\v{s}kovi\'c and Keszegh prove the bounded-versus-linear
+dichotomy and give a finite search for arbitrary patterns
+\(F+e\) \cite[Lemma~1.5 and Corollary~3.4]{BK}. They determine
+the criterion when \(F\) itself is a tournament
+\cite[Lemma~3.2 and Claim~3.8]{BK}. Their characterization for
+acyclic patterns \cite[Theorem~1.9]{BK} already gives boundedness
+for transitive bases; here we determine the exact constant.
+Theorem~\ref{thm:main} treats balanced independent blow-ups of
+tournaments, not all the oriented graphs in their
+Question~4.4. The proof also gives the possible nonisolated
+cores of saturated hosts with at least two isolated vertices.
+
+\section{Deletion sets and missing adjacencies}
+Write \(r=qs\) and \(\delta=(q-1)s\), the order and minimum
+underlying degree of \(F\). Let \(H\) be an \((F+e)\)-saturated
+host with at least two isolated vertices. We call the other
+vertices \emph{active}. Adding an arc between the isolates
+forces an old copy \(C\) of \(F\): the new arc must supply \(e\)
+since its endpoints then have degree one and \(\delta\ge2\).
+Adding an arc from any active vertex \(b\) to an isolate
+likewise forces an old copy \(C_b\) of \(F\) avoiding \(b\).
+The complement of the vertex set of any old copy of \(F\) is
+independent, as an arc there would already give \(F+e\).
+Thus \(C_b\) contains every neighbor of \(b\). Every active
+vertex is a neighbor of some \(b\), so belongs to a copy of
+\(F\) and has degree at least \(\delta\).
+
+Let \(m\) be the number of active vertices and put \(t=m-r\).
+Every copy of \(F\) lies on the active set, and \(t\ge1\)
+because each active vertex can be avoided. Write \(L\) for
+the graph on the active vertices in which an edge is a
+missing adjacency of \(H\). Call a set \emph{admissible} if
+it consists of the \(t\) active vertices omitted by a copy
+of \(F\). The admissible sets cover the active vertices and
+are cliques of \(L\). After deleting any admissible set,
+every component of \(L\) has at most \(s\) vertices, because
+the remaining missing adjacencies are confined to the
+classes of a copy of \(F\). Also
+\(\Delta(L)\le m-1-\delta=s+t-1\).
+
+\begin{lemma}\label{lem:components}
+Every component of \(L\) has at most \(s\) vertices.
+\end{lemma}
+\begin{proof}
+Suppose a component has more than \(s\) vertices. Every
+admissible clique must then lie in it; otherwise deleting such
+a clique would leave this component intact. By coverage \(L\)
+is connected. If two admissible cliques \(U,V\) were disjoint,
+the component of \(L-V\) containing \(U\) and the component of
+\(L-U\) containing \(V\) would cover \(L\): a shortest path
+from any vertex to \(U\cup V\) avoids both sets before its
+first contact. Their union has at most \(2s\) vertices,
+contrary to \(m=qs+t>2s\).
+
+Fix an admissible \(U\). Choose another admissible \(V\) with
+\(a=|U\cap V|\) as small as possible. Such a \(V\) exists by
+coverage and \(1\le a<t\).
+The nonempty clique \(U\setminus V\) lies in a component of
+\(L-V\) of size at most \(s\). Let \(N\) be the exterior
+vertices of \(U\) with a neighbor in \(U\setminus V\), and let
+\(Z\) be the remaining exterior vertices. At most \(s-t+a\)
+vertices of \(N\) survive deletion of \(V\), and at most
+\(t-a\) were deleted, so \(|N|\le s\). Consequently
+\(|Z|\ge(q-1)s\ge s\). For any \(z\in Z\), an admissible clique
+containing \(z\) can meet \(U\) only in \(U\cap V\); by the
+choice of \(V\), it contains that entire intersection.
+Every \(u\in U\cap V\) therefore sees all of \(Z\), but has
+at most \(s\) exterior neighbors because \(t-1\) of its
+neighbors already lie in \(U\). So \(|Z|=s\) and \(Z\) is its
+entire exterior neighborhood. Since \(V\) is a clique,
+\(V\setminus U\subseteq Z\). Thus none of \(N\) was deleted,
+giving \(|N|\le s-t+a<s\), a contradiction to
+\(|N|=m-t-|Z|\ge s\).
+\end{proof}
+
+\section{Transitive bases}
+On the active set let \(D\) keep all the arcs of \(H\) and
+replace each missing adjacency by a pair of opposed arcs.
+This auxiliary digraph is semicomplete: each pair has an arc
+in at least one direction. Its strongly connected components
+are linearly ordered, with all arcs between them directed
+forward. Indeed, between two different components all arcs
+have the same direction, and a directed cycle of components
+would merge them. An ordered partition into transitive
+blow-up classes in \(H-X\) consists of consecutive groups
+of strongly connected components of \(D-X\): every cut
+between successive classes has all its arcs strictly forward.
+Conversely any such partition into \(q\) groups of size \(s\)
+gives an \(F\) copy. A component of \(L\), and in particular
+an admissible clique, lies in a single strongly connected
+component of \(D\).
+
+\subsection{\(D\) with more than one strongly connected component}
+Each component of \(D\) has size at most \(s\): choose an
+admissible set in a different component, and the untouched
+component must fit in one class after that deletion.
+List the original vertices in component order. Deleting an
+admissible set in the last component leaves at least
+\((q-1)s+t\) untouched vertices before it. Hence all the
+cuts at surviving positions \(js\), \(1\le j<q\), occur
+before that component and are original component boundaries.
+Deleting instead in the first component gives boundaries
+at the original positions \(js+t\), because the first
+component then has fewer than \(s\) survivors.
+
+The interval of original ranks \(s+1,\ldots,s+t\) thus
+consists of whole components. It is a single component,
+since any component contains an admissible clique and hence
+has size at least \(t\). If \(t\ge2\), omit \(t-1\) vertices
+from this component and one from the preceding component.
+Using the original cuts at \(js+t\) divides the survivors
+into \(q\) groups of size \(s\): all deletions were in the
+first group. This produces an \(F\) copy, but the omitted
+vertices include an arc between the two components, contrary
+to \(F+e\)-freeness. Thus \(t=1\).
+The active core must then be a tournament: adding an arc
+on a nonadjacent active pair would still leave only \(r+1\)
+active vertices, too few for \(F+e\).
+
+\subsection{\(D\) strongly connected and \(q\ge3\)}
+Fix a copy \(C\) with classes \(C_1\to\cdots\to C_q\).
+Let \(W\) be its \(t\) omitted vertices, lying in one component
+\(P\) of \(L\). In \(D\), \(W\) is bidirectionally complete.
+Since \(D\) is strongly connected, some arc goes from \(W\)
+into \(C_1\), and some arc goes from \(C_q\) into \(W\).
+Let \(A\subseteq C_1\) and \(B\subseteq C_q\) be the
+nonempty sets of such endpoints in the two classes.
+
+Take an admissible \(X\) in an \(L\)-component outside \(P\).
+If \(a\in A\) and \(b\in B\) both survive, then in \(D-X\)
+one can go from \(a\) to \(b\) through every surviving vertex
+of any middle class and return from \(b\) to \(a\) through
+\(W\). All these vertices are in one strongly connected
+component, of size at least
+\[
+ t+2+(q-2)s-t=(q-2)s+2>s.
+\]
+This is impossible for an admissible deletion. Therefore \(X\)
+contains all of \(A\) or all of \(B\). Since every component
+outside \(P\) contains an admissible clique, there can be at
+most two such components. But \(m=qs+t>3s\), contradicting
+Lemma~\ref{lem:components}. So this case does not occur.
+
+\subsection{\(D\) strongly connected and \(q=2\)}
+Keep the notation \(C_1,C_2,W,P,A,B\), with \(B\subseteq C_2\).
+An admissible \(X\) outside \(P\) lies wholly within one old
+class, since \(C_1,C_2\) have no missing adjacencies between
+them. After deletion of \(X\), all of \(W\) must lie in one
+new class. If it lies in the first, no surviving \(C_2\)
+vertex can also be first: such a vertex would force all
+at least \(s-t\) surviving \(C_1\) vertices into the first
+class, exceeding \(s\) when counted together with \(W\) and
+that \(C_2\) vertex. Thus \(B\subseteq X\), since a surviving
+\(b\in B\) in the second class would send a backward arc to
+\(W\). Symmetrically, if \(W\) is in the second class, that
+class contains no survivor from \(C_1\), and \(A\subseteq X\).
+
+Therefore any admissible set outside \(P\) in \(C_1\) contains
+\(A\), and any such set in \(C_2\) contains \(B\). By coverage
+there is at most one exterior component in each old class.
+There are at least three components overall by
+Lemma~\ref{lem:components}, so both exterior components exist.
+In particular \(A\) and \(B\) lie outside \(P\). No missing
+adjacency joins \(C_1\cap P\) to \(W\), as it would give a
+backward arc in \(D\) and put its \(C_1\) endpoint in \(A\).
+Similarly no missing adjacency joins \(C_2\cap P\) to \(W\).
+It follows that \(P=W\), with the other two components being
+\(C_1,C_2\).
+
+Now take an admissible \(X\subset C_1\). Since \(B\) survives,
+\(W\) is in the second class and no surviving \(C_1\) vertex
+is there. The first class includes the \(s-t\) survivors
+of \(C_1\) and \(t\) vertices of \(C_2\), all pointing to
+\(W\). These \(t\) vertices belong to \(B\), while any
+admissible set in \(C_2\) contains \(B\), giving \(|B|=t\).
+Symmetrically \(|A|=t\). Every admissible set in \(C_1\)
+therefore equals \(A\), and coverage gives \(A=C_1\), so \(t=s\).
+The three components \(C_1,C_2,W\) are independent sets,
+each being a full admissible clique of \(L\). The shifts just
+described give \(C_2\to W\) and \(W\to C_1\), so this is the
+independent \(s\)-blow-up of the directed triangle.
+Its \(3s^2\) arcs are strictly more than \(\binom{2s+1}{2}\).
+
+\subsection{The transitive minimum}
+The transitive tournament on \(r+1\) vertices together with
+isolates saturates \(F+e\) \cite[Claim~3.5]{BK}. It avoids \(F+e\)
+by the active-vertex count; an inserted arc can always serve
+as \(e\), using the remaining \(r\)-vertex card if an endpoint
+was active. It has \(\binom{r+1}{2}\) arcs. Any competing
+host with at most this many arcs has two isolates once
+\(n\ge2\binom{r+1}{2}+2\). The preceding core analysis gives
+the matching lower bound. The cyclic three-part core in
+the case \(q=2\) also saturates after adjoining isolates:
+an \(F\) copy uses two whole parts, since if one of its
+classes split between two parts these two would have the same
+orientation to the third. Hence no disjoint arc lies outside
+a copy, and a part deletion supplies a witness for every
+allowed insertion meeting that part.
+
+\section{Nontransitive bases}
+\subsection{Zones and partial copies}
+The strongly connected components of \(Q\) have a linear
+order with all cross arcs forward. Call each nonsingleton
+component a \emph{cyclic zone}, and each maximal consecutive
+run of singleton components an \emph{acyclic zone}.
+Every cyclic zone has at least three vertices. Inside each
+cyclic zone choose a partition into modules whose quotient
+is prime and strongly connected: start from singletons and
+contract any proper nontrivial module of the current
+quotient until none is left. A contraction preserves the
+uniform cross arcs and preserves strong connectivity by
+projecting directed paths. The quotient always has at
+least two vertices, hence at least three by strong
+connectivity. This is a finite construction; we do not
+require a canonical modular decomposition.
+
+A \emph{type} is a prime-quotient part inside a cyclic zone,
+or an entire acyclic zone. This fixed partition of \(Q\)
+induces zones and types in each labeled copy of \(F\).
+After blow-up a type has size at most \((q-2)s<\delta\):
+a cyclic type omits at least two parts of its own zone,
+and an acyclic type omits a cyclic zone.
+
+Fix the old copy \(C\) and write \(W\) for its active
+complement. The set \(W\) is independent. For \(b\in C\),
+the avoiding copy \(C_b\) contains all its neighbors from
+\(W\), so \(b\) has at most \(s\) such neighbors: an
+independent set in \(F\) lies in one fine class.
+Every \(C_b\) likewise uses at most \(s\) vertices of \(W\).
+Call the copy \emph{partial} if it uses \(k<s\) and
+\emph{full} if it uses \(s\). If \(b\) lies in the old
+fine class \(C_i\), the old vertices omitted by \(C_b\)
+form an independent set containing \(b\), and hence lie in
+\(C_i\).
+
+In a partial copy, restrict both copies to their common
+vertex set. Each loses exactly \(k<s\) vertices, so all
+fine classes survive. The cyclic zones are exactly the
+strongly connected components of the induced host on this
+common set with more than \(s\) vertices. Each cyclic zone
+is still strong, since directed paths of its base tournament
+lift through represented classes, and a directed cycle
+through a class connects vertices within that class. It has
+at least \(3s-k>s\) vertices. No arc goes back between zones,
+and within an acyclic zone every strongly connected
+component is contained in one fine class and has size at
+most \(s\). Therefore the two copies identify the same
+cyclic zones in the same order. Their acyclic zones are
+also aligned: the number of cyclic zones preceding such a
+vertex identifies its gap. The zones have prescribed full
+sizes, so all the entrants from \(W\) go into the zone
+from which the old vertices were omitted.
+
+Within a surviving cyclic zone, the two prime-quotient
+partitions also align. To see the needed rigidity, in any
+partition given by uniform cross arcs of a prime tournament,
+a proper module with complete outside incidence must lie
+in one part. The set of parts it meets is a module of the
+quotient; it cannot meet all parts, since an external vertex
+would then see both an incoming and an outgoing quotient
+part. Thus it meets one part, by primeness. Applying this
+to every part of the second partition, and counting the
+same number of nonempty parts, gives alignment. Here every
+part survives the restriction. If an aligned part has \(u\)
+common vertices, its full size lies in \([u,u+k]\) in
+each copy and is a multiple of \(s\), so the full sizes
+are equal. All entrants therefore go into \(b\)'s old type.
+The orientations between aligned parts agree, as witnessed
+by any pair of surviving representatives.
+
+\subsection{Every outside vertex belongs to a full copy}
+Suppose \(w\in W\) occurs in two partial avoiding copies
+assigning it to different old types. If these types are in
+the same cyclic zone, their two quotient indices have the
+same orientation to all remaining indices, read against
+representatives retained by both copies. They would be a
+proper two-element module in a prime quotient. If the
+types lie in different zones and one is cyclic, the copy
+assigning \(w\) to that zone sees both an in-neighbor and an
+out-neighbor part of the zone. Representatives of both
+parts survive in both copies, but the other copy assigns
+a uniform direction to the whole zone, again impossible.
+If the two zones are acyclic, a cyclic zone between them
+has surviving representatives seen oppositely by \(w\) in
+the two copies. This exhausts the possibilities.
+
+Each \(w\in W\) has all its at least \(\delta\) neighbors
+in \(C\). Since every type has size less than \(\delta\),
+two neighbors of \(w\) have different types. Their avoiding
+copies contain \(w\), and by the preceding argument are
+not both partial. Hence \(w\) lies in a full copy and \(t\ge s\).
+
+\subsection{The size and form of the core}
+By Lemma~\ref{lem:components}, \(t\le s\). The set \(W\) is
+nonempty, and a full copy contains \(s\) vertices from \(W\).
+Thus \(t\ge s\), and hence \(t=s\).
+
+By Lemma~\ref{lem:components} and coverage by admissible
+\(s\)-cliques, \(L\) consists of \(q+1\) cliques \(K_s\).
+These are the independent host parts and each is
+admissible. After deleting a part, a spanning copy of \(F\)
+on the remaining \(q\) parts has one class per part:
+different classes cannot share an independent part.
+Every pair of host parts survives some such deletion,
+so its cross arcs are uniform. The host therefore has a
+quotient tournament \(R\), with \(R-v\cong Q\) for every \(v\).
+
+\subsection{Twins and the saturation minimum}
+The quotient \(R\) must be twin-free. Suppose \(a,b\) are
+twins, and identify \(Q\) with \(R-b\). Use one vertex of
+the host part at \(b\) in place of one of the \(s\) vertices
+of the class at \(a\), leaving all other assignments as in
+the usual card copy. All required arcs to other classes
+still hold by the twin condition, and none is required
+within the split class. Because \(s\ge2\), there is an
+unused vertex in each of the parts at \(a,b\); they give a
+disjoint arc, contrary to freeness.
+
+Conversely, let \(R\) be a twin-free completion. In its
+independent \(s\)-blow-up, any copy of \(F\) uses \(q\)
+whole parts. Indeed, it must use at least \(q\) parts and
+cannot use all \(q+1\): then exactly one class splits
+across two parts, whose orientations to every other
+occupied part must agree, making them twins. The
+complement of every copy is independent. Add isolates.
+A new arc in one part or between that part and an isolate
+supplies \(e\) using an \(F\) copy in the other parts; for
+two isolates, any original \(F\) copy suffices. So the
+host saturates, with \(M=s^2\binom{q+1}{2}\) arcs.
+Every competing host with at most \(M\) arcs and
+\(n\ge2M+2\) has at least two isolates, so its core has
+exactly the same arc count.
+
+Without such an \(R\), at most one vertex of any
+saturated host is isolated, giving at least
+\(\lceil(n-1)/2\rceil\) arcs. For the upper bound, start
+with a copy of \(F\) and isolates, and greedily add arcs
+incident to that copy while preserving freeness. At most
+\(rn\) arcs are inserted or already present. At termination
+any new arc incident to the original copy gives \(F+e\)
+by maximality, and any other new arc gives \(F+e\) by using
+the original copy. This is the upper-bound argument of
+\cite[Lemma~1.5]{BK}.
+
+\subsection{Non-strong bases cannot have a completion}
+If a completion \(R\) of a nontransitive \(Q\) existed, then
+\(R\) would be nontransitive. Equal counts of directed
+triangles in its cards imply that each vertex of \(R\) lies
+on the same number of directed triangles. Thus \(R\) has no
+singleton strongly connected component. If \(R\) were not
+strongly connected, deleting a vertex of its first component
+would shrink the first component of the card, unlike
+deleting a vertex of a later component. Hence \(R\) is
+strongly connected.
+
+A strongly connected tournament of order at least four
+has a strongly connected card, for example by Moon's
+cycle theorem \cite{Moon}. One direct proof chooses a
+largest proper strongly connected subtournament \(S\)
+containing a directed triangle. If \(|S|<|R|-1\), every
+outside vertex sees \(S\) uniformly, or it would enlarge
+\(S\) by one. Strong connectivity of \(R\) then gives
+outside vertices \(a,b\) with \(S\to a\to b\to S\).
+If \(|S|\le|R|-3\) this gives a larger proper strongly
+connected subtournament. If \(|S|=|R|-2\), delete any
+vertex of \(S\); the three groups in this displayed cycle
+still form a strongly connected tournament. This yields
+a strong card in all cases. Since the cards of \(R\) are
+isomorphic, \(Q\) must be strong, proving the last row
+of Theorem~\ref{thm:main}.
+
+\section{Examples and attribution}
+For a decomposable example with bounded saturation, let \(R\)
+consist of three directed triangles arranged cyclically,
+with all cross arcs determined by that outer cycle.
+Independent rotations of each triangle and the outer
+rotation give vertex transitivity, so all cards are
+isomorphic. A third vertex of the same triangle distinguishes
+any inner pair, and a vertex of the third triangle
+distinguishes any pair across triangles. Thus \(R\) is
+twin-free. For its eight-vertex card \(Q\) the eventual
+constant is \(36s^2\).
+
+For a decomposable example with linear saturation despite
+having a completion, replace the three inner triangles
+by single directed edges, obtaining a six-vertex
+deletion-homogeneous \(R\). Each inner pair consists of
+twins. El-Issawi's reconstruction theorem for
+deletion-homogeneous tournaments of order greater than
+four \cite{EI} rules out a different completion with the
+same card. Thus this five-vertex card gives linear saturation.
+As a simpler example in the last row of the table, a source
+pointing to every vertex of a directed triangle is
+nontransitive and not strongly connected.
+
+Deletion-homogeneous tournaments are also called Kotzig
+tournaments; their possible score vectors were studied
+by Lin, Huang and Li \cite{LHL}. Bo\v{s}kovi\'c and
+Keszegh use deletion-homogeneous oriented graphs and
+lexicographic products in related bounded constructions
+\cite[Claim~3.8 and Proposition~3.10]{BK}. In the
+nontransitive case considered here a deletion removes a
+whole part of a saturation host, and the obstruction
+by twins concerns copies that split over parts. These
+are separate from tournament reconstruction.
+
+An \href{https://github.com/73is37backwards/loose-ends/tree/78993a939dd57bf3b092dcdedbfb8b92513d1ac7/problems/prime_tournament_blowup_saturation}{earlier account of the prime-base subcase} is archived with the repository. The criterion here also treats decomposable
+bases, including the example with constant \(36s^2\) above.
+
+\section*{Formal verification}
+The main Lean declarations are:
+\begin{itemize}
+\item the transitive formula: \lean{classified_transitive_literal_saturation};
+\item the size of the active core: \lean{nontransitive_core_size};
+\item the nontransitive classification:
+      \lean{classified_nontransitive_literal_saturation}.
+\end{itemize}
+The nontransitive threshold in Lean is
+\(n\ge\max\{2K+2,(q+1)s+2\}\) with \(K=s^2\binom{q+1}{2}\).
+The graph examples and the corollary excluding non-strong
+bases from the bounded case are in the written argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BK}
+V. Bo\v{s}kovi\'c and B. Keszegh,
+\emph{Saturation and semisaturation of oriented graphs},
+\href{https://arxiv.org/abs/2610.18600v1}{arXiv:2610.18600v1}, 2026.
+\bibitem{EI}
+A. El-Issawi,
+\emph{La \((-1)\)-reconstruction des tournois \((-1)\)-monomorphes},
+C. R. Acad. Sci. Paris S\'er. I Math. \textbf{322} (1996),
+no.~11, 1015--1018.
+\href{https://www.persee.fr/doc/cras_0764-4442_1996_num_322_11_25928}{Primary text}.
+\bibitem{LHL}
+Y. Lin, G. Huang and J. Li,
+\emph{Score vectors of Kotzig tournaments},
+J. Combin. Theory Ser. B \textbf{42} (1987), no.~3, 328--336.
+\href{https://doi.org/10.1016/0095-8956(87)90050-5}{DOI}.
+\bibitem{Moon}
+J. W. Moon, \emph{On subtournaments of a tournament},
+Canad. Math. Bull. \textbf{9} (1966), no.~3, 297--301.
+\href{https://doi.org/10.4153/CMB-1966-038-7}{DOI}.
+\end{thebibliography}
+\end{document}
