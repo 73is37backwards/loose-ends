@@ -33,6 +33,8 @@ import problems.prime_tournament_blowup_saturation.lean.main
 
 import problems.moment_curve_triangulation_extension.lean.main
 
+import problems.moment_curve_triangulation_extension_4d.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -211,3 +213,7 @@ import problems.moment_curve_triangulation_extension.lean.main
 #print axioms MomentCurve3.greatest_persistent_subgraph
 #print axioms MomentCurve3.scanRow_correct
 #print axioms MomentCurve3.persistent_completion_iff
+
+#print axioms MomentCurve4.threshold_test
+#print axioms MomentCurve4.actual_calendar_test
+#print axioms MomentCurve4.greedy_maximal
