@@ -22,6 +22,7 @@ Statements proved here, including exact values and classifications.
 | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | Lean | [Paper](problems/zarankiewicz_rl_14x4/paper.pdf) · [Lean](problems/zarankiewicz_rl_14x4/lean/main.lean) · [Scripts](problems/zarankiewicz_rl_14x4/scripts) |
 | [Rivera's kth-roots conjecture](problems/rivera_kth_roots) | True for every k. Also proved independently by A. Curtis | Lean | [Paper](problems/rivera_kth_roots/paper.pdf) · [Lean](problems/rivera_kth_roots/lean) · [Scripts](problems/rivera_kth_roots/scripts) |
 | [Sparse edge minima in first-order graph classes](problems/fo_sparse_graph_minima) | A finite periodic list of exact formulas below $n-B$; implies finiteness of sparse slopes for finite-family saturation | Lean | [Paper](problems/fo_sparse_graph_minima/paper.pdf) · [Lean](problems/fo_sparse_graph_minima/lean) |
+| [Robust circle colourings and half-gap quadrilaterals](problems/dfpp_circular_reconfiguration) | Exact recolouring test for rational families; full classification for unordered four-gap lists with a half-circle gap | Lean | [Paper](problems/dfpp_circular_reconfiguration/paper.pdf) · [Lean](problems/dfpp_circular_reconfiguration/lean) · [Scripts](problems/dfpp_circular_reconfiguration/scripts) |
 
 ## Refutations
 

@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=27mm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\Zq}{\mathbb Z/q\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathcal R}
+\title[Robust circle colourings and single-vertex recolouring]{Robust circle colourings and single-vertex recolouring}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+A circle colouring avoids a rational pattern robustly if it still
+avoids it when the vertices of each rotated copy may be perturbed
+independently by a small amount. We characterize when this is possible
+using a finite graph of colourings: some legal word must be connected
+to its cyclic shift by single-coordinate recolourings. Zhou proved
+the path-to-colouring implication for symmetric relations. Here the
+reverse implication comes from comparing the colour words of two
+nearby translates, and the forward construction only requires rotation
+invariance. For two colours this gives a test for rational lists of
+cyclic gaps. Combining the test with the triangle classification gives
+a classification for four gaps when one of the gaps equals one half,
+with the gaps allowed in any order in each copy.
+\end{abstract}
+\maketitle
+
+\section{From the circle to a finite graph}
+
+Write $\T$ for the circle of circumference one. Its distance is the
+length of the shorter arc. The Euclidean chord distance is
+$\sin(\pi d)/\pi$ when the shorter-arc distance is $d$; requiring a
+property for every positive tolerance is equivalent in either metric.
+For avoidance it is enough to produce a positive tolerance in one
+metric, since it can be decreased after changing metrics.
+
+Fix an integer $q\ge1$, a finite nonempty palette $A$, and a set
+$\R\subseteq A^q$ of \emph{legal words}. Use indices in $\Zq$ and
+write $\sigma(w)_j=w_{j+1}$ for the cyclic shift. We assume that
+$\sigma\R=\R$; no invariance under other index permutations is
+required. A colouring is an arbitrary function $f:\T\to A$.
+We say it \emph{realizes the relation robustly} if some $\varepsilon>0$
+has the following property: for every phase $t\in\T$ and every choice
+of errors $|e_j|\le\varepsilon$,
+\begin{equation}\label{eq:relation}
+        \bigl(f(t+j/q+e_j)\bigr)_{j\in\Zq}\in\R .
+\end{equation}
+The errors are chosen separately for the different positions.
+
+Make a graph on $\R$ by joining two words when they differ in exactly
+one coordinate. For example, if the only rule for a red-blue triple is
+that it must not be monochromatic, changing red--red--blue to
+blue--red--blue recolours its first vertex and is legal. Changing
+red--red--blue to red--red--red is not a legal step.
+
+\begin{theorem}\label{thm:criterion}
+A robust realization of $\R$ exists if and only if a connected
+component of the recolouring graph is fixed setwise by $\sigma$.
+Equivalently, some $w\in\R$ can be joined to $\sigma w$ by a path of
+single-coordinate recolourings.
+\end{theorem}
+
+For symmetric relations, the implication from a path to a robust
+realization is Zhou's Lemma~4.5 in Section~4.3 of~\cite{zhou}.
+We include the scheduling construction; its proof already works under
+rotation invariance alone. The converse uses all mixtures of two nearby colour words.
+
+\begin{proof}[Necessity]
+Write $W(t)_j=f(t+j/q)$ for the word observed at a translate of
+the regular $q$-gon. If $|s-t|\le\varepsilon$ for real lifts of
+two phases, take the $j$th entry independently from $W(s)$ or
+$W(t)$. The resulting word comes from taking $e_j=s-t$ or $e_j=0$
+in \eqref{eq:relation}, so it is legal. Thus one may start at $W(t)$
+and change one coordinate at a time to its value in $W(s)$; every
+intermediate word is legal. This is the local gluing step. It does
+not require a continuous colouring: even if several vertices change
+colour between the two phases, robustness makes their changes possible
+one by one.
+
+Partition the real interval from $0$ to $1/q$ into steps of length
+less than $\varepsilon$. Concatenating the paths shows that $W(0)$
+and $W(1/q)$ are connected. But $W(1/q)=\sigma W(0)$ by cyclic
+indexing, so this is the desired path. Since $\sigma$ is an automorphism
+of the graph, a component containing both these words is fixed by
+$\sigma$. Conversely, any fixed component contains such a pair.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Suppose a path is $w^0,w^1,\ldots,w^L=\sigma w^0$. During the
+base interval $[0,1/q)$, display these words in order, changing at
+$L$ distinct interior times and using the post-change word at a
+transition. Denote the word at time $t$ by $W(t)$. Extend it by
+$W(t+1/q)=\sigma W(t)$. There is no jump at a boundary of the base
+intervals, since the word just before the boundary is $\sigma w^0$
+and that is also the word just after it. After $q$ base intervals
+the words repeat, and they stay legal by rotation invariance.
+
+Set $f(t)=W(t)_0$. Because $f(t+j/q)=W(t)_j$, this construction
+gives exactly the displayed orbit words. Choose $\varepsilon$
+small enough that any interval of length $2\varepsilon$ meets
+at most one transition, using the positive spacing of the finitely
+many transitions on one full circle. If there are no transitions,
+any small positive tolerance works. Perturbing the coordinates near
+a transition can only mix two words that differ at one position.
+Every such mixture is one of the two legal words. This proves
+\eqref{eq:relation}.
+\end{proof}
+
+\subsection*{Rational lists of gaps}
+A list of positive gaps summing to one describes a circular pattern:
+choose any start point and traverse the gaps in any order allowed by
+the pattern. We may prescribe a finite family of such patterns, all
+of whose gaps are rational. Put their offsets on a common regular
+$q$-gon. Let $\E$ consist of the resulting sets of vertex indices,
+with all cyclic translates and all allowed gap orders included.
+It is a hypergraph, meaning a family of finite vertex sets, on
+$\Zq$. Let $\R$ be its proper binary colourings: a colour word is
+legal if every edge uses both colours.
+
+The family has a two-colouring avoiding all approximate monochromatic
+copies for some positive tolerance exactly when its recolouring graph
+has a shift-invariant component. To see the connection with
+\eqref{eq:relation}, if an approximate orbit word is improper, select
+the positions of a monochromatic edge; their perturbed points give
+an approximate monochromatic copy. Conversely such a copy fills
+the positions of one edge of an orbit word, and one may use zero
+error at every other position. In the first implication the
+perturbed points are distinct after reducing the tolerance below
+$1/(3q)$, since the exact orbit points have separation at least $1/q$.
+For a single list, being nearly-Ramsey means precisely that no
+robustly avoiding two-colouring exists, as in~\cite{dfpp}.
+
+An ordinary colouring with no \emph{exact} monochromatic copy only
+requires a proper word: assign its colours to the $q$ successive
+half-open intervals of length $1/q$. Every exact orbit word is a
+cyclic shift of the original word. Robust avoidance has the extra
+component requirement of Theorem~\ref{thm:criterion}.
+
+\section{Four gaps with a half-circle gap}
+
+The four gaps here are those of a list in the sense of~\cite{dfpp}:
+each copy may use any permutation of the gaps. For four points
+different cyclic orders of a list can give noncongruent
+quadrilaterals; we do not fix one order. A gap of $1/2$ means a
+diameter is a side between consecutive vertices, not merely a
+diagonal.
+
+\begin{theorem}\label{thm:quad}
+Let a list of four positive gaps sum to one and have a gap $1/2$.
+It is nearly-Ramsey if and only if it has another gap $1/4$ or,
+after sorting, is one of the four lists
+\[
+  \tfrac1{14}(1,2,4,7),\qquad \tfrac1{16}(1,2,5,8),\qquad
+  \tfrac1{24}(1,2,9,12),\qquad \tfrac1{24}(2,3,7,12).
+\]
+\end{theorem}
+
+\subsection*{A necessary condition from doubling}
+Write $a,b,c$ for the other three gaps. Doubling a phase on the
+circle identifies the consecutive antipodal endpoints of the gap
+$1/2$. The remaining three gaps double to the positive gaps
+$2a,2b,2c$ of a triangle of total length one. This description is
+valid in every order of the original gaps.
+
+If the doubled triangle is not nearly-Ramsey, colour the original
+circle by pulling back a robustly avoiding colouring under doubling.
+The shorter-arc distance grows by at most a factor of two under
+this map. Any monochromatic approximate four-point copy at a
+sufficiently small tolerance would give three monochromatic
+points near an exact doubled triangle: discard one of the two
+points whose exact vertices are identified. The three resulting
+points are distinct if the tolerance is small relative to the least
+doubled gap. This contradicts the choice of colouring.
+Thus the doubled triangle must be nearly-Ramsey.
+
+By the triangle classification~\cite{tri}, the largest doubled gap
+is $1/2$ or the doubled gaps form one of the four sporadic triples
+$(1,2,4)/7$, $(1,2,5)/8$, $(1,2,9)/12$, and $(2,3,7)/12$.
+After dividing by two and restoring the half-circle gap, this gives
+exactly the candidates in Theorem~\ref{thm:quad}.
+
+\subsection*{Frozen vertices in a finite colouring}
+The following simple obstruction will handle the finite candidates.
+Fix a proper binary word. A nonempty set $S$ of vertices is
+\emph{frozen} if every $v\in S$ lies in an edge contained in $S$
+whose other vertices all have the opposite colour from $v$.
+No path starting from this word can ever flip a vertex in $S$.
+Otherwise at the first such flip its blocking edge would become
+monochromatic. For example, in the octagon below the word $11110000$
+has colour $1$ at index $0$, while the other vertices of the edge
+$\{0,4,5,6\}$ all have colour $0$. That edge blocks the move at $0$. One can find a frozen set, if it exists,
+by starting
+with all vertices and repeatedly removing any vertex without a
+blocking edge contained in the current set. An existing frozen set
+cannot lose a vertex in this process, and the remaining set, if
+nonempty, is frozen.
+
+Suppose every proper word on a rational pattern has a nonempty
+frozen set. Each component of the recolouring graph then has a
+vertex whose colour is fixed throughout that component. If a
+component were invariant under the single-position rotation,
+transitivity of the shift would make every coordinate fixed
+throughout that component. It would be a singleton, and its sole
+word would be invariant under the shift. Such a word is constant
+and cannot be proper when there is an edge. Thus no invariant
+component exists.
+
+\subsection*{The four rational cases}
+For each of the four listed patterns form the hypergraph on its
+regular $q$-gon by enumerating the four-tuples of vertices with
+the specified unordered gaps. The exact finite check in
+Section~\ref{sec:finite} finds a nonempty frozen set in every
+proper word. By Theorem~\ref{thm:criterion} and the preceding
+obstruction these four lists are nearly-Ramsey.
+
+\subsection*{The family with a quarter-circle gap}
+The other two gaps are $a,b>0$ with $a+b=1/4$. We do not assume
+they are rational. At a phase $x$ put
+\[
+        X_i=x+i/4,\qquad Y_i=x+a+i/4,\qquad i\in\mathbb Z/4\mathbb Z .
+\]
+They occur in alternating cyclic order $X_0,Y_0,X_1,Y_1,\ldots$.
+Each antipodal pair $X_i,X_{i+2}$ makes an allowed four-point
+copy with any two of $X_{i+1},Y_i,Y_{i+1}$. On the half-circle
+from $X_i$ to $X_{i+2}$ these three possible intermediate positions
+are $1/4,a,1/4+a$, measured from $X_i$. Choosing two gives, in some
+order, the remaining gaps $a,b,1/4$. Similarly for $Y_i,Y_{i+2}$,
+the three available points $Y_{i+1},X_{i+1},X_{i+2}$ have positions
+$1/4,b,1/4+b$ from $Y_i$. They give the same rule with $a$ and $b$
+interchanged.
+
+Under the alternating indexing on eight vertices, these are exactly
+the edges of the regular octagon with unordered gaps $(1,1,2,4)/8$.
+In fact each edge has a unique antipodal pair, and, on either half
+of the octagon from that pair, taking any two of the three interior
+points produces precisely the gaps $1,1,2$ along that half. The
+finite check below gives a stronger fact in this case: every
+vertex is frozen in every proper word. There is no legal single
+flip anywhere in the graph.
+
+Now suppose a robustly avoiding colouring existed for the given
+gaps $a,b,1/4,1/2$. Its word on these eight moving points is always
+proper for this same octagon hypergraph. Compare it at two
+sufficiently close phases. Every mixture of the two words is proper,
+by the same perturbation argument as in Theorem~\ref{thm:criterion},
+with a tolerance small enough that the perturbed points are
+distinct. Thus one word can be obtained from the other by legal
+single flips; as none is possible, they are equal. Partitioning any
+phase interval into small steps makes the whole word constant as a
+function of $x$. Its $X_0$ coordinate is the colour at $x$ itself,
+so the circle colouring is constant. That would make every
+eight-point word improper. This contradiction proves the
+quarter-circle case and finishes the classification.
+
+\section{The finite checks}\label{sec:finite}
+
+Here are the exact loops for the checks, including the small
+octagon test. For a row $(q;g_1,g_2,g_3,g_4)$ of the table, enumerate
+indices $0\le i<j<k<\ell<q$, keeping the edge precisely when the
+sorted list of $j-i,k-j,\ell-k,q+i-\ell$ equals the tabulated gaps.
+Enumerate binary words, rejecting a partial word as soon as it
+assigns all positions of any edge one colour. This skips only
+words that are already improper. For each completed proper word,
+start with $S=\{0,\ldots,q-1\}$. In each round remove every $v\in S$
+for which there is no edge contained in $S$ with $v$ its sole
+vertex of its colour. Stop when a round removes nothing. Record
+the minimum final size of $S$ over the proper words.
+\[
+\begin{array}{c|c|r|r|r}
+ q&\text{integer gaps}&\text{edges}&\text{proper words}
+                   &\text{minimum final size}\\\hline
+  8&(1,1,2,4)&24&38&8\\
+ 14&(1,2,4,7)&84&156&12\\
+ 16&(1,2,5,8)&96&358&12\\
+ 24&(1,2,9,12)&144&5948&20\\
+ 24&(2,3,7,12)&144&8092&12
+\end{array}
+\]
+The checks use only integer gaps, Boolean colours, and finite sets.
+The octagon row checks the fixed eight-point obstruction and does
+not constrain the real value of $a$ in the quarter-circle family.
+
+\paragraph{Scope and verification.}
+The rational criterion detects robustness for finite rational
+families, not merely proper colouring of their regular polygons.
+The four-point conclusion applies only to unordered gap lists with
+one gap equal to one half. It is not a classification of all
+four-point patterns and is not stated as a conjecture from
+\cite{dfpp}, whose Conjecture~4.1 is about triangles.
+The accompanying Lean formalization proves the recolouring
+criterion, its interpretation for rational families with the chord
+metric, and the half-gap classification. The five obstructions
+are checked in the kernel. A standalone Python program reproduces
+the counts in the table; the Lean proof needs only the frozen-set
+properties, not those counts.
+
+\begin{thebibliography}{9}
+\bibitem{dfpp}
+G.~Dam\'asdi, N.~Frankl, J.~Pach, and D.~P\'alv\"olgyi,
+\emph{Monochromatic configurations on a circle},
+Combinatorial Theory \textbf{6} (2026), no.~2.
+\href{https://doi.org/10.5070/C6.68671}{doi:10.5070/C6.68671}.
+\href{https://arxiv.org/abs/2504.10687v2}{arXiv:2504.10687v2}.
+\bibitem{tri}
+\emph{Nearly-Ramsey triangles on a circle},
+\href{https://github.com/73is37backwards/loose-ends/tree/main/problems/dfpp_nearly_ramsey_triangles}{proof and Lean formalization}
+(2026).
+\bibitem{zhou}
+Y.~Zhou, \emph{Circle configurations and the hardness of promise graph
+and hypergraph coloring}, Hexagon preprint
+\href{https://hexagonmath.org/pdf/2611.00619v1#page=11}{2611.00619v1}
+(November 2026), Section~4.3, Lemma~4.5.
+\end{thebibliography}
+\end{document}
