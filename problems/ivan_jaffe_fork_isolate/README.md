@@ -60,7 +60,7 @@ No standalone search or verification script is required. The proof is checked en
 
 ## Prior and independent work
 
-[Ferrara et al.](https://doi.org/10.1016/j.disc.2017.06.010) introduced induced saturation for subposets of the Boolean lattice. Ivan and Jaffe's Theorem 9 proves $n/2+2\le\operatorname{sat}^*(n,\widehat{\mathcal V})\le n+2$ for $n\ge 2$. Their Lemmas 2 and 5 give the deletion-witness and antichain ingredients, and their proof provides the separator reduction and the coatom construction. Section 5 identifies the overlap between witness families as the obstacle to the exact lower bound. The new counting argument compensates for overlaps rather than requiring the two original counts to be disjoint.
+[Ferrara et al.](https://doi.org/10.1016/j.disc.2017.06.010) introduced induced saturation for subposets of the Boolean lattice. Ivan and Jaffe's Theorem 9 proves $n/2+2\le\operatorname{sat}^*(n,\widehat{\mathcal V})\le n+2$ for $n\ge 2$. Their Lemmas 2 and 5 give the deletion-witness and antichain ingredients, and their proof provides the separator reduction and the coatom construction. In Section 5, they identify overlap between the witness families as the obstacle and suggest compensating by counting other sets. The new argument makes the compensation injective: successive overlaps are charged to strictly later steps of a chain.
 
 A December 2026 search by arXiv identifier, title and terms for the forbidden poset found no earlier proof of the exact value. This is not a priority guarantee.
 

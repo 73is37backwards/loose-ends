@@ -21,7 +21,7 @@ The paper uses decreasing gap order; $c$ here is its $d_1$. Its Theorem 1.6 prov
 
 1. If an integer multiplier sends all three gaps to fractional parts in $(0,1/2)$, the new gaps sum to one. The image of any exact copy then lies in no closed semicircle. Colour according to the half-circle of the multiplied point. Compactness gives a positive margin of avoidance even for approximate copies.
 2. For rational gaps with denominator $q$, look for a point of $\mathbb Z^2+\mathbb Z(a,b)$ in a small triangle strictly inside the region of successful fractions. If that region is missed, a reduced planar basis gives a nonzero integral normal of squared norm at most $29$. An exact check supplies a usable line segment for each of the $84$ normals not excluded by the hypotheses. For $q\ge99$, rounding along the line reaches a lattice point inside that segment.
-3. For $q\le98$, check all $21{,}687$ ordered primitive triples not having largest gap $1/2$. Exactly the four listed rational triples lack a multiplier. Simultaneous rational approximation with a strict margin transfers the result to all real triples outside the list.
+3. For $q\le98$, check all $21{,}687$ sorted primitive triples not having largest gap $1/2$. Exactly the four listed rational triples lack a multiplier. Simultaneous rational approximation with a strict margin transfers the result to all real triples outside the list.
 4. For the known positive direction, a nonconstant colouring has a point arbitrarily close to points of both colours. Two diameters give the $c=1/2$ family. The remaining cases follow from finite polygon checks with this point at vertex zero. Perturbing it makes the three vertices monochromatic.
 
 ## Lean
@@ -64,6 +64,6 @@ Run `python3 problems/dfpp_nearly_ramsey_triangles/scripts/check_certificates.py
 
 ## Prior and independent work
 
-Damásdi, Frankl, Pach, and Pálvölgyi proved the positive direction in Theorem 1.6 and proposed the full classification in Conjecture 4.1. They also suggested uniform alternating colourings for the converse. The earlier [EuroComb proceedings version](https://journals.muni.cz/eurocomb/article/download/35578/31455/58968#page=5) already states the same conjecture. A search in December 2026 by title, arXiv identifier, and nearly-Ramsey terminology found these sources but no earlier proof of the converse. This is not a priority guarantee.
+Damásdi, Frankl, Pach, and Pálvölgyi proved the positive direction in Theorem 1.6 and proposed the full classification in Conjecture 4.1. They also suggested uniform alternating colourings for the converse and settled some cases, including triples with all three gaps irrational (see the discussion following Observation 4.2). The new argument covers every unlisted triple. The earlier [EuroComb proceedings version](https://journals.muni.cz/eurocomb/article/download/35578/31455/58968#page=5) already states the same conjecture. A search in December 2026 by title, arXiv identifier, and nearly-Ramsey terminology found these sources but no earlier proof of the converse. This is not a priority guarantee.
 
 [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)

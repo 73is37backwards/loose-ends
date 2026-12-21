@@ -53,8 +53,8 @@ The saturation predicates use finite families of unordered triangles and the cyc
 | [d2_local.lean](lean/d2_local.lean), [d2_geometry.lean](lean/d2_geometry.lean) | Literal $D_2$ saturation and order on the blocks |
 | [d2_base.lean](lean/d2_base.lean) | The $30$-vertex template and its completion and coverage rules |
 | [d2_construction.lean](lean/d2_construction.lean) | The block construction and saturation |
-| [d2_count.lean](lean/d2_count.lean) | Cardinality bound, order transport, and failure of asymptotic equality |
-| [main.lean](lean/main.lean) | Entry point for both answers |
+| [d2_count.lean](lean/d2_count.lean) | Cardinality bound and order transport |
+| [main.lean](lean/main.lean) | The two nonconvergence statements and their joint theorem |
 
 From the repository root, with the pinned Lean and Mathlib version 4.36.0:
 

@@ -14,8 +14,10 @@
 O'Neill and Spiro asked whether the saturation number of either of the
 two shared-chord patterns $D_1$ and $D_2$ is asymptotic to $n^2/6$.
 The answer is no for both patterns, in opposite directions.
-Every $D_1$-saturated family has density at least a fixed amount above $1/6$,
-whereas for arbitrarily large $n$ we give a $D_2$-saturated family with
+For all sufficiently large $n$, every $D_1$-saturated family on $n$
+vertices has density exceeding $1/6$ by a fixed positive constant.
+On the other hand,
+for arbitrarily large $n$ there is a $D_2$-saturated family with
 at most $(29/180)n^2$ triangles. The $D_1$ bound follows from counts of
 crossing chords and an order on the vertices defined from a single
 vertex. The $D_2$ construction replaces each vertex of a $30$-vertex
@@ -29,8 +31,11 @@ triangles.
 Place $n$ vertices in strictly convex position, in counterclockwise order.
 A family of triangles contains $D_1$ if two triangles share a chord
 and their third vertices are on opposite sides of its line. For $D_2$,
-their distinct third vertices must be on the same side. These are the
-patterns in Figure~1 of O'Neill and Spiro~\cite{os}. A family is
+their distinct third vertices must be on the same side. For example,
+on four counterclockwise vertices $1,2,3,4$, the triangles $123$ and
+$134$ form $D_1$ along the chord $13$, while $123$ and $124$ form $D_2$
+along $12$. These are the patterns in Figure~1 of O'Neill and
+Spiro~\cite{os}. A family is
 $D_i$-saturated if it is $D_i$-free but inserting any missing triangle
 creates a copy of $D_i$. Write $\sat(n,D_i)$ for the smallest cardinality
 of such a family.
