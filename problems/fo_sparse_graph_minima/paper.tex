@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=27mm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title{Sparse edge minima in first-order graph classes}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $m(n)$ be the minimum edge count of an $n$-vertex graph
+satisfying a fixed first-order sentence. On each residue class
+modulo a common period, one of two alternatives holds for all
+sufficiently large $n$: either $m(n)$ is exactly affine with
+slope $1-1/r$ for some positive integer $r$, or every model has
+at least $n-B$ edges for a fixed constant $B$. The threshold
+and the period depend on the sentence. We combine bounded
+multiplicities of component types with an integer weight
+minimization that permits extension by one tree at a time.
+For saturation by a finite forbidden family, the theorem gives
+the finiteness of the sparse slopes announced by Calbet and
+Freschi.
+\end{abstract}
+\maketitle
+
+\section{Statement and example}
+
+Work with finite simple graphs and first-order sentences in the
+language with equality and adjacency. For a fixed sentence
+$\varphi$, let $m_\varphi(n)$ be the least number of edges in an
+$n$-vertex model of $\varphi$, setting $m_\varphi(n)=+\infty$
+if there is no such model.
+
+\begin{theorem}\label{thm:main}
+For every first-order graph sentence $\varphi$ there are integers
+$B,N\ge0$ and $P\ge1$ such that for each residue class modulo $P$
+one of the following holds for every $n\ge N$ in that class.
+\begin{enumerate}
+\item There are integers $r\ge1$ and $b$, fixed for the class, with
+\[
+           m_\varphi(n)=\frac{(r-1)n+b}{r}<n-B .
+\]
+\item $m_\varphi(n)\ge n-B$.
+\end{enumerate}
+\end{theorem}
+
+The second case includes orders admitting no model, and does not
+assert an affine rule there. Thus the theorem controls the lower
+envelope only when the minimum falls below $n-B$.
+
+For example, consider the class consisting of disjoint unions of
+copies of $K_2$, together with disjoint unions of copies of $P_3$,
+without mixing the two kinds in one graph. The first alternative
+is expressed by saying that every vertex has degree one. The second
+is expressed by saying that vertices have degree one or two, all
+degree-one vertices have a degree-two neighbour, and both neighbours
+of each degree-two vertex have degree one. Take the disjunction of
+these first-order conditions. The minimum is $n/2$ for even $n$,
+$2n/3$ for odd multiples of three, and $+\infty$ at other positive
+orders. The two slopes and the missing orders are distinct residue
+behaviours.
+
+\section{What the sentence can see of the components}
+
+Let $q$ be the quantifier rank of $\varphi$, the largest nesting
+depth of its quantifiers, and put $d=q+1$. Classify connected
+graphs by their first-order $q$-type: two connected graphs have
+the same type when they satisfy the same sentences of quantifier
+rank at most $q$. There are finitely many such types, say $\Theta$.
+For completeness, finiteness follows inductively with any fixed
+list of named vertices. At rank zero there are only finitely many
+atomic diagrams for the names. A description one rank higher
+records the atomic diagram and the set of preceding-rank
+descriptions that can arise after naming one more vertex.
+Agreement on these data is enough by induction on formulas.
+
+The \emph{profile} of a graph records, for each $\theta\in\Theta$,
+the number of its components of type $\theta$, capped at $d$.
+Whether the graph satisfies $\varphi$ depends only on this profile.
+This is the disjoint-union instance of the composition principle of
+Feferman and Vaught~\cite{fv}; see also~\cite{mak}. Here is the
+short game argument.
+
+In the $q$-round Ehrenfeucht--Fra\"iss\'e game, match components
+as they are first visited, using the same type on both sides.
+If a type occurs fewer than $d$ times, the available numbers agree
+exactly. Otherwise each side has at least $d$ components of that
+type, and fewer than $q$ components have been used before any
+round. Thus a new component always has an unused mate. Once
+matched, use the local $q$-round strategy in that pair of
+components; interruptions by moves elsewhere do not affect it.
+Adjacency and equality between vertices in different components
+are both false. The local strategies therefore combine to
+preserve every atomic relation on the named vertices, proving
+agreement on $\varphi$.
+
+We call a component type \emph{repeatable in a profile} if its
+recorded multiplicity is $d$. Adding a component of such a type
+does not change the profile. The number of components of all
+other types together is at most $B=d|\Theta|$. This same $B$
+will suffice for every profile.
+
+\section{The cheapest extension of a fixed profile}
+
+Fix a profile that occurs among models of $\varphi$. A connected
+graph with $v$ vertices has at least $v-1$ edges, with equality
+precisely for trees; a one-vertex component is counted as a tree.
+
+If no repeatable type in the profile contains any tree, all its
+trees occur among the at most $B$ components of nonrepeatable
+types. Every other component contributes at least as many edges
+as vertices. Hence every graph of this profile has at least
+$n-B$ edges.
+
+Otherwise let $T$ be a smallest tree whose type is repeatable
+in the profile, and write $r=|V(T)|$. The normal contribution
+of a copy of $T$ is $r-1$ edges for $r$ additional vertices.
+To compare graphs of different sizes, subtract that baseline
+by assigning a connected component $C$ the integer weight
+\[
+         w(C)=r|E(C)|-(r-1)|V(C)|.
+\]
+For a tree of order $s$, this is $s-r$. For a component that is
+not a tree, it is at least its number of vertices. Thus all
+components of repeatable types have nonnegative weight, and
+$w(T)=0$. Each other component has weight at least $-r$ and
+there are at most $B$ of them. The total weight
+\[
+                  W(G)=r|E(G)|-(r-1)|V(G)|
+\]
+of every graph in the profile is therefore bounded below by
+$-rB$.
+
+Now fix a residue $a$ modulo $r$ that occurs among graphs of
+this profile. Among all their integer weights, with no bound
+on order, let $b_a$ be the least, attained by some graph $G_a$.
+For each $n\ge|V(G_a)|$ with $n\equiv a\pmod r$, append
+$(n-|V(G_a)|)/r$ disjoint copies of $T$. The profile and the
+weight stay unchanged, giving a model on $n$ vertices with
+\[
+                 |E|=\frac{(r-1)n+b_a}{r}.
+\]
+No model of that same profile on $n$ vertices can have fewer
+edges, because it would have weight below $b_a$. If no graph
+in the profile has a given residue, there is no rule for that
+residue. This proves an exact, eventually affine rule for each
+realized residue of each profile with a repeatable tree.
+
+\section{Choosing the minimum across profiles}
+
+Only finitely many profiles exist. From those with a repeatable
+tree, collect the affine rules just constructed. For all
+sufficiently large orders where at least one collected rule
+applies, the smallest value of an applicable rule is the least
+edge count among these profiles. Every remaining profile has
+edge count at least $n-B$. Also each collected rule has slope
+strictly below one, so by increasing the threshold we ensure
+that every applicable rule has value less than $n-B$.
+
+Take a common multiple $P$ of the finitely many rule moduli,
+using $P=1$ for an empty collection. Within a residue class
+modulo $P$, applicability is fixed. If no rule applies the
+second conclusion of Theorem~\ref{thm:main} holds. Otherwise
+the rules have a fixed eventual winner: choose the smallest
+slope, then the smallest intercept among ties. There are finitely
+many rules and residue classes, so one threshold $N$ suffices.
+This proves the theorem.
+
+The component count and the optimization are separate steps.
+
+Fischer and Makowsky~\cite{fm} established ultimate
+periodicity of model-cardinality spectra under bounded-width
+hypotheses, with extensions to several sorts. Here no bounded
+width is assumed on the full class of models, and the conclusion
+concerns an edge minimum, with a precise sparse cutoff, not just
+the attainable orders. We do not claim an effective procedure
+for computing the constants from an arbitrary sentence.
+
+\section{Application to graph saturation}
+
+Let $\mathcal F$ be a finite nonempty family of graphs each with
+at least one edge. A graph is $\mathcal F$-saturated if it contains
+no (not necessarily induced) copy of any $F\in\mathcal F$, but
+adding any missing edge creates such a copy. This is first-order
+definable. For each fixed forbidden graph, a formula with one
+variable per vertex expresses that the variables are distinct
+and all required adjacencies are present. Negate the finitely
+many resulting copy assertions for the first condition.
+For the second, universally quantify the two distinct
+nonadjacent endpoints of the missing edge, then use a finite
+disjunction of copy assertions in which a required adjacency
+may also be that new edge. This sentence does not depend on $n$.
+The minimum for its models is exactly $\sat(n,\mathcal F)$.
+
+\begin{corollary}\label{cor:cf}
+Let $\mathcal F$ be a finite forbidden family. Let $S_r$ be
+Calbet--Freschi's collection of residue classes modulo $r$ from
+Theorem~2(1), and write $U_r=\bigcup_{C\in S_r}C$ for the union of
+those classes. There are only finitely many $r\ge1$ for which
+\[
+             U_r\setminus\bigcup_{j<r} U_j\ne\varnothing .
+\]
+\end{corollary}
+
+\begin{proof}
+First assume the family is nonempty and every forbidden graph has an
+edge. An empty forbidden family saturates only the complete graphs,
+and a forbidden graph without edges rules out every sufficiently
+large order; neither case has a sparse slope. For a relevant $r$,
+the set in the display is periodic modulo
+$\operatorname{lcm}(1,2,\ldots,r)$, so it contains arbitrarily
+large positive orders. On those orders Calbet and Freschi's
+Theorem~2(1)(a) gives
+$\sat(n,\mathcal F)=(1-1/r)n+O(1)$. For all sufficiently
+large such $n$, this is less than $n-B$ for the saturation
+sentence. There are finitely many residue classes of our
+period $P$, so infinitely many of these orders lie in one
+class governed by an affine rule. Its slope must equal
+$1-1/r$, by dividing the two formulas by $n$ and taking
+the limit along those orders. Theorem~\ref{thm:main} has only
+finitely many slopes, and $1-1/r$ determines $r$.
+\end{proof}
+
+This is the converse of Theorem~2(2)(c) announced without proof
+in Remark~4 of the journal version of Calbet and Freschi~\cite{cf}
+(Remark~3 of the arXiv version). It is not a claim that the
+full sequence $\sat(n,\mathcal F)$ is affine on residues above
+the cutoff, nor does it settle Tuza's convergence conjecture.
+
+\newpage
+\section*{Proof verification}
+The component-list representation uses finite adjacency structures,
+together with the usual first-order operations and quantification
+over their vertices. Lean uses finite lists of connected simple graphs
+and counts each edge once. Its main formal statements are:
+\begin{itemize}
+\item Sparse minima:\par\smallskip
+      \lean{FiniteFO.ordinary\_FO\_sparse\_periodicity}.
+\item The affine envelope: \lean{FiniteFO.fo\_lower\_envelope}.
+\item Graph saturation:\par\smallskip
+      \lean{FiniteFO.finite\_family\_saturation\_periodicity}.
+\end{itemize}
+Both main theorems use the actual adjacency relation of the disjoint
+union and include the strict cutoff on affine classes. The saturation
+proof includes the translation to a first-order sentence.
+Corollary~\ref{cor:cf} combines this result with the published theorem
+of Calbet and Freschi.
+
+\begin{thebibliography}{9}
+\bibitem{cf}
+A.~Calbet and A.~Freschi, \emph{The asymptotic behaviour of
+\(\sat(n,\mathcal F)\)}, Electron. J. Combin. \textbf{33} (2026),
+no.~3, \#P3.1.
+\href{https://doi.org/10.37236/13055}{doi:10.37236/13055}.
+\href{https://arxiv.org/abs/2401.10847v1}{arXiv:2401.10847v1}.
+\bibitem{fv}
+S.~Feferman and R.~L.~Vaught, \emph{The first order properties
+of products of algebraic systems}, Fund. Math. \textbf{47}
+(1959), 57--103.
+\href{https://doi.org/10.4064/fm-47-1-57-103}{doi:10.4064/fm-47-1-57-103}.
+\bibitem{fm}
+E.~Fischer and J.~A.~Makowsky, \emph{On spectra of sentences of
+monadic second order logic with counting}, J. Symbolic Logic
+\textbf{69} (2004), 617--640.
+\href{https://www.cs.tau.ac.il/~rabinoa/SEMCOMP/fisher-makowsky.pdf}{Author manuscript}.
+\bibitem{mak}
+J.~A.~Makowsky, \emph{Algorithmic uses of the Feferman--Vaught Theorem},
+Ann. Pure Appl. Logic \textbf{126} (2004), 159--213.
+\href{https://doi.org/10.1016/j.apal.2003.11.002}{doi:10.1016/j.apal.2003.11.002}.
+\end{thebibliography}
+\end{document}
