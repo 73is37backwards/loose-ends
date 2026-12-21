@@ -23,6 +23,7 @@ import problems.ivan_jaffe_fork_isolate.lean.main
 import problems.oneill_spiro_diagonal.lean.main
 import problems.boskovic_keszegh_oriented_saturation.lean.main
 import problems.dfpp_nearly_ramsey_triangles.lean.main
+import problems.fo_sparse_graph_minima.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -173,3 +174,11 @@ import problems.dfpp_nearly_ramsey_triangles.lean.main
 
 #print axioms NearlyRamseyCircle.classification_chord
 #print axioms NearlyRamseyCircle.conjecture41
+
+#print axioms SparseProfiles.profile_dichotomy
+#print axioms FiniteFO.formula_agrees
+#print axioms FiniteFO.graph_sparse_periodicity
+#print axioms FiniteFO.denotes_saturation
+#print axioms FiniteFO.component_semantics
+#print axioms FiniteFO.finite_family_saturation_periodicity
+#print axioms FiniteFO.ordinary_FO_sparse_periodicity

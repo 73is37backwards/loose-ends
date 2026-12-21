@@ -21,6 +21,7 @@ Statements proved here, including exact values and classifications.
 | [O’Neill–Spiro: convex geometric matching saturation](problems/oneill_spiro_matching) | Conjecture 1: the proposed family is the unique minimum up to rotation for r ≥ 3 and n ≥ 2r⁵ | Lean | [Paper](problems/oneill_spiro_matching/paper.pdf) · [Lean](problems/oneill_spiro_matching/lean/main.lean) |
 | [Recursive-line Zarankiewicz number at 14 by 4](problems/zarankiewicz_rl_14x4) | Exact value 37; stabilization starts at 15 rows | Lean | [Paper](problems/zarankiewicz_rl_14x4/paper.pdf) · [Lean](problems/zarankiewicz_rl_14x4/lean/main.lean) · [Scripts](problems/zarankiewicz_rl_14x4/scripts) |
 | [Rivera's kth-roots conjecture](problems/rivera_kth_roots) | True for every k. Also proved independently by A. Curtis | Lean | [Paper](problems/rivera_kth_roots/paper.pdf) · [Lean](problems/rivera_kth_roots/lean) · [Scripts](problems/rivera_kth_roots/scripts) |
+| [Sparse edge minima in first-order graph classes](problems/fo_sparse_graph_minima) | A finite periodic list of exact formulas below $n-B$; implies finiteness of sparse slopes for finite-family saturation | Lean | [Paper](problems/fo_sparse_graph_minima/paper.pdf) · [Lean](problems/fo_sparse_graph_minima/lean) |
 
 ## Refutations
 
