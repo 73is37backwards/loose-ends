@@ -39,6 +39,8 @@ import problems.oriented_tournament_blowup_saturation.lean.main
 
 import problems.haar_induced_cycles.lean.main
 
+import problems.oriented_weighted_triangle_saturation.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -227,3 +229,8 @@ import problems.haar_induced_cycles.lean.main
 #print axioms OrientedBlowup.classified_nontransitive_literal_saturation
 
 #print axioms HaarArithmetic.certified_arithmetic
+
+#print axioms OrientedBlowup.weighted_two_high_exact_all_labels
+#print axioms OrientedBlowup.weighted_two_low_exact_all_labels
+#print axioms OrientedBlowup.weighted_remaining_linear
+#print axioms OrientedBlowup.weight_patterns
