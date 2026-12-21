@@ -6,6 +6,6 @@
 
 ## Role of AI
 
-If no author is listed, the result was obtained entirely with AI. For Erdős #835 and Zarankiewicz, AI assisted with exploration, proof development, Lean formalization, and checks. It also helped draft the Zarankiewicz manuscript.
+If no author is listed, the result was obtained entirely with AI. For Erdős #835 and Zarankiewicz, AI assisted with exploration, proof development, Lean formalization, and checks. It also helped draft the Erdős #835 manuscript.
 
 See [RESULTS.md](RESULTS.md) for what was verified and [CITATION.cff](CITATION.cff) for the repository citation.
