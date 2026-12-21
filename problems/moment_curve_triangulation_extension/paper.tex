@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title[Quadratic extension on the moment curve]{Quadratic triangulation extension on the three-dimensional moment curve}
+\subjclass[2020]{52B12, 68U05, 05C85}
+\keywords{cyclic polytope, triangulation, moment curve, persistent graph}
+\begin{document}
+\begin{abstract}
+Let \(\Delta\) be a geometric simplicial complex on \(n\) vertices of
+the moment curve in \(\mathbb R^3\). A triangulation extending
+\(\Delta\) without new vertices can be computed in \(\Theta(n^2)\)
+worst-case time when the vertices are given in curve order and the
+output lists the tetrahedra explicitly. This answers the
+three-dimensional case of a problem of Lee and Nevo. The algorithm
+finds the extension whose edge set contains that of every other
+extension. It uses Froese and Renken's correspondence with persistent
+graphs and a quadratic algorithm for finding the greatest persistent
+subgraph of an allowed-edge graph.
+\end{abstract}
+\maketitle
+
+\section{The extension problem}
+Place \(n\ge4\) vertices on the curve
+\(\gamma_3(t)=(t,t^2,t^3)\) in increasing order of parameter, and
+label them \(0,\ldots,n-1\). Their convex hull is the cyclic polytope
+\(C(n,3)\). The input is a geometric simplicial complex \(\Delta\)
+on this vertex set, given by its maximal simplices or its
+unduplicated list of faces. In a geometric simplicial complex,
+any two simplices meet only in a common face. An extension is a
+triangulation of \(C(n,3)\) whose faces include all of \(\Delta\),
+using exactly the original vertices.
+
+Lee and Nevo showed that such extensions always exist in
+dimension three or four \cite[Theorem~1.2(i)]{LN}. They asked for
+the worst-case running time of computing one
+\cite[Problem~5.1]{LN}; this is Problem~4.1 of the proceedings
+version \cite{LNproc}. Their greedy algorithm takes \(O(n^5)\)
+time in either dimension \cite[Proposition~5.2]{LN}.
+Here we address dimension three only.
+
+\begin{theorem}\label{thm:main}
+In the word-RAM model, given the vertex ranks and a simplex
+list for \(\Delta\) as above, an extending triangulation of
+\(C(n,3)\) can be computed deterministically in \(O(n^2)\) time
+and \(O(n^2)\) auxiliary words. The algorithm returns the unique
+extension whose \(1\)-skeleton contains the \(1\)-skeleton of
+every extension. The \(O(n^2)\) time bound is optimal in the
+worst case for an explicit list of output tetrahedra.
+\end{theorem}
+
+A word has \(\Theta(\log n)\) bits, enough for the ranks,
+array addresses, and counts used below. All geometric predicates
+are decided by the order of the ranks. If the ranks are not
+supplied, sorting by curve parameter adds \(O(n\log n)\)
+comparisons. The cost of reading or comparing coordinates of
+arbitrary bit length is not part of this word-RAM bound.
+
+The \(1\)-skeleton of a triangulation is its vertex-and-edge graph:
+the assertion is that every segment that can appear in some
+extension appears in the one we return. It is not a claim that
+this extension contains the tetrahedra of every other extension.
+For example, with five vertices and no prescribed simplices
+other than the vertices, the extension with tetrahedra
+\(0123,0134,1234\) has every edge, whereas the extension with
+tetrahedra \(0124,0234\) lacks the edge \(13\) \cite[Section~3]{FR}. Neither contains
+the tetrahedra of the other.
+
+\section{From prescribed triangles to edge constraints}
+In dimension three, two simplices on the moment curve overlap
+improperly if and only if there are five vertices in increasing
+order alternating between the two simplices
+\cite[Proposition~2.2]{LN}; see also
+\cite[Proposition~2.1]{LNproc}. In particular a segment \(uv\)
+pierces the triangle \(abc\), where \(a<b<c\) and \(u<v\), precisely
+when \(a<u<b<v<c\). Throughout, a simplex denoted by its ranks is
+the convex hull of those vertices.
+
+\begin{lemma}\label{lem:reduction}
+A triangulation extends \(\Delta\) if and only if its edge set
+contains all prescribed edges and contains no edge piercing a
+prescribed triangle. Here prescribed edges and triangles include
+the faces of the input's higher-dimensional simplices.
+\end{lemma}
+
+\begin{proof}
+These conditions are necessary since an edge and a triangle of a
+triangulation can meet only in a common face. For sufficiency,
+suppose an input triangle is absent. A point of its relative
+interior belongs to some tetrahedron of the triangulation.
+Their intersection is larger than their common face: if that
+face contained the point, all three triangle vertices would
+belong to the tetrahedron. So there are five distinct vertices
+alternating between the prescribed triangle and that tetrahedron.
+If the prescribed triangle contributes three of them, the other
+two form a forbidden edge. If it contributes two, those two
+form a required edge, which improperly overlaps the triangle
+formed by the other three. This contradicts the simplicial
+property of the triangulation. Thus every prescribed triangle
+is present.
+
+A prescribed tetrahedron is then present as well, because a
+triangulation in dimension three that contains all its triangles
+also contains the tetrahedron \cite[Proposition~3.3]{LN}.
+For this instance the same overlap test proves the assertion:
+if the tetrahedron were missing, choose an existing tetrahedron
+through a point of its relative interior. An improper overlap
+gives five alternating vertices, of which two or three come
+from the prescribed tetrahedron. They already form an edge or
+triangle of the triangulation, again a contradiction.
+\end{proof}
+
+Represent an edge \(uv\) with \(u<v\) by the cell \((u,v)\) of
+an array. Each triangle \(abc\) forbids the integer rectangle
+\[
+  \{a+1,\ldots,b-1\}\times\{b+1,\ldots,c-1\}.
+\]
+For \(a=1\), \(b=4\), \(c=8\), the forbidden edges are exactly the
+six pairs joining \(\{2,3\}\) to \(\{5,6,7\}\).
+To mark the union of all forbidden rectangles, add their
+indicator functions using four signed corner updates per
+rectangle, followed by one two-dimensional prefix sum.
+Explicitly, for \([u_0,u_1]\times[v_0,v_1]\) the four cells
+\((u_0,v_0),(u_1+1,v_0),(u_0,v_1+1),(u_1+1,v_1+1)\)
+receive \(+1,-1,-1,+1\), respectively. Empty rectangles are
+skipped. A positive final count means the edge is forbidden.
+Mark the required edges by scanning the input simplices in the
+same pass. This uses \(O(n^2)\) time plus the cost of scanning
+the input.
+
+\section{The greatest persistent subgraph}
+We use the correspondence of Froese and Renken \cite{FR}.
+Take the \(1\)-skeleton of a triangulation of \(C(n,3)\) and
+delete the two end vertices \(0,n-1\), which are adjacent to
+every vertex in every triangulation. The resulting graph on
+the ordered interior vertices \(1,\ldots,n-2\) is
+\emph{persistent}, and every persistent graph arises this way
+from a unique triangulation
+\cite[Definitions~2.1, 2.3--2.4 and Theorem~2.8]{FR}.
+Persistent means that the graph contains all consecutive pairs
+of its vertex order and satisfies two rules:
+\begin{description}
+\item[{\normalfont X:}] If \(a<b<c<d\) and \(ac,bd\) are
+edges, then \(ad\) is an edge.
+\item[{\normalfont Bar:}] If \(ij\) is an edge and \(j>i+1\),
+some \(k\) between \(i\) and \(j\) has both \(ik\) and \(kj\)
+as edges.
+\end{description}
+The graph on the interior vertices retains its consecutive
+pairs, whether or not they are boundary edges of the polytope.
+
+Let \(G\) be the graph on the interior vertices of all edges
+not forbidden in Section~2. No forbidden rectangle strikes a
+consecutive pair or an edge incident with an end vertex.
+Also \(G\) satisfies X. To see this, suppose \(i<j<k<\ell\) and
+the edge \(i\ell\) is forbidden by a triangle \(abc\), so
+\(a<i<b<\ell<c\). If \(k>b\), then \(a<i<b<k<c\)
+forbids \(ik\). If \(k\le b\), then \(a<j<b<\ell<c\)
+forbids \(j\ell\). Thus \(ik\) and \(j\ell\) cannot both be
+allowed if \(i\ell\) is forbidden.
+
+Define a subgraph \(B\) of \(G\) by induction on the span
+\(j-i\) of an edge. Keep every consecutive pair. For a longer
+edge keep \(ij\) exactly when
+\begin{equation}\label{eq:bar}
+ ij\in E(G)\quad\text{and}\quad
+ \text{there is a }k\text{ with }i<k<j,\ ik,kj\in E(B).
+\end{equation}
+By construction \(B\) satisfies Bar. Any subgraph of \(G\)
+satisfying Bar is contained in \(B\), by induction on the span
+of each of its edges. The key is that this procedure does not
+destroy X.
+
+\begin{lemma}\label{lem:barx}
+If \(G\) contains all consecutive pairs and satisfies X, then
+the graph \(B\) defined by \eqref{eq:bar} is persistent.
+\end{lemma}
+
+\begin{proof}
+Suppose \(a<b<c<d\) and \(ac,bd\in E(B)\). We show
+\(ad\in E(B)\) by strong induction on \((c-a)+(d-b)\)
+for such crossing pairs. Since \(G\) satisfies X, \(ad\in E(G)\).
+Choose a Bar split \(x\) of \(ac\), so that
+\(a<x<c\) and \(ax,xc\in E(B)\).
+\begin{itemize}
+\item If \(x>b\), the edges \(ax,bd\) cross in the order
+\(a<b<x<d\). Their spans have smaller sum, so induction gives
+\(ad\in E(B)\).
+\item If \(x=b\), split \(ad\) at \(b\) using \(ab,bd\).
+\item If \(x<b\), the edges \(xc,bd\) cross in the order
+\(x<b<c<d\). Again the sum of spans is smaller, and
+induction gives \(xd\in E(B)\). Now split \(ad\) at \(x\)
+using \(ax,xd\).
+\end{itemize}
+In the two split cases \eqref{eq:bar} applies since
+\(ad\in E(G)\). This proves X for \(B\).
+\end{proof}
+
+\subsection{One split per pair}
+We can calculate \(B\) without searching over all splits in
+\eqref{eq:bar}. For fixed \(i\) and \(j>i+1\), let \(p\) be
+the greatest neighbor of \(i\) in \(B\) strictly between \(i\)
+and \(j\). This exists because \(i+1\) is such a neighbor.
+Then
+\begin{equation}\label{eq:fast}
+  ij\in E(B)\quad\Longleftrightarrow\quad
+  ij\in E(G)\ \text{and}\ pj\in E(B).
+\end{equation}
+Indeed, if \(ij\in E(B)\), then \(p,j\) are consecutive
+neighbors of \(i\) on its right in the persistent graph \(B\).
+Consecutive neighbors are adjacent
+\cite[Lemma~1.5]{FR}, so \(pj\in E(B)\).
+Conversely \(ip,pj\in E(B)\) give a split in
+\eqref{eq:bar} whenever \(ij\in E(G)\).
+
+To implement \eqref{eq:fast}, visit the left endpoints \(i\)
+in decreasing order. Within each row start with \(p=i+1\)
+and visit \(j=i+2,i+3,\ldots\) in increasing order. Test
+\(ij\in E(G)\) and \(pj\in E(B)\); if both hold, set the
+entry for \(ij\) and replace \(p\) by \(j\). The entry for
+\(pj\) is already available in a later-indexed row, and
+\(p\) always records the last edge in the current row.
+Correctness follows from \eqref{eq:fast}; that identity is
+proved for the graph defined by the slower recurrence, so the
+argument does not assume correctness of the implementation.
+The algorithm spends constant time per pair.
+
+\section{Reconstruction and optimality}
+By Lee and Nevo's existence theorem, the promised input has
+at least one extending triangulation. Its interior-vertex
+graph is persistent, lies in \(G\), and contains all required
+interior-vertex edges. It therefore lies in \(B\). The same
+holds for \emph{every} extension. Conversely, \(B\) is
+persistent and contains the required edges, and no forbidden
+edge. By the correspondence and Lemma~\ref{lem:reduction},
+it gives an extension. Thus the resulting \(1\)-skeleton
+contains every other extending \(1\)-skeleton.
+
+For explicit output, restore the two universal end vertices.
+For each interior-vertex edge \(ij\in E(B)\) with \(i<j\),
+Froese and Renken's inverse formula outputs the tetrahedron
+\[
+  \{\ell(i,j),i,j,r(i,j)\},
+  \qquad
+  \begin{aligned}
+  \ell(i,j)&=\max\{u<i:u\sim j\},\\
+  r(i,j)&=\min\{v>j:v\sim i\},
+  \end{aligned}
+\]
+where \(\sim\) is adjacency in the restored graph
+\cite[Definition~2.4 and Theorem~2.8]{FR}. The end vertices
+ensure that both extrema exist. For each column \(j\) of the
+edge matrix, visit the ranks \(i\) in increasing order to record the
+previous neighbor of \(j\), starting with \(0\).
+For each row \(i\), visit the ranks \(j\) in decreasing order to get the
+next neighbor of \(i\), starting with \(n-1\). At each edge
+read the running value before updating it. This yields the
+strict extrema in \(O(n^2)\) time. Each tetrahedron is output
+once because its middle pair is the interior edge that
+produced it. In particular the greatest edge set also gives
+the unique extension with the maximum number of tetrahedra.
+
+The number of possible interior-vertex edges is at most
+\(\binom{n-2}{2}\), so the output has \(O(n^2)\) tetrahedra.
+Every face of the input is a face of some output tetrahedron,
+and each tetrahedron has a constant number of faces.
+Thus scanning the input, filling the arrays and writing the
+output take \(O(n^2)\) time and \(O(n^2)\) auxiliary words.
+
+Lee and Nevo already observed the quadratic worst-case output
+lower bound \cite[Section~5]{LN}. In dimension three, an explicit
+input witnessing it is the complete graph, prescribed as a
+one-dimensional geometric complex. This is valid on the moment curve: any
+four distinct vertices are affinely independent, so disjoint
+edges cannot cross, and three vertices are never collinear.
+Every extension has the complete interior-vertex graph, hence
+exactly \(\binom{n-2}{2}\) tetrahedra by the inverse formula.
+Writing them explicitly requires \(\Omega(n^2)\) operations.
+This is a worst-case lower bound for explicit output, not for
+compressed encodings. It completes the proof of
+Theorem~\ref{thm:main}.
+
+\section*{Relation to earlier work}
+The existence of a greatest edge set also follows from the
+existing lattice description. In dimension three, the height
+order on triangulations reverses edge inclusion
+\cite[Theorem~3.1]{FR}. A meet contains the edges of both
+triangulations. It also retains their common submersion
+triangles, which are exactly the triangles not pierced by an
+edge \cite[Theorem~2.12 and Lemma~3.7]{LN}. By
+Lemma~\ref{lem:reduction}, taking meets of extensions thus
+preserves the constraints. The contribution here is a direct
+quadratic construction: the support recurrence finds the
+greatest persistent subgraph of an arbitrary allowed graph
+satisfying X and containing consecutive pairs. Unlike the
+enumeration in \cite[Section~4]{FR}, the row sweep does not
+list all persistent graphs or triangulations.
+
+\section*{Formal verification}
+The associated Lean development checks the rectangle-based X
+property, persistence and maximality of the support graph, and
+the invariant for the row sweep. The principal declarations are
+\lean{greatest_persistent_subgraph} and \lean{scanRow_correct}
+in the namespace \lean{MomentCurve3}.
+The geometric reduction, Froese--Renken correspondence and
+word-RAM cost analysis are used in the written argument, not
+asserted as Lean theorems.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FR}
+V. Froese and M. Renken,
+\emph{Persistent graphs and cyclic polytope triangulations},
+Combinatorica \textbf{41} (2021), no.~3, 407--423.
+\href{https://doi.org/10.1007/s00493-020-4369-5}{doi:10.1007/s00493-020-4369-5}.
+\href{https://arxiv.org/abs/1911.05012v2}{arXiv:1911.05012v2}.
+
+\bibitem{LN}
+S. Lee and E. Nevo,
+\emph{On an extension problem on the moment curve},
+\href{https://arxiv.org/abs/2511.14176v2}{arXiv:2511.14176v2},
+2025.
+
+\bibitem{LNproc}
+S. Lee and E. Nevo,
+\emph{On an extension problem on the moment curve},
+S\'em. Lothar. Combin. \textbf{95B} (2026), Article~11, 12~pp.
+\href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2026/11.html}{Proceedings version}.
+\end{thebibliography}
+\end{document}
