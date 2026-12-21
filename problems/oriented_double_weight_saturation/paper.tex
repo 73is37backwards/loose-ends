@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\sat}{\operatorname{sat}_{\to}}
+\title[One doubled class in oriented saturation]{Oriented saturation of prime tournament blow-ups with one doubled class}
+\subjclass[2020]{05C20, 05C35}
+\keywords{oriented saturation, tournament, carousel, blow-up}
+\begin{document}
+\begin{abstract}
+Let \(F\) be an independent blow-up of a prime tournament \(Q\)
+of order \(q\ge3\), with one part of size \(2u\) and every other
+part of size \(u\), where \(u\ge2\). For ordinary oriented
+saturation of \(F+e\), where \(e\) is a disjoint arc, the
+saturation number is bounded exactly when \(Q\) is a carousel.
+Its eventual value is then \(\binom{q+2}{2}u^2\), and every
+saturated host with at least two isolated vertices has the same
+non-isolated subgraph up to isomorphism. The proof first recovers a
+tournament from the host, then identifies it using the classical
+classification of critically indecomposable tournaments.
+A Lean formalization verifies the recovered-parent criterion and
+the explicit carousel construction.
+\end{abstract}
+\maketitle
+
+\section{From three parts to five}
+
+A host is \(P\)-saturated if it avoids \(P\) but adding an arc in
+either direction on any nonadjacent pair makes a copy. Copies are
+not necessarily induced: extra arcs in the host are allowed.
+Write \(\sat(n,P)\) for the minimum arc count of an \(n\)-vertex
+\(P\)-saturated host.
+
+\begin{example}[The smallest base]\label{ex:five}
+Take \(F\) to be the directed triangle with independent parts of
+sizes \(2u,u,u\). Start with \emph{five} independent blocks
+\(B_0,\dots,B_4\), each of size \(u\), and make each block
+point to the next two around a circle. To find \(F\) avoiding
+\(B_3\), use the three pattern parts
+\[
+  (B_0\cup B_1)\longrightarrow B_2\longrightarrow B_4
+                  \longrightarrow(B_0\cup B_1).
+\]
+Ignore the extra arcs \(B_0\to B_1\) inside the large pattern
+part. Rotating the circle lets us avoid any one block, so an
+arc inserted within a block can play the role of the disjoint
+arc \(e\). We must also prove that no copy can use all five blocks
+and leave an arc outside it. With \(u=2\) this core has ten
+vertices and forty arcs.
+\end{example}
+
+A \emph{module} is a set which each outside vertex sees uniformly:
+all arcs go in one direction, or none is present. A tournament is
+\emph{prime} if it has no proper module of size at least two.
+A two-vertex module is a \emph{twin pair}. The \emph{carousel}
+\(T_{2k+1}\) is the tournament with each vertex pointing to the next
+\(k\) in a cyclic order. The base and the host quotient in
+Example~\ref{ex:five} are \(T_3\) and \(T_5\).
+
+\begin{theorem}\label{thm:main}
+Let \(Q\) be a prime tournament of order \(q\ge3\), choose any
+\(h\in V(Q)\), and let \(u\ge2\). Obtain \(F\) by replacing \(h\)
+by \(2u\) independent vertices and every other vertex by \(u\)
+independent vertices, with all cross arcs prescribed by \(Q\).
+Let \(F+e\) be the disjoint union of \(F\) and one arc.
+
+If \(Q\cong T_q\) is a carousel, every \(F+e\)-saturated host
+with at least two isolated vertices has the independent uniform
+\(u\)-blow-up of \(T_{q+2}\) as its non-isolated subgraph, up to
+isomorphism. This core of order \(m=(q+2)u\) can be padded to all
+orders \(n\ge m\). With \(E=\binom{q+2}{2}u^2\), one has
+\(\sat(n,F+e)=E\) for \(n\ge\max\{m,2E+2\}\).
+
+Otherwise no \(F+e\)-saturated host has two isolated vertices.
+Writing \(r=(q+1)u\), for \(n\ge r\) one has
+\(\lceil(n-1)/2\rceil\le\sat(n,F+e)\le rn\).
+Every prime base of even order is in this case.
+\end{theorem}
+
+For example, for base \(T_5\) and \(u=2\) the fourteen-vertex
+core consists of seven independent pairs and has \(4\binom{7}{2}=84\)
+arcs.
+
+This is a subfamily of Bo\v skovi\'c and Keszegh's Question~4.4
+\cite{BK}. Their Lemma~1.5 gives a general bounded-versus-linear
+dichotomy and Corollary~3.4 a finite-core test.
+Their Claim~3.8 already yields boundedness of the seed \(u=1\)
+for a carousel: deleting one vertex of \(T_{q+2}\) leaves a
+spanning copy of the pattern. It does not apply directly for
+\(u\ge2\), since the proposed core has \(u\), not one, more
+vertices than \(F\). Example~\ref{ex:five}, including its exact
+value and unique core, is the already settled \(q=3\) case
+of the classification for unequal directed-triangle blow-ups
+\cite{Triangle}.
+
+There is also a connection with the balanced classification
+\cite{Balanced}. Write \(Q[h:2]\) for the tournament obtained
+by replacing \(h\) by a twin pair with one arc between them.
+For a carousel base, the balanced \(u\)-blow-up of \(Q[h:2]\)
+has the same construction as a saturated host, but that pattern
+requires the arcs between the two halves of the doubled part.
+Deleting this requirement yields \(F\). The balanced result
+does not guarantee that its host avoids the smaller \(F+e\),
+nor does it give necessity or uniqueness for \(F\).
+The extension concerns \(q\ge4\) and one doubled part only,
+not arbitrary unequal weights or decomposable bases.
+
+The proof proceeds in two stages. First, the components of the
+graph of \emph{missing} adjacencies recover the equal blocks in the
+examples. We show that the quotient is a prime tournament \(R\) on
+\(q+2\) vertices and that every one-vertex deletion is isomorphic
+to \(Q[h:2]\). Conversely, any such \(R\) gives a saturated
+host; we call \(R\) a \emph{parent}. The second stage identifies
+this parent. Schmerl and Trotter's theorem applies to \(R\),
+not to \(Q\) directly.
+
+\section{Avoidance copies and missing adjacencies}
+
+Suppose \(H\) is \(F+e\)-saturated with two isolated vertices.
+Call a vertex \emph{active} if it is not isolated; the active
+vertices form the core. Adding an arc between isolates shows
+that \(H\) contains a copy \(C\) of \(F\): each vertex of \(F\)
+is incident with at least two arcs, so the new arc must be the
+disjoint \(e\). Likewise for any active \(x\), adding an arc
+between \(x\) and an isolate produces a pre-existing copy \(C_x\)
+of \(F\) avoiding \(x\). The complement of \emph{any} \(F\)-copy
+is independent, since otherwise \(H\) already contains \(F+e\).
+Consequently \(C_x\) contains every neighbor of \(x\).
+
+Put \(W=V_{\mathrm{act}}(H)\setminus V(C)\), \(t=|W|\), so that
+the active order is \(r+t\). The set \(W\) is independent and
+nonempty: an avoidance copy has \(r\) active vertices and avoids
+another active vertex, so there are at least \(r+1\) active vertices.
+Each \(w\in W\) occurs in an avoidance copy \(C_x\)
+for an old vertex \(x\in V(C)\), because any neighbor of \(w\)
+is old. Let \(L\) be the undirected graph on the active vertices
+with an edge for every missing adjacency of \(H\). The active
+complements of \(F\)-copies are \(t\)-cliques of \(L\); call
+them \emph{admissible cliques}. They cover the vertices by the
+avoidance property. Deleting any one leaves components of
+\(L\) of order at most \(2u\): surviving missing adjacencies
+are confined to pattern parts. Also every active vertex occurs
+in an \(F\)-copy (take the avoidance copy of a neighbor), so it
+has at least \(r-2u\) host neighbors. Hence
+\(\Delta(L)\le 2u+t-1\).
+
+\begin{lemma}\label{lem:components}
+Let \(L\) have \(r+t\) vertices, \(t\ge1\) and \(r\ge2s\).
+Suppose a collection of \(t\)-cliques covers its vertices,
+deleting any clique of the collection leaves components of
+order at most \(s\), and \(\Delta(L)\le s+t-1\). Then every
+component of \(L\) has order between \(t\) and \(s\).
+\end{lemma}
+
+\begin{proof}
+Suppose some component has more than \(s\) vertices. Every
+clique in the collection must meet it or else it survives deletion.
+Coverage therefore makes \(L\) connected. No two cliques
+\(U,V\) in the collection can be disjoint: otherwise \(V\) lies in
+a component \(D\) of \(L-U\) of order at most \(s\). The rest of
+\(L\) is connected by \(U\), has more than \(s\) vertices,
+and survives deleting \(V\).
+
+Fix \(U\) and choose \(V\ne U\) with \(a=|U\cap V|\) minimum.
+Such \(V\) exists by coverage and \(0<a<t\).
+In \(L-V\), the clique \(U\setminus V\) occupies \(t-a\) places
+of one component of order at most \(s\).
+Thus at most \(s\) vertices outside \(U\) see \(U\setminus V\):
+at most \(s-(t-a)\) survive outside \(U\cup V\), and \(t-a\)
+lie in \(V\setminus U\).
+Every other vertex outside \(U\) lies in a covering clique
+which meets \(U\) only in \(U\cap V\); by minimality that
+clique contains all of \(U\cap V\). There are at least \(s\)
+such vertices, since \(r\ge2s\). But every \(v\in U\cap V\)
+has at most \(s\) neighbors outside \(U\). Thus there are
+exactly \(s\) vertices of each kind, and no vertex in \(U\cap V\)
+is adjacent to an outside neighbor of \(U\setminus V\).
+In particular no vertex of \(V\setminus U\) can see
+\(U\setminus V\), as it is adjacent to \(U\cap V\).
+This improves the latter's outside neighbor bound to
+\(s-(t-a)<s\), a contradiction. Finally, coverage by
+\(t\)-cliques gives the lower bound \(t\) on component orders.
+\end{proof}
+
+Since \(r=(q+1)u\ge4u\), the lemma gives component orders in
+\([t,2u]\). We show next that \(t=u\).
+
+\begin{lemma}[Alignment]\label{lem:alignment}
+If an oriented graph is partitioned into nonempty parts with
+uniform complete cross arcs of a prime tournament \(Q\) of order
+at least three, every proper module is contained in one part.
+In particular two such descriptions of the same graph with quotient
+\(Q\) have the same parts up to isomorphism of their quotients.
+\end{lemma}
+
+\begin{proof}
+For a module \(M\), the indices of the parts it meets form a
+module of \(Q\): compare an outside-index representative's
+incidence to \(M\). If it meets more than one part, primality
+therefore says it meets all of them. A vertex outside \(M\)
+would then see \(M\) in both directions. Indeed the index of
+that vertex has both an in-neighbor and an out-neighbor in
+\(Q\), since a prime tournament of order at least three has
+neither source nor sink. Thus \(M\) could not be proper.
+In a second description each part is a proper module, so it
+lies in a part of the first description. The two partitions
+have the same number of parts, hence agree, and cross arcs
+identify the quotient.
+\end{proof}
+
+If \(t<u\), the common vertices of \(C\) and any \(C_x\) retain
+every part of each copy. By alignment the old and new partitions
+agree on the overlap. In each aligned pair of full parts, the
+two sizes differ by at most \(t\), and are multiples of \(u\),
+so they agree. If \(x\) was old of type \(i\), all omitted
+old vertices belong to type \(i\), since the omission is
+independent and contains \(x\). All entrants thus belong to
+aligned type \(i\) as well. Choose an entrant \(w\) in such a
+copy. It sees every other old type in the prescribed directions
+from \(i\). For an old vertex \(y\) of type \(j\ne i\), adjacency
+forces \(w\) into \(C_y\), where it would be assigned to \(j\).
+There is a third index distinguishing \(i,j\), since
+\(\{i,j\}\) is not a module of \(Q\). That third old part
+survives in both avoidance copies in full, and would prescribe
+opposite arcs to \(w\). This rules out \(t<u\).
+
+If \(t>u\), every intact component of \(L\) in any copy must
+sit in its unique \(2u\)-part, since it has more than \(u\)
+vertices. Two intact components cannot both fit there.
+An omission clique affects only one component, so \(L\) would
+have at most two components and at most \(4u\) vertices,
+contrary to \(r+t>4u\). This proves \(t=u\).
+
+\section{Recovering the tournament}
+
+\begin{proposition}[Parent criterion]\label{prop:parent}
+The active subgraphs of \(F+e\)-saturated hosts with at least
+two isolates are precisely the independent uniform \(u\)-blow-ups
+of prime tournaments \(R\) on \(q+2\) vertices satisfying
+\(R-v\cong Q[h:2]\) for every \(v\in V(R)\).
+The construction from each such \(R\) works with any number
+of isolates, including zero.
+\end{proposition}
+
+\begin{proof}
+We continue the argument above, so \(L\) has order \((q+2)u\)
+and each component has order in \([u,2u]\).
+
+\smallskip\noindent\emph{All components have size \(u\).}
+If two components were larger, a third would exist by the
+order bound \((q+2)u\ge5u\). An admissible clique in the third
+would leave both large components intact, which cannot fit
+into the unique \(2u\)-part. If there is exactly one large
+component \(D\), divisibility of the total order by \(u\)
+forces its size to be \(2u\); the other \(q\) components
+have size \(u\). Each size-\(u\) component is an admissible
+clique by coverage.
+
+Removing any such light component leaves \(D\) in the double
+part and each surviving light component in a separate light
+part. In particular any pair of components have uniform cross
+arcs: remove a light component distinct from both, possible
+since \(q\ge3\). Call the tournament on these \(q+1\)
+components \(K\), with \(d\) denoting \(D\).
+For every light vertex \(j\) of \(K\), one has \(K-j\cong Q\).
+
+Now remove an admissible clique in \(D\), leaving \(u\)
+vertices of that component. Every intact light component sits
+within one pattern part and contributes \(u\) vertices to it.
+After accounting for these contributions, the unfilled sizes of
+all parts are multiples of \(u\) and sum to \(u\), so the entire
+residue of \(D\) joins one part, regardless of whether that
+residue is connected. We obtain \(q+1\) blocks occupying
+\(q\) parts: two blocks share the double part, and the rest
+are separate. The two merged blocks are twins in \(K\), because
+they see all other blocks identically, and the residue of \(D\)
+has the same cross arcs as \(D\). Deleting a light vertex \(j\)
+outside the twin pair leaves it as a proper module of \(K-j\),
+contrary to primality of \(Q\). Thus there is no \(D\).
+We now have \(q+2\) blocks of size \(u\), each independent
+in \(H\), with every cross pair adjacent.
+
+\smallskip\noindent\emph{The cross arcs are uniform.}
+In an \(F\)-copy obtained by deleting one block, exactly two
+of the surviving blocks share the double part. If some blocks
+\(X,Y\) have nonuniform cross directions, they must be just that
+pair in \emph{every} copy deleting a block outside \(\{X,Y\}\).
+For each other block \(B\), a copy deleting outside
+\(\{X,Y,B\}\) thus shows that \(X,Y\) see \(B\) uniformly and
+identically. For distinct outside blocks \(B,C\), delete
+outside \(\{X,Y,B,C\}\), which is possible because \(q+2\ge5\).
+Their two separate parts force uniform directions between \(B,C\).
+
+Delete \(X\) and take the tournament \(K\) of the surviving
+blocks, now known to have uniform cross arcs. For every
+block \(Z\notin\{X,Y\}\), deleting \(Z\) from the original core
+and merging \(X,Y\) shows that \(K-Z\cong Q\).
+Yet the copy deleting \(X\) must merge a pair of blocks,
+so \(K\) has a twin pair. There are \(q\ge3\) choices of \(Z\)
+outside \(X,Y\), so one avoids that pair and contradicts
+primality of \(K-Z\). Thus no cross pair is nonuniform.
+Write \(R\) for the resulting tournament. Every \(R-v\) is
+\(Q[h:2]\), since its two merged blocks belong to the unique
+double part at \(h\).
+
+\smallskip\noindent\emph{The recovered parent is prime.}
+By Lemma~\ref{lem:alignment}, the only proper nonsingleton
+module of \(Q[h:2]\) is its twin pair. A proper module \(M\)
+of \(R\) of size at least three would survive as a proper
+module of size at least three in some deletion: delete
+outside \(M\) if there are at least two outside vertices,
+or inside \(M\) otherwise. This is impossible.
+If \(R\) has a twin pair, contract it to a vertex \(d\) of a
+tournament \(K\). For any \(j\ne d\), the deletion of \(j\)
+in \(R\) retains the twin pair as its unique proper
+nonsingleton module; contracting it gives \(K-j\cong Q\).
+But \(K\) itself is isomorphic to a deletion of \(R\)
+(remove one of the twin vertices), so \(K\) has twins.
+Among the \(q\) choices of \(j\ne d\), some \(j\) avoids
+these two vertices, again leaving twins in \(K-j\).
+This contradiction proves primality.
+
+\smallskip\noindent\emph{Every such parent gives a saturated host.}
+Take the independent \(u\)-blow-up of \(R\).
+Any \(F\)-copy uses each occupied block for only one pattern
+part, since the block is independent. If the copy occupied all
+\(q+2\) blocks, it would give a surjection from \(V(R)\) onto
+the \(q\) pattern parts, with a proper fibre of size at least
+two. The required cross directions make that fibre a module
+of \(R\), which is impossible. A copy therefore meets at most
+\(q+1\) blocks, and its order \((q+1)u\) forces it to occupy
+exactly \(q+1\) full blocks. Its active complement is independent,
+so the host does not contain \(F+e\).
+On inserting an arc, the active endpoints lie in at most one
+block. The card for that block provides an \(F\)-copy avoiding
+both endpoints; if there are no active endpoints, any copy
+suffices. The inserted arc is the disjoint \(e\) either way.
+\end{proof}
+
+\section{Identifying the parent}\label{sec:parent-id}
+
+We describe explicitly the relevant carousel deletion.
+The standard notation and definitions for the critical
+tournaments \(T_{2k+1},U_{2k+1},W_{2k+1}\) follow
+Belkhechine and Boudabbous \cite[Section~2]{BB}.
+
+The tournament \(T_{2k+1}\) is prime. Rotate an outside vertex
+of a putative proper module to \(0\); the module then lies
+entirely in one of its two neighborhoods. If it contains two
+vertices \(1\le a<b\le k\) in the out-neighborhood,
+the vertex \(a+k+1\) beats \(a\) and loses to \(b\).
+It lies outside the out-neighborhood, a contradiction.
+Reflecting the labels reverses the arcs, so the in-neighborhood
+case is the same.
+
+For \(k\ge2\), in \(T_{2k+1}-0\) the vertices \(k,k+1\)
+are twins. The vertices \(1,\ldots,k-1\) point to both, and
+both point to \(k+2,\ldots,2k\). Contract them to the position
+\(k\) and reindex the old \(b>k+1\) as \(b-1\).
+For \(a<k\) and \(b>k+1\) the cross arc is forward exactly
+when \(b-a\le k\), equivalently \((b-1)-a\le k-1\).
+Each side is transitive, and the contracted position has the
+directions just listed. This is \(T_{2k-1}\).
+Rotation supplies every deletion, and rotations of the smaller
+carousel may put the twin contraction at any specified \(h\).
+This proves existence for every carousel base.
+
+For the converse, the parent \(R\) in
+Proposition~\ref{prop:parent} is \emph{critically indecomposable}:
+it is prime, but every one-vertex deletion is decomposable.
+It also has isomorphic one-vertex deletions, since in each
+the same designated \(h\) is doubled.
+The classification of Schmerl and Trotter
+\cite[Corollary~5.8(3)]{ST} states that a critically
+indecomposable tournament of order at least five is one of
+\(T_{2k+1},U_{2k+1},W_{2k+1}\), \(k\ge2\).
+The last two do not have isomorphic one-vertex deletions,
+as the following degree check shows.
+
+In \(U_{2k+1}\), reverse the arcs of the carousel on
+\(\{k+1,\ldots,2k\}\). The outdegrees in that reversed part
+are \(1,3,\ldots,2k-1\), each once, and elsewhere are \(k\).
+There is exactly one outdegree-one vertex and no sink.
+Deleting its sole out-neighbor creates a sink; deleting any
+other vertex does not. In \(W_{2k+1}\), take the transitive
+order \(0,\ldots,2k-1\) and the extra vertex \(2k\)
+pointing to the even vertices and receiving from the odd ones.
+The only two outdegree-one vertices are \(2k-2\) and \(2k-1\);
+their respective sole out-neighbors are \(2k-1\) and \(2k\).
+Deleting \(2k\) creates a sink, whereas deleting \(2k-2\)
+does not. Thus \(R=T_{2k+1}\) up to isomorphism.
+Contracting the unique twin pair in one of its deletions
+recovers \(Q\cong T_{2k-1}\), by the explicit computation above.
+
+For completeness, once \(Q\) is known to be a carousel, the
+uniqueness of its parent also has a direct check independent
+of that classification. Every deletion of such a parent has
+outdegrees \(k-1\) or \(k\) and transitive in- and
+out-neighborhoods. The latter holds because a transitive
+neighborhood remains transitive on substituting a transitive
+pair (and the neighborhood of a twin adds at most one vertex
+uniformly at its end). Thus \(R\) has outdegrees in
+\([k-1,k+1]\). Degree \(k-1\) is impossible by deleting an
+out-neighbor, and degree \(k+1\) by deleting an in-neighbor.
+It follows that \(R\) is regular. It is locally transitive:
+any vertex and a directed triangle in one of its neighborhoods
+would survive in some deletion.
+For a fixed vertex \(v\), list its out-neighbors \(U_1,\ldots,U_k\)
+and in-neighbors \(V_1,\ldots,V_k\) in their transitive orders.
+Degree \(k\) forces \(U_i\) to point to exactly \(i\) of the
+\(V_j\). They must be an initial interval: if
+\(V_\ell\to U_i\to V_j\) with \(\ell<j\), then \(V_\ell\)
+dominates the directed triangle \(v\to U_i\to V_j\to v\).
+Thus \(U_i\to V_j\) exactly for \(j\le i\), which is the
+carousel in the order \(v,U_1,\ldots,U_k,V_1,\ldots,V_k\).
+This is the regular locally transitive characterization
+\cite[Corollary~1.4 in the preprint]{Coregliano}.
+It identifies the parent for a known carousel base without
+requiring the noncarousel exclusion.
+
+\section{Passing from cores to the saturation number}
+
+Each bounded core has \(\binom{q+2}{2}\) pairs of blocks
+and \(u^2\) arcs per pair. Its padding gives the claimed upper
+bound. A host with at most \(E\) arcs has at most \(2E\)
+active vertices, so at order \(n\ge\max\{m,2E+2\}\) a
+minimizer must have at least two isolates. The core theorem
+then gives equality. This threshold is sufficient; it is
+not asserted to be the first order with equality.
+
+In a linear case every saturated host has at most one isolate,
+hence \(n\le2e(H)+1\). For an upper bound at \(n\ge r\), start
+with an \(F\)-copy and isolates, and greedily extend to a
+maximal \(F+e\)-free oriented graph. Every arc must meet
+the initial \(r\)-set, for otherwise it already supplies the
+disjoint \(e\). At most \(rn\) arcs meet that set. This
+completes Theorem~\ref{thm:main}.
+
+\clearpage
+\section{Formal verification}
+
+Lean checks literal non-induced copies and allows either orientation
+of an insertion on a nonadjacent pair. In namespace
+\texttt{OrientedBlowup}, the extraction of a prime parent
+from a two-isolate host and the exact arc count of that host are
+checked as
+\begin{quote}
+\texttt{oneDouble\_parent\_of\_sat\_two\_isolates},\\
+\texttt{oneDouble\_sat\_count\_of\_two\_isolates}.
+\end{quote}
+The eventual minimum or linear bounds, according to whether a prime
+parent exists, are checked as
+\begin{quote}
+\texttt{classified\_oneDouble\_weighted\_saturation}.
+\end{quote}
+The explicit carousel cards, the saturated carousel host, and the
+exact eventual minimum for carousel bases are checked as
+\begin{quote}
+\texttt{carousel\_doubled\_cards},\\
+\texttt{oneDouble\_carousel\_witness},\\
+\texttt{oneDouble\_carousel\_exact\_at\_order}.
+\end{quote}
+The analytic identification of all possible parents up to isomorphism
+in Section~\ref{sec:parent-id} is separate. Neither the exclusion of
+noncarousel bases using Schmerl--Trotter nor uniqueness up to
+isomorphism of the carousel parent is claimed as a Lean theorem.
+
+For independent small-case diagnostics, a literal
+non-induced-copy checker tested twelve constructions on
+bases \(q=3,5,7\), with \(u=1,2\) and with zero or two
+isolates, including \(348\) insertions. It also rejected all
+\(182\) single-arc mutations of the uniform \(2\)-blow-up of
+\(T_7\) with two isolates: \(84\) reversals and \(84\) deletions
+of cross arcs, and \(14\) insertions within a core block.
+These checks do not substitute for the proof or for Schmerl
+and Trotter's classification.
+
+\begin{thebibliography}{9}
+
+\bibitem{BB}
+H. Belkhechine and I. Boudabbous,
+\emph{Indecomposable tournaments and their indecomposable
+subtournaments on 5 and 7 vertices}, Ars Combin. \textbf{108}
+(2013), 493--504; \url{https://arxiv.org/abs/1007.3049}.
+
+\bibitem{BK}
+V. Bo\v skovi\'c and B. Keszegh,
+\emph{Saturation and semisaturation of oriented graphs},
+arXiv:2610.18600v1, 2026.
+\url{https://arxiv.org/abs/2610.18600v1}.
+
+\bibitem{Coregliano}
+L. N. Coregliano, \emph{Quasi-carousel tournaments},
+J. Graph Theory \textbf{88} (2018), 192--210.
+\url{https://doi.org/10.1002/jgt.22205};
+preprint \url{https://arxiv.org/abs/1503.04124v2}.
+
+\bibitem{ST}
+J. H. Schmerl and W. T. Trotter,
+\emph{Critically indecomposable partially ordered sets, graphs,
+tournaments and other binary relational structures},
+Discrete Math. \textbf{113} (1993), 191--205.
+\url{https://doi.org/10.1016/0012-365X(93)90516-V}.
+
+\bibitem{Balanced}
+\emph{Classify oriented saturation for balanced blow-ups of all
+tournaments}, \texttt{loose-ends}, pull request 40, 2026.
+\url{https://github.com/73is37backwards/loose-ends/pull/40}.
+
+\bibitem{Triangle}
+\emph{Classify oriented saturation for unequal directed-triangle
+blow-ups}, \texttt{loose-ends}, pull request 42, 2026.
+\url{https://github.com/73is37backwards/loose-ends/pull/42}.
+
+\end{thebibliography}
+\end{document}
