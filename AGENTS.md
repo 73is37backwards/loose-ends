@@ -16,6 +16,8 @@ Maintainer: Álex Lidón Murcia. Licence: Apache-2.0 (the licence of Mathlib and
 ## Layout
 
 ```
+README.md                 short project landing page
+RESULTS.md                complete results index
 problems/<slug>/          one folder per problem
   README.md               statement, status, result, proof sketch, prior work, file tables
   paper.tex / paper.pdf   amsart write-up; the PDF is committed next to the source
@@ -77,7 +79,7 @@ every `#print axioms` line in `.github/axioms.lean` reports exactly
 
 ## Status and honesty
 
-README status icons (top-level table) mean exactly this:
+The status markers in [`RESULTS.md`](RESULTS.md) mean exactly this:
 
 | Icon | Meaning |
 |:-:|---|
@@ -130,8 +132,9 @@ Check, in this order, and record what you found in the problem README:
 Follow the existing ones: title; source with link and date; statement (LaTeX in `$...$`);
 **Status:** line in bold; result; proof sketch in numbered steps; `## Lean` with the main
 theorem signatures and a file table; `## Scripts` with a table (script, what it checks,
-result); `## Prior and independent work`. Add the problem to the top-level README table
-(icon, link, one-line result, links to 📄 🔷 🧪 that exist).
+result); `## Prior and independent work`. Add the problem to the table in [`RESULTS.md`](RESULTS.md)
+(status, problem link, one-line result, and links to the paper, Lean proof and scripts that exist).
+Keep the root `README.md` short and point it to the complete index; do not copy result rows there.
 
 ## Papers
 
