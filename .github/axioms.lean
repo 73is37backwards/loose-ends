@@ -41,6 +41,7 @@ import problems.haar_induced_cycles.lean.main
 
 import problems.oriented_weighted_triangle_saturation.lean.main
 import problems.oriented_distinct_weight_saturation.lean.main
+import problems.oriented_double_weight_saturation.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -238,3 +239,17 @@ import problems.oriented_distinct_weight_saturation.lean.main
 
 #print axioms OrientedBlowup.weighted_distinct_two_good_linear
 #print axioms OrientedBlowup.two_good_not_all_good
+
+#print axioms OrientedBlowup.oneDouble_equal_blocks_of_residue
+#print axioms OrientedBlowup.oneDouble_literal_core_count
+#print axioms OrientedBlowup.oneDouble_sat_count_of_two_isolates
+#print axioms OrientedBlowup.oneDouble_uniform_cross
+#print axioms OrientedBlowup.oneDoubleQuotient_prime
+#print axioms OrientedBlowup.oneDoubleQuotient_doubled_cards
+#print axioms OrientedBlowup.oneDouble_parent_of_sat_two_isolates
+#print axioms OrientedBlowup.oneDouble_prime_parent_witness
+#print axioms OrientedBlowup.classified_oneDouble_weighted_saturation
+#print axioms OrientedBlowup.carouselArc_prime
+#print axioms OrientedBlowup.carousel_doubled_cards
+#print axioms OrientedBlowup.oneDouble_carousel_witness
+#print axioms OrientedBlowup.oneDouble_carousel_exact_at_order
