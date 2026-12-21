@@ -13,4 +13,4 @@ The earlier result needed two prime vertex-deletion cards. Classical prime-subto
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [All-prime paper](all-prime-paper.pdf) · [TeX](all-prime-paper.tex) · [Lean theorem](lean/all_prime.lean)
+[Earlier two-card paper](paper.pdf) · [TeX](paper.tex) · [Earlier Lean proof](lean/main.lean) · [All-prime paper](all-prime-paper.pdf) · [TeX](all-prime-paper.tex) · [Lean theorem](lean/all_prime.lean)

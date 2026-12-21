@@ -6,7 +6,7 @@ authors:
   - family-names: "Lidón Murcia"
     given-names: "Álex"
 doi: "10.5281/zenodo.24733863"
-repository-code: "https://github.com/userfypp/loose-ends"
+repository-code: "https://github.com/73is37backwards/loose-ends"
 license: Apache-2.0
 keywords:
   - lean4
