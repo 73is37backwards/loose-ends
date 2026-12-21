@@ -8,7 +8,7 @@ Does there exist a natural number k > 2 and a map from the k-subsets of a 2k-set
 
 Follow-up on 12 December 2026, from revision 1c5e488. The target remains the statement above. No new k is decided. The studies below use all vertices and impose no permutation symmetry.
 
-**[VERIFICADO EN LEAN]** In the namespace Erdos835, the following declarations were checked against the pinned Mathlib. Their full types are in the linked modules.
+**[CHECKED IN LEAN]** In the namespace Erdos835, the following declarations were checked against the pinned Mathlib. Their full types are in the linked modules.
 
 | Source | What is proved |
 |---|---|
@@ -18,7 +18,7 @@ Follow-up on 12 December 2026, from revision 1c5e488. The target remains the sta
 | [leave](lean/leave.lean) | A nonempty divisible family of fewer than $k(k-1)$ faces contains a boundary. A packing of deficiency below $k-1$ extends at admissible orders. Specializations cover 1,194 quintuples on 21 points and 35,357,656 blocks at k = 16. |
 | [trade](lean/trade.lean) | For two distinct full systems at k = 16 or 18 on the same ordered point type, at least 66,368 or 360,504 blocks respectively of the first are missing from the second. The general estimate takes an explicit arithmetic bound on transversal counts. |
 
-**[PENDIENTE]** Independent review of both papers. The reconstruction, the exponential repair theorem, the exact finite repair costs, the classification of maximal packings, uniqueness of the shortened extension, the polynomial factor in the distance theorem and the trade-spectrum refinement at 16 have written proofs. They are outside the Lean claims. A target for further formalization is to represent a partial coloring by a function on the k-sets valued in Option (Fin (k+1)), require distinct colors for adjacent assigned vertices, count the empty values as m and require at most m / 2000 disagreements on the assigned domain when $k\ge65536$ and $m^{1024}\le2^k$. This bound is a sufficient condition for the existence problem. We have no construction meeting it.
+**[PENDING]** Independent review of both papers. The reconstruction, the exponential repair theorem, the exact finite repair costs, the classification of maximal packings, uniqueness of the shortened extension, the polynomial factor in the distance theorem and the trade-spectrum refinement at 16 have written proofs. They are outside the Lean claims. A target for further formalization is to represent a partial coloring by a function on the k-sets valued in Option (Fin (k+1)), require distinct colors for adjacent assigned vertices, count the empty values as m and require at most m / 2000 disagreements on the assigned domain when $k\ge65536$ and $m^{1024}\le2^k$. This bound is a sufficient condition for the existence problem. We have no construction meeting it.
 
 ### Audit of statements
 
@@ -29,7 +29,7 @@ Follow-up on 12 December 2026, from revision 1c5e488. The target remains the sta
 
 ### Tests and failed variants
 
-**[VERIFICADO EN PYTHON]** These are small tests of proof steps. The only search dependency beyond Python is z3-solver for check_completion.py. No evolutionary optimizer was used. Reproduce from the repository root with assertions enabled.
+**[CHECKED IN PYTHON]** These are small tests of proof steps. The only search dependency beyond Python is z3-solver for check_completion.py. No evolutionary optimizer was used. Reproduce from the repository root with assertions enabled.
 
 ~~~sh
 python3 problems/erdos_0835/scripts/check_completion.py
@@ -52,7 +52,7 @@ The full build completed with 8,013 jobs. All 113 central axiom checks gave only
 
 ## What changed from 1202451
 
-**[VERIFICADO EN LEAN]** The matching identity and complement method already existed. Pairing the two fixed points of an involution changes the conclusion. A transversal meets its image exactly once, which is forbidden. An invariant design would contain every union of pairs. These two demands contradict the identity. The proof applies to a single design even if it cannot be extended to a coloring.
+**[CHECKED IN LEAN]** The matching identity and complement method already existed. Pairing the two fixed points of an involution changes the conclusion. A transversal meets its image exactly once, which is forbidden. An invariant design would contain every union of pairs. These two demands contradict the identity. The proof applies to a single design even if it cannot be extended to a coloring.
 
 | Declaration in Erdos835 | Inputs and conclusion |
 |---|---|
@@ -65,11 +65,11 @@ The full build completed with 8,013 jobs. All 113 central axiom checks gave only
 | `minimal_fixed_bound` | Given an even solution k ≥ 6 and no smaller solution above 2, the number e fixed by a symmetry of prime order p satisfies e ≤ p and, if even, e ≤ 4. |
 | `orbit_descent`, `seven_fixed_descent` | For k = qm, q prime, m ≥ 1, all point orbits of size q, m+1 fixed colors and nonzero extension residue, obtain P(m). In particular a symmetry of twelve triples fixing seven colors at k = 18 implies P(6). The contradiction uses Kramer–Mesner externally. |
 
-**[PENDIENTE]** Independent review and Lean verification of the full group argument in the paper. It gives |G| ≤ k² at the least solution, and a separate bound of 21 at k = 16. The least-solution assumption is essential to the proof of the first bound. No existence of a coloring is asserted. All labeled copies counted by orbit-stabilizer can be isomorphic. The full problem includes colorings with trivial point symmetry.
+**[PENDING]** Independent review and Lean verification of the full group argument in the paper. It gives |G| ≤ k² at the least solution, and a separate bound of 21 at k = 16. The least-solution assumption is essential to the proof of the first bound. No existence of a coloring is asserted. All labeled copies counted by orbit-stabilizer can be isomorphic. The full problem includes colorings with trivial point symmetry.
 
 ## Exploration and attempts to break the argument
 
-**[VERIFICADO EN PYTHON]** Run the scripts below with assertions enabled. Both use only the standard library. The first builds the designs and checks the Steiner property by deleting one point at a time. Here T counts transversals, I counts unions of pairs.
+**[CHECKED IN PYTHON]** Run the scripts below with assertions enabled. Both use only the standard library. The first builds the designs and checks the Steiner property by deleting one point at a time. Here T counts transversals, I counts unions of pairs.
 
 | k | Matchings | Observed (T,I) | Design involutions with exactly two fixed points |
 |---|---:|---|---:|

@@ -13,7 +13,7 @@ These notes contain scoped or conditional results. In particular, excluding a sy
 - [An exact obstruction to completing an additive finite core](cyclic/additive_leave_gram.md)
 - [The exact starter criterion for an additive finite core](cyclic/additive_starter_criterion.md)
 - [The first-moment displacement system is always consistent](cyclic/cyclic_displacement_moments.md)
-- [Cyclic large sets of quadruple systems as a three-colouring of a finite leave](cyclic/cyclic_finite_leave.md)
+- [Cyclic large sets of quadruple systems as a three-coloring of a finite leave](cyclic/cyclic_finite_leave.md)
 - [The first unsupported rows need five selected blocks](cyclic/cyclic_five_block_row_obstruction.md)
 - [notes on cyclic rigidity and binary partitions](cyclic/cyclic_followup.md)
 - [An exact half-moment criterion for the middle layer](cyclic/cyclic_half_moment_criterion.md)
