@@ -120,8 +120,9 @@ theorem doubleGap_hasDensity_one (hW:MertensWeighted) (hS:MertensRecip) (hP:Mert
       · exact False.elim (hn.2 hh)
   exact ⟨A,eventProb G,by dsimp [e] at hG; linarith,hA,hFinite⟩
 
-/-- Erdős–Hall's asymptotic density-zero question, with the published
-Maier–Tenenbaum and Mertens inputs exposed literally. -/
+/-- Erdős–Hall's asymptotic density-zero question, with the
+analytic inputs exposed as hypotheses: a consequence of the Maier–Tenenbaum
+theorem (`MTInput`) and the classical Mertens estimates. -/
 theorem erdos_hall_separable_density (hMT:MTInput) (hW:MertensWeighted)
     (hS:MertensRecip) (hP:MertensProd) :
     HasDensity {n | separable n} 0 := by

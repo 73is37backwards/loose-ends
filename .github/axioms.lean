@@ -77,7 +77,7 @@ import problems.nathanson_linear_forms_comparison.lean.Main
 import problems.croot_fourier_restriction.lean.Main
 import problems.tao_asymmetric_bsg.lean.Main
 import problems.nathanson_binary_dense_comparison.lean.Main
-import problems.erdos_hall_separable_density.lean.Paper
+import problems.erdos_hall_separable_density.lean.Original
 import problems.nathanson_rminimal_bases.lean.Main
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.Main
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.BinCrosswalk
@@ -441,6 +441,9 @@ import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 #print axioms ErdosHall.mem_realPrefixSet
 #print axioms ErdosHall.erdos_hall_A_ratio
 #print axioms ErdosHall.erdos_hall_A_littleO
+#print axioms ErdosHall.separable_of_separable1978
+#print axioms ErdosHall.mtInput_of_maierTenenbaumBound
+#print axioms ErdosHall.erdos_hall_1978_littleO
 
 #print axioms NathansonRMinimal.collisions_le
 #print axioms NathansonRMinimal.local_separation
