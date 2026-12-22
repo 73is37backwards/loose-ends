@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GDExt.prime_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.maxGD_eq_lift_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.maxGD_image_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.V_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.W_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.good_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.subgroups_sumfree_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.V_eq_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDExt.max_card_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

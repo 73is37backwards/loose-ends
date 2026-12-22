@@ -1,0 +1,2 @@
+600 exact random-pattern coefficient checks, no discrepancies.
+Singleton example: {'plus': (2, 43), 'minus': (2, 41), 'defect': (0, 2), 'interior': True}

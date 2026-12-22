@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The limiting extrema of independent divisibility pair densities}
+\author{}
+\date{\vspace{-2em}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}\large\bfseries The limiting extrema of independent divisibility pair densities\end{center}
+Let $v(N)$ count ordered pairs $1<q<s<N$ satisfying
+\[
+ \lfloor N/q\rfloor\lfloor N/s\rfloor=N\lfloor N/\operatorname{lcm}(q,s)\rfloor,
+\]
+as in Sullivan and Watling~[1], and put $r(N)=v(N)/N$ for positive $N$. Define
+\[
+ c_q=\frac{\varphi(q)}q\sum_{t=1}^\infty\frac{1}{qt(qt+1)},\qquad
+ C=\sum_{q\ge2}c_q,\qquad C_7=\sum_{\substack{q\ge2\\7\nmid q}}c_q.
+\]
+All series converge absolutely, since $0\le c_q\le2/q^2$.
+\begin{theorem}
+As $N\to\infty$ through the positive integers,
+\[r(N)=\sum_{\substack{q\mid N\\q\ge2}}c_q+o(1).
+\]
+Consequently,
+\[\limsup_{N\to\infty}r(N)=C,\quad
+ \liminf_{N\to\infty}r(N)=0,\quad
+ \limsup_{\substack{N\to\infty\\7\nmid N}}r(N)=C_7.
+\]
+\end{theorem}
+\begin{proof}
+For fixed $q$, let $V_q(N)$ count valid pairs with first coordinate $q$. By Theorem 2.1 of~[1], $V_q(N)=0$ unless $q\mid N$. When $q\mid N$, the admissible integers $s>q$ coprime to $q$ lie in the disjoint intervals
+\begin{equation}\label{interval}
+ \frac{N}{qt+1}<s\le\frac{N}{qt},\qquad t\ge1,
+\end{equation}
+as in equation (5) of the original article. For each fixed $t$, the interval has length $N/[qt(qt+1)]$, and every complete block of $q$ consecutive integers contains exactly $\varphi(q)$ coprime to $q$. The endpoint error is bounded independently of $N$. Hence the normalized count in this interval converges along multiples of $q$ to $\varphi(q)/[q(qt)(qt+1)]$.
+The intervals with $t>T$ only contain $s\le N/[q(T+1)]$, so their total normalized count is at most $1/[q(T+1)]$. Passing first to the limit for fixed $T$, and then letting $T$ grow, shows
+\[V_q(N)/N\longrightarrow c_q\qquad(N\to\infty,\ q\mid N).\]
+Any nonempty interval in~\eqref{interval} must have $t\le N/q^2$, because $s>q$. Ignoring coprimality, the number of integers in each interval is at most its length plus one. Thus
+\[\frac{V_q(N)}N\le\sum_{t\ge1}\frac{1}{qt(qt+1)}+\frac1{q^2}\le\frac3{q^2}.\]
+This bound also holds when $q\nmid N$. For any cutoff $Q$, the difference between $r(N)$ and the asserted divisor sum is bounded in absolute value by the sum of the finitely many errors for $q\le Q$, plus $5\sum_{q>Q}q^{-2}$. The finite error tends to zero: if $q\nmid N$, both terms vanish, and otherwise the fixed-$q$ limit applies. The tail tends to zero as $Q\to\infty$, proving the asymptotic formula.
+
+Every divisor sum is at most $C$, while on the subsequence $N=h!$ each fixed $q$ eventually divides $N$. The divisor sum then tends to $C$ by the same summable-tail argument. Along prime $N$, no proper smaller divisor $q>1$ is available, so $v(N)=0$; all counts are nonnegative. This proves the first two extrema.
+
+If $7\nmid N$, all eligible divisors $q$ also satisfy $7\nmid q$, so the divisor sum is at most $C_7$. On the subsequence
+\[N_h=\prod_{\substack{2\le j\le h\\7\nmid j}}j,\]
+seven never divides $N_h$, and every permissible $q$ eventually divides $N_h$. This subsequence tends to infinity and its divisor sums converge to $C_7$. Hence the last claimed extremum is also exact.
+\end{proof}
+\paragraph{Verification.} The literal asymptotic formula and exact extrema are verified in Lean 4.36 in the accompanying Lean modules. Only the standard axioms are used. The result strengthens the counterexamples to Conjectures 6.5 and 6.6 in the companion manuscript by identifying the exact asymptotic thresholds.
+\smallskip\noindent\textbf{[1]} R. Sullivan and N. Watling, \emph{Independent divisibility pairs on the set of integers from 1 to N}, Integers 13 (2013), A65. \url{https://math.colgate.edu/~integers/n65/n65.pdf}.
+\end{document}

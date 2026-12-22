@@ -1,0 +1,153 @@
+=== Order ===
+'SmoothOdd.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothOdd.powers_cover_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AllOrder ===
+'AllSmooth.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllSmooth.powers_cover_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== OddAryArithmetic ===
+'OddAryArithmetic.affine_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAryArithmetic.nonunit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryScalarOrbit ===
+'BinaryScalar.scalar_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryScalar.select_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryScalarAssembly ===
+'BinaryScalar.reachable_scaled' depends on axioms: [propext, Quot.sound]
+'BinaryScalar.abstract_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GeneralRepCount ===
+'Mary.b_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.mem_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.b_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryCore ===
+=== MaryBlock ===
+'Mary.block_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.block_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.prefix_odd_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryPrefixSquare ===
+'EvenAry.prefix_exact_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.prefix_square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.tri_square_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.prefix_square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryPrefixPoly ===
+'EvenAry.polyPrefix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitY_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitD_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitA_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedPrefix ===
+'EvenAry.Truncated.zeroT_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.actual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.actual_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FiniteProjection ===
+'FiniteProjection.exists_large_idempotent_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteProjection.fixed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedState ===
+'EvenAry.Truncated.actualState_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.stepHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedReduction ===
+'EvenAry.Truncated.zeroT_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_char2_iterate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_char2_iterate_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedStable ===
+'EvenAry.Truncated.zeroLin_fixed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedProjection ===
+'EvenAry.Truncated.exists_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.projected_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.state_reduction_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedEigen ===
+'EvenAry.Truncated.stable_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.fixed_H_linear_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSmallState ===
+'EvenAry.Truncated.digitT_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.digitT_char2_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_mod8_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.reduceState_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedLowProjection ===
+'EvenAry.Truncated.readPair_projection4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.readPair_projection8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.projected_odd_digit8' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedMixedPair ===
+'EvenAry.Truncated.fixed_embed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zero_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.embed_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedEffectivePair ===
+'EvenAry.Truncated.effectivePair_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_odd_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedPairReduction ===
+'EvenAry.Truncated.effectivePair_low8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_low4' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryReset ===
+'MaryReset.gcd_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.iter_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.near_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetSpecialize ===
+'MaryReset.prefix_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedOddReset ===
+'EvenAry.Truncated.zeroT_odd_reset_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSetup ===
+'EvenAry.Truncated.exists_mixed_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Support ===
+'SmoothOdd.supported_iff_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Targets ===
+'SmoothOdd.unit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothOdd.nonunit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EffectiveOrder ===
+'SmoothOdd.effective_powers_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryEffective ===
+'Mary.effective_mod_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_mod_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_prime_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2ScalarWords ===
+'Odd2Scalar.scalar_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.value_odd_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.value_unit_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2ScalarSeeds ===
+'Odd2Scalar.effective_seed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_seed_three_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_seed_five_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.apply_seed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryActualAssembly ===
+=== BinaryStable ===
+'EvenAry.Truncated.binaryH_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryProjection ===
+'EvenAry.Truncated.exists_binary_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryStableSetup ===
+'EvenAry.Truncated.MixedSetup.binary_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binary_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryRaw ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'EvenAry.Truncated.binary_raw_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.binary_digit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryActualFinish ===
+'EvenAry.Truncated.MixedSetup.binE_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binary_coverage_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryLowTrace ===
+'EvenAry.Truncated.trace_seed_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.trace_w_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.trace_terminal_values' depends on axioms: [propext, Quot.sound]
+=== BinaryHighTrace ===
+'EvenAry.Truncated.MixedSetup.binSeed_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binSeed_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.bin_terminal_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryExclusion ===
+'BinaryPartition.actual_binary_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryFinal ===
+'EvenAry.Truncated.MixedSetup.actual_binary_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.actual_binary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binary_recurring_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BinaryOccurrence ===
+'EvenAry.Truncated.MixedSetup.binary_initial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binary_occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.binary_recur_mod_one' depends on axioms: [propext, Classical.choice, Quot.sound]

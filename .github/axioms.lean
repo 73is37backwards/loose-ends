@@ -46,6 +46,23 @@ import problems.oriented_distinct_weight_saturation.lean.main
 import problems.oriented_distinct_weight_saturation.lean.all_prime
 import problems.oriented_double_weight_saturation.lean.main
 
+import problems.nathanson_product_intersections.lean.main
+import problems.mandal_mohan_fibonacci_means.lean.main
+import problems.numerical_semigroup_high_gaps.lean.main
+import problems.lifted_zero_sum_prime_powers.lean.main
+import problems.serradilla_merino_gap_swaps.lean.main
+import problems.mary_partition_residues.lean.main
+import problems.demirov_trifonov_gd_sets.lean.main
+import problems.mstd_interior_blocks.lean.main
+import problems.augmented_happy_functions.lean.main
+import problems.palindromic_polynomial_pairs.lean.main
+import problems.sullivan_watling_divisibility.lean.main
+import problems.oller_grau_trailing_zeros.lean.main
+
+import problems.zelinsky_anti_tau.lean.main
+
+import problems.zelinsky_square_gaps.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -267,3 +284,52 @@ import problems.oriented_double_weight_saturation.lean.main
 #print axioms OrientedBlowup.near_uniform_unequal_bounded_iff
 #print axioms OrientedBlowup.near_uniform_unequal_exact_at_order
 #print axioms OrientedBlowup.near_uniform_unequal_linear
+
+#print axioms ProductIntersection.problem8_characterization
+#print axioms ProductIntersection.exact_problem10_windows
+#print axioms ProductIntersection.cancellative_equivalence
+#print axioms ProductIntersection.no_cancellative_problem8
+#print axioms EvenStrideFinal.uniformOddBase
+#print axioms EvenStrideFinal.allEvenStridesExceptTwoAndSix
+#print axioms HighGap.exact_interval
+#print axioms HighGap.ordinary_exact_interval
+#print axioms PrimeLift.sharp_prime_power
+#print axioms SwapOrbit.whole_orbit
+#print axioms SerradillaMerino.count_sandwich
+#print axioms MaryClassification.actual_full_coverage
+#print axioms MaryClassification.actual_full_occurs
+#print axioms EvenAry.Truncated.MixedSetup.binary_recurring_iff
+#print axioms EvenAry.Truncated.MixedSetup.binary_occurs_iff
+#print axioms EvenAry.Truncated.MixedSetup.binary_initial_exact
+#print axioms GDExt.prime_solution
+#print axioms GDExt.maxGD_eq_lift_image
+#print axioms GDExt.V_solution
+#print axioms GDExt.W_solution
+#print axioms MSTDInterior.unbounded_layer_growth
+#print axioms MSTDInterior.eventual_defect
+#print axioms MSTDInterior.first_defect
+#print axioms MSTDInterior.second_defect
+#print axioms InteriorBlocks.interior_block_criterion
+#print axioms InteriorBlocks.short_interior_eventually_constant
+#print axioms Happy.swart_beck_conjecture
+#print axioms Happy.finite_cycle_good
+#print axioms DecimalReverse.literal_counterexample
+#print axioms DecimalReverse.padded_counterexamples
+#print axioms DecimalReverse.unbounded_counterexamples
+#print axioms DivPairs.not_conjecture65
+#print axioms DivPairs.not_conjecture66
+#print axioms DivPairs.infinite65
+#print axioms DivPairs.infinite66
+#print axioms SullivanMean.actual_mean
+#print axioms TrailingZeros.conjecture26_refuted
+#print axioms TrailingZeros.ordinary_eta_exact
+#print axioms TrailingZeros.eta_exact
+#print axioms FibStride.signedStrideInfinite_odd
+#print axioms FibStride.allPowersSuitableSign
+
+#print axioms Zelinsky.conjecture56
+
+#print axioms ZelinskyTau.conjecture30_literal
+
+#print axioms SullivanMax.divisor_approximation
+#print axioms SullivanMax.sharp_extrema

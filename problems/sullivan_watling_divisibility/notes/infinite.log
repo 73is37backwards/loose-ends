@@ -1,0 +1,2 @@
+'DivPairs.infinite65_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPairs.infinite66_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]

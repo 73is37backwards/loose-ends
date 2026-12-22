@@ -1,0 +1,41 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== AffineIntervals ===
+'InteriorBlocks.affine_eventual_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorBlocks.affine_union_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Progressions ===
+'InteriorBlocks.affine_prog_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Repetition ===
+'InteriorBlocks.affine_prog_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== InteriorCriterion ===
+'InteriorBlocks.interior_block_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Singleton ===
+'MSTDInterior.eventual_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.first_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.second_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Layer ===
+'MSTDInterior.unbounded_layer_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.P_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.P_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.P_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSTDInterior.layers_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Symmetry ===
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+'InteriorBlocks.symmetric_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Slope ===
+'InteriorBlocks.slope_union_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ProgressionSlope ===
+'InteriorBlocks.slope_prog_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ExactSlopes ===
+'InteriorBlocks.plus_cell_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorBlocks.minus_cell_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CellComparison ===
+'InteriorBlocks.short_interior_eventually_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorBlocks.symmetric_cell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InteriorBlocks.slope_defect_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]

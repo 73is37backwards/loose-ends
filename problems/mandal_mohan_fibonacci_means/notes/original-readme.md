@@ -1,0 +1,63 @@
+# Standalone verification notes
+
+These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current manuscript and script paths are linked from the problem README.
+
+# Odd integral means along Fibonacci progressions
+
+The main theorem proves infinitely many odd integral signed means at zero offset, for every positive stride and power with the favorable sign condition. `FibStrideMain.lean` also proves that the family F_(2p), p prime and p = 17 mod 30, has only finitely many failures.
+
+## Reproduction
+
+Lean 4.36.0, Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+
+```sh
+lake update
+lake exe cache get
+lake build FibStrideMain
+lake env lean FibStrideMain.lean
+# Or use ./verify-lean.sh for the direct kernel compilation.
+python3 verify.py
+```
+
+The attached logs are from direct kernel compilation of all modules, in a workspace using the same pinned toolchain and Mathlib commit. The standalone package was also built successfully with Lake (18,262 jobs) using a cached path manifest for the same pinned dependencies. Lake emitted legacy module-system style warnings for full Mathlib imports; all proof declarations compiled, and direct kernel compilation had no warnings.
+
+## Files
+
+- `paper.tex`, `paper.pdf`: mathematical proof.
+- `FibStrideCore.lean`: shift-operator recurrence and periodic sums.
+- `FibStrideBinet.lean`: explicit integer annihilator and Binet expansion.
+- `FibStrideAssembly.lean`: integrality, period and finite exceptional-prime lemmas.
+- `FibStrideMain.lean`: all public theorems with printed axiom reports.
+- `verify.py`: independent integer computations on a finite parameter grid and a direct example.
+
+## Third-party formalizations
+
+The two files under `LeanClassics/` are from Rotem Ashkenazi's
+[lean-classics](https://github.com/rotem4997/lean-classics/tree/7f3ccc270d7261c7d9a0f7c9f411d5d36f83a1e7),
+under the Apache-2.0 licence (`ROTE_LICENSE`). The upstream sources had SHA-256
+3f7e50085be831263c3f0d28a4adbe25a1fe7929f89ee323fbd9cbc28e81e042
+(FibCubes.lean) and
+c41fadd26c7d78aec0547d3b09578beee71fd332670d808d6ccf03cae34b3428
+(FibHarmonic.lean). In FibCubes.lean, the polynomial coefficient projection is type-qualified and an unused simp argument is removed for Lean 4.36 compatibility. No mathematical statement is changed. These files supply the prior congruence and supporting lemmas, not the new general result.
+
+The original Flynn-Connolly congruence is attributed in the manuscript. This result is an extension of earlier work; nonzero offsets remain outside the scope.
+
+
+---
+
+# Odd integral means along even-step Fibonacci progressions
+
+**Result.** For even d ≥ 4, d ≠ 6, and every positive exponent k, there exists an odd q > 1 depending only on d, k, such that every offset r ≥ 0 and every a ≥ 0 satisfy
+
+    q^a | sum_{i=1}^{q^a} F_{r+di}^k.
+
+This settles Mandal–Mohan, arXiv:2611.32519v1, Remark 1.6 for all d ≡ 2 (mod 4), d ≥ 10, with arbitrary offsets. It also extends previously proved special powers (1, 2, 3) for d divisible by 4. The proof does not settle odd steps, step 6, or step 2.
+
+- `paper.tex` and `paper.pdf`: human-readable proof.
+- `EvenStride.lean`, `Lift.lean`, `Main.lean`, `Anti.lean`, `ExtraLift.lean`, `ExtraFib.lean`, `Final.lean`: standalone formal proof. The main declarations are `EvenStrideFinal.uniformOddBase` and `EvenStrideFinal.allEvenStridesExceptTwoAndSix`. The latter states unbounded odd lengths directly.
+- `verify.sh`: compile all modules using Lean 4.36.0 (set `LEAN` to an executable path if needed); no Mathlib or external dependency. The two main declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+- `check.py`: independent finite numerical check by modular recurrence; no external dependency.
+
+The analytic proof uses the near-identity lifting ideas already in Mandal–Mohan Lemmas 2.15–2.16. It identifies an odd divisor of the Lucas number in the formerly open even-step range. TrureTuring's step-five result applies to offset zero and is outside this new range. A literature screen on 22 December 2026 found no matching earlier arbitrary-offset theorem for the new even-step range; this is not a guarantee of absolute priority.
+
+Source: Sagar Mandal and Mohan, *Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure*, [arXiv:2611.32519v1](https://arxiv.org/abs/2611.32519v1) (24 November 2026).

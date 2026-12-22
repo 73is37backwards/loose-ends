@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PrimeLift.maximal_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.nonzero_signed_count' depends on axioms: [propext, choice, Quot.sound]
+'PrimeLift.delta_product_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.primePower_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.unused_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.bound_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.bad_bound_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.primePower_bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.exists_bad_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLift.sharp_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]

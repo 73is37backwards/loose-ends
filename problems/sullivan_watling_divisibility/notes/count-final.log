@@ -1,0 +1,5 @@
+'DivPairs.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPairs.N_avoid_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPairs.cert_eq_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPairs.counter65_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPairs.counter66_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]

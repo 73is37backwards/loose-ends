@@ -1,0 +1,8 @@
+'FibStride.signedStridePrimeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.finiteFailures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.allPowersSuitableSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.signedStrideInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.signedStrideInfinite_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.signedStrideInfinite_favorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.unsignedStrideInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibStride.firstPowerAllStrides' depends on axioms: [propext, Classical.choice, Quot.sound]

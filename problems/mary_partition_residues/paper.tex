@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=0.85in,vmargin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\begin{document}
+\begin{center}
+{\LARGE Complete residue coverage at prime-supported moduli\\
+for $m$-ary partitions}\par
+\vspace{0.6em}
+\end{center}
+
+\begin{abstract}
+Let $b_m(n)$ count partitions of $n$ into powers of an integer $m\geq3$, with unrestricted multiplicities. We complete the classification of residues attained modulo any modulus all of whose prime divisors divide $m$. Every residue occurs infinitely often, with one exception: if $m=6$ and the modulus is divisible by $12$, precisely the classes congruent to $7$ or $11$ modulo $12$ are absent. The proof treats bases congruent to two modulo four separately. A finite polynomial state, its stable component at the prime two, and a small calculation with two-by-two matrices provide the needed lifting argument.
+\end{abstract}
+
+\section{Statement and context}
+An $m$-ary partition of $n$ is a representation
+\[
+n=a_0+a_1m+a_2m^2+\cdots,\qquad a_i\in\N,
+\]
+with finitely many nonzero coefficients; $b_m(0)=1$. Digit formulae and congruences for these counts are classical; see \cite{afs,zmija,zmija24}. Zindulka's Problem 2 \cite{zindulka} asks about the occurrence of residues of a representation-counting function in rational bases. In an integer base this function is $b_m$. Żmija's Corollary 3.4 gives full coverage for small moduli; his Theorem 6.1 in the 2017 preprint \cite{zmija} already gives digit formulae modulo $m^2$ for odd $m$, and modulo $m^2/2$ for even $m$. The present result concerns arbitrary exponents of the primes dividing the base, rather than a fixed low-order modulus or the occurrence of zero alone.
+
+\begin{theorem}\label{main}
+Let $m\geq3$ and let $M\geq1$ be an integer all of whose prime divisors divide $m$.
+\begin{enumerate}
+\item If $m\ne6$, every residue modulo $M$ occurs infinitely often among $b_m(n)$.
+\item If $m=6$ and $12\nmid M$, every residue modulo $M$ occurs infinitely often.
+\item If $m=6$ and $12\mid M$, a residue $a$ modulo $M$ occurs if and only if $a\not\equiv7,11\pmod{12}$. Every occurring residue occurs infinitely often.
+\end{enumerate}
+\end{theorem}
+
+In particular, for $m\geq3$ with $m\ne6$, every residue modulo every positive power of $m$ occurs infinitely often. For base six, the missing classes modulo $6^k$, $k\geq2$, are exactly the lifts of the two missing classes modulo $12$. For example, modulo $36$ the six absent classes are $7,11,19,23,31,35$, and the other thirty occur infinitely often. In base ten, every residue modulo $2^a5^b$ occurs infinitely often for each $a,b\geq0$. Thus the first question in Zindulka's Problem 2, concerning bases greater than two, has a negative answer. The second question, concerning $1<\beta\leq2$ and odd moduli, is not addressed. We make no classification claim here for moduli having primes not dividing the base, or for noninteger bases.
+
+It is enough to prove the theorem for $M=md$, where $d$ is supported on the primes dividing $m$, by first enlarging a general $M$ to a multiple of $m$ and then reducing modulo $M$. For $m=6$, if $12\nmid M$ then $M$ is of the form $2^a3^b$ with $a\leq1$ or $b=0$. Each residue has an allowed lift: in the first case choose a lift congruent to $1$ modulo four if it is odd and not divisible by three; in the second case choose a lift divisible by three. Conversely, when $12\mid M$, reduction modulo $12$ preserves the missing classes.
+
+We first introduce a common finite polynomial state and derive the scalar argument for odd extensions and bases divisible by four. We then treat the remaining bases $m\equiv2\pmod4$ by identifying the stable component at the prime two and studying its digit operations.
+
+\section{A finite state for the partition counts}
+Fix $m$. Put
+\[
+B(t)=b_m(mt),\quad S(t)=\sum_{i<t}B(i),\quad
+P_t(X)=\sum_{i<t}B(i)(1+X)^{t-1-i}.
+\]
+Thus $P_0=0$ and $P_t(0)=S(t)$. Dividing all parts larger than one by $m$ shows that
+\[
+b_m(n)=\sum_{i=0}^{\lfloor n/m\rfloor}b_m(i)=B(\lfloor n/m\rfloor).
+\]
+In particular, the function is constant on blocks of $m$ consecutive arguments. Collecting complete blocks of summands gives
+\begin{equation}\label{rec}
+B(mt+r)=(r+1)B(t)+mS(t)\qquad(0\leq r<m).
+\end{equation}
+
+Write
+\[
+Y=(1+X)^m-1,\qquad
+A_r=\sum_{i=0}^{r-1}(i+1)(1+X)^{r-1-i},\qquad
+D_r=\sum_{i=0}^{r-1}(1+X)^{r-1-i},
+\]
+where the sums are empty for $r=0$. Define $c_m=A_m(0)=m(m+1)/2$ and the linear map
+\[
+Z(P)=m\frac{P(Y)-P(0)}{X}+A_mP(Y).
+\]
+The quotient is an integer polynomial because $Y(0)=0$.
+
+\begin{lemma}\label{poly}
+For $0\leq r<m$,
+\begin{equation}\label{transition}
+P_{mt+r}=(1+X)^rZ(P_t)+A_rB(t)+mD_rS(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Group the summands of $P_{mt}$ according to indices $mi+r$. The contributions of $(r+1)B(i)$ in \eqref{rec} give $A_mP_t(Y)$. Those of $mS(i)$ have common factor $mY/X$, and changing the order of summation gives
+\[
+Y\sum_{i<t}S(i)(1+Y)^{t-1-i}=P_t(Y)-P_t(0).
+\]
+This proves $P_{mt}=Z(P_t)$. Adding the remaining $r$ terms proves \eqref{transition}.
+\end{proof}
+
+We sometimes use a digit label $j\in\{1,\ldots,m\}$ instead of the actual base-$m$ digit $r=j-1\in\{0,\ldots,m-1\}$. In particular, appending a zero digit means label $1$.
+
+The constant coefficient in \eqref{transition} satisfies the useful exact formula
+\begin{equation}\label{prefixconstant}
+S(mt+r)=m^2[X]P_t+(c_m+mr)S(t)+\binom{r+1}{2}B(t).
+\end{equation}
+
+\section{Zero reset and odd extensions}
+
+For a positive integer $d$ supported on the primes dividing $m$, choose $K$ so that $d\mid m^{K+2}$. The pair of residues
+\[
+  x=B(t)\bmod md,\qquad P=P_t\bmod(d,X^{K+1})
+\]
+is a finite state. Here the last notation means reduction modulo $d$ in degrees $0,\ldots,K$ and discarding the other coefficients. Equations \eqref{rec} and \eqref{transition} act on this state: substitution by $Y$ cannot decrease the least degree of a nonzero term, and the term of degree $K+1$ can contribute to degree $K$ only after division by $X$, with multiplier $m^{K+2}$. Thus discarded coefficients have no effect. The zero-digit operation is
+\begin{equation}\label{zero}
+F(x,P)=(x+mP(0),Z(P)).
+\end{equation}
+
+For any divisor $q$ of $d$, the same argument applies modulo $q$ in the polynomial component and modulo $mq$ in the first component. Suppose either $d$ is odd or $4\mid m$. Then $g=\gcd(d,m,c_m)$ has all the same prime divisors as $d$, since $c_m=m(m+1)/2$. Modulo $g$, the first summand of $Z$ vanishes and $A_m$ has zero constant coefficient; the second summand increases the order of vanishing at zero by at least one. After $K+1$ zeros the polynomial is divisible by $g$ in the truncated ring. Linearity shows that after $N=(K+1)L$ zero digits, its coefficients are divisible by $g^L$. Taking $L$ large enough that $d\mid g^L$ makes the whole polynomial zero modulo $(d,X^{K+1})$. We say that such a prefix is \emph{reset}. Every sufficiently large reset length works, and once the prefix is reset, additional zeros leave both the prefix and $x\bmod md$ unchanged.
+
+For $1\leq j\leq m$, call the literal digit $j-1$ followed by $N$ zeros an effective digit, with scalar
+\[
+f_j=B(m^N(j-1)).
+\]
+From a reset state this digit multiplies $x\bmod md$ by $f_j$ and resets the prefix again. Indeed, the state updates are linear and can be evaluated on the reference input $(1,0)$.
+
+\begin{lemma}\label{oddscalar}
+For all odd $e$ supported on the primes dividing $m$, every residue modulo $me$ is a product of the scalars $f_j$ modulo $me$. Also $f_j\equiv j\pmod m$ and, for each odd prime $p\mid m$,
+\[
+ f_j\equiv j+m\binom j2\pmod{mp}.
+\]
+In particular $f_p/p\equiv1\pmod m$.
+\end{lemma}
+\begin{proof}
+After the literal digit $j-1$ at the initial state, the first coordinate is $j$ and the prefix constant is $\binom j2$. The first zero adds $m\binom j2$. Every subsequent prefix constant is divisible by $p$ by the constant formula in the proof of Lemma~\ref{stable}. This proves the congruences.
+
+For the product assertion, assume the reset length $N$ is large enough for $e$. Put $g=f_{m-1}^2=1+mC$. The congruence above gives $C\equiv-4\pmod p$ for each odd prime $p\mid m$. For any positive integer $s$, the binomial theorem gives
+\[
+v_p(g^s-1)=v_p(m)+v_p(s).
+\]
+Indeed, if $p\mid u$, raising $1+u$ to a power coprime to $p$ preserves the valuation of its difference from one, while raising to $p$ increases it by exactly one. Thus for every divisor $q$ of $e$, the powers of $g$ modulo $mq$ give all $q$ values congruent to $1$ modulo $m$.
+
+Prove the product assertion modulo $mq$ by induction on $q\mid e$. For a target $a$ coprime to $q$, take $1\leq j\leq m$ with $j\equiv a\pmod m$. Then $f_j$ is coprime to $q$, and multiplying the $q$ lifts of $1$ by $f_j$ gives all lifts of $j$, including $a$. This includes $q=1$. Otherwise choose a prime $p\mid\gcd(a,q)$ and put $q'=q/p$. By the scalar congruence, $f_p=p\mu$ with $\mu\equiv1\pmod m$, so $\mu$ is a unit modulo $mq'$. By induction, select a product congruent to $(a/p)\mu^{-1}$ modulo $mq'$. Multiplying that product by $f_p$ gives $a$ modulo $mq$. This completes the induction.
+\end{proof}
+
+
+When $d$ is odd, the product assertion of Lemma~\ref{oddscalar} with $e=d$ proves coverage modulo $md$. Every residue can be attained at a reset state. The argument can be made positive by inserting a positive power of $f_{m-1}$ whose value is one modulo $md$ before the chosen scalar word, since $f_{m-1}$ is a unit. Appending any number of zeros then yields unbounded distinct arguments with the same residue. This proves Theorem~\ref{main} in the odd-extension case.
+
+\section{Extensions including the prime two when $4\mid m$}
+
+Assume $4\mid m$ and $d$ is any supported positive integer. The same reset construction applies. The effective digit with label two has
+\[
+f_2\equiv2+m\pmod{2m},\qquad f_2/2\equiv1+m/2\pmod m.
+\]
+The literal digit gives prefix constant one, the first zero increases the first coordinate by $m$, and subsequent constants are even since both $m$ and $c_m$ are even. The quotient $f_2/2$ is coprime to $m$: every prime dividing $m$ divides $m/2$. By Lemma~\ref{oddscalar}, for every prime $p\mid m$ we consequently have $f_p=p\mu_p$ with $\mu_p$ coprime to $m$.
+
+Consider the word of two consecutive literal digits with label $m-1$, followed by $N$ zeros (without intermediate reset). Its multiplier from a reset state is
+\[
+G=B\bigl(m^N(m(m-2)+(m-2))\bigr).
+\]
+Its output prefix is reset.
+
+\begin{lemma}\label{evenmacro}
+We have $G=1+mC_*$, where $C_*>0$,
+\[
+C_*\equiv-2\pmod p\quad(p\mid m,\ p\text{ odd prime}),\qquad
+C_*\equiv2\pmod4.
+\]
+\end{lemma}
+\begin{proof}
+Put $j=m-1$ and $A=\binom j2$. Recurrence \eqref{rec} gives $G\equiv j^2\equiv1\pmod m$, and $G>1$ from the positive literal digits. From \eqref{prefixconstant}, for any $q\mid m$ the two coordinates $(x,y)=(B\bmod mq,S\bmod q)$ transform under a literal digit with label $j$ as
+\[
+(x,y)\longmapsto(jx+my,\ c_my+\tbinom j2x).
+\]
+Two consecutive labels $j$ starting at $(1,0)$ give $(j^2+mA,A(c_m+j))$. For an odd prime $p\mid m$, we have $c_m\equiv0$, $A\equiv1$, $j\equiv-1\pmod p$. The first zero changes the first coordinate from $1-m$ to $1-2m$ modulo $mp$, and the second coordinate becomes zero modulo $p$.
+
+For $q=4$, one has $c_m\equiv0$ or $2$, $A\equiv1-c_m$, and $j\equiv-1\pmod4$. Two digits give $x\equiv1+m(A-2)\pmod{4m}$, $y\equiv-1\pmod4$. The zero transition is $(x,y)\mapsto(x+my,c_my)$. Since $c_m^2\equiv0\pmod4$, two zeros give
+\[
+x'=1+m(A-2)-(1+c_m)m\equiv1+2m\pmod{4m},\qquad y'=0\pmod4.
+\]
+Further zeros preserve the first-coordinate residues in both cases. We take $N\geq2$, as we may, so the claimed congruences follow.
+\end{proof}
+
+The odd-prime binomial valuation argument of Lemma~\ref{oddscalar} now gives $v_p(G^k-1)=v_p(m)+v_p(k)$ for each odd prime $p\mid m$ and $k>0$. At two, $v_2(G-1)=v_2(m)+1\geq3$. When $u$ is divisible by four, the identity $(1+u)^2-1=u(2+u)$ increases the valuation by exactly one, while raising to an odd exponent preserves it by the binomial theorem. Hence
+\[
+v_2(G^k-1)=v_2(m)+1+v_2(k).
+\]
+Therefore, for every $q\mid d$, powers of $G$ modulo $mq$ exhaust all the residues congruent to one modulo $m$ if $q$ is odd, and all those congruent to one modulo $2m$ if $q$ is even. Indeed their order is respectively $q$ and $q/2$, and the indicated residue classes have exactly these sizes. Repeated applications of the word generating $G$ realize all of these values at reset states.
+
+\begin{lemma}\label{unitword}
+If $a$ is coprime to $q\mid d$, then a reset state with first coordinate one can attain $a\bmod mq$ by repetitions of the word for $G$ followed by one or two literal digits.
+\end{lemma}
+\begin{proof}
+Take $1\leq j\leq m$ with $j\equiv a\pmod m$. If $q$ is odd, the literal label $j$ multiplies the first coordinate of a reset state by $j$. Since $j$ is coprime to $q$, the products $j(1+ms)$ exhaust all lifts of $j$, and the preceding multiplier cycle gives all of them.
+
+If $q$ is even, $j$ is odd and $j<m$. In addition to the single literal label $j$, use the two labels $m-1,m-j$. The latter word has scalar, from a reset state with first coordinate one,
+\[
+H_j=(m-j)(m-1)+m\binom{m-1}{2}\equiv j+m\pmod{2m}.
+\]
+Thus $j$ and $H_j$ give the two lifts of $j\bmod m$ to modulo $2m$. Both are coprime to $q$ because every prime divisor of $q$ divides $m$. Multiplying either scalar by the powers of $G$ gives all lifts of its class modulo $2m$: the $q/2$ values $H(1+2ms)$ with $0\leq s<q/2$ are pairwise distinct modulo $mq$ for either choice $H$. Together they exhaust the lifts of $j\bmod m$, including $a$.
+\end{proof}
+
+For a general target $0\leq a<md$, put $e_0=\gcd(a,d)$ and $q=d/e_0$. Apply one effective digit for each prime factor of $e_0$, counted with multiplicity; the prefix remains reset and the total scalar is
+\[
+e_0\mu=\prod_{p\mid e_0}f_p^{v_p(e_0)},\qquad \gcd(\mu,m)=1.
+\]
+For $e_0=1$ the word is empty and $\mu=1$. The inverse of $\mu$ exists modulo $mq$, so choose $a'\equiv(a/e_0)\mu^{-1}\pmod{mq}$, which is coprime to $q$. By Lemma~\ref{unitword}, from the reset state with first coordinate one a word of macro repetitions and final literal digits gives $a'$ modulo $mq$. Starting instead from the reset state with first coordinate $e_0\mu$ multiplies its outcome by this scalar, by linearity. Multiplication promotes the congruence from $mq$ to $md=e_0mq$, giving exactly the target $a$.
+
+The initial word can be made positive by using a positive number of macro repetitions, increasing their number by the order of $G$ modulo $mq$ if necessary. After applying these repetitions and before the final literal digits, append arbitrarily many zeros. They preserve the reset state modulo $md$. Appending the same literal suffix to these distinct increasing positive arguments gives unbounded arguments with the same required residue. This proves infinitude even if the final prefix is not reset. Theorem~\ref{main} is established for $4\mid m$.
+
+\section{Stable projection for bases congruent to two modulo four}
+Now assume $m\equiv2\pmod4$ and write $d=Qe$, where $Q=2^a$, $a\geq3$, and $e$ is odd. The smaller exponents of two follow by reduction from this case. Choose $K\geq a$ large enough that $e\mid m^{K+1}$. Work with the finite state
+\[
+(x,P)\in \Z/(mQe)\Z\times (\Z/(Qe)\Z)[X]/(X^{K+1}).
+\]
+The starting state is $(1,0)$. Equations \eqref{rec} and \eqref{transition} are well-defined on these residues by the truncation argument already given, since $Qe\mid m^{K+2}$. The zero operation is \eqref{zero}.
+
+Every self-map of a finite set has an idempotent positive power: take an exponent beyond all transients and divisible by all eventual cycle lengths. Choose such an exponent $N$ for $F$, and enlarge it by taking a multiple if needed. Throughout we take $N$ divisible by eight and large enough that $2^N>K$. Write $E=F^N$.
+
+\subsection*{The stable state}
+We describe precisely the polynomial components that can occur after applying $E$.
+
+\begin{lemma}\label{stable}
+The polynomial part of an $E$-fixed state is zero modulo $e$. Modulo $Q$, it is a scalar multiple $yH$ of a fixed polynomial $H$ with constant coefficient $1$. Moreover
+\[
+Z(H)=\lambda H\pmod Q,\qquad
+\lambda\equiv c_m\pmod4.
+\]
+Every pair $(x,P)$ with polynomial part of this form is fixed by $E$.
+\end{lemma}
+\begin{proof}
+For each odd prime $p\mid e$, the map $Z$ modulo $p$ reduces to $A_mP(Y)$, with $p\mid A_m(0)$. Each application therefore increases the order of vanishing at zero by at least one, in the ring truncated after degree $K$. After $K+1$ applications the polynomial is divisible by $p$. Linearity gives contraction modulo every power of $p$ after sufficiently many applications. Hence, by enlarging $N$, the polynomial part is zero modulo $e$.
+
+Modulo two, $Y$ has no constant or linear term, and $Z(P)=A_mP(Y)$ because $m$ is even. The constant $c_m$ is odd. Thus $Z$ preserves the constant of a polynomial modulo two, and doubles the order of vanishing whenever its constant is zero. Let $J=Z^N$ on the polynomial module modulo $Q$. This is an idempotent linear map, and its reduction modulo two has one-dimensional image with constant coefficient detecting the nonzero element.
+
+The constant of $J(1)$ is a unit modulo $Q$. Set $H=J(1)/J(1)(0)$. Then $J(H)=H$ and $H(0)=1$. If $P$ is fixed by $J$, let $V=P-P(0)H$. This is fixed by $J$ with constant zero. Its reduction modulo two vanishes, so $V=2W$ for some polynomial $W$ modulo $Q$. Applying $J$ gives
+\[
+V=2J(W)=2\bigl(J(W)-J(W)(0)H\bigr).
+\]
+The second equality holds because $2J(W)(0)=V(0)=0$. The polynomial in parentheses is again fixed by $J$ and has constant zero. Repeating the argument $a$ times yields $V=0$. This proves that the image of $J$ consists precisely of the multiples of $H$.
+
+Since $ZJ=JZ$, the stable line is preserved by $Z$, so $Z(H)=\lambda H$. Taking constants in the definition of $Z$ gives
+\[
+Z(P)(0)=c_mP(0)+m^2[X]P.
+\]
+Thus $\lambda\equiv c_m\pmod4$ and $\lambda$ is odd.
+
+Finally, on these stable states the zero operation is invertible: it multiplies $y$ by the unit $\lambda$, and adds $mP(0)$ to $x$. An idempotent power of a bijection is the identity. Consequently $E$ fixes all such states.
+\end{proof}
+
+Call these states \emph{stable}. The two components of a stable state may be described as $x$ modulo $mQe$ and $y=P(0)$ modulo $Q$, with $P(0)\equiv0\pmod e$. In particular one may track $x$ modulo $me$ and modulo $2Q$ separately; these two residues share exactly their parity, and together determine $x$ modulo $mQe$.
+
+On the first of these components, the zero operation preserves $x\bmod me$. On the second, it acts by the simple rule
+\begin{equation}\label{T}
+T:(x,y)\longmapsto(x+my,\lambda y)
+\qquad\bmod(2Q,Q).
+\end{equation}
+Here and below the notation $\bmod(2Q,Q)$ means reducing the first coordinate modulo $2Q$ and the second modulo $Q$. Because $m$ is even, the first coordinate is independent of the representative of $y$.
+
+\section{Effective digits and the odd component}
+An \emph{effective digit} $E_j$ means appending the actual digit $j-1$ and then $N$ zero digits. By Lemma~\ref{stable}, this gives a stable state whenever its input is stable. On $x$ modulo $me$ its action is multiplication by
+\[
+f_j=B(m^N(j-1)),
+\]
+because the polynomial component modulo $e$ starts at zero and the whole transition is linear. We give the particular scalar facts needed in what follows.
+
+Lemma~\ref{oddscalar} applies with this same reset length $N$: its scalar definition is identical to the one on the odd component of the stable state. In particular every residue modulo $me$ can be attained by a stable word starting from $(1,0)$.
+
+We also need the effective digits on the two-power component. Linearity gives their first coordinate the form
+\[
+\alpha_jx+m\beta_j y \pmod {2Q},\qquad \alpha_j\equiv j\pmod2.
+\]
+Their second coordinate is linear in $x,y$ modulo $Q$. Modulo two the update is
+\begin{equation}\label{parity}
+x'\equiv jx,\qquad y'\equiv y+\binom j2x\pmod2.
+\end{equation}
+This follows directly from \eqref{transition}; all terms containing $m$ vanish and $c_m$ is odd. The projection preserves both parities.
+
+If $\gcd(j,m)=1$, the effective digit is a bijection of the stable states. On $x\bmod me$ its multiplier is a unit by Lemma~\ref{oddscalar}. On the two-power component a kernel element must have $x$ even, by \eqref{parity}. Writing $x=2z$, the two homogeneous equations in $(z,y)$ modulo $Q$ have an odd determinant: their diagonal coefficients are odd and their lower-left coefficient is even. Hence $z=y=0$, so this component is also injective. Finiteness gives bijectivity of the combined map. Its inverse is a nonnegative power of itself, and therefore is realized by a finite word of forward digits. Its first coordinate again has the form $\alpha x+m\beta y$ with $\alpha$ odd.
+
+The same word interpretation applies to $T^{-1}$ on stable states, since $T$ is a bijection there. Any word composed of odd effective digits and such inverses has odd first-coordinate coefficient $\alpha$. Commutators of unit effective digits and $T$ fix $x\bmod me$, because the corresponding odd-component scalars commute.
+
+\section{Bases congruent to six modulo eight}
+Suppose first $m\equiv6\pmod8$, so $\lambda\equiv1\pmod4$. For an integer representative of $\lambda$ with this congruence,
+\[
+v_2(1+\lambda+\cdots+\lambda^{s-1})=v_2(s)\qquad(s>0).
+\]
+An odd number of terms has odd sum. Doubling the number of terms multiplies the sum by $1+\lambda^s\equiv2\pmod4$, which proves the identity. Also $\lambda^s-1$ is divisible by $2^{v_2(s)+2}$.
+
+From a stable pair with odd $y$, apply $T^i$ for $0\leq i<Q$. Formula \eqref{T} and the preceding identities show that for $0\leq i<j<Q$ the difference of the first coordinates has exact two-adic valuation $1+v_2(j-i)$, while the difference of the second coordinates is divisible by $2^{2+v_2(j-i)}$. All $Q$ first-coordinate values are therefore distinct modulo $2Q$. They have fixed parity and unchanged residue modulo $me$. In other words, they cover every lift of that residue to modulo $mQe$.
+
+If the starting pair has odd $x$ but even $y$, and an available unit $u\equiv3\pmod4$ satisfies $1\leq u\leq m$, apply $E_u$, then $T^i$, then $E_u^{-1}$. The first step makes $y$ odd by \eqref{parity}. The inverse has first coordinate $\alpha x+m\beta y$ with odd $\alpha$, so it preserves the exact valuation of first-coordinate differences: its second summand has strictly higher valuation. It also undoes the multiplication of $x\bmod me$. This conjugated orbit again covers every lift of the starting residue.
+
+\subsection*{The case $m>6$}
+Write $m=2v$. Then $v\equiv3\pmod4$, $v\geq7$, and $u=v-4$ is a suitable unit: it is odd, congruent to three modulo four, and any common divisor of $u$ and $m$ divides eight. For an odd target modulo $me$, start at a stable word attaining it by Lemma~\ref{oddscalar}, and apply either the direct or conjugated zero orbit.
+
+For an even target $a\bmod me$, note that $\gcd(f_2,me)=2$, because $f_2\equiv2\pmod m$ and every prime divisor of $e$ divides $m$. Choose $z$ with $f_2z\equiv a\pmod{me}$. Starting from $(1,0)$, apply $E_2$ and then an effective digit word for $z$ supplied by Lemma~\ref{oddscalar}. Immediately after $E_2$ the first coordinate is even and the second is odd. These two parities are preserved by every subsequent digit, by \eqref{parity}. The resulting pair has the desired residue modulo $me$ and odd $y$; the direct zero orbit covers all lifts.
+
+\subsection*{The case $m=6$}
+First we prove the obstruction. For an arbitrary literal digit with label $j$, the state satisfies
+\[
+x'\equiv jx+6y\pmod{12},\qquad
+y'\equiv y+\binom j2x\pmod2,
+\]
+where $x=B(t)\bmod12$ and $y=S(t)\bmod2$. A final unit modulo six can only have arisen through unit labels $j=1,5$, by the first-coordinate rule modulo six. Both labels preserve even $y$ and the value $x\equiv1\pmod4$, starting from $(1,0)$. Consequently a unit value of $B$ can never be congruent to three modulo four. The forbidden residues modulo twelve are precisely $7$ and $11$. By the constancy on blocks, this obstruction holds for $b_6(n)$ itself.
+
+All even targets are attained by the preceding $E_2$ argument, which did not use $m>6$. For an odd target $a$ divisible by three, start with $E_3$ at $(1,0)$; its second coordinate is odd. Since $f_3/3\equiv1\pmod6$ and $e$ has no prime divisor other than three, $\gcd(f_3,6e)=3$. Choose an odd $z$ with $f_3z\equiv a\pmod{6e}$, and choose a scalar word for $z$. Every label of that word is odd, as the first-coordinate multipliers are congruent to their labels modulo six.
+
+First vary the $Q$ states of the zero orbit of the $E_3$ pair, and then apply the same chosen scalar word to every state. The first-coordinate differences have exact valuation $1+v_2(j-i)$ before this word, and the second-coordinate differences are divisible by $2^{2+v_2(j-i)}$. Since the word has odd coefficient $\alpha$ in its first coordinate $\alpha x+6\beta y$, those exact valuations are preserved. The transported orbit gives every lift of the target.
+
+For a unit target $a\bmod6e$, start instead with $E_5$. Its prefix constant immediately after the literal digit is $10$, congruent to two modulo four. Since $c_m\equiv1\pmod4$ at $m=6$, every zero preserves this congruence, by the constant formula in Lemma~\ref{stable}. Thus the stable pair has $v_2(y)=1$. Choose a unit $z$ with $f_5z\equiv a\pmod{6e}$ and a scalar word for it; the labels are again odd.
+
+Now vary $T^i$ for $0\leq i<Q/2$ before applying the word. The first-coordinate differences have exact valuation $2+v_2(j-i)$ and the second-coordinate differences are divisible by $2^{3+v_2(j-i)}$. The word preserves these exact first-coordinate valuations as before. We obtain $Q/2$ distinct lifts of $a\bmod6e$. All are unit values and hence congruent to one modulo four by the obstruction. There are exactly $Q/2$ lifts with this congruence, so the construction exhausts them.
+
+\section{Bases congruent to two modulo eight}
+It remains to consider $m\equiv2\pmod8$, $m\geq10$. The preceding zero-orbit argument no longer suffices because $\lambda\equiv3\pmod4$. We obtain the additional lifts by commutators of invertible digit operations.
+
+Write $m=2v$ and choose $u=v-2$, $u'=m-u=v+2$. Both are in $[1,m]$, are congruent to three modulo four, and are coprime to $m$: any common divisor divides four and is odd.
+
+\subsection*{A small matrix computation}
+We first compute stable digit matrices modulo $(16,8)$. Put $P_1=[X]P$. On the stable line, $P_1\equiv P(0)\pmod2$. Indeed, modulo two the constant and linear coefficients of $A_m$ are both odd, and $P(Y)$ has no linear term when $Y$ has order at least two. Thus the image of $Z$ modulo two has equal constant and linear coefficients. For an odd label $j$, the actual digit $r=j-1$ is even; the constant and linear coefficients of $A_r$ agree modulo two (both equal $r/2\bmod2$). Multiplication by $(1+X)^r$ preserves their equality, and the terms containing $m$ vanish modulo two. Hence immediately after such a digit the equality $P_1\equiv P(0)\pmod2$ still holds.
+
+For any polynomial, a zero sends its constant $S$ to $c_mS+m^2P_1$. Therefore, on states with $P_1\equiv S\pmod2$, the constant evolves modulo eight by multiplication by $c_m+4$. This remains true at each subsequent zero. In particular
+\[
+\lambda\equiv c_m+4\pmod8.
+\]
+After $N$ zeros, with $8\mid N$, the second coordinate is unchanged modulo eight and the first coordinate is unchanged modulo sixteen: $\lambda^2\equiv1\pmod8$ and the sum of $N$ consecutive powers of $\lambda$ is zero modulo eight. For arbitrary polynomial states, the same projection still preserves the first coordinate modulo eight and the constant modulo four, since $S'\equiv c_mS\pmod4$ and $8\mid N$.
+
+The exact constant formula \eqref{prefixconstant}, together with the preceding observations, proves that the effective odd digit $E_j$ has matrix
+\begin{equation}\label{matrix}
+M_j=\begin{pmatrix}
+j&m\\
+\binom j2&\lambda+m(j-1)
+\end{pmatrix}\pmod{(16,8)}.
+\end{equation}
+The top row is reduced modulo sixteen and the bottom row modulo eight; these matrices define functions on the pair of residue groups, since the top-right entry is even. The zero operation has matrix $M_1$.
+
+Define the invertible operations
+\[
+C=T E_u T^{-1} E_u^{-1},\qquad
+C'=T E_{u'}T^{-1}E_{u'}^{-1},\qquad
+K_0=C'C^{-1}.
+\]
+Products act by composition, with the rightmost operation first. They all preserve $x\bmod me$ exactly. Their matrices modulo $(16,8)$ follow from \eqref{matrix}; Table~\ref{tab} lists the four entries in row-major order.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{cc|cccc}
+$m\bmod16$&$u\bmod16$&$C$&$C'$&$C^2$&$K_0$\\ \hline
+2&3 &(15,4,0,7)&(11,12,4,3)&(1,8,0,1)&(5,8,4,5)\\
+2&7 &(3,12,4,3)&(7,4,0,7)&(9,8,0,1)&(13,8,4,5)\\
+2&11&(7,4,0,7)&(3,12,4,3)&(1,8,0,1)&(5,8,4,5)\\
+2&15&(11,12,4,3)&(15,4,0,7)&(9,8,0,1)&(13,8,4,5)\\
+10&3 &(7,4,4,7)&(11,12,0,3)&(1,8,0,1)&(13,8,4,5)\\
+10&7 &(11,12,0,3)&(7,4,4,7)&(9,8,0,1)&(5,8,4,5)\\
+10&11&(15,4,4,7)&(3,12,0,3)&(1,8,0,1)&(13,8,4,5)\\
+10&15&(3,12,0,3)&(15,4,4,7)&(9,8,0,1)&(5,8,4,5)
+\end{tabular}
+\caption{Commutator matrices; top row modulo $16$, bottom row modulo $8$. The input parameters determine $u'\equiv m-u\pmod{16}$ and $\lambda\equiv m(m+1)/2+4\pmod8$.}
+\label{tab}
+\end{table}
+
+This is a finite arithmetic calculation: substitute the two possibilities for $m\bmod16$ and four for $u\bmod16$ into \eqref{matrix}, multiply the matrices, and invert by solving the corresponding two-coordinate congruences. For example, for $m\equiv10$ and $u\equiv3$, we have $\lambda\equiv3\pmod8$ and
+\[
+M_1=\begin{pmatrix}1&10\\0&3\end{pmatrix},\qquad
+M_u=\begin{pmatrix}3&10\\3&7\end{pmatrix}\pmod{(16,8)}.
+\]
+Their commutator is $(7,4,4,7)$ as in the table. The calculation is independent of $a$ and $e$.
+
+We isolate four consequences of the table:
+\begin{enumerate}
+\item $C$ preserves both coordinate parities. For odd $x$, it flips $x\bmod4$. Its top-right entry is $4\bmod8$ and its bottom row is $(0,-1)\bmod4$.
+\item On the full two-power component, $K_0$ has an integer matrix representative $I+4A$ whose first row in $A$ is (odd, even) modulo two.
+\item Similarly, $C^2$ has a representative $I+8J_0$ whose first row in $J_0$ is (arbitrary, odd) modulo two.
+\item For $x\equiv0\pmod4$ and odd $y$, the operation $C$ changes $x$ by four modulo eight and $y$ by two modulo four.
+\end{enumerate}
+For (2) and (3), a matrix representative on $\bmod(2Q,Q)$ can be chosen because the corresponding congruences hold for its entries; $a\geq3$. Statements (1) and (4) are read directly from the rows of $C$.
+
+\subsection*{Lifting the first coordinate}
+We use the following elementary observation. If an integer matrix $W$ satisfies $W=I+2^s A$ with $s\geq2$, then
+\[
+W^k-I\equiv2^{s+v_2(k)}A\pmod{2^{s+v_2(k)+1}}\qquad(k>0).
+\]
+Squaring proves the assertion successively for powers of two, since the quadratic term is divisible by an extra power of two. Raising to an odd exponent then preserves the displayed leading term. In particular, if $W$ preserves the coordinate parities, the first-coordinate difference between $W^iz$ and $W^jz$ has exact valuation $s+v_2(j-i)$ whenever the first coordinate of $Az$ is odd. The observation applies to our heterogeneous moduli: the integer representatives have even top-right entries, so they respect the lattice of coordinate moduli and their products represent compositions of the finite maps.
+
+\subsection*{Odd targets}
+Start at any stable word attaining the required odd residue modulo $me$, using Lemma~\ref{oddscalar}. By consequence (2) of the table, $K_0^i$ for $0\leq i<Q/2$ produces $Q/2$ distinct first coordinates modulo $2Q$: any difference has exact valuation $2+v_2(j-i)$. These all preserve $x\bmod4$. Apply $C$ to the starting pair to flip $x\bmod4$, and repeat the same $K_0$ orbit. The two sets of lifts are disjoint, and together give all $Q$ lifts.
+
+\subsection*{Even targets}
+Start with two stable pairs, $(1,0)$ and $C(1,0)$, having the same residue $1$ modulo $me$. Apply $E_2$ to each. Modulo $(8,4)$ the results are
+\[
+(2,1)\quad\text{and}\quad(6,3).
+\]
+Indeed $C(1,0)$ has first coordinate $3\bmod4$ and second coordinate zero modulo four; the literal digit formulae \eqref{rec} and \eqref{prefixconstant}, with label $2$, give the two displayed pairs. Projection preserves these residues, as proved above.
+
+For the required even target $a\bmod me$, choose $z$ with $f_2z\equiv a\pmod{me}$ and apply the same scalar word for $z$ to both pairs. Its operations are linear on $\bmod(8,4)$, so the resulting pairs remain negatives of one another in this group. Both have even $x$, odd $y$, and the required odd-component residue. If their first coordinates are $2\bmod4$, they give the two classes $2,6\bmod8$. Otherwise apply $T$ simultaneously to both; it changes $x\bmod4$ by two, preserves the negative relation and the odd component, and obtains these two classes. To get the two classes $0,4\bmod8$, take either pair in the class $0\bmod4$ (using $T$ if necessary) and use consequence (4) of the table to obtain its other class by applying $C$. We have thereby found a seed in each of the four even classes modulo eight, all with odd $y$ and the required residue modulo $me$.
+
+For each seed apply $(C^2)^i$, $0\leq i<Q/4$. Consequence (3) and the matrix lifting observation give exact first-coordinate difference valuation $3+v_2(j-i)$, because $x$ is even and $y$ is odd. Thus these are $Q/4$ distinct lifts within the seed's class modulo eight, all with unchanged $x\bmod me$. The four orbits together cover every lift of $a$. This finishes the even-target case.
+
+\section{Infinitely many occurrences and conclusion}
+Every constructed word is a finite forward base-$m$ digit word, even if it is described using inverse maps: the inverses of the invertible stable operations are realized by nonnegative powers of those operations. All words start from the actual initial state $(B(0),P_0)=(1,0)$ and end at a stable state. If the argument is zero, first apply $E_{m-1}$ followed by its inverse. This identity word on stable states includes a nonzero digit $m-2$, so it makes the argument positive.
+
+Now append any number of blocks of $N$ zero digits. Each block realizes $E$, which fixes the final stable state, and multiplies the positive argument by $m^N$. These are distinct increasing arguments with the same residue of $B(t)=b_m(mt)$. Thus all residues shown to occur above occur infinitely often.
+
+For $m\equiv2\pmod4$ and $a\geq3$ this proves the required classification modulo $mQe$. Reduction covers $a<3$ and the supported moduli not divisible by the base. The odd-extension case and the case $4\mid m$ were proved above, so this completes Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Another consequence.} Żmija's 2017 preprint Problem 7.2 \cite{zmija} also has a negative answer: take $K=(6n)_{n\geq0}$, $L=(1,-1)$, $R=(1)$, $h=12$, giving $b_6$ by Example 2.1 (with $u=0$). Recurrence of residue one rules out the first two alternatives of Theorem 2.2, and absence of seven rules out the third, since $d_T=b_T$ by the remark after Lemma 2.3.
+
+\paragraph{Formal verification.} The complete classification is verified on the literal finite count of $m$-ary partitions in Lean 4.36 with Mathlib. In particular, the formal proof establishes both unbounded occurrence of every permitted residue and nonoccurrence of every forbidden residue, at all supported moduli. It includes the finite projection and its stable line, effective digit maps and their inverses, the commutator table, and the final reduction to arbitrary supported moduli. All final theorems use only the standard axioms of Lean. The accompanying exact-integer simulations provide independent checks at finite examples, but are not used in the proof.
+
+{\small\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{0pt}
+\bibitem{afs} G.~E. Andrews, A.~S. Fraenkel and J.~A. Sellers, \emph{Characterizing the number of $m$-ary partitions modulo $m$}, Amer. Math. Monthly 122 (2015), 880--885.
+\bibitem{zmija} B.~Żmija, \emph{Recurrence sequences connected with the $m$-ary partition function and their divisibility properties}, J. Number Theory 211 (2020), 322--370. \href{https://arxiv.org/abs/1710.04303v1}{arXiv:1710.04303v1} (2017); DOI:10.1016/j.jnt.2019.09.023.
+\bibitem{zmija24} B.~Żmija, \emph{High order congruences for $M$-ary partitions}, Period. Math. Hung. 89 (2024), 155--167. \href{https://arxiv.org/abs/2403.04495}{arXiv:2403.04495}; DOI:10.1007/s10998-024-00579-0.
+\bibitem{zindulka} M.~Zindulka, \emph{Counting representations in a rational base with unbounded digits}, arXiv:2612.06707v1, 4 December 2026. \href{https://arxiv.org/abs/2612.06707}{arXiv:2612.06707}.
+\end{thebibliography}}
+\end{document}

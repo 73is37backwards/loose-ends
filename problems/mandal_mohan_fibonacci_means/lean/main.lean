@@ -1,0 +1,4 @@
+module
+
+public import problems.mandal_mohan_fibonacci_means.lean.FibStrideMain
+public import problems.mandal_mohan_fibonacci_means.lean.Final

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\title{When powers commute with decreasing intersections}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a semigroup, we characterize the equality between a power of an intersection and the intersection of corresponding powers by the existence of finite sets of minimal factor supports, equivalently by finite dependence on the elements of the input subset. This gives an intrinsic criterion for Problem~10 of Nathanson's \emph{Problems and results on intersections of product sets and sumsets in semigroups}. For a two-sided cancellative semigroup, commutation for every finite power is equivalent to commutation for squares and to finiteness of all binary representation functions. In particular no cancellative semigroup belongs to the class requested in Problem~10.
+\end{abstract}
+
+\section{Statement}
+Let $S$ be a semigroup, and let $A^h$ be the set of products of $h$ elements of $A\subseteq S$, with repetitions allowed and $h\geq1$. For a decreasing sequence $(A_n)_{n\geq1}$ put $A=\bigcap_{n\geq1}A_n$. The inclusion $A^h\subseteq\bigcap_{n\geq1}A_n^h$ always holds. Nathanson~\cite[Problem~10]{Nathanson} (Problem~8 in version~2) asks for semigroups in which equality holds for all positive integers $h$ and for every decreasing sequence that is not eventually constant, while for every sufficiently large $h$ some element has infinitely many ordered $h$-factorizations.
+
+Fix $x\in S$ and $h\geq1$. A \emph{factor support} is the set of distinct elements in an ordered $h$-tuple with product $x$. Write $\mathcal M_h(x)$ for the inclusion-minimal factor supports. These are finite sets of size at most $h$; the family $\mathcal M_h(x)$ need not itself be finite.
+
+\begin{theorem}\label{thm:support}
+For each $h\geq1$, the following are equivalent:
+\begin{enumerate}
+\item $A^h=\bigcap_{n\geq1} A_n^h$ for every decreasing sequence that is not eventually constant;
+\item $\mathcal M_h(x)$ is finite for every $x\in S$.
+\item For every $x\in S$ there is a finite $U\subseteq S$ such that, for every $B\subseteq S$, $x\in B^h$ if and only if $x\in(B\cap U)^h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{lem:binary}
+All fixed-length ordered representation functions on $S$ are finite if and only if all binary representation functions are finite. If any fixed-length ordered representation function is infinite, then for every sufficiently large length there is an infinite representation function.
+\end{lemma}
+
+\begin{corollary}\label{cor:problem}
+The class in Nathanson's Problem~10 consists exactly of the semigroups such that every $\mathcal M_h(x)$ is finite and some element has infinitely many ordered binary factorizations.
+\end{corollary}
+
+\section{Proof of the support criterion}
+A given product $x$ belongs to $A^h$ if and only if $A$ contains a member of $\mathcal M_h(x)$. Indeed, a witnessing factor support can be minimized among its finitely many subsets. Conversely every member is itself a factor support.
+
+Suppose that $\mathcal M_h(x)$ is finite and $x\in A_n^h$ for every $n$. If no minimal support is contained in $A$, for each minimal support we could choose an index at which it is not contained in $A_n$. At the largest of these finitely many indices no minimal support would remain, contradicting $x\in A_n^h$. This proves (2)$\Rightarrow$(1), even for decreasing sequences that become constant.
+
+For the converse, recall the elementary infinite sunflower lemma (the classical $\Delta$-system argument of Erd\H{o}s and Rado~\cite{ErdosRado}): an infinite family of distinct sets of one fixed finite cardinality contains infinitely many sets $C\cup P_i$ with a common core $C$ and pairwise disjoint nonempty petals $P_i$. To see this, induct on the cardinality; the case of cardinality zero is vacuous. If one element belongs to infinitely many sets, restrict to those sets, remove that element, apply induction and restore it to the core. Otherwise each element occurs in only finitely many sets. Greedily choose disjoint sets: at each finite stage only finitely many members meet the previously chosen sets.
+
+If $\mathcal M_h(x)$ is infinite, infinitely many of its members have the same size, since their sizes belong to $\{1,\ldots,h\}$. Apply the lemma and write the resulting supports as $C\cup P_i$, $i\geq1$. Define
+\[
+ A_n=C\cup\bigcup_{i\geq n}P_i .
+\]
+This sequence is strictly decreasing and has intersection $C$. Every $A_n$ contains $C\cup P_n$, so $x\in A_n^h$. But $C$ cannot contain any factor support: otherwise the larger set $C\cup P_1$ would not be inclusion-minimal. Hence $x\notin C^h$ and (1) fails. This proves (1)$\Rightarrow$(2).
+
+For (2)$\Rightarrow$(3), take $U$ to be the union of the finitely many minimal supports of $x$. If $x\in B^h$, some minimal support is contained in $B$, and it is also contained in $U$. The reverse inclusion is automatic. Finally, under (3), take any minimal support $M$ and apply the finite-window property with $B=M$. The set $M\cap U$ contains a factor support, so minimality forces $M\subseteq U$. The finite set $U$ has only finitely many subsets. This proves (3)$\Rightarrow$(2) and completes the proof.
+
+To prove Lemma~\ref{lem:binary}, suppose all binary representation functions are finite. The assertion for length one is immediate. For length $h>1$, an ordered factorization of $x$ determines a binary factorization by taking its first factor and the product of its remaining $h-1$ factors. There are finitely many binary factorizations, and by induction each remaining product has finitely many ordered $(h-1)$-factorizations. Thus there are finitely many ordered $h$-factorizations in total. The reverse implication includes length two. Finally, if $x$ has infinitely many ordered $h$-factorizations, appending $r$ copies of any fixed $s\in S$ gives infinitely many ordered $(h+r)$-factorizations of $xs^r$. Corollary~\ref{cor:problem} now follows from the theorem and lemma. The infinite-binary condition guarantees that $S$ is infinite, and hence admits a strictly decreasing sequence.
+
+\section{Cancellative semigroups}
+\begin{theorem}\label{thm:cancel}
+Let $S$ have both cancellation laws. The following conditions are equivalent:
+\begin{enumerate}
+\item All finite powers commute with all non-eventually constant decreasing intersections.
+\item Squares commute with all such intersections.
+\item Every element has finitely many ordered binary factorizations.
+\item Every element has finitely many ordered factorizations of each fixed length.
+\end{enumerate}
+\end{theorem}
+The implication (1)$\Rightarrow$(2) is immediate, and (3)$\Rightarrow$(4) is Lemma~\ref{lem:binary}. The implication (4)$\Rightarrow$(1) follows from Theorem~\ref{thm:support}; it is also Nathanson's sufficient condition~\cite[Theorems~2--3]{Nathanson}.
+
+For (2)$\Rightarrow$(3), suppose infinitely many pairs $(a,b)$ have product $x$. For each fixed $a$, left cancellation permits at most one pair with $a$ first. Right cancellation permits at most one pair with $a$ second. Given a finite set of previously used factors, at most twice its size of the original pairs meet that set. We can therefore choose pairs $(a_i,b_i)$ with pairwise disjoint supports. The sets $A_n=\bigcup_{i\geq n}\{a_i,b_i\}$ are strictly decreasing, with empty intersection. Nevertheless $x\in A_n^2$ for every $n$. This contradicts (2). In particular, Theorem~\ref{thm:cancel} and Lemma~\ref{lem:binary} exclude every cancellative semigroup from Problem~10.
+
+\section{Examples and scope}
+\begin{example}
+Let $S=\mathbb N_0$ with operation $\min$. The product of any nonempty tuple is one of its factors, so $A^h=A$ for every $h\geq1$. The only minimal factor support for $x$ is $\{x\}$. There are infinitely many binary factorizations: $(x,y)$ has product $x$ for every $y\geq x$. Thus $S$ belongs to the desired class.
+\end{example}
+\begin{example}
+An infinite set with the multiplication $ab=b$ is left cancellative but not right cancellative; each power of a subset is the subset itself, and every element has infinitely many binary factorizations. The analogous multiplication $ab=a$ gives the right-cancellative example. Both cancellation laws in Theorem~\ref{thm:cancel} are therefore necessary.
+\end{example}
+
+The criterion gives a classification in terms of finite minimal factor supports, rather than a list of isomorphism types of semigroups. The underlying infinite sunflower argument is classical; the conclusion concerns its application to ordered factorization supports and the resulting converse to the sufficient finiteness criterion.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4.36 development verifies Theorems~\ref{thm:support} and~\ref{thm:cancel}, Lemma~\ref{lem:binary}, Corollary~\ref{cor:problem}, the finite-window formulation and all three examples on $\mathbb N_0$. Ordered products use nonempty lists, with a fixed right-associated convention (immaterial in a semigroup); finiteness is expressed by finite list covers and equality of supports by equality of membership. The formal support argument uses a maximal finite common core in place of the inductive sunflower proof above. The main statements \texttt{comm\_iff\_minimal}, \texttt{exact\_problem10\_windows} and \texttt{cancellative\_equivalence} have only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{2}
+\bibitem{ErdosRado}
+P.~Erd\H{o}s and R.~Rado,
+Intersection theorems for systems of sets,
+\emph{J. London Math. Soc.}~35 (1960), 85--90.
+\url{https://doi.org/10.1112/jlms/s1-35.1.85}.
+\bibitem{Nathanson}
+M.~B. Nathanson,
+\emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 December 2026), Section~3, Problem~10.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== HappyDigits ===
+=== HappyGap ===
+=== HappyBuildGap ===
+'Happy.build_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== HappyAdjacent ===
+=== FiniteTransfer ===
+'Happy.finite_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CycleTargets ===
+'Happy.digit_shift_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.large_attracted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Assembly ===
+'Happy.finite_cycle_of_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.arbitrarily_long_of_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== HappyConjecture ===
+'Happy.swart_beck_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.finite_cycle_good' depends on axioms: [propext, Classical.choice, Quot.sound]
