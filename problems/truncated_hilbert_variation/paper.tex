@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\begin{center}
+{\Large\bfseries Total variation and the truncated Hilbert transform}
+\end{center}
+\begin{abstract}
+Let $I,J$ be bounded intervals, neither contained in the other. Alaifari, Pierce and Steinerberger proved that
+$\|Hf\|_{L^2(J)}\ge c_1\exp(-c_2\|f'\|_{L^2(I)}/\|f\|_{L^2(I)})\|f\|_{L^2(I)}$ for functions $f$ supported on $I$, where $H$ is the Hilbert transform, and conjectured that $\|f'\|_{L^2(I)}$ can be replaced by $\|f'\|_{L^1(I)}$. They noted that their inequality is sharp. We show that the conjecture is false. For $\|f'\|_{L^1(I)}$ the ratio must be squared, so another inequality of the same authors, with the square, is optimal. More generally, for $\|f'\|_{L^p(I)}$ the optimal power of the ratio is $\frac{2p}{3p-2}$ if $1\le p\le2$ and $1$ if $p\ge2$. As a consequence, the logarithmic rate $|\log\delta|^{-1/2}$ for the reconstruction of $f$ from $Hf|_J$ with noise level $\delta$ and bounded total variation cannot be improved.
+\end{abstract}
+
+\section{Results}
+For $f\in L^2(\R)$ let $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{f(y)}{x-y}\,dy$. Let $I,J\subset\R$ be bounded open intervals, neither of which is contained in the other. Functions on $I$ are extended by zero. Then $f\in L^2(I)$ is determined by the restriction of $Hf$ to $J$, but not in a stable way. Alaifari, Pierce and Steinerberger \cite{APS} showed that stability is restored if the oscillation of $f$ is controlled. With constants $c_1,c_2>0$ that depend only on $I,J$ they proved
+\begin{align}
+ \|Hf\|_{L^2(J)}&\ge c_1\exp\Bigl(-c_2\frac{\|f'\|_{L^2(I)}}{\|f\|_{L^2(I)}}\Bigr)\|f\|_{L^2(I)}\qquad(f\in H^1(I)),\label{aps2}\\
+ \|Hf\|_{L^2(J)}&\ge c_1\exp\Bigl(-c_2\frac{\|f'\|_{L^1(I)}^2}{\|f\|_{L^2(I)}^2}\Bigr)\|f\|_{L^2(I)}\qquad(f\in W^{1,1}(I)),\label{aps1}
+\end{align}
+see \cite[Theorems 2.2 and 2.4]{APS}, and conjectured \cite[(2.1)]{APS} that
+\begin{equation}\label{conj}
+ \|Hf\|_{L^2(J)}\ge c_1\exp\Bigl(-c_2\frac{\|f'\|_{L^1(I)}}{\|f\|_{L^2(I)}}\Bigr)\|f\|_{L^2(I)} .
+\end{equation}
+For $1\le p\le\infty$ let
+\[
+ \gamma(p)=\frac{2p}{3p-2}=\Bigl(\frac32-\frac1p\Bigr)^{-1}\quad(1\le p\le2),\qquad\gamma(p)=1\quad(2\le p\le\infty).
+\]
+So $\gamma(1)=2$ and $\gamma(2)=1$.
+
+\begin{theorem}\label{main}
+Let $I,J$ be bounded open intervals, neither contained in the other, and let $1\le p\le\infty$. There are constants $c,C>0$, depending only on $I$ and $J$, with the following properties.
+\begin{enumerate}
+\item[(i)] For every $f\in W^{1,p}(I)$ with $f\neq0$,
+\[
+ \|Hf\|_{L^2(J)}\ge c\,\exp\Bigl(-C\Bigl(\frac{\|f'\|_{L^p(I)}}{\|f\|_{L^2(I)}}\Bigr)^{\gamma(p)}\Bigr)\|f\|_{L^2(I)} .
+\]
+For $p=1$ this holds for $f\in BV(I)$ with the total variation $|f|_{\TV}$ in place of $\|f'\|_{L^1(I)}$.
+\item[(ii)] For every sufficiently large $\kappa$ there is $f\in C^1_c(I)$, $f\ne0$, such that
+\[
+ \|f'\|_{L^p(I)}\le\kappa\|f\|_{L^2(I)}\qquad\text{and}\qquad\|Hf\|_{L^2(J)}\le C\e^{-c\kappa^{\gamma(p)}}\|f\|_{L^2(I)} .
+\]
+\end{enumerate}
+\end{theorem}
+
+For $p=1$, part (ii) shows that \eqref{conj} is false for every such pair $I,J$: with $f$ as in (ii), \eqref{conj} would give $c_1\e^{-c_2\kappa}\le C\e^{-c\kappa^2}$ for all large $\kappa$. It also shows that the square in \eqref{aps1} is optimal. Part (i) is \eqref{aps1} for $p=1$ and \eqref{aps2} for $p=2$, and for $p>2$ it follows from \eqref{aps2}. We have not found it in the literature for $1<p<2$. For $p=2$ the optimality of the power is already stated in \cite{APS}. We give a short proof of (i) for all $p$ that does not use the singular value decomposition on which \cite{APS} relies. For $p=2$ and disjoint $I,J$ such a proof was given by Garc\'ia-Ferrero and R\"uland \cite[Theorem 1.2]{GR}. Like theirs, our proof combines quantitative analytic continuation with projections onto Legendre polynomials.
+
+\begin{corollary}\label{rate}
+Let $f_0\in W^{1,1}(I)$, $\kappa>\|f_0'\|_{L^1(I)}$, and for $\delta>0$ let
+\[
+ S(\delta)=\{f\in W^{1,1}(I):\ \|Hf-Hf_0\|_{L^2(J)}\le\delta,\ \|f'\|_{L^1(I)}\le\kappa\}.
+\]
+There are $c',C'>0$ with $c'|\log\delta|^{-1/2}\le\operatorname{diam}S(\delta)\le C'|\log\delta|^{-1/2}$ for all small $\delta$, where the diameter is taken in $L^2(I)$.
+\end{corollary}
+The upper bound is \cite[Corollary 2.1]{APS}. The lower bound shows that the rate cannot be improved.
+
+\begin{remark}
+The reason why \eqref{conj} fails is a difference of scales. The proof of \eqref{aps1} bounds the coefficients of $f$ in the singular system by $|f|_{\TV}/n$. This estimate loses nothing for a single high bump: a bump of width $\frac1n$ and height $1$ has total variation $2$ and $L^2$ norm about $n^{-1/2}$, and its low frequencies, up to a multiple of $n$, can be removed without increasing the variation by more than a constant factor. What remains has ratio $|f|_{\TV}/\|f\|_2$ of order $\sqrt n$, but its Hilbert transform on $J$ is of size $\e^{-cn}$. For functions that oscillate on all of $I$ the ratio is of order $n$, which is why examples such as $\sin(2\pi nx)$ are consistent with \eqref{conj}.
+\end{remark}
+
+\begin{remark}
+The conjecture is repeated in \cite[Section 1]{JPW}. R\"uland \cite{R} proved an estimate of the type \eqref{aps2}, with a power of the ratio that is not optimal, by methods that extend to Riesz transforms. The method of \cite{GR} gives the optimal power for $p=2$ and applies to other integral operators. The question \cite[(2.5)]{APS} on lower bounds in terms of $\|f\|_{L^2(I\cap J)}$ is not addressed here.
+\end{remark}
+
+\section{Proof of Theorem \ref{main}(ii)}
+Fix an odd integer $n\ge1$ and let
+\begin{equation}\label{phi}
+ \varphi(\sin\theta)=\cos^3\theta\,\cos(6n\theta)\,g(\theta)^2,\qquad g(\theta)=\frac{\sin n\theta}{n\sin\theta},\qquad|\theta|\le\tfrac\pi2,
+\end{equation}
+and $\varphi=0$ outside $[-1,1]$. We have $g(\theta)=\frac1n\sum_{j=0}^{n-1}\cos((n-1-2j)\theta)$. Since $n$ is odd, $g(\pi-\theta)=g(\theta)$.
+
+\begin{lemma}\label{bump}
+The function $\varphi$ is in $C^1_c(\R)$, $\int_{-1}^1\varphi(v)v^k\,dv=0$ for $0\le k<n$, and
+\[
+ \|\varphi\|_2^2\ge\frac1{40000\,n},\qquad\|\varphi'\|_1\le22\pi,\qquad\|\varphi'\|_\infty\le11n .
+\]
+\end{lemma}
+\begin{proof}
+Let $h(\theta)=\cos(6n\theta)g(\theta)^2$. For $|v|<1$ and $v=\sin\theta$ we have
+\begin{equation}\label{deriv}
+ \varphi'(v)=\frac1{\cos\theta}\frac{d}{d\theta}\bigl(\cos^3\theta\,h(\theta)\bigr)=\cos\theta\,E(\theta),\qquad E=-3\sin\theta\,h+\cos\theta\,h' .
+\end{equation}
+The right side is continuous and vanishes at $\theta=\pm\frac\pi2$, and $|\varphi(v)|\le(1-v^2)^{3/2}$. Hence $\varphi\in C^1_c(\R)$.
+
+\emph{Orthogonality.} With $v=\sin\theta$,
+\[
+ \int_{-1}^1\varphi(v)v^k\,dv=\int_{-\pi/2}^{\pi/2}\cos(6n\theta)\,g(\theta)^2\cos^4\theta\,\sin^k\theta\,d\theta=\frac12\int_{-\pi}^{\pi}\cos(6n\theta)\,g(\theta)^2\cos^4\theta\,\sin^k\theta\,d\theta ,
+\]
+because the integrand is $2\pi$-periodic and invariant under $\theta\mapsto\pi-\theta$. The factor of $\cos(6n\theta)$ is a trigonometric polynomial of degree at most $2(n-1)+4+k<3n+2<6n$. So the integral is zero.
+
+\emph{Upper bounds.} The frequencies $n-1-2j$ in $g$ are distinct and at most $n-1$ in absolute value. Hence $|g|\le1$, $|g'|\le n$, and by Parseval's identity for $\frac1n\sum_je^{i(n-1-2j)\theta}$ and its derivative
+\[
+ \int_{-\pi}^\pi g^2\,d\theta\le\frac{2\pi}n,\qquad\int_{-\pi}^\pi g'^2\,d\theta\le2\pi n .
+\]
+By \eqref{deriv}, $|E|\le(3+6n)g^2+2|gg'|$. This is at most $3+8n\le11n$, so $\|\varphi'\|_\infty\le11n$. Since $2|gg'|\le ng^2+\frac1ng'^2$,
+\[
+ \|\varphi'\|_1=\int_{-\pi/2}^{\pi/2}\cos^2\theta\,|E|\,d\theta\le(3+7n)\frac{2\pi}n+2\pi\le22\pi .
+\]
+
+\emph{Lower bound.} For $|\theta|\le\frac\pi{18n}$ all the numbers $\cos\theta$, $\cos(6n\theta)$ and $\cos((n-1-2j)\theta)$ are at least $\frac12$, so $g\ge\frac12$ and
+\[
+ \|\varphi\|_2^2=\int_{-\pi/2}^{\pi/2}\cos^7\theta\,h(\theta)^2\,d\theta\ge\frac{\pi}{9n}\cdot2^{-7}\cdot2^{-6}\ge\frac1{40000\,n}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}(ii)]
+Since $I$ is open and not contained in $J$, it contains a point at positive distance from $J$. So there are $x_0$ and $\rho>0$ with $[x_0-\rho,x_0+\rho]\subset I$ and $|x-x_0|\ge2\rho$ for $x\in J$. Let $f(y)=\varphi(\frac{y-x_0}\rho)$. For $x\in J$ let $u=\frac{x-x_0}\rho$, so that $|u|\ge2$. From
+\[
+ \frac1{u-v}=\sum_{k=0}^{n-1}\frac{v^k}{u^{k+1}}+\frac{v^n}{u^n(u-v)}
+\]
+and Lemma \ref{bump} we get
+\begin{equation}\label{small}
+ |Hf(x)|=\frac1\pi\Bigl|\int_{-1}^1\frac{\varphi(v)v^n}{u^n(u-v)}\,dv\Bigr|\le\frac{2^{-n}}\pi\|\varphi\|_1\le2^{-n}\|\varphi\|_2 .
+\end{equation}
+Hence $\|Hf\|_{L^2(J)}\le(|J|/\rho)^{1/2}2^{-n}\|f\|_{L^2(I)}$.
+
+Let first $1\le p\le2$. By Lemma \ref{bump}, $\|\varphi'\|_p\le\|\varphi'\|_\infty^{1-1/p}\|\varphi'\|_1^{1/p}\le22\pi\,n^{1-1/p}$, and $\|\varphi\|_2\ge\frac1{200}n^{-1/2}$. So
+\begin{equation}\label{ratio}
+ \|f'\|_{L^p(I)}=\rho^{\frac1p-1}\|\varphi'\|_p\le K\,n^{\frac32-\frac1p}\|f\|_{L^2(I)}
+\end{equation}
+with $K=4400\pi\rho^{\frac1p-\frac32}$, which is bounded above and below uniformly in $p$. Given $\kappa\ge K$, let $n$ be the largest odd integer with $Kn^{3/2-1/p}\le\kappa$, that is, $n\le(\kappa/K)^{\gamma(p)}$. Then $n>(\kappa/K)^{\gamma(p)}-2$, and the claim follows.
+
+For $p\ge2$ we use $\varphi(\sin\theta)=\cos^3\theta\cos(6n\theta)$ instead, for any integer $n\ge1$. The same proof gives $\varphi\in C_c^1(\R)$, the orthogonality for $k<n$ (now $4+k<6n$) and \eqref{small}. By \eqref{deriv}, $\|\varphi'\|_\infty\le3+6n\le9n$, so $\|\varphi'\|_p\le18n$. Moreover
+\[
+ \|\varphi\|_2^2=\int_{-\pi/2}^{\pi/2}\cos^7\theta\cos^2(6n\theta)\,d\theta\ge2^{-7}\int_{-\pi/3}^{\pi/3}\cos^2(6n\theta)\,d\theta=\frac\pi{384}.
+\]
+So $\|f'\|_{L^p(I)}\le K'n\|f\|_{L^2(I)}$, and the claim follows with $\gamma(p)=1$.
+\end{proof}
+
+\section{Approximation by polynomials}
+Let $P_k$ be the Legendre polynomials and $Q_n$ the orthogonal projection of $L^2(-1,1)$ onto the polynomials of degree less than $n$. The following inequality contains the power $\gamma(p)$. Estimates of this type are standard; we include a proof because it is short and gives the constant $1$.
+
+\begin{proposition}\label{jackson}
+Let $n\ge1$, $1\le p\le2$ and $f\in W^{1,p}(-1,1)$. Then
+\[
+ \|f-Q_nf\|_{L^2(-1,1)}\le n^{-(\frac32-\frac1p)}\|f'\|_{L^p(-1,1)} .
+\]
+If $f\in BV(-1,1)$, then $\|f-Q_nf\|_{L^2(-1,1)}\le n^{-1/2}|f|_{\TV}$.
+\end{proposition}
+\begin{proof}
+Let $k\ge1$ and $u=(1-t^2)P_k'(t)$. Legendre's equation is $u'=-k(k+1)P_k$. The derivative of
+\[
+ e(t)=u(t)^2+k(k+1)(1-t^2)P_k(t)^2
+\]
+is $2uu'+k(k+1)(-2tP_k^2+2uP_k)=-2k(k+1)\,tP_k^2$. So $e$ is largest at $t=0$ and
+\begin{equation}\label{uk}
+ u(t)^2\le P_k'(0)^2+k(k+1)P_k(0)^2\le k .
+\end{equation}
+The last inequality follows from $P_{2j}(0)^2=4^{-2j}\binom{2j}j^2\le\frac1{\pi j}$ for $j\ge1$, $P_{2j+1}(0)=0$ and $P_k'(0)=kP_{k-1}(0)$. For even $k$ the middle term is at most $\frac2\pi(k+1)\le k$. For odd $k\ge3$ it is at most $\frac{2k^2}{\pi(k-1)}\le k$, and for $k=1$ it is $1$.
+
+\emph{The case $p=1$.} We have $\int_t^1P_k=\frac{u(t)}{k(k+1)}$. Since $(k+\frac12)^{1/2}P_k$ are orthonormal, \eqref{uk} gives
+\[
+ \|(1-Q_n)\mathbf 1_{(t,1)}\|_2^2=\sum_{k\ge n}\Bigl(k+\frac12\Bigr)\frac{u(t)^2}{k^2(k+1)^2}\le\sum_{k\ge n}\frac{k+\frac12}{k(k+1)^2}\le\sum_{k\ge n}\frac1{k(k+1)}=\frac1n .
+\]
+A function $f\in BV(-1,1)$ equals almost everywhere $a+\int_{(-1,1)}\mathbf 1_{(t,1)}\,d\mu(t)$ with a constant $a$ and a signed measure $\mu$ of total mass $|f|_{\TV}$. Since $(1-Q_n)a=0$, Minkowski's inequality gives $\|(1-Q_n)f\|_2\le n^{-1/2}|f|_{\TV}$.
+
+\emph{The case $p=2$.} Let $a_k=(k+\frac12)^{1/2}\int fP_k$. Integration by parts gives $k(k+1)\int fP_k=\int f'\,(1-t^2)P_k'$. The functions $(1-t^2)^{1/2}P_k'$, $k\ge1$, are orthogonal with squared norm $\frac{k(k+1)}{k+1/2}$. Bessel's inequality for $(1-t^2)^{1/2}f'$ gives $\sum_{k\ge1}k(k+1)a_k^2\le\int(1-t^2)f'^2\le\|f'\|_2^2$. Hence
+$\|(1-Q_n)f\|_2^2=\sum_{k\ge n}a_k^2\le n^{-2}\|f'\|_2^2$.
+
+\emph{The case $1<p<2$.} The linear operator $w\mapsto(1-Q_n)\int_{-1}^{\,\cdot}w$ maps $L^1$ to $L^2$ with norm at most $n^{-1/2}$ and $L^2$ to $L^2$ with norm at most $n^{-1}$; the same bounds hold for complex-valued functions. By the Riesz--Thorin theorem its norm from $L^p$ to $L^2$ is at most $n^{-(1-\vartheta)/2-\vartheta}$ with $\frac1p=1-\frac\vartheta2$, and $\frac{1+\vartheta}2=\frac32-\frac1p$. Apply this to $w=f'$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}(i)}
+After an affine change of variables we may assume $I=(-1,1)$. This changes the ratio $\|f'\|_p/\|f\|_2$ by a factor that is bounded above and below uniformly in $p$. If $p>2$, then $\|f'\|_2\le\sqrt2\,\|f'\|_p$, so the claim follows from the case $p=2$. Let $1\le p\le2$, and let $\|f\|_2=1$ and $\varepsilon=\|Hf\|_{L^2(J)}$. Constants $c,C>0$ depend only on $J$ and may change from line to line. For $f\in BV$ replace $\|f'\|_1$ by $|f|_{\TV}$.
+
+Since $J$ is open and not contained in $I$, it contains a compact interval $K$ of positive length with $K\cap[-1,1]=\emptyset$. Choose $0<\delta<\min(1,\dist(K,[-1,1]))$ and let
+\[
+ D=\{z\in\mathbb C\cup\{\infty\}:\dist(z,[-1,1])>\delta\},\qquad F(z)=\int_{-1}^1\frac{f(y)}{z-y}\,dy .
+\]
+The function $F$ is analytic in $D$ with $F(\infty)=0$, $F=\pi Hf$ on $K$, and $|F|\le A:=\sqrt2/\delta$, $|F'|\le\sqrt2/\delta^2$ in $D$. The circle $\Gamma=\{|z|=2\}$ lies in $D$, since its distance from $[-1,1]$ is $1$. Since $f\ne0$, not all moments of $f$ vanish, so $F\not\equiv0$ and $\max_K|F|>0$.
+
+\emph{Step 1: $m:=\max_K|F|\le C\varepsilon^{2/3}$.} Let $|F(x_1)|=m$, $x_1\in K$. Then $|F|\ge\frac m2$ at all points of $K$ at distance at most $cm$ from $x_1$. Since $m\le A$, these points contain an interval of length at least $cm$. Hence $\pi^2\varepsilon^2\ge\int_K|F|^2\ge cm^3$.
+
+\emph{Step 2: $\max_\Gamma|F|\le C\varepsilon^{\omega}$ for some $\omega>0$ that depends only on $J$.} Let $\omega_0$ be the harmonic measure of $K$ in the domain $D\setminus K$, set equal to $1$ on $K$. It is continuous and positive in $D$. By the two-constants theorem for the subharmonic function $\log|F|$,
+\[
+ |F(z)|\le A^{1-\omega_0(z)}m^{\omega_0(z)}=A\Bigl(\frac mA\Bigr)^{\omega_0(z)}\qquad(z\in D).
+\]
+Since $m\le A$, on $\Gamma$ we may replace $\omega_0(z)$ by $\min_\Gamma\omega_0>0$. Now use Step 1.
+
+\emph{Step 3: $\|Q_nf\|_2\le C6^n\varepsilon^\omega$ for $n\ge1$.} Let $q=\sum_{k<n}b_k(k+\frac12)^{1/2}P_k$ with $\sum b_k^2=1$. By Laplace's formula $P_k(z)=\frac1\pi\int_0^\pi(z+\sqrt{z^2-1}\cos\tau)^k\,d\tau$ we have $|P_k|\le(2+\sqrt5)^k\le5^k$ on $\Gamma$. So $|q|\le\bigl(\sum_{k<n}(k+\frac12)25^k\bigr)^{1/2}\le n^{1/2}5^n\cdot24^{-1/2}\le6^n$ on $\Gamma$. By Cauchy's formula and Fubini's theorem
+\[
+ \Bigl|\int_{-1}^1fq\Bigr|=\Bigl|\frac1{2\pi i}\oint_\Gamma F(z)q(z)\,dz\Bigr|\le2\max_\Gamma|F|\max_\Gamma|q|\le C6^n\varepsilon^\omega .
+\]
+The supremum over all such $q$ is $\|Q_nf\|_2$.
+
+\emph{Step 4: conclusion.} Let $\kappa=\|f'\|_p$ and let $n$ be the least positive integer with $n\ge(2\kappa)^{\gamma(p)}$, so $n\le1+(2\kappa)^{\gamma(p)}\le1+4\kappa^{\gamma(p)}$. By Proposition \ref{jackson}, $\|f-Q_nf\|_2\le n^{-1/\gamma(p)}\kappa\le\frac12$, so $\|Q_nf\|_2\ge\frac12$. Step 3 gives $\varepsilon^\omega\ge c6^{-n}$, that is, $\varepsilon\ge c\exp(-C\kappa^{\gamma(p)})$. \qed
+
+\begin{proof}[Proof of Corollary \ref{rate}]
+Let $f_1,f_2\in S(\delta)$, $h=f_1-f_2$ and $s=\|h\|_2>0$. Then $\|Hh\|_{L^2(J)}\le2\delta$ and $\|h'\|_1\le2\kappa$, so $2\delta\ge cs\exp(-4C\kappa^2/s^2)$ by Theorem \ref{main}(i). If $s\ge\delta^{1/2}$, this gives $\exp(-4C\kappa^2/s^2)\le\frac2c\delta^{1/2}$, so $s\le C'|\log\delta|^{-1/2}$ for small $\delta$.
+
+For the lower bound let $\eta=\kappa-\|f_0'\|_1>0$ and, for odd $n$, let $f$ be the function from the proof of Theorem \ref{main}(ii) with $p=1$. Let $w=\eta f/\|f'\|_1$. Then $\|w'\|_1=\eta$, so $|w|\le\eta$ and $\|w\|_2\le|I|^{1/2}\eta$. By \eqref{small}, $\|Hw\|_{L^2(J)}\le C2^{-n}\eta$, and by \eqref{ratio}, $\|w\|_2\ge\eta/(Kn^{1/2})$. Let $n$ be the least odd integer with $C2^{-n}\eta\le\delta$. Then $f_0,f_0+w\in S(\delta)$, $n\le C''|\log\delta|$ for small $\delta$, and $\operatorname{diam}S(\delta)\ge\|w\|_2\ge c'|\log\delta|^{-1/2}$.
+\end{proof}
+
+\section{Formal verification}
+Lemma \ref{bump}, Theorem \ref{main}(ii) for $1\le p\le2$ with constants that may depend on $p$, and the failure of \eqref{conj} for all $I\not\subset J$, are formalized in Lean~4 with Mathlib, with the Hilbert transform defined as a principal value and without external hypotheses. Theorem \ref{main}(i), Theorem \ref{main}(ii) for $p>2$, Proposition \ref{jackson} and Corollary \ref{rate} are proved only in this paper.
+
+\begin{thebibliography}{9}
+\bibitem{APS} R. Alaifari, L. B. Pierce and S. Steinerberger, Lower bounds for the truncated Hilbert transform, \emph{Rev. Mat. Iberoam.} 32 (2016), 23--56. \href{https://doi.org/10.4171/rmi/880}{doi:10.4171/rmi/880}, \href{https://arxiv.org/abs/1311.6845}{arXiv:1311.6845}.
+\bibitem{GR} M. \'A. Garc\'ia-Ferrero and A. R\"uland, On two methods for quantitative unique continuation results for some nonlocal operators, \emph{Comm. Partial Differential Equations} 45 (2020), 1512--1560. \href{https://doi.org/10.1080/03605302.2020.1776323}{doi:10.1080/03605302.2020.1776323}, \href{https://arxiv.org/abs/2003.06402}{arXiv:2003.06402}.
+\bibitem{JPW} P. Jaming, E. Pozzi and B. D. Wick, Lower bounds for the dyadic Hilbert transform, \emph{Ann. Fac. Sci. Toulouse Math.} (6) 27 (2018), 265--284. \href{https://doi.org/10.5802/afst.1569}{doi:10.5802/afst.1569}, \href{https://arxiv.org/abs/1605.05511}{arXiv:1605.05511}.
+\bibitem{R} A. R\"uland, Quantitative invertibility and approximation for the truncated Hilbert and Riesz transforms, \emph{Rev. Mat. Iberoam.} 35 (2019), 1997--2024. \href{https://doi.org/10.4171/rmi/1107}{doi:10.4171/rmi/1107}, \href{https://arxiv.org/abs/1708.04285}{arXiv:1708.04285}.
+\end{thebibliography}
+\end{document}
