@@ -1,3 +1,4 @@
 module
 
 public import problems.sullivan_watling_divisibility.lean.AllResults
+public import problems.sullivan_watling_divisibility.lean.SharpExtrema

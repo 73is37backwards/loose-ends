@@ -101,7 +101,7 @@ theorem reach_W (D : MixedSetup 2 1 a) (s : D.binS) (hs : D.binReach s) :
 theorem terminalWord_valid (j : Fin 4) : ∀ r∈terminalWord j,r<2 := by
   fin_cases j <;> simp [terminalWord]
 
-theorem reach_unbounded (D : MixedSetup 2 1 a) (s : D.binS) (hs : D.binReach s) :
+theorem bin_reach_unbounded (D : MixedSetup 2 1 a) (s : D.binS) (hs : D.binReach s) :
     ∀ K : ℕ, ∃ t>K,D.binActual t=s := by
   obtain ⟨t,ht,hte,hfixed⟩ := hs
   intro K
@@ -123,7 +123,7 @@ theorem terminal_unbounded (D : MixedSetup 2 1 a) (s : D.binS) (hs : D.binReach 
     ∃ n>K,(Mary.b 2 (by decide) n:ZMod (2*(2^a*1)))=
       (D.binTerminal j s:ZMod (2*(2^a*1))) := by
   -- The displayed codomain is definitionally 2^(a+1) after rewriting powers.
-  obtain ⟨t,ht,hv⟩ := D.reach_unbounded s hs K
+  obtain ⟨t,ht,hv⟩ := D.bin_reach_unbounded s hs K
   refine ⟨2*indexWord t (terminalWord j),?_,?_⟩
   · have hh := indexWord_le t (terminalWord j)
     omega

@@ -330,3 +330,6 @@ import problems.zelinsky_square_gaps.lean.main
 #print axioms Zelinsky.conjecture56
 
 #print axioms ZelinskyTau.conjecture30_literal
+
+#print axioms SullivanMax.divisor_approximation
+#print axioms SullivanMax.sharp_extrema
