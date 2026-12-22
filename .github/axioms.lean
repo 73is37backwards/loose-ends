@@ -72,6 +72,7 @@ import problems.rainbow_ap_supersaturation.lean.quadratic
 import problems.zelinsky_ancestor_density.lean.main
 import problems.pure_sparse_gapsets_growth.lean.Main
 import problems.bras_amoros_even_gap_growth.lean.Main
+import problems.lev_ap_covering.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -397,3 +398,13 @@ import problems.bras_amoros_even_gap_growth.lean.Main
 #print axioms EvenGapGrowth.count_sharp_rate
 #print axioms EvenGapGrowth.count_rate
 #print axioms EvenGapGrowth.divergence
+
+#print axioms LevCover.crit_pair
+#print axioms LevCover.stability
+#print axioms LevCover.quotient_type_bridge
+#print axioms LevCover.image_generator
+#print axioms LevCover.ap_lift
+#print axioms LevCover.worstSpan_two
+#print axioms LevCover.scale_formula
+#print axioms LevCover.basis_lower
+#print axioms LevCover.asymptotic

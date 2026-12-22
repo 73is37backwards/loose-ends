@@ -43,6 +43,7 @@ Statements proved here, including exact values and classifications.
 | [Jungić et al.: rainbow arithmetic progressions (2003)](problems/rainbow_ap_supersaturation) | Optimal order $\Theta(n^2)$ for the minimum rainbow three-term progression count in equinumerous three-colorings | Lean deduction from AF04 and MV73 | [Elementary paper](problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper](problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](problems/rainbow_ap_supersaturation/lean) |
 | [Zelinsky, Conjecture 35 (2002)](problems/zelinsky_ancestor_density) | Descendants of every fixed tau number have relative density zero; uniformly all odd ancestors as well | Lean deduction from Hardy–Ramanujan and Spiro | [Paper](problems/zelinsky_ancestor_density/paper.pdf) · [Lean](problems/zelinsky_ancestor_density/lean) |
 | [Almeida Filho–Bernardini, Question 6.3 (2022)](problems/pure_sparse_gapsets_growth) | Stable gapset count $g_w\sim(1+\sqrt2)^w/\sqrt2$; both tabulated ratio limits determined | Lean deduction from their stabilization theorem | [Paper](problems/pure_sparse_gapsets_growth/paper.pdf) · [Lean](problems/pure_sparse_gapsets_growth/lean) |
+| [Lev, Conjecture 1 (2000); Croot–Lev Problem 7.8](problems/lev_ap_covering) | Sharp worst-case covering span $\ell_n(p)\sim2n^{-1/(n-1)}p^{1-1/(n-1)}$ for every fixed $n\ge3$ (new cases $n\ge4$) | Lean deduction from Hecke equidistribution and Lev's upper bound | [Paper](problems/lev_ap_covering/paper.pdf) · [Lean](problems/lev_ap_covering/lean) |
 
 ## Refutations
 
