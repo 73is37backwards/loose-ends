@@ -90,6 +90,7 @@ import problems.steinerberger_support_radius.lean.Main
 import problems.feldheim_tail_rate.lean.Main
 import problems.hardy_finite_interval.lean.Main
 import problems.homogeneous_finite_sections.lean.Main
+import problems.truncated_hilbert_variation.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -554,3 +555,7 @@ import problems.homogeneous_finite_sections.lean.Main
 #print axioms HomogeneousSections.tendsto_convNorm
 #print axioms HomogeneousSections.tendsto_opNorm
 #print axioms HomogeneousSections.tendsto_sectionNorm
+
+#print axioms TruncatedHilbert.exists_family
+#print axioms TruncatedHilbert.eventually_exists_small_hilbert
+#print axioms TruncatedHilbert.not_exponential_total_variation

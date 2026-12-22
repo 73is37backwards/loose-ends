@@ -1,0 +1,31 @@
+# Total variation and the truncated Hilbert transform
+
+**Source.** R. Alaifari, L. B. Pierce, S. Steinerberger, *Lower bounds for the truncated Hilbert transform*, Rev. Mat. Iberoam. 32 (2016), 23–56 ([arXiv:1311.6845](https://arxiv.org/abs/1311.6845)), inequality (2.1).
+
+**Status.** The conjecture is false. The optimal power of the ratio is determined.
+
+## Statement and result
+
+Let $I,J$ be bounded intervals, neither contained in the other, and let $H$ be the Hilbert transform. For $f$ supported on $I$ the authors proved
+
+$$\|Hf\|_{L^2(J)}\ge c_1\exp\Bigl(-c_2\frac{\|f'\|_{L^2(I)}}{\|f\|_{L^2(I)}}\Bigr)\|f\|_{L^2(I)}$$
+
+and conjectured that $\|f'\|_{L^2(I)}$ can be replaced by $\|f'\|_{L^1(I)}$. We prove:
+
+- **Refutation.** The conjectured inequality fails for every such pair $I,J$, even for $f\in C^1_c(I)$. With $\|f'\|_{L^1(I)}$ the ratio must be squared, so Theorem 2.4 of the source is optimal.
+- **Optimal power.** With $\|f'\|_{L^p(I)}$ the inequality holds with the ratio raised to the power $\frac{2p}{3p-2}$ for $1\le p\le2$ and $1$ for $p\ge2$, and no smaller power is possible.
+- **Reconstruction.** The rate $|\log\delta|^{-1/2}$ for recovering $f$ of bounded variation from $Hf|_J$ with error $\delta$ cannot be improved.
+
+The question (2.5) of the source, on lower bounds in terms of the norm of $f$ on $I\cap J$, is not addressed.
+
+## Prior work
+
+- The source proves the lower bound for $p=2$ (Theorem 2.2), states that it is sharp, and proves the lower bound for $p=1$ with the square (Theorem 2.4), and the upper bound for the rate (Corollary 2.1).
+- Jaming, Pozzi and Wick ([arXiv:1605.05511](https://arxiv.org/abs/1605.05511)) repeat the conjecture and study a dyadic model. Rüland ([arXiv:1708.04285](https://arxiv.org/abs/1708.04285)) proves related estimates, with a power that is not optimal, by a method that extends to Riesz transforms. García-Ferrero and Rüland ([arXiv:2003.06402](https://arxiv.org/abs/2003.06402)) reprove the case $p=2$ for disjoint intervals without singular values; our proof of the lower bounds uses similar tools.
+
+## Verification and files
+
+Lean proves the refutation, and that no smaller power is possible for $1\le p\le2$, with no external premise. The lower bounds, the case $p>2$ and the consequence for reconstruction are proved only in the paper.
+
+- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
