@@ -2,7 +2,7 @@
 
 **Source:** [J. Zelinsky, Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
 **Status:** Proved.  
-**Credit:** [Álex Lidón Murcia](../../CREDITS.md#human-credits).
+**Author:** [Álex Lidón Murcia](../../CREDITS.md#human-credits) (draft under author review).
 
 ## Statement and result
 
@@ -15,3 +15,4 @@ The proof uses the classical product formula for the divisor-counting function a
 ## Verification and files
 
 [Paper](paper.pdf) · [Lean](lean/) · [Verification](verification.md)
+
