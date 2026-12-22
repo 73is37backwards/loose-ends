@@ -28,6 +28,8 @@ Prefer a single screen of text; move longer material to linked detail pages grou
 
 ## Verification and release
 
+Every new or changed mathematical result must pass the mandatory [result review and release gate](REVIEW.md) before being accepted or published. A green build alone is insufficient; an unresolved review objection or missing applicable check blocks release.
+
 - Before claiming novelty, check the original source, relevant primary literature, known formalizations and, where applicable, the problem's public discussion. Cite earlier and independent work. A search that finds nothing is not a priority guarantee.
 - Separate a complete solution, a conditional theorem, a specific case and numerical evidence. State external assumptions explicitly. Do not label a result “Lean” if Lean checks only an ingredient.
 - Put each new headline theorem in [.github/axioms.lean](.github/axioms.lean). Use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`, and the repository's pinned toolchain and Mathlib. Do not add `sorry`, `admit`, custom axioms, `native_decide`, `implemented_by` or `@[extern]` in proofs; `sorry` is reserved for Palomar challenge statements. Use kernel-checked computation and pass external results as explicit hypotheses if not formalized.
