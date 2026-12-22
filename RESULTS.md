@@ -40,7 +40,9 @@ Statements proved here, including exact values and classifications.
 
 | [Zelinsky, Conjecture 36 (2002)](problems/zelinsky_primitive_density) | The proportion of primitive tau numbers among all tau numbers tends to zero | Lean | [Paper](problems/zelinsky_primitive_density/paper.pdf) · [Lean](problems/zelinsky_primitive_density/lean) |
 | [Kimberling–Moses, Conjecture 6 (2021)](problems/kimberling_moses_complementary) | Exact complementary sequences for index multipliers with a common divisor at least two; corrected periods and recurrence | Lean | [Paper](problems/kimberling_moses_complementary/paper.pdf) · [Lean](problems/kimberling_moses_complementary/lean) |
-| [Jungić et al.: rainbow arithmetic progressions (2003)](problems/rainbow_ap_supersaturation) | At least $n$ rainbow three-term progressions for large balanced three-colorings; paper also gives a superlinear bound | Lean amplification; published AF04 existence theorem | [Paper](problems/rainbow_ap_supersaturation/paper.pdf) · [Lean](problems/rainbow_ap_supersaturation/lean) |
+| [Jungić et al.: rainbow arithmetic progressions (2003)](problems/rainbow_ap_supersaturation) | Optimal order $\Theta(n^2)$ for the minimum rainbow three-term progression count in equinumerous three-colorings | Lean deduction from AF04 and MV73 | [Elementary paper](problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper](problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](problems/rainbow_ap_supersaturation/lean) |
+| [Zelinsky, Conjecture 35 (2002)](problems/zelinsky_ancestor_density) | Descendants of every fixed tau number have relative density zero; uniformly all odd ancestors as well | Lean deduction from Hardy–Ramanujan and Spiro | [Paper](problems/zelinsky_ancestor_density/paper.pdf) · [Lean](problems/zelinsky_ancestor_density/lean) |
+| [Almeida Filho–Bernardini, Question 6.3 (2022)](problems/pure_sparse_gapsets_growth) | Stable gapset count $g_w\sim(1+\sqrt2)^w/\sqrt2$; both tabulated ratio limits determined | Lean deduction from their stabilization theorem | [Paper](problems/pure_sparse_gapsets_growth/paper.pdf) · [Lean](problems/pure_sparse_gapsets_growth/lean) |
 
 ## Refutations
 
