@@ -89,6 +89,7 @@ import problems.tenenbaum_occupancy_linear_upper.lean.Main
 import problems.steinerberger_support_radius.lean.Main
 import problems.feldheim_tail_rate.lean.Main
 import problems.hardy_finite_interval.lean.Main
+import problems.homogeneous_finite_sections.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -549,3 +550,7 @@ import problems.hardy_finite_interval.lean.Main
 #print axioms HardyInterval.exists_extremal_iff
 #print axioms HardyInterval.tendsto_deficit_weighted
 #print axioms HardyInterval.tendsto_deficit
+
+#print axioms HomogeneousSections.tendsto_convNorm
+#print axioms HomogeneousSections.tendsto_opNorm
+#print axioms HomogeneousSections.tendsto_sectionNorm
