@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb{N}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The Bras-Amor\'os numbers grow faster than\\ the squared golden ratio}
+\end{center}
+\begin{abstract}
+Bernardini and Torres conjectured in 2016 that the Bras-Amor\'os numbers $f_g$ have the exponential growth of $\varphi^{2g}$, where $\varphi$ is the golden ratio. We construct an explicitly counted family of numerical semigroups and prove $f_g\ge (1+\sqrt3)^g/2$ for every $g\ge0$. Since $1+\sqrt3>\varphi^2$, the proposed asymptotic is false.
+\end{abstract}
+
+A numerical semigroup is an additively closed subset of $\N_0=\{0,1,2,\ldots\}$ that contains $0$ and has finite complement. Its missing integers are called gaps, and their number is its genus. For a numerical semigroup $T$, a finite set $B$ containing $0$ is $T$-closed if $b+t\in B$ whenever $b\in B$, $t\in T$, and $b+t\le\max B$.
+
+Bras-Amor\'os \cite{BA} defined the sequence $f_g$ by summing the number of $T$-closed sets of size $g+1$ over all numerical semigroups $T$ of genus $g$. Bernardini and Torres \cite[Theorem~4.4]{BT} showed that $f_g$ is equivalently the number of numerical semigroups of genus $3g$ having exactly $g$ even gaps (and hence $2g$ odd gaps). Their conjectured asymptotic is labelled (C) in the first preprint \cite[Section~5, p.~13]{BT1} and (D) in the revised version \cite[Section~5, p.~14]{BT}. The first ten terms, also recorded in OEIS A210581 \cite{OEIS}, are
+\[
+ 1,\ 2,\ 7,\ 23,\ 68,\ 200,\ 615,\ 1764,\ 5060,\ 14626.
+\]
+
+\begin{theorem}
+Define $L_0=1$, $L_1=2$, and $L_{g+2}=2L_{g+1}+2L_g$ for $g\ge0$. Then
+\[
+ f_g\ge L_g\ge\frac{(1+\sqrt3)^g}{2}\qquad (g\ge0).
+\]
+In particular,
+\[
+ \lim_{g\to\infty}\frac{f_g}{\varphi^{2g}}=+\infty,
+ \qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $g\ge0$. Choose a nonnegative integer $r$ with $r\le g\le2r$ and choose a set
+\[
+ A\subseteq\{r+2,\ldots,2r+1\},\qquad |A|=g-r.
+\]
+Here and below intervals with lower endpoint exceeding their upper endpoint are empty. Let $T$ be the complement in $\N_0$ of $\{1,\ldots,r\}\cup A$. Its smallest positive element is $r+1$. The sum of any two positive elements of $T$ is at least $2r+2$, beyond all its gaps. Thus $T$ is a numerical semigroup of genus $g$.
+
+Independently choose any $J\subseteq\{1,\ldots,r\}$ and put $j=|J|$ and $o=4g-2j+1$. Define
+\[
+ S=\{2t:t\in T\}
+   \ \cup\ \{o+2h:h\ge0,\ h\notin J\}.
+\]
+The two parts are the even and odd elements of $S$, respectively. We verify its closure under addition:
+\begin{itemize}
+\item Two even elements add to an even element of $S$ because $T$ is a semigroup.
+\item An even element $2t$ and an odd element $o+2h$ add to $o+2(h+t)$. If $t=0$ the odd element is unchanged; otherwise $t\ge r+1$, so $h+t\notin J$.
+\item Two odd elements have sum $2(o+h+h')$. Since $j\le r\le g$, we have $o\ge2g+1$. Every gap of $T$ is at most $2g$: for $r<g$ this follows from $2r+1\le2g-1$, while for $r=g$ the set $A$ is empty. Hence $o+h+h'\in T$.
+\end{itemize}
+The set $S$ contains $0$ and has finitely many gaps. The number of even gaps is $g$. There are $(o-1)/2=2g-j$ odd integers below $o$, and precisely $j$ missing odd integers starting at $o$. Thus $S$ has $2g$ odd gaps and belongs to the family counted by $f_g$.
+
+Different choices give different $S$. Its even elements recover $T$ by division by two. The smallest positive element of $T$ determines $r$; its gaps above $r$ determine $A$. The least odd element of $S$ is $o$, because $0\notin J$. The missing odd elements after $o$ recover $J$.
+
+For fixed $r$, the number of choices is $\binom{r}{g-r}2^r$. Their sum over all $r$ is $L_g$: think of a sequence of $r$ parts each of weight $1$ or $2$, with two colours available for each part. A part at position $i\in\{1,\ldots,r\}$ has weight $2$ exactly when $r+1+i\in A$, and its colour encodes whether $i\in J$. The total weight is $g$. The number of these sequences is $1$ for weight zero (the empty sequence), $2$ for weight one, and for weight $g+2$ it is $2L_{g+1}+2L_g$, obtained by removing the first part according to its weight. The injective construction therefore proves $f_g\ge L_g$.
+
+Put $\alpha=1+\sqrt3$, so $\alpha^2=2\alpha+2$. The inequality $L_g\ge\alpha^g/2$ holds for $g=0,1$. If it holds for $g$ and $g+1$, then
+\[
+ L_{g+2}=2L_{g+1}+2L_g\ge\tfrac12\alpha^g(2\alpha+2)
+         =\tfrac12\alpha^{g+2}.
+\]
+Finally, $\varphi^2=(3+\sqrt5)/2<8/3<1+\sqrt3$, since $5<49/9$ and $3>25/9$. Hence
+\[
+ \frac{f_g}{\varphi^{2g}}\ge
+ \frac12\left(\frac{1+\sqrt3}{\varphi^2}\right)^g\longrightarrow+\infty.
+\]
+\end{proof}
+
+The lower bound excludes not only an asymptotic equivalence with ratio $1$, but also the possibility of a finite positive limiting ratio. It is not a determination of the exact exponential growth rate of $f_g$.
+
+\paragraph{Verification.}
+The accompanying Lean 4 development proves the finite population is exactly the set of genus-$3g$ numerical semigroups with $g$ even gaps, represented by their finite gapsets. It verifies the construction, injection, counting recurrence, lower estimates and divergence of the ratio. The only identification of notation made outside this formalisation is the published equality of that population with $f_g$ in \cite[Theorem~4.4]{BT}. Independent Python enumeration checks the first ten published values using pairs consisting of a semigroup and a suitable subset of its gaps, the first seven values directly using semigroups of genus $3g$, and the distinctness and validity of every member of the constructed family for $0\le g\le9$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BA} M. Bras-Amor\'os, The ordinarization transform of a numerical semigroup and semigroups with a large number of intervals, \emph{J. Pure Appl. Algebra} \textbf{216} (2012), 2507--2518. \href{https://arxiv.org/abs/1203.5000}{arXiv:1203.5000}.
+\bibitem{BT1} M. Bernardini and F. Torres, Counting numerical semigroups by genus and even gaps, first preprint, 5 December 2016. \href{https://arxiv.org/abs/1612.01212v1}{arXiv:1612.01212v1}.
+\bibitem{BT} M. Bernardini and F. Torres, Counting numerical semigroups by genus and even gaps, \emph{Discrete Math.} \textbf{340} (2017), 2853--2863. \href{https://doi.org/10.1016/j.disc.2017.08.001}{doi:10.1016/j.disc.2017.08.001}; revised preprint \href{https://arxiv.org/abs/1612.01212v2}{arXiv:1612.01212v2}.
+\bibitem{OEIS} N. J. A. Sloane et al., The On-Line Encyclopedia of Integer Sequences, \href{https://oeis.org/A210581}{A210581}.
+\end{thebibliography}
+\end{document}
