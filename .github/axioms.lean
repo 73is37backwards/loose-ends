@@ -63,6 +63,12 @@ import problems.zelinsky_anti_tau.lean.main
 
 import problems.zelinsky_square_gaps.lean.main
 
+import problems.zelinsky_primitive_density.lean.main
+import problems.hosoya_star_gcd.lean.main
+import problems.nathanson_incomplete_coefficients.lean.main
+import problems.kimberling_moses_complementary.lean.main
+import problems.rainbow_ap_supersaturation.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.K3.erdos_727_k_3
@@ -333,3 +339,29 @@ import problems.zelinsky_square_gaps.lean.main
 
 #print axioms SullivanMax.divisor_approximation
 #print axioms SullivanMax.sharp_extrema
+
+#print axioms ZelinskyPrimitive.conjecture36_literal
+#print axioms ZelinskyPrimitive.conjecture36_tendsto
+#print axioms Hosoya.sequence_triangles
+#print axioms Hosoya.sequence_equal_iff_prime_exclusions
+#print axioms Hosoya.sequence_endpoint_criterion_primitive
+#print axioms Hosoya.endpoint_single_modulus_iff_prime_power
+#print axioms HosoyaLiteral.no_positive_modulus
+#print axioms HosoyaFinite.no_natural_modulus_length_four
+#print axioms HosoyaFinite.no_natural_endpoint_modulus_length_seven
+#print axioms NathansonIncomplete.main
+#print axioms NathansonIncomplete.existence
+#print axioms NathansonIncomplete.incomplete
+#print axioms NathansonFamily.main_family
+#print axioms NathansonFamily.existence_family
+#print axioms NathansonFamily.missing_family
+#print axioms NathansonFamily.U_formula
+#print axioms KimberlingMoses.general_unique
+#print axioms KimberlingMoses.exists_unique_general
+#print axioms KMComplement.equation
+#print axioms KMComplement.original_A_recurrence
+#print axioms KMComplement.original_A_residues
+#print axioms KMComplement.original_B_recurrence
+#print axioms KMComplement.printed_A_modulus_counterexample
+#print axioms KMComplement.printed_B_recurrence_counterexample
+#print axioms RainbowAmplification.conjecture_2003

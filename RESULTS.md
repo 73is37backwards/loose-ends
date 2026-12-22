@@ -38,6 +38,10 @@ Statements proved here, including exact values and classifications.
 | [Zelinsky, Conjecture 56 (2002)](problems/zelinsky_anti_tau) | Anti-tau numbers outnumber tau numbers up to every $n>3$ | Lean | [Paper](problems/zelinsky_anti_tau/paper.pdf) · [Lean](problems/zelinsky_anti_tau/lean) |
 | [Zelinsky, Conjecture 30 (2002)](problems/zelinsky_square_gaps) | Every sufficiently large gap between consecutive squares contains a refactorable integer | Lean | [Paper](problems/zelinsky_square_gaps/paper.pdf) · [Lean](problems/zelinsky_square_gaps/lean) |
 
+| [Zelinsky, Conjecture 36 (2002)](problems/zelinsky_primitive_density) | The proportion of primitive tau numbers among all tau numbers tends to zero | Lean | [Paper](problems/zelinsky_primitive_density/paper.pdf) · [Lean](problems/zelinsky_primitive_density/lean) |
+| [Kimberling–Moses, Conjecture 6 (2021)](problems/kimberling_moses_complementary) | Exact complementary sequences for index multipliers with a common divisor at least two; corrected periods and recurrence | Lean | [Paper](problems/kimberling_moses_complementary/paper.pdf) · [Lean](problems/kimberling_moses_complementary/lean) |
+| [Jungić et al.: rainbow arithmetic progressions (2003)](problems/rainbow_ap_supersaturation) | At least $n$ rainbow three-term progressions for large balanced three-colorings; paper also gives a superlinear bound | Lean amplification; published AF04 existence theorem | [Paper](problems/rainbow_ap_supersaturation/paper.pdf) · [Lean](problems/rainbow_ap_supersaturation/lean) |
+
 ## Refutations
 
 Conjectures disproved here. The verification column distinguishes Lean from written proofs with computer checks.
@@ -53,6 +57,9 @@ Conjectures disproved here. The verification column distinguishes Lean from writ
 | [Three conjectures on independent divisibility pairs](problems/sullivan_watling_divisibility) | Three conjectures refuted; exact mean limit and limiting extrema | Lean | [Paper](problems/sullivan_watling_divisibility/paper.pdf) · [Lean](problems/sullivan_watling_divisibility/lean) |
 | [Trailing zeros of factorials: square-free counterexample](problems/oller_grau_trailing_zeros) | Exact counterexample to the square-free deficit-length bound | Lean | [Paper](problems/oller_grau_trailing_zeros/paper.pdf) · [Lean](problems/oller_grau_trailing_zeros/lean) |
 
+
+| [Flórez–Higuita–Junes, Conjecture 13 (2014)](problems/hosoya_star_gcd) | No proposed single modulus works; exact triangle GCD formulas answer Open Questions 1–2 and classify the endpoint-only variant | Lean | [Paper](problems/hosoya_star_gcd/paper.pdf) · [Lean](problems/hosoya_star_gcd/lean) |
+| [Nathanson: incomplete coefficient sequences (2007)](problems/nathanson_incomplete_coefficients) | An infinite family with incomplete coefficients, exact minimum $U(k-1)+1$ for $k\ge3$, attained only by arithmetic progressions | Lean | [Base paper](problems/nathanson_incomplete_coefficients/paper.pdf) · [Family](problems/nathanson_incomplete_coefficients/family.pdf) · [Lean](problems/nathanson_incomplete_coefficients/lean) |
 
 ## Partial results and specific cases
 

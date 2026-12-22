@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\begin{center}
+\large\bfseries An infinite family of incomplete coefficient sequences\\with arithmetic-progression minimisers
+\end{center}
+For finite integer sets $X,Y$, write $X+Y=\{x+y:x\in X,y\in Y\}$ and $d\cdot X=\{dx:x\in X\}$. Starting with
+\[
+G_0(A)=A+2\cdot A+5\cdot A,\qquad G_{r+1}(A)=A+2\cdot G_r(A),
+\]
+we consider the infinite family of coefficient sequences $(1,2,4,\ldots,2^{r+1},5\cdot 2^r)$, of total weight $U_r=9\cdot2^r-1$. None is complete, in the sense of Nathanson \cite{N}: their smaller coefficients sum to $4\cdot2^r-1$ and their largest coefficient is $5\cdot2^r$, so the subset sum $4\cdot2^r$ is missing.
+
+\paragraph{Theorem.}
+For every $r\ge0$ and every finite set $A\subseteq\mathbb Z$ of cardinality $k\ge3$,
+\[
+ |G_r(A)|\ge (9\cdot2^r-1)(k-1)+1,
+\]
+with equality if and only if $A$ is an arithmetic progression.
+
+\paragraph{Proof.}
+For $r=0$ the theorem is the companion result for $A+2\cdot A+5\cdot A$, which gives an exact constant beyond the general bounds of Bukh \cite[Theorem 2]{B} and Shakan \cite[Theorem 1.1]{S}. In that case $G_0([0,n])=[0,8n]$ for $n\ge2$. Here and below intervals consist of integers.
+
+Each $G_r$ is affine-equivariant: $G_r(d\cdot A+t)=d\cdot G_r(A)+U_rt$ for nonzero $d$, as follows from the recursion. Consequently we can translate $A$ to contain zero and repeatedly divide all elements by two while they are all even. This terminates because $A$ contains a nonzero element. Cardinalities and the arithmetic-progression property are unchanged, and the resulting $A$ meets both parity classes.
+
+Write $A_0=\{a\in A:a\equiv0\pmod2\}$, $A_1=\{a\in A:a\equiv1\pmod2\}$. The sets $A_0+2\cdot G_r(A)$ and $A_1+2\cdot G_r(A)$ are disjoint by parity. For nonempty integer sets $X,Y$, the elementary inequality $|X+Y|\ge |X|+|Y|-1$ follows by taking the translates $X+\min Y$ and $\max X+Y$, whose containing intervals meet only at one endpoint. Applying it to both parity classes gives
+\[
+\begin{aligned}
+|G_{r+1}(A)|&\ge |A_0|+|G_r(A)|-1+|A_1|+|G_r(A)|-1\\
+&=k+2|G_r(A)|-2\\
+&\ge (2U_r+1)(k-1)+1=U_{r+1}(k-1)+1.
+\end{aligned}
+\]
+Equality forces equality in the inductive bound, so $A$ is an arithmetic progression.
+
+Conversely, normalise an arithmetic progression to $[0,n]$ with $n=k-1\ge2$. If $G_r([0,n])=[0,U_rn]$, then $[0,n]+2\cdot[0,U_rn]$ is the entire interval $[0,(2U_r+1)n]$, because the intervals of length $n+1$ starting at consecutive even integers overlap. Together with the base case this proves exact equality for every progression and completes the induction. \hfill$\square$
+
+For $k=1,2$ all sets of that size are arithmetic progressions, so every member of this infinite family has only progression minimisers for every positive $k$. The stated exact cardinality formula concerns $k\ge3$; it need not hold for $k=2$. This gives an infinite class of counterexamples to the proposed necessity of coefficient completeness in Nathanson's Section 6, Problem (1), and to the fixed-$k$ implication in Problem (2). The broader classification in Problem (1) is not settled here. All recursion steps, normalization, bounds and equality implications are formally verified in Lean, including the missing subset sum.
+
+\begin{thebibliography}{1}
+\bibitem{N} M.~B.~Nathanson, \emph{Inverse problems for linear forms over finite sets of integers}, J. Ramanujan Math. Soc. \textbf{23} (2008), 151--165; \href{https://arxiv.org/abs/0708.2304v2}{arXiv:0708.2304v2} (2007).
+\bibitem{B} B.~Bukh, \emph{Sums of dilates}, Combin. Probab. Comput. \textbf{17} (2008), 627--639; \href{https://arxiv.org/abs/0711.1610v3}{arXiv:0711.1610v3}.
+\bibitem{S} G.~Shakan, \emph{Sum of many dilates}, Combin. Probab. Comput. \textbf{25} (2016), 460--469; \href{https://arxiv.org/abs/1402.4721v7}{arXiv:1402.4721v7}.
+\end{thebibliography}
+\end{document}

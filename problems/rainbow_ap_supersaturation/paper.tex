@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\av}{\mathcal A}
+\newcommand{\N}{\mathbb N}
+\title{A linear lower bound for rainbow three-term arithmetic progressions in balanced colourings}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f_3(n)$ denote the minimum number of rainbow three-term arithmetic progressions in a colouring of $\{1,\ldots,3n\}$ in which each of three colours occurs exactly $n$ times. We prove that $f_3(n)\ge n$ for every $n\ge2^{400}$. This establishes Conjecture~5.6 of Jungi\'c, Licht, Mahdian, Ne\v set\v ril and Radoi\v ci\'c (2003). The proof uses an elementary averaging argument to find many well-balanced residue classes, then applies the finite rainbow progression theorem of Axenovich and Fon-Der-Flaass.
+\end{abstract}
+
+\begin{theorem}
+For every integer $n\ge 2^{400}$, every balanced three-colouring of $\{1,\ldots,3n\}$ contains at least $n$ distinct rainbow three-term arithmetic progressions.
+\end{theorem}
+A progression is counted once, with its common difference positive. The original conjecture \cite[Conjecture~5.6]{JLMNR} asked for the weaker asymptotic statement $f_3(n)=\Omega(n)$; it was repeated in \cite[Conjecture~4]{JNR}.
+
+We shall use the following established theorem of Axenovich and Fon-Der-Flaass \cite[Theorem~3]{AF}: in a three-colouring of an integer interval of length $m$, if each colour occurs strictly more than $(m+4)/6$ times, there is a rainbow three-term arithmetic progression. The strict inequality follows directly from their stated upper bound on the smallest colour class of a rainbow-free colouring.
+
+\section{A smoothed residue count}
+
+For a finite set $A$ of integers and a positive integer $p$, put
+\[
+ c_p(r)=|\{x\in A:x\equiv r\pmod p\}|,\qquad
+ g_p(x)=p\,c_p(x\bmod p)-|A|,\qquad
+ V_p=\frac1p\sum_{r=0}^{p-1}g_p(r)^2.
+\]
+The quantity $V_p$ measures the imbalance among the $p$ residue classes. In particular it vanishes when they have exactly the same number of elements of $A$.
+
+\begin{lemma}
+Let $P$ be a finite set of primes at most $Q$, let $k,L,M$ be positive integers, and let $A\subseteq[kL,M-1]$ with $|A|\le n$. If
+\[
+ |P|^2\left(\frac{Q^2}{L}\right)^k 2(Qn)^2\le1,
+\]
+then
+\[
+ \sum_{p\in P} V_p\le 1+2|A|M.
+\]
+\end{lemma}
+
+\begin{proof}
+For a function $F$ of nonnegative integers define
+\[
+ (\av F)(x)=\frac1L\sum_{i=0}^{L-1}F(x+i)
+\]
+and let $\av^k$ denote its $k$-fold application. If $F$ has period $m$, has mean zero over one period, and $|F(x)|\le C$ everywhere, then
+\[
+ |\av F(x)|\le\frac mL C.
+\]
+Indeed, split the $L$ summands into complete blocks of $m$ (their sum is zero) and fewer than $m$ leftover terms. The function $\av F$ has the same period and mean zero. Induction therefore gives
+\[
+ |\av^k F(x)|\le\left(\frac mL\right)^k C. \tag{1}
+\]
+Also, for nonnegative $F$,
+\[
+ \sum_{x=kL}^{M-1} F(x)\le\sum_{x=0}^{M-1}(\av^k F)(x). \tag{2}
+\]
+To see this, expand the right-hand side as the average, over all $i_1,\ldots,i_k\in\{0,\ldots,L-1\}$, of
+$\sum_{x=0}^{M-1}F(x+i_1+\cdots+i_k)$. Every inner interval contains $[kL,M-1]$.
+
+Write $H=\sum_{p\in P}g_p$ and $V=\sum_{p\in P}V_p$. Each $g_p$ has mean zero over a period, and
+\[
+ \sum_{x\in A}g_p(x)=\sum_{r=0}^{p-1}c_p(r)g_p(r)
+ =\frac1p\sum_{r=0}^{p-1}(g_p(r)+|A|)g_p(r)=V_p.
+\]
+Consequently $\sum_{x\in A}H(x)=V$.
+
+For $p\ne q$, the mean of $g_p g_q$ over a period $pq$ is zero, by the Chinese remainder theorem: every pair of residues occurs once. For $p=q$, the function $g_p^2-V_p$ has mean zero over a period $p$. In both cases the period is at most $Q^2$ and the centred function has absolute value at most $2(Qn)^2$, since $|g_p(x)|\le Qn$ and $0\le V_p\le(Qn)^2$.
+Applying (1) to every term in the expansion of $H^2$ and using the hypothesis yields
+\[
+ (\av^k H^2)(x)\le V+1.
+\]
+Cauchy--Schwarz and (2) now give
+\[
+ V^2=\left(\sum_{x\in A}H(x)\right)^2
+ \le |A|\sum_{x\in A}H(x)^2
+ \le |A|M(V+1).
+\]
+If $V\le1$, the conclusion is immediate. Otherwise $V+1\le2V$, so cancellation of the positive factor $V$ proves $V\le2|A|M$.
+\end{proof}
+
+\section{From balanced residues to distinct rainbow progressions}
+
+Translate the original coloured interval to $[kL,M-1]$ with $M=kL+3n$; this preserves every arithmetic progression. Apply the lemma to each colour class $A_i$, $i\in\{1,2,3\}$, each of size $n$.
+
+Call a residue class modulo $p$ \emph{good} if each colour occurs there at least $3n/(4p)$ times. If the class is bad for colour $i$, then
+\[
+ g_{p,i}(r)<-n/4,
+\]
+so that it contributes more than $n^2/(16p)$ to $V_{p,i}$. Summing over primes and the three colours bounds the number of bad residue classes (counting a residue class at most once in the actual union) by
+\[
+ \frac{16Q}{n^2}\sum_{i=1}^{3}\sum_{p\in P} V_{p,i}
+ \le \frac{48Q(1+2nM)}{n^2}. \tag{3}
+\]
+
+The integers in a residue class in the interval form a progression of difference $p$ and of length $m\le 3n/p+1$. If $10p<3n$, then
+\[
+ \frac{3n}{4p}>\frac{3n/p+5}{6}\ge\frac{m+4}{6}.
+\]
+Thus every good residue class contains a rainbow progression by \cite[Theorem~3]{AF}, applied to the indices of its consecutive elements.
+
+If the product of any two distinct primes in $P$ is greater than $3n$, these progressions are distinct: a progression lies in only one residue class for a fixed prime; and if it arose from two different primes its positive common difference would be divisible by their product, but is smaller than $3n$.
+
+We have proved the following explicit inequality, whenever the assumptions of the lemma and the preceding two conditions on primes hold:
+\[
+ \#\{\text{rainbow progressions}\}
+ \ge \sum_{p\in P}p-\frac{48Q(1+2nM)}{n^2}. \tag{4}
+\]
+
+\section{Choosing the parameters}
+
+For $n\ge2^{400}$, choose $j\ge20$ with
+$2^{20j}\le n<2^{20(j+1)}$ and put $B=2^j$. Then $B^{20}\le n\le B^{21}$, because $B\ge2^{20}$. Set
+\[
+ Q=B^{12},\quad R=B^{11},\quad L=B^{28},\quad k=24,\quad M=kL+3n,
+ \qquad P=\{p\text{ prime}:R\le p\le Q\}.
+\]
+Since $|P|\le Q$, the lemma's error condition holds:
+\[
+ |P|^2(Q^2/L)^{24}2(Qn)^2
+ \le B^{24}B^{-96}2B^{66}=2B^{-6}\le1.
+\]
+Also $10Q<3n$, $R^2>3n$, and $M\le25B^{28}$.
+
+To bound the prime count, write $Q=2m$. The central binomial coefficient $\binom{2m}{m}$ is at least $4^m/(2m+1)$, hence at least $2^m$ for $m\ge3$. For every prime $p\le Q$, the exponent of $p$ in that coefficient is at most $\lfloor\log_p Q\rfloor$ (each term in the factorial-valuation difference is at most one). Thus
+\[
+ 2^{Q/2}\le\binom{Q}{Q/2}\le Q^{\pi(Q)},
+ \qquad \pi(Q)\ge\frac{Q}{24j}.
+\]
+For $j\ge20$, $B=2^j\ge96j$ by induction; hence $\pi(Q)\ge4R$. At most $R$ primes are below $R$, so $|P|\ge3R$ and $\sum_{p\in P}p\ge3R^2=3B^{22}$.
+
+Using $1+2nM\le51nB^{28}$ and $n\ge B^{20}$, the error term in (4) is at most
+\[
+ \frac{48B^{12}\,51 nB^{28}}{n^2}\le2448 B^{20}.
+\]
+The lower bound (4) is therefore at least $3B^{22}-2448B^{20}\ge 2B^{22}\ge n$. This completes the proof.
+
+In fact the estimate is superlinear. Since $n<2^{20}B^{20}$, it also gives
+\[
+ f_3(n)\ge 2B^{22}>2^{-21}n^{11/10}.
+\]
+
+\paragraph{Verification.}
+The new smoothing, Chinese remainder identity, discrepancy inequality, distinct-progression extraction, bad-class bound and final numerical estimates have been formalised in Lean 4. The Lean theorem takes the independently established finite rainbow existence theorem \cite{AF} as an explicit hypothesis; the proof of that 2004 theorem itself is not included in the formalisation. The Lean derivation uses only standard axioms. The formal prime estimate uses the Chebyshev inequalities already available in Mathlib.
+
+\begin{thebibliography}{3}
+\bibitem{JLMNR} V. Jungi\'c, J. Licht, M. Mahdian, J. Ne\v set\v ril and R. Radoi\v ci\'c, Rainbow arithmetic progressions and anti-Ramsey results, \emph{Combinatorics, Probability and Computing} \textbf{12} (2003), 599--620. \url{https://doi.org/10.1017/S096354830300587X}.
+\bibitem{JNR} V. Jungi\'c, J. Ne\v set\v ril and R. Radoi\v ci\'c, Rainbow Ramsey theory, \emph{Integers} \textbf{5}(2) (2005), Article A09. \url{https://math.colgate.edu/~integers/a9int2003/a9int2003.pdf}.
+\bibitem{AF} M. Axenovich and D. Fon-Der-Flaass, On rainbow arithmetic progressions, \emph{Electronic Journal of Combinatorics} \textbf{11}(1) (2004), Research Paper 1. \url{https://doi.org/10.37236/1754}.
+\end{thebibliography}
+\end{document}
