@@ -39,6 +39,6 @@ A reviewer who did not develop the argument reconstructed every proof from the m
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all five pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared. Relative and external links were checked. The final diff was inspected: apart from this directory it only adds one import and four lines to `.github/axioms.lean` and one row to `RESULTS.md`; there are no scratch files or build products.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Pending: continuous integration on the pull request.
+Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/74) before merging.
