@@ -1,0 +1,16 @@
+# Asymmetric Balog–Szemerédi problem
+
+**Source:** [Croot–Lev (2007), Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16), contributed by Terence Tao.  
+**Status:** Refuted.
+
+## Statement and result
+
+For finite integer sets $A,B$ with $|A|=m\ge n=|B|>0$, and $G\subseteq A\times B$, the question asks whether a restricted sumset of size less than $Km$ on at least $\delta mn$ pairs forces subsets of fixed positive relative sizes whose ordinary sumset has size at most $Cm$.
+
+The answer is negative for every $0<\delta<1$ and $K>1$. The digit-box construction makes the restricted sums a subset of $A$, but for arbitrary $c,C>0$ every $A'\subseteq A$, $B'\subseteq B$ with $|A'|\ge cm$, $|B'|\ge cn$ has $|A'+B'|>Cm$. The density-one case is immediate, so the restriction on $\delta$ is sharp.
+
+## Verification
+
+The full counterexample, including the integer encoding, graph density, exact second moment, and arbitrary real constants, is verified in Lean 4.36. The proof does not assume a structural theorem.
+
+[Paper](paper.pdf) · [Lean](lean/Main.lean) · [Verification](verification.md) · [Checker](scripts/check.py)

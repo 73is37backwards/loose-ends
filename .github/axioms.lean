@@ -75,6 +75,7 @@ import problems.bras_amoros_even_gap_growth.lean.Main
 import problems.lev_ap_covering.lean.Main
 import problems.nathanson_linear_forms_comparison.lean.Main
 import problems.croot_fourier_restriction.lean.Main
+import problems.tao_asymmetric_bsg.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -417,3 +418,5 @@ import problems.croot_fourier_restriction.lean.Main
 #print axioms NathansonComparison.nathanson_both_directions
 
 #print axioms CrootRestriction.counterexample
+
+#print axioms CrootBSG.croot_lev_4_9
