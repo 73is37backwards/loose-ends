@@ -4,7 +4,7 @@ Type: q-cycles C_1..C_m, two fixed points x, y, every invariant k-set = (union I
 chi(I) = [c(I + x) = alpha] (alpha, beta the two fixed colours; c(I+x) != c(I+y), both fixed).
 Complement: chi(I^c) = 1 - chi(I).  Theorem 6.1(3) per colour, T = J + x (|J| = j):
    sum_{I >= J} chi(I) = lambda_{qj+1} (mod q).
-Solved as a MILP (scipy/HiGHS).  usage: python3 union_colors.py q m k
+Solved as a MILP (scipy/HiGHS).  usage: python3 sym_union_colors.py q m k
 """
 import sys
 from itertools import combinations

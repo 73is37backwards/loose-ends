@@ -1,7 +1,9 @@
 """Replay eight literal saturation witnesses and reject four mutants.
 
 Checks examples independently of the alignment proof; it does not prove a minimum.
-Run with Python 3; no third-party packages are needed.
+Run with Python 3; no third-party packages are needed (about ten seconds).
+Expected output: eight numeric rows, the last one "5 2 27 250 202", and four "mutant ..." lines
+saying why each damaged host is rejected. Any other outcome raises an AssertionError.
 """
 from itertools import combinations
 from functools import lru_cache

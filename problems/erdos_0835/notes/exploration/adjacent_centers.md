@@ -1,6 +1,6 @@
 # Erdős #835 — Two adjacent predecessor balls: exact replacement and support tests on the common data
 
-Research note, 15 December 2026. A conditional theorem and small controls, not a resolution, no novelty claim. Companion plain JavaScript: ../scripts/check_adjacent_centers.js. Related: odd_tail_gluing.md, the single-center completion approach, the pointwise interpolation approach. The proof here does not require the global signed-extension or normalized-rank machinery.
+Research note, 15 December 2026. A conditional theorem and small controls, not a resolution, no novelty claim. Companion plain JavaScript: ../../scripts/check_adjacent_centers.js. Related: odd_tail_gluing.md, the single-center completion approach, the pointwise interpolation approach. The proof here does not require the global signed-extension or normalized-rank machinery.
 
 ## 1. Overlap and result
 
@@ -73,4 +73,4 @@ There are 6·5!=720 pointed choices per pole. For poles 0=x,1=y,2 any third, nor
 
 ## 6. Reproduction
 
-Run the companion source as ordinary JavaScript (e.g. node ../scripts/check_adjacent_centers.js). It verifies all control counts, and independently tests the odd-tail reconstruction and every resulting star including cross-stars on signed products of each noncrossing perfect matching, respectively 2,14,132 cases at k=2,4,6. The sizes (|C|,|R|) are (0,2),(8,26),(162,362). The identities in §§2–3 are proved generally, not inferred from these checks. No prime p>7 has been excluded by this work.
+Run the companion source as ordinary JavaScript (e.g. node ../../scripts/check_adjacent_centers.js). It verifies all control counts, and independently tests the odd-tail reconstruction and every resulting star including cross-stars on signed products of each noncrossing perfect matching, respectively 2,14,132 cases at k=2,4,6. The sizes (|C|,|R|) are (0,2),(8,26),(162,362). The identities in §§2–3 are proved generally, not inferred from these checks. No prime p>7 has been excluded by this work.

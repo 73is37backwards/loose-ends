@@ -87,8 +87,8 @@ For a vector \((i,j)\), put
  \|(i,j)\|_{\mathrm{hex}}=\max\{|i|,|j|,|i+j|\},
 \]
 where the subscript denotes the hexagonal norm.
-In an allowed basis every nonzero vector has coordinates
-\((p,q)\) with \(p\ge q\ge0\), \(p+q=\|(i,j)\|_{\mathrm{hex}}\).
+For every nonzero vector there is an allowed basis in which it
+has coordinates \((p,q)\) with \(p\ge q\ge0\), \(p+q=\|(i,j)\|_{\mathrm{hex}}\).
 For coordinates of the same sign this follows by negating
 or swapping. For \(i\ge0\ge j\), if \(i\ge-j\) use the
 basis \((e_1,e_1-e_2)\); otherwise use
@@ -363,9 +363,13 @@ Lean verifies the finite arithmetic in the namespace
 \texttt{every\_small\_hnf} for the normal forms,
 \texttt{every\_middle\_period} for the intermediate range,
 and \texttt{explicit\_residues} for the two degree lists.
-An independent checker reconstructs the selected vertices
-of every nondegenerate small graph and checks their induced
-degrees. The lattice model and the constructions for
+The script \texttt{check\_haar\_constructions.py} reads the
+stored certificates, reconstructs the selected vertices
+of every nondegenerate small graph, checks their number and
+induced degrees, and reproduces the table. The script
+\texttt{check\_haar\_quotients.py} instead searches for
+certificates from scratch; it may stop at a different valid
+period, so its counts by type differ. The lattice model and the constructions for
 arbitrary order are part of the written proof, not claims
 about the Lean formalization.
 
@@ -393,10 +397,23 @@ is a rotation involution \(c\). The elements \(r,c\)
 commute and generate a Klein four subgroup \(K\).
 If \(r'\in K\), generation forces the whole group to be
 \(K\); the Cayley graph is \(K_4\), where a triangle
-suffices. Otherwise the \(r,c\) edges give a spanning
-factor of squares, one on each left coset \(gK\).
-The \(r'\) edges go between these squares. The
-square-factor bound of Davis \cite{Davis} applies.
+suffices. Otherwise note that \(c\) is central, since it is an
+involution in \(A\). Let \(D=\langle r,r'\rangle\). The
+\(r,r'\) edges form one cycle on each left coset of \(D\), and
+the \(c\) edges (rungs) join \(g\) to \(gc\). If \(c\notin D\),
+the graph is a prism over a cycle of length \(|D|\), with
+\(N=|D|\) rungs. If \(c\in D\), the graph is one cycle of
+length \(|D|\) with its antipodal chords, a M\"obius ladder with
+\(N=|D|/2\) rungs, and \(N\) is even because the nontrivial
+central rotation \(c\) of \(D\) is a half turn. In both cases
+\(N\) is even, the graph has \(2N\) vertices, and \(N\ge4\):
+in the prism \(D\ne\{1,r\}\), while \(N=2\) in the ladder gives
+\(r'\in K\). Number the rungs cyclically. For
+\(0\le i<\lfloor N/3\rfloor\), rungs \(3i\) and \(3i+1\) span a
+chordless square, and distinct squares are separated by an
+unused rung. They cover \(4\lfloor N/3\rfloor\ge N\) vertices
+for every even \(N\ge4\). (This case also follows from Davis's
+square-factor bound \cite{Davis}.)
 \end{proof}
 
 For the part of this corollary whose graphs have a

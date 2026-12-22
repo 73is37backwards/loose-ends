@@ -90,6 +90,13 @@ $p^2-p+2\le N(p,2)\le C_\delta p^{2+\delta}$ for every odd prime $p$. Hence
 $N(p,2)=p^{2+o(1)}$.
 \end{corollary}
 
+\emph{Later results.} A shorter Gram-matrix argument, in the note
+\texttt{gram\_carry\_rank.md} in the same folder of the repository, supersedes
+the bounds of this paper: it gives $N(k,c\sqrt k)=O_c(k^2)$ for fixed
+$0<c<1$, and $N(p,2)\le2p^2+2p-4$ for odd primes $p$. A negative answer to the
+question whether $N(k,ck)\le C^k$ was reported in December 2026 in the Davis
+collection \cite{Davis176}. The argument below is independent of both.
+
 The proofs use only progressions of difference $d\le 2k-1$. The threshold
 with this restriction is at least $N(k,\ell)$, so an upper bound for the
 restricted threshold also bounds $N(k,\ell)$. The case
@@ -126,9 +133,12 @@ Finally $K(\theta)=\sum_{d=1}^DP_0(d\theta)$ and
 $h(x)=\dist x^{-2}$ if $\dist x\ge 1/(2k)$, $h(x)=0$ otherwise.
 
 \begin{lemma}\label{lem:parseval}
-$\sum_{a\in\Z}|A_jg(a,d)|^2=\int_0^1|\hat g(\theta)|^2P_j(d\theta)\,d\theta$.
-Consequently
-$\Phi_j(g)=\int_0^1|\hat g(\theta)|^2\sum_{d\le D}d^{2j}P_j(d\theta)\,d\theta$.
+We have
+\[
+\sum_{a\in\Z}|A_jg(a,d)|^2=\int_0^1|\hat g(\theta)|^2P_j(d\theta)\,d\theta,
+\qquad
+\Phi_j(g)=\int_0^1|\hat g(\theta)|^2\sum_{d\le D}d^{2j}P_j(d\theta)\,d\theta .
+\]
 \end{lemma}
 
 \begin{proof}
@@ -255,7 +265,7 @@ $\sup|\Delta^iF|\le2^i\sup|F|$, we get
 $|\psi^{(i+1)}|\le2^i\eta^{-i-1}$.
 \end{proof}
 
-For an integer $L\ge0$ let $\omega=\omega_{r,H,L}$ be
+For integers $H\ge1$ and $L\ge0$ let $\omega=\omega_{r,H,L}$ be
 $\omega(x)=\psi(x)$ for $x\le H+L$ and $\omega(x)=\psi(2H+L-x)$ for
 $x\ge H$. The two formulas agree on $[H,H+L]$, where $\omega=1$. So $\omega$ is
 supported on $[0,2H+L]$, it is $C^{r-1}$ with the derivative bounds of
@@ -443,8 +453,8 @@ $k<20$, $N(k,2)\le N(k,k)=W(k)$ is finite. The lower bound is
 No argument can give $o(k^2)$ in general, since $N(p,2)\ge p^2-p+2$ by
 \eqref{eq:lower}. Lemma~\ref{lem:K} needs
 differences up to about $2k$, and a cut-off must vary slowly on progressions
-of length about $k\cdot 2k$. Reaching $O(k^2)$ would need $r$ to grow with
-$k$ while keeping the constants $b_r$ and $c_r$ under control.
+of length about $k\cdot 2k$. Reaching $O(k^2)$ by this method would need $r$
+to grow with $k$ while keeping the constants $b_r$ and $c_r$ under control.
 \end{remark}
 
 \begin{remark}
@@ -456,8 +466,9 @@ $\kappa N\approx0.4k^2N$.
 
 \begin{remark}
 The numerical constants are far from optimal. Numerically, the constant $A$
-in Lemma~\ref{lem:h} can be replaced by $13$, and the sharp constant in
-Corollary~\ref{cor:rho} for $j=1$ is about $0.37k^4$
+in Lemma~\ref{lem:h} can be replaced by $13.2$, and the best factor in
+Corollary~\ref{cor:rho} for $j=1$ is about $0.36k^4$ at $k=31$ and $0.39k^4$
+at $k=400$
 (\texttt{scripts/fourier\_lemmas.py}).
 \end{remark}
 
@@ -468,6 +479,9 @@ checked numerically by the scripts in the repository. The proofs above have
 been read line by line, but have not been formalised.
 
 \begin{thebibliography}{9}
+\bibitem{Davis176} Davis collection, \emph{Erd\H{o}s 176: proportional
+thresholds} (written proof, December 2026),
+\url{https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/}.
 \bibitem{EP176} T.~F.~Bloom, Erd\H{o}s Problem \#176,
 \url{https://www.erdosproblems.com/176}, and its forum thread (comments by
 Z.~Hunter, A.~Adenwalla, N.~Sothanaphan, K.~Kitamura and others, 2025--2026),

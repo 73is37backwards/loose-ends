@@ -7,7 +7,7 @@ profile x (x_r points in part r, sum x = t+1) let n[i,x] >= 0 be an integer.  Ne
   (c) optionally (top level v = 2t+2 only): n[i,x] = n[i, mu - x]     (complement closure, t+1 even)
 Infeasibility for some mu proves that the large set does not exist.
 Controls: LSTS(7), LS(3,4,8), LSQS(10), LS(5,6,12) do not exist; LSTS(9), LSTS(13) exist.
-Usage: python3 t3_quotient_ip.py [maxparts] [timelimit]
+Usage: python3 lit_t3_quotient_ip.py [maxparts] [timelimit]
 """
 import sys
 import time

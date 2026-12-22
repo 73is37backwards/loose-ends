@@ -3,6 +3,8 @@
 // including stars/matching, rejects deletion mutants, validates two small
 // cyclic exceptional cores, and checks all <3-arc hosts on six vertices for
 // the two-edge matching. Both directions of each missing edge are tested.
+// Usage: node check_examples.js. Expected output: one JSON line with seven cost records, where
+// n=2E, ending in "matchingN6UnderThreeChecked":451. A failed check throws.
 // NOT an exhaustive lower-bound check for general weights or a replacement for Lean.
 function assert(h,msg) { if(!h)throw Error(msg); }
 function* subsets(xs,k,at=0,buf=[]){
@@ -62,4 +64,4 @@ for(let e=0;e<3;e++)for(const E of subsets(pairs,e))for(let mask=0;mask<1<<e;mas
  assert(!sat(A,[1,1]),"matching lower witness violated");
  c++;
 }
-console.log({costs,cycleWeights:[2,3],matchingN6UnderThreeChecked:c});
+console.log(JSON.stringify({costs,cycleWeights:[2,3],matchingN6UnderThreeChecked:c}));

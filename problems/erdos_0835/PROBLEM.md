@@ -48,7 +48,7 @@ tectonic -C problems/erdos_0835/stability.tex
 - A direct contraction estimate for arbitrary down maps loses a factor of the rank. An earlier recursive lift had 33 failures of a proposed factor-four squared norm saving in 60 small trials without a size restriction. A rotation bound for that approach deteriorated with the difference between ambient size and twice the rank. The final construction uses cube marginals instead. Counting the two successor levels separately loses a binomial factor at each iteration. Keeping the same test set throughout avoids that loss. Earlier search timeouts and local feasibility tests give no exclusions.
 - The lab OEIS searches found the familiar pronic numbers A002378 for the leave threshold. Searches for the sampled transversal caps and for the earlier two-step recurrence gave no exact match. These checks do not establish priority. See [the literature notes](notes/prior_work.md#additional-search-for-repair-and-distance).
 
-The full build completed with 8,013 jobs. All 113 central axiom checks gave only propext, Classical.choice and Quot.sound. The lab Lean audit approved all five new files. The pre-existing Palomar challenge templates have placeholders outside these modules. Both PDFs were compiled with Tectonic from the local cache and inspected as page images.
+The full build completed with 8,013 jobs. Every declaration listed in `.github/axioms.lean` at the time of that build gave only propext, Classical.choice and Quot.sound. The lab Lean audit approved all five new files. The pre-existing Palomar challenge templates have placeholders outside these modules. Both PDFs were compiled with Tectonic from the local cache and inspected as page images.
 
 ## What changed from 1202451
 
@@ -99,6 +99,6 @@ lake env lean .github/axioms.lean
 tectonic -C problems/erdos_0835/symmetries.tex
 ```
 
-Lean 4.36.0, Mathlib as pinned. The build finished and 98 of 98 central checks on the combined branch printed only propext, Classical.choice and Quot.sound. The lab's lean_audit.py approved prime_order, pair_count, transversal, minimal and orbit_descent. The first two rely on the central axioms file. The pre-existing Palomar challenge templates have placeholders outside these proofs. The PDF was built with Tectonic from the local cache and reviewed as page images. The draft pull request includes the paper.
+Lean 4.36.0, Mathlib as pinned. The build finished and every declaration listed in `.github/axioms.lean` on the combined branch printed only propext, Classical.choice and Quot.sound. The lab's lean_audit.py approved prime_order, pair_count, transversal, minimal and orbit_descent. The first two rely on the central axioms file. The pre-existing Palomar challenge templates have placeholders outside these proofs. The PDF was built with Tectonic from the local cache and reviewed as page images. The draft pull request includes the paper.
 
-**[LISTO PARA FORMALIZAR]** The remaining group-theoretic parts are written out in Sections 3–6. The hardest external dependencies are Feit–Thompson and Gorenstein–Walter. The status applies to the partial results only.
+**[READY TO FORMALIZE]** The remaining group-theoretic parts are written out in Sections 3–6. The hardest external dependencies are Feit–Thompson and Gorenstein–Walter. The status applies to the partial results only.

@@ -1,7 +1,7 @@
-// Reads graph6 lines on stdin (n <= 64) and computes exactly mu* (minimum maximal matching) and
+// Reads graph6 lines on stdin (n <= 62) and computes exactly mu* (minimum maximal matching) and
 // whether i (independent domination number) exceeds it. Prints graphs with i > mu*.
 // Usage: nauty-geng -cq -d4 -D4 14 | ./regular_check
-// For each graph6 on stdin (n<=64): compute ge = min maximal matching, i = min independent dominating set.
+// For each graph6 on stdin (n<=62): compute ge = min maximal matching, i = min independent dominating set.
 // Report max of i-ge, and print graphs with i>ge (or i>=ge if EQ env set).
 #include <stdio.h>
 #include <stdlib.h>

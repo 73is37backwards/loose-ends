@@ -1,7 +1,7 @@
 """T4: which seed makes the Agrell-Vardy-Zeger table exclude k = 10 and k = 12 (Jorgensen, Example 4.6).
 
 A(n,4,w) <= floor(n/w * A(n-1,4,w-1)) iterated from A(m,4,5) up to A(2k,4,k), compared with C_k.
-Usage: python3 t4_johnson_chain.py
+Usage: python3 lit_t4_johnson_chain.py
 """
 from math import comb
 

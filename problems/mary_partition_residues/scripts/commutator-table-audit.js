@@ -1,3 +1,6 @@
+// Recompute the commutator table of paper.tex (columns C, C', C^2, K_0) and compare it.
+// Usage: node commutator-table-audit.js           prints the eight rows and "Exact match all eight rows."
+//        node commutator-table-audit.js --wrong   changes one entry of the stored table; must throw.
 const text=x=>console.log(JSON.stringify(x));
 
 function mod(x,M){return ((x%M)+M)%M}
@@ -10,5 +13,19 @@ let table=[];for(let m of [2,10])for(let u of [3,7,11,15]){
  let M=j=>[[j%16,m],[j*(j-1)/2%8,(m*(m+1)/2+4+m*(j-1))%8]],T=M(1),Tu=M(u),Td=M(mod(m-u,16));
  let C=[T,Tu,invmixed(T),invmixed(Tu)].reduce(mixedmul),D=[T,Td,invmixed(T),invmixed(Td)].reduce(mixedmul);
  table.push([m,u,flat(C),flat(D),flat(mixedmul(C,C)),flat(mixedmul(D,invmixed(C)))]);
-}text(table);
+}
+// The table as printed in paper.tex.
+const paper=[
+ [2, 3, "15,4,0,7", "11,12,4,3", "1,8,0,1", "5,8,4,5"],
+ [2, 7, "3,12,4,3", "7,4,0,7", "9,8,0,1", "13,8,4,5"],
+ [2, 11, "7,4,0,7", "3,12,4,3", "1,8,0,1", "5,8,4,5"],
+ [2, 15, "11,12,4,3", "15,4,0,7", "9,8,0,1", "13,8,4,5"],
+ [10, 3, "7,4,4,7", "11,12,0,3", "1,8,0,1", "13,8,4,5"],
+ [10, 7, "11,12,0,3", "7,4,4,7", "9,8,0,1", "5,8,4,5"],
+ [10, 11, "15,4,4,7", "3,12,0,3", "1,8,0,1", "13,8,4,5"],
+ [10, 15, "3,12,0,3", "15,4,4,7", "9,8,0,1", "5,8,4,5"]];
+if(typeof process!=="undefined"&&process.argv.includes("--wrong"))paper[0][2]="15,4,0,3";
+text(table);
+table.forEach((row,i)=>{if(JSON.stringify(row)!==JSON.stringify(paper[i]))throw Error("row "+(i+1)+" differs from paper.tex")});
+console.log("Exact match all eight rows.");
 

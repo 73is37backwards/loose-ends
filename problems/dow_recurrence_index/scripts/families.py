@@ -2,7 +2,7 @@
 
 A DOW of size n is a perfect matching of the positions 1..2n. It splits uniquely into maximal
 chains of chords, each parallel (P), nested (N) or a single chord (1). Contracting each chain to
-one chord gives the skeleton sigma, a matching on r chords. By Lemmas 2-5 of the paper:
+one chord gives the skeleton sigma, a matching on r chords. By Sections 2 and 3 of the paper:
 
 * a DOW has index 2 iff it is not a single chain and removing some maximal chain leaves a single
   chain; then r <= 4;

@@ -1,7 +1,7 @@
 """Per-colour congruences for a fixed-point-free symmetry of order q with m = 2k/q cycles.
 Invariant k-sets = unions I of h = k/q cycles; their colours lie in the f fixed colours; c(I^c) = c(I).
 Theorem 6.1(3) per colour i, T = J (j cycles): #{I >= J : c(I) = i} = lambda_{qj} (mod q).
-usage: python3 union_colors_fpf.py q m k f
+usage: python3 sym_union_colors_fpf.py q m k f
 """
 import sys
 from itertools import combinations

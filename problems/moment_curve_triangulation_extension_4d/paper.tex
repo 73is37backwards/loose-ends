@@ -420,7 +420,10 @@ row rule, not the geometric theorems or word-RAM costs.
 For dimension four, Lean verifies greedy maximality
 (\lean{greedy_maximal}) and both threshold tests
 (\lean{threshold_test}). It also verifies the calendar's
-minimum invariants and their use in \lean{actual_calendar_test}. Geometry, word-RAM cost, range-minimum
+minimum invariants. The theorem \lean{actual_calendar_test} takes as a
+hypothesis that each calendar read returns the live minimum, and derives
+the combined test; Lean does not run the full algorithm and derive that
+hypothesis from it. Geometry, word-RAM cost, range-minimum
 implementation and sparse link reconstruction are justified
 by the written argument; they are not Lean claims.
 The existence theorem, geometric circuit test and

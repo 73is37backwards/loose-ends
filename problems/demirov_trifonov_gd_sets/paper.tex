@@ -195,9 +195,17 @@ construction applies.
 \end{proof}
 
 \section{Verification and scope}
-The residue classification and both conclusions of
-Corollary~\ref{cor:families} are formalised in the accompanying
-\textit{GDExt.lean} for Lean~4.36 with Mathlib. The kernel checks the
+\begin{sloppypar}
+The accompanying \textit{GDExt.lean} (Lean~4.36 with Mathlib) proves
+Theorem~\ref{thm:classification} as
+\texttt{maxGD\_iff\_maximal\_residues}. For a prime divisor $p$ of $k$ or
+of $k-1$, respectively, \texttt{V\_construction} and
+\texttt{W\_construction} prove that $S_H$ is a maximal GD set containing
+$V_k$ or $W_k$ whenever $H$ is an inclusion-maximal sum-free subgroup;
+\texttt{exists\_good\_max} shows that such an $H$ exists.
+The mere existence of a maximal GD extension follows from Zorn's lemma for
+every GD set; the content here is the explicit description of $S_H$. The
+algorithm that finds $H$ is part of the written proof. The kernel checks the
 theorems using only the standard axioms \textit{propext},
 \textit{Classical.choice}, and \textit{Quot.sound}.
 The separate \textit{check.py} script implements the finite construction
@@ -205,6 +213,7 @@ and independently checks computed examples for all primes less than
 $200$ by enumerating the cyclic subgroups of $\F_p^\times$.
 Neither the finite-field proof nor its infinite maximality conclusion
 depends on this finite computation.
+\end{sloppypar}
 
 The construction answers Problem~7 of \cite{DT} for the full
 arithmetic and geometric families. No maximal extension construction

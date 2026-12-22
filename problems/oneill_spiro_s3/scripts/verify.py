@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Independent geometric smoke test for the construction (not a proof)."""
+"""Independent geometric smoke test for the construction (not a proof).
+
+Usage:  python3 verify.py           expected output:
+            n=3..36: 57,222 selected pairs; 64,328 missing triangles
+        python3 verify.py --wrong   must fail with AssertionError: (5, (0, 1, 2))
+"""
 from itertools import combinations
 import argparse
 

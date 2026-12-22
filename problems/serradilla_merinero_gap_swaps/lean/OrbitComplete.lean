@@ -1,7 +1,7 @@
 module
 
-public import problems.serradilla_merino_gap_swaps.lean.OrbitBridge
-public import problems.serradilla_merino_gap_swaps.lean.OrbitFinish
+public import problems.serradilla_merinero_gap_swaps.lean.OrbitBridge
+public import problems.serradilla_merinero_gap_swaps.lean.OrbitFinish
 
 @[expose] public section
 namespace SwapOrbit

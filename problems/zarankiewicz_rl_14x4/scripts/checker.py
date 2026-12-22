@@ -1,4 +1,8 @@
-"""Checker: iterative deletion of grounded rectangles, independent of edge worklist."""
+"""Checker: iterative deletion of grounded rectangles, independent of edge worklist.
+
+Run as a program, it writes lower37.json to the current directory; replay.py runs it in a
+temporary directory and compares that file with data/lower37.json.
+"""
 from collections import defaultdict, Counter
 from itertools import combinations as choose, combinations_with_replacement
 from functools import lru_cache

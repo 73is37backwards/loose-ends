@@ -27,7 +27,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.24733864"
     relationship: "formalizes"
-    note: "The informal account of this formalization, written alongside it."
+    note: "The informal account of this formalization, written alongside it. The DOI is the archived release of the loose-ends repository, which contains the paper at problems/rivera_kth_roots/paper.pdf."
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Zeros of the signed count of solutions of x^k = 1 in symmetric groups"

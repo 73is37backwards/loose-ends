@@ -7,10 +7,12 @@ not assume that $X_8$ is Boolean or satisfies cyclic orbit constraints.
 
 **Result.** Layers $X_1,X_2$ are integral. There is a unique
 $v\in\mathbb F_7^{17}$ with $\sum_{x\in O}v_x=0$ such that
-[
+
+$$
   7X_3(R,H)\equiv\sum_{x\in R}v_x\pmod7
   \qquad \bigl(R\in\tbinom O3,\ H\in\tbinom F2\bigr).
-]
+$$
+
 In particular $X_3$ is integral precisely when 16 explicit congruences
 hold. All possible $v$ occur in the signed relaxation, even with orbit
 sums one. It is not known here whether a Boolean central code forces
@@ -70,14 +72,18 @@ $\mathbb F_7$.
 ## Reading the obstruction directly from the middle layer
 
 Fix any 9-set $A\subset F$. For each moving triple $R$, put
-[
+
+$$
  N(R)=\sum_{B\in\binom A8}\sum_{Q\in\binom O9:\ R\subset Q}X_9(Q,B).
-]
+$$
+
 Iterating the centered incidence relation from layer 9 to layer 3
 and using the layer-9 centering $1/17$ gives
-[
+
+$$
  N(R)-1575=7\sum_{H\in\binom A2}X_3(R,H).
-]
+$$
+
 For the constant, each of the nine fixed sets $B$ contributes
 $(\binom{14}{6}-\binom82)/17=175$. For the coefficient,
 each fixed pair in $A$ occurs in $\binom76=7$ choices of $B$.

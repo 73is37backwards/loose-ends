@@ -22,7 +22,7 @@ So the conjecture fails in **every positive degree divisible by 3**. Lean verifi
 
    For t ≥ 3 this gives Δ-regular graphs with Δ ≥ 9 where i > γₑ, although γ ≤ γₑ holds there by Gupta's theorem. The two conjectures therefore separate in every degree 9, 12, 15, …
 
-2. **A different cubic counterexample, with a short proof.** The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, every literal occurs exactly twice, and a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
+2. **A cubic counterexample with a short proof.** The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, every literal occurs exactly twice, and a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
    - this count is ≥ 7 when a is true;
    - it is ≥ 8 otherwise.
 
@@ -35,7 +35,7 @@ So the conjecture fails in **every positive degree divisible by 3**. Lean verifi
 - Δ = 4, 5, 7, 8, 10, … for the TxGraffiti inequality.
 - Δ = 4, 5, 6 for γ ≤ γₑ. The blow-ups say nothing about γ. For Δ = 6 the 100-vertex blow-up is within Gupta's verified range (γ ≤ γₑ up to 140 vertices).
 
-The blow-up argument does not reach Δ = 4 from these cubic formula graphs: a twin blow-up needs equal class sizes on the two literals of a variable, and then the degree equations have no positive solution for Δ = 4.
+The blow-up argument does not reach Δ = 4 from these cubic formula graphs: a twin blow-up needs equal class sizes on the two literals of a variable, and then the degree equations have no positive integer solution for Δ = 4.
 
 ## Lean
 
@@ -58,10 +58,10 @@ cc -O2 -o check scripts/check.c && ./check
 `check.c` builds the 50-vertex graph and computes μ* = 15, i = 16 and γ = 16 by exact branch and bound, in about two seconds. So this graph also refutes γ ≤ γₑ for Δ = 3, like the earlier one.
 
 ```bash
-cc -O2 -o search_gadget scripts/search_gadget.c -lm && ./search_gadget 7 200000 1
+cc -O2 -o search_gadget scripts/search_gadget.c -lm && ./search_gadget 7 200000 2
 ```
 
-`search_gadget.c` finds gadgets of this kind in seconds.
+`search_gadget.c` finds gadgets of this kind in seconds. The last argument seeds the C library's `rand`, so which seeds succeed depends on the platform: on macOS seeds 2, 4 and 7 find a gadget and seed 1 does not. If one seed finds nothing, try another.
 
 ```bash
 cc -O2 -o regular_check scripts/regular_check.c

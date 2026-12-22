@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replay rational pair-moment and theta-number certificate for cyclic SQS(20).
 Requires Python 3.9+, NumPy and SciPy. No optimization package, network, or
-floating-point branch decisions are used. Run unmodified: python check_theta.py
+floating-point branch decisions are used. Run unmodified: python check_pair_theta.py
 Optional: pass --witness FILE.json to save 408 exact rational parameters.
 Stop immediately on a failed assertion; do not run with python -O.
 """

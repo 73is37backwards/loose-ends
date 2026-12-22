@@ -1,6 +1,6 @@
 # Erdős #835 — Affine overlap elimination and two incompatible real links
 
-15 December 2026. A local necessary test with a genuine strict-separation control, NOT a global exclusion or construction. Companion replay: ../scripts/check_cross_core_parity.js (plain JS; no dependencies). Builds on adjacent_centers.md §4 and pooled_link_parity.md §1.
+15 December 2026. A local necessary test with a genuine strict-separation control, NOT a global exclusion or construction. Companion replay: ../../scripts/check_cross_core_parity.js (plain JS; no dependencies). Builds on adjacent_centers.md §4 and pooled_link_parity.md §1.
 
 ## Setup
 

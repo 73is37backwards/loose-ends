@@ -12,9 +12,9 @@ $N(k,\ell)$ is the least $N$ such that every $f\colon[N]\to\{-1,1\}$ has a $k$-t
 | 2 | Setting and four facts from the OpenAI preprint on van der Waerden numbers | quoted; see the caveat there |
 | 3 | Under random flips with a fixed probability, every progression of low carry rank keeps a fixed fraction of each colour | proved, assuming the facts of Section 2 |
 | 4 | Some progressions have carry rank $\Omega(D)$ on every positive fraction of their positions | proved, self-contained |
-| 5 | A sufficient condition for a negative answer to "is $N(k,ck)\le C^k$?" | open |
+| 5 | A sufficient condition for a negative answer to "is $N(k,ck)\le C^k$?" | condition not proved here; a negative answer was reported by another method (see below) |
 
-Section 1 is the main result. It is stronger than Theorems 1 and 2 of [paper.pdf](paper.pdf) on their whole range, and its proof is much shorter. Sections 2–5 concern the linear threshold $\ell=ck$ and do not settle it.
+Section 1 is the main result. It is stronger than Theorems 1 and 2 of [paper.pdf](paper.pdf) on their whole range, and its proof is much shorter. Sections 2–5 concern the linear threshold $\ell=ck$ and do not settle it. They date from 4 December 2026. On 12 December 2026 the [Davis collection](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/) reported a construction that rules out $N(k,ck)\le C^k$ for every fixed $0<c<1$, by a different method; see [NOTES.md](NOTES.md).
 
 ## 1. The Gram bound
 
@@ -63,7 +63,7 @@ Otherwise, put $X=2kh^2/(k-s^2)$. Then $N_0\ge k$ and $N_0+3-4h=3+\lceil X\rceil
 **Corollary 5.**
 1. For fixed $0<c<1$: $N(k,c\sqrt k)\le \dfrac{2(k-1)^2}{1-c^2}+4k-3$. Indeed, $s<c\sqrt k$ gives $k-s^2>(1-c^2)k$.
 2. $N(k,\sqrt k)\le 2k(k-1)^2+4(k-1)$. Indeed, $s<\sqrt k$ gives $s^2\le k-1$.
-3. For odd $k\ge3$: $N(k,2)\le 2k^2+2k-4$ (take $s=1$). For odd primes $p$, the colouring in Section 1 of [paper.pdf](paper.pdf) gives $N(p,2)\ge p^2-p+2$; that lower bound is due to Goss and to Lystad (see the README). Hence
+3. For odd $k\ge3$: $N(k,2)\le 2k^2+2k-4$ (take $s=1$). For odd primes $p$, the colouring in Section 1 of [paper.pdf](paper.pdf) gives $N(p,2)\ge p^2-p+2$; that lower bound is due to Goss and to Lystad (see [NOTES.md](NOTES.md)). Hence
 $$p^2-p+2\ \le\ N(p,2)\ \le\ 2p^2+2p-4 .$$
 For even $k$, parity gives $N(k,2)=N(k,1)=2^t(k-1)+1\le k^2-k+1$, where $2^t\,\|\,k$.
 
@@ -79,18 +79,18 @@ Part 3 settles the order of growth of $N(p,2)$ over the primes. The constant is 
 
 By definition $|S|=k$ exactly when the progression is monochromatic, so $N(k,k)$ is the two-colour van der Waerden number $W(k)$. The preprint
 OpenAI, *Quantitative superexponential bounds for van der Waerden numbers*, 23 September 2026 ([PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf), cited below as [OAI])
-proves $W(k)>k^{10^{-5}k}$ for all $k\ge K_0$ (its Theorem 1.1). If that is correct, an exponential bound fails at $c=1$. Erdős's question for fixed $c<1$ remains open.
+proves $W(k)>k^{10^{-5}k}$ for all $k\ge K_0$ (its Theorem 1.1). If that is correct, an exponential bound fails at $c=1$. It does not by itself settle Erdős's question for fixed $c<1$, which is the subject of the later report cited in the summary.
 
 From [OAI, §2] we use the following, for $k$ above an absolute threshold:
 - the parameters $c=10^{-5}$, $\gamma=1/100$ and $D=\lceil k^{1/10}\rceil$;
-- a prime power $q$ with $k^{ck/D}\le q\le 2k^2k^{ck/D}$, so that $\log q=O(k^{9/10}\log k)$ and $q^D\ge k^{ck}$;
+- a power $q$ of a prime greater than $k$ with $k^{ck/D}\le q\le 2k^2k^{ck/D}$, so that $\log q=O(k^{9/10}\log k)$ and $q^D\ge k^{ck}$;
 - an integer $\lambda$ coprime to $q$, the group $G=\mathbb Z/q^D\mathbb Z$, and the homomorphisms $y_i(n)=\lambda n/q^i \bmod 1$ for $1\le i\le D$;
 - the centred representatives $\tilde y(n)\in[-1/2,1/2)^D$;
 - the label $L(n)$, which records the cells of the two coordinate meshes containing $x(n)$ and $y(n)$;
 - an outer colouring $c_0(n)=c_*(L(n))$, a function of the label;
 - the key $\kappa(n)=\big(V\text{-box of }y(n),\ \lfloor q^2\|\tilde y(n)\|_2^2\rfloor\big)$.
 
-A progression is $n_j=n_0+jd$, $0\le j<k$, with $d\ne0$ in $G$. Every nonzero element of $G$ has order greater than $k$, so the $k$ terms are distinct. A progression in an interval $[N]$ with $N\le q^D$ is such a progression.
+A progression is $n_j=n_0+jd$, $0\le j<k$, with $d\ne0$ in $G$. The order of a nonzero element of $G$ is a power of that prime, hence greater than $k$, so the $k$ terms are distinct. A progression in an interval $[N]$ with $N\le q^D$ is such a progression.
 
 Facts used:
 - **(F1)** [OAI, Lemma 3.2] The number $T_{\rm glob}$ of label words $(L(n_j))_{j<k}$ satisfies $\log T_{\rm glob}=O(k^{3/10}\log k)$. A label word determines the $V$-boxes and the outer bits $c_0(n_j)$.
@@ -149,7 +149,7 @@ Then $u^*_i+jv^*_i=\tfrac12+(j-\tau_i+\tfrac12)/k$. For $0\le j<k$ this lies in 
 
 So the progressions of high carry rank cannot all be reduced to Proposition 6 by keeping a fixed fraction of their positions. This is an obstruction to that counting strategy only. It does not show that such progressions lose balance after the flips.
 
-## 5. An open sufficient condition
+## 5. A sufficient condition, not proved here
 
 **Lemma 9.** Suppose that, for some fixed $\eta>0$ and infinitely many $k$, there is a colouring of $[N_k]$ in which every $k$-progression has at least $\eta k$ terms of each colour, with $(\log N_k)/k\to\infty$. Then for every $c\in(1-2\eta,1)$ and every $C$, $N(k,ck)>C^k$ for infinitely many $k$. So the answer to "is $N(k,ck)\le C^k$?" is negative for such $c$.
 

@@ -1,4 +1,6 @@
 // Independent audit of finite prefix state: JS (Node or standard V8).
+// Usage: node odd-audit.js. Expected output: one JSON record per case (m,d); every reachable set is complete and every macro order equals d.
+// The script throws, with a nonzero exit status, if any check fails.
 const cases=[[3,27],[3,81],[3,243],[5,125],[5,625],[6,81],[10,125],[15,2025],[21,9261],[30,3375]];
 function calc(m,d,limit=20000){
  const M=m*d, g=(a,b)=>b?g(b,a%b):a, gcd=g(m,d);
@@ -30,5 +32,8 @@ function calc(m,d,limit=20000){
  let order=1, G=mod(F[m-2]*F[m-2],M),v=G;while(v!==1&&order<=d){v=mod(v*G,M);order++;}
  return {m,d,K,E,L,transition_checks:checks,transition_bad:bad,direct_DP:b.length,direct_bad:dpbad,reset_basis:K+1,reset_bad:resetbad,reachable_Q:Q.length,expected:M,G_order:order,expected_order:d};
 }
-console.log(JSON.stringify(cases.map(([m,d])=>calc(m,d)),null,2));
+const results=cases.map(([m,d])=>calc(m,d));
+console.log(JSON.stringify(results,null,2));
+const failed=results.filter(c=>c.transition_bad||c.direct_bad||c.reset_bad||c.reachable_Q!==c.expected||c.G_order!==c.expected_order);
+if(failed.length)throw Error('audit failed for '+failed.map(c=>c.m+','+c.d).join('; '));
 

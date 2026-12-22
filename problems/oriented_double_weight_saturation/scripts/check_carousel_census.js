@@ -1,3 +1,9 @@
+// Finite checks for the one-doubled-class theorem: tournament families, the census of parent
+// tournaments of orders 5 to 7, twelve saturated hosts and rejected mutants. Not a proof.
+// Usage: node check_carousel_census.js (no packages, about one second).
+// Expected output: one JSON line with 69 family parameters, 7 carousels, "necessary" counts
+// 24, 0 and 720 for orders 5, 6 and 7, and mutants {"reversed":84,"deleted":84,"inside":14}.
+// A failed check throws.
 
 function assert(b,msg){if(!b)throw Error(msg);}
 function range(n){return Array.from({length:n},(_,i)=>i);}

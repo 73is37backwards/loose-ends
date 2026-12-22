@@ -191,7 +191,7 @@ For $e_0=1$ the word is empty and $\mu=1$. The inverse of $\mu$ exists modulo $m
 The initial word can be made positive by using a positive number of macro repetitions, increasing their number by the order of $G$ modulo $mq$ if necessary. After applying these repetitions and before the final literal digits, append arbitrarily many zeros. They preserve the reset state modulo $md$. Appending the same literal suffix to these distinct increasing positive arguments gives unbounded arguments with the same required residue. This proves infinitude even if the final prefix is not reset. Theorem~\ref{main} is established for $4\mid m$.
 
 \section{Stable projection for bases congruent to two modulo four}
-Now assume $m\equiv2\pmod4$ and write $d=Qe$, where $Q=2^a$, $a\geq3$, and $e$ is odd. The smaller exponents of two follow by reduction from this case. Choose $K\geq a$ large enough that $e\mid m^{K+1}$. Work with the finite state
+Now assume $m\equiv2\pmod4$ and write $d=Qe$, where $Q=2^\eta$, $\eta\geq3$, and $e$ is odd. The smaller exponents of two follow by reduction from this case. Choose $K\geq \eta$ large enough that $e\mid m^{K+1}$. Work with the finite state
 \[
 (x,P)\in \Z/(mQe)\Z\times (\Z/(Qe)\Z)[X]/(X^{K+1}).
 \]
@@ -219,7 +219,7 @@ The constant of $J(1)$ is a unit modulo $Q$. Set $H=J(1)/J(1)(0)$. Then $J(H)=H$
 \[
 V=2J(W)=2\bigl(J(W)-J(W)(0)H\bigr).
 \]
-The second equality holds because $2J(W)(0)=V(0)=0$. The polynomial in parentheses is again fixed by $J$ and has constant zero. Repeating the argument $a$ times yields $V=0$. This proves that the image of $J$ consists precisely of the multiples of $H$.
+The second equality holds because $2J(W)(0)=V(0)=0$. The polynomial in parentheses is again fixed by $J$ and has constant zero. Repeating the argument $\eta$ times yields $V=0$. This proves that the image of $J$ consists precisely of the multiples of $H$.
 
 Since $ZJ=JZ$, the stable line is preserved by $Z$, so $Z(H)=\lambda H$. Taking constants in the definition of $Z$ gives
 \[
@@ -300,9 +300,9 @@ It remains to consider $m\equiv2\pmod8$, $m\geq10$. The preceding zero-orbit arg
 Write $m=2v$ and choose $u=v-2$, $u'=m-u=v+2$. Both are in $[1,m]$, are congruent to three modulo four, and are coprime to $m$: any common divisor divides four and is odd.
 
 \subsection*{A small matrix computation}
-We first compute stable digit matrices modulo $(16,8)$. Put $P_1=[X]P$. On the stable line, $P_1\equiv P(0)\pmod2$. Indeed, modulo two the constant and linear coefficients of $A_m$ are both odd, and $P(Y)$ has no linear term when $Y$ has order at least two. Thus the image of $Z$ modulo two has equal constant and linear coefficients. For an odd label $j$, the actual digit $r=j-1$ is even; the constant and linear coefficients of $A_r$ agree modulo two (both equal $r/2\bmod2$). Multiplication by $(1+X)^r$ preserves their equality, and the terms containing $m$ vanish modulo two. Hence immediately after such a digit the equality $P_1\equiv P(0)\pmod2$ still holds.
+We first compute stable digit matrices modulo $(16,8)$. Put $P^{[1]}=[X]P$. On the stable line, $P^{[1]}\equiv P(0)\pmod2$. Indeed, modulo two the constant and linear coefficients of $A_m$ are both odd, and $P(Y)$ has no linear term when $Y$ has order at least two. Thus the image of $Z$ modulo two has equal constant and linear coefficients. For an odd label $j$, the actual digit $r=j-1$ is even; the constant and linear coefficients of $A_r$ agree modulo two (both equal $r/2\bmod2$). Multiplication by $(1+X)^r$ preserves their equality, and the terms containing $m$ vanish modulo two. Hence immediately after such a digit the equality $P^{[1]}\equiv P(0)\pmod2$ still holds.
 
-For any polynomial, a zero sends its constant $S$ to $c_mS+m^2P_1$. Therefore, on states with $P_1\equiv S\pmod2$, the constant evolves modulo eight by multiplication by $c_m+4$. This remains true at each subsequent zero. In particular
+For any polynomial, a zero sends its constant $S$ to $c_mS+m^2P^{[1]}$. Therefore, on states with $P^{[1]}\equiv S\pmod2$, the constant evolves modulo eight by multiplication by $c_m+4$. This remains true at each subsequent zero. In particular
 \[
 \lambda\equiv c_m+4\pmod8.
 \]
@@ -347,7 +347,7 @@ This is a finite arithmetic calculation: substitute the two possibilities for $m
 M_1=\begin{pmatrix}1&10\\0&3\end{pmatrix},\qquad
 M_u=\begin{pmatrix}3&10\\3&7\end{pmatrix}\pmod{(16,8)}.
 \]
-Their commutator is $(7,4,4,7)$ as in the table. The calculation is independent of $a$ and $e$.
+Their commutator is $(7,4,4,7)$ as in the table. The calculation is independent of $\eta$ and $e$.
 
 We isolate four consequences of the table:
 \begin{enumerate}
@@ -356,7 +356,7 @@ We isolate four consequences of the table:
 \item Similarly, $C^2$ has a representative $I+8J_0$ whose first row in $J_0$ is (arbitrary, odd) modulo two.
 \item For $x\equiv0\pmod4$ and odd $y$, the operation $C$ changes $x$ by four modulo eight and $y$ by two modulo four.
 \end{enumerate}
-For (2) and (3), a matrix representative on $\bmod(2Q,Q)$ can be chosen because the corresponding congruences hold for its entries; $a\geq3$. Statements (1) and (4) are read directly from the rows of $C$.
+For (2) and (3), a matrix representative on $\bmod(2Q,Q)$ can be chosen because the corresponding congruences hold for its entries; $\eta\geq3$. Statements (1) and (4) are read directly from the rows of $C$.
 
 \subsection*{Lifting the first coordinate}
 We use the following elementary observation. If an integer matrix $W$ satisfies $W=I+2^s A$ with $s\geq2$, then
@@ -384,7 +384,7 @@ Every constructed word is a finite forward base-$m$ digit word, even if it is de
 
 Now append any number of blocks of $N$ zero digits. Each block realizes $E$, which fixes the final stable state, and multiplies the positive argument by $m^N$. These are distinct increasing arguments with the same residue of $B(t)=b_m(mt)$. Thus all residues shown to occur above occur infinitely often.
 
-For $m\equiv2\pmod4$ and $a\geq3$ this proves the required classification modulo $mQe$. Reduction covers $a<3$ and the supported moduli not divisible by the base. The odd-extension case and the case $4\mid m$ were proved above, so this completes Theorem~\ref{main}. \hfill$\square$
+For $m\equiv2\pmod4$ and $\eta\geq3$ this proves the required classification modulo $mQe$. Reduction covers $\eta<3$ and the supported moduli not divisible by the base. The odd-extension case and the case $4\mid m$ were proved above, so this completes Theorem~\ref{main}. \hfill$\square$
 
 \paragraph{Another consequence.} Żmija's 2017 preprint Problem 7.2 \cite{zmija} also has a negative answer: take $K=(6n)_{n\geq0}$, $L=(1,-1)$, $R=(1)$, $h=12$, giving $b_6$ by Example 2.1 (with $u=0$). Recurrence of residue one rules out the first two alternatives of Theorem 2.2, and absence of seven rules out the third, since $d_T=b_T$ by the remark after Lemma 2.3.
 

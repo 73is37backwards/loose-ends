@@ -9,7 +9,6 @@
 \newtheorem{example}[theorem]{Example}
 \newcommand{\sat}{\operatorname{sat}_{\to}}
 \newcommand{\cyc}{\vec C_3}
-\newcommand{\arcs}{e}
 \title[Saturation of unequal triangle blow-ups]{Saturation of unequal blow-ups of a directed triangle with a disjoint arc}
 \subjclass[2020]{05C20, 05C35}
 \keywords{oriented saturation, directed triangle, blow-up}
@@ -433,7 +432,8 @@ This is a sufficient onset, not a claim about the least possible
 onset.
 
 For the remaining weights the proof rules out two isolated
-vertices in any saturated host. Thus \(n\le2\arcs(H)+1\). For the
+vertices in any saturated host. Thus \(n\) is at most one more
+than twice the number of arcs of the host. For the
 upper bound, start with one copy of \(F\) and \(n-r\) isolates and
 extend it greedily to a maximal \(F+e\)-free oriented graph.
 Every added arc must meet the initial copy, since an arc
@@ -464,8 +464,7 @@ arXiv:2610.18600v1, 2026.
 \url{https://arxiv.org/abs/2610.18600v1}.
 
 \bibitem{Balanced}
-\emph{Classify oriented saturation for balanced blow-ups of all
-tournaments}, \texttt{loose-ends}, pull request 40, 2026.
+\emph{Oriented saturation of balanced tournament blow-ups}, \texttt{loose-ends}, pull request 40, 2026.
 \url{https://github.com/73is37backwards/loose-ends/pull/40}.
 
 \end{thebibliography}

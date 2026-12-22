@@ -13,4 +13,6 @@ The original authors’ backward-transfer and merging techniques are explicitly 
 
 ## Verification and files
 
+Lean checks both statements from the `Nat.digits` definition: `Happy.swart_beck_conjecture` for consecutive runs and `Happy.finite_cycle_good` for finite sets, using only `propext`, `Classical.choice` and `Quot.sound`. The scripts are finite checks only.
+
 [Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

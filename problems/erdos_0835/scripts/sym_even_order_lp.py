@@ -6,7 +6,7 @@ Types: multisets of per-cycle classes of subsets of Z_L under the dihedral group
 Variables: x = average type vector of a gamma_h-fixed class, y = average of a moved class.
 Constraints: A x = R, A y = R (every (k-1)-set in one block, summed over each (k-1)-type),
 x_tau = 0 for types with nc = 2, y_tau = 0 for nc = 0, f x + (19-f) y = all k-sets.
-usage: python3 even_order_lp.py L m f1 f2 ...
+usage: python3 sym_even_order_lp.py L m f1 f2 ...
 """
 import sys
 from itertools import product

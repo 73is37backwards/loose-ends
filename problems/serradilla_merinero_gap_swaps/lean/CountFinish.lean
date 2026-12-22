@@ -1,11 +1,11 @@
 module
 
-public import problems.serradilla_merino_gap_swaps.lean.SerradillaUpper
-public import problems.serradilla_merino_gap_swaps.lean.Lower
+public import problems.serradilla_merinero_gap_swaps.lean.SerradillaUpper
+public import problems.serradilla_merinero_gap_swaps.lean.Lower
 
 @[expose] public section
 open scoped BigOperators
-namespace SerradillaMerino
+namespace SerradillaMerinero
 
 def NaturalDomain (G : Finset ℕ) (g k : ℕ) : Prop :=
   ∃ m, 0<m ∧ m≤g-k+1 ∧ m∉G
@@ -62,4 +62,4 @@ theorem count_sandwich (h d : ℕ) (hh : 40*(d+1)≤h) :
     simp only [show d+3-1=d+2 by omega, show d+3-2=d+1 by omega] at H
     exact le_trans (Finset.card_le_card (Finset.filter_subset _ _)) H
 
-end SerradillaMerino
+end SerradillaMerinero

@@ -50,7 +50,7 @@ import problems.nathanson_product_intersections.lean.main
 import problems.mandal_mohan_fibonacci_means.lean.main
 import problems.numerical_semigroup_high_gaps.lean.main
 import problems.lifted_zero_sum_prime_powers.lean.main
-import problems.serradilla_merino_gap_swaps.lean.main
+import problems.serradilla_merinero_gap_swaps.lean.main
 import problems.mary_partition_residues.lean.main
 import problems.demirov_trifonov_gd_sets.lean.main
 import problems.mstd_interior_blocks.lean.main
@@ -292,6 +292,7 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms OrientedBlowup.near_uniform_unequal_linear
 
 #print axioms ProductIntersection.problem8_characterization
+#print axioms ProductIntersection.comm_iff_minimal
 #print axioms ProductIntersection.exact_problem10_windows
 #print axioms ProductIntersection.cancellative_equivalence
 #print axioms ProductIntersection.no_cancellative_problem8
@@ -301,7 +302,7 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms HighGap.ordinary_exact_interval
 #print axioms PrimeLift.sharp_prime_power
 #print axioms SwapOrbit.whole_orbit
-#print axioms SerradillaMerino.count_sandwich
+#print axioms SerradillaMerinero.count_sandwich
 #print axioms MaryClassification.actual_full_coverage
 #print axioms MaryClassification.actual_full_occurs
 #print axioms EvenAry.Truncated.MixedSetup.binary_recurring_iff
@@ -309,6 +310,10 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms EvenAry.Truncated.MixedSetup.binary_initial_exact
 #print axioms GDExt.prime_solution
 #print axioms GDExt.maxGD_eq_lift_image
+#print axioms GDExt.maxGD_iff_maximal_residues
+#print axioms GDExt.V_construction
+#print axioms GDExt.W_construction
+#print axioms GDExt.max_card_lift
 #print axioms GDExt.V_solution
 #print axioms GDExt.W_solution
 #print axioms MSTDInterior.unbounded_layer_growth
@@ -316,6 +321,8 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms MSTDInterior.first_defect
 #print axioms MSTDInterior.second_defect
 #print axioms InteriorBlocks.interior_block_criterion
+#print axioms InteriorBlocks.plus_cell_slope
+#print axioms InteriorBlocks.minus_cell_slope
 #print axioms InteriorBlocks.short_interior_eventually_constant
 #print axioms Happy.swart_beck_conjecture
 #print axioms Happy.finite_cycle_good
@@ -331,6 +338,8 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms TrailingZeros.ordinary_eta_exact
 #print axioms TrailingZeros.eta_exact
 #print axioms FibStride.signedStrideInfinite_odd
+#print axioms FibStride.signedStrideInfinite
+#print axioms FibStride.finiteFailures
 #print axioms FibStride.allPowersSuitableSign
 
 #print axioms Zelinsky.conjecture56
