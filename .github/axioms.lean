@@ -85,6 +85,7 @@ import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 import problems.tenenbaum_occupancy_full_support.lean.Main
 import problems.erdos_divisor_gap_ratio_continuity.lean.Main
 import problems.tenenbaum_occupancy_linear_lower.lean.Main
+import problems.tenenbaum_occupancy_linear_upper.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -506,3 +507,18 @@ import problems.tenenbaum_occupancy_linear_lower.lean.Main
 #print axioms Occupancy.crossing_stopped_compare
 #print axioms Occupancy.cdf_lower_from_mask_event
 #print axioms Occupancy.tenenbaum_occupancy_linear_lower
+
+#print axioms OccupancyLinearUpper.squareEnergy_occupancy
+#print axioms OccupancyLinearUpper.weightedNonzero_bound
+#print axioms OccupancyLinearUpper.expected_masked_nonzero_bound
+#print axioms OccupancyLinearUpper.block_short_reciprocal
+#print axioms OccupancyLinearUpper.block_moment_bounds
+#print axioms Occupancy.stopped_second_moment_bound
+#print axioms Occupancy.tilted_weighted_band
+#print axioms Occupancy.upper_prefix_weight
+#print axioms Occupancy.upper_energy_tail_of_blocks
+#print axioms Occupancy.squarefree_grid_linear_upper
+#print axioms Occupancy.finite_geom_upper_from_baseline
+#print axioms Occupancy.full_model_linear_upper
+#print axioms Occupancy.occupancyLaw_linear_upper
+#print axioms Occupancy.tenenbaum_occupancy_linear_order
