@@ -71,6 +71,7 @@ import problems.rainbow_ap_supersaturation.lean.main
 import problems.rainbow_ap_supersaturation.lean.quadratic
 import problems.zelinsky_ancestor_density.lean.main
 import problems.pure_sparse_gapsets_growth.lean.Main
+import problems.bras_amoros_even_gap_growth.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -389,3 +390,10 @@ import problems.pure_sparse_gapsets_growth.lean.Main
 #print axioms GapsetGrowth.gapset_growth_limit
 #print axioms GapsetGrowth.gapset_growth_ratio
 #print axioms GapsetGrowth.gapset_growth_cumulative_ratio
+
+#print axioms EvenGapGrowth.population_iff
+#print axioms EvenGapGrowth.lower_bound
+#print axioms EvenGapGrowth.lower_step
+#print axioms EvenGapGrowth.count_sharp_rate
+#print axioms EvenGapGrowth.count_rate
+#print axioms EvenGapGrowth.divergence
