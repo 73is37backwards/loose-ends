@@ -32,7 +32,7 @@ Section 4 of \cite{chu} measures the gain $T_A$ on repeating an interior block. 
  T(A,B)=\defect(A_2)-\defect(A_1),\qquad
  \tau(A,B)=\lim_{k\to\infty}\bigl(\defect(A_{k+1})-\defect(A_k)\bigr),
 \]
-where the second limit exists by Theorem~\ref{criterion} below. Section 6, Question 1 of \cite{chu} asks, in particular, whether $T_A/|B_A|$ can exceed $1.2$; Question 2 asks whether positive gain requires at least three gaps; Question 4 asks for a criterion for interior blocks. We prove:
+where the second limit exists by Theorem~\ref{criterion} below. Section 6, Question 1 of \cite{chu} asks, in particular, whether $T_A/|B_A|$ can exceed $1.2$; Question 2 asks whether positive gain requires at least three gaps; Question 4 asks whether the concept of interior blocks can be formalized and when interior blocks exist. We prove:
 \begin{theorem}\label{main}
 \begin{enumerate}
 \item The ratios $T(A,B)/|B|$ are unbounded above even for sum-dominant sets $A$ and blocks whose repeated sets $A_k$ are sum-dominant for every $k\geq1$. This holds also for the eventual ratio $\tau(A,B)/|B|$.
@@ -40,7 +40,7 @@ where the second limit exists by Theorem~\ref{criterion} below. Section 6, Quest
 \item For any finite integer set and specified nonempty consecutive block, the two cardinalities $|A_k+A_k|$ and $|A_k-A_k|$ are affine functions of $k$ for all sufficiently large $k$. Their eventual coefficients give a finite decision criterion for whether the block is interior.
 \end{enumerate}
 \end{theorem}
-Part (1) answers the explicit threshold question in Question 1; it does not classify the full set of possible rational ratios. Part (2) resolves both interpretations of Question 2. Part (3) answers Question 4. The separate Conjecture 1.3 of \cite{chu}, concerning a specific family of gap sequences, was disproved by Kumar, Mohan and Pandey \cite{kumar}; neither that conjecture nor the questions about restricted-sum-dominant sets are addressed here.
+Part (1) answers the explicit threshold question in Question 1; it does not classify the full set of possible rational ratios. Part (2) resolves both interpretations of Question 2. Part (3) addresses Question 4 by an exact finite criterion for a given block, and hence for whether a given set has an interior block; it is not a structural description of the sets that have one. The separate Conjecture 1.3 of \cite{chu}, concerning a specific family of gap sequences, was disproved by Kumar, Mohan and Pandey \cite{kumar}; neither that conjecture nor the questions about restricted-sum-dominant sets are addressed here.
 
 \section{Arbitrarily large gain per gap}
 
@@ -179,7 +179,7 @@ Every one-element residue set is symmetric about twice its element. Every two-el
 Theorem~\ref{sym} gives an affirmative answer to Question 2 under the alternative interpretation that gain means a strictly positive eventual increment. The one-gap example establishes the negative answer under the literal single-step definition. Separating these notions eliminates the apparent contradiction.
 
 \section{Verification}
-The cardinality identities and unboundedness in Section 2, the exact one-gap example, the eventual-affine criterion on the finite sets \eqref{decomp}, and the eventual constancy theorem for short or symmetric blocks are verified in Lean 4.36 with Mathlib. The latter uses a direct injection between the canonical slope cells: a sum cell in residue $x$ and period index $t\in\{0,1\}$ is sent to the difference cell in residue $c-x$ and index $-t$. At least one summand comes from the period, whose symmetric partner supplies the reflected difference. The map is injective on the normalized residue--index pairs. This is equivalent to the slope inequality proved above. An accompanying Python implementation computes the eventual coefficients by sorting and merging intervals in each residue class, using exact integer arithmetic. Independent finite checks supplement the proofs but are not used to establish them.
+The cardinality identities and unboundedness in Section 2, the exact one-gap example, the existence of eventual affine formulas with the resulting criterion on the finite sets \eqref{decomp}, the identification of the two eventual slopes with cardinalities of explicit finite sets of cells, and the eventual constancy theorem for short or symmetric blocks are verified in Lean 4.36 with Mathlib. The latter uses a direct injection between the canonical slope cells: a sum cell in residue $x$ and period index $t\in\{0,1\}$ is sent to the difference cell in residue $c-x$ and index $-t$. At least one summand comes from the period, whose symmetric partner supplies the reflected difference. The map is injective on the normalized residue--index pairs. This is equivalent to the slope inequality proved above. The computability of the intercepts $\beta_\pm$ is part of the written proof and is not formalized. An accompanying Python implementation computes the eventual coefficients by sorting and merging intervals in each residue class, using exact integer arithmetic. Independent finite checks supplement the proofs but are not used to establish them.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{chu} H.~V. Chu, N.~Luntzlara, S.~J. Miller, and L.~Shao,

@@ -37,7 +37,7 @@ We show that there are infinitely many positive integers $n$ such that $((n+3)!)
 divides $(2n)!$, which settles the cases $k=2$ and $k=3$ of Erd\H{o}s Problem \#727. We
 first treat $k=2$. Let $F(t)=6t^2+11t+3$. For every $\varepsilon>0$ and every sufficiently large
 integer $T$, at least $(\rho-\varepsilon)T$ integers $t\in[T,2T]$ are such that $n=F(t)$
-has this property, where $\rho=0.2592\ldots$ is an explicit constant. The proof combines Kummer's theorem on
+satisfies $((n+2)!)^2\mid(2n)!$, where $\rho=0.2592\ldots$ is an explicit constant. The proof combines Kummer's theorem on
 carries with an equidistribution result for the base-$p$ digits of $F(t)$, proved with
 Weyl sums, and with the prime number theorem. It follows an unreviewed argument
 posted online in September 2026. We then extend it to $k=3$ with the family
@@ -923,7 +923,9 @@ a prime $p\ge43$ divides at most one of the factors, and then $p\nmid420t+391$, 
 This is the analogue of Lemma~\ref{lem:onefactor}, with $420t+391=2\cdot210\,t+391$ in
 place of $12t+11$. The six primes $2,3,5,7,29,41$ are fixed primes and are handled as in
 Section~\ref{sec:fixed}, with the identity above in place of
-Lemma~\ref{lem:identities}(ii). Small primes, square divisors and the bands go through
+Lemma~\ref{lem:identities}(ii). For $p\in\{2,3,5,7\}$, where $p\mid840$, the map $G$ is
+injective modulo $p^L$ on $[0,p^L)$, as $F$ was for $p=2,3$: we have
+$G(t)-G(t')=(t-t')\bigl(210(t+t')+391\bigr)$, and $p$ divides $210$ but not $391$. Small primes, square divisors and the bands go through
 with six factors in place of four. Square divisors now cost $6/P$, and the bands cost
 $6\sum_{J\ge4}2^{1-J}\log\frac{J+1}{J}$.
 

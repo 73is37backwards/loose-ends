@@ -300,7 +300,8 @@ $v(T_k(c))=v(c!\,F_c)=v(c!)-g(N)$.
 The proof has been formalized in Lean~4~\cite{dMU} with Mathlib~\cite{mC}. The files
 are in the folder \texttt{problems/rivera\_kth\_roots/lean} of the repository
 \url{https://github.com/userfypp/loose-ends}, archived at
-\href{https://doi.org/10.5281/zenodo.24733864}{doi:10.5281/zenodo.24733864}. The definition and the main theorem read:
+\href{https://doi.org/10.5281/zenodo.24733864}{doi:10.5281/\allowbreak zenodo.24733864}.
+The definition and the main theorem read:
 \begin{verbatim}
 def T (k c : ℕ) : ℤ := ∑ σ : Perm (Fin c) with σ ^ k = 1, (Perm.sign σ : ℤ)
 
@@ -314,6 +315,7 @@ depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot
 \toprule
 File & Content\\
 \midrule
+\lean{valuation.lean} & Valuation bounds and the Euler operator used in the other files\\
 \lean{perm.lean} & Proposition~\ref{prop:rec}, from Mathlib's count of permutations by cycle type\\
 \lean{integrality.lean} & Lemmas~\ref{lem:binom}--\ref{lem:moebius}, Proposition~\ref{prop:A}\\
 \lean{core.lean} & Lemmas~\ref{lem:tail} and~\ref{lem:e}, the end of the proof\\
@@ -353,7 +355,8 @@ ACM, 2020, 367--381.
 
 \bibitem[Riv26]{Riv}
 L.~M.~Rivera, \emph{On the parity of $k$th roots of permutations},
-arXiv:2611.38356, 2026.
+\href{https://arxiv.org/abs/2611.38356v1}{arXiv:2611.38356v1}, 2026. The conjecture is stated
+in version~1; version~2 records its resolution.
 
 \end{thebibliography}
 
