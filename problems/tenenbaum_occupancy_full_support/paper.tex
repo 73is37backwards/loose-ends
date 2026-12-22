@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareTextFontCommand{\texttt}{\fontencoding{OT1}\fontfamily{cmtt}\selectfont}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\vol}{\operatorname{meas}}
+\title{Full support of the limiting dyadic divisor occupancy law}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\tau(n)\) count the positive divisors of \(n\), and let
+\(\tau^+(n)\) count the dyadic intervals containing at least one of
+them. We prove that the limiting law of \(\tau^+(n)/\tau(n)\)
+has support \([0,1]\). In particular, its distribution function is
+strictly increasing on that interval. The proof uses a geometric
+submultiplicativity inequality, which forces the occupancy of the
+random rough part to approach one, and an explicit construction of
+a dense family of finite occupancy values using \(p^kq^k\).
+\end{abstract}
+
+\section{Statement and inputs}
+
+For \(n\ge1\) and a real width \(s>0\), put
+\[
+ U_s(n)=\bigcup_{d\mid n}[\log_2d,\log_2d+s),\qquad
+ L_s(n)=\vol U_s(n),\qquad
+ F_s(n)=\frac{L_s(n)}{s\tau(n)}.
+\]
+Write \(F(n)=F_1(n)\). This is the phase-averaged dyadic occupancy,
+not necessarily the count in one fixed system of dyadic bins.
+
+Erd\H{o}s and Tenenbaum \cite[p.~19, remark after Theorem~1]{ET81}
+suggested that the ratio of occupied dyadic bins to divisors has a
+continuous and increasing limiting distribution on \([0,1]\).
+The continuity question was revisited by Tenenbaum
+\cite[p.~7, equation (15) and Theorem~1]{T13}. The present theorem
+establishes strict increase; the word \emph{croissante} in the
+1981 remark does not explicitly specify strict increase.
+
+\begin{theorem}\label{thm:main}
+Let \(\nu\) be the limiting law of \(\tau^+(n)/\tau(n)\), where
+\(\tau^+(n)\) counts the intervals \([2^j,2^{j+1})\),
+\(j\in\mathbb Z\), containing a divisor of \(n\).
+Then
+\[
+       \nu((a,b))>0\qquad(0\le a<b\le1).
+\]
+Its support is exactly \([0,1]\), and its distribution function is
+strictly increasing on \([0,1]\). The same law, and hence the same
+conclusion, holds for the reverse half-open and the open-bin
+conventions.
+\end{theorem}
+
+We use the law identification proved in the companion continuity
+paper \cite{Cont}. Let \((V_p)_p\) be independent geometric prime
+exponents, with
+\[
+ \Pp(V_p=j)=(1-1/p)p^{-j}\quad(j\ge0),\qquad
+ M_y=\prod_{p\le y}p^{V_p}.
+\]
+That paper identifies \(\nu\) as the law of
+\(Z=\lim_{y\to\infty}F(M_y)\), proves \(\Pp(Z=0)=0\), and shows
+that the three dyadic endpoint conventions have the same continuous
+limiting law. The identification uses the fixed smooth-part
+approximation of Uyar \cite{U26}; positivity at zero uses the
+Hall--Tenenbaum upper bound on the lower tail \cite[Chapter~4]{HT88},
+as stated in \cite[(15)]{T13}. We do not need the non-atomicity
+argument to establish full support.
+
+The only analytic prime estimate needed in addition to this law
+identification is the quantitative reciprocal Mertens estimate
+already used in \cite{Cont}:
+\begin{equation}\label{eq:mertens}
+ \left|A(u)-\log u-C\right|\le K/u^2\quad(u\ge\log2),
+ \qquad A(u)=\sum_{p\le e^u}\frac1p,
+\end{equation}
+for fixed constants \(C\in\R\), \(K\ge0\).
+The explicit inequalities of Rosser and Schoenfeld
+\cite[p.~70, (3.17), (3.20)]{RS62} imply this with \(K=1\).
+No new prime-gap estimate is used.
+
+\section{A geometric estimate for products}
+
+If \(x_1<\cdots<x_\ell\) are the logarithms to base \(2\) of the
+divisors of \(n\), equal-width intervals give the exact formula
+\begin{equation}\label{eq:gaps}
+ L_s(n)=s+\sum_{j=2}^{\ell}\min(s,x_j-x_{j-1}).
+\end{equation}
+Indeed, after the first interval, the new part contributed by each
+interval has precisely the length of the corresponding truncated gap.
+It follows that \(0<F_s(n)\le1\) and
+\begin{equation}\label{eq:scale}
+ L_t(n)\ge \frac ts L_s(n)\qquad(0<t\le s).
+\end{equation}
+
+\begin{lemma}\label{lem:upper}
+For positive coprime integers \(m,r\) and \(s>0\),
+\[
+ F_s(mr)\le F_s(m)F_s(r).
+\]
+\end{lemma}
+\begin{proof}
+Put \(U=U_s(m)\) and let \(x_1<\cdots<x_\ell\) be the divisor
+logarithms of \(r\). Coprimality gives
+\(U_s(mr)=\bigcup_j(U+x_j)\) and \(\tau(mr)=\tau(m)\tau(r)\).
+If \(h=x_j-x_{j-1}<s\), the intersection of the \(j\)-th and
+the \((j-1)\)-st copy contains a translate of \(U_{s-h}(m)\).
+Its measure is at least \((1-h/s)L_s(m)\), by \eqref{eq:scale}.
+For \(h\ge s\) use the trivial lower bound zero for the overlap.
+The new measure contributed by the \(j\)-th copy is therefore
+at most \(\min(1,h/s)L_s(m)\). Summing these bounds, including
+the first copy, and applying \eqref{eq:gaps} to \(r\) yields
+\[
+ L_s(mr)\le L_s(m)L_s(r)/s.
+\]
+Divide by \(s\tau(m)\tau(r)\).
+\end{proof}
+
+A complementary lower bound uses a wider interval length for the
+rough part.
+
+\begin{lemma}\label{lem:lower}
+For positive coprime integers \(m,r\), put
+\(w=1+\log_2m\) and \(s=2w\). Then
+\[
+ F(m)\bigl(2F_s(r)-1\bigr)\le F(mr)\le F(m).
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:upper} at width one and
+\(F(r)\le1\). For the lower bound, use the same increasing list
+\(x_1,\ldots,x_\ell\) of divisor logarithms of \(r\). The set
+\(U_1(m)\) is contained in \([0,w)\). Add its translates by these
+centers in reverse order, starting with the largest.
+If \(h=x_{j+1}-x_j\ge w\), the copy at \(x_j\) is disjoint from all
+later copies and contributes \(L_1(m)\). If \(h<w\), its contribution
+is at least zero. In either case it contributes at least
+\(L_1(m)(\min(2w,h)/w-1)\). The first copy contributes \(L_1(m)\).
+By \eqref{eq:gaps} the total is at least
+\[
+ L_1(m)\left(\frac{L_{2w}(r)}{w}-\tau(r)\right).
+\]
+Dividing by \(\tau(m)\tau(r)\) gives the claimed lower bound.
+\end{proof}
+
+\section{The random rough part and finite-core values}
+
+For each fixed \(s>0\), let
+\(Z_s=\lim_y F_s(M_y)\). The limit exists because successive cutoff products gain coprime factors; Lemma~\ref{lem:upper} and \(F_s\le1\) give monotonicity. By \eqref{eq:scale} for \(s\le1\), and by
+\(L_s(n)\ge L_1(n)\) for \(s\ge1\),
+\[
+ F_s(n)\ge \min(1,1/s) F(n).
+\]
+Consequently \(Z_s>0\) almost surely.
+
+For a cutoff \(H\), write \(R_{H,y}=\prod_{H<p\le y}p^{V_p}\) and
+\(W_s(H)=\lim_{y\to\infty}F_s(R_{H,y})\). By Lemma~\ref{lem:upper},
+\[
+  Z_s\le F_s(M_H)W_s(H),\qquad
+  1\ge W_s(H)\ge \frac{Z_s}{F_s(M_H)}.
+\]
+Since \(F_s(M_H)\to Z_s>0\) almost surely, \(W_s(H)\to1\)
+almost surely as \(H\to\infty\).
+
+\begin{lemma}\label{lem:core}
+Every finite value \(F(m)\), \(m\ge1\), belongs to the support of
+\(\nu\).
+\end{lemma}
+\begin{proof}
+Fix \(m\) and \(\epsilon>0\), and use
+\(s=2(1+\log_2m)\). Choose \(0<\delta<\epsilon/2\).
+For a sufficiently large cutoff \(H\) containing all primes
+dividing \(m\), the event \(W_s(H)>1-\delta\) has positive
+probability by the almost sure convergence just proved.
+
+The event \(M_H=m\) also has positive probability: it prescribes
+finitely many exact values of independent geometric variables.
+The two events are independent, since \(W_s(H)\) depends only
+on the prime coordinates beyond \(H\).
+On their intersection, apply Lemma~\ref{lem:lower} to \(mR_{H,y}\)
+and take limits:
+\[
+  F(m)(1-2\delta)<Z\le F(m).
+\]
+Here \(F(m)>0\) and \(F(m)\le1\). This implies
+\(|Z-F(m)|<\epsilon\) on an event of positive probability.
+\end{proof}
+
+\section{Explicit density of finite-core values}
+
+The construction uses just two distinct primes. For a positive
+integer \(k\), take primes \(p<q\) and set
+\(A=\log_2p\), \(\Delta=\log_2(q/p)\). Require
+\[
+       0<\Delta<1,\qquad A>k\Delta+1 .
+\]
+The logarithm of the divisor \(p^iq^j\), \(0\le i,j\le k\),
+is \((i+j)A+j\Delta\). Group the centers by the total exponent
+\(t=i+j\), \(0\le t\le2k\). Within group \(t\), the index \(j\)
+runs through the consecutive integers from
+\(\max(0,t-k)\) to \(\min(t,k)\). The unit intervals in this
+group therefore form a single interval, of length
+\[
+ 1+\bigl(\min(t,k)-\max(0,t-k)\bigr)\Delta.
+\]
+Different groups are disjoint because each group's right endpoint
+is at most \(tA+k\Delta+1<(t+1)A\).
+There are \(2k+1\) groups and \((k+1)^2\) divisors, so summing
+their lengths gives the exact formula
+\begin{equation}\label{eq:two-primes}
+ F(p^kq^k)=\frac{2k+1+k^2\Delta}{(k+1)^2}.
+\end{equation}
+
+To choose the primes, first fix a width \(d>0\). By
+\eqref{eq:mertens}, for \(u\) sufficiently large,
+\[
+ \sum_{e^u<p\le e^{u+d}}\frac1p
+ \ \ge\ \log(1+d/u)-\frac{2K}{u^2}
+ \ \ge\ \frac{d}{u+d}-\frac{2K}{u^2}>0 .
+\]
+Thus every sufficiently large log-prime interval of this
+fixed width contains a prime.
+
+Fix any \(z\in(0,1)\). Choose \(k\) so large that
+\((2k+1)/(k+1)^2<z\), and let
+\[
+ \Delta_*=\frac{z(k+1)^2-(2k+1)}{k^2}\in(0,1).
+\]
+Given \(\epsilon>0\), choose \(h>0\) with
+\(\Delta_*+h<1\) and \(h<\epsilon\).
+Take a prime \(p\) arbitrarily large with \(\log_2p>k+1\),
+then choose a prime \(q\) in the fixed-width logarithmic
+interval
+\[
+  \log p+\Delta_*\log 2 <\log q
+  \le \log p+(\Delta_*+h)\log2 .
+\]
+Such a pair exists by the preceding prime-interval estimate.
+Its \(\Delta\) satisfies \(0<\Delta_*<\Delta\le\Delta_*+h<1\),
+and the required separation holds.
+Equation~\eqref{eq:two-primes} now gives
+\[
+ 0<F(p^kq^k)-z
+   =\frac{k^2}{(k+1)^2}(\Delta-\Delta_*)<\epsilon .
+\]
+In particular the finite occupancy values are dense in \([0,1]\).
+The approximating integer can even be chosen to have precisely
+two distinct prime factors, both exceeding any prescribed cutoff.
+
+\section{Conclusion}
+
+For \(0\le a<b\le1\) choose a finite-core value inside \((a,b)\),
+using \eqref{eq:two-primes}. By Lemma~\ref{lem:core}, a sufficiently
+small open neighborhood of that value, contained in \((a,b)\),
+has positive \(\nu\)-mass. This proves Theorem~\ref{thm:main}.
+The variable \(Z\) lies in \([0,1]\); hence the support has no
+other points. For the distribution function \(G(z)=\nu((-\infty,z])\),
+\[
+ G(b)-G(a)=\nu((a,b])\ge\nu((a,b))>0.
+\]
+Full support and non-atomicity are distinct properties. The latter,
+proved in \cite{Cont}, is not needed in Lemmas~\ref{lem:upper}
+--\ref{lem:core} or the density construction. Together the two
+results show that the limiting distribution function is continuous
+and strictly increasing on the entire unit interval. They do not
+assert absolute continuity.
+
+\begin{thebibliography}{9}
+\bibitem{Cont}
+\emph{Continuity of the limiting distribution of dyadic divisor
+occupancy}, companion manuscript, 2026.
+\href{https://github.com/73is37backwards/loose-ends/blob/8bdcdbff421c44c9707a9b84c1a32437c2cc145a/problems/tenenbaum_dyadic_occupancy_continuity/paper.pdf}{Companion paper (merged revision \texttt{8bdcdbf})}.
+\bibitem{ET81}
+P.~Erd\H{o}s and G.~Tenenbaum,
+Sur la structure de la suite des diviseurs d'un entier,
+\emph{Ann. Inst. Fourier} \textbf{31} (1981), no.~1, 17--37.
+\href{https://doi.org/10.5802/aif.815}{DOI};
+\href{https://www.renyi.hu/~p_erdos/1981-35.pdf}{author archive}.
+\bibitem{HT88}
+R.~R.~Hall and G.~Tenenbaum,
+\emph{Divisors}, Cambridge Tracts in Mathematics \textbf{90},
+Cambridge University Press, 1988.
+\href{https://doi.org/10.1017/CBO9780511566004}{DOI}.
+\bibitem{RS62}
+J.~B.~Rosser and L.~Schoenfeld,
+Approximate formulas for some functions of prime numbers,
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\href{https://doi.org/10.1215/ijm/1255631807}{DOI}.
+\bibitem{T13}
+G.~Tenenbaum,
+Some of Erd\H{o}s' unconventional problems in number theory,
+thirty-four years later,
+in L.~Lov\'asz, I.~Z.~Ruzsa and V.~T.~S\'os (eds.),
+\emph{Erd\H{o}s Centennial}, Bolyai Society Mathematical Studies
+\textbf{25}, Springer, 2013, 651--681.
+Page numbers refer to the
+\href{https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf}{author's version}.
+\bibitem{U26}
+A.~Uyar,
+Hall--Tenenbaum theorems on dyadic divisor occupancy
+(Erd\H{o}s Problem 448) in Lean 4, technical note, 29 November 2026.
+\href{https://doi.org/10.5281/zenodo.24765141}{DOI}.
+\end{thebibliography}
+\end{document}
+

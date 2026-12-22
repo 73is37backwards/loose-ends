@@ -82,6 +82,7 @@ import problems.nathanson_rminimal_bases.lean.Main
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.Main
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.BinCrosswalk
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
+import problems.tenenbaum_occupancy_full_support.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -469,3 +470,12 @@ import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 #print axioms Occupancy.openBins_mem
 #print axioms Occupancy.mem_realDistributionSet
 #print axioms Occupancy.tenenbaum_occupancy_continuity_real
+
+#print axioms OccupancySupport.wideOccupancy_mul_le
+#print axioms OccupancySupport.wideTailLimit_tendsto_one
+#print axioms OccupancySupport.occupancy_lower_wide
+#print axioms OccupancySupport.prefix_tail_positive
+#print axioms OccupancySupport.two_prime_occupancy
+#print axioms OccupancySupport.finite_core_dense
+#print axioms OccupancySupport.occupancyLaw_full_support
+#print axioms OccupancySupport.tenenbaum_occupancy_strict_increasing
