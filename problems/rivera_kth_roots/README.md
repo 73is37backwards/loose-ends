@@ -1,6 +1,6 @@
 # Rivera's conjecture on kth roots of permutations
 
-**Source:** [Rivera, Conjecture 1.4](https://arxiv.org/abs/2611.38356).  
+**Source:** [Rivera, Conjecture 1.4](https://arxiv.org/abs/2611.38356v1).  
 **Status:** Proved for positive $k$; checked in Lean.  
 **Credit:** [Álex Lidón Murcia](../../CREDITS.md#human-credits).
 
@@ -10,7 +10,7 @@ Let $T_k(c)$ be the sum of the signs of permutations of $c$ elements whose $k$th
 
 ## Prior work
 
-Rivera proved the radical divisibility. [A. Curtis](https://doi.org/10.5281/zenodo.24645165) independently obtained the valuation; this proof avoids Dwork's lemma and is checked in Lean.
+Rivera proved the radical divisibility; [version 2](https://arxiv.org/abs/2611.38356v2) of the source records the resolution. [A. Curtis](https://doi.org/10.5281/zenodo.24645165) independently obtained the valuation; this proof avoids Dwork's lemma and is checked in Lean.
 
 ## Verification and files
 

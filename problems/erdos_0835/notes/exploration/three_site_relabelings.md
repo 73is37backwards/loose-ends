@@ -2,9 +2,9 @@
 
 Let $h$ be the indicator of an $S(k-1,k,2k)$. Call the sum above a $(k-1)$-set a star sum. Let $L_3(h)$ be the integer span of relabelings of $h$ by permutations supported on at most three sites.
 
-**Proposition.** For even $k\ge 6$, an element of $L_3(h)$ vanishing on the support of $h$ must have star sum divisible by $k/2$. Every multiple of $k/2$ occurs among such *signed* weights. Thus this restricted construction cannot produce an index-one or index-two mate. The proposition is not a restriction on arbitrary weights or relabelings.
+**Proposition A.** For even $k\ge 6$, an element of $L_3(h)$ vanishing on the support of $h$ must have star sum divisible by $k/2$. Every multiple of $k/2$ occurs among such *signed* weights. Thus this restricted construction cannot produce an index-one or index-two mate. The proposition is not a restriction on arbitrary weights or relabelings.
 
-## 2. Proof of A: balanced cut divisibility
+## 1. Proof of Proposition A: balanced cut divisibility
 
 Let δᵢⱼ(B) be one when the balanced cut (B,Ω−B) separates i,j, and zero otherwise. On any h-block B, a transposed copy takes value 1−δᵢⱼ(B). Indeed a split transposition produces a Johnson neighbor, which is not an h-block. Likewise a copy moved by a three-cycle on i,j,l takes value 1−(δᵢⱼ+δᵢₗ+δⱼₗ)/2 on h: every nonconstant membership pattern on those three sites produces a Johnson neighbor. Thus for z of star sum λ in L₃(h), there are integer edge weights q such that on h
 

@@ -13,4 +13,6 @@ Prior rank-one and binary/rank-two cases are credited, including [Ayre’s rank-
 
 ## Verification and files
 
+Lean checks the exact threshold for every rank and prime power, both the upper bound and the sharp example.
+
 [Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

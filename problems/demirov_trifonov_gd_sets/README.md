@@ -13,4 +13,6 @@ The manuscript credits Alon–Bourgain’s study of sum-free subgroups (GAFA 201
 
 ## Verification and files
 
+Lean checks the residue classification (`maxGD_iff_maximal_residues`) and that the explicit lifts are maximal GD sets containing $V_k$ or $W_k$ (`V_construction`, `W_construction`). That some maximal extension exists is immediate from Zorn's lemma; the explicit description is the result. The algorithm for finding the subgroup is proved in the paper and tested by a script.
+
 [Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

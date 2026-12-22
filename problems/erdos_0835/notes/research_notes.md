@@ -2,7 +2,7 @@
 
 **Update, 12 December 2026.** The [follow-up paper](../symmetries.pdf) proves the quadratic bound for a least solution and supersedes the involution restrictions in Sections 10–15. The [verification record](../PROBLEM.md) distinguishes the formal results from the group arguments. The dated notes below preserve the earlier stages.
 
-**Status:** Work in progress, 4 December 2026. Written proofs below have not been formalized in Lean. No further value of k is excluded; no claim of novelty is made. Prepared with ChatGPT assistance.
+**Status:** Work in progress, 4 December 2026. Written proofs below; only the parts marked by a *Lean* paragraph are formalized in Lean. No further value of k is excluded; no claim of novelty is made. Prepared with ChatGPT assistance.
 
 ## Setup and a useful cancellation identity
 
@@ -66,7 +66,7 @@ Run `python3 problems/erdos_0835/scripts/check_structural.py`. The script tests 
 
 # Part II: symmetries, large sets of quadruple systems, dead ends (5 December 2026)
 
-**Status:** written proofs, not formalized in Lean; computations in `scripts/check_symmetry.py` and `scripts/cyclic_large_set.py`. No new value of k is excluded. Prepared with Claude (Anthropic).
+**Status:** written proofs, formalized in Lean only where a *Lean* paragraph says so; computations in `scripts/check_symmetry.py` and `scripts/cyclic_large_set.py`. No new value of k is excluded. Prepared with Claude (Anthropic).
 
 ## 6. Color-permuting symmetries
 

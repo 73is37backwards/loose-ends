@@ -9,8 +9,10 @@ A compatible simplicial complex on ranked moment-curve vertices extends to an ex
 
 ## Prior work
 
-Lee–Nevo establish extension. This result gives an optimal algorithm. Lean checks the combinatorial calendar and greedy core, not the entire geometry or running-time analysis.
+Lee–Nevo establish extension. This result gives an optimal algorithm.
 
 ## Verification and files
+
+Lean checks greedy maximality, the threshold tests and the calendar invariants; the combined test assumes that each calendar read returns the live minimum. The geometry, the full algorithm and the running time are proved only in the paper.
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)

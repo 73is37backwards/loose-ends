@@ -9,8 +9,10 @@ Does the least order of a saturated transitive two-colouring avoiding a red $k$-
 
 ## Prior work
 
-The source gives the extremal avoiding order; the result constructs smaller saturated examples.
+The largest avoiding order is classical and quoted from the source; it is not formalized here. The contribution here is the construction of smaller saturated examples.
 
 ## Verification and files
+
+Lean checks the smaller saturated colourings. The Python program checks the 19-vertex colouring and every line of the written certificate.
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/) · [19-vertex certificate](certificate.txt)

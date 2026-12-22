@@ -4,8 +4,8 @@
 
 ## Prior and independent work
 
-- S. F. Jørgensen, arXiv:2502.15019 (20 February 2025), Proposition 4.5 and Example 4.6: k+1 composite and k = 10, 12, phrased as $\alpha(J(2k,k))<C_k$ (see Status). This is the earliest source we know for these cases.
-- Q. Ma and Q. Tang, [note on Problem 835](https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf) (forum, 31 December 2025): k+1 composite, by the divisibility conditions of derived designs and Lucas' theorem.
+- S. F. Jørgensen, arXiv:2502.15019 (20 February 2025), Proposition 4.5 and Example 4.6: k+1 composite and k = 10, 12, phrased as $\alpha(J(2k,k))<C_k$ (where $C_k=\binom{2k}{k}/(k+1)$ is the Catalan number). This is the earliest source we know for these cases.
+- J. Ma and Q. Tang, [note on Problem 835](https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf) (forum, 31 December 2025): k+1 composite, by the divisibility conditions of derived designs and Lucas' theorem.
 - [literature_and_barriers.md](literature_and_barriers.md) (9 December 2026) summarizes the sources and the forum thread, and records three barriers: every derived structure is a large set LS(t, t+1, k+1+t) whose divisibility conditions all hold when k+1 is prime; by Keevash's theorem an argument at a bounded level t can exclude only finitely many prime k+1; and integer-valued large sets exist, so no linear certificate modulo any m applies without symmetry.
 
 See the [problem page](https://www.erdosproblems.com/835), [forum](https://www.erdosproblems.com/forum/thread/835) and [literature summary](https://erdosproblems.ai/wiki/problems/set_systems/E0835). The latter records earlier exclusions of k = 10,12 in December 2025 and the derived-design argument in May 2026, as well as earlier complement-symmetry arguments. Direct verification of these forum dates remains pending; see the audit in the research notes. The original paper is unchanged.

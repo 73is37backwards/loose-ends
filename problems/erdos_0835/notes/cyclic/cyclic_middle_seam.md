@@ -16,9 +16,11 @@ remove the need for an integral lift to the full design.
 
 Let $X$ be the Boolean middle-layer matrix. Its centered Johnson
 equations are equivalent to the single family
-[
+
+$$
   K_O X + X K_F=\mathbf1,
-]
+$$
+
 where $K_O,K_F$ are the disjointness adjacency matrices. Indeed on a
 harmonic degree $j$ in level $s$ of a $(2s+1)$-set, the adjacency
 eigenvalue is $(-1)^j(s+1-j)$. This follows by counting supersets

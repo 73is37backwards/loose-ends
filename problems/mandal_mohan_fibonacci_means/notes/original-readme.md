@@ -54,7 +54,7 @@ The original Flynn-Connolly congruence is attributed in the manuscript. This res
 This settles Mandal–Mohan, arXiv:2611.32519v1, Remark 1.6 for all d ≡ 2 (mod 4), d ≥ 10, with arbitrary offsets. It also extends previously proved special powers (1, 2, 3) for d divisible by 4. The proof does not settle odd steps, step 6, or step 2.
 
 - `paper.tex` and `paper.pdf`: human-readable proof.
-- `EvenStride.lean`, `Lift.lean`, `Main.lean`, `Anti.lean`, `ExtraLift.lean`, `ExtraFib.lean`, `Final.lean`: standalone formal proof. The main declarations are `EvenStrideFinal.uniformOddBase` and `EvenStrideFinal.allEvenStridesExceptTwoAndSix`. The latter states unbounded odd lengths directly.
+- `EvenStride.lean`, `Lift.lean`, `EvenStrideMain.lean` (called `Main.lean` in the standalone package), `Anti.lean`, `ExtraLift.lean`, `ExtraFib.lean`, `Final.lean`: standalone formal proof. The main declarations are `EvenStrideFinal.uniformOddBase` and `EvenStrideFinal.allEvenStridesExceptTwoAndSix`. The latter states unbounded odd lengths directly.
 - `verify.sh`: compile all modules using Lean 4.36.0 (set `LEAN` to an executable path if needed); no Mathlib or external dependency. The two main declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 - `check.py`: independent finite numerical check by modular recurrence; no external dependency.
 

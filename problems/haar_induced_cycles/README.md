@@ -9,8 +9,10 @@ Every connected cubic Haar graph over a finite abelian group has an induced coll
 
 ## Prior work
 
-The paper distinguishes the [Davis short-factor cases](https://itsdavis.com/solved-conjectures/results/induced-cycles-short-factors/) and previously classified families from the full Haar case.
+The paper distinguishes the [Davis short-factor cases](https://itsdavis.com/solved-conjectures/results/induced-cycles-short-factors/) and previously classified families from the full Haar case. No external bound is used in the proofs.
 
 ## Verification and files
+
+Lean checks only the finite arithmetic. [One script](scripts/check_haar_constructions.py) rebuilds the selected vertices from Lean's certificates and checks their degrees; [another](scripts/check_haar_quotients.py) finds certificates independently, so its counts by type differ.
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)

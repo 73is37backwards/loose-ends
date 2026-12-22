@@ -14,4 +14,4 @@ For every odd base `b >= 3` and positive odd `c`, iterate the function `S(b,c,n)
 - `proof/`: Lean 4.36 proof from the literal `Nat.digits` definition. Main theorems: `Happy.swart_beck_conjecture` and `Happy.finite_cycle_good` in `HappyConjecture.lean`; no nonstandard axioms.
 - `verification/`: fresh Lean log and exact finite checks of 6,552 pair reductions and 4,200 digit constructions.
 
-Install pinned Lean using `elan`, then run `bash proof/verify.sh` in a network-enabled environment. Run `python verification/check.py` for the supplementary exact finite checks. Independent mathematical audits also checked 984 transfers into 82 cycles. The finite computations are not used in the proof.
+Install pinned Lean using `elan`, then run `bash proof/verify.sh` in a network-enabled environment. Run `python verification/check.py` for the supplementary exact finite checks. The finite computations are not used in the proof.

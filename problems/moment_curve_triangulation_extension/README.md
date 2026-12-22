@@ -13,4 +13,6 @@ Lee–Nevo and Froese–Renken supply the structural basis for the persistent gr
 
 ## Verification and files
 
+Lean checks the ordered-graph core: the allowed graph's property, its greatest persistent subgraph and the row sweep. The geometry, the Froese–Renken correspondence, the reconstruction and the running time are proved only in the paper.
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)

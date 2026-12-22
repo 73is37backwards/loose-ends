@@ -1,6 +1,6 @@
 # Erdős #835 — A small pooled matching filter, including a parity obstruction
 
-Research note, 15 December 2026. Companion ../scripts/check_pooled_link_parity.js. Conditional test, not a resolution. It gives a strict separation on the whole local k=6 common-data neighborhood, and a stronger separation from forced-edge propagation on **abstract** residual domains. The latter is not claimed to come from a full C, even locally.
+Research note, 15 December 2026. Companion ../../scripts/check_pooled_link_parity.js. Conditional test, not a resolution. It gives a strict separation on the whole local k=6 common-data neighborhood, and a stronger separation from forced-edge propagation on **abstract** residual domains. The latter is not claimed to come from a full C, even locally.
 
 ## 1. Local data and the two tests
 
@@ -42,4 +42,4 @@ On the 20 internal marker slots no color is forced. All external slots are fixed
 
 ## 4. Replay and scope
 
-Run node ../scripts/check_pooled_link_parity.js (or ordinary JS supporting BigInt). The checker verifies both k=6 link fixtures directly from their color strings, finds parity certificates using compressed elimination, and verifies the abstract fixture's vertex, disjointness, scalar, fractional and mod-2 claims. k=2,4 have no H of this type. No global exclusion, valid full predecessor, or originality claim here.
+Run node ../../scripts/check_pooled_link_parity.js (or ordinary JS supporting BigInt). The checker verifies both k=6 link fixtures directly from their color strings, finds parity certificates using compressed elimination, and verifies the abstract fixture's vertex, disjointness, scalar, fractional and mod-2 claims. k=2,4 have no H of this type. No global exclusion, valid full predecessor, or originality claim here.

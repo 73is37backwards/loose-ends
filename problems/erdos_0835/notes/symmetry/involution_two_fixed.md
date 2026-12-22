@@ -113,8 +113,9 @@ G = ℤ_17 (Corollary 6.3(4) leaves ℤ_17 and D_17), and otherwise |G| divides 
 gave 210). In particular Theorem 7.3's conclusion "a symmetry of order 17 forces G = ℤ_17" no longer
 needs the computer search; the search remains an independent check.
 
-What remains open in the cyclic route: G = ℤ_p (k = 16: the 242 starter classes of
-`cyclic_star_coloring.md` Section 5, classes 0–68), and of course colorings with trivial or
+What remains open in the cyclic route: G = ℤ_p (at k = 16, by
+`cyclic_star_coloring.md` Sections 3 and 5, the least starter class of the partition is one of
+classes 1–66), and of course colorings with trivial or
 odd-order symmetry.
 
 ## 4. Other facts about the dihedral configuration (Proved, now superseded)
@@ -179,12 +180,4 @@ k−1 points. With T = 0 the existing identity gives `-(k+1) C = 2^k - C` (k % 4
 `central_lt_two_pow`. Then `no_dihedral` and `involution_fpf_all` extend to every even k ≥ 6, and
 `involution_two_fixed_mod8` becomes a contradiction (odd order for k ≡ 0 mod 8).
 
-## 7. Novelty and suggested updates
-
-Not in the repository: Section 15 treats only fixed-point-free involutions (σB = B^c); Corollary 12.5
-uses τ but only T ≥ 0; Corollary 15.4(3) and the README state that for k ≡ 0 (mod 8) involutions with
-two fixed points remain and that D_{k+1} remains possible. No literature search was made; the step is
-elementary and may be known. Texts to update if accepted: README ("D_{k+1} remains possible only for
-k ≡ 0 (mod 8)", Section 15 summary), research notes Corollary 15.4(3) and the k = 16 paragraph after
-it, Section 12 closing remark, Theorem 7.3 consequences, `cyclic_star_coloring.md` item 4 (now a
-third proof).
+No literature search was made; the step of Theorem 2 is elementary and may be known.

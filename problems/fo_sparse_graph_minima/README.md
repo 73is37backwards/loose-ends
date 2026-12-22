@@ -13,4 +13,6 @@ The saturation consequence was announced by Calbet–Freschi. The paper proves i
 
 ## Verification and files
 
+The Lean theorem represents a finite graph as a disjoint union of connected graphs. That every finite simple graph has this form is standard and is not formalized as a separate lemma.
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)

@@ -9,8 +9,10 @@ The conjecture bounds independent domination by the size of a smallest maximal m
 
 ## Prior work
 
-[Afrasyab](https://arxiv.org/abs/2609.10783) had a cubic counterexample. The construction here extends the failure to every positive multiple of three.
+A [Zenodo record of August 2026](https://doi.org/10.5281/zenodo.21852504) had already given a cubic counterexample. [Afrasyab](https://arxiv.org/abs/2609.10783) proved that the same graph also has domination number 16. The construction here extends the failure to every positive multiple of three.
 
 ## Verification and files
+
+Lean checks regularity, the matching of size $15t$ and the lower bound $16t$, which suffice for the refutation. That $16t$ is exact follows from the twin argument and the computation for $t=1$ in the notes.
 
 [Lean](lean/) · [Checks](scripts/) · [Technical notes](NOTES.md)
