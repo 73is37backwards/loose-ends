@@ -78,6 +78,7 @@ import problems.croot_fourier_restriction.lean.Main
 import problems.tao_asymmetric_bsg.lean.Main
 import problems.nathanson_binary_dense_comparison.lean.Main
 import problems.erdos_hall_separable_density.lean.Paper
+import problems.nathanson_rminimal_bases.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -437,3 +438,14 @@ import problems.erdos_hall_separable_density.lean.Paper
 #print axioms ErdosHall.mem_realPrefixSet
 #print axioms ErdosHall.erdos_hall_A_ratio
 #print axioms ErdosHall.erdos_hall_A_littleO
+
+#print axioms NathansonRMinimal.collisions_le
+#print axioms NathansonRMinimal.local_separation
+#print axioms NathansonRMinimal.witness_extension
+#print axioms NathansonRMinimal.actual_builder
+#print axioms NathansonRMinimal.Chain.rep_freeze
+#print axioms NathansonRMinimal.scheduled_witness
+#print axioms NathansonRMinimal.Chain.chain_robust
+#print axioms NathansonRMinimal.Chain.sparse_D_F
+#print axioms NathansonRMinimal.residue_basis_density
+#print axioms NathansonRMinimal.nathanson_problem20

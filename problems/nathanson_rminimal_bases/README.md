@@ -1,0 +1,18 @@
+# Nathanson: higher-order r-minimal asymptotic bases
+
+**Source:** [Nathanson, Problem 20 (2008), p. 10](https://arxiv.org/abs/0807.2073v1).  
+**Status:** Proved for every integer h ≥ 3 and r ≥ 2; existence and density checked in Lean.
+
+## Statement and result
+
+An asymptotic basis of order h is a set A of nonnegative integers from which every sufficiently large integer is a sum of exactly h members, allowing repetitions. The basis is r-minimal if deleting any subset S preserves that property exactly when |S| < r.
+
+We construct such a basis for every h ≥ 3 and r ≥ 2, with asymptotic density 1/h. The construction uses separated finite levels and designated sums with r disjoint representations. The density is optimal by the existing upper bound of Nathanson and Sárközy (1989).
+
+## Prior work
+
+Erdős and Nathanson constructed r-minimal bases of order two (1975, 1979). Their 1988 paper and [Chen–Yang (2026)](https://arxiv.org/abs/2609.08706v1) concern density constructions for ordinary minimality, not the higher-order r-minimal question. The new construction controls several prescribed representations at once.
+
+## Verification and files
+
+[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
