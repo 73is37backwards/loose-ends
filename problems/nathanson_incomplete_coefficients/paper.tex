@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Incomplete coefficients with arithmetic-progression minimisers}
+\author{}
+\date{}
+\begin{document}
+\begin{center}\large\bfseries Incomplete coefficients with arithmetic-progression minimisers\end{center}
+All intervals denote integer intervals. For a finite set of integers $A$, put $f(A)=\{x+2y+5z:x,y,z\in A\}$.
+A coefficient sequence is complete if its subset sums contain all integers from zero to the sum of its coefficients.
+Nathanson proved that complete positive coefficients force the minimising $k$-sets to be arithmetic progressions, and asked whether completeness is necessary \cite[Theorem 4 and Section 6, Problems (1)--(2)]{Nathanson}.
+For this form, his Lemma 3 gives eight pair values, and Lemma 2 then gives $7k-6$ (as in Theorem 3). Bukh \cite[Theorem 2]{Bukh} and Shakan \cite[Theorem 1.1]{Shakan} give the respective general bounds $8k-o(k)$ and $8k-O(1)$. We give the exact minimum and a negative answer to the necessity question.
+\paragraph{Theorem.}
+For every finite $A\subset\mathbb Z$ of cardinality $k\ge3$,
+\[
+ |f(A)|\ge 8k-7,
+\]
+with equality if and only if $A$ is an arithmetic progression.
+
+\paragraph{Pairs and triples.}
+Translation and nonzero dilation preserve $|f(A)|$. Thus a pair always gives eight values, since the subset sums of $1,2,5$ are
+$0,1,2,3,5,6,7,8$.
+An arithmetic-progression triple gives 17 values: $f(\{0,1,2\})=[0,16]$. Other triples give at least 21.
+
+Normalise such a triple to $\{0,a,b\}$ with integers $0<a<b$, $\gcd(a,b)=1$ and $b\ne 2a$.
+Every choice of $x,y,z$ determines a vector $(u,v)$ such that $x+2y+5z=ua+vb$, where $u,v$ are sums of disjoint subsets of the coefficients.
+The eight coefficient subset sums are all distinct, so the 27 triples of choices give 27 distinct vectors.
+Each coordinate belongs to $[0,8]$.
+If two vectors give the same value, then $a(u-u')=b(v'-v)$, and $u-u'$ cannot vanish (as then $v=v'$).
+Consequently $b\mid (u-u')\ne0$, so $b\le8$.
+For $b>8$ all 27 values are distinct. For $b\le8$, enumerate $1\le a<b$ with $b\ne2a$ (including non-primitive pairs). The minimum for each $b$ is:
+\[
+\begin{array}{c|rrrrrrr}
+b&2&3&4&5&6&7&8\\
+\min |f(\{0,a,b\})|&-&21&24&23&21&24&24
+\end{array}
+\]
+Direct enumeration of the 27 values gives every entry; the case $b=2$ has no nonprogression. The bound is sharp at $\{0,1,3\}$.
+
+\paragraph{Local to global.}
+Write $A=\{a_0<a_1<\cdots<a_n\}$, where $n=k-1$.
+For $0\le i\le j\le n$, let $B_{ij}=\{a_i,\ldots,a_j\}$.
+Since the coefficients are positive and total 8, $f(B_{ij})\subset [8a_i,8a_j]$.
+As in Nathanson's block bound \cite[Lemma 2]{Nathanson}, splitting $B_{ij}$ at any index $t$ gives
+\[
+ |f(B_{ij})|\ge |f(B_{it})|+|f(B_{tj})|-1. \tag{1}
+\]
+Indeed, both component images lie in $f(B_{ij})$, and their containing intervals meet only at $8a_t$.
+
+Pair and triple bounds and (1) imply
+\[
+ |f(B_{ij})|\ge 8(j-i)
+\]
+for every $i\le j$: split off two gaps repeatedly, using a triple of at least 17 values and deducting one shared endpoint, with a final singleton or pair as needed.
+If $A$ is not an arithmetic progression, some $a_i,a_{i+1},a_{i+2}$ have unequal gaps. Apply (1) twice, using the stronger triple estimate:
+\[
+\begin{aligned}
+|f(A)|&\ge |f(B_{0i})|+|f(B_{i,i+2})|+|f(B_{i+2,n})|-2\\
+&\ge8i+21+8(n-i-2)-2=8n+3>8n+1.
+\end{aligned}
+\]
+If $A$ is an arithmetic progression, normalise to $[0,n]$ with $n\ge2$. Then $[0,n]+2\cdot[0,n]=[0,3n]$ (the dot denotes scalar dilation), so the intervals $[5z,5z+3n]$ for $0\le z\le n$ cover $[0,8n]$.
+Thus $|f(A)|=8n+1=8k-7$, proving the theorem.
+
+\paragraph{Consequences.}
+For $k=1,2$ every set is an arithmetic progression. Thus the incomplete sequence has only progression minimisers for every $k$, refuting the necessity in Problem (1), but not settling its full classification. For Problem (2), any fixed $k\ge3$ gives a counterexample; if equality were required for all $k$, the implication would follow from $k=2$. The proofs and finite cases are verified in Lean, with an independent Python check.
+
+\begin{thebibliography}{1}
+\bibitem{Nathanson} M.~B.~Nathanson, \emph{Inverse problems for linear forms over finite sets of integers}, J. Ramanujan Math. Soc. \textbf{23} (2008), no.~2, 151--165; \href{https://arxiv.org/abs/0708.2304v2}{arXiv:0708.2304v2} (2007).
+\bibitem{Bukh} B.~Bukh, \emph{Sums of dilates}, Combin. Probab. Comput. \textbf{17} (2008), 627--639; \href{https://arxiv.org/abs/0711.1610v3}{arXiv:0711.1610v3}.
+\bibitem{Shakan} G.~Shakan, \emph{Sum of many dilates}, Combin. Probab. Comput. \textbf{25} (2016), 460--469; \href{https://arxiv.org/abs/1402.4721v7}{arXiv:1402.4721v7}.
+\end{thebibliography}
+\end{document}

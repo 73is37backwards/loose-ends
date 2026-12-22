@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Complementary sequences with two advanced subscripts}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\noindent\textbf{Abstract.}
+We solve the complementary equation $a_n=b_{pn}+b_{qn}$ for positive
+integers $p,q$ with $\gcd(p,q)\ge2$. The solutions have explicit periodic
+gap patterns. Specializing to $p=h$, $q=kh$ proves the initial-term and
+first recurrence assertions of Kimberling and Moses's Conjecture~6 (2021)
+and corrects the two period parameters in its remaining assertions.
+
+
+\section{Explicit solution}
+Call two strictly increasing sequences complementary if their ranges
+partition the positive integers. All sequence indices start at zero.
+
+\begin{theorem}\label{main}
+Let $p,q\ge1$, $d=\gcd(p,q)\ge2$, $H=p+q$, $L=H+1$ and $D=H/d$.
+The equation
+\[
+a_n=b_{pn}+b_{qn},\qquad b_0=1
+\]
+has a unique complementary solution. Put $c_n=2$ if $D\mid n$ and
+$c_n=3$ otherwise. Its terms are
+\begin{align}
+a_n&=Ln+c_n,\label{first}\\
+b_{Hu+r}&=Lu+r+1+\varepsilon_{u,r},
+\qquad u\ge0,\quad 0\le r<H.\label{second}
+\end{align}
+Here $\varepsilon_{u,r}=1$ if $r+1\ge c_u$, and $0$ otherwise.
+In particular, $a_{n+D}=a_n+LD$ and $b_{j+HD}=b_j+LD$.
+\end{theorem}
+
+\begin{proof}
+Partition the positive integers into consecutive blocks
+$Lu+1,\ldots,Lu+L$, $u\ge0$. Equation~\eqref{first} selects position $c_u$
+from each block. Equation~\eqref{second} lists the remaining $H$ positions
+in increasing order. The two sequences are thus strictly increasing and
+complementary, with $b_0=1$.
+
+Write $pn=Hu+r$ and $qn=Hv+t$, where $0\le r,t<H$. Their sum is
+$Hn$, so $r+t$ is either zero or $H$. The zero case occurs precisely
+when $H\mid pn$. Since $\gcd(p,H)=d$, this is equivalent to $D\mid n$.
+
+If $r+t=0$, then $r=t=0$ and $u+v=n$. The indicator in
+\eqref{second} is zero for both terms, giving
+\[
+b_{pn}+b_{qn}=L(u+v)+2=Ln+2.
+\]
+If $r+t=H$, then $r,t>0$; each is a multiple of $d$ and hence
+at least two. Both indicators are now one, because $c_u,c_v\le3$.
+Using $u+v=n-1$ gives
+\[
+b_{pn}+b_{qn}=L(u+v)+r+t+4=L(n-1)+H+4=Ln+3.
+\]
+Thus the equation holds at every index. The translations by $D$ blocks
+follow from $c_{u+D}=c_u$.
+
+For uniqueness, compare any two solutions by strong induction on the
+positive integer $z$. Assume that membership in either first-sequence
+range agrees for all positive integers below $z$. By complementarity,
+the same holds for the second-sequence ranges. If $z=a_n$, both
+$b_{pn}$ and $b_{qn}$ are below $z$, since they are positive and sum
+to $z$. The ordered second-sequence prefixes below $z$ agree, so the
+summands have the same indices and values in the other solution;
+hence $z=a'_n$. Reversing the roles proves the converse. Induction
+shows that both ranges coincide, and strict increase determines each
+sequence from its range.
+\end{proof}
+
+\newpage
+\section{Resolution of Conjecture 6}
+Kimberling and Moses \cite[Section 3, Conjecture 6, p.~8]{KM}
+consider $a_n=b_{hn}+b_{khn}$, $h,k\ge2$. With $p=h$, $q=kh$,
+Theorem~\ref{main} gives $D=k+1$, $H=h(k+1)$ and
+\[
+a_n=(h(k+1)+1)n+c_n,
+\]
+where $c_n=2$ if $(k+1)\mid n$ and $c_n=3$ otherwise. This yields $a_0=2$ and $a_n=nh(k+1)+n+3$ for $1\le n\le k$,
+the stated initial terms. It also recovers the case $h=k=2$ already
+proved in \cite[Theorem 3]{KM}. The translation identities imply the
+two recurrences
+\begin{align*}
+a_n&=a_{n-1}+a_{n-k-1}-a_{n-k-2} &&(n\ge k+2),\\
+b_n&=b_{n-1}+b_{n-m}-b_{n-m-1} &&(n\ge m+1),
+\end{align*}
+where the correct $m=HD=h(k+1)^2$. In particular, the first recurrence
+in the conjecture is correct.
+
+The correct modulus for the residue classes represented by
+$a_0,\ldots,a_k$ is
+\[
+P=LD=(k+1)(h(k+1)+1).
+\]
+Indeed, for $n=Dv+r$ with $0\le r<D$, the first formula gives
+$a_n=Pv+a_r$, and $0<a_r<P$. Every positive integer in one of these
+residue classes is therefore a term, and no other positive integer is.
+
+The printed modulus $(k+1)(2k+h+1)$ and printed recurrence index
+$(k+2)hk+h-5$ are not valid in general. For the modulus, take $h=3$,
+$k=2$: the printed value is $24$ and $a_0,a_1,a_2=2,13,23$,
+but $a_3=32\equiv8\pmod{24}$. For the second recurrence, take $h=k=2$:
+the printed index is $m=13$, whereas
+\[
+b_{19}+b_5=24+7=31\ne30=22+8=b_{18}+b_6.
+\]
+These refute the respective assertions as printed. The corrected
+modulus and index above apply for every $h,k\ge2$.
+ 
+\begin{thebibliography}{1}
+\bibitem{KM}
+C. Kimberling and P. J. C. Moses,
+Complementary equations with advanced subscripts,
+\emph{Journal of Integer Sequences} \textbf{24} (2021), Article 21.3.3.
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}.
+\end{thebibliography}
+\end{document}

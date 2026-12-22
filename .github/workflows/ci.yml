@@ -46,7 +46,7 @@ jobs:
           fi
           changed=$(git diff --name-only "$base" HEAD)
           echo "$changed"
-          if echo "$changed" | grep -qE '\.lean$|^lakefile\.toml$|^lake-manifest\.json$|^lean-toolchain$|^\.github/workflows/ci\.yml$'; then
+          if echo "$changed" | grep -qE '\.lean$|^lakefile\.toml$|^lake-manifest\.json$|^lean-toolchain$|^\.github/workflows/ci\.yml$|^\.github/check_axioms\.py$'; then
             echo "lean=true" >> "$GITHUB_OUTPUT"
           else
             echo "lean=false" >> "$GITHUB_OUTPUT"
@@ -61,8 +61,6 @@ jobs:
       - name: Check axioms
         if: steps.changes.outputs.lean == 'true'
         run: |
+          set -o pipefail
           lake env lean .github/axioms.lean | tee axioms.txt
-          expected=$(grep -c '^#print axioms' .github/axioms.lean)
-          found=$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' axioms.txt)
-          echo "$found of $expected theorems use only the standard axioms"
-          test "$found" -eq "$expected"
+          python3 .github/check_axioms.py .github/axioms.lean axioms.txt
