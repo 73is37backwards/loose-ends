@@ -2,7 +2,7 @@
 
 ## Human credits
 
-Álex Lidón Murcia researched these problems, verified the results, and contributed to their resolution: [Erdős #835](problems/erdos_0835/), [Rivera’s conjecture](problems/rivera_kth_roots/), and [recursive-line Zarankiewicz at 14 by 4](problems/zarankiewicz_rl_14x4/).
+Álex Lidón Murcia researched these problems, verified the results, and contributed to their resolution (or partial results): [Erdős #835](problems/erdos_0835/), [Rivera’s conjecture](problems/rivera_kth_roots/), and [recursive-line Zarankiewicz at 14 by 4](problems/zarankiewicz_rl_14x4/).
 
 ## Role of AI
 
