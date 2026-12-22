@@ -1,0 +1,31 @@
+# The sharp constant in Hardy's inequality on a finite interval
+
+**Source.** I. Gadjev, *Bounds and almost extremisers for the finite-interval Hardy inequality for all p > 1*, [arXiv:2612.10593v3](https://arxiv.org/abs/2612.10593v3) (14 December 2026), Remark 4.3. The value of the limit was conjectured by J. J. Bolmarcich, *J. Math. Anal. Appl.* 56 (1976), 84–101 ([doi](https://doi.org/10.1016/0022-247X(76)90009-3)), p. 87, for a class of kernels that contains Hardy's.
+
+**Status.** Solved for Hardy's kernel, with power weights: the limit exists and has the conjectured value. It follows from an exact formula for the sharp constant. Bolmarcich's conjecture for other kernels is not settled here.
+
+## Statement and result
+
+Let $p>1$, $q=p/(p-1)$, $0<a<b<\infty$, and let $d(a,b)$ be the best constant in
+
+$$\int_a^b\Bigl(\frac1x\int_a^xf\Bigr)^p\,dx\le d(a,b)\int_a^bf^p\,dx,\qquad f\ge0.$$
+
+Bolmarcich proved that $q^p-d(a,b)$ has order $\ln^{-2}(b/a)$ for long intervals and conjectured the coefficient. Gadjev, for $1<p<2$, asked for the expansion $q^p\bigl(1-A(p)\ln^{-2}(b/a)+o(\ln^{-2}(b/a))\bigr)$ with an explicit $A(p)$. We prove, for all $p>1$:
+
+- **Exact formula.** $d(a,b)=1/\mu$, where $\mu>q^{-p}$ is the unique solution of $\int_0^\infty\frac{ds}{\mu-(p-1)s+(p-1)s^q}=\ln\frac ba$. Equality with a finite right side holds exactly for the multiples of one explicit function.
+- **Asymptotics.** $\ln^2(b/a)\bigl(q^p-d(a,b)\bigr)\to2\pi^2q^{p+1}$ as $b/a\to\infty$, that is, $A(p)=2\pi^2q$. The paper also gives the next term.
+
+Both hold with a power weight $x^\theta$ on both sides, the first for all real $\theta$ and the second for $\theta<p-1$ with the corresponding constants.
+
+## Prior work
+
+- For $p=2$ the exact constant is due to [Dimitrov–Gadjev–Ismail](https://arxiv.org/abs/2306.08172), and with power weights to [Gesztesy–Pang](https://arxiv.org/abs/2408.01884). For $p\ne2$ Bolmarcich proved the right order in 1976, and Gadjev recently proved two-sided bounds of this order ([p ≥ 2](https://doi.org/10.1007/s10476-026-00151-7), [weights](https://arxiv.org/abs/2606.09067), [all p](https://arxiv.org/abs/2612.10593v3)).
+- For the finite discrete inequality the analogous limit is attributed to Ackermans (1964) in [arXiv:2612.13332](https://arxiv.org/abs/2612.13332v3); see also [Gao](https://arxiv.org/abs/0712.1777). [Huang](https://arxiv.org/abs/2609.10598v2) gave a full expansion. These papers do not cover the continuous case.
+- For general weights, [Boyd (1969)](https://doi.org/10.2140/pjm.1969.30.367) showed that the best constant is attained and that the extremal functions are given by a boundary value problem; see also Beesack (1961) and Tomaselli (1969). What is new here is the explicit solution for power weights and its asymptotics, not the method.
+
+## Verification and files
+
+Lean proves the exact formula, existence and uniqueness of $\mu$, that equality with a finite right side holds, among measurable $f\ge0$, exactly for the multiples of one positive function, and the limit, for all weights as above and with no external premise. The explicit form of the extremal function is used inside the Lean proof but is not part of the final statement. The next term of the expansion and the short-interval asymptotics are proved only in the paper.
+
+- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
