@@ -1,6 +1,6 @@
 module
 
-public import problems.mandal_mohan_fibonacci_means.lean.Main
+public import problems.mandal_mohan_fibonacci_means.lean.EvenStrideMain
 
 @[expose] public section
 

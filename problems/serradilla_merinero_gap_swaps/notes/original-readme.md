@@ -12,7 +12,7 @@ Answers to Serradilla-Merinero, [Question 8.2, arXiv:2612.26281v1](https://arxiv
 ## Included files
 
 - `paper.tex` and `paper.pdf`: human-readable proof.
-- `proof/`: Lean 4.36.0 formalization, Mathlib pinned to fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Run `bash verify.sh` from that directory with elan/Lake installed. In particular, `SwapOrbit.whole_orbit` and `SerradillaMerino.count_sandwich` express the complete claims.
+- `proof/`: Lean 4.36.0 formalization, Mathlib pinned to fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Run `bash verify.sh` from that directory with elan/Lake installed. In particular, `SwapOrbit.whole_orbit` and `SerradillaMerinero.count_sandwich` express the complete claims.
 - `verification/`: independent finite computational checks, supplemental only. The Lean proof and analytic proof do not depend on these checks.
 
 The original paper's Question 8.1 and Question 8.3 are not addressed.

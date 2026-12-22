@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Interval.Finset.Nat
-public import problems.serradilla_merino_gap_swaps.lean.Orbit
+public import problems.serradilla_merinero_gap_swaps.lean.Orbit
 
 @[expose] public section
 namespace SwapOrbit

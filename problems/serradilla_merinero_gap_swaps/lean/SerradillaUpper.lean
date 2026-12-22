@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 open scoped BigOperators
-namespace SerradillaMerino
+namespace SerradillaMerinero
 
 /-- Finite gap encoding of a numerical semigroup with Frobenius F. -/
 def GapSet (G : Finset ℕ) (g F : ℕ) : Prop :=
@@ -221,4 +221,4 @@ theorem typeA_upper_count (g k : ℕ) (hgk : k≤g) (hk : 3≤k)
   obtain ⟨F,hF,hA⟩ := hfam G hG
   exact upperMenu_mem hF hA
 
-end SerradillaMerino
+end SerradillaMerinero

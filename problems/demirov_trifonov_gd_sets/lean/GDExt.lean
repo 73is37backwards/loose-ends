@@ -188,6 +188,31 @@ theorem W_solution {k : ℕ} (hk : 3 ≤ k) :
   exact ⟨S,(W_subset hk hpk).trans hV,hS⟩
 
 
+/-- The residue classification: the maximal GD sets containing `V p` are exactly the lifts of
+the inclusion-maximal sum-free multiplicative subgroups of the nonzero residues modulo `p`. -/
+theorem maxGD_iff_maximal_residues {p : ℕ} [Fact p.Prime] {S : Set ℕ} :
+    (MaxGD S ∧ V p ⊆ S) ↔
+      ∃ H : Set (ZMod p), Good H ∧ (∀ K, Good K → H ⊆ K → K ⊆ H) ∧ S = lift H := by
+  constructor
+  · rintro ⟨hS, hV⟩
+    exact ⟨image p S, image_good hS.1 hV, maxGD_image_max hS hV, maxGD_eq_lift_image hS hV⟩
+  · rintro ⟨H, hH, hmax, rfl⟩
+    exact ⟨maximal_lift hH hmax, lift_contains hH⟩
+
+/-- The construction for the arithmetic family. The extension is the explicit set `lift H`; the
+bare existence of a maximal extension would already follow from Zorn's lemma. -/
+theorem V_construction {k p : ℕ} [Fact p.Prime] (hpk : p ∣ k) {H : Set (ZMod p)}
+    (hH : Good H) (hmax : ∀ K, Good K → H ⊆ K → K ⊆ H) :
+    V k ⊆ lift H ∧ MaxGD (lift H) :=
+  ⟨(V_mono hpk).trans (lift_contains hH), maximal_lift hH hmax⟩
+
+/-- The construction for the geometric family. -/
+theorem W_construction {k p : ℕ} [Fact p.Prime] (hk : 3 ≤ k) (hpk : p ∣ k-1)
+    {H : Set (ZMod p)} (hH : Good H) (hmax : ∀ K, Good K → H ⊆ K → K ⊆ H) :
+    W k ⊆ lift H ∧ MaxGD (lift H) :=
+  ⟨(W_subset hk hpk).trans (lift_contains hH), maximal_lift hH hmax⟩
+
+
 theorem good_nonzero {p : ℕ} {H : Set (ZMod p)} (h : Good H) {a : ZMod p}
     (ha : a ∈ H) : a ≠ 0 := by
   rintro rfl
