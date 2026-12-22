@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\I}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The sharp constant in Steinerberger's support question}
+\end{center}
+\begin{abstract}
+Let $\mu$ be a probability measure on $[-r,r]$ whose cosine transform
+$\int\cos(ax)\,d\mu(x)$ vanishes for every $a$ in a set $A$ of positive
+reals. We prove that $\sum_{a\in A}a^{-2}\le r^2/2$, with equality for
+the symmetric two-point measure and the set of all positive zeros of its transform. This gives the optimal constant in an
+estimate proposed by Steinerberger and first proved, with a smaller
+constant, by Schubr: a nonnegative function on $\R/\Z$ of positive mass whose
+Fourier coefficients vanish on a finite set $A$ of positive integers has support radius
+at least $\frac1{\pi\sqrt2}(\sum_{a\in A}a^{-2})^{1/2}$. By duality, every
+finite set $A$ of frequencies carries a cosine polynomial that is positive
+on $[-R,R]$ whenever $R^2<2\sum_{a\in A}a^{-2}$. Combining the same duality with
+Schubr's density bound, we determine up to an absolute constant the
+longest zero-free interval of trigonometric polynomials whose frequencies
+are the squares $N^2,(N+1)^2,\dots,(N+K)^2$. This answers the asymptotic part of
+a question of Kozma and Oravecz.
+\end{abstract}
+
+\section{Results}
+
+Problem 44 of Steinerberger's list \cite{S25} concerns a finite set $A$
+of positive integers. It asks for the smallest $r>0$ such that some
+function $f\ge0$ on the circle, supported in $(-r,r)$ and with
+$\int f>0$, satisfies $\widehat f(a)=0$ for all $a\in A$. The elementary
+bound is $r\gtrsim1/\min A$, and the list asks whether there is an
+estimate like
+\begin{equation}\label{question}
+ r\gtrsim\Bigl(\sum_{a\in A}\frac1{a^2}\Bigr)^{1/2}
+ \qquad\text{``or something along these lines''.}
+\end{equation}
+Schubr \cite{Sch} recently answered this question affirmatively. In the
+normalization $\T=\R/\Z$ used below he proved
+\begin{equation}\label{schubr}
+ r\ge\frac1{4\sqrt2}\Bigl(\sum_{a\in A}\frac1{a^2}\Bigr)^{1/2}
+ \qquad\text{and}\qquad
+ r\ge\frac1{2T}\sum_{a\in A,\,a<T}\log\frac Ta\quad(T>0),
+\end{equation}
+both from Jensen's formula, and remarked that the first constant is not
+optimized. We find the optimal constant, which is $1/(\pi\sqrt2)$. The proof
+below weighs the real zeros of the transform against the nonreal ones. No integrality is needed.
+
+\begin{theorem}\label{main}
+Let $r\ge0$, let $\mu$ be a probability measure on $[-r,r]$, and let $A$ be
+a set of positive real numbers with $\int\cos(ax)\,d\mu(x)=0$ for every
+$a\in A$. Then
+\begin{equation}\label{mainineq}
+ \sum_{a\in A}\frac1{a^2}\le\frac{r^2}{2}.
+\end{equation}
+For $r>0$, equality holds for $\mu=\frac12(\delta_r+\delta_{-r})$ and
+$A=\{(2k+1)\pi/(2r):k\ge0\}$.
+\end{theorem}
+
+On the circle $\T=\R/\Z$, with
+$\widehat f(a)=\int_{\T}f(x)\e^{-2\pi\I ax}\,dx$, the frequencies in
+Theorem \ref{main} are $2\pi a$. On $\R/2\pi\Z$, with characters
+$\e^{\I ax}$, they are $a$ itself, and the corresponding inequality is
+\eqref{mainineq}.
+
+\begin{corollary}\label{steiner}
+Let $A$ be a finite set of positive integers. Let $f\ge0$ be integrable on
+$\T$ with $\int f>0$, supported in $[-r,r]$ with $r\le\frac12$, and
+$\widehat f(a)=0$ for all $a\in A$. Then
+\[
+ r\ \ge\ \frac1{\pi\sqrt2}\Bigl(\sum_{a\in A}\frac1{a^2}\Bigr)^{1/2}.
+\]
+The constant $1/(\pi\sqrt2)$ is optimal, even when $A$ is restricted to
+finite sets of odd integers.
+\end{corollary}
+
+The question is dual to one about trigonometric polynomials. Condition (ii)
+below is the dual form of Schubr's density bound, the second estimate in
+\eqref{schubr}.
+
+\begin{theorem}\label{poly}
+Let $A$ be a finite set of positive real numbers and $R\ge0$. Each of the
+following conditions implies that there are real numbers $c_a$ with
+$\sum_{a\in A}c_a\cos(ax)>0$ for all $|x|\le R$:
+\begin{enumerate}
+\item[(i)] $R^2<2\sum_{a\in A}a^{-2}$;
+\item[(ii)] $A\subset(0,T]$ and
+ $R\,T<\pi\sum_{a\in A}\log(T/a)$ for some $T>0$.
+\end{enumerate}
+\end{theorem}
+
+For a finite symmetric set $S\subset\Z\setminus\{0\}$, let $M(S)$ be the
+supremum of the lengths of intervals $I\subset[0,1]$ on which some real
+trigonometric polynomial $\sum_{s\in S}c_s\e^{2\pi\I sx}$ has no zero.
+Kozma and Oravecz \cite{KO} proved
+$M(S)\le\sum_{s\in S}1/(4|s|)$; see \cite{S24} for extensions to higher
+dimensions and to eigenfunctions. With $S=A\cup(-A)$, Theorem
+\ref{poly}(i) gives the companion lower bound, so that
+\begin{equation}\label{two}
+ \frac{\sqrt2}{\pi}\Bigl(\sum_{a\in A}\frac1{a^2}\Bigr)^{1/2}
+ \le M(S)\le\frac12\sum_{a\in A}\frac1a .
+\end{equation}
+Question 2 of \cite{KO} takes $S=\{\pm n^2:N\le n\le N+K\}$. The upper
+bound is then $O(1/N)$, even as $K\to\infty$, and the authors ask whether
+the asymptotic is truly $O(1/N)$ or even lower. It is of exact order $1/N$
+as soon as $K\ge N$; in general the order is as follows.
+
+\begin{theorem}\label{squares}
+For all integers $N\ge1$ and $K\ge0$,
+\[
+ \frac{\min(N,K)+1}{4\e N^2}\ \le\ M\bigl(\{\pm n^2:N\le n\le N+K\}\bigr)
+ \ \le\ \frac{\min(N,K)+1}{2N^2}.
+\]
+\end{theorem}
+
+This settles the order of magnitude; an exact formula for $M(S)$, for which
+\cite{KO} also asks, remains open, to our knowledge.
+
+\begin{remark}\label{jensenremark}
+Neither side of \eqref{two} has the correct order in general. For
+$A=\{n,\dots,2n\}$ one has $M(S)=(n+1)/(3n)$ by \cite[Theorem 2]{KO},
+while the left side is of order $n^{-1/2}$; here condition (ii) with
+$T$ a large multiple of $n$ does give the correct order; Schubr
+already obtained the corresponding lower bound for the support radius
+\cite[Example 2.2]{Sch}. For $A=\{q,2q,\dots,Kq\}$ a
+polynomial with frequencies in $\pm A$ has mean zero over each period
+$1/q$, so $M(S)\le1/q$, while the right side is of order $(\log K)/q$.
+\end{remark}
+
+\section{The transform and one nonreal zero}
+
+By scaling we may take $r=1$ in Theorem \ref{main} (the case $r=0$ is
+trivial, since then the transform is identically $1$). Fix a probability
+measure $\mu$ on $[-1,1]$ and put
+\[
+ F(z)=\int\cos(zx)\,d\mu(x),\qquad m=\int x^2\,d\mu(x)\le1 .
+\]
+The function $F$ is entire and even, with $F(\bar z)=\overline{F(z)}$ and
+\begin{equation}\label{basic}
+\begin{gathered}
+ F(0)=1,\qquad F'(0)=0,\qquad F''(0)=-m,\qquad |F(z)|\le\e^{|\im z|},\\
+ F(\I y)=\int\cosh(yx)\,d\mu(x)\ge1\quad(y\in\R).
+\end{gathered}
+\end{equation}
+
+The strategy is this. The sum of $1/z^2$ over all zeros of $F$ equals $m$.
+Real zeros contribute positively; a nonreal zero may contribute negatively,
+but it then forces $m$ to be smaller than $1$, and the total weight of the
+nonreal zeros is limited by the exponential type of $F$. These two effects
+compensate exactly.
+
+\begin{lemma}\label{exp}
+If $0\le k\le w$, then $\e^{-w}\cos k\ge1-w$.
+\end{lemma}
+\begin{proof}
+We have $\cos k\ge1-k^2/2\ge1-w^2/2$. If $w\le1$, then
+$(1-w)\e^w=1-\sum_{n\ge2}\frac{n-1}{n!}w^n\le1-w^2/2$, which gives the
+claim. If $1<w\le\sqrt2$, the left side is nonnegative and the right side
+negative. If $w>\sqrt2$, then $\e^w\ge1+w+w^2/2\ge w+2$ and
+$(w-1)(w+2)=w^2+w-2\ge1$, so $\e^{-w}\le w-1$ and
+$\e^{-w}\cos k\ge-\e^{-w}\ge1-w$.
+\end{proof}
+
+\begin{lemma}\label{onezero}
+If $F(z)=0$ with $z=x_0+\I y_0$, then
+\[
+ y_0^2-x_0^2\ \le\ (1-m)\,|y_0|\,|z|^2 .
+\]
+\end{lemma}
+\begin{proof}
+By the symmetries of $F$ we may replace $z$ by $p+\I q$ with $p=|x_0|$,
+$q=|y_0|$. If $q\le p$ the claim is trivial, so let $q>p$. For $|x|\le1$,
+$\re\cos((p+\I q)x)=\cos(px)\cosh(qx)$. If $p<1$ this is at least
+$\cos1>0$, and $F(p+\I q)\ne0$. Hence $p\ge1$.
+
+For $s\in[-1,1]$ define
+\[
+ E(s)=\re\bigl(2\e^{\I(p+\I q)}\cos((p+\I q)s)\bigr)
+ =\e^{-q(1-s)}\cos(p(1-s))+\e^{-q(1+s)}\cos(p(1+s)).
+\]
+Since $F(p+\I q)=0$, we have $\int E\,d\mu=0$. We claim that
+\begin{equation}\label{pointwise}
+ q(1-s^2)+E(s)\ge1-\frac{p^2}{q^2}\qquad(|s|\le1).
+\end{equation}
+Both sides are even in $s$, so let $0\le s\le1$ and $u=1-s$. Lemma
+\ref{exp} with $k=pu$, $w=qu$ bounds the first term of $E$ below by
+$1-qu$. The second term is at least $-\e^{-q(1+s)}\ge-\e^{-q}$. Since
+$1-s^2=u(1+s)$, the left side of \eqref{pointwise} is at least
+\[
+ qu(1+s)+1-qu-\e^{-q}=1+qus-\e^{-q}\ge1-\e^{-q}.
+\]
+Finally $\e^{q/2}\ge1+q/2+q^2/8\ge q$, so
+$\e^{-q}\le q^{-2}\le p^2/q^2$. This proves \eqref{pointwise}.
+Integrating it gives $q(1-m)\ge1-p^2/q^2$. Multiply by $q^2$ and add the
+nonnegative number $q(1-m)p^2$ on the left.
+\end{proof}
+
+\section{Factoring out finitely many zeros}
+
+\begin{lemma}\label{factor}
+For every $R>0$ there are $n\ge0$, nonzero numbers $z_1,\dots,z_n$ with
+$|z_k|\le R$, and an entire function $G$ without zeros in $|z|\le R$, such
+that $F(z)=G(z)\prod_{k=1}^n(1-z/z_k)$. Moreover
+\begin{equation}\label{sumzeros}
+ \Bigl|\sum_{k=1}^n\frac1{z_k^2}-m\Bigr|\le\frac{32}{R}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $F=G\prod_{k\le n}(1-z/z_k)$ with $G$ entire and
+$0<|z_k|\le R$. Then $G(0)=1$. For $c>0$ and $|z|=(c+1)R$ each factor has
+modulus at least $c$, and $|F(z)|\le\e^{|z|}$; the maximum principle yields
+\begin{equation}\label{Gbound}
+ |G(z)|\le c^{-n}\e^{(c+1)R}\qquad(|z|\le(c+1)R).
+\end{equation}
+With $c=2$ and $z=0$ we get $2^n\le\e^{3R}$, so $n$ is bounded. If $G$ has a
+zero in $|z|\le R$, it is nonzero because $G(0)=1$, and one more factor can
+be split off. Hence the process, started from $G=F$, stops at a
+factorization of the required form.
+
+In $|z|<R$ write $G=\e^{H}$ with $H$ holomorphic and $H(0)=0$. By
+\eqref{Gbound} with $c=1$, $\re H\le2R$ there, and the
+Borel--Carath\'eodory inequality gives $|H|\le4R$ on $|z|=R/2$. Cauchy's
+estimate yields $|H''(0)|\le2\cdot4R/(R/2)^2=32/R$. Differentiating
+$F'/F=\sum_k(-1/z_k)/(1-z/z_k)+H'$ at $0$ and using $F(0)=1$, $F'(0)=0$ gives
+$-m=F''(0)=-\sum_kz_k^{-2}+H''(0)$.
+\end{proof}
+
+\begin{lemma}\label{budget}
+In the factorization of Lemma \ref{factor},
+\[
+ \sum_{k=1}^n\frac{|\im z_k|}{|z_k|^2}\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $w_k=\overline{z_k}$ if $\im z_k>0$ and $w_k=z_k$ otherwise, and put
+$Q(z)=\e^{\I z}G(z)\prod_k(1-z/w_k)$, an entire function. For real $x$ we
+have $|1-x/w_k|=|1-x/z_k|$, so $|Q(x)|=|F(x)|\le1$. If $\im z\ge0$ and
+$|z|\ge3R$, then $|z/z_k|\ge3$ and
+$|1-z/w_k|\le1+|z/z_k|\le2|1-z/z_k|$, whence
+$|Q(z)|\le2^n|\e^{\I z}F(z)|\le2^n$. So $Q$ is bounded in the closed upper
+half-plane, and the Phragm\'en--Lindel\"of principle gives $|Q|\le1$ there.
+In particular $|Q(\I t)|\le1\le|F(\I t)|$ for $t\ge0$ by \eqref{basic}.
+Since $F(\I t)\ne0$, also $G(\I t)\neq0$. Dividing by $|G(\I t)|$ and squaring,
+\[
+ \e^{-2t}\prod_k\Bigl|1-\frac{\I t}{w_k}\Bigr|^2
+ \le\prod_k\Bigl|1-\frac{\I t}{z_k}\Bigr|^2,\qquad
+ \Bigl|1-\frac{\I t}{w}\Bigr|^2=1-\frac{2t\im w}{|w|^2}+\frac{t^2}{|w|^2}.
+\]
+Both sides equal $1$ at $t=0$; comparing right derivatives there,
+\[
+ 2\sum_k\frac{\im z_k-\im w_k}{|z_k|^2}\le2,
+ \qquad\text{that is,}\qquad
+ \sum_k\frac{\max(\im z_k,0)}{|z_k|^2}\le\frac12 .
+\]
+Since $F$ is even, $F(z)=G(-z)\prod_k(1-z/(-z_k))$, and the same argument
+applied to this factorization gives the bound for
+$\max(-\im z_k,0)$. Add the two.
+\end{proof}
+
+\section{Proof of Theorem \ref{main} and Corollary \ref{steiner}}
+
+\begin{proof}[Proof of \eqref{mainineq}]
+It suffices to treat finite $A$, and $r=1$. Let $R\ge\max A$ and take the
+factorization of Lemma \ref{factor}. By Lemma \ref{onezero} each zero
+satisfies
+\[
+ t_k:=\re\frac1{z_k^2}+(1-m)\frac{|\im z_k|}{|z_k|^2}
+ =\frac{(\re z_k)^2-(\im z_k)^2+(1-m)|\im z_k||z_k|^2}{|z_k|^4}\ge0 .
+\]
+For $a\in A$ both $a$ and $-a$ are zeros of $F$ in $|z|\le R$, hence occur
+among the $z_k$, and each contributes $t_k=1/a^2$. Dropping the other terms
+and using Lemmas \ref{factor} and \ref{budget},
+\[
+ 2\sum_{a\in A}\frac1{a^2}\le\sum_kt_k
+ =\re\sum_k\frac1{z_k^2}+(1-m)\sum_k\frac{|\im z_k|}{|z_k|^2}
+ \le m+\frac{32}R+(1-m)=1+\frac{32}R .
+\]
+Let $R\to\infty$.
+\end{proof}
+
+\begin{proof}[Equality]
+For $\mu=\frac12(\delta_r+\delta_{-r})$ the transform is $\cos(rz)$, which
+vanishes at $(2k+1)\pi/(2r)$, and
+$\frac{4r^2}{\pi^2}\sum_{k\ge0}(2k+1)^{-2}
+=\frac{4r^2}{\pi^2}\cdot\frac{\pi^2}{8}=\frac{r^2}2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{steiner}]
+Regard $f$ as a function on $[-\frac12,\frac12]$ and apply Theorem
+\ref{main} to $f(x)\,dx/\int f$ and the frequencies $2\pi a$; the real part
+of $\widehat f(a)=0$ gives the hypothesis. This yields
+$\sum a^{-2}\le2\pi^2r^2$.
+
+For optimality let $0<\delta<\frac14$ and let $f$ be the indicator function of
+$[\frac14-\delta,\frac14+\delta]\cup[-\frac14-\delta,-\frac14+\delta]$. The
+second interval is the translate of the first by $-\frac12$, and
+$\e^{-2\pi\I a(x+1/2)}=-\e^{-2\pi\I ax}$ for odd $a$, so $\widehat f(a)=0$
+for every odd $a$. Here $r=\frac14+\delta$. Taking
+$A=\{1,3,\dots,2L+1\}$, $\delta\to0$ and $L\to\infty$ we get
+$r\to\frac14$ and $\sum_{a\in A} a^{-2}\to\pi^2/8=2\pi^2(\frac14)^2$.
+\end{proof}
+
+\section{Trigonometric polynomials}
+
+\begin{lemma}\label{duality}
+Let $A$ be a finite set of positive reals and $R\ge0$. If no probability
+measure $\mu$ on $[-R,R]$ satisfies $\int\cos(ax)\,d\mu=0$ for all
+$a\in A$, then some $\sum_{a\in A}c_a\cos(ax)$ is positive on $[-R,R]$.
+\end{lemma}
+\begin{proof}
+Let $\varphi(x)=(\cos(ax))_{a\in A}\in\R^A$. The convex hull of the compact
+set $\varphi([-R,R])$ is compact. By assumption it does not contain $0$,
+since a convex combination equal to $0$ would be the integral of $\varphi$
+against a finitely supported probability measure. Hence a linear functional
+is positive on it.
+\end{proof}
+
+\begin{lemma}\label{jensen}
+Let $T>0$, let $\mu$ be a probability measure on $[-R,R]$ and $A\subset(0,T]$ finite,
+with $\int\cos(ax)\,d\mu=0$ for $a\in A$. Then
+$\pi\sum_{a\in A}\log(T/a)\le R\,T$.
+\end{lemma}
+This is Schubr's density bound \cite[(2.1)]{Sch} for measures and real
+frequencies; we repeat the short proof.
+\begin{proof}
+Let $F$ be the cosine transform of $\mu$. It satisfies $F(0)=1$ and
+$|F(z)|\le\e^{R|\im z|}$, and vanishes at $\pm a$ for $a\in A$. By Jensen's
+formula on $|z|=T$,
+\[
+ 2\sum_{a\in A}\log\frac Ta\le\frac1{2\pi}\int_0^{2\pi}
+ \log|F(T\e^{\I\theta})|\,d\theta
+ \le\frac{1}{2\pi}\int_0^{2\pi}RT|\sin\theta|\,d\theta=\frac{2RT}{\pi}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{poly}]
+Under (i), Theorem \ref{main} excludes the measures in Lemma
+\ref{duality}; under (ii), Lemma \ref{jensen} does.
+\end{proof}
+
+For completeness we include the short proof of the one-dimensional upper bound.
+
+\begin{proposition}[Kozma--Oravecz {\cite[Theorem 1]{KO}}]\label{koupper}
+Let $A$ be a finite set of positive real numbers. Every function
+$g(x)=\sum_{a\in A}(c_a\cos ax+d_a\sin ax)$ with real coefficients has a zero in
+every closed interval of length $\sum_{a\in A}\pi/a$.
+\end{proposition}
+\begin{proof}
+By induction on $|A|$, such a function cannot be positive on a closed interval
+of this length. This is clear for $A=\emptyset$, when $g=0$. If $g$ were positive there and
+$b\in A$, then $g(x)+g(x+\pi/b)$ would be positive on a closed interval of
+length $\sum_{a\ne b}\pi/a$ and have no frequency $b$, contradicting the
+induction hypothesis. Apply this to $\pm g$ and use the intermediate value theorem.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{two}]
+The upper bound is Proposition \ref{koupper} for the frequencies $2\pi a$. For the lower bound apply Theorem
+\ref{poly}(i) to the frequencies $2\pi a$: for every
+$R<\rho:=\frac1{\pi\sqrt2}(\sum a^{-2})^{1/2}$ there is a polynomial
+positive on $[-R,R]$. As $A$ consists of positive integers,
+$\rho\le\frac1{\pi\sqrt2}\cdot\frac{\pi}{\sqrt6}<\frac12$, so this is an
+interval on the circle and may be translated into $[0,1]$. Hence
+$M(S)\ge2\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{squares}]
+Let $\ell=\min(N,K)$.
+
+\emph{Lower bound.} Use only the frequencies $2\pi n^2$ with
+$N\le n\le N+\ell$; these satisfy $n^2\le4N^2$. Apply Theorem
+\ref{poly}(ii) with $T=2\pi\cdot4\e N^2$. Each logarithm
+$\log(4\e N^2/n^2)$ is at least $1$, and the one with $n=N$ exceeds $1$, so
+the sum over the $\ell+1$ frequencies is larger than $\ell+1$. For
+$R=(\ell+1)/(8\e N^2)$ we have $RT=\pi(\ell+1)$, and the condition holds.
+The interval $[-R,R]$ has length $(\ell+1)/(4\e N^2)<1$.
+
+\emph{Upper bound.} By \eqref{two},
+$M(S)\le\frac12\sum_{n=N}^{N+K}n^{-2}$. The sum is at most $(K+1)/N^2$, and
+also at most $N^{-2}+\sum_{n>N}\bigl(\frac1{n-1}-\frac1n\bigr)
+=(N+1)/N^2$.
+\end{proof}
+
+\section{Formal verification}
+The accompanying Lean 4 development proves \eqref{mainineq} for finite and
+infinite $A$, the equality case, Corollary \ref{steiner} with its
+optimality, and Theorem \ref{poly}. It also proves both bounds of Theorem
+\ref{squares}, in the following form: some cosine polynomial with these
+frequencies is positive on a closed interval of the lower length, and every
+such polynomial has a zero in each closed interval of the upper length. Proposition
+\ref{koupper} is proved as well. No
+mathematical statement is assumed as a hypothesis. The translation of these
+statements into the supremum $M(S)$, the first inequality of \eqref{two} as a
+statement about $M(S)$, and Remark \ref{jensenremark} are not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{KO}
+G. Kozma and F. Oravecz,
+\emph{On the gaps between zeros of trigonometric polynomials},
+Real Anal. Exchange \textbf{28} (2002/03), no.~2, 447--454.
+\href{https://doi.org/10.14321/realanalexch.28.2.0447}{doi:10.14321/realanalexch.28.2.0447};
+\href{https://arxiv.org/abs/math/0601021}{arXiv:math/0601021}.
+
+\bibitem{Sch}
+S. Schubr,
+\emph{Steinerberger's support question for nonnegative functions with
+prescribed Fourier zeros}, preprint, December 10, 2026.
+\href{https://doi.org/10.5281/zenodo.25077002}{doi:10.5281/zenodo.25077002}.
+
+\bibitem{S24}
+S. Steinerberger,
+\emph{Local sign changes of polynomials},
+J. Anal. Math. \textbf{154} (2024), 255--273.
+\href{https://doi.org/10.1007/s11854-024-0344-1}{doi:10.1007/s11854-024-0344-1};
+\href{https://arxiv.org/abs/2301.07031}{arXiv:2301.07031}.
+
+\bibitem{S25}
+S. Steinerberger,
+\emph{Some open problems},
+version of January 6, 2025, Problem 44, pp.~43--44.
+\href{https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf}{Archived copy}.
+\end{thebibliography}
+\end{document}

@@ -86,6 +86,7 @@ import problems.tenenbaum_occupancy_full_support.lean.Main
 import problems.erdos_divisor_gap_ratio_continuity.lean.Main
 import problems.tenenbaum_occupancy_linear_lower.lean.Main
 import problems.tenenbaum_occupancy_linear_upper.lean.Main
+import problems.steinerberger_support_radius.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -522,3 +523,14 @@ import problems.tenenbaum_occupancy_linear_upper.lean.Main
 #print axioms Occupancy.full_model_linear_upper
 #print axioms Occupancy.occupancyLaw_linear_upper
 #print axioms Occupancy.tenenbaum_occupancy_linear_order
+
+#print axioms SteinerbergerSupport.sharp_inverse_square
+#print axioms SteinerbergerSupport.sharp_inverse_square_set
+#print axioms SteinerbergerSupport.equality_two_point
+#print axioms SteinerbergerSupport.steinerberger_bound
+#print axioms SteinerbergerSupport.steinerberger_constant_optimal
+#print axioms SteinerbergerSupport.exists_pos_of_inverse_square
+#print axioms SteinerbergerSupport.exists_pos_of_density
+#print axioms SteinerbergerSupport.squares_lower
+#print axioms SteinerbergerSupport.squares_upper
+#print axioms SteinerbergerSupport.exists_zero_of_length
