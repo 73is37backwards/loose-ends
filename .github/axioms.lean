@@ -88,6 +88,7 @@ import problems.tenenbaum_occupancy_linear_lower.lean.Main
 import problems.tenenbaum_occupancy_linear_upper.lean.Main
 import problems.steinerberger_support_radius.lean.Main
 import problems.feldheim_tail_rate.lean.Main
+import problems.hardy_finite_interval.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -540,3 +541,11 @@ import problems.feldheim_tail_rate.lean.Main
 #print axioms FeldheimRate.frequently_gt_of_integrable
 #print axioms FeldheimRate.exists_law_of_integrable
 #print axioms FeldheimRate.exists_isBigO_iff_integrable
+
+#print axioms HardyInterval.P_pos_iff
+#print axioms HardyInterval.T_strictAntiOn
+#print axioms HardyInterval.hardyConst_eq_inv
+#print axioms HardyInterval.existsUnique_hardyConst
+#print axioms HardyInterval.exists_extremal_iff
+#print axioms HardyInterval.tendsto_deficit_weighted
+#print axioms HardyInterval.tendsto_deficit
