@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=0.8in,vmargin=0.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to the palindromic-pair conjecture of Ezerman, Meyer and Sol\'e}
+\author{}
+\date{}
+\begin{document}
+\begin{center}
+{\LARGE A counterexample to the palindromic-pair conjecture\\of Ezerman, Meyer and Sol\'e}\par
+\vspace{0.4em}
+\end{center}
+\begin{abstract}
+A conjecture of Ezerman, Meyer and Sol\'e states that if neither factor is a palindrome and reversing the decimal product gives the product of the reversed factors, then the original multiplication is carry-free. We disprove this conjecture with an explicit pair of integers. Separated decimal blocks also yield infinitely many such pairs.
+\end{abstract}
+
+\section{The conjecture}
+For a positive integer \(N=\sum_{i=0}^d n_i10^i\), with decimal digits \(0\le n_i\le9\), let
+\[
+N^*=\sum_{i=0}^d n_i10^{d-i},
+\qquad P_N(x)=\sum_{i=0}^d n_ix^i.
+\]
+Ezerman, Meyer and Sol\'e~\cite{ems} call a pair \((A,B)\) palindromic when \((AB)^*=A^*B^*\), and polynomial when \(P_{AB}(x)=P_A(x)P_B(x)\). The latter condition is equivalent to carry-free decimal multiplication by their Proposition 1. Their Conjecture 4 asserts that every palindromic pair with \(A\ne A^*\) and \(B\ne B^*\) is polynomial.
+
+\section{An explicit counterexample}
+\begin{theorem}
+The pair \((78,87\,542\,917)\) is a palindromic pair whose two factors are not palindromes, but it is not polynomial. In particular, Conjecture 4 of~\cite{ems} is false.
+\end{theorem}
+\begin{proof}
+Set \(A=78\) and \(B=87\,542\,917\). The exact products are
+\[
+\begin{aligned}
+AB
+ &=78\cdot87\,542\,917=6\,828\,347\,526,\\
+A^*B^*
+ &=87\cdot71\,924\,578=6\,257\,438\,286.
+\end{aligned}
+\]
+The two products are reversals of one another, and neither factor is its own reversal. However, the constant coefficient of \(P_A(x)P_B(x)\) is \(8\cdot7=56\), whereas the constant coefficient of \(P_{AB}(x)\) is \(6\). Thus the polynomials are different. Equivalently, a carry already occurs when multiplying the units digits.
+\end{proof}
+
+\section{Infinitely many counterexamples}
+The counterexample can be extended by placing copies of the first factor in separated decimal blocks. For every integer \(k\ge10\), put
+\[
+C_k=1+10^k+10^{3k},\qquad A_k=78C_k.
+\]
+The supports of the three shifted two-digit copies of \(78\) do not intersect, so
+\[
+A_k^*=87(1+10^{2k}+10^{3k}).
+\]
+Since \(AB\) has ten digits and ends in a nonzero digit, the three shifted copies in \(A_kB=(AB)C_k\) also do not overlap. Decimal reversal takes a copy at position \(0,k,3k\) to the reversed copy at position \(3k,2k,0\), respectively. Consequently
+\[
+(A_kB)^*=(AB)^*(1+10^{2k}+10^{3k})=A_k^*B^*.
+\]
+The first factor begins in \(7\) and ends in \(8\), while \(B\) begins in \(8\) and ends in \(7\). Neither is palindromic. The units digit multiplication remains \(8\cdot7=56\), and hence the pair is not polynomial. The values of \(A_k\) strictly increase, yielding infinitely many different counterexamples.
+
+\paragraph{Scope.}
+This result concerns Conjecture 4. It does not settle the more restrictive Conjecture 11 of~\cite{ems}, in which the second factor must be the reversal of the first.
+
+\paragraph{Formal verification.}
+The explicit witness and the unbounded family in Section 3 are fully verified in Lean 4 using Mathlib's decimal digit conversion and polynomial evaluation. The proof uses only the standard axioms of Lean.
+
+\begin{thebibliography}{1}
+\bibitem{ems}
+M. F. Ezerman, B. Meyer and P. Sol\'e,
+\newblock On polynomial pairs of integers,
+\newblock \emph{Journal of Integer Sequences} \textbf{18} (2015), Article 15.3.5.
+\newblock Preprint \href{https://arxiv.org/abs/1210.7593}{arXiv:1210.7593}, first submitted 29 October 2012.
+\end{thebibliography}
+\end{document}
+

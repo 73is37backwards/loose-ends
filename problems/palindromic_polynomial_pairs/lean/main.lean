@@ -1,0 +1,3 @@
+module
+
+public import problems.palindromic_polynomial_pairs.lean.Counterexample

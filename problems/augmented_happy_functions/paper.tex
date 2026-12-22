@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\begin{center}
+{\LARGE Consecutive attracted integers for augmented happy functions}\par
+\vspace{0.6em}
+\end{center}
+\begin{abstract}
+For an odd integer base $b>2$ and a positive odd integer $c$, let $S_{c,b}(n)$ be $c$ plus the sum of the squares of the base-$b$ digits of $n$. We prove that every finite set of positive integers has a translate all of whose elements are attracted to any prescribed cycle of $S_{c,b}$. Taking the finite set to be a consecutive interval proves Conjecture 3.3 of Baker Swart, Beck, Crook, Eubanks-Turner, Grundman, Mei and Zack. The proof uses elementary constructions with the digits $0,1,2$ and $b-1$ and a translation lemma of the original authors.
+\end{abstract}
+
+\section{The conjecture}
+Let $b>2$ and $c>0$ be odd integers. For each nonnegative integer $n$ write $D(n)$ for the sum of squares of its base-$b$ digits (with $D(0)=0$), and put $S(n)=c+D(n)$. An integer $u>0$ lies in a cycle if $S^j(u)=u$ for some $j>0$, and $n$ is $u$-attracted if $S^i(n)=u$ for some $i\ge0$. Since $b$ is odd, $D(n)\equiv n\pmod2$. Thus $S$ reverses parity, and every cycle contains both even and odd integers.
+
+Baker Swart et al. \cite{happy}, Conjecture 3.3 in version 2 (Conjecture 2.3 in the original 2014 preprint), assert that for all such $b,c$ and every $u$ in a cycle, arbitrarily long sequences of consecutive $u$-attracted integers exist. Their Theorem 4.1 established the case $b,c<10$. We prove the following useful finite-set formulation.
+
+\begin{theorem}\label{main}
+For any finite set $T$ of positive integers and any cycle $C$ of $S$, there exist nonnegative integers $a,j$ such that $S^j(t+a)\in C$ for every $t\in T$. In particular, Conjecture 3.3 of \cite{happy} is true.
+\end{theorem}
+We allow a common iterate $j$ taking every point into the cycle, not necessarily into the same point. Once in the cycle, each point reaches any prescribed member after some further number of iterations, which need not be common; this is exactly the original definition of being attracted to a point.
+
+\section{Backward transfer of translations}
+For $a\ge0$ let $I_a(t)=t+a$. We first recall why it suffices to find a finite composition of $S$ and the maps $I_a$ that sends the set $T$ into $C$. This is the content of Lemma 4.3 of \cite{happy}; we include the short argument.
+
+\begin{lemma}\label{transfer}
+If a finite composition of $S$ and nonnegative translations sends a finite positive set $T$ into $C$, there is a single nonnegative translation followed by a common number of applications of $S$ with the same property.
+\end{lemma}
+\begin{proof}
+Work backwards through the composition. Suppose $I_a(T)$ already has a translate by $n$ whose $j$-th image lies in $C$. Then use translation $a+n$ for $T$ itself. If instead $S(T)$ has such a translate by $n$, choose $b^r>\max T$ and let $A$ have $n$ consecutive digits $1$ starting at position $r$ (put $A=0$ if $n=0$). Adding $A$ to any $t\in T$ produces no carries, and $D(t+A)=D(t)+n$, so $S(t+A)=S(t)+n$. Apply $S$ once and then $j$ more times. Starting with the final image contained in $C$ and repeating this backward step proves the lemma.
+\end{proof}
+For future use note the no-carry identities
+\[
+ D(b^r x+y)=D(x)+D(y)\quad(0\le y<b^r),\qquad
+ D(bv+e)=D(v)+e^2\quad(0\le e<b).
+\]
+All subsequent translations will be nonnegative because the new target inputs are chosen sufficiently large.
+
+\section{Reducing any pair to a gap of zero or one}
+Put $h=b-1$, a positive even integer. We adapt the digit-merging argument in the proof of Theorem 3.7 of \cite{happy}, treating odd as well as even gaps. We show that the parity of the gap is the only obstruction to merging a pair by a composition of translations and $S$.
+
+\begin{lemma}\label{gap}
+Let $x<y$ be positive integers, with $w=y-x$ and $e\in\{0,1\}$ the residue of $w$ modulo two. Some composition of nonnegative translations and two applications of $S$ maps the pair to two integers with absolute difference $e$.
+\end{lemma}
+\begin{proof}
+Because $D(w-1)\equiv w-1\pmod 2$, the integer $1+D(w-1)+e$ is even. As $h$ is even, choose $0\le j<h/2$ satisfying
+\[
+ 2j+1+D(w-1)\equiv-e\pmod h.
+\]
+For sufficiently large $r$ translate the pair to
+\[
+ (j+1)b^r-1,\qquad (j+1)b^r+w-1,
+\]
+with $w-1<b^r$. The first has leading digit $j$ (omitted if zero) and $r$ digits equal to $h$, whereas the second has leading digit $j+1$ and the digits of $w-1$ below it. Their $S$-values differ in absolute value by
+\[
+ h^2r-2j-1-D(w-1)>0,
+\]
+which is congruent to $e$ modulo $h$. Write this gap as $hv+e$ with $v\ge0$. Choose $R$ sufficiently large and translate the new pair, in increasing order, to
+\[
+ b^R+v,\qquad b^R+bv+e.
+\]
+The difference is exactly $hv+e$. Taking $b^R>bv+e$ gives digit-square sums $1+D(v)$ and $1+D(bv+e)=1+D(v)+e$, respectively. Applying $S$ gives a pair with the claimed absolute difference.
+\end{proof}
+Since both translation and $S$ either preserve or reverse the parities of all inputs simultaneously, their composition preserves the parity of every pairwise difference. If a finite set has at least three elements, two have the same parity. Applying Lemma~\ref{gap} to that pair merges them; applying the same composition to the whole set does not increase its cardinality. Repeating this process reduces any finite positive set to a singleton or a pair with opposite parities. The latter can be made consecutive by Lemma~\ref{gap}. A singleton can be sent into any cycle by translating it to a sufficiently large number $b^Kp$ with $p\in C$ and applying $S$, so it remains to consider a consecutive pair.
+
+\section{Sending a consecutive pair to a prescribed cycle}
+Fix a cycle $C$. Choose $p<q$ in $C$ of opposite parity, and multiply them both by a sufficiently large power of $b$. Write the resulting integers as $P,Q$, and put $\delta=Q-P$. Thus $\delta$ is positive and odd, $S(P)=S(p)\in C$ and $S(Q)=S(q)\in C$. We may take $P\ge c+2h+1$.
+
+\begin{lemma}\label{digits}
+For every positive odd $\delta$ and positive even $h=b-1$, there exist $L\le2h+1$ and positive integers $X,Y$ with $X\ge c+1$, $Y-X>0$ arbitrarily large, such that
+\[
+ D(X)=L,\qquad D(Y)=L+\delta,\qquad Y-X\equiv-1\pmod {h^2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $0\le k<h/2$ with $\delta-2k\equiv-1\pmod h$, possible because $\delta+1$ is even, and let $L=4k+1\le2h-3$ (the stated weaker bound suffices). Take $X$ to have exactly $L$ digits equal to $1$, in distinct sufficiently high positions so that $X\ge c+1$. Construct $Y$ with exactly $\delta+1$ digits equal to $1$ and $k$ digits equal to $2$, in distinct positions. Then $D(Y)=\delta+1+4k=D(X)+\delta$. All these digits are legal because $b\ge3$.
+
+As $b=1+h$, we have $b^i\equiv1+ih\pmod {h^2}$ for every $i\ge0$. In particular the ordinary digit sums give $Y-X\equiv\delta-2k\equiv-1\pmod h$. Keep every position fixed except for one of the $\delta+1$ digits equal to $1$ in $Y$. Varying that position among the $h$ possible congruence classes of exponents modulo $h$ changes $Y-X$ by all multiples of $h$ modulo $h^2$. Choose the class that gives residue $-1$ modulo $h^2$, and then take the exponent arbitrarily large in that class. It can be chosen distinct from all other positions. This gives the required arbitrarily large positive gap without changing either digit-square sum.
+\end{proof}
+
+Given any consecutive pair, choose $X,Y,L$ from Lemma~\ref{digits} for the gap $\delta=Q-P$. Write $Y-X=h^2r-1$, where $r$ may be taken arbitrarily large. Translate the consecutive pair to $b^r-1,b^r$. Applying $S$ gives the pair $c+h^2r,c+1$, since $b^r-1$ has precisely $r$ digits equal to $h$. In increasing order its gap is $h^2r-1=Y-X$. Translate it to $X,Y$ (a nonnegative translation as $X\ge c+1$) and apply $S$ again. The new pair is
+\[
+ c+L,\qquad c+L+\delta.
+\]
+By our choice of $P$, translating by $P-c-L\ge0$ sends it exactly to $P,Q$. One further application of $S$ sends both points into the cycle $C$.
+
+\section{Conclusion}
+The pair reduction and the cycle construction provide, for any finite set $T$ and any cycle $C$, a finite composition of nonnegative translations and $S$ sending $T$ into $C$. Lemma~\ref{transfer} gives a single translation and common iterate as required in Theorem~\ref{main}. Taking $T=\{1,2,\ldots,N\}$ for any $N\ge1$ establishes arbitrarily long consecutive $u$-attracted sequences for every $u\in C$. The proof does not depend on estimates for the sizes or number of cycles.\hfill\(\square\)
+
+For a small illustration, take $b=3,c=5$. The integers $7$ and $10$ form a cycle: their ternary expansions are $21$ and $101$, respectively. The ten consecutive integers $41,42,\ldots,50$ all eventually enter this cycle. For instance $41\mapsto12\mapsto7$ and $47\mapsto14\mapsto11\mapsto10\mapsto7$. Theorem~\ref{main} guarantees unbounded lengths for this cycle and every other cycle, rather than only isolated examples.
+
+The full conjecture and the finite-set formulation are checked in Lean 4.36 with Mathlib, including the digit construction and the backward transfer. The final theorems use only the standard axioms of Lean; the accompanying README identifies them precisely. Independent exact-integer checks of the local constructions supplement but do not replace the proof.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{happy} B. Baker Swart, K. A. Beck, S. Crook, C. Eubanks-Turner, H. G. Grundman, M. Mei and L. Zack, \emph{Augmented generalized happy functions}, Rocky Mountain J. Math. 47 (2017), 403--417. \href{https://doi.org/10.1216/RMJ-2017-47-2-403}{doi:10.1216/RMJ-2017-47-2-403}; \href{https://arxiv.org/abs/1410.0297v2}{arXiv:1410.0297v2}, Conjecture 3.3 (Conjecture 2.3 in version 1).
+\end{thebibliography}
+\end{document}

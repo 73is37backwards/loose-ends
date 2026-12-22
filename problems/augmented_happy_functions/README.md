@@ -1,0 +1,16 @@
+# Augmented generalized happy functions
+
+**Source:** [Baker Swart et al., Conjecture 3.3 (2017; preprint C2.3 in 2014)](https://arxiv.org/abs/1410.0297v2).  
+**Status:** Proved; checked in Lean.
+
+## Statement and result
+
+For every odd base $b\ge3$ and positive odd constant $c$, the function $S(n)=c+\sum d_i^2$ has arbitrarily long runs of consecutive positive integers attracted to any prescribed periodic cycle. More generally, any finite set has a translate entering a prescribed cycle after a common number of steps.
+
+## Prior work
+
+The original authors’ backward-transfer and merging techniques are explicitly credited and extended to the mixed-parity case. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+
+## Verification and files
+
+[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Odd integral means along Fibonacci progressions}\par
+\vspace{4pt}22 December 2026
+\end{center}
+\begin{abstract}
+For every positive stride and every odd power, infinitely many odd prefix
+lengths give an integral mean of the corresponding Fibonacci powers.
+The conclusion also holds for even powers when a suitable sign is chosen.
+This treats the zero-offset case of the questions of Mandal and Mohan
+uniformly in the stride, and provides a general extension to signed powers.
+\end{abstract}
+
+\section{Result and scope}
+Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ be the Fibonacci
+sequence. Mandal and Mohan~\cite[Remark 1.6]{mm} ask about odd lengths
+dividing the sum $\sum_{i=1}^{n} F_{r+di}$ for fixed offsets $r$ and strides
+$d\ge5$ with $4\nmid d$. We prove the assertion for $r=0$ for every stride,
+and more generally for powers.
+
+\begin{theorem}\label{main}
+Fix positive integers $d,k$ and a sign $s\in\{1,-1\}$. If $k$ is even,
+assume $s(-1)^{dk/2}=-1$; if $k$ is odd, impose no further condition.
+Then infinitely many odd positive integers $n$ satisfy
+\[
+ n\ \Bigm|\ \sum_{i=1}^{n}s^i F_{di}^{\,k}.
+\]
+In fact all but finitely many of the lengths $n=F_{2p}$, for primes
+$p\equiv17\pmod{30}$, satisfy this divisibility.
+\end{theorem}
+
+\begin{corollary}
+For every positive $d$ and odd positive $k$, infinitely many odd $n$ have
+\(n\mid\sum_{i=1}^n F_{di}^{k}\).
+The same is true for $d$ odd and $k\equiv2\pmod4$.
+For any $d,k\ge1$, the choice $s=-(-1)^{d\lfloor k/2\rfloor}$ works.
+\end{corollary}
+
+The first-power result covers all zero-offset strides from Remark 1.6.
+The source paper already establishes several particular powers and strides
+in Theorems 1.3, 1.7 and 1.11, as well as strides divisible by four in Corollary 1.5 and Theorem 1.14. The step-five, first-power case and the
+step-three, cubic case have also appeared in independent formal proofs
+\cite{stepfive,ashkenazi}. Our contribution is the uniform theorem above,
+not those cases individually. Nonzero offsets are not settled here.
+
+\section{Proof of Theorem~\ref{main}}
+
+\paragraph{An integral recurrence.}
+Let $\phi=(1+\sqrt5)/2$ and $\psi=(1-\sqrt5)/2$. Binet's identity
+$F_j=(\phi^j-\psi^j)/\sqrt5$ expresses
+$u_i=s^i F_{di}^{k}$ as a linear combination of geometric sequences with
+ratios
+\[
+ \rho_j=s\phi^{dj}\psi^{d(k-j)},\qquad 0\le j\le k.
+\]
+Write $L_m=\phi^m+\psi^m$ for the Lucas numbers. These are integers:
+$L_0=2$, $L_1=1$ and $L_{m+2}=L_{m+1}+L_m$.
+Since $\phi\psi=-1$ and $s^2=1$, the monic polynomial
+\[
+ Q_j(X)=(X-\rho_j)(X-\rho_{k-j})
+ =X^2-s(-1)^{d\min(j,k-j)}L_{d|2j-k|}X+(-1)^{dk}
+\]
+has integer coefficients. Let $P(X)=\prod_{j=0}^k Q_j(X)$. Repetition of
+paired factors is harmless. If $E$ denotes the shift operator
+$(Eu)_i=u_{i+1}$, every geometric sequence in Binet's expansion is killed
+by one of the factors. Thus
+\[
+ P(E)u=0.
+\]
+Moreover, $|\rho_j|=\phi^{d(2j-k)}$, since $|\psi|=\phi^{-1}$ and $\phi>1$.
+Consequently $\rho_j=1$ is possible only when $2j=k$. If $k$ is even,
+the ratio at that index equals $s(-1)^{dk/2}$, which is $-1$ by hypothesis.
+Hence $C=P(1)$ is a nonzero integer.
+
+\paragraph{A full period.}
+For a prime $p\equiv17\pmod{30}$, put $n=F_{2p}$ and $T=4p$.
+Flynn-Connolly~\cite[Proposition 2 and proof of Theorem 2]{fc} proves
+that the Fibonacci sequence modulo $n$ has period dividing $T$, and
+that $T\mid n+1$. In particular $n$ is odd. The sign $s^i$ also has
+period dividing $T$, so $u_{i+T}\equiv u_i\pmod n$.
+If $P(X)=\sum_{j=0}^m c_j X^j$, then, summing the recurrence over $T$
+consecutive indices and using periodicity,
+\[
+ 0\equiv \sum_{i=0}^{T-1}\sum_{j=0}^m c_j u_{i+j}
+ \equiv \left(\sum_{j=0}^m c_j\right)\sum_{i=0}^{T-1}u_i
+ = C\sum_{i=0}^{T-1}u_i\pmod n.
+\]
+
+\paragraph{Removing the exceptional primes.}
+For distinct primes $p,p'$, the classical Fibonacci greatest-common-divisor
+identity gives
+\[
+ \gcd(F_{2p},F_{2p'})=F_{\gcd(2p,2p')}=F_2=1.
+\]
+Therefore among these pairwise coprime moduli only finitely many can have
+a common prime factor with the fixed nonzero integer $C$.
+For all other primes, cancellation in the preceding congruence gives
+$\sum_{i=0}^{T-1}u_i\equiv0\pmod n$.
+
+Since $T\mid n+1$, the indices $0,\ldots,n$ consist of complete blocks
+of length $T$. Since $k\ge1$, $u_0=0$. Removing this zero term yields
+\[
+ \sum_{i=1}^n s^i F_{di}^k\equiv0\pmod n.
+\]
+Finally, Dirichlet's theorem supplies infinitely many primes
+$p\equiv17\pmod{30}$; their Fibonacci numbers are unbounded. This
+proves the theorem and its corollary.\hfill$\square$
+
+\section{Verification}
+The accompanying Lean 4.36 proof checks the theorem for every stride,
+positive power, and sign satisfying the stated condition, as well as the
+unsigned corollary and the existence of a suitable sign. It uses only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The prior formalization of Flynn-Connolly's congruence by
+Ashkenazi~\cite{ashkenazi} is reused under its Apache-2.0 licence;
+the recurrence, finite-exception argument, and general conclusion
+are formalized separately. An independent Python check verifies
+1,872 eligible parameter combinations and directly checks the length $5{,}702{,}887$ for $d=7$, $k=5$, $s=1$. This check is
+supplementary; the proof is not based on a finite search.
+
+\begin{thebibliography}{9}
+\bibitem{fc} O. Flynn-Connolly, \emph{On the divisibility of sums of Fibonacci
+numbers}, \href{https://arxiv.org/abs/2504.09938v3}{arXiv:2504.09938v3}
+(2025), Proposition 2 and proof of Theorem 2, pp. 5--7.
+\bibitem{mm} S. Mandal and Mohan, \emph{Integral Means of Fibonacci Numbers:
+Divisibility, Density, and Arithmetic Structure},
+\href{https://arxiv.org/abs/2611.32519v1}{arXiv:2611.32519v1}
+(2026), Remarks 1.6 and 1.13.
+\bibitem{ashkenazi} R. Ashkenazi, \emph{Infinitely many odd $n$ divide the sum
+of the first $n$ cubes $F_{3i}^{3}$}, IIS:2611.00171 (28 Nov. 2026).
+\href{https://isitsolved.com/journal/2611.00171/infinitely-many-odd-n-divide-the-sum-of-the-first-n-cubes}{Article and formalization}.
+\bibitem{stepfive} The Omega Institute, \emph{Mandal and Mohan's Step-Five
+Fibonacci Sum}, \href{https://www.trureturing.org/research/mandal-mohan-step-five-remark-1-6/}{public formal proof} (2026).
+\end{thebibliography}
+\end{document}

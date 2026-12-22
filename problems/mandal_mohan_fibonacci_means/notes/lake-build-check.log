@@ -1,0 +1,27 @@
+⚠ [18250/18262] Built FibStrideCore (51s)
+warning: FibStrideCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18262] Ran FibStrideCore:irArts
+warning: FibStrideCore.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18262] Built LeanClassics.FibHarmonic (52s)
+warning: LeanClassics/FibHarmonic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18262] Ran LeanClassics.FibHarmonic:irArts
+warning: LeanClassics/FibHarmonic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18254/18262] Built FibStrideBinet (36s)
+⚠ [18256/18262] Built LeanClassics.FibCubes (38s)
+warning: LeanClassics/FibCubes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18262] Ran LeanClassics.FibCubes:irArts
+warning: LeanClassics/FibCubes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18262] Built FibStrideAssembly (39s)
+warning: FibStrideAssembly.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18262] Ran FibStrideAssembly:irArts
+warning: FibStrideAssembly.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18260/18262] Built FibStrideMain (38s)
+info: FibStrideMain.lean:104:0: 'FibStride.signedStridePrimeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:105:0: 'FibStride.finiteFailures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:106:0: 'FibStride.allPowersSuitableSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:107:0: 'FibStride.signedStrideInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:108:0: 'FibStride.signedStrideInfinite_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:109:0: 'FibStride.signedStrideInfinite_favorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:110:0: 'FibStride.unsignedStrideInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FibStrideMain.lean:111:0: 'FibStride.firstPowerAllStrides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18262 jobs).

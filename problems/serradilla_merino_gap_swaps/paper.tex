@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb{N}_0}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Successful large-gap swaps and the number of\protect\\double-gap obstructions in numerical semigroups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer both parts of Question 8.2 of Serradilla-Merinero (arXiv:2612.26281v1). We give a criterion for the entire sequence of multiplicity--gap swaps to remain numerical, expressed solely in terms of the original set of gaps and its small positive members. We also show that, for every fixed $k\geq 3$, the number of genus-$g$ numerical semigroups with twice the $k$th largest gap among the first $k-1$ gaps is $\Theta_k(g^{k-2})$, even when the natural domain of the swap is imposed. The latter is a sharp polynomial order of growth, not a claim of an exact polynomial formula.
+\end{abstract}
+
+\section{The swap and its domain}
+A numerical semigroup is an additive subset $S\subseteq\N$ containing $0$ and all sufficiently large integers. Its gaps are $G(S)=\N\setminus S$; the genus $g$ is their number. Write the gaps in decreasing order as $F_1>\cdots>F_g$, put $F=F_1$, and let $m$ be the least positive member of $S$. Following \cite{serradilla}, for $1\leq k\leq g$ define
+\[
+ A_k=\{F_1,\ldots,F_{k-1}\},\qquad
+ T_k(S)=(S\setminus\{m\})\cup\{F_k\}.
+\]
+In this paper an orbit is followed only while $m\leq D:=g-k+1$. The author shows that, in this natural domain, $F_k>D$ and characterizes valid individual swaps (Lemma 2.3(4) and Proposition 3.3 of \cite{serradilla}). For $k=3$, every valid first swap leads to a successful orbit, but not for $k\geq4$. Question 8.2 asks for a full-orbit criterion and the growth of the number of type~(A) failures, those for which $2F_k\in A_k$.
+
+\section{A criterion using only the initial semigroup}
+For a numerical semigroup in the natural domain, set $A=A_k$. List its positive members up to $D$ and its gaps above $D$ outside $A$ as
+\[
+ p_1<\cdots<p_r,\qquad q_1>\cdots>q_r,
+\]
+respectively. These lists have equal length: among the first $D$ positive integers there are $D-r$ gaps, leaving $g-(D-r)=k-1+r$ gaps above $D$, of which $k-1$ belong to $A$. In particular $r\geq1$. Let $Q=\{q_1,\ldots,q_r\}$.
+
+\begin{theorem}[Full-orbit criterion]
+\label{thm:orbit}
+All $r$ swaps give numerical semigroups if and only if both of the following hold:
+\begin{align}
+ (Q+Q)\cap A&=\varnothing, \tag{1}\\
+ a\in A,\ a>q_i,\ a-q_i\in S
+ &\quad\Longrightarrow\quad a-q_i\leq p_i
+ \quad(1\leq i\leq r).\tag{2}
+\end{align}
+Here the sumset in (1) allows equal summands. In the successful case the last semigroup is
+\[
+ \N\setminus\bigl(\{1,\ldots,D\}\cup A\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $P_i=\{p_1,\ldots,p_i\}$, $Q_i=\{q_1,\ldots,q_i\}$, and $S_i=(S\setminus P_i)\cup Q_i$ for $0\leq i\leq r$, where both sets are empty at $i=0$.
+As long as $S_i$ is numerical and $i<r$, its least positive element is $p_{i+1}$. Its $k$th largest gap is $q_{i+1}$: the gaps in $A$ are unchanged and above every $q_j$, and every removed $p_j$ lies below every $q_j$. Therefore the next swap is exactly $S_{i+1}$. At $i=r$, the gap set is precisely the one in the statement, and no positive member lies at most $D$.
+
+Suppose first that the entire orbit succeeds. Its last semigroup contains $Q$ and misses $A$, which gives (1). If (2) fails at index $i$, the positive original member $a-q_i>p_i$ has not been removed from $S_i$. Since $q_i$ is also in $S_i$ but $a$ is not, additivity fails, a contradiction.
+
+Conversely, assume (1) and (2) and induct on $i$. Deleting the least positive member $p_i$ from the numerical semigroup $S_{i-1}$ preserves closure under addition; no two positive members of the remaining set can sum to $p_i$. It also preserves $0$ and cofiniteness. After adjoining $q_i$, any new possible failure must be a sum of $q_i$ with a positive member of $S_i$, including $q_i$ itself. Any gap greater than $q_i$ in $S_i$ belongs to $A$. If the other summand is in $Q_i$, (1) forbids a sum in $A$. Otherwise it is an original positive member of $S$ that is greater than $p_i$ (every original positive member at most $p_i$ has been removed); (2) forbids the sum as well. Hence $S_i$ is numerical. Induction completes the proof.
+\end{proof}
+
+Conditions (1) and (2) can be tested using the original sets, without constructing intermediate semigroups. For example, (1) is equivalent to requiring $a-q\notin Q$ for all $a\in A$ and $q\in Q$ with $a>q$. Thus with membership queries in $S$ and $Q$, at most $O(kr)$ such tests suffice, apart from retrieving and ordering the initial lists.
+
+\section{Sharp growth of the double-gap obstruction}
+Let $N_k(g)$ count all numerical semigroups of genus $g$ satisfying $2F_k\in A_k$, and $N_k^{\mathrm{dom}}(g)$ count only those with $m\leq g-k+1$. The next theorem answers the growth part of Question 8.2 in the sense of a polynomial bound as in Remark 7.3 of \cite{serradilla}, and determines the exponent.
+
+\begin{theorem}\label{thm:count}
+For every fixed integer $k\geq3$, as $g\to\infty$,
+\[
+ N_k^{\mathrm{dom}}(g)=\Theta_k(g^{k-2}),
+ \qquad N_k(g)=\Theta_k(g^{k-2}).
+\]
+More explicitly, for $g\geq k$,
+\[
+ N_k(g)\leq 2^{k-1}(k-1)^2g^{k-2}.
+\]
+For $h=g-k+2\geq40(k-2)$ the lower bound is
+\[
+ N_k^{\mathrm{dom}}(g)\geq\frac{h^{k-2}}{8\cdot20^{k-3}(k-3)!}.
+\]
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Let $S$ contribute to $N_k(g)$, put $h=\lfloor F/2\rfloor$, and let $H$ be its gaps greater than $h$ and $L$ its positive members at most $h$. Since $2F_k\leq F$, we have $F_k\leq h$. Hence $F\in H$ and $1\leq\abs H\leq k-1$.
+
+For $s\in L$, the number $F-s$ is a gap: otherwise additivity would imply $F\in S$. It is greater than $h$, also when $F$ is even, since then $h\notin S$ (as $h+h=F$). Being less than $F$, it belongs to $H\setminus\{F\}$. This gives an injection and implies $\abs L\leq\abs H-1$. As every gap at most $h$ is positive,
+\[
+ g=h-\abs L+\abs H,\qquad g-k+1\leq h\leq g-1.
+\]
+There are at most $2(k-1)$ possible values of $F$, since $F\in\{2h,2h+1\}$. For a fixed $F$, $H$ is chosen by including $F$ and at most $k-2$ other positions in the interval $(h,F]$, which has at most $g$ integer positions. There are at most $(k-1)g^{k-2}$ choices for $H$. For each one, the set $L$ is a subset of $\{F-a:a\in H\setminus\{F\}\}$ and so has at most $2^{k-2}$ choices. These data determine $S$, since there are no gaps above $F$. Multiplication gives the stated bound.
+\end{proof}
+
+\begin{proof}[Lower bound]
+Fix $k\geq3$ and take $g$ sufficiently large. Write $h=g-k+2$, choose an integer $m$ with $3h/4<m<h$, and choose a set $B$ of $k-3$ distinct integers in the interval $(13h/10,14h/10)$. Define
+\[
+ S=\{0,m\}\cup\Bigl(\{h+1,\ldots,2h\}\setminus
+       (\{2h,2h-m\}\cup B)\Bigr)
+       \cup\{2h+1,2h+2,\ldots\}.
+\]
+The removed high positions are distinct: $2h-m$ lies in $(h,5h/4)$, $B$ lies strictly above $13h/10$, and $2h$ lies above both.
+
+The set is closed under addition. The sum $m+m$ is between $3h/2$ and $2h$ and is not one of the removed positions. The sum of any two members above $h$ exceeds $2h$. Finally, if $t>h$ is a member and $m+t\leq2h$, then $m+t>7h/4$, so it hits neither $2h-m$ nor $B$; it cannot equal $2h$ because $t=2h-m$ was excluded. All other sums are automatic.
+
+There are $h-1$ gaps in $[1,h]$ and $k-1$ above $h$, giving genus $h+k-2=g$. The Frobenius number is $2h$, and the $k$th largest gap is $h$, so $2F_k=F$. Moreover $m<h$ entails $m\leq h-1=g-k+1$. Thus every constructed semigroup belongs to the natural-domain count.
+
+The original parameters $m$ and $B$ can be recovered uniquely from $S$ as its only positive member at most $h$ and its high gaps other than $2h,2h-m$. The number of values of $m$ is $\Theta(h)$; the number of choices of $B$ is $\Theta_k(h^{k-3})$, since its interval contains $h/10+O(1)$ integers and $k$ is fixed. For the explicit bound, put $d=k-3$ and let $b$ be the number of available values for $B$. If $h\geq40(d+1)$, there are at least $h/8$ choices for $m$ and $b+1-d\geq h/20$, by counting integers in the two intervals. Thus $\binom{b}{d}\geq(h/20)^d/d!$. Multiplication gives the displayed lower bound and both asymptotic statements.
+\end{proof}
+
+\paragraph{Example.} For $g=10$ and $k=4$, the construction with $h=8$, $m=7$, and $B=\{11\}$ gives the gap set $\{1,2,3,4,5,6,8,9,11,16\}$. The fourth largest gap is $8$, and doubling it produces the Frobenius gap $16$. Here the multiplicity $7$ lies in the natural domain.
+
+\paragraph{Scope.}
+Theorem~\ref{thm:orbit} characterizes successful orbits without assuming that each intermediate swap is already valid. Theorem~\ref{thm:count} proves polynomial growth of the type~(A) count, including a matching lower bound; it does not assert an exact polynomial in $g$. It neither counts other kinds of swap failures nor resolves Question 8.1 or 8.3 of \cite{serradilla}.
+
+\begin{thebibliography}{1}
+\bibitem{serradilla}
+J.~M. Serradilla-Merinero,
+\emph{Beyond quasi-ordinarization: swapping the multiplicity for a large gap},
+arXiv:2612.26281v1, 16 December 2026.
+\href{https://arxiv.org/abs/2612.26281}{arXiv:2612.26281}.
+\end{thebibliography}
+\end{document}

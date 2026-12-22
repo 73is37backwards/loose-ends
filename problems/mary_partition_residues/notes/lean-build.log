@@ -1,0 +1,298 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== SupportedModulus ===
+'MaryClassification.six_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.six_occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.allowed_residue_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.reduce_witness' depends on axioms: [propext]
+=== MaryReset ===
+'MaryReset.gcd_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.iter_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.near_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GeneralRepCount ===
+'Mary.b_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.mem_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.b_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryCore ===
+=== MaryBlock ===
+'Mary.block_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.block_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.prefix_odd_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryPrefixSquare ===
+'EvenAry.prefix_exact_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.prefix_square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.tri_square_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.prefix_square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryPrefixPoly ===
+'EvenAry.polyPrefix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitY_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitD_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.digitA_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.polyPrefix_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetSpecialize ===
+'MaryReset.prefix_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetTransport ===
+'MaryReset.effective_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.zeros_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.scaled_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryEffective ===
+'Mary.effective_mod_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_mod_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_prime_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.effective_prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetState ===
+'MaryReset.state_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.state_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.state_unboundedness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetIndex ===
+'MaryReset.effective_minus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.next_mono' depends on axioms: [propext, Quot.sound]
+'MaryReset.next_grows' depends on axioms: [propext, Quot.sound]
+'MaryReset.reset_grows' depends on axioms: [propext, Quot.sound]
+=== Order ===
+'SmoothOdd.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothOdd.powers_cover_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Support ===
+'SmoothOdd.supported_iff_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== OddAryArithmetic ===
+'OddAryArithmetic.affine_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAryArithmetic.nonunit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Targets ===
+'SmoothOdd.unit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothOdd.nonunit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EffectiveOrder ===
+'SmoothOdd.effective_powers_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Abstract ===
+'SmoothOdd.abstract_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetComplete ===
+'MaryReset.actual_odd_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetEven ===
+'MaryReset.state_reset_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.half_pow_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetPairs ===
+'MaryReset.final_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.final_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.pair_and_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.macro_grows' depends on axioms: [propext, Quot.sound]
+=== MaryResetAllState ===
+'MaryReset.state_macro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.state_final_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.state_final_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryEvenEffective ===
+'Mary.effective_two_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.half_plus_one_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.final_two_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.double_effective_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.double_effective_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetAllScalars ===
+'MaryReset.effective_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.macro_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.macro_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryReset.pair_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AllOrder ===
+'AllSmooth.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllSmooth.powers_cover_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== DoubleOrder ===
+'AllSmooth.double_odd_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllSmooth.double_even_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FinalSelectors ===
+'AllSmooth.final_odd_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllSmooth.final_even_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AllAbstract ===
+'AllSmooth.abstract_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryResetAllComplete ===
+'MaryReset.actual_all_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MaryCoverage ===
+'Mary.supported_residue_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SixaryResidues ===
+'Sixary.b_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sixary.b_unbounded_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryReach ===
+'EvenAry.reach_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryUnbounded ===
+'EvenAry.unbounded_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryArithmetic ===
+'EvenAryArithmetic.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryGrow ===
+'EvenAry.state_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.state_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryAllResidues ===
+'EvenAry.all_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryBinary ===
+'EvenAry.binary_even' depends on axioms: [propext, Quot.sound]
+'EvenAry.binary_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== EvenAryComplete ===
+'Mary.actual_six_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.actual_six_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.actual_even_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.binary_actual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.binary_actual_ne_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mary.binary_actual_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FullClassification ===
+'MaryClassification.md_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.full_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.supported_occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedPrefix ===
+'EvenAry.Truncated.zeroT_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.actual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.actual_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FiniteProjection ===
+'FiniteProjection.exists_large_idempotent_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteProjection.fixed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedState ===
+'EvenAry.Truncated.actualState_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.stepHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedReduction ===
+'EvenAry.Truncated.zeroT_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_char2_iterate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_char2_iterate_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedStable ===
+'EvenAry.Truncated.zeroLin_fixed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedProjection ===
+'EvenAry.Truncated.exists_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.projected_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.state_reduction_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedEigen ===
+'EvenAry.Truncated.stable_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.fixed_H_linear_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSmallState ===
+'EvenAry.Truncated.digitT_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.digitT_char2_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zeroT_mod8_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.reduceState_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedLowProjection ===
+'EvenAry.Truncated.readPair_projection4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.readPair_projection8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.projected_odd_digit8' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedMixedPair ===
+'EvenAry.Truncated.fixed_embed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.zero_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.embed_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedEffectivePair ===
+'EvenAry.Truncated.effectivePair_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_odd_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedPairReduction ===
+'EvenAry.Truncated.effectivePair_low8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_low4' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedOddReset ===
+'EvenAry.Truncated.zeroT_odd_reset_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSetup ===
+'EvenAry.Truncated.exists_mixed_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedReach ===
+'EvenAry.Truncated.MixedSetup.reach_unbounded_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.reach_eff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.inverse_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicPower ===
+'TwoAdicPower.exact_first_coefficient' depends on axioms: [propext, Quot.sound]
+=== TwoAdicOrbit ===
+'TwoAdicOrbit.orbit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.orbit_lift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.K_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.C2_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.C_odd_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.C_even_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.low_neg_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.low_neg_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.even_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.odd_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.even_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.seed_pair_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.word_low_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicOrbit.odd_row_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicStateMatrix ===
+'TwoAdicStateMatrix.rep_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicStateMatrix.power_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicStateMatrix.rep_topright_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicStateMatrix.mixed_CRT_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicStateMatrix.rep_topright_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicStateMatrix.rep_topright_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicUnitKernel ===
+'TwoAdicUnitKernel.triangular_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicUnitKernel.mixed_two_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedUnit ===
+'EvenAry.Truncated.effectivePair_unit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.finite_bijective_inverse_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.mixed_unit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedActions ===
+'EvenAry.Truncated.MixedSetup.eff_odd_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.eff_unit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.reach_of_reach0' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2ScalarWords ===
+'Odd2Scalar.scalar_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.value_odd_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.value_unit_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2ScalarSeeds ===
+'Odd2Scalar.effective_seed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_seed_three_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.effective_seed_five_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2Scalar.apply_seed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedWordActions ===
+'EvenAry.Truncated.MixedSetup.word_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.eff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicCommutatorTable ===
+'TwoAdicCommutator.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicTableTransfer ===
+'TwoAdicTableTransfer.reduce_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicTableTransfer.reduce_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicTableTransfer.reduce_comp_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicTableTransfer.reduce_inverse_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicTableTransfer.commutator_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicTableTransfer.digit_period' depends on axioms: [propext, Quot.sound]
+=== TruncatedTableBridge ===
+'EvenAry.Truncated.effectivePair_rep_low8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_rep_low4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.effectivePair_commutator_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2LiftAssembly ===
+'Odd2LiftAssembly.lift_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd2LiftAssembly.lift_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2SeedAssembly ===
+'EvenAry.Truncated.MixedSetup.seed_odd_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.seed_even_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedCommutatorActions ===
+'EvenAry.Truncated.unit_digit_mod8_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.eff_unit_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.invHom_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Odd2CompleteTwo ===
+'EvenAry.Truncated.MixedSetup.coverage_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TwoAdicZeroOrbit ===
+'TwoAdicZeroOrbit.four_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicZeroOrbit.two_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoAdicZeroOrbit.valuation_one_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSixOrbit ===
+'EvenAry.Truncated.MixedSetup.six_orbit_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSixSeeds ===
+'EvenAry.Truncated.MixedSetup.word_even_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.word_odd_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSixCoverage ===
+'EvenAry.Truncated.MixedSetup.even_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.three_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.five_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedZeroBridge ===
+'EvenAry.Truncated.pairReduce_zero_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.pairReduce_rep_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.rep_odd_row_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedZeroActions ===
+'EvenAry.Truncated.MixedSetup.lam_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.zstep_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.word_even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedZeroMatrix ===
+'EvenAry.Truncated.MixedSetup.zero_full_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSixFinal ===
+'EvenAry.Truncated.MixedSetup.reach_all_mod8_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.MixedSetup.reach_six_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TruncatedSixActual ===
+'EvenAry.Truncated.actual_mod8_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAry.Truncated.actual_six_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MixedActual ===
+'MaryClassification.six_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.six_allowed_unit_mod4' depends on axioms: [propext, Quot.sound]
+'MaryClassification.mixed_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.actual_full_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.actual_full_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaryClassification.actual_two' depends on axioms: [propext, Classical.choice, Quot.sound]

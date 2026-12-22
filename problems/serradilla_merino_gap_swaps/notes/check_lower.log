@@ -1,0 +1,2 @@
+Verified 3748 distinct exhaustive-family members (h=4..50, k<=7) and 300 deterministic large cases.
+Example genus 10, k=4, gaps: [1, 2, 3, 4, 5, 6, 8, 9, 11, 16]

@@ -1,0 +1,84 @@
+{
+  "tested": 1651,
+  "beyond": 143,
+  "sets": 12901,
+  "bad": [],
+  "all": [
+    {
+      "F": 1,
+      "semigroups": 1
+    },
+    {
+      "F": 2,
+      "semigroups": 1
+    },
+    {
+      "F": 3,
+      "semigroups": 2
+    },
+    {
+      "F": 4,
+      "semigroups": 2
+    },
+    {
+      "F": 5,
+      "semigroups": 5
+    },
+    {
+      "F": 6,
+      "semigroups": 4
+    },
+    {
+      "F": 7,
+      "semigroups": 11
+    },
+    {
+      "F": 8,
+      "semigroups": 10
+    },
+    {
+      "F": 9,
+      "semigroups": 21
+    },
+    {
+      "F": 10,
+      "semigroups": 22
+    },
+    {
+      "F": 11,
+      "semigroups": 51
+    },
+    {
+      "F": 12,
+      "semigroups": 40
+    },
+    {
+      "F": 13,
+      "semigroups": 106
+    },
+    {
+      "F": 14,
+      "semigroups": 103
+    },
+    {
+      "F": 15,
+      "semigroups": 200
+    },
+    {
+      "F": 16,
+      "semigroups": 205
+    },
+    {
+      "F": 17,
+      "semigroups": 465
+    },
+    {
+      "F": 18,
+      "semigroups": 405
+    },
+    {
+      "F": 19,
+      "semigroups": 961
+    }
+  ]
+}

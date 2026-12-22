@@ -1,0 +1,3 @@
+'TrailingZeros.concrete_trailing_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrailingZeros.eta_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrailingZeros.ordinary_eta_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

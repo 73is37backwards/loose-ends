@@ -1,0 +1,1 @@
+'TrailingZeros.conjecture26_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]

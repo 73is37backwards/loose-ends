@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\V}{V}
+\title{Maximal multiplicatively closed sum-free sets\\
+containing arithmetic and geometric progressions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set of positive integers is called GD if it is closed under multiplication
+and contains no solution to $x+y=z$. Demirov and Trifonov ask for explicit
+maximal GD extensions of three families of sequences. We give a finite
+construction for two of these families: the arithmetic progressions
+$1,1+k,1+2k,\ldots$ and the geometric progressions $1,k,k^2,\ldots$.
+In fact, for every prime $p$, we classify all maximal GD sets containing
+the positive integers congruent to $1$ modulo $p$. They are precisely
+the inverse images of inclusion-maximal sum-free multiplicative
+subgroups of $\F_p^\times$. The remaining family of perfect powers
+is not resolved here.
+\end{abstract}
+
+\section{Introduction}
+
+We take $\N=\{1,2,3,\ldots\}$. Following Demirov and Trifonov
+\cite{DT}, call $S\subseteq\N$ a \emph{GD set} if
+\[
+  x,y\in S\quad\Longrightarrow\quad xy\in S
+  \quad\text{and}\quad x+y\notin S.
+\]
+The two summands need not be distinct. A GD set is \emph{maximal}
+if it is not properly contained in another GD set.
+Identifying an infinite subset of $\N$ with its increasing enumeration,
+this is exactly the sequence formulation in \cite{DT}.
+
+Problem~7 of \cite{DT} asks for a maximal GD set containing each of
+the following families:
+\[
+  T_k=\{n^k:n\in\N\},\qquad
+  V_k=\{1+kt:t\geq 0,\ t\in\mathbb Z\},\qquad
+  W_k=\{k^t:t\geq 0,\ t\in\mathbb Z\},
+\]
+with $k\geq3$, $k\geq2$, and $k\geq3$, respectively. The
+authors specifically identify the absence of a general construction
+for $V_p$ when $p$ is prime. We resolve that case and deduce the
+assertion for every $V_k$ and $W_k$.
+
+Sum-free multiplicative subgroups of finite fields have been studied
+by Alon and Bourgain \cite{AB}. The new step here is to show that
+these finite groups classify maximal GD extensions of $V_p$,
+even when the proposed integer extension is not initially given by
+congruence classes.
+
+\section{The residue classification}
+
+For a prime $p$ and a set $H\subseteq\F_p^\times$, write
+\[
+  S_H=\{n\in\N : n\bmod p\in H\}.
+\]
+We call a multiplicative subgroup $H$ \emph{sum-free} if there
+are no $a,b,c\in H$ such that $a+b=c$ in $\F_p$.
+
+\begin{theorem}\label{thm:classification}
+Let $p$ be prime. A set $S\subseteq\N$ is a maximal GD set
+containing $V_p$ if and only if $S=S_H$ for some inclusion-maximal
+sum-free multiplicative subgroup $H\leq\F_p^\times$.
+\end{theorem}
+
+\begin{proof}
+First suppose $S$ is any GD set containing $V_p$, not necessarily
+maximal. Let $H$ be its set of residues modulo $p$.
+
+\emph{Step 1: $H$ is a multiplicative subgroup of $\F_p^\times$.}
+Since $1\in V_p$, we have $1\in H$. If $a\in S$ were divisible
+by $p$, we would have $a+1\in V_p\subseteq S$, in contradiction
+to the sum-free condition applied to $a$ and $1$. Thus $0\notin H$.
+Multiplicative closure of $S$ implies multiplicative closure of $H$.
+For any $h\in H$, Fermat's little theorem gives $h^{-1}=h^{p-2}$,
+which belongs to $H$ by closure and the presence of $1$.
+Hence $H$ is a subgroup.
+
+\emph{Step 2: $H$ is sum-free.}
+Suppose for contradiction that there are $x,y,z\in H$ with $x+y=z$
+in $\F_p$. Choose representatives $X,Y,Z\in S$ of these three
+residues. Put $L=XYZ$. By Step~1, $p\nmid L$, so we may choose
+positive integers $r,s$ such that
+\[
+   Lr\equiv X\pmod p,\qquad
+   Ls\equiv Y\pmod p.
+\]
+Adding the congruences gives
+$L(r+s)\equiv X+Y\equiv Z\pmod p$.
+Since none of $X,Y,Z$ is divisible by $p$, cancellation gives
+\[
+   YZr\equiv XZs\equiv XY(r+s)\equiv1\pmod p.
+\]
+All three positive integers in this display lie in $V_p\subseteq S$.
+By multiplicative closure, it follows that
+\[
+   Lr=X(YZr),\qquad
+   Ls=Y(XZs),\qquad
+   L(r+s)=Z(XY(r+s))
+\]
+all belong to $S$. But the first two sum to the third, a contradiction.
+
+\emph{Step 3: maximality.}
+The set $S_H$ is GD whenever $H$ is a sum-free multiplicative subgroup:
+both conditions follow by reducing products and sums modulo $p$.
+It contains $V_p$ because $1\in H$. For the $H$ obtained above, by
+definition $S\subseteq S_H$. If $S$ is maximal, this forces $S=S_H$.
+If there were a strictly larger sum-free subgroup $K\supsetneq H$,
+then $S_K$ would be a strictly larger GD set, a contradiction.
+
+Conversely, suppose $H$ is inclusion-maximal among sum-free subgroups,
+and let $S'$ be a GD set containing $S_H$. In particular $V_p\subseteq
+S'$, so Steps~1--2 show that its residue set $K$ is a sum-free
+subgroup. Also $H\subseteq K$, since every residue in $H$ has a
+positive integer representative in $S_H$. Maximality gives $K=H$,
+so $S'\subseteq S_H$. This proves maximality of $S_H$.
+\end{proof}
+
+\section{An explicit finite construction}
+
+The theorem reduces the infinite extension problem to a finite search.
+One can simply enumerate all subsets of $\F_p^\times$, keep those
+containing $1$ that are closed under multiplication and sum-free,
+and choose one of largest cardinality. The search below is an
+optimisation that enumerates only subgroups.
+For each positive divisor $d$ of $p-1$, form
+\[
+    H_d=\{a\in\{1,\ldots,p-1\}:a^d\equiv1\pmod p\}.
+\]
+These are multiplicative subgroups of $\F_p^\times$, and every
+subgroup occurs in this list. Indeed, if $K$ is a subgroup of order $d$,
+then $d\mid p-1$ by Lagrange's theorem and every member is a root of
+$t^d-1$. A polynomial of degree $d$ over a field has at most $d$
+roots, so $K=H_d$.
+
+A subgroup $H_d$ is sum-free if and only if it contains no pair $a,b$
+such that $a+b\equiv1\pmod p$: any relation $a+b=c$ inside it can be
+divided by $c$ to produce a relation with right-hand side $1$.
+
+\begin{enumerate}
+\item Enumerate the positive divisors $d$ of $p-1$ and compute $H_d$
+by modular exponentiation.
+\item Discard a candidate if $(1-a)\bmod p\in H_d$ for any $a\in H_d$.
+\item Among the remaining candidates choose one of largest cardinality;
+the singleton $H_1=\{1\}$ ensures at least one exists. Return $S_{H_d}$.
+\end{enumerate}
+This procedure terminates for every prime $p$. Largest cardinality
+implies inclusion-maximality; Theorem~\ref{thm:classification} guarantees
+that its output is maximal among \emph{all} GD sets, not only periodic ones.
+
+For example, the following residue sets result from this construction:
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$p$ & $H_d$ \\
+\midrule
+$5$ & $\{1,4\}$ \\
+$7$ & $\{1,6\}$ \\
+$13$ & $\{1,5,8,12\}$ \\
+$19$ & $\{1,7,11\}$ \\
+$41$ & $\{1,4,10,16,18,23,25,31,37,40\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=13$, for instance, the maximal GD set chosen by the procedure
+consists of all positive integers congruent to $1,5,8,$ or $12$ modulo
+$13$. Its first terms are $1,5,8,12,14,18,21,25,27,31,34,38$.
+
+\begin{corollary}\label{cor:families}
+For every $k\geq2$ there is an explicitly constructible maximal GD set
+containing $V_k$. For every $k\geq3$ there is an explicitly
+constructible maximal GD set containing $W_k$.
+\end{corollary}
+\begin{proof}
+If $k\geq2$, choose a prime divisor $p$ of $k$. Then every element
+of $V_k$ is congruent to $1$ modulo $p$, so $V_k\subseteq V_p$.
+The construction above gives a maximal GD set containing $V_p$
+and hence $V_k$.
+
+If $k\geq3$, choose a prime divisor $p$ of $k-1$. Then
+$k\equiv1\pmod p$, and therefore $k^t\equiv1\pmod p$ for every
+nonnegative integer $t$. Thus $W_k\subseteq V_p$, and the same
+construction applies.
+\end{proof}
+
+\section{Verification and scope}
+The residue classification and both conclusions of
+Corollary~\ref{cor:families} are formalised in the accompanying
+\textit{GDExt.lean} for Lean~4.36 with Mathlib. The kernel checks the
+theorems using only the standard axioms \textit{propext},
+\textit{Classical.choice}, and \textit{Quot.sound}.
+The separate \textit{check.py} script implements the finite construction
+and independently checks computed examples for all primes less than
+$200$ by enumerating the cyclic subgroups of $\F_p^\times$.
+Neither the finite-field proof nor its infinite maximality conclusion
+depends on this finite computation.
+
+The construction answers Problem~7 of \cite{DT} for the full
+arithmetic and geometric families. No maximal extension construction
+for the perfect-power family $T_k$ is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{DT}
+G.~Demirov and O.~Trifonov,
+Integer sequences which are closed with respect to multiplication and
+whose sumset does not intersect the sequence,
+arXiv:2607.09937v1 (2026), Problem~7.
+\href{https://arxiv.org/abs/2607.09937v1}{arXiv:2607.09937v1}.
+\bibitem{AB}
+N.~Alon and J.~Bourgain,
+Additive patterns in multiplicative subgroups,
+\emph{Geometric and Functional Analysis} \textbf{24} (2014), no.~3,
+721--739. \href{https://doi.org/10.1007/s00039-014-0270-y}{doi:10.1007/s00039-014-0270-y}.
+\end{thebibliography}
+\end{document}
