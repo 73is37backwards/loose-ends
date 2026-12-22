@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\Large\bfseries A counterexample to Croot's Fourier restriction problem}
+\end{center}
+\begin{abstract}
+Problem 7.7 in the 2007 survey of Croot and Lev asks whether two bounded
+nonnegative functions with very close Fourier spectra necessarily have
+subfunctions with similarly close spectra. We give a negative answer,
+even when the two functions and the subfunction to be modelled are
+indicators. The construction uses the parity and majority of the binary
+digits of an integer. The input Fourier discrepancy has a power saving,
+whereas the output discrepancy cannot be smaller than a negative power
+of the logarithm.
+\end{abstract}
+
+\section{Statement}
+For an integer $p\ge2$ write $e(t)=\e^{2\pi it}$ and use the unnormalised
+Fourier transform on $\Z/p\Z$,
+\[
+  \widehat v(a)=\sum_{x=0}^{p-1}v(x)e(ax/p).
+\]
+Croot's question in \cite[Problem 7.7]{CL} concerns primes $p$, fixed
+$\varepsilon\in(0,1]$ and $A,B>0$. It supposes that $f,g$ take values
+in $[0,1]$, have equal mass exceeding $p/(\log p)^A$, and satisfy
+$\max_{a\ne0}|\widehat f(a)-\widehat g(a)|
+ <p\exp(-\sqrt{\log p})$.
+Given $0\le h\le f$ with mass at least $\varepsilon$ times that of $f$,
+it asks whether there is $0\le h_0\le g$ with
+$\max_{a\ne0}|\widehat h(a)-\widehat h_0(a)|<p/(\log p)^B$.
+The answer is no.
+
+\begin{theorem}
+For every sufficiently large integer $p$ there exist indicator
+functions $f,g,h$ on $\Z/p\Z$ with
+\[
+  h\le f,\qquad
+  \widehat f(0)=\widehat g(0)>\frac{p}{\log p},
+  \qquad 2\widehat h(0)=\widehat f(0),
+\]
+\[
+  \max_a|\widehat f(a)-\widehat g(a)|
+       <p\exp(-\sqrt{\log p}),
+\]
+but every real function $h_0$ satisfying $0\le h_0\le g$ obeys
+\[
+  \max_{a\ne0}|\widehat h(a)-\widehat h_0(a)|
+       >\frac{p}{(\log p)^5}.
+\]
+\end{theorem}
+
+\section{Construction and the input discrepancy}
+Choose a positive odd integer $m$ such that
+\[
+ d=2m,\qquad Q=2^d,\qquad Q\le p<16Q .
+\]
+This choice is possible since successive allowed $Q$ have ratio $16$.
+Write every $0\le x<Q$ in binary with $d$ digits $b_j(x)\in\{0,1\}$.
+On this block put $t_j(x)=(-1)^{b_j(x)}$ and set
+\[
+ F(x)=\prod_{j=0}^{d-1}t_j(x),\qquad S(x)=\sum_{j=0}^{d-1}t_j(x),
+ \qquad f(x)=\frac{1+F(x)}2,\quad g(x)=\frac{1-F(x)}2.
+\]
+Let $h(x)=f(x)1_{\{S(x)>0\}}$. Extend $f,g,h,S$ and $F$ by
+zero to the rest of $\{0,\ldots,p-1\}$. Half the binary words have
+even weight, so $\widehat f(0)=\widehat g(0)=Q/2>p/32$. Complementing
+all bits preserves parity (since $d$ is even) and negates $S$.
+A word with $S=0$ has exactly $m$ ones, and hence is outside $f$
+since $m$ is odd. It follows that $\widehat h(0)=Q/4$.
+Every digit is balanced, so $\widehat S(0)=0$.
+
+The difference $f-g=F$ is the signed Thue--Morse sequence on the block.
+Power-saving estimates for its exponential sums are classical, going
+back to Gelfond \cite{Gelfond}. We give the short bound needed here.
+With $z=e(a/p)$,
+\[
+ \widehat F(a)=\sum_{x=0}^{Q-1}F(x)z^x
+ =\prod_{j=0}^{d-1}(1-z^{2^j}).
+\]
+For every complex number $w$ of modulus one,
+\[
+ |1-w|\,|1-w^2|\le 2\sqrt3<7/2.
+\]
+Indeed, if $\Re w\ge-1/2$ then $|1-w|^2=2-2\Re w\le3$;
+otherwise $|1-w^2|^2=4(1-(\Re w)^2)\le3$. The other factor
+in either case is at most $2$. Pairing the consecutive factors gives
+\[
+ |\widehat f(a)-\widehat g(a)|\le (7/2)^m
+             =Q(7/8)^m\le p(7/8)^m.                 \tag{1}
+\]
+Since $m$ grows as a positive constant times $\log p$, this
+is smaller than $p\exp(-\sqrt{\log p})$ for all sufficiently large $p$.
+
+\section{A separating statistic}
+For any proposed model $0\le h_0\le g$, positive and negative values
+of $S$ give the pointwise inequality
+\[
+  (h-h_0)S\ \ge\ (f-g)\max(S,0).
+\]
+We evaluate the sum on the right exactly. Fix the last $d-2$ bits
+and denote their score by $s$ and their parity by $\sigma$.
+Summing over the first two bits gives
+\[
+ \sigma\bigl(\max(s+2,0)-2\max(s,0)+\max(s-2,0)\bigr).
+\]
+Here $s$ is an even integer. The bracket is $2$ when $s=0$ and $0$
+otherwise. When $s=0$, the last $d-2$ bits contain exactly $m-1$
+ones, so $\sigma=1$ because $m$ is odd. Thus
+\[
+ \sum_x(h-h_0)(x)S(x)\ \ge\ 2\binom{2m-2}{m-1}
+ \ \ge\ \frac{Q}{2(d-1)}.                          \tag{2}
+\]
+For the last inequality, the largest binomial coefficient of order
+$2m-2$ is the central one, and the sum of the $2m-1$ coefficients
+is $2^{2m-2}$. Importantly, (2) requires no assumption about the
+mass of $h_0$.
+
+\section{The Fourier norm of the score}
+For a complex function $v$ on $\Z/p\Z$, define
+$W_p(v)=p^{-1}\sum_a|\widehat v(a)|$.
+We need an elementary bound on truncated exponentials.
+
+\begin{lemma}
+For integers $p\ge1$, $0\le M\le p$, and real $\theta$, let
+$E(x)=1_{\{x<M\}}e(\theta x)$ on $\{0,\ldots,p-1\}$.
+Then $W_p(E)\le 4(1+\log p)$.
+\end{lemma}
+\begin{proof}
+The coefficient at $a$ is a geometric sum of $M$ terms with ratio
+$e(\theta+a/p)$. It is at most $p$ in absolute value, and, away
+from an integer phase, at most
+$2/|1-e(\theta+a/p)|$.
+For any real $u$, $|1-e(u)|\ge4\|u\|$, where $\|u\|$ denotes
+distance to the nearest integer; this follows from concavity of
+$\sin$ on $[0,\pi/2]$. Thus the coefficient is bounded by
+$\min(p,1/(2\|\theta+a/p\|))$, interpreting the second term
+as infinite if the distance is zero.
+The phases form an equally spaced grid modulo one. In either
+of the two half-open intervals at distances between $k/p$ and
+$(k+1)/p$ from an integer, there is at most one grid point.
+Allowing four points per distance bin also covers endpoints.
+The bin $k=0$ contributes at most $4p$, and bin $k\ge1$
+at most $2p/k$. Hence
+\[
+ W_p(E)\le 4+2\sum_{k=1}^{\lfloor p/2\rfloor}\frac1k
+ \le 4(1+\log p).
+\]
+For $p\ge2$ the harmonic sum is at most $1+\log(p/2)$,
+and $6+2\log(p/2)\le4(1+\log p)$ since $\log p\ge\log2>1/2$.
+The case $p=1$ is immediate.
+\end{proof}
+
+For digit $j$, the square wave $t_j$ on the integers has period
+$L=2^{j+1}$, with value $+1$ on the first half of each period
+and $-1$ on the second half.
+Its Fourier expansion on $\Z/L\Z$ is
+\[
+ t_j(x)=\sum_{b=0}^{L-1}c_b e(-bx/L),
+ \qquad c_b=L^{-1}\sum_{x=0}^{L-1}t_j(x)e(bx/L).
+\]
+Split the coefficient sum into its two half-periods. A shift by
+$L/2$ multiplies a geometric sum by a factor of modulus one, so
+the triangle inequality and the lemma with $p=L$ imply
+$\sum_b|c_b|\le8(1+\log L)$.
+Now cut off this expansion at $Q$, and apply the lemma to each
+truncated exponential on $\Z/p\Z$. Since $L\le Q\le p$,
+\[
+ W_p(t_j1_{\{x<Q\}})\le32(1+\log L)(1+\log p)
+                    \le32(1+\log p)^2.
+\]
+Summing over all $d$ digits gives
+\[
+ W_p(S)\le32d(1+\log p)^2.                           \tag{3}
+\]
+
+\section{Failure of Fourier restriction}
+Write $\Delta=\max_{a\ne0}|\widehat h(a)-\widehat h_0(a)|$.
+By finite Fourier inversion, using $\widehat S(0)=0$ and the
+fact that $h-h_0$ is real,
+\[
+ \left|\sum_x(h-h_0)(x)S(x)\right|
+ \le \frac{\Delta}{p}\sum_a|\widehat S(a)|
+ =\Delta W_p(S).
+\]
+Combining (2) and (3),
+\[
+ \Delta\ge \frac{Q}{64d(d-1)(1+\log p)^2}
+ >\frac{p}{1024d(d-1)(1+\log p)^2}.
+\]
+Because $d\le(\log p)/\log2$, the last lower bound exceeds
+$p/(\log p)^5$ for all sufficiently large $p$.
+Together with (1), this proves the theorem, and hence answers
+Problem 7.7 negatively with $\varepsilon=1/2$, $A=1$, $B=5$.
+The obstruction is not an unusually sparse input: the two indicators
+already each occupy a positive fraction of the ambient group.
+\qed
+
+\paragraph{Context.}
+The observation illustrates the quantitative limitations of passing
+from Fourier indistinguishability of two ambient functions to that
+of their bounded subfunctions. It does not contradict general dense
+model theorems, whose quantitative and structural assumptions are
+different. For instance, the results of Reingold, Trevisan, Tulsiani
+and Vadhan \cite{RTTV} distinguish between the test functions for the
+model and stronger tests of the ambient distribution.
+All estimates in the construction are elementary and do not require
+the modulus to be prime. The accompanying Lean verification uses the
+explicit sufficient threshold $p\ge2^{2^{20}}$; no sharp threshold
+is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+E.~S. Croot III and V.~F. Lev,
+\emph{Open problems in additive combinatorics},
+in Additive Combinatorics, CRM Proc. Lecture Notes \textbf{43},
+American Mathematical Society, 2007, 207--233,
+Problem 7.7.
+\href{https://doi.org/10.1090/crmp/043/10}{doi:10.1090/crmp/043/10};
+\href{https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24}{author's preprint, p.~24}.
+
+\bibitem{Gelfond}
+A.~O. Gelfond,
+\emph{Sur les nombres qui ont des propri\'et\'es additives et multiplicatives donn\'ees},
+Acta Arithmetica \textbf{13} (1968), 259--265.
+\href{https://doi.org/10.4064/aa-13-3-259-265}{doi:10.4064/aa-13-3-259-265}.
+
+\bibitem{RTTV}
+O. Reingold, L. Trevisan, M. Tulsiani and S. Vadhan,
+\emph{New proofs of the Green--Tao--Ziegler dense model theorem:
+an exposition}, 2008,
+\href{https://arxiv.org/abs/0806.0381}{arXiv:0806.0381}.
+\end{thebibliography}
+\end{document}
