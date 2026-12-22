@@ -84,6 +84,7 @@ import problems.tenenbaum_dyadic_occupancy_continuity.lean.BinCrosswalk
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 import problems.tenenbaum_occupancy_full_support.lean.Main
 import problems.erdos_divisor_gap_ratio_continuity.lean.Main
+import problems.tenenbaum_occupancy_linear_lower.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -493,3 +494,15 @@ import problems.erdos_divisor_gap_ratio_continuity.lean.Main
 #print axioms GapRatio.dyadic_envelope_lower
 #print axioms GapRatio.finiteStrict_of_contract
 #print axioms GapRatio.erdos_powered_divisor_ratio_continuity
+
+#print axioms Occupancy.tilt_productLaw
+#print axioms Occupancy.tilted_mean
+#print axioms Occupancy.tilted_increment_tail
+#print axioms Occupancy.interval_visit_potential
+#print axioms Occupancy.tilt_band_potential
+#print axioms Occupancy.crossing_bad_bound
+#print axioms Occupancy.tilted_good_cross
+#print axioms Occupancy.stopped_likelihood
+#print axioms Occupancy.crossing_stopped_compare
+#print axioms Occupancy.cdf_lower_from_mask_event
+#print axioms Occupancy.tenenbaum_occupancy_linear_lower
