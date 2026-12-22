@@ -73,6 +73,7 @@ import problems.zelinsky_ancestor_density.lean.main
 import problems.pure_sparse_gapsets_growth.lean.Main
 import problems.bras_amoros_even_gap_growth.lean.Main
 import problems.lev_ap_covering.lean.Main
+import problems.nathanson_linear_forms_comparison.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -408,3 +409,8 @@ import problems.lev_ap_covering.lean.Main
 #print axioms LevCover.scale_formula
 #print axioms LevCover.basis_lower
 #print axioms LevCover.asymptotic
+
+#print axioms NathansonComparison.prime_witnesses
+#print axioms NathansonComparison.nathanson_directed_comparison
+#print axioms NathansonComparison.nathanson_problem9_normalized
+#print axioms NathansonComparison.nathanson_both_directions
