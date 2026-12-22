@@ -11,8 +11,9 @@ The proof identifies the limiting random variable using independent geometric pr
 
 ## Prior work
 
-Hall–Tenenbaum established the existence of the limiting distribution and its lower-tail bound in 1988, and Tenenbaum proved continuity at 1 in 2013. The global continuity question is separate from the already-refuted original Erdős problem 448, and from whether the distribution function is strictly increasing throughout the unit interval.
+Hall–Tenenbaum established the existence of the limiting distribution and its lower-tail bound in 1988, and Tenenbaum proved continuity at 1 in 2013. The global continuity question is separate from the already-refuted original Erdős problem 448, and from strict increase, which is established in the [full-support follow-up](../tenenbaum_occupancy_full_support/).
 
 ## Verification and files
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+
