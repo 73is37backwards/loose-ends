@@ -1,7 +1,22 @@
-"""Verify the (5,5) certificate directly on ordered triples.  No SAT solver required."""
+"""Verify the (5,5) certificate directly on ordered triples.  No SAT solver required.
+
+The program checks the 19-vertex colouring, derives a contradiction for each of the 20 insertion
+gaps on its own, and then checks every line of ../certificate.txt: old colours are read from the
+witness (1 = red, 0 = blue), other premises must have been deduced earlier in the same gap, and
+each step must follow from the cited rule.
+
+Usage: python3 verify.py            (about one second)
+Expected output:
+  One-bit mutation rejected.
+  19 vertices; 3876 transitivity conditions; 11628 monotone 5-tuples.
+  20 gaps rejected. Forced steps including final contradiction: [2, 4, 8, 7, 12, ...]
+  certificate.txt: 20 gaps and 157 steps verified; altered copy rejected.
+"""
 from itertools import combinations as choose, product
+from pathlib import Path
 import functools
 import random
+import re
 
 HEX='1020302034701df78c02ffdf77fc03000043fc102004fffdf78d7effdf7ffe014ffe5bfdf4fffdff8d7ffffffffe004ffe5bfdffffc601ffffffff00000021fe48c00e01f77fe000000423c0ffffffff80003f93ff25f77fe00000043bc0ffc00000000780000000000005ffe5ffdffe4ffcb25fe4ffc7f000f'
 def model(n=19):
@@ -71,6 +86,41 @@ def check():
         assert p is not None,(s,'no unit contradiction')
         result.append(p)
     return result
+def check_text(text):
+    """Check the written certificate; return the numbers of gaps and steps."""
+    old=model(); steps=0
+    parts=re.split(r'^Gap (\d+): insert x after (\d+) old vertices\.$',text,flags=re.M)[1:]
+    assert [(int(a),int(b)) for a,b in zip(parts[::3],parts[1::3])]==[(s,s) for s in range(20)]
+    for s,body in zip(range(20),parts[2::3]):
+        position=lambda v:s-0.5 if v=='x' else int(v)
+        known={}; done=False
+        for line in filter(str.strip,body.splitlines()):
+            tag,verts,premises,result=re.fullmatch(
+                r'\s*\d+\. ([PT]) \[([^]]*)\]: (.*) => (.*)',line).groups()
+            verts=verts.split()
+            assert not done and len(verts)=={'P':5,'T':4}[tag]
+            assert verts==sorted(verts,key=position) and len(set(verts))==len(verts),line
+            if tag=='P': triples=[tuple(verts[i:i+3]) for i in range(3)]
+            else: triples=list(choose(verts,3))
+            colour=lambda c:{'red':1,'blue':0}[c]
+            pattern=dict.fromkeys(triples,-1)
+            def read(item):
+                t,c=re.fullmatch(r'\((.*)\)=(red|blue)',item).groups()
+                return tuple(t.split(',')),colour(c)
+            for t,c in map(read,premises.split('; ')):
+                actual=known.get(t) if 'x' in t else old[tuple(map(int,t))]
+                assert t in pattern and actual==c,(s,line)
+                pattern[t]=c
+            forced=force({'P':'p','T':'t'}[tag],tuple(pattern.values()))
+            steps+=1
+            if result=='contradiction':
+                assert forced is None,(s,line); done=True
+            else:
+                t,c=read(result)
+                assert 'x' in t and forced is not None and (triples.index(t),c) in forced,(s,line)
+                known[t]=c
+        assert done,(s,'no contradiction reached')
+    return 20,steps
 if __name__=='__main__':
     mutant = model()
     mutant[0, 1, 2] ^= 1
@@ -80,4 +130,9 @@ if __name__=='__main__':
     print('One-bit mutation rejected.')
     print('19 vertices; 3876 transitivity conditions; 11628 monotone 5-tuples.')
     print('20 gaps rejected. Forced steps including final contradiction:', [len(z) for z in p])
-
+    text=(Path(__file__).resolve().parent.parent/'certificate.txt').read_text()
+    gaps,steps=check_text(text)
+    try: check_text(text.replace('=> (x,0,1)=blue','=> (x,0,1)=red',1))
+    except AssertionError: pass
+    else: raise AssertionError('altered certificate accepted')
+    print(f'certificate.txt: {gaps} gaps and {steps} steps verified; altered copy rejected.')

@@ -1,4 +1,5 @@
-# Exact rational check of every intermediate claim of the proof, up to degree DEG.
+# Exact rational check of the intermediate claims of an earlier version of the proof, up to degree
+# DEG. It is supporting evidence; it does not follow the lemmas of the current paper one by one.
 from fractions import Fraction as Fr
 from math import factorial
 import itertools, sys

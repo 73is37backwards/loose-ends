@@ -1,7 +1,13 @@
 // Exclude a volume-49152 trade on 17 moving and 15 fixed points.
 // Compile with g++ -O3 -std=c++17; run profiles 0 0, 0 1, 1 1.
 // Expected: 536764488 configurations total, 137 first-slice survivors, zero complete survivors.
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdlib>
+#include <iostream>
+#include <utility>
+#include <vector>
 using namespace std;
 constexpr int P=17, U=(1<<P)-1;
 int orbit[1<<P]; unsigned int stamp[1<<P],used[1<<P],token=0;

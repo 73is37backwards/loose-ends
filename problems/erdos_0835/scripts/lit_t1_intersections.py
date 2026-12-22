@@ -8,7 +8,7 @@ n_{t+1} = eps (eps = 1 if B is a block, 0 if B lies in another class of the larg
 determine n_0..n_t uniquely (Moebius inversion).  We check integrality and nonnegativity.
 
 Controls: k with k+1 composite must fail divisibility (Ma-Tang / Jorgensen Prop 4.5).
-Usage: python3 t1_intersections.py
+Usage: python3 lit_t1_intersections.py
 """
 from math import comb
 from fractions import Fraction

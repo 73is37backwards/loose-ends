@@ -3,13 +3,13 @@
 
 psi_{r,H} is the distribution function of U_1+...+U_r, U_i uniform on [0, H/r]
 (Irwin-Hall), and omega_{r,H,L} the plateau built from it. The script checks
-  Lemma 7:  |psi^{(j)}| <= 2^{j-1} (r/H)^j for 1 <= j <= r
-  Prop. 8:  |sum_i omega(a+id) f_i - sum_{j<r} omega^{(j)}(t0) d^j/j! sum_i (i-c)^j f_i|
+  Lemma 9:  |psi^{(j)}| <= 2^{j-1} (r/H)^j for 1 <= j <= r
+  Prop. 10: |sum_i omega(a+id) f_i - sum_{j<r} omega^{(j)}(t0) d^j/j! sum_i (i-c)^j f_i|
                <= r^r d^r k^{r+1} / (2 r! H^r),   t0 = a + c d, c = (k-1)/2,
 on random r <= 6, k <= 12, d <= 2k-1, H, L, a and signs f_i (rational points,
 Fraction arithmetic, so no rounding).
 Usage: python3 cutoff_check.py [trials]   (default 3000)
-       python3 cutoff_check.py --wrong   uses 2^{j-2} in Lemma 7 and expects a failure.
+       python3 cutoff_check.py --wrong   uses 2^{j-2} in Lemma 9 and expects a failure.
 Expected output: two maxima <= 1 and "ok"; with --wrong a maximum > 1 and "FAIL".
 """
 import sys, random

@@ -1,4 +1,6 @@
 // Independent audit of supported moduli at bases divisible by four.
+// Usage: node even-audit.js. Expected output: one JSON record per case (m,d); every *_bad count is 0.
+// The script throws, with a nonzero exit status, if any check fails.
 const cases=[[4,8],[4,32],[4,128],[4,512],[8,32],[8,256],[8,1024],[12,216],[12,1296],[16,128],[16,1024],[20,4000],[24,1728]];
 function calc(m,d,limit=12000){
  const M=m*d, gcd=(a,b)=>b?gcd(b,a%b):a, g=gcd(m/2,d);
@@ -51,5 +53,8 @@ function calc(m,d,limit=12000){
  }
  return {m,d,K,E,L,transition_checks:checks,transition_bad:bad,direct_DP:b.length,direct_bad:dpbad,reset_basis:K+1,reset_bad:resetbad,congruence_bad:congbad,orders_bad:orderbad,targets:M,target_bad:reachbad};
 }
-console.log(JSON.stringify(cases.map(([m,d])=>calc(m,d)),null,2));
+const results=cases.map(([m,d])=>calc(m,d));
+console.log(JSON.stringify(results,null,2));
+const failed=results.filter(c=>c.transition_bad||c.direct_bad||c.reset_bad||c.congruence_bad||c.orders_bad||c.target_bad);
+if(failed.length)throw Error('audit failed for '+failed.map(c=>c.m+','+c.d).join('; '));
 

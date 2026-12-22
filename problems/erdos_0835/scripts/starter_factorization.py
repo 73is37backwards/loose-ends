@@ -13,7 +13,7 @@ STS(p+2) with these starters). This script checks:
      D_17 case); one for p = 19 invariant under M -> 7M with exactly two invariant starters (the
      Z_19 x| Z_3 case of Section 11);
   3. negative control: without the difference condition, 1-factorizations of K_10 exist (p = 11).
-Run: cc -O2 -o xc xc.c && python3 starter_factorization.py   (about a minute)
+Run: cc -O2 -o xc xc.c && python3 starter_factorization.py   (one to two minutes)
 Expected: the lines above and 'all checks passed'.
 """
 from itertools import combinations

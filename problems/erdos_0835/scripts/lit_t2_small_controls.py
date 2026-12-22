@@ -7,7 +7,7 @@ P(k) restricted to a (k+1+t)-set gives a large set LS(t,t+1,k+1+t) with k+1 clas
 We enumerate every system on the point set as the orbit of one system under S_v
 (each of these systems is unique up to isomorphism) and compute the maximum number
 of pairwise disjoint ones (max clique in the disjointness graph).
-Usage: python3 t2_small_controls.py
+Usage: python3 lit_t2_small_controls.py
 """
 from itertools import combinations
 
