@@ -77,6 +77,7 @@ import problems.nathanson_linear_forms_comparison.lean.Main
 import problems.croot_fourier_restriction.lean.Main
 import problems.tao_asymmetric_bsg.lean.Main
 import problems.nathanson_binary_dense_comparison.lean.Main
+import problems.erdos_hall_separable_density.lean.Paper
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -425,3 +426,14 @@ import problems.nathanson_binary_dense_comparison.lean.Main
 #print axioms DenseBinary.nathanson_problem7_almost_all
 #print axioms DenseBinary.equal_span_literal_both
 #print axioms DenseBinary.smaller_span_literal_zero
+
+#print axioms ErdosHall.equal_tau_cluster
+#print axioms ErdosHall.smooth_gap_card
+#print axioms ErdosHall.unequal_tau_impossible
+#print axioms ErdosHall.success_probability
+#print axioms ErdosHall.badPast_probability
+#print axioms ErdosHall.doubleGap_hasDensity_one
+#print axioms ErdosHall.erdos_hall_separable_density
+#print axioms ErdosHall.mem_realPrefixSet
+#print axioms ErdosHall.erdos_hall_A_ratio
+#print axioms ErdosHall.erdos_hall_A_littleO

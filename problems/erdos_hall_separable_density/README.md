@@ -1,0 +1,21 @@
+# Erdős–Hall: density of separable integers
+
+**Source:** Erdős and Hall, [*On some unconventional problems on the divisors of integers*](https://www.renyi.hu/~p_erdos/1978-26.pdf), 1978, pp. 481–482.
+
+**Status:** Proof of the density-zero assertion.
+
+## Statement and result
+
+Two positive integers interlock if between every two distinct divisors greater than one of either integer there is a divisor of the other. An integer is separable if it has an interlocking partner. Let $A(x)$ count separable integers up to $x$.
+
+We prove $A(x)=o(x)$. This holds for the modern definition above, which is at least as permissive as the original formulation. The proof separates partners with equal and unequal divisor counts. The former are ruled out for almost all integers by divisor concentration; the latter by two large gaps forcing incompatible divisor counts.
+
+## Prior work
+
+Erdős and Hall established a lower bound proportional to $x/\log\log x$. [Cambie and van Doorn (2026), §1](https://arxiv.org/abs/2510.19727v2) resolved two other separability conjectures and stated that the density question remained open. The proof uses the published divisor-concentration theorem of Maier and Tenenbaum (2009) and classical Mertens estimates for primes.
+
+## Verification and files
+
+- [Paper (PDF)](paper.pdf) · [TeX source](paper.tex)
+- [Lean](lean/) verifies the deduction from the explicitly stated published analytic inputs; those external analytic theorems are not re-proved in Lean.
+- [Verification record](verification.md) · [Independent checks](scripts/check.py)
