@@ -68,6 +68,9 @@ import problems.hosoya_star_gcd.lean.main
 import problems.nathanson_incomplete_coefficients.lean.main
 import problems.kimberling_moses_complementary.lean.main
 import problems.rainbow_ap_supersaturation.lean.main
+import problems.rainbow_ap_supersaturation.lean.quadratic
+import problems.zelinsky_ancestor_density.lean.main
+import problems.pure_sparse_gapsets_growth.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -374,3 +377,15 @@ import problems.rainbow_ap_supersaturation.lean.main
 #print axioms KMComplement.printed_A_modulus_counterexample
 #print axioms KMComplement.printed_B_recurrence_counterexample
 #print axioms RainbowAmplification.conjecture_2003
+
+#print axioms RainbowAmplification.weightedSieve_of_Farey
+#print axioms RainbowAmplification.quadratic_bound_from_MV
+#print axioms RainbowAmplification.quadratic_bound_general_from_MV
+#print axioms RainbowAmplification.rainbow_count_upper
+#print axioms ZelinskyAncestor.conjecture35_HR_Spiro
+#print axioms ZelinskyAncestor.odd_ancestor_density_HR_Spiro
+#print axioms ZelinskyAncestor.odd_ancestor_bound_HR
+#print axioms GapsetGrowth.gapset_growth_error
+#print axioms GapsetGrowth.gapset_growth_limit
+#print axioms GapsetGrowth.gapset_growth_ratio
+#print axioms GapsetGrowth.gapset_growth_cumulative_ratio

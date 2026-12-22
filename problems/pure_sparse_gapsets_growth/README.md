@@ -1,0 +1,13 @@
+# Growth of pure sparse gapsets
+
+**Problem.** Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3, asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+
+**Result.** For every nonnegative integer $w$,
+
+$$\left|g_w-\frac{(1+\sqrt2)^w}{\sqrt2}\right|\le 22538(50/21)^w.$$
+
+Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$. These are the two ratios tabulated in the original article. The exact dominant subclass has size $2P_w-F_w$, where $P_w$ and $F_w$ denote Pell and Fibonacci numbers. Questions 6.1 and 6.2 are not resolved.
+
+- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Lean development](lean/Main.lean) · [Verification](verification.md)
+- [Original article](https://doi.org/10.1007/s00233-022-10254-w) · [Preprint](https://arxiv.org/abs/2106.13296v3) · [OEIS A348619](https://oeis.org/A348619)
