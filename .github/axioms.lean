@@ -79,6 +79,9 @@ import problems.tao_asymmetric_bsg.lean.Main
 import problems.nathanson_binary_dense_comparison.lean.Main
 import problems.erdos_hall_separable_density.lean.Paper
 import problems.nathanson_rminimal_bases.lean.Main
+import problems.tenenbaum_dyadic_occupancy_continuity.lean.Main
+import problems.tenenbaum_dyadic_occupancy_continuity.lean.BinCrosswalk
+import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -449,3 +452,20 @@ import problems.nathanson_rminimal_bases.lean.Main
 #print axioms NathansonRMinimal.Chain.sparse_D_F
 #print axioms NathansonRMinimal.residue_basis_density
 #print axioms NathansonRMinimal.nathanson_problem20
+
+#print axioms Occupancy.uyar_ratio_exact
+#print axioms Occupancy.uyar_phase_mean_exact
+#print axioms Occupancy.uyar_approximation
+#print axioms Occupancy.ratio_good_past
+#print axioms Occupancy.all_prime_tail_witnesses
+#print axioms Occupancy.tailWitness_divisors
+#print axioms Occupancy.finiteStrict_ae
+#print axioms Occupancy.positive_atom_zero
+#print axioms Occupancy.lower_dyadic_model_law
+#print axioms Occupancy.open_law_from_upper
+#print axioms Occupancy.cdf_count_limit
+#print axioms Occupancy.upperBins_mem
+#print axioms Occupancy.mem_lowerBins_literal
+#print axioms Occupancy.openBins_mem
+#print axioms Occupancy.mem_realDistributionSet
+#print axioms Occupancy.tenenbaum_occupancy_continuity_real

@@ -1,0 +1,718 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareTextFontCommand{\texttt}{\fontencoding{OT1}\fontfamily{cmtt}\selectfont}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\vol}{\operatorname{meas}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\one}{\mathbf 1}
+\title{Continuity of the limiting distribution of dyadic divisor occupancy}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\tau(n)\) be the number of positive divisors of \(n\), and let
+\(\tau^+(n)\) count the dyadic intervals containing at least one such
+divisor. We prove that the limiting distribution of
+\(\tau^+(n)/\tau(n)\) is continuous on the real line. This answers a
+question of Erd\H{o}s and Tenenbaum from 1981, restated by Tenenbaum in
+2013. We identify the distribution through independent geometric
+prime exponents, show that adding an absent prime strictly decreases
+the limiting statistic whenever it is positive, and use Sperner's
+theorem to exclude atoms. The strictness uses a fixed-width shifted
+divisor-ratio estimate for random squarefree prime products, proved by
+a Fourier-energy argument and iteration over fresh primes.
+\end{abstract}
+
+\section{Statement and inputs}
+
+For \(n\ge1\) set
+\[
+ R(n)=\frac{\tau^+(n)}{\tau(n)},\qquad
+ \tau^+(n)=\card{\{k\in\Z:\exists d\mid n,\ 2^k\le d<2^{k+1}\}}.
+\]
+Erd\H{o}s and Tenenbaum \cite[p.~19, remark after Theorem~1]{ET81}
+suggested that this ratio has a continuous limiting distribution.
+The same question appears in Erd\H{o}s's 1981 survey
+\cite[p.~72, \S1]{E81}, there with open dyadic intervals.
+Hall and Tenenbaum \cite[Chapter~4]{HT88} established existence of
+the limiting distribution and a bound at the lower endpoint.
+Tenenbaum \cite[p.~7, equation~(15) and Theorem~1]{T13}
+established continuity at \(1\), and asked for all discontinuity
+points, if any, using the intervals \((2^k,2^{k+1}]\).
+
+\begin{theorem}\label{thm:main}
+There is a continuous distribution function \(F:\R\to[0,1]\)
+such that, for every \(z\in\R\),
+\[
+ \lim_{X\to\infty}\frac1X
+ \card{\{1\le n\le X:R(n)\le z\}}=F(z).
+\]
+The same \(F\) applies with open dyadic intervals or with the
+opposite half-open convention.
+\end{theorem}
+
+All logarithms below are natural unless their base is specified.
+We use two previously established results about \(R\).
+The first is the Hall--Tenenbaum upper bound
+\begin{equation}\label{eq:upper}
+ \limsup_{X\to\infty}\frac1X
+ \card{\{1\le n\le X:R(n)<u\}}
+ \ll u\log(2/u)\qquad(0<u<1).
+\end{equation}
+See \cite[Chapter~4, \S4.6]{HT88}, \cite[equation~(15)]{T13}, and the left-closed convention in \cite{U26}.
+The second is the following smooth-part approximation, available
+from Uyar's proof of the existence theorem \cite{U26}.
+For a positive integer \(y\) put \(a_y(n)=\prod_{p\le y}p^{v_p(n)}\),
+where \(v_p(n)\) is the exponent of \(p\) in \(n\). Define the
+phase mean
+\[
+ \Phi(m)=\int_0^1\frac{\card{\{\lfloor\log_2 d+t\rfloor:d\mid m\}}}
+                              {\tau(m)}\,dt.
+\]
+For every \(\varepsilon,\delta>0\), all sufficiently large members
+\(y=\lfloor\exp(2^j)\rfloor\) of this sequence satisfy
+\begin{equation}\label{eq:smooth}
+ \limsup_{X\to\infty}\frac1X
+ \card{\{1\le n\le X:\lvert R(n)-\Phi(a_y(n))\rvert>\varepsilon\}}
+ \le\delta .
+\end{equation}
+Indeed, theorem \texttt{all\_}\allowbreak\texttt{collision\_}\allowbreak\texttt{count} in \cite{U26} bounds the
+exceptional proportion for replacing \(R(n)\) by its rough-divisor
+block average, uniformly in \(X\) for all large \(j\). For each
+fixed \(y\), theorem \texttt{splitAverage\_}\allowbreak\texttt{mixing} bounds the exceptional
+proportion for replacing that average by \(\Phi(a_y(n))\).
+Use error thresholds \(\varepsilon/2,\delta/2\) in both results
+and the union bound. The latter theorem uses the prefix
+\(0\le n<X\); changing to \(1\le n\le X\) changes the proportion
+by at most \(1/X\). These are external inputs, not consequences
+of the continuity argument.
+
+The only quantitative prime estimate needed for the new
+shifted-ratio argument is
+\begin{equation}\label{eq:mertens}
+ A(s):=\sum_{p\le e^s}\frac1p
+ =\log s+B+O(s^{-2})\qquad(s\ge\log 2).
+\end{equation}
+This holds unconditionally by Rosser and Schoenfeld
+\cite[p.~70, (3.17) and (3.20)]{RS62}: those explicit inequalities
+give \(\lvert A(s)-\log s-B\rvert\le s^{-2}\) in this range.
+In particular \(\sum_p1/p\) diverges.
+
+\section{A geometric representation of the limiting law}
+
+For \(s>0\) and a positive integer \(m\) define
+\[
+ U_s(m)=\bigcup_{d\mid m}[\log_2 d,\log_2 d+s),
+ \qquad L_s(m)=\vol(U_s(m)),\qquad f(m)=\frac{L_1(m)}{\tau(m)}.
+\]
+Here \(\vol\) denotes Lebesgue measure. One has \(0<f(m)\le1\).
+We first show that \(f(m)=\Phi(m)\). For fixed \(t\), a bin \(k\)
+is occupied exactly when \(k-t\) belongs to the union over \(d\mid m\)
+of \((\log_2 d-1,\log_2 d]\). Integrating its indicator over
+\(0\le t\le1\), and summing over the finitely many possible bins \(k\),
+partitions the real line into the intervals \([k-1,k]\), with
+overlaps only at endpoints. The resulting total is the measure of
+this union, which is \(L_1(m)\) after translation by \(1\).
+Endpoint conventions have no effect on the integral.
+
+If the distinct centres of a finite union of length-\(1\) intervals
+are \(x_1<\cdots<x_\ell\), then the corresponding length-\(s\)
+union has measure
+\[
+ s+\sum_{i=1}^{\ell-1}\min\{s,x_{i+1}-x_i\}.
+\]
+It follows, for \(0<s\le1\), that \(L_s(m)\ge s L_1(m)\).
+
+\begin{lemma}\label{lem:monotone}
+If \(m\mid n\), then \(f(n)\le f(m)\).
+\end{lemma}
+\begin{proof}
+It suffices to vary the exponent of one prime \(p\).
+For \(a\) coprime to \(p\) put \(U=U_1(a)\), \(l=\log_2 p\) and
+\(H_j=\bigcup_{i=0}^j(U+il)\).
+For \(j\ge1\), the increment in measure from \(H_{j-1}\) to
+\(H_j\) is
+\[
+ \vol\left(U\setminus\bigcup_{i=1}^j(U-il)\right).
+\]
+These increments, starting with \(\vol(U)\) for \(j=0\),
+are nonincreasing and nonnegative. Their averages over
+\(j+1\) terms are therefore nonincreasing. The average divided
+by \(\tau(a)\) is \(f(ap^j)\).
+\end{proof}
+
+Let \((V_p)_p\) be independent random variables indexed by the
+primes, with
+\[
+ \Pp(V_p=j)=(1-1/p)p^{-j},\quad j=0,1,\ldots.
+\]
+Define \(M_y=\prod_{p\le y}p^{V_p}\). By Lemma~\ref{lem:monotone},
+\(f(M_y)\) decreases to a measurable random variable
+\(Z\in[0,1]\).
+
+\begin{lemma}\label{lem:law}
+For every bounded Lipschitz function \(g:[0,1]\to\R\),
+\[
+ \lim_{X\to\infty}\frac1X\sum_{n\le X}g(R(n))=\E g(Z).
+\]
+Moreover, \(\Pp(Z=0)=0\).
+\end{lemma}
+\begin{proof}
+For a fixed \(y\) and any fixed exponents \((j_p:p\le y)\),
+the simultaneous conditions \(v_p(n)=j_p\) specify separate
+residue classes modulo \(p^{j_p+1}\). The Chinese remainder
+theorem gives their limiting proportion
+\(\prod_{p\le y}(1-1/p)p^{-j_p}\).
+Thus the finite exponent vector has the geometric product law
+in the limit. To justify passage from individual values to any
+bounded test function, restrict first to exponents at most \(K\).
+The discarded arithmetic proportion has limsup at most
+\(\sum_{p\le y}p^{-(K+1)}\), by the union bound on multiples.
+The model has the same bound. As \(K\to\infty\), both tails vanish.
+Consequently
+\[
+ \lim_{X\to\infty}\frac1X\sum_{n\le X}g(f(a_y(n)))=\E g(f(M_y)).
+\]
+Write \(D\) for a Lipschitz constant of \(g\) and \(C=\|g\|_\infty\).
+By \eqref{eq:smooth}, for arbitrarily large \(y\) the limsup
+difference between the two arithmetic averages is at most
+\(D\varepsilon+2C\delta\). Bounded convergence gives
+\(\E g(f(M_y))\to\E g(Z)\).
+Letting \(\varepsilon,\delta\) decrease to zero proves the first assertion.
+
+For \(0<u<1\) apply this convergence to
+\(g(x)=\max\{0,1-x/u\}\) on \([0,1]\).
+Then \(\one_{\{0\}}\le g\le\one_{[0,u)}\).
+By \eqref{eq:upper},
+\(\Pp(Z=0)\le\E g(Z)\ll u\log(2/u)\).
+Let \(u\downarrow0\).
+\end{proof}
+
+\section{Shifted ratios in random prime products}
+
+We next prove the quantitative ingredient for strictness.
+The Fourier-energy method and the iteration over blocks of primes
+are inspired by Maier and Tenenbaum \cite[Lemmas~3--5 and proof of
+Theorem~1]{MT84}; see also \cite[Lemma~4.9 and \S4.4]{MT09}.
+The shift by an arbitrary prescribed positive constant is important
+here. We prove the required random-product version directly.
+
+\begin{proposition}\label{prop:shift}
+Fix \(H\ge2\), \(c>0\) and \(0<\eta<c\).
+Select each prime \(p>H\) independently with probability \(1/p\).
+With probability one there are squarefree positive integers \(d,d'\)
+formed from finitely many selected primes such that
+\[
+ \big|\log(d'/d)-c\big|\le\eta .
+\]
+They may be chosen coprime.
+\end{proposition}
+
+For \(t>\log H\), let \(a_t\) be the product of those selected primes
+in \(H<p\le e^t\) and let \(B_p\) be the indicator of selection.
+Write
+\[
+ \mathcal L_\eta(a)=
+ \bigcup_{dd'\mid a}[\log(d'/d)-\eta,\log(d'/d)+\eta),
+ \qquad \lambda_\eta(a)=\vol(\mathcal L_\eta(a)).
+\]
+For squarefree \(a\), the centres of this union are the signed sums
+of its prime logarithms with coefficients in \(\{-1,0,1\}\).
+In particular the set of centres is invariant under negation.
+Its normalized characteristic function is
+\[
+ S_t(\theta)=\prod_{H<p\le e^t}
+ \left(\frac{1+2\cos(\theta\log p)}3\right)^{B_p}.
+\]
+
+\subsection{From Fourier energy to length}
+
+We use a direct finite counting argument, avoiding any inversion
+or Plancherel theorem. Put \(T=1/\eta\), and define the kernel
+\[
+ K_T(x)=\int_{-T}^T(1-|\theta|/T)\cos(\theta x)\,d\theta.
+\]
+Direct integration gives
+\[
+ K_T(x)=
+ \begin{cases}
+ T,&x=0,\\
+ 2(1-\cos(Tx))/(Tx^2),&x\ne0.
+ \end{cases}
+\]
+It is nonnegative, and \(4\eta K_T(x)\ge1\) for \(|x|\le\eta\).
+For the latter, use \(1-\cos u=2\sin^2(u/2)\ge2u^2/\pi^2
+\ge u^2/8\) for \(|u|\le1\).
+
+Let \(x_1,\ldots,x_N\) be the list of signed sums, indexed by all
+\(N=3^{\omega(a_t)}\) sign choices, with repetitions retained if any.
+Partition the real axis into the half-open cells
+\([j\eta,(j+1)\eta)\), \(j\in\Z\). Each occupied cell is contained in
+the union of the length-\(2\eta\) intervals around the centres,
+apart from possible endpoints. If \(b\) cells are occupied and
+\(m_j\) centres lie in cell \(j\), then \(b\eta\le\lambda_\eta(a_t)\).
+Cauchy--Schwarz and the kernel lower bound give
+\begin{align*}
+ N^2 &\le b\sum_j m_j^2
+ \le 4b\eta\sum_{i,j=1}^N K_T(x_i-x_j)\\
+ &\le 4\lambda_\eta(a_t)\sum_{i,j=1}^N K_T(x_i-x_j).
+\end{align*}
+The expansion \(S_t(\theta)=N^{-1}\sum_i e^{i\theta x_i}\)
+shows that the sum of kernels divided by \(N^2\) equals
+\(\int_{-T}^T(1-|\theta|/T)|S_t(\theta)|^2\,d\theta\).
+Hence, writing \(I_t=\int_0^T |S_t(\theta)|^2\,d\theta\),
+\begin{equation}\label{eq:energy-length}
+ 1\le 8\lambda_\eta(a_t) I_t.
+\end{equation}
+All sums are finite, and the symmetry in \(\theta\) accounts for
+the factor \(2\).
+
+\subsection{A high-probability energy bound}
+
+We show that for every \(\epsilon>0\), there is \(C_\epsilon>0\)
+such that for all sufficiently large \(t\),
+\begin{equation}\label{eq:energy}
+ \Pp(I_t>C_\epsilon/t)\le\epsilon .
+\end{equation}
+It suffices to prove this for \(0<\epsilon<1\).
+Put \(h_0=\log H\) and \(z(\theta)=\max\{h_0,1/\theta\}\)
+for \(\theta>0\). Fix
+\(1/\log3<\alpha<\alpha'<1\).
+For \(z\in[h_0,t]\), write
+\[
+ W_t(z)=\sum_{e^z<p\le e^t} B_p .
+\]
+At the logarithmic grid points \(z_j=te^{-j}\ge h_0\),
+its mean is \(j+O(1)\), uniformly in \(t,j\), by \eqref{eq:mertens}.
+For all large integers \(j\) the independent Bernoulli lower-tail
+bound gives
+\[
+ \Pp(W_t(z_j)<\alpha'j)\le e^{-c_1j}
+\]
+for a constant \(c_1>0\).
+For completeness, if \(W\) is a sum of independent Bernoulli variables
+with mean \(\mu\), then for \(0<\delta<1\),
+\[
+ \Pp(W\le(1-\delta)\mu)
+ \le e^{\delta(1-\delta)\mu}\E e^{-\delta W}
+ \le e^{-\delta^2\mu/2}.
+\]
+The last step uses \(1+x\le e^x\) on the product of the
+one-variable expectations and
+\(e^{-\delta}\le 1-\delta+\delta^2/2\).
+A fixed sufficiently small \(\delta>0\) makes
+\(\alpha'j\le(1-\delta)\E W_t(z_j)\), and
+\(\E W_t(z_j)\ge j/2\) for large \(j\).
+
+Choose \(J\) large so that \(\sum_{j\ge J}e^{-c_1j}\le\epsilon/2\)
+and \(\alpha\le(\alpha'-\alpha)J\). Let \(G_t\) be the event
+that \(W_t(z_j)\ge\alpha'j\) for every \(j\ge J\) with \(z_j\ge h_0\).
+Then \(\Pp(G_t^c)\le\epsilon/2\).
+For \(e^{J+1}/t\le\theta\le T\) and all sufficiently large \(t\),
+put \(u=\log(t/z(\theta))\). We have \(u\ge J+1\)
+(including when \(z(\theta)=h_0\)).
+With \(j=\lfloor u\rfloor\), the cut \(z_j\ge z(\theta)\)
+belongs to the grid, so on \(G_t\),
+\[
+ W_t(z(\theta))\ge \alpha'j\ge\alpha u.
+\]
+Also \(u\ge\log(\theta t)-C_0\), where
+\(C_0=\max\{0,\log(Th_0)\}\).
+Thus
+\begin{equation}\label{eq:count}
+ 3^{-W_t(z(\theta))}\le
+ e^{\alpha(\log3) C_0}(\theta t)^{-\alpha\log3}.
+\end{equation}
+
+Write \(z=z(\theta)\), and define a nonnegative random variable
+\[
+ Q_t(\theta)=
+ \prod_{e^z<p\le e^t}
+ \left(\frac{(1+2\cos(\theta\log p))^2}{3}\right)^{B_p}.
+\]
+All local factors of \(S_t\) have absolute value at most \(1\),
+and therefore
+\[
+ |S_t(\theta)|^2\le3^{-W_t(z)}Q_t(\theta).
+\]
+Independence gives
+\[
+ \E Q_t(\theta)=
+ \prod_{e^z<p\le e^t}
+ \left(1+\frac{\tfrac43\cos(\theta\log p)
+                    +\tfrac23\cos(2\theta\log p)}p\right).
+\]
+This product is bounded uniformly in \(t,\theta\) in the stated
+high-frequency range. Indeed, for \(0<v\le2T\), \(vz\ge1\) and
+\(h_0\le z\le t\), partial summation using
+\(A(s)=\log s+B+E(s)\) from \eqref{eq:mertens} gives
+\[
+ \sum_{e^z<p\le e^t}\frac{\cos(v\log p)}p
+ =\int_z^t\frac{\cos(vs)}s\,ds
+   +\cos(vt)E(t)-\cos(vz)E(z)
+   +v\int_z^t E(s)\sin(vs)\,ds.
+\]
+The first integral, after the substitution \(u=vs\), is bounded
+absolutely by a constant: integrate by parts on \(u\ge1\).
+The error terms are bounded by a constant depending only on \(H,T\),
+since \(\lvert E(s)\rvert\ll s^{-2}\).
+Apply this with \(v=\theta,2\theta\), and use \(1+x\le e^x\)
+on the nonnegative factors.
+
+Combining this uniform bound with \eqref{eq:count}, there is a
+constant \(K\) independent of \(t,\theta\) such that
+\[
+ \E[\one_{G_t}|S_t(\theta)|^2]
+ \le K(\theta t)^{-\alpha\log3}
+ \quad(e^{J+1}/t\le\theta\le T).
+\]
+At lower frequencies the integrand is at most \(1\).
+Since \(\alpha\log3>1\), integration gives
+\[
+ \E[\one_{G_t} I_t]\le\frac{e^{J+1}+K/(\alpha\log3-1)}t.
+\]
+Here exchanging the finite expectation and the integral requires
+only a finite sum. Markov's inequality and
+\(\Pp(G_t^c)\le\epsilon/2\) now prove \eqref{eq:energy}.
+
+For later use note also that \(\E\log a_t\ll_H t\).
+This follows from \eqref{eq:mertens} by partial summation:
+\(\sum_{H<p\le e^t}(\log p)/p=t+O_H(1)\).
+Thus, by \eqref{eq:energy-length}, \eqref{eq:energy} and Markov's
+inequality, for each \(0<\epsilon<1\) we can choose constants
+\(w\ge2\) and \(b>0\), independent of \(t\), so that the event
+\begin{equation}\label{eq:good}
+ \log a_t\le W:=wt,\qquad \lambda_\eta(a_t)\ge bW
+\end{equation}
+has probability at least \(1-\epsilon\) for all sufficiently
+large \(t\). Apply \eqref{eq:energy} with tolerance \(\epsilon/2\)
+and choose \(w\) to make the probability of the first failure
+at most \(\epsilon/2\); then \(b\) can be taken as
+\(1/(8wC_{\epsilon/2})\). Decreasing \(b\) if necessary is harmless.
+
+\subsection{Obtaining the prescribed shift from fresh primes}
+
+Condition on a fixed past product \(a=a_t\) satisfying \eqref{eq:good}.
+Its symmetric finite set of signed-ratio centres \(L\) is contained
+in \([-W,W]\).
+Choose a maximal \(2\eta\)-separated subset
+\[
+ D\subseteq L\cap[0,W-c-\eta].
+\]
+That is, distinct centres in \(D\) have distance at least \(2\eta\).
+Every admissible nonnegative centre is within \(2\eta\) of
+some member of \(D\), by maximality.
+The intervals of length \(2\eta\) about it and its negative
+are therefore covered by intervals of length \(6\eta\) about
+members of \(D\) and their negatives.
+The remaining centres, by symmetry and the bound \(|x|\le W\),
+contribute only within the two boundary intervals
+\([W-c-2\eta,W+\eta]\) and its negative. Thus
+\begin{equation}\label{eq:clip}
+ \lambda_\eta(a)\le12\eta\card D+2(c+3\eta).
+\end{equation}
+For large \(t\) the final term is at most \(bW/2\), so
+\(\eta\card D\ge bW/24\).
+
+For every \(x\in D\), define the shifted interval
+\(J_x=(x+c-\eta,x+c+\eta]\).
+The intervals \(J_x\) are disjoint, of length \(2\eta\), and
+contained in \((0,W]\). Let \(p\) be a prime with
+\(2W<\log p<3W\). For each \(x\in D\) consider the primes \(q\)
+with \(\log q-\log p\in J_x\). These satisfy \(p<q\) and
+\[
+ 2W\le U:=\log p+x+c-\eta<V:=U+2\eta\le4W.
+\]
+Both primes belong to the fresh block \(e^t<p,q\le e^{4W}\).
+By \eqref{eq:mertens},
+\[
+ \sum_{e^U<q\le e^V}\frac1q
+ \ge \log(V/U)-O(W^{-2})
+ \ge \frac{\eta}{4W}
+\]
+for all sufficiently large \(W\), uniformly over these intervals.
+Indeed \(\log(V/U)=\int_U^V ds/s\ge\eta/(2W)\).
+Summing over the disjoint intervals gives, uniformly in \(p\),
+\begin{equation}\label{eq:candidates}
+ \sum_{\text{candidate }q}\frac1q\ge b/96.
+\end{equation}
+Also \(\sum_{2W<\log p<3W}1/p\ge \sigma>0\) for all
+sufficiently large \(W\), by applying \eqref{eq:mertens} to
+\((2W,5W/2]\); and the probability \(P_0\) of selecting no primes
+in the fresh block is bounded below by \(\rho>0\) independent of \(t\).
+For the latter,
+\(\log(1-1/p)\ge-2/p\) for \(p\ge2\), and the sum of reciprocals
+over the block is \(\log(4w)+O(t^{-2})\).
+
+For each candidate pair \(p<q\), the conditional probability of
+selecting exactly these two primes in the fresh block is
+\(P_0/((p-1)(q-1))\).
+These events are mutually disjoint even if one of the primes
+occurs in several candidate pairs, because each event specifies
+the full selection in the block. The conditional probability
+of some candidate pair therefore is at least
+\[
+ \rho\sum_{2W<\log p<3W}\frac1p
+       \sum_{\text{candidate }q}\frac1q
+ \ge\gamma:=\rho\sigma b/96>0.
+\]
+We may decrease \(b\) beforehand so that \(\gamma\le1\).
+If this occurs then
+\(\lvert\log(q/p)-x-c\rvert\le\eta\) for an \(x\in L\).
+Write \(x=\log(d_1'/d_1)\) with \(d_1d_1'\mid a\).
+The two numbers \(pd_1'\) and \(qd_1\) are coprime,
+squarefree, and consist only of selected primes. They give a
+ratio with logarithm within \(\eta\) of \(c\), as desired.
+
+To finish Proposition~\ref{prop:shift}, take \(t_0\) large
+enough for every preceding uniform estimate and define
+\(t_{j+1}=4wt_j\).
+Let \(E_j\) be the event that there is no suitable shifted ratio
+among the selected primes up to \(e^{t_j}\).
+This event decreases with \(j\). The good-past property
+\eqref{eq:good} fails with probability at most \(\epsilon\)
+for every \(j\), and the fresh-block argument gives
+\[
+ \Pp(E_{j+1})\le (1-\gamma)\Pp(E_j)+\gamma\epsilon.
+\]
+Indeed on a good past in \(E_j\) a candidate pair succeeds with
+probability at least \(\gamma\), while on a bad past we use the
+upper bound \(1\). This conditions only on the past, not on
+independence between different good-past events.
+Iteration yields
+\(\Pp(E_j)\le(1-\gamma)^j+\epsilon\).
+The event of no finite witness is contained in every \(E_j\),
+so its probability is at most \(\epsilon\).
+Since \(\epsilon>0\) was arbitrary, Proposition~\ref{prop:shift}
+follows.
+
+\section{Strict decrease from inserting an absent prime}
+
+By the geometric law, the indicators \(\one_{\{V_p>0\}}\)
+are independent with probabilities \(1/p\).
+Apply Proposition~\ref{prop:shift} for every integer \(H\ge2\)
+and every prime \(p\le H\), taking
+\(c=\log p\), \(\eta=(\log 2)/4\).
+The intersection of these countably many probability-one events
+still has probability one. On this intersection, for any finite
+set of coordinates that we may wish to change, choose \(H\)
+above all their primes and the prime \(p\) under consideration.
+The witness then uses only coordinates above \(H\); it is
+unaffected by these changes. Dividing the inequality of the
+proposition by \(\log2\) gives
+\[
+ \big|\log_2(d'/d)-\log_2 p\big|\le1/4 .
+\]
+
+For an arbitrary exponent vector \(v=(v_p)_p\) of nonnegative
+integers define
+\[
+ Z(v)=\lim_{y\to\infty} f\left(\prod_{p\le y}p^{v_p}\right).
+\]
+The limit is defined everywhere by Lemma~\ref{lem:monotone}.
+It is nonincreasing in the coordinatewise order.
+Suppose \(v\) is a finite modification of a sample in the
+probability-one event above, \(v_p=0\), and \(Z(v)>0\).
+Choose the finite witness for \(p\) beyond every modified prime,
+and then take a sufficiently large cutoff \(y_0\) so that both
+\(d\) and \(d'\) divide \(m=\prod_{q\le y_0}q^{v_q}\).
+The sets \(U_1(m)\) and \(U_1(m)+\log_2 p\) have a common
+interval of length at least \(3/4\).
+Fix a half-open interval of length \(s=1/2\) contained in
+their intersection.
+
+For any finite factor \(r\) coprime to \(mp\), the translates
+of this common interval by \(\log_2 e\) for \(e\mid r\)
+are contained in \(U_1(mr)\cap(U_1(mr)+\log_2 p)\).
+Their union has measure \(L_s(r)\ge sL_1(r)\).
+On adjoining \(p\), the divisor count doubles, while the
+length of the new union is twice \(L_1(mr)\) minus its
+overlap. It follows that
+\begin{equation}\label{eq:strict}
+ f(mrp)\le f(mr)-\frac{s f(r)}{2\tau(m)}
+ \le f(mr)\left(1-\frac{s}{2\tau(m)}\right),
+\end{equation}
+where Lemma~\ref{lem:monotone} gives \(f(r)\ge f(mr)\).
+Now let \(r\) run over the additional prime powers of \(v\)
+up to a growing cutoff. Taking limits in \eqref{eq:strict}
+shows that \(Z\) strictly decreases when \(v_p=0\) is
+changed to \(1\), provided its original value was positive.
+By monotonicity it also strictly decreases when \(v_p=0\)
+is changed to any positive integer.
+
+This argument applies to every finite modification of every
+sample in the probability-one event. In particular, if two
+such exponent vectors agree outside a finite set and are
+comparable, with at least one coordinate changing from zero
+to positive, then \(Z\) strictly decreases from the smaller
+vector whenever its value there is positive. We do not need
+strict decrease when a nonzero exponent is increased.
+
+\section{An antichain argument excludes every positive atom}
+
+For each prime take independent variables \(A_p,B_p,K_p\),
+where \(A_p\) is Bernoulli with parameter \(2/p\),
+\(B_p\) is a fair bit, and \(K_p\) is a positive geometric
+variable with
+\(\Pp(K_p=k)=(1-1/p)p^{-(k-1)}\), \(k\ge1\).
+Use independent triples at different primes.
+The product \(A_pB_pK_p\) has exactly the law of \(V_p\):
+for \(k\ge1\) its mass is
+\((2/p)(1/2)(1-1/p)p^{-(k-1)}\), and its zero mass
+is \(1-1/p\).
+Thus the law of \(Z\) is unchanged if we use these marked variables.
+
+Fix \(z>0\). Almost surely infinitely many \(A_p\) equal \(1\),
+by \(\sum_p 2/p=\infty\) and the second Borel--Cantelli lemma
+for independent events. Fix a positive integer \(m\).
+Choose an enumeration of all \(2m\)-element sets of primes;
+partition the marked sample space (apart from a null set)
+by the first set \(J\) in this enumeration on which every
+\(A_p=1\). The resulting cells are measurable, pairwise
+disjoint and invariant under flipping any of the fair bits.
+This avoids any need to condition on a particular
+infinite sample of other variables.
+
+On the cell corresponding to \(J\), hold all other variables
+fixed and vary the \(2m\) fair bits indexed by \(J\).
+For almost every original sample the strictness property above
+holds simultaneously for all these finitely modified exponent
+vectors. If the set of bits equal to \(1\) increases properly,
+the corresponding exponent vector changes from zero to
+positive at the additional coordinates. Hence the family
+of subsets of \(J\) for which \(Z=z\) is an antichain.
+By Sperner's theorem \cite{S28} it has at most
+\(\binom{2m}{m}\) members.
+
+Here is an explicit averaging justification. For a fixed cell,
+flip the bits in any subset \(D\subseteq J\).
+The transformation preserves the marked product measure,
+because each flipped bit is fair and independent of all
+other variables; it preserves the cell because it does
+not change any \(A_p\).
+For a sample in the cell the \(2^{2m}\) transformations give
+all patterns on \(J\) exactly once. Their average applied
+to the indicator of the event \(\{Z=z\}\) is at most
+\[
+ r_m=2^{-2m}\binom{2m}{m}.
+\]
+Outside the cell that indicator multiplied by the cell
+indicator stays zero. Integrating the finite sum of
+transformed indicators thus bounds the probability of
+\(\{Z=z\}\) in this cell by \(r_m\) times the cell probability.
+Sum over the countable disjoint cells; their union has
+probability one. We obtain \(\Pp(Z=z)\le r_m\).
+Since \(r_m\to0\), this probability is zero.
+For example \(r_0=1\) and
+\(r_{m+1}=r_m(2m+1)/(2m+2)\) imply by induction
+\((m+1)r_m^2\le1\).
+
+Together with Lemma~\ref{lem:law}, this proves that the law
+of \(Z\) has no atoms. Its distribution function
+\(F(z)=\Pp(Z\le z)\) is therefore continuous everywhere.
+To pass from the Lipschitz-test convergence in
+Lemma~\ref{lem:law} to the level count at any fixed \(z\),
+approximate the indicator of \([0,z]\) from below and above
+by piecewise linear functions on \([0,1]\) whose differing
+region is contained in \([z-\epsilon,z+\epsilon]\).
+The integrals of these bounds approach the same value
+as \(\epsilon\downarrow0\) because \(\Pp(Z=z)=0\).
+Thus the required arithmetic proportions converge to \(F(z)\).
+
+\section{Endpoint conventions}
+
+Only the divisors that are powers of \(2\) can change their
+bin assignment when a dyadic endpoint convention is changed.
+For \(n\ge1\), these are \(1,2,\ldots,2^{v_2(n)}\).
+Under the two half-open conventions their bin sets are,
+respectively, \(0,\ldots,v_2(n)\) and
+\(-1,\ldots,v_2(n)-1\), so all but one endpoint bin coincide.
+The two bin counts differ in absolute value by at most \(1\).
+With open intervals the difference from the left-closed
+bin count is at most \(v_2(n)+1\).
+
+The random variable \(v_2(n)\) is bounded in density:
+the proportion of \(n\le X\) with \(v_2(n)\ge K\) tends to
+\(2^{-K}\). Also \(\tau(n)\) tends to infinity in density.
+To see this directly, restrict first to a large finite set
+of primes. Their divisibility indicators have independent
+Bernoulli limits by the Chinese remainder theorem and their
+mean can be made arbitrarily large, since \(\sum_p1/p=\infty\).
+The lower-tail estimate used above shows that the probability
+that fewer than any fixed number are present can be made
+arbitrarily small. An integer with \(j\) distinct prime
+factors has at least \(2^j\) divisors.
+Consequently both normalized convention errors tend to
+zero in density. The same Lipschitz-test convergence and
+continuous distribution function apply to all three conventions.
+This completes the proof of Theorem~\ref{thm:main}. The result concerns continuity, not whether the distribution function is strictly increasing throughout \((0,1)\).
+
+\begin{thebibliography}{10}
+\bibitem{E81} P.~Erd\H{o}s,
+On some problems in number theory,
+in \emph{Th\'eorie des nombres, S\'eminaire Delange--Pisot--Poitou,
+Paris 1979--80}, Progress in Mathematics \textbf{12}, Birkh\"auser,
+1981, 71--75.
+\href{https://users.renyi.hu/~p_erdos/1981-13.pdf}{Author archive}.
+
+\bibitem{ET81} P.~Erd\H{o}s and G.~Tenenbaum,
+Sur la structure de la suite des diviseurs d'un entier,
+\emph{Ann. Inst. Fourier} \textbf{31} (1981), no.~1, 17--37.
+\href{https://www.renyi.hu/~p_erdos/1981-35.pdf}{Author archive}.
+
+\bibitem{HT88} R.~R.~Hall and G.~Tenenbaum,
+\emph{Divisors}, Cambridge Tracts in Mathematics \textbf{90},
+Cambridge University Press, 1988.
+\href{https://doi.org/10.1017/CBO9780511566004}{DOI}.
+
+\bibitem{MT84} H.~Maier and G.~Tenenbaum,
+On the set of divisors of an integer,
+\emph{Invent. Math.} \textbf{76} (1984), 121--128.
+\href{https://doi.org/10.1007/BF01388495}{DOI}.
+
+\bibitem{MT09} H.~Maier and G.~Tenenbaum,
+On the normal concentration of divisors, 2,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{147} (2009),
+593--614. \href{https://tenenb.perso.math.cnrs.fr/PPP/Delta(n)2.pdf}{Author's version}.
+
+\bibitem{RS62} J.~B.~Rosser and L.~Schoenfeld,
+Approximate formulas for some functions of prime numbers,
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\href{https://doi.org/10.1215/ijm/1255631807}{DOI}.
+
+\bibitem{S28} E.~Sperner,
+Ein Satz \"uber Untermengen einer endlichen Menge,
+\emph{Math. Z.} \textbf{27} (1928), 544--548.
+\href{https://doi.org/10.1007/BF01171114}{DOI}.
+
+\bibitem{T13} G.~Tenenbaum,
+Some of Erd\H{o}s' unconventional problems in number theory,
+thirty-four years later,
+in L.~Lov\'asz, I.~Z.~Ruzsa and V.~T.~S\'os (eds.),
+\emph{Erd\H{o}s Centennial}, Bolyai Society Mathematical Studies
+\textbf{25}, Springer, 2013, 651--681.
+Page numbers cited here refer to the
+\href{https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf}{author's version}.
+
+\bibitem{U26} A.~Uyar,
+Hall--Tenenbaum theorems on dyadic divisor occupancy
+(Erd\H{o}s Problem 448) in Lean 4, technical note, 29 November 2026.
+\href{https://doi.org/10.5281/zenodo.24765141}{DOI}.
+The external approximation is in the accepted Lean source
+\href{https://github.com/lefttosolve2/open-math-agents/blob/2eefaff2d7d5b6f94cfb45cd7b00525ccbf8adcb/proofs/Erdos448.erdos_448.variants.hall_tenenbaum_distribution.lean}{at commit \texttt{2eefaff2}},
+in the namespace \texttt{OMA.Distribution}, theorems
+\texttt{all\_}\allowbreak\texttt{collision\_}\allowbreak\texttt{count} and \texttt{splitAverage\_}\allowbreak\texttt{mixing}.
+\end{thebibliography}
+\end{document}
+
