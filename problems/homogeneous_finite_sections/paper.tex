@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Finite sections of integral operators with homogeneous kernels}
+\end{center}
+\begin{abstract}
+Let $p>1$, $\frac1p+\frac1q=1$, and let $K\ge0$ be a kernel on $(0,\infty)^2$ that is homogeneous of degree $-1$. We determine the second term in the asymptotic expansion of the norm of the integral operator with kernel $K$ on $L_p(a,b)$ as $L=\ln(b/a)\to\infty$: the norm is
+$M-\frac{2\pi^2}{pq}\bigl(\gamma-\frac{\delta^2}M\bigr)L^{-2}+O(L^{-3})$, where $M,\delta,\gamma$ are the logarithmic moments of $K(1,t)t^{-1/p}$ of order $0,1,2$, provided that $M>0$ and the third absolute moment is finite. If only the second moment is finite, the error is $o(L^{-2})$. This was conjectured by Bolmarcich in 1976, who proved it with a constant between $\frac{\pi^2}{\max(p,q)}$ and $\frac{\pi^2}2$ in place of $\frac{2\pi^2}{pq}$. For decreasing
+kernels we prove the same expansion, with $L=\ln n$, for the finite sections $(K(i,j))_{i,j\le n}$, for instance in Hilbert's inequality.
+\end{abstract}
+
+\section{Results}
+Let $p>1$ and $\frac1p+\frac1q=1$. Let $K\ge0$ be a measurable function on $(0,\infty)^2$, homogeneous of degree $-1$, and let
+\begin{equation}\label{moments}
+ M=\int_0^\infty K(1,t)t^{-1/p}\,dt,\quad \delta=\int_0^\infty K(1,t)t^{-1/p}\ln t\,dt,\quad \gamma=\int_0^\infty K(1,t)t^{-1/p}\ln^2t\,dt .
+\end{equation}
+If $0<M<\infty$, the operator $f\mapsto\int_0^\infty K(\cdot,y)f(y)\,dy$ has norm $M$ on $L_p(0,\infty)$ \cite[Theorem 319]{HLP}. For $0<a<b<\infty$ let $\|K\|_{(a,b)}$ be the norm on $L_p(a,b)$ of the operator $f\mapsto\int_a^bK(\cdot,y)f(y)\,dy$.
+
+\begin{theorem}\label{main}
+Let $0<M<\infty$ and $L=\ln(b/a)$.
+\begin{enumerate}
+\item[(i)] If $\gamma<\infty$, then $\displaystyle\lim_{L\to\infty}L^2\bigl(M-\|K\|_{(a,b)}\bigr)=\frac{2\pi^2}{pq}\Bigl(\gamma-\frac{\delta^2}M\Bigr)$.
+\item[(ii)] If also $\int_0^\infty K(1,t)t^{-1/p}|\ln t|^3\,dt<\infty$, then
+\begin{equation}\label{expansion}
+ \|K\|_{(a,b)}=M-\frac{2\pi^2}{pq}\Bigl(\gamma-\frac{\delta^2}M\Bigr)\frac1{L^2}+O\Bigl(\frac1{L^3}\Bigr)\qquad(L\to\infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{discrete}
+Let $0<M<\infty$ and suppose that $K$ is nonincreasing in each variable. Let $M_n$ be the best constant in
+\[
+ \Bigl(\sum_{i=1}^n\Bigl(\sum_{j=1}^nK(i,j)c_j\Bigr)^p\Bigr)^{1/p}\le M_n\Bigl(\sum_{j=1}^nc_j^p\Bigr)^{1/p}\qquad(c_j\ge0).
+\]
+If $\gamma<\infty$, then $\ln^2n\,(M-M_n)\to\frac{2\pi^2}{pq}(\gamma-\frac{\delta^2}M)$. Under the assumption of \textup{(ii)},
+\[
+ M_n=M-\frac{2\pi^2}{pq}\Bigl(\gamma-\frac{\delta^2}M\Bigr)\frac1{\ln^2n}+O\Bigl(\frac1{\ln^3n}\Bigr).
+\]
+\end{theorem}
+
+For Hilbert's kernel $K(x,y)=\frac1{x+y}$ let $M(s)=\int_0^\infty\frac{t^{-s}}{1+t}\,dt=\frac\pi{\sin\pi s}$ for $0<s<1$. At $s=\frac1p$ we have $M=M(s)$, $\delta=-M'(s)$ and $\gamma=M''(s)$. Hence $\gamma-\frac{\delta^2}M=M(\ln M)''=\frac{\pi^3}{\sin^3(\pi/p)}$ and
+\[
+ M_n=\frac\pi{\sin(\pi/p)}-\frac{2\pi^5}{pq\sin^3(\pi/p)}\frac1{\ln^2n}+O\Bigl(\frac1{\ln^3n}\Bigr).
+\]
+For $p=2$ the second term is due to de Bruijn and Wilf \cite{BW}.
+
+\begin{remark}\label{prior}
+Bolmarcich \cite[Theorem 1]{Bol} considered the same operators under the assumption of (ii) and a condition on the decay of $K(1,t)t^{-1/p}$. He proved \eqref{expansion} with $\frac{\pi^2}\vartheta$ in place of $\frac{2\pi^2}{pq}$, where $2\le\vartheta\le\max(p,q)+\varepsilon$, and
+conjectured \cite[p.~87]{Bol} that $\vartheta=\frac{pq}2$. For $p=2$ his theorem already determines the coefficient. He stated the same for sums with decreasing kernels. So Theorems \ref{main}(ii) and \ref{discrete} prove his conjecture for integral operators and for sums. For sums he used the comparison \eqref{sandwich} below with $h=O(\ln^{-3}n)$ \cite[p.~99]{Bol}. It gives the second term, but as far as we can see only the error $O(\frac{\ln\ln n}{\ln^3n})$, because the interval on the right of \eqref{sandwich} has logarithmic length $\ln n+3\ln\ln n+O(1)$. This is also the error in the theorem of Wilf \cite{W} for $p=2$ and symmetric decreasing kernels, as quoted in \cite[p.~86]{Bol}. For the kernel $\frac1{\max(x,y)}$ and $p=2$, \v Stampach \cite{St} removed the factor $\ln\ln n$ and found the next term. We avoid the loss in general by applying Schur's test directly to the matrix. Benyamine \cite[Theorems 2.13 and 3.7]{Be} used Bolmarcich's theorem, with the same range for $\vartheta$, for a multiplicative form of Hilbert's inequality. The largest eigenvalues of convolution operators with even kernels on long intervals were studied by Widom \cite{Wi}. For the kernel of Hardy's inequality, which is not decreasing, the corresponding result for sums is attributed to Ackermans; see \cite[(1.6)]{G}. An exact formula for the norm on an interval for that kernel is given in \cite{LE}. Our upper bound uses the same variant of Schur's test as \cite{Bol}. The new point is the choice of the
+test functions, which are not equal to trigonometric functions but to their powers with a correction.
+\end{remark}
+
+\section{Reduction to convolutions}
+Put $x=a\e^s$, $y=a\e^t$ and $f(y)=y^{-1/p}F(t)$. Then $\|K\|_{(a,b)}$ is the norm on $L_p(0,L)$ of
+\[
+ F\mapsto\int_0^Lk(s-t)F(t)\,dt,\qquad k(u)=K(1,\e^{-u})\e^{-u/q},
+\]
+and $\int u^jk(u)\,du$ equals $M$, $-\delta$, $\gamma$ for $j=0,1,2$. We write $N_L$ for this norm. Dividing $k$ by $M$ we may assume $M=1$. Let $m=\int uk$ and $S=\int(u-m)^2k(u)\,du=\gamma-\delta^2$; clearly $S>0$. We have to show
+\begin{equation}\label{goal}
+ N_L=1-\frac{2\pi^2S}{pq\,L^2}+O(L^{-3})
+\end{equation}
+if $\int|u|^3k<\infty$, and the same with error $o(L^{-2})$ if only $\int u^2k<\infty$.
+
+\paragraph{Centering.} Let $k_0(u)=k(u+m)$. The value at $x$ of the operator with kernel $k$ is the value at $x-m$ of the operator with kernel $k_0$. So $N_L$ is the norm of the latter from $L_p(0,L)$ to $L_p(-m,L-m)$, which lies between the values of $N$ for $k_0$ and the lengths $L-|m|$ and $L+|m|$. This changes $L^{-2}$ by $O(L^{-3})$, and we may
+assume that $m=0$. Throughout, $C$ denotes constants that depend only on $p$ and $k$, and
+\[
+ \alpha=\frac2p,\quad\beta=\frac2q,\qquad \alpha+\beta=2,\quad \alpha(p-1)=\beta,\quad\beta(q-1)=\alpha,\quad 0<\alpha,\beta<2 .
+\]
+
+\section{The lower bound}
+Let $\phi(x)=\sin\frac{\pi x}L$ on $[0,L]$ and $\phi=0$ elsewhere, and take $f=\phi^\alpha$, $g=\phi^\beta$. Then $\int f^p=\int g^q=\int\phi^2=\frac L2$. Put
+\[
+ D(s,t)=\frac{s^2}q+\frac{t^2}p-s^\beta t^\alpha\qquad(s,t\ge0).
+\]
+Since $\int k=1$, H\"older's inequality gives
+\begin{equation}\label{lower}
+ N_L\ge\frac2L\iint k(x-y)g(x)f(y)\,dx\,dy=1-\frac2L\int k(u)\int_\R D\bigl(\phi(x),\phi(x-u)\bigr)\,dx\,du .
+\end{equation}
+\begin{lemma}\label{D}
+Let $z=\frac{s+t}2>0$ and $r=s-t$. There is $c\in\R$, depending only on $p$, with
+\[
+ D(s,t)=\frac2{pq}r^2+c\,\frac{r^3}z+E,\qquad |E|\le C r^2\min\Bigl(1,\frac{r^2}{z^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+By homogeneity $D(s,t)=z^2\Phi(r/z)$ with $\Phi(\rho)=\frac1q(1+\frac\rho2)^2+\frac1p(1-\frac\rho2)^2-(1+\frac\rho2)^\beta(1-\frac\rho2)^\alpha$ and $|\rho|\le2$. This function is continuous on $[-2,2]$ and smooth inside. The first-order terms cancel, since $\frac1q-\frac1p-\frac{\beta-\alpha}2=0$, and the coefficient of
+$\rho^2$ is $\frac14-\frac{\beta(\beta-1)+\alpha(\alpha-1)-2\alpha\beta}8=\frac{\alpha\beta}2=\frac2{pq}$, because $\alpha^2+\beta^2=4-2\alpha\beta$. Taylor's formula for $|\rho|\le1$ and boundedness for $|\rho|>1$ give the claim.
+\end{proof}
+Fix $u$ and apply the lemma with $s=\phi(x)$, $t=\phi(x-u)$. First, $\int_\R(\phi(x)-\phi(x-u))^2dx\le u^2\int\phi'^2=\frac{\pi^2u^2}{2L}$. Second, the substitution $x\mapsto L+u-x$ exchanges $\phi(x)$ and $\phi(x-u)$, so
+\[
+ \int_\R\frac{(\phi(x)-\phi(x-u))^3}{\phi(x)+\phi(x-u)}\,dx=0 .
+\]
+Third, $|r|\le\frac{\pi|u|}L$, and $z\ge\frac12\max(\phi(x),\phi(x-u))$ is at least $\frac1L$ times the distance of $x$ from the complement of $(0,L)$, or the same for $x-u$; hence
+\[
+ \int_\R|E|\,dx\le\frac{Cu^2}{L^2}\int\min\Bigl(1,\frac{\pi^2u^2}{L^2z^2}\Bigr)dx\le\frac{C|u|^3}{L^2},
+\]
+where the integral is over the union of $(0,L)$ and $(u,L+u)$. The left side is also at most $Cu^2/L$. Inserting this in \eqref{lower} we get $N_L\ge1-\frac{2\pi^2S}{pqL^2}-C\int k(u)\min\bigl(\frac{|u|^3}{L^3},\frac{u^2}{L^2}\bigr)du$. The last integral is $O(L^{-3})$ under the assumption of (ii), and $o(L^{-2})$ if only $S<\infty$.
+
+\section{The upper bound}
+\begin{lemma}[Schur's test]\label{schur}
+Let $f_0,g_0$ be positive measurable functions on $(0,L)$ and $A,B>0$ with
+\[
+ \int_0^Lk(x-y)f_0(y)\,dy\le A\,g_0(x)^{q-1},\qquad \int_0^Lk(x-y)g_0(x)\,dx\le B\,f_0(y)^{p-1}\qquad(0<x,y<L).
+\]
+Then $N_L\le A^{1/q}B^{1/p}$.
+\end{lemma}
+\begin{proof}
+By H\"older's inequality, $\bigl(\int_0^Lk(x-y)f(y)dy\bigr)^p\le(Ag_0(x)^{q-1})^{p-1}\int_0^Lk(x-y)f(y)^pf_0(y)^{1-p}dy$ for $f\ge0$. Integrate over $x$, use $(q-1)(p-1)=1$, Tonelli's theorem and the second inequality.
+\end{proof}
+
+We look for $f_0=(\varphi\e^{-\varepsilon})^\alpha$ and $g_0=(\varphi\e^\varepsilon)^\beta$. Then $g_0^{q-1}=(\varphi\e^\varepsilon)^\alpha$ and $f_0^{p-1}=(\varphi\e^{-\varepsilon})^\beta$.
+
+\paragraph{Proof of (i).} Let $\eta\in(0,1)$ and $\varphi(x)=\sin\frac{\pi(x+\eta L)}{(1+2\eta)L}$. On the interval $J=[-\frac{\eta L}2,L+\frac{\eta L}2]$ the function $\varphi$ is bounded below by a constant depending on $\eta$, and its $j$-th derivative is $O(L^{-j})$. Let $\rho=\varphi'/\varphi$, $\nu=\frac{\pi^2}{(1+2\eta)^2L^2}$ and
+$\varepsilon=\frac S8(\alpha-\beta)\rho^2$. Taylor's formula to second order for $f_0$ at $x$ and the relations $\int k=1$, $\int uk=0$, $\int_{|u|>\eta L/2}k=o(L^{-2})$ give, uniformly in $x\in(0,L)$,
+\[
+ \frac{\int_0^Lk(x-y)f_0(y)\,dy}{g_0(x)^{q-1}}\le1-2\alpha\varepsilon+\frac S2\frac{(\varphi^\alpha)''}{\varphi^\alpha}+o(L^{-2})=1-2\alpha\varepsilon+\frac{\alpha S}2\bigl(-\nu+(\alpha-1)\rho^2\bigr)+o(L^{-2}),
+\]
+where $o$ depends on $\eta$. Because $\alpha-1=\frac{\alpha-\beta}2$, the right side is $1-\frac{\alpha S\nu}2+o(L^{-2})$. In the same way, the other quotient is at most $1+2\beta\varepsilon+\frac{\beta S}2(-\nu+(\beta-1)\rho^2)+o(L^{-2})=1-\frac{\beta S\nu}2+o(L^{-2})$, because $\beta-1=-\frac{\alpha-\beta}2$. By Lemma \ref{schur} and
+$\frac\alpha q+\frac\beta p=\frac4{pq}$,
+\[
+ N_L\le1-\frac{2S\nu}{pq}+o(L^{-2})=1-\frac{2\pi^2S}{(1+2\eta)^2pq\,L^2}+o(L^{-2}) .
+\]
+Now let $\eta\to0$. Together with the lower bound this proves (i).
+
+\paragraph{Proof of (ii).} We replace $\eta L$ by a large constant $w$. Then the terms of third order matter near the end points, and we correct $\varphi$ accordingly. Let $L\ge w\ge1$ and
+\[
+ R=L+2w,\quad \nu=\frac{\pi^2}{R^2},\quad \sigma(x)=\frac R\pi\sin\frac{\pi(x+w)}R,\quad \rho=\frac{\sigma'}\sigma,\quad J=\Bigl[-\frac w2,L+\frac w2\Bigr].
+\]
+On $J$ we have $\sigma\ge\frac w\pi$, $\sigma'^2=1-\nu\sigma^2$, $\rho'=-\nu-\rho^2$, and $|\rho^{(j)}|\le C\sigma^{-j-1}$. If $x\in[0,L]$ and $|x-y|\le\frac{\sigma(x)}2$, then $y\in J$ and $\frac{\sigma(x)}2\le\sigma(y)\le2\sigma(x)$, because $|\sigma'|\le1$ and $\sigma(x)\le\min(x+w,L+w-x)$.
+
+Let $\chi$ be a smooth function on $[0,\infty)$ with $0\le\chi\le1$, $\chi=1$ on $[0,\frac14]$ and $\chi=0$ on $[\frac12,\infty)$, and for $r>0$ let
+\[
+ \mu(r)=\int u^3\chi\Bigl(\frac{|u|}r\Bigr)k(u)\,du,\qquad \omega(r)=\int\frac{u^4}{r^2(r^2+u^2)}\,k(u)\,du+r^{-7/2}.
+\]
+Then $r^j|\mu^{(j)}(r)|\le C$ and $r^j|\omega^{(j)}(r)|\le C\omega(r)\le Cr^{-3}$ for $r\ge1$ and $0\le j\le2$. The point of the definition of $\omega$ is that
+\begin{equation}\label{omega}
+ \int_1^\infty r^2\omega(r)\,dr\le\int k(u)\int_0^\infty\frac{u^4}{r^2+u^2}\,dr\,du+2=\frac\pi2\int|u|^3k(u)\,du+2<\infty .
+\end{equation}
+
+\emph{Definition of the test functions.} Let $\varphi=\sigma\e^\eta$, where $\eta$ vanishes at the centre of $J$ and
+\begin{equation}\label{eta}
+ \eta''+2\rho\eta'=\frac{\beta-\alpha}{6S}\,\mu(\sigma)(\rho^3+3\nu\rho)-C_1\omega(\sigma).
+\end{equation}
+Here $C_1$ is a constant to be chosen. Since $\sigma^2(\eta''+2\rho\eta')=(\sigma^2\eta')'$ and $\sigma^2(\rho^3+3\nu\rho)=\sigma'\bigl(\frac1\sigma+2\nu\sigma\bigr)$, a solution is given by
+\[
+ \sigma^2\eta'=\frac{\beta-\alpha}{6S}P(\sigma)-C_1\int_{-w/2}^x\sigma^2\omega(\sigma),\qquad P(r)=\int_{\sigma(-w/2)}^r\mu(r')\Bigl(\frac1{r'}+2\nu r'\Bigr)dr' .
+\]
+As $\nu\sigma^2\le1$, we have $|P(\sigma)|\le C(1+\ln\frac{\pi\sigma}w)$ on $J$. By \eqref{omega}, and since $|\sigma'|\ge\frac12$ except where $\sigma$ is comparable to $R$, the last integral is at most $C$. With \eqref{eta} we obtain on $J$
+\begin{equation}\label{etabound}
+ |\eta^{(j)}|\le C(1+C_1)\Bigl(1+\ln\frac{\pi\sigma}w\Bigr)\sigma^{-j-1}\qquad(1\le j\le3),\qquad|\eta|\le\frac{C(1+C_1)}w ;
+\end{equation}
+the last bound follows by integration of the first. Finally let
+\[
+ \varepsilon=\frac S8(\alpha-\beta)(\rho^2+2\rho\eta')-\frac{\mu(\sigma)}{24}\bigl(2\rho''+6\rho\rho'+(\alpha^2+\beta^2)\rho^3\bigr).
+\]
+Given $C_1$, we choose $w$ so large that $|\eta|\le1$ and $C^2(1+C_1)^2(1+\ln\frac{\pi\sigma}w)^2\le\sigma^{1/2}$ on $J$, where $C\ge1$ is the constant in \eqref{etabound}. Then \eqref{etabound} gives $|\eta^{(j)}|\le\sigma^{-j-1/2}$ for $1\le j\le3$ and $\eta'^2\le\sigma^{1/2}\sigma^{-4}\le\omega(\sigma)$. Also $\sigma^{-2}|\eta'|\le\sigma^{-7/2}\le\omega(\sigma)$, and $|\varepsilon^{(j)}|\le C\sigma^{-j-2}$ for $0\le j\le2$, with $C$ independent of $C_1$ and $w$.
+
+\emph{Expansion.} Let $x\in[0,L]$, $\sigma=\sigma(x)$, $\ell=\ln\varphi$ and $h=\alpha(\ell-\varepsilon)$, so that $f_0=\e^h$. We claim that
+\begin{equation}\label{taylor}
+ \int_0^Lk(x-y)\frac{f_0(y)}{f_0(x)}\,dy\le1+\frac{\alpha S}2\bigl(\ell''+\alpha\ell'^2\bigr)-\frac{\alpha\mu(\sigma)}6\bigl(\rho''+3\alpha\rho\rho'+\alpha^2\rho^3\bigr)+C\omega(\sigma),
+\end{equation}
+where the functions on the right are taken at $x$ and $C$ is independent of $C_1$ and $w$. Let $u=x-y$. If $|u|>\frac\sigma4$, then $\sigma(y)\le\sigma+|u|\le5|u|$ gives $f_0(y)/f_0(x)\le C(|u|/\sigma)^\alpha\le C(u/\sigma)^2$. This part of the integral is at most $C\omega(\sigma)$. If $|u|\le\frac\sigma4$, we expand $\ln\sigma$ to third order, $\eta$ to second order
+and $\varepsilon$ to first order at $x$. By the bounds on derivatives,
+\[
+ \frac{f_0(x-u)}{f_0(x)}=1-uh'+\frac{\alpha u^2}2\bigl(\ell''+\alpha\ell'^2\bigr)-\frac{\alpha u^3}6\bigl(\rho''+3\alpha\rho\rho'+\alpha^2\rho^3\bigr)+O\Bigl(\frac{u^4}{\sigma^4}+\frac{|u|+|u|^3}{\sigma^{7/2}}\Bigr).
+\]
+We integrate against $k$ over $|u|\le\frac\sigma4$. The integrals of $k$, $uk$ and $u^2k$ over this set differ from $1$, $0$ and $S$ by at most $C\sigma^2\omega(\sigma)\cdot\sigma^{j-2}$ for $j=0,1,2$, and the integral of $u^3k$ differs from $\mu(\sigma)$ by at most $C\sigma^3\omega(\sigma)$. The coefficients of $u^j$ are $O(\sigma^{-j})$. This proves \eqref{taylor}.
+
+\emph{Conclusion.} Let $Q_\alpha$ denote the quotient of the left side of the first inequality in Lemma \ref{schur} by $g_0^{q-1}$. As $f_0/g_0^{q-1}=\e^{-2\alpha\varepsilon}$, \eqref{taylor} and $\ell'=\rho+\eta'$ give
+\[
+ \frac{Q_\alpha-1}\alpha\le-2\varepsilon+\frac S2\bigl(\rho'+\alpha\rho^2+\eta''+2\alpha\rho\eta'\bigr)-\frac{\mu(\sigma)}6\bigl(\rho''+3\alpha\rho\rho'+\alpha^2\rho^3\bigr)+C\omega(\sigma).
+\]
+For the quotient $Q_\beta$ in the second inequality, $u$ is replaced by $-u$ and $\varepsilon$ by $-\varepsilon$, so
+\[
+ \frac{Q_\beta-1}\beta\le2\varepsilon+\frac S2\bigl(\rho'+\beta\rho^2+\eta''+2\beta\rho\eta'\bigr)+\frac{\mu(\sigma)}6\bigl(\rho''+3\beta\rho\rho'+\beta^2\rho^3\bigr)+C\omega(\sigma).
+\]
+The function $\varepsilon$ is chosen so that both right sides are equal to their mean, which is
+\[
+ \frac S2\bigl(\rho'+\rho^2+\eta''+2\rho\eta'\bigr)+\frac{(\beta-\alpha)\mu(\sigma)}{12}\bigl(3\rho\rho'+2\rho^3\bigr)+C\omega(\sigma)
+ =-\frac{S\nu}2+\Bigl(C-\frac{SC_1}2\Bigr)\omega(\sigma)
+\]
+by $\rho'=-\nu-\rho^2$ and \eqref{eta}. Choose $C_1=2C/S$. Then $Q_\alpha\le1-\frac{\alpha S\nu}2$ and $Q_\beta\le1-\frac{\beta S\nu}2$, and Lemma \ref{schur} yields
+\[
+ N_L\le1-\Bigl(\frac\alpha q+\frac\beta p\Bigr)\frac{S\nu}2=1-\frac{2\pi^2S}{pq(L+2w)^2}=1-\frac{2\pi^2S}{pq\,L^2}+O(L^{-3}).
+\]
+This proves \eqref{goal} and Theorem \ref{main}. \qed
+
+For later use we note that the test functions can be extended to the left.
+
+\begin{lemma}\label{extended}
+Let $\int k=1$, $\int|u|^3k<\infty$ and $\kappa>0$. For large $L$ there are positive continuous functions $f_0$, $g_0$ on $(-\infty,L]$ and $A,B>0$ with $A^{1/q}B^{1/p}\le1-\frac{2\pi^2S}{pqL^2}+O(L^{-3})$ such that, for $0\le x,y\le L$,
+\[
+ \int_{-\infty}^Lk(x-t)f_0(t)\,dt\le A\,g_0(x)^{q-1},\qquad\int_{-\infty}^Lk(t-y)g_0(t)\,dt\le B\,f_0(y)^{p-1},
+\]
+and such that $\e^{-\kappa t}f_0(t)$ and $\e^{-\kappa t}g_0(t)$ are nonincreasing.
+\end{lemma}
+\begin{proof}
+First let $m=0$. We take $f_0$, $g_0$ as above on $[-\frac w2,L]$ and constant on $(-\infty,-\frac w2]$. Then \eqref{taylor} holds with $\int_{-\infty}^L$ in place of $\int_0^L$. Indeed, the values $y$ with $|u|\le\frac\sigma4$ lie in $J$, where nothing has changed. If $|u|>\frac\sigma4$ and $y<-\frac w2$, then $\sigma(-\frac w2)\le\sigma+|u|\le5|u|$, and so again $f_0(y)/f_0(x)\le C(u/\sigma)^2$. The same holds for $g_0$, and the rest of the proof does not change. On $J$ we have $|(\ln f_0)'|+|(\ln g_0)'|\le C\sigma^{-1}\le\frac Cw$ with $C$ independent of $w$, which is at most $\kappa$ if $w$ is large.
+
+In general we apply this to $k_0(u)=k(u+m)$ and the length $L+2|m|$, and take $t\mapsto f_0(t+|m|+m)$ and $t\mapsto g_0(t+|m|)$ as the functions for $k$.
+\end{proof}
+
+\section{Finite sums}
+\begin{proof}[Proof of Theorem \ref{discrete}]
+We begin with the comparison of de Bruijn and Wilf \cite{BW}. Let $h>0$. We show that
+\begin{equation}\label{sandwich}
+ \|K\|_{(1,n+1)}\le M_n\le(1+h)\|K\|_{(h,n+h)} .
+\end{equation}
+Since $K(x,y)\le K(\lfloor x\rfloor,\lfloor y\rfloor)$ for $x,y\ge1$, the first inequality follows by taking $c_j=\int_j^{j+1}f\le(\int_j^{j+1}f^p)^{1/p}$. If $i\le u<i+1$, then $(1+h)i\ge u-1+h$. So for $u\in[i,i+1)$ and $v\in[j,j+1)$ we get $K(i,j)=(1+h)K((1+h)i,(1+h)j)\le(1+h)K(u-1+h,v-1+h)$, and the second inequality follows by applying the integral operator to
+the function that equals $c_j$ on $[j-1+h,j+h)$.
+
+Let $\gamma<\infty$. By Theorem \ref{main}(i) the left side of \eqref{sandwich} has the required second term. So has the right side with $h=\ln^{-3}n$, because then $\ln\frac{n+h}h=\ln n+O(\ln\ln n)$. This proves the first claim.
+
+Now assume (ii). By \eqref{expansion} and the first inequality in \eqref{sandwich} it remains to bound $M_n$ from above, and we may assume $M=1$. Let $L=\ln n$, take $f_0$, $g_0$, $A$, $B$ from Lemma \ref{extended} with $\kappa=\min(\frac1p,\frac1q)$, and put
+\[
+ f(y)=y^{-1/p}f_0(\ln y),\qquad g(x)=x^{-1/q}g_0(\ln x)\qquad(0<x,y\le n).
+\]
+These functions are nonincreasing. Hence so is $y\mapsto K(i,y)f(y)$, and for $1\le i\le n$ the substitution $y=\e^t$ gives
+\[
+ \sum_{j=1}^nK(i,j)f(j)\le\int_0^nK(i,y)f(y)\,dy=i^{-1/p}\int_{-\infty}^Lk(\ln i-t)f_0(t)\,dt\le A\,i^{-1/p}g_0(\ln i)^{q-1}=A\,g(i)^{q-1}.
+\]
+In the same way $\sum_{i=1}^nK(i,j)g(i)\le j^{-1/q}\int_{-\infty}^Lk(t-\ln j)g_0(t)\,dt\le B\,f(j)^{p-1}$ for $1\le j\le n$. The proof of Lemma \ref{schur} applies to sums as well, and we get $M_n\le A^{1/q}B^{1/p}$.
+\end{proof}
+
+\section{Formal verification}
+The accompanying Lean 4 development proves, without external hypotheses, Theorem \ref{main}(i), uniformly in $a$, and the limit in Theorem \ref{discrete}. The error terms $O(L^{-3})$ and $O(\ln^{-3}n)$, and the evaluation for Hilbert's kernel, are proved only here.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Be}
+C. A. Benyamine,
+\emph{Sections finies d'in\'egalit\'es multiplicatives de Hilbert et multiplicateurs de l'espace de Dirichlet},
+thesis, Universit\'e de Bordeaux, 2022. \url{https://theses.hal.science/tel-03875875}.
+
+\bibitem{Bol}
+J. J. Bolmarcich,
+\emph{The behavior of the maximum value of finite sections of a class of bilinear forms},
+J. Math. Anal. Appl. \textbf{56} (1976), 84--101.
+\href{https://doi.org/10.1016/0022-247X(76)90009-3}{doi:10.1016/0022-247X(76)90009-3}.
+
+\bibitem{BW}
+N. G. de Bruijn and H. S. Wilf,
+\emph{On Hilbert's inequality in $n$ dimensions},
+Bull. Amer. Math. Soc. \textbf{68} (1962), 70--73.
+
+\bibitem{G}
+I. Gadjev,
+\emph{Two-sided estimates for the best constant in the finite Hardy inequality in $\ell_p$},
+preprint, version 3, December 14, 2026.
+\href{https://arxiv.org/abs/2612.13332v3}{arXiv:2612.13332v3}.
+
+\bibitem{HLP}
+G. H. Hardy, J. E. Littlewood and G. P\'olya,
+\emph{Inequalities}, 2nd ed.,
+Cambridge University Press, 1952.
+
+\bibitem{LE}
+\emph{The sharp constant in Hardy's inequality on a finite interval},
+in this repository,
+\href{https://github.com/73is37backwards/loose-ends/tree/main/problems/hardy_finite_interval}{\texttt{problems/hardy\_finite\_interval}}, 2026.
+
+\bibitem{St}
+F. \v Stampach,
+\emph{Asymptotic spectral properties of the Hilbert $L$-matrix},
+SIAM J. Matrix Anal. Appl. \textbf{43} (2022), 1658--1679. doi:10.1137/22M1476794. arXiv:2202.04116.
+
+\bibitem{W}
+H. S. Wilf,
+\emph{Finite sections of some classical inequalities},
+Springer, Berlin, 1970.
+\href{https://doi.org/10.1007/978-3-642-86712-5}{doi:10.1007/978-3-642-86712-5}.
+
+\bibitem{Wi}
+H. Widom,
+\emph{Extreme eigenvalues of translation kernels},
+Trans. Amer. Math. Soc. \textbf{100} (1961), 252--262.
+\end{thebibliography}
+\end{document}
