@@ -87,6 +87,7 @@ import problems.erdos_divisor_gap_ratio_continuity.lean.Main
 import problems.tenenbaum_occupancy_linear_lower.lean.Main
 import problems.tenenbaum_occupancy_linear_upper.lean.Main
 import problems.steinerberger_support_radius.lean.Main
+import problems.feldheim_tail_rate.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -534,3 +535,8 @@ import problems.steinerberger_support_radius.lean.Main
 #print axioms SteinerbergerSupport.squares_lower
 #print axioms SteinerbergerSupport.squares_upper
 #print axioms SteinerbergerSupport.exists_zero_of_length
+
+#print axioms FeldheimRate.ratio_isBigO_iff
+#print axioms FeldheimRate.frequently_gt_of_integrable
+#print axioms FeldheimRate.exists_law_of_integrable
+#print axioms FeldheimRate.exists_isBigO_iff_integrable

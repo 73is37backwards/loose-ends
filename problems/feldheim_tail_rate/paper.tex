@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\begin{document}
+\begin{center}
+{\Large\bfseries The growth rate forced by the Feldheim--Feldheim theorem}
+\end{center}
+\begin{abstract}
+Let $X,Y\ge0$ be independent with the same law of unbounded support, and let
+$R(z)$ be the ratio of $\P(X+Y\ge2z,\ \min(X,Y)\le z)$ to
+$\P(X+Y\ge2z,\ \min(X,Y)\ge z)$. Feldheim and Feldheim proved that $R$ is
+unbounded, and Steinerberger asked how fast it must grow. We give a sharp answer
+for laws of finite mean: for nondecreasing $\varphi=o(z)$, some such law
+satisfies $R=O(\varphi)$ if and only if $\int^\infty\varphi^{-2}<\infty$. The
+sufficiency of this condition is essentially due to Codex and Davis, who also proved,
+for doubling $\varphi$, its necessity for nonatomic laws with a convex log-tail; we prove
+necessity for all laws. For a single law and a doubling
+$\varphi=o(z)$ with $\int^\infty\varphi^{-2}=\infty$, we show that
+$R=O(\varphi)$ holds exactly when $1/\P(X\ge z)=O(\varphi)$. The proof compares
+the cumulative hazard with an explicit function that blows up in finite time.
+\end{abstract}
+
+\section{Results}
+
+Let $\mu$ be a probability measure on $[0,\infty)$ with unbounded support, and
+let $X,Y$ be independent with law $\mu$. Write $T(z)=\P(X\ge z)>0$ and
+\begin{equation}\label{R}
+ R(z)=\frac{\P(X+Y\ge 2z\text{ and }\min(X,Y)\le z)}
+           {\P(X+Y\ge 2z\text{ and }\min(X,Y)\ge z)} .
+\end{equation}
+The denominator is $T(z)^2$. Feldheim and Feldheim \cite[Theorem 1]{FF} proved,
+even for two different laws, a result which implies $\limsup_{z\to\infty}R(z)=\infty$.
+For an exponential law of mean $m$ one has $R(z)=2z/m$.
+Steinerberger \cite[\S1.3]{St19}, \cite[Problem 27]{St25} asked whether every law
+with a density satisfies $R(z)\ge 2z/\E X$, and
+$R(z)\ge(2\log2)z/\operatorname{med}(X)$, for some $z>0$; if not, whether the
+growth is linear, and if that fails too, what it is.
+
+The questions about a single $z$ have been settled by Codex and Davis \cite{D}: the
+constants are wrong, but smaller universal constants work for some
+$z\le 2\operatorname{med}(X)$. The same source shows that no linear bound holds
+for arbitrarily large $z$ in general, since $T(z)=\e^{-z^{3/2}}$ has
+$R(z)=O(z^{3/4})$, and it determines the possible
+rates among nonatomic laws for which $-\log T$ is convex \cite{Dc}. We treat arbitrary
+laws; atoms are allowed.
+
+\begin{theorem}\label{mean}
+Let $\varphi:\R\to(0,\infty)$ be nondecreasing.
+\begin{enumerate}
+\item[(i)] If $\varphi(z)=o(z)$ and $\int_1^\infty\varphi(z)^{-2}\,dz=\infty$, then
+every law on $[0,\infty)$ with unbounded support and finite mean satisfies
+\[
+ \limsup_{z\to\infty}\frac{R(z)}{\varphi(z)}=\infty .
+\]
+\item[(ii)] If $\int_1^\infty\varphi(z)^{-2}\,dz<\infty$, there is a law on
+$[0,\infty)$ with unbounded support, a density and a finite exponential
+moment such that $R(z)\le\varphi(z)$ for all large $z$.
+\end{enumerate}
+\end{theorem}
+
+Thus a finite mean forces $R(z)/\sqrt{z\log z}$ to be unbounded as $z\to\infty$. On the
+other hand, for every $\beta>\frac12$ there is a law such that
+$R(z)\le\sqrt z\,(\log z)^{\beta}$ for all large $z$. The finite mean is used only to exclude very heavy tails, and those are the
+only other obstruction. Say that $\varphi$ is \emph{doubling} if
+$\varphi(2z)\le C\varphi(z)$ for some $C$ and all large $z$.
+
+\begin{theorem}\label{single}
+Let $\varphi:\R\to(0,\infty)$ be nondecreasing and doubling, with
+$\varphi(z)=o(z)$, and suppose that $\int_1^\infty\varphi(z)^{-2}\,dz=\infty$. Then
+for every law on $[0,\infty)$ with unbounded support, as $z\to\infty$,
+\[
+ R(z)=O(\varphi(z))\quad\Longleftrightarrow\quad \frac1{T(z)}=O(\varphi(z)).
+\]
+\end{theorem}
+
+\begin{remark}\label{heavy}
+Without a condition on the mean there is no universal rate. The bound $R\le2/T$
+in \eqref{upper} below shows that if $\varphi\to\infty$ and $T\ge2/\varphi$ for
+large $z$, then $R\le\varphi$ for large $z$, and $T$ may tend to zero as slowly as
+we like. For instance, $T(z)=z^{-\alpha}$ for $z\ge1$ gives
+$R(z)\le 2z^\alpha$ for every $\alpha>0$.
+\end{remark}
+
+\begin{remark}
+For doubling $\varphi=o(z)$, \cite{Dc} proves Theorem \ref{mean}(i) for nonatomic laws with convex
+$-\log T$, and also (ii) with $R=O(\varphi)$ in place of $R\le\varphi$. The construction there gives
+$R(z)=O(\tilde\varphi(2z))$ without using doubling. Applied to
+$\tilde\varphi(u)=\max(1,\min(\varphi(u/2),(u/2+1)^{3/4}))$, it yields $R=O(\varphi)$ for every
+$\varphi$ in (ii). So the new content of this note is Theorem \ref{mean}(i) without convexity, nonatomicity or doubling, and
+Theorem \ref{single}; for (ii) we give a different law, with the constant $1$. The proof of (i) in \cite{Dc} telescopes the
+spacings of the inverse of $-\log T$. Convexity enters there through the monotonicity of the spacings and through
+supporting lines. Below, a maximum principle replaces both.
+\end{remark}
+
+\section{Elementary bounds}
+
+Put $H=-\log T$. This is nondecreasing, finite, and unbounded. Write
+$S(x)=\P(X>x)$. If $\min(X,Y)\le z$ and $X+Y\ge2z$, then $\max(X,Y)\ge z$, so the
+numerator in \eqref{R} is at most $2T(z)$ and
+\begin{equation}\label{upper}
+ R(z)\le \frac2{T(z)} .
+\end{equation}
+The events $\{X<z,\ X+Y\ge2z\}$ and $\{Y<z,\ X+Y\ge2z\}$ are disjoint, since
+$X+Y<2z$ on the intersection of $\{X<z\}$ and $\{Y<z\}$. Hence
+\begin{equation}\label{lower}
+ R(z)\ \ge\ \frac2{T(z)^2}\int_{[0,z)}T(2z-x)\,d\mu(x).
+\end{equation}
+For $x\ge0$ we have $T(2z-x)\ge T(2z)$. If $T(z)\le\frac12$, then $\mu([0,z))\ge\frac12$, so
+\begin{equation}\label{double}
+ T(2z)\le R(z)\,T(z)^2 .
+\end{equation}
+
+The next two lemmas are close to \cite[Lemmas 2.1 and 2.2]{FF}, where the inequality of Lemma
+\ref{hazard} and the use of points $z\pm t$ at which $H$ is almost concave are introduced. We include proofs
+in the form needed here, with atoms allowed.
+
+\begin{lemma}\label{hazard}
+If $p<q$, then $\displaystyle\int_{[p,q)}\frac{d\mu(x)}{S(x)}\ \ge\ H(q)-H(p)$.
+\end{lemma}
+\begin{proof}
+Let $\alpha=T(q)$ and $\beta=T(p)$, so $\alpha\le S(x)\le\beta$ for
+$x\in[p,q)$. For $\alpha\le u<\beta$ let $c=\inf\{x\ge p:S(x)\le u\}$, which is at most $q$
+since $S(q)\le\alpha$. If $c=q$ then $T(c)=\alpha$; as $S(x)>u$ for $p\le x<c$, left continuity
+of $T$ would give $T(c)\ge u$, so $u=\alpha$ and the next bound is trivial. If $c<q$, right
+continuity gives $S(c)\le u$, and $T(c)\ge u$ by left continuity, or because $T(p)=\beta$
+if $c=p$. In all cases
+\[
+ \mu\{x\in[p,q):S(x)\le u\}\ge T(c)-T(q)\ge u-\alpha .
+\]
+Since $\frac1{S(x)}=\frac1\beta+\int_{S(x)}^{\beta}\frac{du}{u^2}$, Fubini's theorem yields
+\[
+ \int_{[p,q)}\frac{d\mu}{S}\ge\frac{\beta-\alpha}\beta+\int_\alpha^\beta\frac{u-\alpha}{u^2}\,du
+ =\log\frac\beta\alpha . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{window}
+Let $s>0$ and suppose that
+\begin{equation}\label{second}
+ H(z+t)+H(z-t)-2H(z)\le1\qquad(0<t\le s).
+\end{equation}
+Then $R(z)\ge\frac2\e\bigl(H(z)-H(z-s)\bigr)$.
+\end{lemma}
+\begin{proof}
+Let $x\in[z-s,z)$ and $x<x'<z$. By \eqref{second} with $t=z-x'$,
+$T(2z-x')T(x')\ge\e^{-1}T(z)^2$. As $T(x')\le S(x)$, we get
+$T(2z-x')\ge\e^{-1}T(z)^2/S(x)$. Let $x'\downarrow x$ and use the left continuity
+of $T$ to obtain $T(2z-x)\ge\e^{-1}T(z)^2/S(x)$. Insert this in \eqref{lower},
+restrict the integral to $[z-s,z)$, and apply Lemma \ref{hazard}. (If $z-s<0$,
+then $\mu$ gives no mass to the added interval.)
+\end{proof}
+
+\section{The comparison argument}
+
+If $H$ is touched from above by a smooth function $\psi$ at $z$, then $H$ satisfies
+\eqref{second} on a window whose size is governed by $\psi''$. Lemma \ref{window} then
+shows that $R\le\varphi$ is a weak form of the differential
+inequality $H''\ge c\,(H')^2/\varphi^2$, that is, $(1/H')'\le-c/\varphi^2$. If
+$\int\varphi^{-2}=\infty$, its solutions blow up in finite time. We compare $H$ with
+such a solution.
+
+\begin{lemma}\label{core}
+Let $H:\R\to\R$ be nondecreasing, let $\varphi:\R\to[1,\infty)$ be nondecreasing,
+and let $\lambda>0$ and $0<a_1<a$ satisfy
+\[
+ \varphi(z)\le\tfrac{\lambda z}8\ \ (z\ge a_1),\qquad
+ H(a_1)+1<\lambda a,\qquad H(a)\ge2\lambda a,\qquad
+ \int_a^\infty\frac{du}{\varphi(2u)^2}>\frac{64}\lambda .
+\]
+Then there are $z\ge a_1$ and $0<s\le z/2$ such that \eqref{second} holds and
+$H(z)-H(z-s)\ge3\varphi(z)$.
+\end{lemma}
+\begin{proof}
+Let $k(u)=\frac1{64}\varphi(2u)^{-2}$ for $u\ge a$ and $k(u)=0$ for $u<a$, and put
+\[
+ g(y)=\frac1\lambda-\int_a^yk(u)\,du,\qquad \psi(y)=\int_a^y\frac{du}{g(u)} .
+\]
+The function $g$ is continuous and nonincreasing, equals $1/\lambda$ on $(-\infty,a]$, and has a
+first zero $b>a$. So $\psi$ is defined on $(-\infty,b)$, and $\psi(y)=\lambda(y-a)$
+for $y\le a$. On $[0,b)$ we have $H-\psi\le H(b)+\lambda a$. Let $M$ be the supremum
+of $H-\psi$ on $[0,b)$ and choose $z\in[0,b)$ with $H(z)-\psi(z)>M-\frac18$.
+
+\emph{Location of $z$.} If $z<a_1$, then $H(z)-\psi(z)\le H(a_1)+\lambda a<2\lambda a-1\le
+H(a)-\psi(a)-1\le M-1$, a contradiction. So $z\ge a_1$.
+
+\emph{The window.} Write $\varphi=\varphi(z)$, $g=g(z)$ and let $s=4\varphi g$. Then
+$s\le4\varphi/\lambda\le z/2$. For $u\ge z-s$ we have $2u\ge z$, so
+$k(u)\le\frac1{64}\varphi^{-2}$. Hence, for $0\le\tau\le s$,
+\[
+ 0\le g(z-\tau)-g\le\frac{\tau}{64\varphi^2}\le\frac g{16},\qquad
+ 0\le g-g(z+\tau)\le\frac{\tau}{64\varphi^2}\le\frac g{16},
+\]
+because $s/(64\varphi^2)=g/(16\varphi)$ and $\varphi\ge1$. (Here $g(z+\tau)$ is given by the
+defining formula.) In particular $g(z+s)>0$, so $z+s<b$. Moreover
+\[
+ \frac1{g(z+\tau)}-\frac1{g(z-\tau)}\le\frac{2\tau}{64\varphi^2}\cdot\frac{16}{15\,g^2},
+\]
+and integration over $0\le\tau\le t$ gives, for $0<t\le s$,
+\[
+ \psi(z+t)+\psi(z-t)-2\psi(z)\le\frac{s^2}{60\,\varphi^2g^2}=\frac4{15}.
+\]
+
+\emph{Conclusion.} For $y\in[0,b)$ the choice of $z$ gives
+$H(y)-H(z)\le\psi(y)-\psi(z)+\frac18$. Since $0\le z-t$ and $z+t<b$, the left side of
+\eqref{second} is at most $\frac4{15}+\frac14<1$. Finally
+\[
+ H(z)-H(z-s)\ge\psi(z)-\psi(z-s)-\frac18\ge\frac{16}{17}\cdot\frac sg-\frac18
+ =\frac{64}{17}\varphi-\frac18\ge3\varphi. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{linear}
+Let $\varphi:\R\to(0,\infty)$ be nondecreasing with $\varphi(z)=o(z)$ and
+$\int_1^\infty\varphi^{-2}=\infty$. If $H(z)\ge2\lambda z$ for some $\lambda>0$ and
+all large $z$, then $R(z)>\varphi(z)$ for arbitrarily large $z$.
+\end{lemma}
+\begin{proof}
+Suppose that $R\le\varphi$ on $[a_1,\infty)$, and put $\Phi=\max(\varphi,1)$. Enlarging $a_1$, we may
+assume that $\Phi(z)\le\lambda z/8$ and $H(z)\ge2\lambda z$ for $z\ge a_1$. Choose
+$a>a_1$ with $\lambda a>H(a_1)+1$. Since $\varphi$ is nondecreasing and positive, $\Phi\le C\varphi$ on
+$[2a,\infty)$ for a constant $C$, so $\int_a^\infty\Phi(2u)^{-2}du=\infty$. Lemma \ref{core} applies to
+$\Phi$. With Lemma \ref{window} it gives $z\ge a_1$ with
+$R(z)\ge\frac6\e\Phi(z)>\varphi(z)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{recursion}
+Let $z_1>0$, $C\ge0$ and $P:\R\to\R$ satisfy, for all $z\ge z_1$,
+\[
+ P(2z)\le CP(z),\qquad CP(z)\ge1,\qquad T(2z)\le P(z)T(z)^2 ,
+\]
+and suppose that $CP(z_1)T(z_1)\le\e^{-1}$. Then $H(z)\ge z/(2z_1)$ for $z\ge z_1$.
+\end{lemma}
+\begin{proof}
+Let $p(z)=CP(z)T(z)$. The assumptions give $p(2z)\le C\cdot CP(z)\cdot P(z)T(z)^2=p(z)^2$, so
+$T(2^kz_1)\le p(2^kz_1)\le\e^{-2^k}$ and $H(2^kz_1)\ge2^k$ for $k\ge0$. If $2^kz_1\le z<2^{k+1}z_1$, then
+$H(z)\ge2^k\ge z/(2z_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{mean}(i)]
+Suppose that $R\le\psi:=K\varphi$ for all large $z$, with $K>0$. The function $\psi$ satisfies
+the hypotheses on $\varphi$. For large $z$ we have $\psi(z)\le z$ and, by
+\eqref{double}, $T(2z)\le zT(z)^2$. Because the mean is finite, $zT(z)\le\E[X;X\ge z]\to0$. So
+Lemma \ref{recursion} applies with $P(z)=z$, $C=2$ and a large $z_1$. Then $H$ grows
+at least linearly, and Lemma \ref{linear}, applied to $\psi$, gives a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{single}]
+If $1/T=O(\varphi)$, then $R=O(\varphi)$ by \eqref{upper}. Conversely, let $R\le\psi:=K\varphi$ for all
+large $z$, with $K>0$, and suppose that $1/T\ne O(\varphi)$. Choose $C$ so large that $\psi(2z)\le C\psi(z)$ for
+large $z$ and $C\psi(z)\ge1$ for $z\ge0$. For large $z$, \eqref{double} gives $T(2z)\le\psi(z)T(z)^2$. Since
+$1/T\ne O(\varphi)$, there are arbitrarily large $z_1$ with $C\psi(z_1)T(z_1)\le\e^{-1}$. Lemma \ref{recursion},
+with $P=\psi$, shows that $H$ grows at least linearly, and Lemma \ref{linear}, applied to $\psi$, gives a
+contradiction.
+\end{proof}
+
+\section{Laws with a prescribed rate}
+
+\begin{proof}[Proof of Theorem \ref{mean}(ii)]
+The function $\varphi$ is unbounded, since $\int_1^\infty\varphi^{-2}<\infty$. Fix $z_0\ge1$ with
+$\varphi(z_0)\ge4$ and let $\varphi_1(u)=\varphi(\max(u,z_0))$. For $z\ge0$ put
+\[
+ g(z)=64\int_z^\infty\frac{du}{\varphi_1(u)^2},\qquad v=\frac1g,\qquad
+ H(z)=\int_0^zv(u)\,du .
+\]
+Then $v$ is positive, continuous and nondecreasing, so $H(z)\ge v(0)z$. Let $X$ have
+$\P(X\ge z)=\e^{-H(z)}$ for $z\ge0$. Its density is $v\e^{-H}$ on $[0,\infty)$, its support is
+unbounded, and $\E\e^{\delta X}<\infty$ for $\delta<v(0)$.
+
+Let $z\ge z_0$ and, for $0\le t\le z$, let
+\[
+ D(t)=H(z+t)+H(z-t)-2H(z)=\int_0^t\bigl(v(z+\tau)-v(z-\tau)\bigr)d\tau .
+\]
+There are no atoms, so equality holds in \eqref{lower}, and with $x=z-t$
+\[
+ R(z)=2\int_0^zv(z-t)\,\e^{-D(t)}\,dt .
+\]
+Write $v=v(z)$ and $\varphi=\varphi(z)=\varphi_1(z)$. We claim that for $0\le t\le z$
+\begin{equation}\label{split}
+ v(z-t)\,\e^{-D(t)}\le v\,\e^{-16v^2t^2/\varphi^2}+D'(t)\,\e^{-D(t)} .
+\end{equation}
+Note that $D'(t)=v(z+t)-v(z-t)\ge v-v(z-t)\ge0$. If $v(z-t)\le v/2$, then
+$D'(t)\ge v(z-t)$ and \eqref{split} holds. If $v(z-t)>v/2$, then for $0\le\tau\le t$
+\[
+ v(z+\tau)-v(z-\tau)\ge v-v(z-\tau)=v\,v(z-\tau)\bigl(g(z-\tau)-g(z)\bigr)
+ \ge\frac{v^2}2\cdot\frac{64\,\tau}{\varphi^2},
+\]
+so $D(t)\ge16v^2t^2/\varphi^2$, and \eqref{split} holds again. Integrating \eqref{split} gives
+\[
+ R(z)\le2\cdot\frac{\sqrt\pi}2\cdot\frac{\varphi}{4}+2\bigl(1-\e^{-D(z)}\bigr)
+ \le\frac\varphi2+2\le\varphi . \qedhere
+\]
+\end{proof}
+
+\section{Formal verification}
+
+The accompanying Lean 4 development proves Theorems \ref{mean} and \ref{single} for the
+literal ratio \eqref{R}, formed with the product measure, and all the lemmas they use. The law is an
+arbitrary probability measure on $\R$ with no mass on $(-\infty,0)$ and with
+$T(z)>0$ for all $z$. No mathematical statement is assumed as a hypothesis. Remark \ref{heavy} is formalized
+only through the bound \eqref{upper}, and the examples of rates after Theorem \ref{mean} are not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+OpenAI Codex and C. Davis,
+\emph{Steinerberger's quantitative Feldheim-tail conjecture}, in
+\emph{Solved conjectures}, a public collection, November 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/steinerberger-feldheim-tail}{Online record}
+(files PROOF and LINEAR-EXISTENCE).
+
+\bibitem{Dc}
+OpenAI Codex and C. Davis,
+\emph{An integral test for the Feldheim tail rate under a convex log-tail},
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/steinerberger-feldheim-tail/CONVEX-HAZARD-RATE.md}{same collection}.
+
+\bibitem{FF}
+N. D. Feldheim and O. N. Feldheim,
+\emph{Mean and minimum of independent random variables},
+Israel J. Math. \textbf{244} (2021), 857--882.
+\href{https://doi.org/10.1007/s11856-021-2195-0}{doi:10.1007/s11856-021-2195-0};
+\href{https://arxiv.org/abs/1609.03004}{arXiv:1609.03004}.
+
+\bibitem{St19}
+S. Steinerberger,
+\emph{A sharp estimate for probability distributions},
+Statist. Probab. Lett. \textbf{155} (2019), 108584.
+\href{https://doi.org/10.1016/j.spl.2019.108584}{doi:10.1016/j.spl.2019.108584};
+\href{https://arxiv.org/abs/1801.00663}{arXiv:1801.00663}.
+
+\bibitem{St25}
+S. Steinerberger,
+\emph{Some open problems},
+version of January 6, 2025, Problem 27, pp.~29--30.
+\href{https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf}{Archived copy}.
+\end{thebibliography}
+\end{document}
