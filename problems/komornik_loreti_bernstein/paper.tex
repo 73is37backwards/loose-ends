@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\spn}{span}
+\begin{document}
+\begin{center}
+{\Large\bfseries Total positivity and a Bernstein inequality of Komornik and Loreti}
+\end{center}
+\begin{abstract}
+Let $H(x)=\cos x$ for $|x|\le\pi/2$ and $H(x)=0$ otherwise. Komornik and Loreti conjectured in 2010 that $\int_\R|G'|^2\le M^2\int_\R|G|^2$ for all finite sums $G(x)=\sum a_nH^M(x+\lambda_n)$, where $M$ is a positive integer and $(\lambda_n)$ is an increasing sequence with $\lambda_{n+M}-\lambda_n\ge\pi$. They proved this for $M=1$ and $M=2$. We prove the conjecture for all $M$. The proof shows that all minors of the kernels given by truncated powers of the cosine are nonnegative if the nodes satisfy such a gap condition. We also show that the constant $M^2$ is optimal for every $M$, and that no inequality of this kind holds if $M+1$ nodes are allowed in an interval of length $\pi$.
+\end{abstract}
+
+\section{Results}
+Let $H(x)=\cos x$ if $|x|\le\pi/2$ and $H(x)=0$ otherwise. The classical inequality of Bernstein in $L^2$, applied to $\sin^Mx$, gives $\int_\R|(H^M)'|^2\le M^2\int_\R|H^M|^2$ for every positive integer $M$. Komornik and Loreti \cite[Conjecture 2.1]{KL} conjectured the following generalization, which they proved for $M=1$, with equality, and for $M=2$.
+
+\begin{theorem}\label{main}
+Let $M\ge1$ be an integer and let $(\lambda_n)_{n\in\Z}$ be a strictly increasing sequence of real numbers with
+\begin{equation}\label{gap}
+ \lambda_{n+M}-\lambda_n\ge\pi\qquad(n\in\Z).
+\end{equation}
+Then for every finite sequence $(a_n)$ of real numbers the function $G(x)=\sum_na_nH^M(x+\lambda_n)$ satisfies
+\begin{equation}\label{bern}
+ \int_\R|G'(x)|^2\,dx\le M^2\int_\R|G(x)|^2\,dx .
+\end{equation}
+\end{theorem}
+
+The constant is optimal, and the gap condition cannot be relaxed to the next integer.
+
+\begin{theorem}\label{sharp}
+Let $M\ge1$.
+\begin{enumerate}
+\item[(i)] Let $s_1<\dots<s_M<s_1+\pi$, and let $(\lambda_n)$ be the increasing enumeration of $\{s_k+j\pi:1\le k\le M,\ j\in\Z\}$, which satisfies \eqref{gap} with equality. Then for every $c<M^2$ there is a finite sequence $(a_n)$ such that $\int_\R|G'|^2>c\int_\R|G|^2$.
+\item[(ii)] For every $C>0$ there are a strictly increasing sequence with $\lambda_{n+M+1}-\lambda_n\ge\pi$ for all $n$ and a finite sequence $(a_n)$ such that $\int_\R|G'|^2>C\int_\R|G|^2$.
+\end{enumerate}
+\end{theorem}
+
+Komornik and Loreti reduced \eqref{bern} for $M\ge2$ to the positivity of a quadratic form with matrix $\int_\R H^M(x+\lambda_m)H^{M-2}(x+\lambda_n)\,dx$ (Lemma \ref{form} below). We show that all minors of this matrix are nonnegative. This follows from a statement on total positivity. As in \cite{Kar}, this means that minors are nonnegative; many authors call it total nonnegativity. We write
+\[
+ c_\alpha(t)=\cos^\alpha t\ \text{ if }|t|<\pi/2,\qquad c_\alpha(t)=0\ \text{ otherwise}\qquad(\alpha\ge0).
+\]
+
+\begin{theorem}\label{tp}
+Let $p\ge0$ be an integer and let $\alpha=p$ or $\alpha>p$ be real. Let $U\subset\R$ be a finite set such that every open interval of length $\pi$ contains at most $p+2$ points of $U$. Then for all $r\ge1$, all $x_1<\dots<x_r$ in $\R$ and all $l_1<\dots<l_r$ in $U$,
+\[
+ \det\bigl(c_\alpha(x_i-l_j)\bigr)_{i,j=1}^r\ge0 .
+\]
+\end{theorem}
+
+Without a condition on $U$, all determinants of order at most $r$ are nonnegative if and only if $\alpha\ge r-2$. This is essentially due to Schoenberg \cite{Sch}; see Khare \cite[Theorem 1.5]{Kh} for a complete account and for related kernels, and Karlin \cite{Kar} for the general theory. For $r\le p+2$ Theorem \ref{tp} is contained in this result. The new point is that the gap condition removes the restriction on $r$, which is needed here because the number of nodes in Theorem \ref{main} is arbitrary. We have not found Theorem \ref{tp} in the literature.
+
+Theorem \ref{main} and Theorem \ref{tp} have been formalized in Lean 4 with Mathlib. Theorem \ref{sharp} and Remark \ref{real} have not.
+
+\section{Total positivity}
+We prove Theorem \ref{tp} by induction on $r$, for a more general kernel. The induction eliminates the smallest node, as in the usual proofs for spline kernels, and the kernel records the nodes that were eliminated.
+
+Let $\alpha>p$. For a finite set $C\subset\R$ and $x\in\R$ let
+\[
+ C_x=\{c\in C:\ c>x-\pi/2\},\qquad m(x)=|C_x| .
+\]
+For $l>\max C$ let
+\[
+ N_C(x,l)=\cos^{\alpha-m(x)}(x-l)\prod_{c\in C_x}\sin(l-c)\ \text{ if }|x-l|<\pi/2,\qquad N_C(x,l)=0\ \text{ otherwise.}
+\]
+So $N_\emptyset(x,l)=c_\alpha(x-l)$. If $|x-l|<\pi/2$ and $c\in C_x$, then $0<l-c<\pi$. Hence $N_C(x,l)>0$ if $|x-l|<\pi/2$.
+
+\begin{lemma}\label{cont}
+Let $C\cup\{k,l\}\subset U$ with $\max C<k<l$, where every open interval of length $\pi$ contains at most $p+2$ points of $U$, and let $\alpha>p$. Let $W=(k-\pi/2,k+\pi/2)$ and $\varphi(x)=N_C(x,l)/N_C(x,k)$ for $x\in W$. Then $\varphi$ is continuous on $W$. If $x\in W$, $x\ne l-\pi/2$ and $x\ne c+\pi/2$ for all $c\in C$, then
+\begin{equation}\label{der}
+ \varphi'(x)=w(x)\,N_{C\cup\{k\}}(x,l),\qquad w(x)=\frac{(\alpha-m(x))\cos^{-(\alpha-m(x))-1}(x-k)}{\prod_{c\in C_x}\sin(k-c)} .
+\end{equation}
+If moreover $N_{C\cup\{k\}}(x,l)\neq0$, then $m(x)\le p$ and $w(x)>0$.
+\end{lemma}
+\begin{proof}
+If $x\in W$ and $|x-l|<\pi/2$, then $k$, $l$ and the points of $C_x$ lie in $(x-\pi/2,x+\pi/2)$. So $m(x)+2\le p+2$ and $\alpha-m(x)\ge\alpha-p>0$. This proves the last statement.
+
+\emph{Continuity.} We first show that $x\mapsto N_C(x,l)$ is continuous at every $x_0$ with $|x_0-l|<\pi/2$; this applies to $k$ in place of $l$ as well. Near $x_0$ we can write
+\[
+ N_C(x,l)=\cos^\alpha(x-l)\prod_{c\in C}h_c(x),\qquad h_c(x)=\begin{cases}\dfrac{\sin(l-c)}{\cos(x-l)}&\text{if }c>x-\pi/2,\\ 1&\text{otherwise.}\end{cases}
+\]
+At $x=c+\pi/2$ we have $\cos(x-l)=\sin(l-c)$, so $h_c$ is continuous. Now let $x_0\in W$ with $|x_0-l|\ge\pi/2$. Then $N_C(x_0,l)=0$. For $x$ near $x_0$ either $N_C(x,l)=0$, or $|x-l|<\pi/2$ and $0<N_C(x,l)\le\cos^{\alpha-m(x)}(x-l)\le\cos^{\alpha-p}(x-l)$. If $|x_0-l|>\pi/2$ only the first case occurs near $x_0$, and if $|x_0-l|=\pi/2$ the last bound tends to $0$. So $N_C(\cdot,l)$ is continuous on $W$. Since $N_C(\cdot,k)$ is continuous and positive on $W$, $\varphi$ is continuous.
+
+\emph{Derivative.} Let $x\in W$ be different from the exceptional points. If $|x-l|<\pi/2$, then $C_y=C_x$ for $y$ near $x$. With $\beta=\alpha-m(x)$ and $q=\prod_{c\in C_x}\sin(l-c)/\sin(k-c)$ we have $\varphi(y)=q\,(\cos(y-l)/\cos(y-k))^\beta$ near $x$. Since
+\[
+ \frac{d}{dx}\,\frac{\cos(x-l)}{\cos(x-k)}=\frac{\sin(l-k)}{\cos^2(x-k)},
+\]
+we get $\varphi'(x)=q\,\beta\,\sin(l-k)\cos^{\beta-1}(x-l)\cos^{-\beta-1}(x-k)$. As $k>x-\pi/2$, the set of eliminated nodes for $N_{C\cup\{k\}}$ at $x$ is $C_x\cup\{k\}$, so
+\[
+ N_{C\cup\{k\}}(x,l)=\cos^{\beta-1}(x-l)\,\sin(l-k)\prod_{c\in C_x}\sin(l-c).
+\]
+This gives \eqref{der}. If $|x-l|\ge\pi/2$, then $x<l-\pi/2$, because $x<k+\pi/2<l+\pi/2$ and $x\ne l-\pi/2$. Then $\varphi=0$ near $x$ and both sides of \eqref{der} vanish.
+\end{proof}
+
+\begin{proposition}\label{ind}
+Let $\alpha>p$ and let $U$ be as in Theorem \ref{tp}. Let $C\subset U$, let $l_1<\dots<l_r$ be points of $U$ with $l_1>\max C$, and let $x_1<\dots<x_r$. Then $\det(N_C(x_i,l_j))_{i,j=1}^r\ge0$.
+\end{proposition}
+\begin{proof}
+We use induction on $r$. For $r=1$ the claim is $N_C\ge0$. Let $r\ge2$ and $k=l_1$. If $x_1\le k-\pi/2$, then $x_1\le l_j-\pi/2$ for all $j$ and the first row vanishes. If $x_1\ge k+\pi/2$, then $x_i\ge k+\pi/2$ for all $i$ and the first column vanishes. So let $|x_1-k|<\pi/2$, and let $s\ge1$ be the largest index with $x_s<k+\pi/2$. Put $d_i=N_C(x_i,k)$. Then $d_i>0$ for $i\le s$ and $d_i=0$ for $i>s$.
+
+For $i=s,s-1,\dots,2$ subtract $d_i/d_{i-1}$ times row $i-1$ from row $i$. The first column becomes $(d_1,0,\dots,0)^{T}$, so the determinant equals $d_1\det(v_2,\dots,v_r)$, where the rows $v_i\in\R^{r-1}$, indexed by $j=2,\dots,r$, are as follows. With $\varphi_j=N_C(\cdot,l_j)/N_C(\cdot,k)$ on $W$ and Lemma \ref{cont},
+\[
+ v_i=d_i\bigl(\varphi_j(x_i)-\varphi_j(x_{i-1})\bigr)_j=d_i\int_{x_{i-1}}^{x_i}w(t)\bigl(N_{C\cup\{k\}}(t,l_j)\bigr)_j\,dt\qquad(2\le i\le s),
+\]
+while $v_i=(N_C(x_i,l_j))_j=(N_{C\cup\{k\}}(x_i,l_j))_j$ for $i>s$, because $k\le x_i-\pi/2$. In the integral $w$ does not depend on $j$. It is nonnegative wherever some entry $N_{C\cup\{k\}}(t,l_j)$ is not zero. (The integral formula holds since $\varphi_j$ is continuous on $[x_{i-1},x_i]$ and nondecreasing, and is continuously differentiable outside a finite set.)
+
+By multilinearity, $\det(v_2,\dots,v_r)$ is an integral, with a nonnegative weight, of the determinants $\det(N_{C\cup\{k\}}(t_i,l_j))_{2\le i,j\le r}$, where $t_i\in(x_{i-1},x_i)$ for $i\le s$ and $t_i=x_i$ for $i>s$. Here $t_2<\dots<t_r$, $C\cup\{k\}\subset U$ and $\max(C\cup\{k\})=k<l_2$. By the induction hypothesis the determinants are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{tp}]
+For $\alpha>p$ this is Proposition \ref{ind} with $C=\emptyset$. For $\alpha=p$ let $\alpha\downarrow p$. Then $c_\alpha\to c_p$ pointwise, and the determinants converge.
+\end{proof}
+
+\section{Proof of the inequality}
+Put $h=H^M$ and, for $M\ge2$, $k=c_{M-2}$. For $M\geq3$ this is $H^{M-2}$, and for $M=2$ it is the indicator function of $(-\pi/2,\pi/2)$. The next lemma is \cite[Lemma 4.1]{KL}. We include the proof.
+
+\begin{lemma}\label{form}
+Let $M\ge2$ and $u,v\in\R$. Then
+\[
+ M^2\int_\R h(x-u)h(x-v)\,dx-\int_\R h'(x-u)h'(x-v)\,dx=M(M-1)\int_\R h(x-u)k(x-v)\,dx .
+\]
+\end{lemma}
+\begin{proof}
+Since $M\ge2$, $h$ is continuously differentiable on $\R$. On $J=[v-\pi/2,v+\pi/2]$ the function $h'(x-v)$ equals $S(x)=-M\cos^{M-1}(x-v)\sin(x-v)$, which vanishes at both end points of $J$, and $S'(x)=-M^2\cos^M(x-v)+M(M-1)\cos^{M-2}(x-v)$. Integrating by parts, $\int_Jh'(x-u)S(x)\,dx=-\int_Jh(x-u)S'(x)\,dx$, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Condition \eqref{gap} implies that every open interval of length $\pi$ contains at most $M$ of the points $-\lambda_n$. Let $u_1<\dots<u_N$ be the points $-\lambda_n$ that occur in $G$ and write $G(x)=\sum_ib_ih(x-u_i)$.
+
+For $M=1$ the products $h(x-u_i)h(x-u_j)$ and $h'(x-u_i)h'(x-u_j)$ with $i\ne j$ vanish almost everywhere, and $\int|h'|^2=\int|h|^2$. So equality holds in \eqref{bern}.
+
+Let $M\ge2$ and $A_{ij}=\int_\R h(x-u_i)k(x-u_j)\,dx$. By Lemma \ref{form},
+\begin{equation}\label{quad}
+ M^2\int_\R|G|^2-\int_\R|G'|^2=M(M-1)\sum_{i,j}A_{ij}b_ib_j ,
+\end{equation}
+and the matrix $A$ is symmetric, since the left side of the lemma is symmetric in $u$ and $v$. Let $I\subset\{1,\dots,N\}$ have $r$ elements. By Andr\'eief's identity \cite{And},
+\[
+ \det(A_{ij})_{i,j\in I}=\int_{x_1<\dots<x_r}\det\bigl(h(x_i-u_j)\bigr)_{j\in I}\,\det\bigl(k(x_i-u_j)\bigr)_{j\in I}\,dx_1\cdots dx_r .
+\]
+Theorem \ref{tp} with $\alpha=p=M-2$ applies to the second determinant, because every open interval of length $\pi$ contains at most $M=p+2$ of the points $u_j$. With $\alpha=p=M$ it applies to the first one. So all principal minors of $A$ are nonnegative. A symmetric matrix with this property is positive semidefinite, because the coefficients of the polynomial $\det(1+tA)$ are sums of principal minors, so that it has no zero $t>0$ and $A$ has no negative eigenvalue. By \eqref{quad} the inequality follows.
+\end{proof}
+
+\begin{remark}\label{real}
+The proof gives $\int|G'|^2\le\alpha^2\int|G|^2$ for $G(x)=\sum_na_nc_\alpha(x+\lambda_n)$ and every real $\alpha\ge2$, if every open interval of length $\pi$ contains at most $\lfloor\alpha\rfloor$ of the points $-\lambda_n$. Lemma \ref{form} holds with $\alpha$ in place of $M$, and Theorem \ref{tp} applies to $c_\alpha$ and $c_{\alpha-2}$ with $p=\lfloor\alpha\rfloor-2$.
+\end{remark}
+
+\section{Optimality}
+\begin{proof}[Proof of Theorem \ref{sharp} (i)]
+Let $V$ be the real vector space spanned by the functions $\cos^{M-j}x\,\sin^jx$ with $0\le j\le M$. Its dimension is $M+1$. The functions
+\[
+ \cos^M(x+s_k)=(\cos s_k\cos x-\sin s_k\sin x)^M\qquad(1\le k\le M)
+\]
+belong to $V$. They are linearly independent, because the $M$-th powers of at most $M+1$ pairwise non-proportional linear forms in two variables are linearly independent (Vandermonde). The functions $\cos Mx$ and $\sin Mx$ also belong to $V$. Since $M+2>M+1$, there are real numbers $b_k$, not all zero, and $\kappa,\theta\in\R$ with
+\[
+ T(x)=\sum_{k=1}^Mb_k\cos^M(x+s_k)=\kappa\cos(Mx+\theta),
+\]
+and $\kappa\ne0$ by linear independence. For $R\ge1$ let
+\[
+ G_R(x)=\sum_{j=-R}^R(-1)^{jM}\sum_{k=1}^Mb_kH^M(x+s_k+j\pi).
+\]
+We have $(-1)^{jM}\cos^M(x+s_k+j\pi)=\cos^M(x+s_k)$, and for each $k$ the intervals $|x+s_k+j\pi|\le\pi/2$, $j\in\Z$, cover $\R$ and have disjoint interiors. Therefore $G_R=T$ on an interval of length at least $2R\pi-C$, $G_R$ vanishes outside an interval of length at most $2R\pi+C$, and $|G_R|,|G_R'|\le C$, where $C$ does not depend on $R$. Hence
+\[
+ \int_\R|G_R|^2=\kappa^2\pi R+O(1),\qquad\int_\R|G_R'|^2=M^2\kappa^2\pi R+O(1),
+\]
+and the quotient tends to $M^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{sharp} (ii)]
+Let $h=H^M$. Its derivative $h^{(M-1)}$ is Lipschitz continuous, and $g=h^{(M)}$, defined outside $\pm\pi/2$, is bounded with compact support. Near $x=\pi/2$ we have $h(x)=\sin^M(\pi/2-x)$ for $x<\pi/2$ and $h(x)=0$ for $x>\pi/2$, so $g$ has a jump of size $M!$ at $\pi/2$. For $\delta>0$ let
+\[
+ G_\delta(x)=\delta^{-M}\sum_{j=0}^M(-1)^{M-j}\binom Mjh(x+j\delta)=\int_{[0,1]^M}g(x+\delta(y_1+\dots+y_M))\,dy .
+\]
+Then $G_\delta\to g$ in $L^2(\R)$ as $\delta\to0$, and $\|g\|_2>0$. If $\|G_\delta'\|_2$ stayed bounded along a sequence $\delta\to0$, then $g$ would belong to $H^1(\R)$ and would be equal almost everywhere to a continuous function, which is false. So $\|G_\delta'\|_2/\|G_\delta\|_2\to\infty$. For $\delta<\pi/(M+1)$ the nodes are $M+1$ consecutive elements of the increasing enumeration of $\{j\delta+i\pi:0\le j\le M,\ i\in\Z\}$, which satisfies $\lambda_{n+M+1}-\lambda_n=\pi$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{And} C. Andr\'eief, Note sur une relation entre les int\'egrales d\'efinies des produits des fonctions, \emph{M\'em. Soc. Sci. Phys. Nat. Bordeaux} (3) 2 (1886), 1--14.
+\bibitem{Kar} S. Karlin, \emph{Total Positivity}, Vol. I, Stanford University Press, Stanford, 1968.
+\bibitem{Kh} A. Khare, Multiply positive functions, critical exponent phenomena, and the Jain--Karlin--Schoenberg kernel, \href{https://arxiv.org/abs/2008.05121}{arXiv:2008.05121}.
+\bibitem{KL} V. Komornik and P. Loreti, A Bernstein type inequality, \href{https://arxiv.org/abs/1003.1278}{arXiv:1003.1278} (2010).
+\bibitem{Sch} I. J. Schoenberg, On the zeros of the generating functions of multiply positive sequences and functions, \emph{Ann. of Math.} (2) 62 (1955), 447--471.
+\end{thebibliography}
+\end{document}
