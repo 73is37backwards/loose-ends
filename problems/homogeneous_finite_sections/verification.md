@@ -41,6 +41,6 @@ The proof of the error term for sums (Lemma 6 and the second part of the proof o
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all seven pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared. Links were checked. Apart from this directory, the change adds one import and three lines to `.github/axioms.lean` and one row to `RESULTS.md`, and replaces one sentence in the [page on Hardy's kernel](../hardy_finite_interval/README.md) by a link here.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Waiting for continuous integration on the pull request.
+Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/76) before merging.
