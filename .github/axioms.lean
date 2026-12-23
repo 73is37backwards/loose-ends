@@ -107,6 +107,7 @@ import problems.parnas_shraibman_circulant_rank.lean.main
 import problems.liu_erdos_mordell.lean.main
 import problems.nonconcave_gini_hardy.lean.main
 import problems.pasteczka_mixed_hardy.lean.main
+import problems.lassak_oriented_square.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -753,3 +754,26 @@ import problems.pasteczka_mixed_hardy.lean.main
 #print axioms PasteczkaHardy.minMean_le_geometric
 #print axioms PasteczkaHardy.mixedMinMean_le_mixedZero
 #print axioms PasteczkaHardy.pasteczka_negative_infinity
+
+-- Lassak: squares of prescribed orientation
+#print axioms LassakWidth.corner_bound
+#print axioms LassakWidth.width_bound
+#print axioms LassakWidth.edge_l1_bound
+#print axioms LassakWidth.Farkas.farkas_plane
+#print axioms LassakWidth.Helly.fits_iff
+#print axioms LassakWidth.Helly.finite_obstruction_three
+#print axioms LassakWidth.Helly.width_iff
+#print axioms LassakWidth.Helly.scaled_normal_le_sum
+#print axioms LassakWidth.Helly.rotate_width
+#print axioms LassakWidth.Helly.square_axis_unit_width
+#print axioms LassakWidth.Helly.square_oriented_unit_width
+#print axioms LassakWidth.Helly.square_oriented_width
+#print axioms LassakWidth.Sharp.K_compact
+#print axioms LassakWidth.Sharp.K_convex
+#print axioms LassakWidth.Sharp.K_interior
+#print axioms LassakWidth.Sharp.K_width_one
+#print axioms LassakWidth.Sharp.K_width_exact
+#print axioms LassakWidth.Sharp.sharp_vertices_equidistant
+#print axioms LassakWidth.Sharp.sharp_square_bound_literal
+#print axioms LassakWidth.lassak_square
+#print axioms LassakWidth.lassak_square_sharp
