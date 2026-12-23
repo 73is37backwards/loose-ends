@@ -22,7 +22,7 @@ For one marker z and any subset U⊆V use the indicator of the crossing edges, w
 
 ## 2. Concrete k=6 control with all colors, not just three
 
-Fix the core (A∖I)∪H, of size k−3. The nine remaining sites are Q={0,...,6}, with x=0, y=1, and I={7,8}. For k=6, H is empty. All data of C in this link consist exactly of the triples meeting I and the five triples 01v, v=2,...,6. The neighboring C cells inspected for one of the tested slab slots are precisely those in this link: H has no sites to remove. Normalize 78v to color v for v=0,...,6. Give 7uv and 8uv the following color strings in lexicographic order of pairs uv⊆Q; f is for 01v in increasing order.
+Fix the core (A∖I)∪H, of size k−3. The nine remaining sites split into Q={0,...,6}, with x=0, y=1, and I={7,8}. For k=6, H is empty. All data of C in this link consist exactly of the triples meeting I and the five triples 01v, v=2,...,6. The neighboring C cells inspected for one of the tested slab slots are precisely those in this link: H has no sites to remove. Normalize 78v to color v for v=0,...,6. Give 7uv and 8uv the following color strings in lexicographic order of pairs uv⊆Q; f is for 01v in increasing order.
 
     F = 214365056346543012210
     G = 451632605234301265104

@@ -49,11 +49,14 @@ sources:
     type: "article"
     location: "https://arxiv.org/abs/2611.38356"
     relationship: "background"
-    note: "States the conjecture (Conjecture 1.4) and proves the radical version."
+    note: "Version 1 states Conjecture 1.4 and proves the radical version; version 2 records its resolution, citing the independent proofs and acknowledging a proof communicated by Noah Puckett."
     license: "unknown"
     author_endorsement: "other"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38224"
+    relationship: "independent"
+    note: "Subsequent formal proof of the even-k conjecture, 2 December 2026."
 
 status:
   scope: >-
@@ -64,7 +67,7 @@ status:
     for every c; for c ≤ 1 the hypothesis T_k(c) = 0 is never satisfied.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -100,8 +103,8 @@ review:
     - "none"
   notes: >-
     The definition and the statements were checked against the arXiv text of
-    Rivera's paper. Rivera has been sent the written proof and has not yet
-    reviewed it.
+    Rivera's paper. Rivera’s version 2 records the resolution. No independent human review
+    of this formalization is claimed.
 
 alignment:
   namespace: "RiveraKthRoots"

@@ -83,8 +83,8 @@ exchange of signs:
 
 In particular a distance of $49\,152$ in the original order-17 branch
 would require exactly this trade, with 12 outside pairs and the
-8-point core. This **does not** yet exclude the volume
-$49\,152$ in the cyclic problem.
+8-point core. The classification alone does not exclude the volume
+$49\,152$ in the cyclic problem; the subsequent [exhaustion](cyclic_second_trade_volume.md) does.
 
 **Proof.** Put $t=k-1$. The unsigned support, represented by
 binary incidence vectors, is a simple $[t]$-unitrade: every subset of up

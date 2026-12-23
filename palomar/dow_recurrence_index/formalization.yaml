@@ -23,9 +23,9 @@ classification:
 sources:
   - title: "Double occurrence words of pattern recurrence index two"
     authors: []
-    id: "https://github.com/userfypp/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
+    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
     type: "paper"
-    location: "https://github.com/userfypp/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
+    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
     relationship: "formalizes"
     note: >-
       The informal account of this formalization, written alongside it. It also
@@ -33,6 +33,12 @@ sources:
       are not formalized.
     license: "Apache-2.0"
     author_endorsement: "n/a"
+  - title: "TrureTuring pull request #38397: index-two count"
+    id: "https://github.com/the-omega-institute/trureturing/pull/38397"
+    type: "formalization"
+    relationship: "independently-proves"
+    note: "Same typed-skeleton method, posted earlier on 2 December 2026. Our proof was independently obtained but published later that day."
+    author_endorsement: "not-contacted"
   - title: "Pattern recurrence indices of double occurrence words"
     authors:
       - "Tristan Cohen-Rider"
@@ -51,7 +57,10 @@ sources:
     license: "unknown"
     author_endorsement: "other"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38397"
+    relationship: "independent"
+    note: "Earlier same-day proof of the index-two conjecture."
 
 status:
   scope: >-
@@ -65,7 +74,7 @@ status:
     results for larger indices in the accompanying paper are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
