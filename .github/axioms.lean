@@ -103,6 +103,7 @@ import problems.erdos_prime_occupation.lean.Main
 import problems.zelinsky_cyclotomic.lean.main
 import problems.relative_tau_spectrum.lean.main
 import problems.kahlig_matkowski_harmonic_symmetry.lean.main
+import problems.parnas_shraibman_circulant_rank.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -665,3 +666,23 @@ import problems.kahlig_matkowski_harmonic_symmetry.lean.main
 #print axioms HarmonicSymmetry.rhs_identity
 #print axioms KahligMatkowskiComparison.phi_harmonic_lt_avg
 #print axioms KahligMatkowskiComparison.phi_harmonic_lt_avg_on_I
+
+-- Parnas–Shraibman circulant rank uniqueness
+#print axioms ParnasRank.counterexample_all_even
+#print axioms ParnasRank.counterexample_order_two
+#print axioms ParnasRank.rank_blockMat
+#print axioms ParnasRank.signMat_surjective
+#print axioms ParnasRank.rectangle_ranks_exact
+#print axioms ParnasRank.isolation_exact
+#print axioms ParnasRank.circleMat_mod
+#print axioms ParnasRank.base_is_circulant
+#print axioms ParnasRank.flip_not_circulant
+#print axioms ParnasRank.witness_real_rank
+#print axioms ParnasRank.flip_exact_ranks
+#print axioms ParnasRank.boolean_factorization_iff_rectCover
+#print axioms ParnasRank.nat_binary_factorization_iff_rectPartition
+#print axioms ParnasRank.binary_factorization_iff_nat
+#print axioms ParnasRank.binary_factorization_iff_rectPartition
+#print axioms ParnasRank.witness_factorization_ranks
+#print axioms ParnasRank.counterexample_original_ranks
+#print axioms ParnasRank.order_two_original_ranks

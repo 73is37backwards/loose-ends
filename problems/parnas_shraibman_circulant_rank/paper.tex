@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Nonuniqueness of extremal binary-rank matrices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Parnas and Shraibman asked for which even orders $n$ their circulant matrix $C_n$ is unique, up to row and column permutations and transposition, among zero--one matrices of real rank $1+n/2$ and binary rank, Boolean rank and isolation number all equal to $n$. We construct a different matrix for every even $n\ge8$. Combined with their earlier proof in orders four and six, this answers their uniqueness question. The construction uses only a change of basis and the effect of reversing one sign in a skew-symmetric matrix.
+\end{abstract}
+
+\section{The question}
+Let $M$ be a zero--one matrix. Its \emph{binary rank} is the smallest number of all-one combinatorial rectangles (sets of rows times sets of columns) that partition its ones; its \emph{Boolean rank} is the smallest number of such rectangles that cover its ones, allowing overlap. Equivalently, these are the minimum inner dimensions of a zero--one factorisation under ordinary integer or Boolean arithmetic, respectively. The \emph{isolation number} $i(M)$ is the maximum size of a set of ones, no two in the same row or column and no two in a common all-one rectangle. Thus $i(M)$ is at most the Boolean rank, which is at most the binary rank. For an $n\times n$ matrix these numbers are all at most $n$, by the partition into single-row rectangles.
+
+For even $n=2h$, let $C_n$ be the circulant zero--one matrix with first row consisting of $h$ consecutive ones followed by $h$ zeros. Parnas and Shraibman \cite[arXiv p.~5; journal Section~1.1]{PS} asked for which $n$ this is the only $n\times n$ matrix $M$ satisfying
+\[
+ \operatorname{rank}_{\mathbb R}(M)=1+n/2,\qquad
+ \operatorname{rank}_{\rm bin}(M)=\operatorname{rank}_{\rm Bool}(M)=i(M)=n,
+\]
+up to separate permutations of rows and columns and transposition. They proved uniqueness for $n=4,6$ \cite[Corollaries~19 and~21]{PS}.
+
+\begin{theorem}
+For every integer $h\ge4$ there is a $2h\times 2h$ zero--one matrix $M$ with real rank $h+1$ and binary rank, Boolean rank and isolation number all equal to $2h$, which is not equivalent to $C_{2h}$. Hence uniqueness holds exactly for the even orders four and six.
+\end{theorem}
+
+\section{The construction}
+Let $B=(b_{ij})$ be any $h\times h$ matrix with entries in $\{1,-1\}$, satisfying
+\[
+ b_{ii}=1,\qquad b_{ji}=-b_{ij}\quad(i\ne j).
+\]
+Index a $2h\times 2h$ matrix $M(B)$ by pairs $(i,\varepsilon)$, where $1\le i\le h$ and $\varepsilon\in\{1,-1\}$. Put
+\[
+ M(B)_{(i,\varepsilon),(j,\eta)}=\frac{1+\varepsilon\eta b_{ij}}{2}.
+\]
+Thus a $+1$ entry of $B$ gives a $2\times 2$ identity block and a $-1$ gives the block with ones off the diagonal and zeros on it. In particular every row has exactly $h$ ones.
+
+All diagonal entries of $M(B)$ are one. Between different indices $i,j$, the two symmetric entries sum to one; between the two distinct rows belonging to the same $i$, both symmetric entries are zero. Consequently the entire diagonal is an isolation set. The bounds in Section~1 now give all three combinatorial ranks equal to $2h$. This also guarantees that no row or column is zero or duplicated.
+
+To compute the real rank, write an arbitrary vector in pair coordinates as $w_{(j,\eta)}=u_j+\eta v_j$. Direct multiplication gives
+\[
+ (M(B)w)_{(i,\varepsilon)}=\sum_{j=1}^h u_j+\varepsilon\sum_{j=1}^h b_{ij}v_j.
+\]
+Thus in the sum-and-difference coordinates the matrix acts separately by the all-one $h\times h$ matrix $J_h$ and by $B$. The former has rank one. The latter is invertible: since $B+B^T=2I$, every real vector $v$ satisfies $v^TBv=\sum_j v_j^2$, which vanishes when $Bv=0$ only if $v=0$. Hence $M(B)$ has real rank $h+1$ for every allowed choice of $B$.
+
+\section{Distinguishing the matrices}
+First let $B_0$ have $b_{ij}=1$ for $i\le j$, and $b_{ij}=-1$ otherwise. Then $M(B_0)$ is just $C_{2h}$ with rows and columns grouped into pairs $i,i+h$: the $(i,j)$ block is the identity when $i\le j$ and the swap block otherwise.
+
+For two distinct group indices $i,j$, let $d_{ij}$ be the number of coordinates where rows $i,j$ of $B$ disagree. The number of common ones in rows $(i,\varepsilon)$ and $(j,\eta)$ of $M(B)$ is
+\[
+ \begin{cases}
+ h-d_{ij},&\varepsilon=\eta,\\
+ d_{ij},&\varepsilon\ne\eta.
+ \end{cases}
+\]
+Indeed, each column group contributes exactly one common one when the two rows select the same column of that group, and none otherwise. The two rows belonging to the same group have no common ones. For $B_0$, the distance $d_{ij}=|i-j|$; every row of $C_{2h}$ therefore has another row sharing exactly $h-1$ ones, by taking a neighbouring group and the same sign. The same property holds for $C_{2h}^T$, since reversing both cyclic index orders turns that transpose back into $C_{2h}$.
+
+Now start with $B_0$ and reverse the two off-diagonal signs $b_{h-2,h}$ and $b_{h,h-2}$. Denote the resulting matrix by $B_1$ and put $p=h-2$, $q=h$. The defining conditions on $B$ are unchanged. Compare row $p$ of $B_1$ with any other row $j$. For $j<p$, its original distance $p-j$ increases by one, because the reversed entry in column $q$ turns an agreement into a disagreement. For $j=p+1$, its original distance one likewise increases to two. For $j=q$, the two sign reversals change one agreement into a disagreement and one disagreement into an agreement, preserving distance two. In all cases
+\[
+ 2\le d_{pj}\le h-2.
+\]
+Consequently neither row of $M(B_1)$ belonging to group $p$ has any other row with exactly $h-1$ common ones. This property is preserved by separate row and column permutations. Because all rows of $C_{2h}$ and of $C_{2h}^T$ do have such a partner, $M(B_1)$ is equivalent to neither. This proves the theorem.
+
+For completeness, at order two the upper triangular matrix with diagonal and upper-right entries one and lower-left entry zero has all the prescribed ranks equal to two, including ordinary rank. It cannot be equivalent to $C_2$, which has only two ones. Odd orders do not meet the integer-rank condition or the definition of $C_n$. The earlier uniqueness results in orders four and six therefore give the exact list of admissible unique orders. The construction does not address the separate question of the maximum binary rank at a fixed real rank.
+
+The accompanying Lean proof covers the new construction, the exact ranks (including the factorisation definitions) and inequivalence under permutations and transposition. The uniqueness cases four and six are taken from the cited prior results; an independent exact enumeration also confirms them.
+
+\section*{AI disclosure}
+AI tools developed the argument, formalisation, numerical checks and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{PS} M. Parnas and A. Shraibman, \emph{A study of the binary and Boolean rank of matrices with small constant real rank}, arXiv:2507.05824v2 (2025), \url{https://arxiv.org/abs/2507.05824}; Discrete Applied Mathematics \textbf{386} (2026), 264--278, \url{https://doi.org/10.1016/j.dam.2026.02.014}.
+\end{thebibliography}
+\end{document}
