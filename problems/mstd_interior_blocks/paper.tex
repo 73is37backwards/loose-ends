@@ -25,7 +25,7 @@ For a finite set $A\subset\Z$ write
  \qquad \defect(A)=|A+A|-|A-A|.
 \]
 The set $A$ is \emph{sum-dominant} (or MSTD, more sums than differences) if $\defect(A)>0$.
-For $A=\{a_0<a_1<\cdots<a_n\}$ the consecutive gaps are the positive integers $a_{i+1}-a_i$. A block $B$ of consecutive gaps can be repeated $k$ times in place of its original single occurrence; let $A_k$ be the resulting set, so that $A_1=A$. Following Chu, Luntzlara, Miller and Shao \cite{chu}, we call $B$ an \emph{interior block} if $\defect(A_k)>0$ for all sufficiently large positive integers $k$. The block length $|B|$ counts gaps, not their sum.
+For $A=\{a_0<a_1<\cdots<a_n\}$ the consecutive gaps are the positive integers $a_{i+1}-a_i$. A block $B$ of consecutive gaps can be repeated $k$ times in place of its original single occurrence; let $A_k$ be the resulting set, so that $A_1=A$. Spohn \cite[Conjecture~6 and the following question]{spohn} studied the growth under block repetition in 1971. Following Chu, Luntzlara, Miller and Shao \cite[Definition~1.5]{chu}, we call $B$ an \emph{interior block} if $\defect(A_k)>0$ for all sufficiently large positive integers $k$. The block length $|B|$ counts gaps, not their sum.
 
 Section 4 of \cite{chu} measures the gain $T_A$ on repeating an interior block. Its examples compare one repetition with the next. To distinguish an initial increment from a long-run growth rate, we use
 \[
@@ -44,7 +44,7 @@ Part (1) answers the explicit threshold question in Question 1; it does not clas
 
 \section{Arbitrarily large gain per gap}
 
-Start with the familiar sum-dominant set
+Start with the familiar sum-dominant set attributed to Conway by Hegarty \cite[Section~1]{hegarty}
 \[
  S=\{0,2,3,4,7,11,12,14\}.
 \]
@@ -52,7 +52,7 @@ In $[0,28]$ its sumset misses exactly $1,20,27$; in $[-14,14]$ its difference se
 \[
  P_h=\left\{\sum_{i=0}^{h-1}s_i29^i:s_i\in S\right\}.
 \]
-This is the standard base-expansion construction (see \cite[footnote 5]{chu}). Since each of $S$, $S+S$ and $S-S$ lies in an integer interval of length at most $29$, distinct digit strings for each set represent distinct integers: reduction modulo $29$ distinguishes the first digit, and division by $29$ then gives induction. Consequently
+This is the standard base-expansion construction (see \cite[Section~1]{hegarty} and \cite[footnote 5]{chu}). Since each of $S$, $S+S$ and $S-S$ lies in an integer interval of length at most $29$, distinct digit strings for each set represent distinct integers: reduction modulo $29$ distinguishes the first digit, and division by $29$ then gives induction. Consequently
 \[
  |P_h|=8^h,\qquad |P_h+P_h|=26^h,\qquad |P_h-P_h|=25^h.
 \]
@@ -79,7 +79,7 @@ from the beginning of the second copy to the beginning of the third has length $
  \frac{T(A,B)}{|B|}=\frac{\tau(A,B)}{|B|}
    =\frac{2(26^h-25^h)}{8^h}.
 \]
-Already $h=2$ gives $102/64=51/32>1.2$. Since $26^h-25^h\geq25^{h-1}$, these ratios tend to infinity. This proves part (1) of Theorem~\ref{main}. The base-expansion construction itself is classical; the additional use of disjoint translated copies makes its defect a gain per repeated consecutive block.
+Already $h=2$ gives $102/64=51/32>1.2$. Since $26^h-25^h\geq25^{h-1}$, these ratios tend to infinity. This proves part (1) of Theorem~\ref{main}. The base-expansion and separated Cartesian-product constructions are classical (see \cite[Sections~1 and 5]{hegarty}); their use here identifies the product's defect with a gain per repeated consecutive block.
 
 \section{A one-gap example}
 
@@ -176,7 +176,7 @@ The reflection $x\mapsto c-x$ is a bijection from $(\res P+\res P)\cup(\res P+\r
 
 Every one-element residue set is symmetric about twice its element. Every two-element set $\{x,y\}$ is invariant under reflection $z\mapsto x+y-z$. Since the block residue set has size equal to the number of gaps, the last assertion follows.
 \end{proof}
-Theorem~\ref{sym} gives an affirmative answer to Question 2 under the alternative interpretation that gain means a strictly positive eventual increment. The one-gap example establishes the negative answer under the literal single-step definition. Separating these notions eliminates the apparent contradiction.
+Theorem~\ref{sym} gives an affirmative answer to Question 2 under the alternative interpretation that gain means a strictly positive eventual increment, which is the constant-growth setting of Spohn's 1971 question \cite[p.~461]{spohn}. Chu et al. \cite[Remark~1.8]{chu} had already observed that blocks of one or two gaps may be interior; that property does not require positive growth. The one-gap example establishes the negative answer under the literal single-step definition. Separating these notions eliminates the apparent contradiction.
 
 \section{Verification}
 The cardinality identities and unboundedness in Section 2, the exact one-gap example, the existence of eventual affine formulas with the resulting criterion on the finite sets \eqref{decomp}, the identification of the two eventual slopes with cardinalities of explicit finite sets of cells, and the eventual constancy theorem for short or symmetric blocks are verified in Lean 4.36 with Mathlib. The latter uses a direct injection between the canonical slope cells: a sum cell in residue $x$ and period index $t\in\{0,1\}$ is sent to the difference cell in residue $c-x$ and index $-t$. At least one summand comes from the period, whose symmetric partner supplies the reflected difference. The map is injective on the normalized residue--index pairs. This is equivalent to the slope inequality proved above. The computability of the intercepts $\beta_\pm$ is part of the written proof and is not formalized. An accompanying Python implementation computes the eventual coefficients by sorting and merging intervals in each residue class, using exact integer arithmetic. Independent finite checks supplement the proofs but are not used to establish them.
@@ -186,6 +186,15 @@ The cardinality identities and unboundedness in Section 2, the exact one-gap exa
 \emph{Generalizations of a curious family of MSTD sets hidden by interior blocks},
 Integers 20A (2020), Article A5.
 \href{https://math.colgate.edu/~integers/uproc5/uproc5.pdf}{Authoritative PDF}.
+\bibitem{spohn} W.~G. Spohn, Jr.,
+\emph{On Conway's conjecture for integer sets},
+Canad. Math. Bull. 14 (1971), 461--462.
+\href{https://doi.org/10.4153/CMB-1971-085-4}{doi:10.4153/CMB-1971-085-4}.
+\bibitem{hegarty} P.~V. Hegarty,
+\emph{Some explicit constructions of sets with more sums than differences},
+Acta Arith. 130 (2007), 61--77.
+\href{https://doi.org/10.4064/aa130-1-4}{doi:10.4064/aa130-1-4}.
+\href{https://arxiv.org/abs/math/0611582v2}{arXiv:math/0611582v2}.
 \bibitem{kumar} M.~Kumar, Mohan, and R.~K. Pandey,
 \emph{A conjecture of Chu et al. and a new family of MSTD sets},
 Integers 24 (2024), Article A32.

@@ -38,8 +38,10 @@ def Cov (F : Finset (Finset α)) (A B : Finset α) : Prop :=
 def Atom (L : Finset α) (F : Finset (Finset α)) (S : Finset α) : Prop :=
   S ∈ F ∧ Cov F L S
 
+omit [DecidableEq α] in
 theorem Inc.symm {A B : Finset α} (h : Inc A B) : Inc B A := ⟨h.2,h.1⟩
 
+omit [DecidableEq α] in
 theorem notFree {F : Finset (Finset α)} (hn : ¬ Free F) :
     ∃ b ∈ F, ∃ p ∈ F, ∃ q ∈ F, ∃ z ∈ F, Fork b p q z := by
   classical

@@ -11,8 +11,7 @@ An intrinsic necessary-and-sufficient criterion for Nathanson’s Problem 10 (Pr
 - `lean/`: independently executable formal proofs for Lean 4.36.0, using
   the Lean core only (no Mathlib dependency).
 
-Run `bash lean/verify.sh` from this directory. The script prints the
-axiom dependencies of the principal results. With Lean 4.36.0, they are
+The standalone package used `bash lean/verify.sh` to print the axiom dependencies of the principal results. In the integrated repository, run `lake build` and `lake env lean .github/axioms.lean` from the repository root. With Lean 4.36.0, they are
 only `propext`, `Classical.choice`, and `Quot.sound`.
 
 The main results are `ProductIntersection.problem8_characterization`,
