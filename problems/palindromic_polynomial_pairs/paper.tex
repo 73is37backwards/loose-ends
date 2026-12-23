@@ -56,7 +56,7 @@ Since \(AB\) has ten digits and ends in a nonzero digit, the three shifted copie
 The first factor begins in \(7\) and ends in \(8\), while \(B\) begins in \(8\) and ends in \(7\). Neither is palindromic. The units digit multiplication remains \(8\cdot7=56\), and hence the pair is not polynomial. The values of \(A_k\) strictly increase, yielding infinitely many different counterexamples.
 
 \paragraph{Scope.}
-This result concerns Conjecture 4. It does not settle the more restrictive Conjecture 11 of~\cite{ems}, in which the second factor must be the reversal of the first.
+This result concerns Conjecture 4. It does not settle the separate Conjecture 11 of~\cite{ems}, in which the second factor must be the reversal of the first, but the first factor may itself be a palindrome.
 
 \paragraph{Formal verification.}
 The explicit witness and the unbounded family in Section 3 are fully verified in Lean 4 using Mathlib's decimal digit conversion and polynomial evaluation. The proof uses only the standard axioms of Lean.
