@@ -1,0 +1,26 @@
+# Páles' problem on the stability of monotone maps
+
+**Source.** Zs. Páles, *Remark (Open problem on the stability of monotonicity)*, in: Report of Meeting, The Nineteenth Katowice–Debrecen Winter Seminar, [Ann. Math. Sil. 33 (2019)](https://doi.org/10.2478/amsil-2019-0002), pp. 319–321.
+
+**Status.** Solved. The answer is negative in every dimension $n\ge2$.
+
+## Statement and result
+
+Let $D\subseteq\mathbb R^n$ be open and convex. A map $p:D\to\mathbb R^n$ is $\varepsilon$-nondecreasing if $\langle p(x)-p(y),x-y\rangle\ge-\varepsilon\|x-y\|$ for all $x,y\in D$, and monotone if this holds with $\varepsilon=0$. Páles asked whether there is a constant $c_n$ such that every $\varepsilon$-nondecreasing map is within uniform distance $c_n\varepsilon$ of a monotone map. For $n=1$ this is true with $c_1=1/2$.
+
+We prove, for every real inner product space of dimension at least two:
+
+- **Maps.** On every nonempty open $D$ and for every $\varepsilon>0$ there is an $\varepsilon$-nondecreasing map that is not at finite uniform distance from any monotone map. So no constant $c_n$ exists for $n\ge2$, whatever $D$ is.
+- **Functions.** On every nonempty open convex $D$ there is a function with $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)+\varepsilon t(1-t)\|x-y\|$ that is not the sum of a convex and a Lipschitz function. On the whole space there is one that is not the sum of a convex, a Lipschitz and a bounded function.
+
+## Prior work
+
+- Páles ([Proc. Amer. Math. Soc. 131 (2003)](https://doi.org/10.1090/S0002-9939-02-06552-8)) proved the positive answer for $n=1$ and the corresponding decomposition for approximately convex functions of one variable.
+- The class of functions above was introduced by Jofré, Luc and Théra ([Nonlinear Anal. 33 (1998)](https://doi.org/10.1016/S0362-546X%2897%2900511-7)). We found no earlier treatment of either question in dimension two or more.
+
+## Verification and files
+
+Lean proves all the statements above, with no external premise.
+
+- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

@@ -92,6 +92,7 @@ import problems.hardy_finite_interval.lean.Main
 import problems.homogeneous_finite_sections.lean.Main
 import problems.truncated_hilbert_variation.lean.Main
 import problems.komornik_loreti_bernstein.lean.Main
+import problems.pales_monotone_stability.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -564,3 +565,7 @@ import problems.komornik_loreti_bernstein.lean.Main
 #print axioms KomornikLoreti.det_cos_rpow_nonneg
 #print axioms KomornikLoreti.det_cosPow_nonneg
 #print axioms KomornikLoreti.komornik_loreti
+
+#print axioms MonotoneStability.exists_unstable
+#print axioms MonotoneStability.not_stable
+#print axioms MonotoneStability.exists_not_convex_add_lipschitz_add_bounded
