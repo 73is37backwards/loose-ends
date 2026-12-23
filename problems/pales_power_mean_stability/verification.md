@@ -41,6 +41,6 @@ A reviewer who did not develop the argument compared the paper with the source a
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all four pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared, and links were checked. Apart from this directory, the change adds one import and two lines to `.github/axioms.lean` and one row to `RESULTS.md`.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Blocked until continuous integration has passed on the pull request.
+Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/85) before merging: the full build (20039 jobs) completed, and the global audit reports only standard axioms for 437 of 437 listed theorems.
