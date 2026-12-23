@@ -20,6 +20,7 @@ For continuous $f$ the converse holds and follows from the theorem of Riesz.
 ## Prior work
 
 - Riesz ([Ann. Sci. École Norm. Sup. 28 (1911)](https://doi.org/10.24033/asens.633)) proved the theorem for convex functions.
+- Páles and Radácsi ([J. Math. Inequal. 12 (2018)](https://arxiv.org/abs/1607.04026)) prove a necessary condition of the same type for convexity with respect to Chebyshev systems and leave its sufficiency open. That question is not addressed here.
 - That regularity on lines does not control functions of several variables is classical. The example uses the planar function $x^2y/(x^4+y^2)$ in two rational coordinates of $\mathbb R$. We found no earlier answer to the problem of Páles.
 
 ## Verification and files

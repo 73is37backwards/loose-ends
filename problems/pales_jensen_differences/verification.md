@@ -11,7 +11,7 @@ Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not ap
 
 The definitions of the $\mathbb Q$-partitions and of the variation are those of the source.
 
-The searches were made on 23 December 2026. They covered the web, arXiv, Crossref, Zenodo, GitHub code and issues, and the later reports of the same seminar. The closest papers found, by Olbryś ([2020](https://doi.org/10.2478/amsil-2020-0013)) and Ger ([2020](https://doi.org/10.2478/amsil-2020-0003)), treat other questions on delta-convex functions. OpenAlex did not answer during the search. No earlier answer was found. This is not a guarantee of priority. The theorem of Riesz is quoted as in the source; the papers of Riesz, Hartman, and Veselý and Zajíček were checked for bibliographic data only.
+The searches were made on 23 December 2026. They covered the web, arXiv, Crossref, Zenodo, GitHub code and issues, and the later reports of the same seminar. The closest papers found, by Olbryś ([2020](https://doi.org/10.2478/amsil-2020-0013)) and Ger ([2020](https://doi.org/10.2478/amsil-2020-0003)), treat other questions on delta-convex functions. Páles and Radácsi ([2018](https://arxiv.org/abs/1607.04026), Theorem 6) prove the corresponding necessary condition for functions convex with respect to a Chebyshev system, with a variation over all partitions, and leave its sufficiency open; Jensen convexity is not treated there. OpenAlex did not answer during the search. No earlier answer was found. This is not a guarantee of priority. The theorem of Riesz is quoted as in the source; the papers of Riesz, Hartman, and Veselý and Zajíček were checked for bibliographic data only.
 
 ## 2. Mathematics: pass
 
@@ -37,6 +37,6 @@ A reviewer who did not develop the argument compared the paper with the source a
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all three pages were inspected. The statements in the abstract, theorem, README, results index and Lean file were compared, and links were checked. Apart from this directory, the change adds one import and one line to `.github/axioms.lean` and one row to `RESULTS.md`.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Blocked until continuous integration has passed on the pull request.
+Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/84) before merging: the full build (20035 jobs) completed, and the global audit reports only standard axioms for 435 of 435 listed theorems.
