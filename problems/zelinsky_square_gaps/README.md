@@ -10,9 +10,9 @@ A tau number is a positive integer divisible by its number of positive divisors.
 
 ## Prior work
 
-The proof uses the classical product formula for the divisor-counting function and an elementary counting argument for squarefree integers in short intervals. A literature screen located no earlier complete proof of Conjecture 30; priority is not guaranteed.
+The proof uses the classical divisor-count formula and a self-contained odd-squarefree interval bound. Stronger short-interval estimates for power-free polynomial values are classical (Nair, [1976](https://doi.org/10.1112/S0025579300008779)). A literature screen located no earlier complete proof of Conjecture 30; priority is not guaranteed.
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Verification](verification.md)
+[Paper](paper.pdf) · [Lean](lean/) · [Checks](scripts/check.py) · [Verification](verification.md)
 
