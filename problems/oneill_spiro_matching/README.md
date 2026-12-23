@@ -10,7 +10,7 @@ A family of $r$-edges on a convex polygon is saturated if it contains no geometr
 
 ## Prior work
 
-The source gives the construction and characterizes saturated families. The new result proves its eventual optimality and uniqueness.
+The source gives the construction, characterizes saturated families, and already proves optimality and uniqueness for $r=3$ (Theorem 1.1). The new result establishes eventual optimality and uniqueness for every $r\ge4$.
 
 ## Verification and files
 

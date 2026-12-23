@@ -10,7 +10,7 @@ In $S_3$, two triangles share exactly one vertex and the opposite sides cross. T
 
 ## Prior work
 
-The source proves the lower bound. The improvement here is the $3n-8$ construction.
+The source establishes the elementary lower bound and, more strongly, $\operatorname{sat}_{\circ}(n,S_3)\ge(3/2-o(1))n$ (preprint Proposition 4.5). The new contribution here is the $3n-8$ construction; the weaker explicit lower bound $n$ is formalized alongside it.
 
 ## Verification and files
 

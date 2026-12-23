@@ -34,8 +34,9 @@ sides have endpoints \(1,2,3,4\) in alternating order.
 
 A family is \emph{\(S_3\)-saturated} if it contains no \(S_3\) but
 adding any missing triangle creates one. Write \(\sat(n,S_3)\) for
-its minimum possible size. O'Neill and Spiro proved a linear lower
-bound and an \(O(n\log n)\) upper bound, and conjectured that the
+its minimum possible size. O'Neill and Spiro proved the stronger asymptotic lower bound
+\(\sat(n,S_3)\ge (3/2-o(1))n\) in Proposition~4.5 of the preprint,
+and an \(O(n\log n)\) upper bound. They conjectured that the
 logarithmic factor is necessary \cite[Conjecture~2 of the preprint]{OS}.
 The problem is about the \emph{smallest maximal} \(S_3\)-free family,
 not the largest \(S_3\)-free family studied, for example, by Lin~\cite{Lin}.
@@ -104,7 +105,8 @@ family, which gives the lower bound.
 
 Since \(n\log n\) grows faster than \(3n-8\), the construction
 refutes the conjecture. The proof does not determine the sharp
-linear coefficient or the exact minimum.
+linear coefficient or the exact minimum. The elementary lower bound
+\(n\) is included because it is proved directly in the accompanying formalization.
 
 \smallskip\noindent\textbf{Formal verification.}
 The accompanying Lean~4 file \texttt{lean/main.lean} represents each
