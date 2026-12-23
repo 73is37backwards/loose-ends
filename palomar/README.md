@@ -7,6 +7,8 @@ Each folder is one entry for the [Palomar registry](https://palomar-registry.org
 | `rivera_kth_roots` | `RiveraKthRoots.rivera_conjecture`, `RiveraKthRoots.valuation` |
 | `erdos_0727` | `Erdos727.erdos_727_k_2`, `Erdos727.K3.erdos_727_k_3` |
 | `dow_recurrence_index` | `DOW.conjecture61`, `DOW.ncard_leximinOfIndex_two` |
+| `zarankiewicz_rl_14x4` | `ZarankiewiczRL.zarankiewicz14` |
+| `oneill_spiro_s3` | `ConvexS3.linear_order_of_growth`, `ConvexS3.refutes_logarithmic_lower_bound` |
 
 | File | Contents |
 |---|---|

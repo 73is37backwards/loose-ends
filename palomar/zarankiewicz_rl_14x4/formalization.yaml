@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Problem 5.1 of Chen and Chen: the recursive-line Zarankiewicz number at 14 by 4"
+  description: >-
+    The recursive-line Zarankiewicz number z_RL(m,4) is the maximum number of
+    edges in an m by 4 array whose one-edges form an extremal C_4-free graph
+    and whose two-edges, disjoint pairs of the other cells, are certified by
+    recursive rectangle rules. Chen and Chen proved 37 ≤ z_RL(14,4) ≤ 38 and
+    asked which value is correct. This formalization proves that it is 37.
+  authors:
+    - "Álex Lidón Murcia"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Álex Lidón Murcia"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C70"]
+
+sources:
+  - title: "The recursive-line Zarankiewicz number at 14×4"
+    authors:
+      - "Álex Lidón Murcia"
+    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/zarankiewicz_rl_14x4/paper.pdf"
+    type: "paper"
+    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/zarankiewicz_rl_14x4/paper.pdf"
+    relationship: "formalizes"
+    note: "The informal account of this formalization, written alongside it."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Recursive-line Zarankiewicz numbers with four columns"
+    authors:
+      - "Zhiwei Chen"
+      - "Yannan Chen"
+    id: "doi:10.61208/pjo-2026-036"
+    type: "article"
+    location: "https://arxiv.org/abs/2609.11093"
+    relationship: "background"
+    note: >-
+      States the problem (Problem 5.1), the rules (Section 2) and the bounds
+      37 and 38. The 37-edge board is obtained from its 15-row example.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Second order Zarankiewicz number"
+    authors:
+      - "Johan Löfberg"
+      - "Liqun Qi"
+    id: "arXiv:2608.30555"
+    type: "article"
+    location: "https://arxiv.org/abs/2608.30555"
+    relationship: "background"
+    note: "Introduces the recursive-line rules."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both bounds are formalized from the definition of the least closure: a
+    37-edge board that satisfies the strengthened condition, and the proof that
+    no admissible board has 38 edges. The corollary that the stabilization
+    threshold is 15 also needs Theorem 1.1 of Chen and Chen and is not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI models"]
+      framework: "not recorded"
+      tool_setup: >-
+        AI-assisted: AI tools assisted with exploring the problem, finding the
+        rank obstruction, the Lean formalization, the checks and drafting the
+        manuscript, with Lean and Mathlib as the checker.
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "not recorded"
+        hardware: "not recorded"
+      prompting_notes: "n/a"
+  spend_usd: "not recorded"
+  notes: >-
+    The upper bound is a linear algebra argument and uses no search. An earlier
+    exhaustive computation gave the same value; it is archived in
+    problems/zarankiewicz_rl_14x4 and is not used in the proof.
+
+fidelity:
+  divergences: >-
+    None known. A board is a function from the cells to ℕ: 0 is a hole, 1 is a
+    one-edge and a label at least 2 occurs exactly twice and marks a two-edge.
+    The closure of Section 2 is an inductive predicate with a tag for
+    identification or orthogonality, so it is the least closure. The number of
+    edges is the number of one-edges plus the number of distinct labels.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions and the statement were checked against arXiv:2609.11093v2.
+    No independent mathematical review yet.
+
+alignment:
+  namespace: "ZarankiewiczRL"
+  statements:
+    - source: "Chen and Chen, arXiv:2609.11093v2, Section 2, the recursive rules"
+      lean: "ZarankiewiczRL.Derives"
+      module: "palomar.zarankiewicz_rl_14x4.Challenge"
+      status: "proved"
+      note: "A definition: the least closure under the rules."
+    - source: "arXiv:2609.11093v2, Section 2, condition (RW3+)"
+      lean: "ZarankiewiczRL.RW3"
+      module: "palomar.zarankiewicz_rl_14x4.Challenge"
+      status: "proved"
+      note: "A definition: two-edges are identified, distinct edges are not, and any two are certified orthogonal."
+    - source: "arXiv:2609.11093v2, Section 2, z_RL(m,4) = v"
+      lean: "ZarankiewiczRL.PaperValue"
+      module: "palomar.zarankiewicz_rl_14x4.Challenge"
+      status: "proved"
+      note: "A definition: v is attained and is an upper bound."
+    - source: "arXiv:2609.11093v2, Problem 5.1"
+      lean: "ZarankiewiczRL.zarankiewicz14"
+      module: "palomar.zarankiewicz_rl_14x4.Challenge"
+      status: "proved"
+      note: "The value is 37."
+
+acknowledgements: "Lean 4 and Mathlib. Z. Chen and Y. Chen for the problem."

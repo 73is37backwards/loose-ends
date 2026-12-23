@@ -1,0 +1,8 @@
+{
+  "challenge_module": "palomar.zarankiewicz_rl_14x4.Challenge",
+  "solution_module": "palomar.zarankiewicz_rl_14x4.Solution",
+  "theorem_names": ["ZarankiewiczRL.zarankiewicz14"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
