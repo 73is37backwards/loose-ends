@@ -94,6 +94,7 @@ import problems.truncated_hilbert_variation.lean.Main
 import problems.komornik_loreti_bernstein.lean.Main
 import problems.pales_monotone_stability.lean.Main
 import problems.szostok_linear_inequalities.lean.Main
+import problems.kiss_bisymmetric_reflexivity.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -574,3 +575,9 @@ import problems.szostok_linear_inequalities.lean.Main
 #print axioms SzostokInequality.szostok_conjecture_false
 #print axioms SzostokInequality.no_inequality_of_even
 #print axioms SzostokInequality.six_point_inequality
+#print axioms BisymmetricReflexivity.reflexive_and_continuous_of_isCompact
+#print axioms BisymmetricReflexivity.exists_of_not_isCompact
+#print axioms BisymmetricReflexivity.floorOp_spec
+#print axioms BisymmetricReflexivity.continuous_iff_isCompact
+#print axioms BisymmetricReflexivity.reflexive_iff_isCompact
+#print axioms BisymmetricReflexivity.exists_associative_one_point_reflexive
