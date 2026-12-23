@@ -9,7 +9,7 @@ int maxexp[12]; long zeros=0, viol=0, fchecks=0, fbad=0;
 int vp_mpz(mpz_t x,int p){ if(mpz_sgn(x)==0) return 1000; mpz_t t; mpz_init_set(t,x); int v=0; while(mpz_divisible_ui_p(t,p)){mpz_divexact_ui(t,t,p);v++;} mpz_clear(t); return v; }
 int vpfact(int n,int p){int v=0; while(n){n/=p; v+=n;} return v;}
 int main(){
-  for(int i=0;i<np;i++){ int e=0; long pp=primes[i]; while(pp*primes[i]<=CMAX){pp*=primes[i];} long x=1; while(x*primes[i]<=CMAX){x*=primes[i];e++;} maxexp[i]=e; }
+  for(int i=0;i<np;i++){ int e=0; long x=1; while(x*primes[i]<=CMAX){x*=primes[i];e++;} maxexp[i]=e; }
   int ex[12]; for(int i=0;i<np;i++) ex[i]=0; ex[0]=1; // D even
   mpz_t T[CMAX+1], s, f, tmp; for(int c=0;c<=CMAX;c++) mpz_init(T[c]); mpz_init(s); mpz_init(f); mpz_init(tmp);
   long nD=0;
@@ -31,5 +31,8 @@ int main(){
     // next exponent vector
     int i=0; while(i<np){ ex[i]++; if(ex[i]<=maxexp[i]) break; ex[i]=(i==0?1:0); i++; } if(i==np) break;
   }
+  for(int c=0;c<=CMAX;c++) mpz_clear(T[c]);
+  mpz_clears(s,f,tmp,NULL);
   printf("D count %ld, zeros %ld, violations %ld, formula checks %ld, formula mismatches %ld\n",nD,zeros,viol,fchecks,fbad);
+  return (viol != 0 || fbad != 0) ? EXIT_FAILURE : EXIT_SUCCESS;
 }
