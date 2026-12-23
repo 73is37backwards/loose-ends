@@ -104,6 +104,7 @@ import problems.zelinsky_cyclotomic.lean.main
 import problems.relative_tau_spectrum.lean.main
 import problems.kahlig_matkowski_harmonic_symmetry.lean.main
 import problems.parnas_shraibman_circulant_rank.lean.main
+import problems.liu_erdos_mordell.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -686,3 +687,16 @@ import problems.parnas_shraibman_circulant_rank.lean.main
 #print axioms ParnasRank.witness_factorization_ranks
 #print axioms ParnasRank.counterexample_original_ranks
 #print axioms ParnasRank.order_two_original_ranks
+
+-- Liu: two conjectured refinements of the Erdős–Mordell inequality
+#print axioms LiuGeometry.lineDist_minimum
+#print axioms LiuGeometry.inside
+#print axioms LiuGeometry.literal_refutation
+#print axioms LiuGeometry.rhs_equiv_general
+#print axioms LiuGeometry.left_bound
+#print axioms LiuGeometry.right_bound
+#print axioms LiuGeometry.right_family_refutation
+#print axioms LiuGeometry.right_family_rhs
+#print axioms LiuGeometry.right_family_left
+#print axioms LiuGeometry.right_inside
+#print axioms LiuGeometry.right_exradii_sum
