@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The exact Hardy constant of nonconcave Gini means}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the sharp Hardy constant for Gini means with both parameters negative, answering the question left open by P\'ales and Pasteczka. The constant equals the previously known lower bound obtained from the harmonic sequence. The proof uses an explicit homogeneous potential whose increments telescope.
+\end{abstract}
+
+\section{The problem}
+For positive numbers $x_1,\ldots,x_n$ and real parameters $p,q$, define the Gini mean \cite{Gini}
+\[
+ G_{p,q}(x_1,\ldots,x_n)=
+ \begin{cases}
+ \displaystyle\left(\frac{\sum_{i=1}^n x_i^p}{\sum_{i=1}^n x_i^q}\right)^{1/(p-q)},&p\ne q,\\[6pt]
+ \displaystyle\exp\left(\frac{\sum_{i=1}^n x_i^p\log x_i}{\sum_{i=1}^n x_i^p}\right),&p=q.
+ \end{cases}
+\]
+Its Hardy constant $\mathcal H(G_{p,q})$ is the least $C\in[0,\infty]$ for which
+\[
+ \sum_{n=1}^{\infty}G_{p,q}(x_1,\ldots,x_n)
+ \le C\sum_{n=1}^{\infty}x_n
+\]
+holds for every positive summable sequence. Gini means satisfying $\min(p,q)\le0$ and $\max(p,q)<1$ are exactly those with finite Hardy constant \cite{Negative,Persson}. The sharp constant was determined for the concave range $\min(p,q)\le0\le\max(p,q)<1$ in \cite{Characterization}. In the remaining range $p,q<0$, P\'ales and Pasteczka gave upper estimates \cite{Open} and explicitly left the exact value unknown (p.~198). Their later work \cite{Envelope} studies more general nonconcave quasideviation means by constructing concave majorants and estimating their Hardy constants.
+
+\begin{theorem}
+For every $p,q<0$,
+\[
+ \mathcal H(G_{p,q})=
+ \begin{cases}
+ \displaystyle\left(\frac{1-q}{1-p}\right)^{1/(p-q)},&p\ne q,\\[6pt]
+ \displaystyle e^{1/(1-p)},&p=q.
+ \end{cases}
+\]
+\end{theorem}
+For example, the upper bound for $\mathcal H(G_{-1,-2})$ in \cite[pp.~201--202]{Open} is the positive root of $8c^3-12c^2-1=0$ (approximately $1.552$); the exact value is $3/2$.
+
+\section{The upper bound}
+By symmetry in $p,q$, consider first $p=-u$, $q=-v$ with $0<u<v$. Write $d=v-u$ and put
+\[
+ C=\left(\frac{v+1}{u+1}\right)^{1/d},\qquad
+ a=\frac{v+1}{d},\quad b=\frac{u+1}{d},\qquad
+ \kappa=\frac{1}{(v+1)C^u}.
+\]
+In particular $C>1$, $a-b=1$, and $a(u+1)=b(v+1)$.
+
+For $z>0$, set
+\[
+ F(z)=az^{u+1}-bz^{v+1},\qquad H(z)=z+\kappa F(z).
+\]
+We claim that
+\begin{equation}
+ H(z)\le C \quad(z>0),\qquad
+ F(z)\le1 \quad(0<z\le1).
+ \label{scalar}
+\end{equation}
+Indeed,
+\[
+ H'(z)=1+\kappa a(u+1)(z^u-z^v).
+\]
+For $z\le1$ this derivative is positive. For $z\ge1$, the function $z^v-z^u=z^u(z^d-1)$ is strictly increasing, and
+\[
+ C^d=\frac ab,\qquad
+ \kappa a(u+1)(C^v-C^u)=1.
+\]
+Thus $H'$ changes sign at $C$, and $H(C)=C$ since $F(C)=0$. This proves the first inequality in \eqref{scalar}. The second follows from
+$F'(z)=a(u+1)(z^u-z^v)\ge0$ on $(0,1]$ and $F(1)=1$.
+In particular $1+\kappa=H(1)\le C$.
+
+Now take a finite positive sequence $x_1,\ldots,x_N$ and set $y_i=1/x_i$. Write
+\[
+ A_n=\sum_{i=1}^n y_i^u,\qquad B_n=\sum_{i=1}^n y_i^v,
+ \qquad R_n=\left(\frac{A_n}{B_n}\right)^{1/d}.
+\]
+Notice that $R_n=G_{-u,-v}(x_1,\ldots,x_n)$. Define the nonnegative potential
+\[
+ V_n=\kappa A_n^a B_n^{-b}\quad(n\ge1),\qquad V_0=0.
+\]
+The crucial step is
+\begin{equation}
+ R_n+V_n-V_{n-1}\le \frac{C}{y_n}=Cx_n.
+ \label{step}
+\end{equation}
+For $n=1$, one has $R_1=1/y_1$ and $V_1=\kappa/y_1$, using $ua-vb=-1$. Hence \eqref{step} follows from $1+\kappa\le C$.
+
+For $n\ge2$, abbreviate $A=A_{n-1}$, $B=B_{n-1}$, and $y=y_n$. Interpolate the two sums on $0\le t\le1$ by
+\[
+ A(t)=A+ty^u,\quad B(t)=B+ty^v,\quad
+ R(t)=\left(\frac{A(t)}{B(t)}\right)^{1/d},\quad
+ V(t)=\kappa A(t)^a B(t)^{-b}.
+\]
+Both $A(t)$ and $B(t)$ are positive. Since $a-1=b$, differentiation gives
+\[
+ \begin{aligned}
+ V'(t)
+ &=\kappa\bigl(ay^uR(t)^{u+1}-by^vR(t)^{v+1}\bigr)\\
+ &=\frac{\kappa}{y}F(yR(t)).
+ \end{aligned}
+\]
+By the mean value theorem, $V_n-V_{n-1}=V'(t)$ for some $t\in(0,1)$.
+
+If $Ay^v\ge By^u$, the ratio $A(t)/B(t)$ is nonincreasing, hence $R_n=R(1)\le R(t)$. The first part of \eqref{scalar} yields
+\[
+ y(R_n+V_n-V_{n-1})\le yR(t)+\kappa F(yR(t))\le C.
+\]
+If $Ay^v<By^u$, then $A(t)y^v\le B(t)y^u$ for every $t$, whence $yR(t)\le1$. In this case $yR_n\le1$ as well, so the second part of \eqref{scalar} gives
+\[
+ y(R_n+V_n-V_{n-1})\le 1+\kappa\le C.
+\]
+This completes the proof of \eqref{step}. Summing it telescopes the potential:
+\begin{equation}
+ \sum_{n=1}^N R_n+V_N\le C\sum_{n=1}^N x_n.
+ \label{finite}
+\end{equation}
+Dropping $V_N\ge0$ proves the finite Hardy inequality. Passing to the limit in $N$ proves convergence and the asserted infinite inequality for every positive summable sequence.
+
+For the diagonal $p=q=-u<0$, let $v\downarrow u$. For a fixed finite positive vector $x$, put $S(t)=\sum_i x_i^{-t}$. The logarithm of $G_{-u,-v}(x)$ is
+\[
+ \frac{\log S(u)-\log S(v)}{v-u}
+ \longrightarrow
+ \frac{\sum_i x_i^{-u}\log x_i}{\sum_i x_i^{-u}}.
+\]
+Likewise $\log C=(\log(v+1)-\log(u+1))/(v-u)\to1/(u+1)$.
+Apply these limits to the finite inequality obtained from \eqref{finite}, and only then pass to the infinite series. This proves the upper bound also for equal parameters.
+
+\section{Sharpness}
+For the test vector $x_j=1/j$, the ordinary power-sum asymptotic
+\[
+ \frac{1}{n^{w+1}}\sum_{j=1}^n j^w\longrightarrow\frac{1}{w+1}\qquad(w>0)
+\]
+follows, for example, by upper and lower Riemann sums of $t^w$ on $[0,1]$. Consequently, if \(0<u<v\),
+\[
+ nG_{-u,-v}\left(1,\frac12,\ldots,\frac1n\right)\longrightarrow
+ \left(\frac{v+1}{u+1}\right)^{1/(v-u)}.
+\]
+To see sharpness directly, any infinite Hardy inequality with constant $D$ implies the finite one with the same $D$: append an arbitrarily small positive summable tail to a given finite vector, keep the first $N$ summands on the left, and let the tail sum tend to zero.
+For the harmonic test sequence the denominator $\sum_{j=1}^N1/j$ diverges, while the ratio of the individual means to $1/j$ tends to the proposed constant. Therefore the ratio of the two finite sums tends to that same constant, by taking a tail on which these individual ratios are arbitrarily close to their limit. Necessarily $D$ is at least the constant for distinct parameters.
+
+For the diagonal, let $d=v-u>0$ and use the weights $w_i=x_i^{-u}/S(u)$ on a fixed positive vector. Put $\mu=\sum_i w_i\log x_i$. The elementary inequality $e^z\ge1+z$ yields
+\[
+ \frac{S(v)}{S(u)}
+ =e^{-d\mu}\sum_i w_i e^{d(\mu-\log x_i)}
+ \ge e^{-d\mu}.
+\]
+Hence $G_{-u,-v}(x)\le e^\mu=G_{-u,-u}(x)$. Any Hardy constant of $G_{-u,-u}$ is at least the already established sharp constant of $G_{-u,-v}$, for every $v>u$. Taking $v\downarrow u$ proves the diagonal lower bound $e^{1/(1+u)}$.
+
+Thus the sharp constants equal the lower-bound formula of \cite[p.~198]{Open} (whose diagonal branch is printed with the condition $p=q=0$; our theorem covers every equal negative parameter).
+\qed
+
+\section*{AI disclosure}
+AI tools developed the argument, formalisation, numerical checks and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Gini} C. Gini, Di una formula compressiva delle medie, \emph{Metron} \textbf{13} (1938), 3--22.
+\bibitem{Persson} Z. P\'ales and L.-E. Persson, Hardy type inequalities for means, \emph{Bull. Austral. Math. Soc.} \textbf{70} (2004), 521--528.
+\bibitem{Negative} P. Pasteczka, On negative results concerning Hardy means, \emph{Acta Math. Hungar.} \textbf{146} (2015), 98--106.
+\bibitem{Characterization} Z. P\'ales and P. Pasteczka, Characterization of the Hardy property of means and the best Hardy constants, \emph{Math. Inequal. Appl.} \textbf{19} (2016), 1141--1158.
+\bibitem{Open} Z. P\'ales and P. Pasteczka, Estimating the Hardy constant of nonconcave Gini means, \emph{Math. Inequal. Appl.} \textbf{26} (2023), 195--203, \href{https://doi.org/10.7153/mia-2023-26-15}{doi:10.7153/mia-2023-26-15}; preprint \href{https://arxiv.org/abs/2112.01976}{arXiv:2112.01976}, 2021.
+\bibitem{Envelope} Z. P\'ales and P. Pasteczka, Estimating the Hardy constant of nonconcave homogeneous quasideviation means, \emph{Ann. Math. Silesianae} \textbf{38} (2024), 78--92, \href{https://doi.org/10.2478/amsil-2024-0004}{doi:10.2478/amsil-2024-0004}.
+\end{thebibliography}
+\end{document}
