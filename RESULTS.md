@@ -63,6 +63,7 @@ Conjectures disproved here. The verification column distinguishes Lean from writ
 
 | Problem | Result | Verification | Files |
 | :--- | :--- | :--- | :--- |
+| [Muttika, Hypotheses 2.1–2.2 (2023)](problems/zelinsky_cyclotomic) | Both false; no fixed finite set of prime bases suffices. Complete classification of finite cyclotomic products | Lean | [Paper](problems/zelinsky_cyclotomic/paper.pdf) · [Lean](problems/zelinsky_cyclotomic/lean) · [Checks](problems/zelinsky_cyclotomic/scripts) |
 | [Damásdi–Dong–Scheucher–Zeng: transitive path saturation](problems/ddzs_transitive_saturation) | Problem 24: strict separation from the maximum avoiding order for all path orders $k,\ell\ge5$ | Lean for the smaller colourings; the classical maximum is quoted | [Paper](problems/ddzs_transitive_saturation/paper.pdf) · [Lean](problems/ddzs_transitive_saturation/lean/main.lean) · [Scripts](problems/ddzs_transitive_saturation/scripts) |
 | [O’Neill–Spiro Question 1](problems/oneill_spiro_diagonal) | Neither shared-chord pattern has saturation number asymptotic to $n^2/6$ | Lean | [Paper](problems/oneill_spiro_diagonal/paper.pdf) · [Lean](problems/oneill_spiro_diagonal/lean) |
 | [O’Neill–Spiro: convex geometric $S_3$ saturation](problems/oneill_spiro_s3) | Conjecture 2 is false: the saturation number has linear order | Lean | [Paper](problems/oneill_spiro_s3/paper.pdf) · [Lean](problems/oneill_spiro_s3/lean/main.lean) · [Scripts](problems/oneill_spiro_s3/scripts/verify.py) |

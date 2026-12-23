@@ -100,6 +100,7 @@ import problems.pales_jensen_differences.lean.Main
 import problems.pales_power_mean_stability.lean.Main
 import problems.freiman_local_ap_free.lean.SmallDensity
 import problems.erdos_prime_occupation.lean.Main
+import problems.zelinsky_cyclotomic.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -615,3 +616,20 @@ import problems.erdos_prime_occupation.lean.Main
 #print axioms GapRatio.ratioDeficit_le_scaled_occupancy
 #print axioms GapRatio.ratioDeficitLaw_linear_order
 #print axioms GapRatio.powered_ratio_upperTail_linear
+
+#print axioms TauCyclotomic.zelinsky_theorem_54_false
+#print axioms TauCyclotomic.quadratic_only_one
+#print axioms TauCyclotomic.classification
+#print axioms TauCyclotomic.product_necessary_explicit
+#print axioms TauConstruction.infinite_fixed_tau
+#print axioms TauConstruction.product_sufficient_explicit
+#print axioms TauConstruction.classification
+#print axioms TauConstruction.only_one_of_not_admissible
+#print axioms TauCyclotomic.MuttikaQ_no_powers23
+#print axioms TauCyclotomic.MuttikaWitness_dvd
+#print axioms TauCyclotomic.muttika_hypothesis_2_1_false
+#print axioms TauCyclotomic.muttika_hypothesis_2_2_false
+#print axioms TauConstruction.prime_set_criterion
+#print axioms TauConstruction.prime_set_infinite_criterion
+#print axioms TauConstruction.empty_product_only_one
+#print axioms TauSupport.no_fixed_support
