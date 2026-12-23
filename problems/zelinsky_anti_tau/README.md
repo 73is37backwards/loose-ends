@@ -2,7 +2,7 @@
 
 **Source:** [J. Zelinsky, Conjecture 56 (2002)](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
 **Status:** Proved.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Author:** Álex Lidón Murcia (draft under author review)
 
 ## Statement and result
 
