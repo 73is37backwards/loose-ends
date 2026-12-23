@@ -43,8 +43,10 @@ sources:
       States the conjecture (Conjecture 2), and proves the upper bound
       O(n log n) and the lower bound (3/2 - o(1))n (Proposition 4.5 of the
       preprint), which is stronger than the lower bound n formalized here.
+      One of the authors has been sent the written proof and has not yet
+      replied.
     license: "unknown"
-    author_endorsement: "not-contacted"
+    author_endorsement: "other"
 
 related_formalizations: []
 
