@@ -40,9 +40,10 @@ sources:
     relationship: "background"
     note: >-
       States the problem (Problem 5.1), the rules (Section 2) and the bounds
-      37 and 38. The 37-edge board is obtained from its 15-row example.
+      37 and 38. The 37-edge board is obtained from its 15-row example. The
+      authors have been sent the written proof and have not yet replied.
     license: "unknown"
-    author_endorsement: "not-contacted"
+    author_endorsement: "other"
   - title: "Second order Zarankiewicz number"
     authors:
       - "Johan Löfberg"
@@ -51,9 +52,11 @@ sources:
     type: "article"
     location: "https://arxiv.org/abs/2608.30555"
     relationship: "background"
-    note: "Introduces the recursive-line rules."
+    note: >-
+      Introduces the recursive-line rules. One of the authors has been sent the
+      written proof.
     license: "unknown"
-    author_endorsement: "not-contacted"
+    author_endorsement: "other"
 
 related_formalizations: []
 
