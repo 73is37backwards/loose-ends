@@ -8,7 +8,7 @@
 
 ## Statement and result
 
-F. Riesz proved that a function on an open interval is a difference of two convex functions if and only if its second-order variation is finite on every compact subinterval $[a,b]$. For a difference of two Jensen convex functions, the variation over partitions with $(t_i-a)/(b-a)\in\mathbb Q$ is finite. Páles asked for a proof of the converse.
+The classical second-variation characterization states that a function on an open interval is a difference of two convex functions if and only if its second-order variation is finite on every compact subinterval $[a,b]$. For a difference of two Jensen convex functions, the variation over partitions with $(t_i-a)/(b-a)\in\mathbb Q$ is finite. Páles asked for a proof of the converse.
 
 The converse is false. There is a function $f:\mathbb R\to[-\frac12,\frac12]$ such that
 
@@ -19,7 +19,7 @@ For continuous $f$ the converse holds and follows from the theorem of Riesz.
 
 ## Prior work
 
-- Riesz ([Ann. Sci. École Norm. Sup. 28 (1911)](https://doi.org/10.24033/asens.633)) proved the theorem for convex functions.
+- Riesz ([Ann. Sci. École Norm. Sup. 28 (1911)](https://doi.org/10.24033/asens.633)) proved the equivalent bounded-variation derivative criterion (Section II, pp. 34–36); the Jordan decomposition gives the convex difference. The introduction of second variation by de la Vallée Poussin in 1908 is documented in [Leiva et al. (2019)](https://doi.org/10.2478/tmmp-2019-0023).
 - Páles and Radácsi ([J. Math. Inequal. 12 (2018)](https://arxiv.org/abs/1607.04026)) prove a necessary condition of the same type for convexity with respect to Chebyshev systems and leave its sufficiency open. That question is not addressed here.
 - That regularity on lines does not control functions of several variables is classical. The example uses the planar function $x^2y/(x^4+y^2)$ in two rational coordinates of $\mathbb R$. We found no earlier answer to the problem of Páles.
 

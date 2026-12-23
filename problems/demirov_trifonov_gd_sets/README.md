@@ -10,7 +10,7 @@ The arithmetic $V_k$ and geometric $W_k$ families admit explicit maximal GD exte
 
 ## Prior work
 
-The manuscript credits Alon–Bourgain’s study of sum-free subgroups (GAFA 2014); the lifting classification is the result here. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+Demirov–Trifonov already proved maximality of $V_2,V_3$ (Theorem 5) and noted the reduction to prime moduli after Problem 7. The manuscript credits Alon–Bourgain’s study of sum-free subgroups (GAFA 2014); the lifting classification is the result here. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
 
 ## Verification and files
 
