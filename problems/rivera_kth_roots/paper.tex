@@ -30,7 +30,7 @@
 
 \author{Álex Lidón Murcia}
 
-\date{2 December 2026}
+\date{2 December 2026; repository revision 23 December 2026}
 
 \begin{document}
 
@@ -68,7 +68,7 @@ If $k$ is even, $c\ge 2$ and $T_k(c)=0$, then $c(c-1)\mid k$.
 
 We prove Theorem~\ref{thm:conj}, and in fact for every $k\ge 1$. It is a consequence of
 the following exact formula. Throughout, $p$ is a prime, $v=v_p$ is the $p$-adic
-valuation on $\Q$, and
+valuation on $\Q$ (with $v(0)=+\infty$), and
 \[
   a=v_p(k),\qquad q=p^{a+1},\qquad g(N)=N(a+1)+v(N!) .
 \]
@@ -102,7 +102,9 @@ the same day, with the same valuation in the form $N\sum_{i=1}^{a}(p^i-1)$. His 
 also uses the Artin--Hasse exponential, through Dwork's lemma, and he discusses earlier
 results on the unsigned count of solutions of $x^k=1$ in $S_c$. The present proof
 differs in two ways: it does not use Dwork's lemma (Section~\ref{sec:int}), and it is
-formalized in Lean from the definition of $T_k(c)$ (Section~\ref{sec:lean}).
+formalized in Lean from the definition of $T_k(c)$ (Section~\ref{sec:lean}). Rivera records
+both proofs in version~2 of his paper (Theorem~1.4) and also acknowledges an
+independently communicated proof by Noah Puckett.
 
 The proof is in Sections~\ref{sec:rec}--\ref{sec:proof}. Section~\ref{sec:lean}
 describes the formalization.
@@ -274,9 +276,10 @@ We have $e_0=A_0F_0=1$, and for $1\le n\le D$, by Lemma~\ref{lem:tail},
   n\,e_n=\sum_{t\ge 1,\ qt\le n}\gamma_t\,e_{n-qt}.
 \]
 Induct on $n$. If $q\nmid n$, then $q\nmid n-qt$ for all $t$, so $e_n=0$. Let
-$n=qN$ with $N\ge 1$. The term $t=1$ is $\pm e_{q(N-1)}$, of valuation $-g(N-1)$. The
-terms $t\ge 2$ have valuation at least $-g(N-t)\ge -g(N-2)>-g(N-1)$, because $g$ is
-strictly increasing. So the sum has valuation exactly $-g(N-1)$, and
+$n=qN$ with $N\ge 1$. The term $t=1$ is $\pm e_{q(N-1)}$, of valuation $-g(N-1)$.
+For $N\ge 2$, the terms $2\le t\le N$ have valuation at least
+$-g(N-t)\ge -g(N-2)>-g(N-1)$, since $g$ is strictly increasing. For $N=1$
+there are no such terms. So the sum has valuation exactly $-g(N-1)$, and
 \[
   v(e_{qN})=-g(N-1)-v(qN)=-g(N-1)-(a+1)-v(N)=-g(N). \qedhere
 \]
@@ -298,14 +301,15 @@ $v(T_k(c))=v(c!\,F_c)=v(c!)-g(N)$.
 \section{Formalization}\label{sec:lean}
 
 The proof has been formalized in Lean~4~\cite{dMU} with Mathlib~\cite{mC}. The files
-are in the folder \texttt{problems/rivera\_kth\_roots/lean} of the repository
-\url{https://github.com/userfypp/loose-ends}, archived at
+are in the \href{https://github.com/73is37backwards/loose-ends/tree/main/problems/rivera_kth_roots/lean}{Rivera Lean development} in the repository. An earlier version is archived at
 \href{https://doi.org/10.5281/zenodo.24733864}{doi:10.5281/\allowbreak zenodo.24733864}.
 The definition and the main theorem read:
 \begin{verbatim}
-def T (k c : ℕ) : ℤ := ∑ σ : Perm (Fin c) with σ ^ k = 1, (Perm.sign σ : ℤ)
+def T (k c : ℕ) : ℤ :=
+  ∑ σ : Perm (Fin c) with σ ^ k = 1, (Perm.sign σ : ℤ)
 
-theorem rivera_conjecture (k c : ℕ) (h : T k c = 0) : c * (c - 1) ∣ k
+theorem rivera_conjecture (k c : ℕ)
+    (h : T k c = 0) : c * (c - 1) ∣ k
 \end{verbatim}
 The theorem \lean{valuation} states Theorem~\ref{thm:val} in the same terms. Both
 depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
@@ -357,7 +361,7 @@ ACM, 2020, 367--381.
 \bibitem[Riv26]{Riv}
 L.~M.~Rivera, \emph{On the parity of $k$th roots of permutations},
 \href{https://arxiv.org/abs/2611.38356v1}{arXiv:2611.38356v1}, 2026. The conjecture is stated
-in version~1; version~2 records its resolution.
+in version~1; \href{https://arxiv.org/abs/2611.38356v2}{version~2} records its resolution.
 
 \end{thebibliography}
 
