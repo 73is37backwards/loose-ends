@@ -1,7 +1,7 @@
 # TxGraffiti Conjecture 3
 
 **Source:** [Caro–Davila–Pepper, Conjecture 1 (2019), p. 10](https://arxiv.org/abs/1909.09093v1); restated as [Davila–Brimkov–Pepper, Conjecture 3 (2025)](https://arxiv.org/abs/2507.17780).  
-**Status:** Previously refuted in degree three; extension to every positive multiple of three checked in Lean.  
+**Status:** Independent later Lean verification of an earlier counterexample family.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -10,7 +10,7 @@ The conjecture bounds independent domination by the size of a smallest maximal m
 
 ## Prior work
 
-A [Zenodo record of August 2026](https://doi.org/10.5281/zenodo.21852504) had already given a cubic counterexample. [Afrasyab](https://arxiv.org/abs/2609.10783) proved that the same graph also has domination number 16. The construction here extends the failure to every positive multiple of three and gives a cubic example distinct from the graph studied by Afrasyab (the new graph has a bridge). It does not claim the first refutation.
+A [Zenodo record of August 2026](https://doi.org/10.5281/zenodo.21852504) had already given a cubic counterexample. [Afrasyab](https://arxiv.org/abs/2609.10783) proved that the same graph also has domination number 16. [Andrew Butz (5 September 2026)](https://github.com/andrewbutz22-cosmic/cubic-domination-counterexamples/blob/524630ff9e66e57e0236b6040d5aa9956500f86d/counterexample_note.tex) already gave the same uniform blow-up result for every positive multiple of three. Our base graph is isomorphic to his [R6+R6](https://github.com/andrewbutz22-cosmic/cubic-domination-counterexamples/blob/524630ff9e66e57e0236b6040d5aa9956500f86d/counterexamples.json) (see the [explicit certificate](scripts/check_butz_priority.py)). The contribution here is an independently developed Lean verification, not a new graph or degree range. A [candidate report of 11 December 2026](https://evidencepress.org/releases/domination-versus-maximal-matching/) describes counterexamples also at degrees 29, 32 and every degree at least 35; we have not independently reproduced that broader result.
 
 ## Verification and files
 
