@@ -1,0 +1,19 @@
+# Carneiro–Weigt: variation contraction for maximal convolution
+
+**Source:** [E. Carneiro and J. Weigt, Conjecture 1.1 (2026)](https://arxiv.org/html/2610.18544v1).  
+**Status:** Refuted.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
+## Statement and result
+
+The conjecture asserts that the centred dilation maximal operator associated with every nonnegative, even, radially decreasing probability kernel on the real line diminishes total variation. An explicit mixture of two interval averages refutes it. More strongly, the expanding kernels form an open dense set in the relative L¹ topology: within distance 2η of every kernel, a whole ball of radius η²/10000 admits a common explicit counterexample.
+
+This neither decides the single-box Hardy–Littlewood conjecture nor the boundedness problem with an unspecified constant.
+
+## Prior work
+
+[Carneiro (2019), Question 6](https://arxiv.org/abs/1912.04625) asks which kernels admit constant one. Gaussian and Poisson kernels are contractive (Carneiro–Svaiter, [2013](https://doi.org/10.1016/j.jfa.2013.05.012)); [s66lem's December 1, 2026 submission](https://github.com/Okidoki9903/unsolved-science/pull/3604) gives different counterexamples without radial monotonicity. A bounded literature and repository screen found no prior matching radial counterexample or generic theorem; priority is not guaranteed.
+
+## Verification and files
+
+[Paper](paper.pdf) · [Lean](lean/) · [Independent check](scripts/check.py) · [Verification](verification.md)

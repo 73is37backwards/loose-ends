@@ -108,6 +108,7 @@ import problems.liu_erdos_mordell.lean.main
 import problems.nonconcave_gini_hardy.lean.main
 import problems.pasteczka_mixed_hardy.lean.main
 import problems.lassak_oriented_square.lean.main
+import problems.maximal_kernel_instability.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -777,3 +778,30 @@ import problems.lassak_oriented_square.lean.main
 #print axioms LassakWidth.Sharp.sharp_square_bound_literal
 #print axioms LassakWidth.lassak_square
 #print axioms LassakWidth.lassak_square_sharp
+
+-- Carneiro–Weigt: generic failure of variation contraction
+#print axioms KernelInstability.two_scale_sup_convergence
+#print axioms KernelInstability.avg_small
+#print axioms KernelInstability.avg_large
+#print axioms KernelInstability.avg_mix
+#print axioms KernelInstability.kernel_normalized_maximal_split
+#print axioms KernelInstability.mix_radial
+#print axioms KernelInstability.l1_mix_close
+#print axioms KernelInstability.maximal_lipschitz
+#print axioms KernelInstability.bad_kernel_open
+#print axioms KernelInstability.radial_pointwise
+#print axioms KernelInstability.maximal_tail_threshold
+#print axioms KernelInstability.maximal_atTop_zero
+#print axioms KernelInstability.maximal_atBot_zero
+#print axioms KernelInstability.bad_iff_signed_failure
+#print axioms KernelInstability.TwoWall.maximal_variation_strict
+#print axioms KernelInstability.TwoWall.K_qualifies
+#print axioms KernelInstability.TwoWall.convolution_counterexample
+#print axioms KernelInstability.TwoWall.F_variation_eq
+#print axioms KernelInstability.TwoWall.input_variation_eq
+#print axioms KernelInstability.TwoWall.score_transfer
+#print axioms KernelInstability.TwoWall.partition_lower
+#print axioms KernelInstability.TwoWall.quadratic_holes
+#print axioms KernelInstability.TwoWall.bad_kernel_dense
+#print axioms KernelInstability.carneiro_weigt_refutation
+#print axioms KernelInstability.generic_noncontraction

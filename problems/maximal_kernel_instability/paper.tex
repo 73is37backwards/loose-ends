@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\X}{\mathcal K}
+\title{Variation contraction is exceptional for centred maximal convolution}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A mixture of two interval averages increases the total variation of a function on the line. This refutes Conjecture~1.1 of Carneiro and Weigt. More generally, the even, nonincreasing probability densities with a variation-increasing maximal operator form a relatively open and dense set in $L^1$. Within distance $2\eta$ of every kernel there is a whole ball of radius $\eta^2/10000$ on which a single explicit compactly supported input witnesses strict increase. The argument does not decide the sharp bound for the classical centred Hardy--Littlewood maximal operator.
+\end{abstract}
+
+For a probability density $K$ on $\R$ let $K_r(x)=r^{-1}K(x/r)$ and
+\[
+  M_K f(x)=\sup_{r>0}(K_r*|f|)(x)
+          =\sup_{r>0}\int_{\R}K(y)|f(x-ry)|\,dy.
+\]
+Write $\X$ for the even nonnegative probability densities nonincreasing on $(0,\infty)$, identifying representatives equal almost everywhere. Total variation is the supremum of $\sum_i|f(x_{i+1})-f(x_i)|$ over finite increasing sequences. Call a kernel \emph{expanding} if $\Var M_Kf>\Var f$ for some bounded-variation input. It suffices to test nonnegative inputs since $\Var|f|\leq\Var f$.
+
+Carneiro asked which kernels have sharp constant one \cite[Question~6]{survey}. Carneiro and Weigt conjectured that every $K\in\X$ has this property, and proved it for indicator inputs \cite[Conjecture~1.1 and Theorem~1.2]{CW}. It holds for arbitrary inputs for Gaussian and Poisson kernels \cite{CS}. A recent public submission gives negative examples without radial monotonicity and explicitly leaves the radial conjecture open \cite{hub}.
+
+\section{An explicit counterexample}
+Write $U_s=\ind_{[-s,s]}/(2s)$ and $A_s f=U_s*f$. Our input $f$ is a flat floor between two unit walls:
+\[
+ f=\ind_{(-13,-12]}+\tfrac12\ind_{(-12,12]}+\ind_{(12,13]}.
+\]
+We use left-continuous representatives, as in the formal proof. Although $f$ is even only up to the four endpoints, every positive-radius average is exactly even. The variation of $f$ is $1+\tfrac12+\tfrac12+1=3$.
+
+\begin{theorem}\label{wall}
+The probability density $K=\tfrac{23}{24}U_1+\tfrac1{24}U_2$ is expanding.
+\end{theorem}
+\begin{proof}
+Both boxes use the \emph{same} radius parameter: at a point $x$ we maximize
+\[
+ W_x(r)=\tfrac{23}{24} A_r f(x)+\tfrac1{24}A_{2r}f(x).
+\]
+At either wall centre $x=\pm25/2$, the maximal function equals $1$ (use $r=1/8$). At $0$ use $r=13$ and the total mass $14$:
+\[
+  M_Kf(0)\geq C=\tfrac{23}{24}\tfrac{14}{26}
+                  +\tfrac1{24}\tfrac{14}{52}=\tfrac{329}{624}.
+\]
+It remains to bound the intervening valleys. The interval of radius $r$ centred at $1$ crosses a wall endpoint only at $r=11,12,13,14$. The values of $A_r f(1)$ there are respectively $1/2,25/48,1/2,1/2$. Between crossings the mass is affine in $r$, so the average has the form $a+b/r$ and cannot exceed its endpoint maximum. It is $1/2$ before radius $11$ and decreases after radius $14$. Thus $A_r f(1)\leq25/48$ for every $r>0$.
+
+If $r\leq11$ then $W_1(r)\leq\tfrac{23}{24}\tfrac12+\tfrac1{24}\tfrac{25}{48}$. If $11\leq r\leq12$ direct intersection lengths give $W_1(r)=69/96-239/(96r)$, strictly increasing. If $r\geq12$, then $A_{2r}f(1)=14/(4r)\leq14/48$. Hence
+\[
+ M_K f(1)=M_K f(-1)=W_1(12)=V=\tfrac{589}{1152}.
+\]
+The two tails of $M_K f$ tend to zero: any box meeting the support must have radius at least the distance to $[-13,13]$. Follow the two wall centres, the two valleys and the central peak, with a distant point on each side. The signed changes provide the lower bound
+\[
+  \Var M_Kf\ \geq\ 4+2C-4V
+              \ =\ 3+\frac{35}{3744}>3 .
+\]
+This is a lower bound, not a purported optimal constant.
+\end{proof}
+
+\section{An open dense set, quantitatively}
+The perturbation in the next theorem adds a very broad, low-mass component to any prescribed kernel. A high pedestal under the two walls separates what the narrow component sees from what the broad component sees.
+
+\begin{lemma}[separation of scales]\label{split}
+For probability densities $H,K$, $0\leq\eta\leq1$, and nonnegative bounded, measurable, compactly supported $F$, at every continuity point $x$ of $F$,
+\[
+ \lim_{S\to\infty}M_{(1-\eta)H+\eta K_S}F(x)
+ =\max\{(1-\eta)M_HF(x),\ (1-\eta)F(x)+\eta M_KF(x)\}.
+\]
+\end{lemma}
+\begin{proof}
+At fixed positive radius $r$ the broad average tends to zero by dominated convergence in $\int K(y)F(x-Sry)\,dy$. At radius $r=s/S$ with $s>0$ fixed the narrow average tends to $F(x)$. Taking the corresponding suprema gives both lower bounds. For the upper bound select near-maximizing radii on a sequence realizing the upper limit. Pass to a subsequence tending to zero or bounded away from zero. In the first case the narrow average tends to $F(x)$ and the broad average is at most $M_KF(x)$. In the second the broad average tends to zero and the narrow average is at most $M_HF(x)$.
+\end{proof}
+
+\begin{theorem}\label{dense}
+The expanding kernels are relatively open and dense in $\X$ with the $L^1$ norm. In fact, for every $H\in\X$ and $0<\eta\leq1$, some $G\in\X$ satisfies $\|G-H\|_1\leq2\eta$ and every $\widetilde G\in\X$ with
+\[
+  \|\widetilde G-G\|_1\leq\eta^2/10000
+\]
+strictly increases the variation of the \emph{same} explicit compactly supported input $F_\eta$.
+\end{theorem}
+\begin{proof}
+For fixed bounded $F$ one has $\|M_HF-M_{H'}F\|_\infty\leq\|H-H'\|_1\|F\|_\infty$. Strict expansion is witnessed by finitely many points and hence persists in a neighbourhood. This proves relative openness.
+
+For the stronger density assertion, take $K,f$ as in Theorem~\ref{wall}, put $B=1/\eta$ and $F_\eta=f+B\ind_{(-40,40]}$. Then $\Var F_\eta=2B+3$. For the five marked points write
+\[
+ Q(g)=2g(-25/2)-2g(-1)+2g(0)-2g(1)+2g(25/2).
+\]
+The signed partition sum with endpoints $l<-25/2$ and $u>25/2$ is $Q(g)-g(l)-g(u)$, so $\Var g\geq Q(g)$ whenever the tails tend to zero.
+
+Take $G_S=(1-\eta)H+\eta K_S$. These are in $\X$ and $\|G_S-H\|_1\leq2\eta$. In Lemma~\ref{split} the first candidate is at most $(1-\eta)(B+1)<B$. At the wall centres the second candidate is at least $B+1$: the same radius $1/8$ sees the entire pedestal height. At the middle point it is at least $B+(1-\eta)/2+\eta C$, since radius $13$ still fits on the pedestal. At the two valleys both candidates are at most $B+(1-\eta)/2+\eta V$, since $M_KF_\eta\leq B+M_K f$. Consequently
+\[
+  \liminf_{S\to\infty} Q(M_{G_S}F_\eta)\geq 2B+3+\eta\,35/3744 .
+\]
+Choose $S$ so this score exceeds $2B+3+\eta/200$, and put $G=G_S$. Moving from $G$ to $\widetilde G$ costs at most
+\[
+  10(B+1)\|G-\widetilde G\|_1\leq\eta/500
+\]
+in the score. Finally the tails tend to zero: for every normalized radial decreasing $h$, $h_r(z)\leq1/(2|z|)$ for $z\ne0$, by integrating its monotone profile on $[-|z|,|z|]$. Thus for $|x|>40$,
+\[
+ M_hF_\eta(x)\leq\|F_\eta\|_1/[2(|x|-40)] .
+\]
+It follows that $\Var M_{\widetilde G}F_\eta\geq Q(M_{\widetilde G}F_\eta)>\Var F_\eta$.
+\end{proof}
+
+The theorem describes the relative $L^1$ topology, not a probability on kernels or a test for individual kernels. It does not resolve the single-box case or boundedness with an unspecified constant. The counterexample, openness and quantitative density have accompanying end-to-end Lean proofs using Lebesgue integrals and total variation.
+
+\begin{thebibliography}{9}
+\bibitem{survey} E. Carneiro, \emph{Regularity of maximal operators: recent progress and some open problems}, New Trends in Harmonic Analysis, Vol.~2 (2019), 69--92. \href{https://arxiv.org/abs/1912.04625}{arXiv:1912.04625}.
+\bibitem{CS} E. Carneiro and B. F. Svaiter, \emph{On the variation of maximal operators of convolution type}, J. Funct. Anal. \textbf{265} (2013), 837--865. \href{https://doi.org/10.1016/j.jfa.2013.05.012}{doi:10.1016/j.jfa.2013.05.012}.
+\bibitem{CW} E. Carneiro and J. Weigt, \emph{On the variation and asymptotics of maximal functions}, 13 October 2026. \href{https://arxiv.org/abs/2610.18544v1}{arXiv:2610.18544v1}.
+\bibitem{hub} s66lem, \emph{Carneiro Question 6: resolvent kernels and literal $L^1$ counterexamples}, public repository submission, 1 December 2026, commit \texttt{f0c4814}. \href{https://github.com/Okidoki9903/unsolved-science/pull/3604}{unsolved-science PR 3604}.
+\end{thebibliography}
+\end{document}
