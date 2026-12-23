@@ -1,7 +1,7 @@
 # Tenenbaum: linear lower bound for dyadic divisor occupancy
 
 **Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Improved lower bound; a matching upper bound is not established here.  
+**Status:** Improved lower bound; the matching upper bound is established in the [follow-up](../tenenbaum_occupancy_linear_upper/).  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -12,7 +12,7 @@ The proof uses a change of probability measure on finite sets of primes and a fi
 
 ## Prior work
 
-The 1988 Hall–Tenenbaum bounds were restated as equation (15) in Tenenbaum's 2013 survey, which asks for improvement. This result removes the square-root logarithmic loss from the lower estimate. Neither the matching upper estimate nor an asymptotic constant is claimed.
+The 1988 Hall–Tenenbaum bounds were restated as equation (15) in Tenenbaum's 2013 survey, which asks for improvement. This result removes the square-root logarithmic loss from the lower estimate. The companion [upper-bound proof](../tenenbaum_occupancy_linear_upper/) determines the order of magnitude; no asymptotic constant is claimed.
 
 ## Verification and files
 
