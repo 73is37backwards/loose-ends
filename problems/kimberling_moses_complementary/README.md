@@ -1,7 +1,7 @@
 # Complementary equations with two advanced subscripts
 
 **Source:** [Kimberling–Moses, 2021, Section 3, Conjecture 6](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=8).  
-**Status:** Initial terms and first recurrence proved; two printed period parameters refuted and corrected.  
+**Status:** General two-multiplier theorem; independently recovers an earlier resolution of Conjecture 6.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -17,7 +17,7 @@ For the original $p=h$, $q=kh$, $h,k\ge2$, the corrected modulus for the first s
 
 ## Prior work
 
-The case $h=k=2$ was proved in the source, Theorem 3. Recent related results concern [Conjectures 14–16](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/KimberlingMosesConjectures14To16.html), [Conjecture 20](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/KimberlingMosesConjectureTwenty.html) and [Ashburn (2026)](https://arxiv.org/abs/2611.36931), on different equations or offsets. A literature screen located no earlier treatment of the corrected general parameters or the two-multiplier theorem; priority is not guaranteed.
+The case $h=k=2$ was proved in the source, Theorem 3. Recent related results concern [Conjectures 14–16](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/KimberlingMosesConjectures14To16.html), [Conjecture 20](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/KimberlingMosesConjectureTwenty.html) and [Ashburn (2026)](https://arxiv.org/abs/2611.36931), on different equations or offsets. [Luke Michael Ayre (LuminaBench)](https://github.com/LuminaBench/solved-conjectures/blob/ef737df8308c78de7f100d7427cd34d305bcef46/solves/kimberling-moses-multiplied-subscripts/paper.tex) proved the exact original case and corrected both period parameters on 6 December 2026, before our independent publication on 22 December. The broader theorem here allows arbitrary positive multipliers with a common divisor at least two, including neither dividing the other. No priority is claimed for Conjecture 6 itself.
 
 ## Verification and files
 

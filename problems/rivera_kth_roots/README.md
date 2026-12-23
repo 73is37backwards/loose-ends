@@ -10,7 +10,7 @@ Let $T_k(c)$ be the sum of the signs of permutations of $c$ elements whose $k$th
 
 ## Prior work
 
-Rivera proved the radical divisibility; [version 2](https://arxiv.org/abs/2611.38356v2) of the source records the resolution. [A. Curtis](https://doi.org/10.5281/zenodo.24645165) independently obtained the valuation; this proof avoids Dwork's lemma and is checked in Lean. Rivera also acknowledges a proof independently communicated by Noah Puckett.
+Rivera proved the radical divisibility; [version 2](https://arxiv.org/abs/2611.38356v2) of the source records the resolution. [A. Curtis](https://doi.org/10.5281/zenodo.24645165) independently obtained the valuation; this proof avoids Dwork's lemma and is checked in Lean. Rivera also acknowledges a proof independently communicated by Noah Puckett. [TrureTuring](https://github.com/the-omega-institute/trureturing/pull/38224) subsequently published a formal proof of the even-$k$ conjecture on 2 December 2026.
 
 ## Verification and files
 
