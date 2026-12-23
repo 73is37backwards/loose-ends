@@ -10,7 +10,7 @@ Under the strengthened recursive rectangle rule RW3+, the maximum number of sele
 
 ## Prior work
 
-Chen–Chen left the value at $14\times4$ open and give the 15-row example used to construct the witness. The result is not the ordinary Zarankiewicz number or a general sum-of-squares rank computation.
+Chen–Chen left the value at $14\times4$ open and give the 15-row example used to construct the witness. [Velorin Intelligence (5 December 2026)](https://velorinintelligence.com/research/a-full-grid-is-not-a-certificate/) independently verified a 37-edge board and rejected a particular hole-free completion, but its bounded search did not settle the upper bound. The result is not the ordinary Zarankiewicz number or a general sum-of-squares rank computation.
 
 ## Verification and files
 

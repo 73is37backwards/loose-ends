@@ -25,6 +25,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Check Zarankiewicz reproduction manifest
+        working-directory: problems/zarankiewicz_rl_14x4
+        run: sha256sum --strict -c MANIFEST.sha256
+
       # Lake only rebuilds the files that changed and the files that import them, so a change
       # to Lean always goes through it. A change that touches no Lean file skips the build.
       - name: Detect Lean changes
