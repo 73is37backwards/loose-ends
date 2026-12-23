@@ -19,3 +19,17 @@ These checks supplement the argument in the paper. They do not replace the proof
 The scripts `audit_deletions.py`, `audit_referee.cpp`, and `audit_worklist.py` test the actual bit-mask closure from `referee.cpp` rather than a reimplementation of that C++ routine. Each of the $2^{17}$ complete-pair deletions from the positive witness must be accepted. Both rewires of each choice of two pairs and one known invalid full board are additionally checked against a separate queue of facts on individual occupied cell pairs. There are 273 such controls; 260 are rejected. The programs agree on the exact number of unresolved identities, not merely on the Boolean answer. The full negative control is not a candidate for the theorem. The run used GCC's undefined-behavior sanitizer; the full exhaustive searches were not run under this sanitizer.
 
 The same instrumented checker and Python worklist agreed on all 140,152 partial pairings of the twelve nonsingleton cells in the six two-singleton rows. The accepted counts by cardinality are `[1, 30, 204, 232, 6, 0, 0]`. This verifies the table used by the faster search without reading it as input. Run `audit_core.py` after building the same C++ harness.
+
+## Full reproduction (23 December 2026)
+
+Both archived exhaustive implementations were rebuilt and run to completion
+with the supplied reproduction driver. All reported counters matched the
+archived transcripts exactly after excluding timing and checkpoint messages.
+The reference run `referee 14 18` generated 396,343,605 candidates,
+30,249,492 states, 7,879,993 cuts, 75,906,979 endings and 951,976 identities;
+it reported zero complete and zero oversized candidates. The grammar-four
+cross-check reported 2,483,968 objects, 659,605 groups, 6,283,643 attempts,
+4,643,443 partial-pair passes and 76,749 resolved configurations, with zero
+complete or oversized candidates. These are counts of the respective
+searches, not counts of distinct isomorphism classes. Neither search is
+needed for the current analytic upper-bound proof.
