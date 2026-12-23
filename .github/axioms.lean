@@ -105,6 +105,7 @@ import problems.relative_tau_spectrum.lean.main
 import problems.kahlig_matkowski_harmonic_symmetry.lean.main
 import problems.parnas_shraibman_circulant_rank.lean.main
 import problems.liu_erdos_mordell.lean.main
+import problems.nonconcave_gini_hardy.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -700,3 +701,25 @@ import problems.liu_erdos_mordell.lean.main
 #print axioms LiuGeometry.right_family_left
 #print axioms LiuGeometry.right_inside
 #print axioms LiuGeometry.right_exradii_sum
+
+-- Páles–Pasteczka: exact Hardy constant of nonconcave Gini means
+#print axioms GiniHardy.H_max
+#print axioms GiniHardy.F_le_one
+#print axioms GiniHardy.step
+#print axioms GiniHardy.first_step
+#print axioms GiniHardy.finite_power_bound_with_V
+#print axioms GiniHardy.infinite_power_bound
+#print axioms GiniHardyLower.normalized_tendsto
+#print axioms GiniHardyLower.scaled_trial_tendsto
+#print axioms GiniHardyLower.sharp_lower
+#print axioms GiniHardy.finite_constant_lower
+#print axioms GiniHardy.finite_of_infinite_bound
+#print axioms GiniHardy.optimal_finite_hardy_constant
+#print axioms GiniHardy.optimal_infinite_hardy_constant
+#print axioms GiniHardy.parameter_G_limit
+#print axioms GiniHardy.parameter_C_limit
+#print axioms GiniHardy.power_le_diagonal
+#print axioms GiniHardy.optimal_diagonal_finite
+#print axioms GiniHardy.optimal_diagonal_infinite
+#print axioms GiniHardy.optimal_gini_finite
+#print axioms GiniHardy.optimal_gini_infinite
