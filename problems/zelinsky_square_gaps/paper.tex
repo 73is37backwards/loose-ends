@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=22mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
@@ -17,7 +17,7 @@ Let $\tauN(t)$ denote the number of positive divisors of $t$. We prove that, for
 \end{abstract}
 
 \begin{theorem}
-There exists a positive integer $N$ such that for every integer $n\ge N$ there exists an integer $t$ satisfying
+For every integer $n\ge 2^{4\cdot2^{40}}$ there exists an integer $t$ satisfying
 \[
  n^2<t<(n+1)^2,\qquad \tauN(t)\mid t.
 \]
@@ -27,6 +27,7 @@ There exists a positive integer $N$ such that for every integer $n\ge N$ there e
 Following Kennedy and Cooper, Zelinsky calls the integers satisfying $\tauN(t)\mid t$ \emph{tau numbers} and conjectured that every sufficiently large interval between consecutive squares contains one \cite[Conjecture~30]{Zelinsky}. The all-$n$ assertion with inclusive endpoints (Conjecture~31) is not proved here.
 
 \section{An elementary squarefree interval lemma}
+Classical short-interval estimates for power-free polynomial values already imply the existence of odd squarefree integers in short intervals, by taking the polynomial $2m+1$ \cite{Nair,FGT}. We prove a weaker explicit bound to keep the argument self-contained.
 \begin{lemma}
 Let $x,h,D$ be nonnegative integers satisfying
 \[
@@ -43,7 +44,7 @@ First suppose the prime $d$ is at most $D$. Since an odd integer cannot be divis
  \le \frac h2\sum_{d=3}^{D}\frac1{(d-1)d}+D
  \le \frac h4+D.
 \]
-The sum has been enlarged to include all integers $d\ge3$, which can only increase the upper bound.
+The sum includes all integers $3\le d\le D$, not just primes.
 
 Now suppose $u=d^2k$ with $d>D$. The bounds imply $1\le k\le D/16$. For each fixed $k$, distinct choices of $d>D$ yield values spaced by at least $2D$. Thus the number of integers excluded by the large prime squares is at most
 \[
@@ -95,14 +96,16 @@ For $j\ge40$, one has $j+2^{32}\le2^{j-1}-1$. Therefore $j+\omega(u)\le2^j-1=a$.
 \section*{AI disclosure}
 AI tools assisted with exploration, proof development, Lean
 formalization and checks, and produced the initial draft of this
-manuscript. This is a draft: the author is still carrying out a full
+manuscript. This is a draft: the author has not yet completed an
 independent verification of the proof.
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{9}
 \bibitem{Zelinsky} J. Zelinsky,
 \emph{Tau numbers: a partial proof of a conjecture and other results},
 Journal of Integer Sequences \textbf{5} (2002), Article 02.2.8.
 \url{https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf}.
+\bibitem{Nair} M. Nair, \emph{Power free values of polynomials}, Mathematika \textbf{23} (1976), 159--183. \url{https://doi.org/10.1112/S0025579300008779}.
+\bibitem{FGT} M. Filaseta, S. Graham and O. Trifonov, \emph{Starting with gaps between $k$-free numbers}, Int. J. Number Theory \textbf{11} (2015), 1411--1435, Theorem 2.1 of the authors' preprint. \url{https://doi.org/10.1142/S1793042115400199}.
 \end{thebibliography}
 \end{document}
 

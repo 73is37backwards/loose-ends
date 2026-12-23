@@ -377,6 +377,7 @@ import problems.erdos_prime_occupation.lean.Main
 #print axioms Zelinsky.conjecture56
 
 #print axioms ZelinskyTau.conjecture30_literal
+#print axioms ZelinskyTau.conjecture30_explicit
 
 #print axioms SullivanMax.divisor_approximation
 #print axioms SullivanMax.sharp_extrema
