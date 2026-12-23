@@ -8,7 +8,7 @@ These are conditional upper bounds, not assertions that fractions always occur. 
 
 ### Modular slice lemma
 
-Let $z$ be a function on the $h$-sets of an $n$-set, valued in $\mathbb Q/\mathbb Z$, with all $b$-set upper sums zero and all proper lower incidence sums zero. Assume $n\ge b+h$. For $0\le t\le h$, let
+Let $z$ be a function on the $h$-sets of an $n$-set, valued in $\mathbb Q/\mathbb Z$, with all $b$-set upper sums zero and all proper lower incidence sums zero. Assume $0\le h\le b$ and $n\ge b+h$. For $0\le t\le h$, let
 $$
  g_t=\gcd\left(\binom{b-t}{h-t},\ \binom{n-u-t}{h-u}\ (t\le u<h)\right).
 $$
