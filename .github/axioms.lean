@@ -110,6 +110,8 @@ import problems.pasteczka_mixed_hardy.lean.main
 import problems.lassak_oriented_square.lean.main
 import problems.maximal_kernel_instability.lean.main
 
+import problems.stable_maximal_variation.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.densityClaim
@@ -805,3 +807,14 @@ import problems.maximal_kernel_instability.lean.main
 #print axioms KernelInstability.TwoWall.bad_kernel_dense
 #print axioms KernelInstability.carneiro_weigt_refutation
 #print axioms KernelInstability.generic_noncontraction
+
+#print axioms StableMaximal.stable_maximal_variation
+#print axioms StableMaximal.stable_positive_convolution_variation
+#print axioms StableMaximal.profile_curvature_identity
+#print axioms StableMaximal.compensated_multiplier
+#print axioms StableMaximal.fullSup_variation
+#print axioms StableMaximal.envelope_variation
+#print axioms StableMaximal.bv_ray_approx
+#print axioms StableMaximal.raySpan_flow
+#print axioms StableMaximal.avg_path_bound
+#print axioms StableMaximal.abs_variation_le

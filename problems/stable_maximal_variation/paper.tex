@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\title{Variation contraction for maximal symmetric stable semigroups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P_t$ be convolution on the line with the symmetric stable probability density of Fourier symbol $\exp(-t|\xi|^\alpha)$. For every $1<\alpha<2$, taking the supremum of $P_t|f|$ over all $t>0$ does not increase total variation. This fills the interval between the classical Poisson and heat maximal operators in the question of Carneiro, Finder and Sousa. The mechanism is a compensated integral over \emph{future} times: at a maximizing time it forces nonnegative spatial curvature.
+\end{abstract}
+
+For a real function $f$ on $\R$, write $\Var f$ for the supremum of $\sum_i|f(x_{i+1})-f(x_i)|$ over finite increasing sequences. Use angular Fourier frequency, $\widehat p(\xi)=\int e^{-ix\xi}p(x)\dd x$. For $t>0$ let $p_t$ be the symmetric stable probability density with $\widehat p_t(\xi)=e^{-t|\xi|^\alpha}$. For existence and smoothness see Nolan \cite[Definition 1.6, (1.2), and Theorem 1.9]{Nolan}: take skewness and location zero and scale $t^{1/\alpha}$. Define $P_t f=p_t*f$ and $P^\ast f=\sup_{t>0} P_t|f|$.
+
+\begin{theorem}\label{main}
+If $1<\alpha<2$ and $\Var f<\infty$, then $\Var(P^\ast f)\leq\Var f$. The input may have unequal limits at the two ends of the line and need not be integrable.
+\end{theorem}
+The endpoint exponents $1$ and $2$ are the classical Poisson and heat cases \cite{CS}. Together they give the inequality for all $1\leq\alpha\leq2$. Carneiro, Finder and Sousa explicitly identify this stable interpolation in \cite[Section 1.2, p.~741]{CFS}; their proved family has different multipliers. The fractional Poisson kernels of \cite{GR} likewise refer to a different interpolation. The result here concerns the one-dimensional total variation inequality (1.2) of \cite{CFS}; no claim about higher-dimensional gradient estimates or the Hardy--Littlewood box is made.
+
+\section{Spatial curvature from future times}
+Put $\beta=2/\alpha\in(1,2)$, $R(q)=e^{-q}-1+q$, and
+\[
+ c_\beta=\int_0^\infty R(q)q^{-1-\beta}\dd q .
+\]
+This constant is positive: $R(q)>0$ for $q>0$; the remainder is $O(q^2)$ at zero and $O(q)$ at infinity. Scaling gives
+\begin{equation}\label{symbol}
+ \int_0^\infty R(s\lambda)s^{-1-\beta}\dd s=c_\beta\lambda^\beta
+ \qquad(\lambda>0).
+\end{equation}
+
+\begin{lemma}\label{curv}
+Let $f$ be a constant plus a finite real linear combination of indicators of half-lines extending to $+\infty$, with either endpoint convention. Then $u(x,t)=P_t f(x)$ satisfies, for $t>0$,
+\begin{equation}\label{future}
+ -c_\beta u_{xx}(x,t)=\int_0^\infty
+ [u(x,t+s)-u(x,t)-s u_t(x,t)]s^{-1-\beta}\dd s.
+\end{equation}
+The integral converges absolutely.
+\end{lemma}
+\begin{proof}
+It suffices by linearity to prove the assertion for one half-line, translated so that its endpoint is zero. Its average is the cumulative distribution function of $p_t$,
+\[
+ D_t(z)=\int_{-\infty}^z p_t(y)\dd y
+       =\tfrac12+\tfrac1\pi\int_0^\infty e^{-t k^\alpha}\frac{\sin(kz)}k\dd k.
+\]
+Indeed, Fourier inversion of the integrable symbol gives the cosine-transform density; integration from $0$ to $z$ and symmetry give the formula. Its integral is absolutely convergent at both ends since $|\sin(kz)|\leq\min(1,k|z|)$.
+
+In the compensated future difference for $D_t$, the integrand acquires the factor $R(s k^\alpha)$. By \eqref{symbol} and Tonelli, its absolute double integral, apart from $1/\pi$, is at most
+\[
+ \int_0^\infty \frac{e^{-t k^\alpha}}k\,c_\beta(k^\alpha)^\beta\dd k
+ =c_\beta\int_0^\infty k e^{-t k^\alpha}\dd k<\infty.
+\]
+Interchanging the integrals therefore multiplies the original sine integrand by $c_\beta k^2$, which is precisely $-c_\beta \partial_{zz}D_t$. Differentiation for the two spatial derivatives and for the first time derivative is justified by the respective absolute frequency bounds $e^{-t k^\alpha}$, $k e^{-t k^\alpha}$ and $k^{\alpha-1}e^{-t k^\alpha}$. For a neighbourhood of a positive time use a smaller fixed $t$ in these bounds.
+\end{proof}
+In particular, at any interior maximizing time $t$ (also for a time interval $[\varepsilon,\infty)$), the compensating term vanishes and all future differences are nonpositive. Equation \eqref{future} then yields $u_{xx}(x,t)\geq0$. The ordinary spatial second derivative, the minus sign, and the forward direction in time are essential.
+
+\section{Variation of the envelope}
+Fix a finite-step input as in Lemma~\ref{curv}, and fix $\varepsilon>0$. Write $v(x)=u(x,\varepsilon)$ and $g(x)=\sup_{t\geq\varepsilon}u(x,t)$. Both are bounded and Lipschitz: the bound on $\partial_zD_t$ is uniform for $t\geq\varepsilon$. For every fixed $z$, $D_t(z)\to1/2$ as $t\to\infty$ by dominated convergence in the sine integral (for $t\geq1$ use $|z|e^{-k^\alpha}$). Consequently $u(x,t)$ tends to one constant $m$, independent of $x$.
+
+We show that $g$ is convex on every component of $\{g>v\}$. Suppose $\phi$ touches $g$ from above at a point $x$ there, with $\phi$ twice differentiable. At $x$ a maximizing sequence either has an unbounded subsequence or has a finite accumulation time. In the first case $g(x)=m\leq g$ everywhere, so $\phi''(x)\geq0$. In the second case the accumulation time $t$ is a maximum by continuity in time, and $t>\varepsilon$ by detachment. Now $\phi$ touches $u(\cdot,t)$ from above, giving $\phi''(x)\geq u_{xx}(x,t)\geq0$. Were $g$ above a chord, adding a sufficiently small strictly concave quadratic vanishing at the two endpoints to that chord would leave a positive interior maximum of the difference. Translating this quadratic vertically to make contact contradicts the preceding test.
+
+Here is a finite-partition comparison. On any closed interval $I$, $g$ cannot exceed the largest of its two boundary values and $\sup_Iv$: above that level it detaches, and convexity forbids a component with lower endpoint values. The same holds on a half-line using just its finite endpoint, since a bounded-above convex function on an infinite-ended interval cannot increase toward its infinite end.
+
+Remove intermediate points along monotone stretches of a partition of $g$; this leaves its cost unchanged and makes the remaining values alternate between peaks and valleys. For each interior peak, the interval between its neighbouring valleys contains values of $v$ within any $\rho>0$ of the peak, or larger, by the preceding maximum comparison. For an endpoint peak use the half-line beyond its single neighbouring valley. Replace each peak by such a sample of $v$, and keep the valleys at their old locations, where $v\leq g$. The replacement points stay ordered. Each edge of the partition thus costs at most its new absolute increment plus $\rho$. Letting $\rho\downarrow0$ proves $\Var g\leq\Var v$. Positive averaging at each partition gives $\Var v\leq\Var f$. Letting $\varepsilon\downarrow0$ and passing to the limit along each finite partition proves
+\[
+ \Var\!\left(\sup_{t>0}P_t f\right)\leq\Var f
+ \qquad\text{for all such finite-step inputs.}
+\]
+
+\section{General bounded variation}
+Here is a variation-preserving uniform approximation that includes arbitrary pointwise jump conventions. Let $V=\Var f$. Let $A(x)$ be the signed variation from $0$ to $x$: $\Var_{[0,x]}f$ for $x\geq0$, and $-\Var_{[x,0]}f$ otherwise. Then $|A|\leq V$ and
+\[
+ |f(y)-f(x)|\leq A(y)-A(x)\qquad(x\leq y).
+\]
+For $\delta>0$ group points by the integer $\lfloor(A(x)+V)/\delta\rfloor$. This bounded integer is nondecreasing. Choose one representative in each attained group and define $f_\delta$ at $x$ by sampling $f$ at the representative of its group. The sampling map is nondecreasing, so $\Var f_\delta\leq V$; and $\|f_\delta-f\|_\infty\leq\delta$. Telescoping the finitely many group values expresses $f_\delta$ as a constant plus a linear combination of indicators of upper sets. Each nontrivial upper set of the line is a half-line, open or closed at its endpoint. The finite-step argument applies.
+
+Since each $p_t$ is a probability density, convolution and then the full supremum perturb by at most $\delta$ in the uniform norm. Every partition of $\sup_t P_t f$ thus has variation at most $V$ by the limit from $f_\delta$. Finally apply this signed-envelope conclusion to $|f|$ and use $\Var |f|\leq\Var f$. This proves Theorem~\ref{main}.
+
+\section*{AI disclosure}
+AI tools developed the proof and manuscript, formalized the result in Lean, and performed independent checks. No human authorship or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CS} E. Carneiro and B. F. Svaiter, On the variation of maximal operators of convolution type, J. Funct. Anal. \textbf{265} (2013), 837--865. \href{https://doi.org/10.1016/j.jfa.2013.05.012}{doi:10.1016/j.jfa.2013.05.012}.
+\bibitem{CFS} E. Carneiro, R. Finder, M. Sousa, On the variation of maximal operators of convolution type II, Rev. Mat. Iberoam. \textbf{34} (2018), 739--766. \href{https://arxiv.org/abs/1512.02715v1}{arXiv:1512.02715v1 (2015)}; \href{https://doi.org/10.4171/RMI/1002}{doi:10.4171/RMI/1002}.
+\bibitem{GR} C. Gonz\'alez-Riquelme, On the continuity of maximal operators of convolution type at the derivative level. \href{https://arxiv.org/abs/2105.15020}{arXiv:2105.15020}; \href{https://doi.org/10.1007/s11856-022-2375-6}{doi:10.1007/s11856-022-2375-6}.
+\bibitem{Nolan} J. P. Nolan, Basic properties of univariate stable distributions, Chapter~1, author's online edition, Definition 1.6 and Theorem 1.9. \href{https://edspace.american.edu/jpnolan/wp-content/uploads/sites/1720/2020/09/Chap1.pdf}{Author's chapter}.
+\end{thebibliography}
+\end{document}
