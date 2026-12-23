@@ -1,8 +1,8 @@
 # Kiss's questions on local reflexivity of bisymmetric operations
 
-**Source.** G. Kiss, *On noncontinuous bisymmetric strictly monotone operations*, [arXiv:2601.16247v3](https://arxiv.org/abs/2601.16247v3) (2026), Questions 6.4, 6.5 and 6.6.
+**Source:** G. Kiss, *On noncontinuous bisymmetric strictly monotone operations*, [arXiv:2601.16247v3](https://arxiv.org/abs/2601.16247v3) (2026), Questions 6.4, 6.5 and 6.6.
 
-**Status.** Solved. Questions 6.4 and 6.5 have a positive answer if and only if the interval is compact. In Question 6.6, one interior reflexive point does not force continuity at that point or on any open set.
+**Status:** Solved. Questions 6.4 and 6.5 have a positive answer if and only if the interval is compact. In Question 6.6, one interior reflexive point does not force continuity at that point or on any open set.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

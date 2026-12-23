@@ -1,8 +1,8 @@
 # Total variation and the truncated Hilbert transform
 
-**Source.** R. Alaifari, L. B. Pierce, S. Steinerberger, *Lower bounds for the truncated Hilbert transform*, Rev. Mat. Iberoam. 32 (2016), 23–56 ([arXiv:1311.6845](https://arxiv.org/abs/1311.6845)), inequality (2.1).
+**Source:** R. Alaifari, L. B. Pierce, S. Steinerberger, *Lower bounds for the truncated Hilbert transform*, Rev. Mat. Iberoam. 32 (2016), 23–56 ([arXiv:1311.6845](https://arxiv.org/abs/1311.6845)), inequality (2.1).
 
-**Status.** The conjecture is false. The optimal power of the ratio is determined.
+**Status:** The conjecture is false. The optimal power of the ratio is determined.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

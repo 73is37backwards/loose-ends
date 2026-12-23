@@ -1,8 +1,8 @@
 # Páles' problem on the stability of monotone maps
 
-**Source.** Zs. Páles, *Remark (Open problem on the stability of monotonicity)*, in: Report of Meeting, The Nineteenth Katowice–Debrecen Winter Seminar, [Ann. Math. Sil. 33 (2019)](https://doi.org/10.2478/amsil-2019-0002), pp. 319–321.
+**Source:** Zs. Páles, *Remark (Open problem on the stability of monotonicity)*, in: Report of Meeting, The Nineteenth Katowice–Debrecen Winter Seminar, [Ann. Math. Sil. 33 (2019)](https://doi.org/10.2478/amsil-2019-0002), pp. 319–321.
 
-**Status.** Solved. The answer is negative in every dimension $n\ge2$.
+**Status:** Solved. The answer is negative in every dimension $n\ge2$.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

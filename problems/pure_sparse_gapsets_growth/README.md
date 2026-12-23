@@ -1,14 +1,26 @@
 # Growth of pure sparse gapsets
 
+**Source:** [Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3](https://doi.org/10.1007/s00233-022-10254-w).
+
+**Status:** Proved, including both tabulated ratio limits; Lean deduction from their stabilization theorem.
+
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
-**Problem.** Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3, asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+## Statement and result
 
-**Result.** For every nonnegative integer $w$,
+The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+
+For every nonnegative integer $w$,
 
 $$\left|g_w-\frac{(1+\sqrt2)^w}{\sqrt2}\right|\le 22538(50/21)^w.$$
 
 Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$. These are the two ratios tabulated in the original article. The exact dominant subclass has size $2P_w-F_w$, where $P_w$ and $F_w$ denote Pell and Fibonacci numbers. Questions 6.1 and 6.2 are not resolved.
+
+## Prior work
+
+The proof uses the authors’ stabilization theorem (Theorem 5.1) as an explicit published input.
+
+## Verification and files
 
 - [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
 - [Lean development](lean/Main.lean) · [Verification](verification.md)

@@ -1,8 +1,8 @@
 # The sharp constant in Hardy's inequality on a finite interval
 
-**Source.** I. Gadjev, *Bounds and almost extremisers for the finite-interval Hardy inequality for all p > 1*, [arXiv:2612.10593v3](https://arxiv.org/abs/2612.10593v3) (14 December 2026), Remark 4.3. The value of the limit was conjectured by J. J. Bolmarcich, *J. Math. Anal. Appl.* 56 (1976), 84–101 ([doi](https://doi.org/10.1016/0022-247X(76)90009-3)), p. 87, for a class of kernels that contains Hardy's.
+**Source:** I. Gadjev, *Bounds and almost extremisers for the finite-interval Hardy inequality for all p > 1*, [arXiv:2612.10593v3](https://arxiv.org/abs/2612.10593v3) (14 December 2026), Remark 4.3. The value of the limit was conjectured by J. J. Bolmarcich, *J. Math. Anal. Appl.* 56 (1976), 84–101 ([doi](https://doi.org/10.1016/0022-247X(76)90009-3)), p. 87, for a class of kernels that contains Hardy's.
 
-**Status.** Solved for Hardy's kernel, with power weights: the limit exists and has the conjectured value. It follows from an exact formula for the sharp constant. For other kernels see [homogeneous_finite_sections](../homogeneous_finite_sections).
+**Status:** Solved for Hardy's kernel, with power weights: the limit exists and has the conjectured value. It follows from an exact formula for the sharp constant. For other kernels see [homogeneous_finite_sections](../homogeneous_finite_sections).
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

@@ -1,8 +1,8 @@
 # Páles' problem on the stability of power means
 
-**Source.** Zs. Páles, *Problem 2 (Stability of power means)*, in: Report of Meeting, The Eighth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 22 (2008)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14054), p. 95.
+**Source:** Zs. Páles, *Problem 2 (Stability of power means)*, in: Report of Meeting, The Eighth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 22 (2008)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14054), p. 95.
 
-**Status.** Solved. The answer is affirmative, with the constant asked for.
+**Status:** Solved. The answer is affirmative, with the constant asked for.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
