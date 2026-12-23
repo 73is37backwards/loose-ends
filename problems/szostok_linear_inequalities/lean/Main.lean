@@ -152,8 +152,8 @@ theorem sum_wild_nonneg {L : ℝ} (hL : 0 ≤ L) {d : ℕ} {a : ℕ → ℝ} (h0
 /-! ### The inequality -/
 
 /-- The inequality (1) of the source at the points `x`, `y`. -/
-def Holds {n : ℕ} (a : Fin n → ℝ) (α : Fin n → ℚ) (f : ℝ → ℝ) (x y : ℝ) : Prop :=
-  0 ≤ ∑ i, a i * f ((α i : ℝ) * x + (1 - (α i : ℝ)) * y)
+def Holds {n : ℕ} (a α : Fin n → ℝ) (f : ℝ → ℝ) (x y : ℝ) : Prop :=
+  0 ≤ ∑ i, a i * f (α i * x + (1 - α i) * y)
 
 /-- Coefficients of `(w ^ 2 - 1) ^ K * (w + 1)`. -/
 def coeff (K j : ℕ) : ℝ := (-1) ^ (K - j / 2) * (K.choose (j / 2) : ℝ)
@@ -183,7 +183,7 @@ lemma sum_coeff (K : ℕ) (f : ℝ → ℝ) (x h : ℝ) :
     show x + (2 * (i : ℝ) + 1) * h = x + h + i * (2 * h) by ring]
 
 lemma holds_iff (K : ℕ) (f : ℝ → ℝ) (x y : ℝ) :
-    Holds (fun j : Fin (2 * K + 2) ↦ coeff K j) (fun j ↦ weight K j) f x y ↔
+    Holds (fun j : Fin (2 * K + 2) ↦ coeff K j) (fun j ↦ (weight K j : ℝ)) f x y ↔
       0 ≤ (Δ_[2 * ((y - x) / (2 * K + 1))])^[K] f x
         + (Δ_[2 * ((y - x) / (2 * K + 1))])^[K] f (x + (y - x) / (2 * K + 1)) := by
   rw [← sum_coeff, Holds, ← Fin.sum_univ_eq_sum_range
@@ -400,7 +400,7 @@ lemma exists_wild_diff_neg {K : ℕ} (hK : 1 ≤ K) {L : ℝ} (hL : 8 ≤ L)
 /-- For even `K ≥ 2` there is a function that satisfies the inequality of order `K` for all
 `x`, `y`, although one of its differences of order `K` is negative. -/
 theorem exists_wild_solution {K : ℕ} (hK : Even K) (hK0 : K ≠ 0) : ∃ f : ℝ → ℝ,
-    (∀ x y, Holds (fun j : Fin (2 * K + 2) ↦ coeff K j) (fun j ↦ weight K j) f x y) ∧
+    (∀ x y, Holds (fun j : Fin (2 * K + 2) ↦ coeff K j) (fun j ↦ (weight K j : ℝ)) f x y) ∧
     ∃ x h, 0 < h ∧ (Δ_[h])^[K] f x < 0 := by
   obtain ⟨p, hp⟩ := exists_projection
   have hS : 0 ≤ ∑ j ∈ range (2 * K + 2), |coeff K j| := sum_nonneg fun _ _ ↦ abs_nonneg _
@@ -432,7 +432,7 @@ def KConvex (k : ℕ) (f : ℝ → ℝ) : Prop := ∀ x h, 0 ≤ h → 0 ≤ (Δ
 `k`-convex functions. -/
 theorem continuous_solutions {k : ℕ} (hk : Odd k) {f : ℝ → ℝ} (hf : Continuous f) :
     (∀ x y, Holds (fun j : Fin (2 * (k + 1) + 2) ↦ coeff (k + 1) j)
-      (fun j ↦ weight (k + 1) j) f x y) ↔ KConvex k f := by
+      (fun j ↦ (weight (k + 1) j : ℝ)) f x y) ↔ KConvex k f := by
   constructor
   · intro H x h _
     refine fwdDiff_nonneg_of_continuous hf (fun n z ↦ ?_) x
@@ -468,13 +468,14 @@ theorem continuous_solutions {k : ℕ} (hk : Odd k) {f : ℝ → ℝ} (hf : Cont
 /-- **Szostok's conjecture is false for every odd `k`.** -/
 theorem szostok_conjecture_false {k : ℕ} (hk : Odd k) :
     ∃ (n : ℕ) (a : Fin n → ℝ) (α : Fin n → ℚ), (∀ i, 0 ≤ α i ∧ α i ≤ 1) ∧
-      (∀ f : ℝ → ℝ, Continuous f → ((∀ x y, Holds a α f x y) ↔ KConvex k f)) ∧
-      ∃ f : ℝ → ℝ, (∀ x y, Holds a α f x y) ∧ ∃ x h, 0 < h ∧ (Δ_[h])^[k + 1] f x < 0 :=
+      (∀ f : ℝ → ℝ, Continuous f →
+        ((∀ x y, Holds a (fun i ↦ (α i : ℝ)) f x y) ↔ KConvex k f)) ∧
+      ∃ f : ℝ → ℝ, (∀ x y, Holds a (fun i ↦ (α i : ℝ)) f x y) ∧ ∃ x h, 0 < h ∧ (Δ_[h])^[k + 1] f x < 0 :=
   ⟨_, _, _, weight_mem (k + 1), fun _ hf ↦ continuous_solutions hk hf,
     exists_wild_solution hk.add_one (Nat.succ_ne_zero k)⟩
 
-/-- For even `k` the hypothesis of the conjecture is never satisfied. -/
-theorem no_inequality_of_even {k : ℕ} (hk : Even k) {n : ℕ} (a : Fin n → ℝ) (α : Fin n → ℚ) :
+/-- For even `k` the hypothesis of the conjecture is never satisfied, even with real weights. -/
+theorem no_inequality_of_even {k : ℕ} (hk : Even k) {n : ℕ} (a α : Fin n → ℝ) :
     ¬ ∀ f : ℝ → ℝ, Continuous f → ((∀ x y, Holds a α f x y) ↔ KConvex k f) := by
   intro H
   have hodd : Odd (k + 1) := hk.add_one
@@ -502,7 +503,7 @@ theorem no_inequality_of_even {k : ℕ} (hk : Even k) {n : ℕ} (a : Fin n → �
     have h3 := hholds (-x) (-y)
     rw [Holds] at h3 ⊢
     refine h3.trans_eq (sum_congr rfl fun i _ ↦ ?_)
-    rw [show (α i : ℝ) * -x + (1 - α i) * -y = -(α i * x + (1 - α i) * y) by ring, hodd.neg_pow]
+    rw [show α i * -x + (1 - α i) * -y = -(α i * x + (1 - α i) * y) by ring, hodd.neg_pow]
   have h4 := hneg 0 1 zero_le_one
   have h5 : (fun x : ℝ ↦ -x ^ (k + 1)) = (-1 : ℝ) • fun x : ℝ ↦ x ^ (k + 1) := by
     funext x; simp
@@ -574,17 +575,17 @@ lemma kConvex_one_iff {f : ℝ → ℝ} (hf : Continuous f) : KConvex 1 f ↔ Co
     linarith
 
 /-- The inequality of the case `k = 1`. -/
-def FivePoint (f : ℝ → ℝ) : Prop := ∀ x y,
+def SixPoint (f : ℝ → ℝ) : Prop := ∀ x y,
   2 * f ((3 * x + 2 * y) / 5) + 2 * f ((2 * x + 3 * y) / 5) ≤
     f x + f ((4 * x + y) / 5) + f ((x + 4 * y) / 5) + f y
 
-/-- A continuous function satisfies the inequality `FivePoint` if and only if it is convex, but
+/-- A continuous function satisfies the inequality `SixPoint` if and only if it is convex, but
 there is a function that satisfies it and is not Jensen convex. -/
-theorem five_point_inequality :
-    (∀ f : ℝ → ℝ, Continuous f → (FivePoint f ↔ ConvexOn ℝ Set.univ f)) ∧
-      ∃ f : ℝ → ℝ, FivePoint f ∧ ¬ ∀ x y, f ((x + y) / 2) ≤ (f x + f y) / 2 := by
-  have key : ∀ f : ℝ → ℝ, FivePoint f ↔ ∀ x y, Holds (fun j : Fin (2 * (1 + 1) + 2) ↦
-      coeff (1 + 1) j) (fun j ↦ weight (1 + 1) j) f x y := by
+theorem six_point_inequality :
+    (∀ f : ℝ → ℝ, Continuous f → (SixPoint f ↔ ConvexOn ℝ Set.univ f)) ∧
+      ∃ f : ℝ → ℝ, SixPoint f ∧ ¬ ∀ x y, f ((x + y) / 2) ≤ (f x + f y) / 2 := by
+  have key : ∀ f : ℝ → ℝ, SixPoint f ↔ ∀ x y, Holds (fun j : Fin (2 * (1 + 1) + 2) ↦
+      coeff (1 + 1) j) (fun j ↦ (weight (1 + 1) j : ℝ)) f x y := by
     intro f
     refine forall₂_congr fun x y ↦ ?_
     have h : ∑ j : Fin (2 * (1 + 1) + 2), coeff (1 + 1) j *

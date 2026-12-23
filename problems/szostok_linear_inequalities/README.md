@@ -16,11 +16,11 @@ with rational $\alpha_i\in[0,1]$. Szostok conjectured: if a continuous $f:\mathb
 - **The case $k=1$.** The inequality is $2f(\frac{3x+2y}5)+2f(\frac{2x+3y}5)\le f(x)+f(\frac{4x+y}5)+f(\frac{x+4y}5)+f(y)$. Its continuous solutions are the convex functions, but it has a solution that is not Jensen convex.
 - **Even $k$: vacuous.** No inequality of this form has exactly the $k$-convex functions as its continuous solutions.
 
-The irregular solutions are unbounded on every interval and are not explicit on $\mathbb R$: they use a $\mathbb Q$-linear projection $\mathbb R\to\mathbb Q$. It remains open which inequalities have only regular solutions, and which weaker regularity condition is enough.
+The irregular solutions are unbounded on every interval and are not explicit on $\mathbb R$: they use a $\mathbb Q$-linear projection $\mathbb R\to\mathbb Q$. We do not determine which inequalities have only regular solutions, or which weaker regularity condition is enough.
 
 ## Prior work
 
-- Bessenyei and Páles ([Proc. Roy. Soc. Edinburgh Sect. A 140 (2010)](https://doi.org/10.1017/S0308210509001188)) treated the continuous solutions of such inequalities.
+- Bessenyei and Páles ([Proc. Roy. Soc. Edinburgh Sect. A 140 (2010)](https://doi.org/10.1017/S0308210509001188)) treated the continuous solutions of such inequalities, under conditions on their moments.
 - For irrational weights the conclusion was known to fail, since $t$-Wright convexity does not imply Jensen convexity in general. The source excludes this case. We found no earlier answer for rational weights.
 
 ## Verification and files

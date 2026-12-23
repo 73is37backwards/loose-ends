@@ -573,4 +573,4 @@ import problems.szostok_linear_inequalities.lean.Main
 
 #print axioms SzostokInequality.szostok_conjecture_false
 #print axioms SzostokInequality.no_inequality_of_even
-#print axioms SzostokInequality.five_point_inequality
+#print axioms SzostokInequality.six_point_inequality
