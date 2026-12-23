@@ -84,6 +84,7 @@ import problems.tenenbaum_dyadic_occupancy_continuity.lean.BinCrosswalk
 import problems.tenenbaum_dyadic_occupancy_continuity.lean.UyarRatio
 import problems.tenenbaum_occupancy_full_support.lean.Main
 import problems.erdos_divisor_gap_ratio_continuity.lean.Main
+import problems.erdos_divisor_gap_ratio_continuity.lean.TailMain
 import problems.tenenbaum_occupancy_linear_lower.lean.Main
 import problems.tenenbaum_occupancy_linear_upper.lean.Main
 import problems.steinerberger_support_radius.lean.Main
@@ -607,3 +608,7 @@ import problems.erdos_prime_occupation.lean.Main
 #print axioms PrimeOccupation.modelHalfNormal
 #print axioms PrimeOccupation.halfNormalOccupation_of_model
 #print axioms PrimeOccupation.erdos_prime_occupation_half_normal
+
+#print axioms GapRatio.ratioDeficit_le_scaled_occupancy
+#print axioms GapRatio.ratioDeficitLaw_linear_order
+#print axioms GapRatio.powered_ratio_upperTail_linear

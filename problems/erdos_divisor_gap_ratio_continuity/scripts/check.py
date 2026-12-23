@@ -54,3 +54,26 @@ def check():
 if __name__=='__main__':
     print("exact identity, monotonicity, strict insertion",check())
     print("negative control passed")
+
+# Diagnostic for the additional two-sided comparison (floating-point only).
+def check_tail_comparison():
+    from math import exp, log2, log
+    count = 0
+    for n in range(1,151):
+        ds = [d for d in range(1,n+1) if n%d==0]
+        f = (1+sum(min(1,log2(b/a)) for a,b in zip(ds,ds[1:])))/len(ds)
+        for r in (0.1,0.5,1,1.3,2,4.7,7):
+            s = r*log(2)
+            v = numerical_deficit(n,r)
+            assert s*exp(-s)*f <= v+1e-12
+            assert v <= max(1,s)*f+1e-12
+            count += 1
+    # Mutant: a uniform upper constant of one fails when the exponent is large.
+    n,r = 6,7
+    ds = [1,2,3,6]
+    f = (1+sum(min(1,log2(b/a)) for a,b in zip(ds,ds[1:])))/len(ds)
+    assert numerical_deficit(n,r)>f
+    return count
+
+if __name__=='__main__':
+    print("upper-tail comparison diagnostics",check_tail_comparison())

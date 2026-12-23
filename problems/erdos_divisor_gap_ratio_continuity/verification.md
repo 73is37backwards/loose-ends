@@ -39,3 +39,11 @@ The exact TeX was compiled twice with Tectonic, all five pages visually inspecte
 - Formal and computational evidence: PASS locally; external results precisely identified, no proof holes or custom axioms.
 - Manuscript and repository: PASS.
 - Release: pending exact-head CI and merge verification.
+
+## Quantitative upper-end tail extension
+
+Section 6 is a corollary of the companion matching linear bounds for dyadic divisor occupancy, not a separately claimed historical conjecture or priority result. For each fixed positive power, the finite deficit is bounded above and below by positive multiples of phase-mean occupancy. The exact comparison persists in the shared geometric-prime model and yields matching linear upper-end arithmetic tails. The lower comparison was already proved in EnvelopeLower; the upper is an elementary finite-gap inequality.
+
+The literal threshold and real-cutoff natural density appear in `GapRatio.powered_ratio_upperTail_linear` (TailMain), with the original stopped approximation, left-closed dyadic lower-tail bound and the published quantitative reciprocal Mertens estimate (MertensRecipQuant), as in the companion matching-tail paper. The four added modules EnvelopeUpper, TailTransfer, TailArithmetic and TailMain implement the comparison, distribution sandwich and reflected arithmetic endpoint. The original paper's other scopes and priority caveats are unchanged.
+
+The analytical argument and literal Lean statement were reconstructed independently; the added finite comparisons were tested on 1,050 divisor lists and positive real-power choices, with a false strengthened upper bound rejected. The complete revised six-page PDF was built twice and visually inspected. All four added qualified modules and their repository dependencies were recompiled under Lean 4.36 with warnings treated as errors. The three audited new declarations use only the standard axioms. Release remains subject to exact-head CI and merge verification.
