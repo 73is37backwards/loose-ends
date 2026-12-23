@@ -1,7 +1,8 @@
 # Maximal GD extensions of progressions
 
 **Source:** [Demirov–Trifonov, Problem 7](https://arxiv.org/abs/2607.09937v1).  
-**Status:** Partial; the arithmetic and geometric families are solved.
+**Status:** Partial; the arithmetic and geometric families are solved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

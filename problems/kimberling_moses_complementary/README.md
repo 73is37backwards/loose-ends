@@ -1,7 +1,8 @@
 # Complementary equations with two advanced subscripts
 
 **Source:** [Kimberling–Moses, 2021, Section 3, Conjecture 6](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=8).  
-**Status:** Initial terms and first recurrence proved; two printed period parameters refuted and corrected.
+**Status:** Initial terms and first recurrence proved; two printed period parameters refuted and corrected.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

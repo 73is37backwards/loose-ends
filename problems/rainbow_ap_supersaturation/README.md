@@ -1,7 +1,8 @@
 # Rainbow arithmetic progressions in balanced colourings
 
 **Source:** [Jungić–Licht–Mahdian–Nešetřil–Radoičić (2003), Conjecture 5.6](https://doi.org/10.1017/S096354830300587X); repeated in [Jungić–Nešetřil–Radoičić (2005), Conjecture 4](https://math.colgate.edu/~integers/a9int2003/a9int2003.pdf).  
-**Status:** Proved, with the optimal order of growth.
+**Status:** Proved, with the optimal order of growth.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

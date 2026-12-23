@@ -1,7 +1,8 @@
 # Generalized Hosoya stars of arbitrary length
 
 **Source:** [Flórez–Higuita–Junes, 2014, Section 5, Open Questions 1–2 and Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL17/Florez/florez3.pdf).  
-**Status:** Questions 1–2 answered; Conjecture 13 refuted.
+**Status:** Questions 1–2 answered; Conjecture 13 refuted.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

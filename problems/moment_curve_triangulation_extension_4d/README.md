@@ -1,7 +1,8 @@
 # Optimal triangulation extension in dimensions three and four
 
 **Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).  
-**Status:** Solved in dimensions three and four; paper and computational checks, with a Lean core.
+**Status:** Solved in dimensions three and four; paper and computational checks, with a Lean core.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

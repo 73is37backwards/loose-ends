@@ -1,7 +1,8 @@
 # Oriented saturation of near-uniform prime tournament blow-ups
 
 **Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/html/2610.18600v1#S3).  
-**Status:** Boundedness criterion and exact eventual costs for unequal near-uniform weights; checked in Lean.
+**Status:** Boundedness criterion and exact eventual costs for unequal near-uniform weights; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

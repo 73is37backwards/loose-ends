@@ -1,7 +1,8 @@
 # Transitive saturation below the ordered Ramsey bound
 
 **Source:** [Damásdi–Dong–Scheucher–Zeng, Problem 24](https://doi.org/10.1016/j.ejc.2025.104236).  
-**Status:** Refuted; checked in Lean.
+**Status:** Refuted; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

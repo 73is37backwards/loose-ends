@@ -1,7 +1,8 @@
 # Nathanson: higher-order r-minimal asymptotic bases
 
 **Source:** [Nathanson, Problem 20 (2008), p. 10](https://arxiv.org/abs/0807.2073v1).  
-**Status:** Proved for every integer h ≥ 3 and r ≥ 2; existence and density checked in Lean.
+**Status:** Proved for every integer h ≥ 3 and r ≥ 2; existence and density checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

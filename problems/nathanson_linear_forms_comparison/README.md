@@ -1,7 +1,8 @@
 # Comparing linear forms on finite sets
 
 **Source:** [Nathanson (2006), Problem 8](https://arxiv.org/abs/math/0604340), precisely formulated as [Nathanson (2008), Problem 9](https://arxiv.org/abs/0807.2073).  
-**Status:** Proved.
+**Status:** Proved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

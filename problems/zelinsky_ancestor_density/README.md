@@ -4,6 +4,8 @@
 
 **Status:** Proved. Lean verifies the new argument from two explicitly stated classical estimates.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 If $T(X)$ counts positive integers $n\le X$ with $\tau(n)\mid n$, and $T_k(X)$ counts those with a given ancestor $k$ in Zelinsky's generation relation, then $T_k(X)/T(X)\to0$ for every fixed $k$. More strongly, the number having any odd ancestor is $O(X(\log X)^{-1/2}(\log\log X)^{-9/8})$.

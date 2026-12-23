@@ -2,7 +2,7 @@
 
 **Source:** [Chen–Chen, Problem 5.1](https://arxiv.org/html/2609.11093v2#S5.SS1).  
 **Status:** Exact value; both bounds checked in Lean. Not peer reviewed.  
-**Credit:** [Álex Lidón Murcia](../../CREDITS.md#human-credits).
+**Author:** Álex Lidón Murcia (AI-assisted)
 
 ## Statement and result
 

@@ -1,7 +1,8 @@
 # Saturation of the six central-minimum ordered diamonds
 
 **Source:** [Bošković–Keszegh, Figure 1](https://doi.org/10.37236/13742).  
-**Status:** Proved; checked in Lean.
+**Status:** Proved; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

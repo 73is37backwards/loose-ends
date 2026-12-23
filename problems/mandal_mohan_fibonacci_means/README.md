@@ -1,7 +1,8 @@
 # Integral means along Fibonacci progressions
 
 **Source:** [Mandal–Mohan, Remark 1.6](https://arxiv.org/abs/2611.32519v1).  
-**Status:** Partial; two infinite families proved.
+**Status:** Partial; two infinite families proved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 
