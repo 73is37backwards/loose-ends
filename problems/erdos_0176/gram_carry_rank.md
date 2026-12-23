@@ -104,7 +104,7 @@ Facts used:
 
 For a progression, put $u=\tilde y(n_0)$ and $v=\tilde y(d)$, both in $[-1/2,1/2)^D$. Since $y$ is a homomorphism,
 $$\tilde y(n_j)=u+jv-m_j,\qquad (m_j)_i=\lfloor u_i+jv_i+\tfrac12\rfloor\in\mathbb Z.$$
-The *carry rank* of the progression is $t=\dim_{\mathbb R}\operatorname{span}\{m_0,\dots,m_{k-1}\}\le D$. An affine progression has $t\le1$: there $u=A$ and $m_j=j(v-B)$.
+The *carry rank* of the progression is $t=\dim_{\mathbb R}\mathrm{span}\{m_0,\dots,m_{k-1}\}\le D$. An affine progression has $t\le1$: there $u=A$ and $m_j=j(v-B)$.
 
 The *signature* of a progression is the word $\big(c_0(n_j),\kappa(n_j)\big)_{j<k}$. Let $T_{\le t}$ be the number of signatures of progressions of carry rank at most $t$.
 
@@ -134,7 +134,7 @@ This holds for one fixed $p$, so the fraction $p/8$ of each colour is fixed. It 
 ## 4. High carry rank persists on positive fractions
 
 **Proposition 8.** For all large $k$ there is a progression in $G$ with the following property. For every $J\subseteq\{0,\dots,k-1\}$ and every $j_0\in J$,
-$$\dim\operatorname{span}\{m_j:j\in J\}\ \ge\ \frac{|J|}{\lceil k/(D+1)\rceil}-1,\qquad \dim\operatorname{span}\{m_j-m_{j_0}:j\in J\}\ \ge\ \frac{|J|}{\lceil k/(D+1)\rceil}-2 .$$
+$$\dim\mathrm{span}\{m_j:j\in J\}\ \ge\ \frac{|J|}{\lceil k/(D+1)\rceil}-1,\qquad \dim\mathrm{span}\{m_j-m_{j_0}:j\in J\}\ \ge\ \frac{|J|}{\lceil k/(D+1)\rceil}-2 .$$
 Hence, for fixed $\eta>0$ and $k$ large, every $J$ with $|J|\ge\eta k$ has rank at least $\eta(D+1)/2-2>t_k$, even after re-anchoring at any of its points.
 
 *Proof.*
