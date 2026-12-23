@@ -95,6 +95,7 @@ import problems.komornik_loreti_bernstein.lean.Main
 import problems.pales_monotone_stability.lean.Main
 import problems.szostok_linear_inequalities.lean.Main
 import problems.kiss_bisymmetric_reflexivity.lean.Main
+import problems.pales_jensen_differences.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -581,3 +582,5 @@ import problems.kiss_bisymmetric_reflexivity.lean.Main
 #print axioms BisymmetricReflexivity.continuous_iff_isCompact
 #print axioms BisymmetricReflexivity.reflexive_iff_isCompact
 #print axioms BisymmetricReflexivity.exists_associative_one_point_reflexive
+
+#print axioms JensenDifferences.exists_not_jensen_difference
