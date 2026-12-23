@@ -1,7 +1,7 @@
 # Erdős–Tenenbaum: limiting laws of powered consecutive-divisor ratios
 
 **Source:** [Erdős–Tenenbaum (1983), Theorem 1 and Proposition 1](https://doi.org/10.24033/bsmf.1981); [Erdős (1985), p. 63](https://old.renyi.hu/~p_erdos/1985-33.pdf).  
-**Status:** Continuous limiting law established for every real power r > 0.  
+**Status:** Continuous limiting law and matching linear upper-end tails for every real power r > 0.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -9,6 +9,8 @@
 Order the positive divisors of $n$ as $d_1<\cdots<d_{\tau(n)}$. For any fixed real $r>0$, the average $\tau(n)^{-1}\sum_{i<\tau(n)}(d_i/d_{i+1})^r$ has a continuous limiting distribution. The level counts converge at every real threshold.
 
 The proof represents the complementary statistic as the integral of a one-sided exponential envelope. Inserting a previously absent prime decreases that statistic by a fixed positive fraction. The resulting infinite geometric-prime model and an antichain estimate exclude atoms.
+
+For fixed $r>0$, the limiting proportion of integers with mean ratio at least $1-z$ is of order $z$ for $0<z<1$. This follows from the companion [matching linear bounds for dyadic occupancy](../tenenbaum_occupancy_linear_upper).
 
 ## Prior work
 

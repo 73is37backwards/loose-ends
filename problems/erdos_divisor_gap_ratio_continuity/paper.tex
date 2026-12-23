@@ -360,6 +360,59 @@ as \(\epsilon\downarrow0\) because the law has no atom at \(z\).
 The required distribution count converges to \(F_r(z)\).
 This proves Theorem~\ref{thm:main}.
 
+\section{Linear upper-end tails}
+\label{sec:upper-tail}
+The matching linear bounds \cite{LinearTail} for the dyadic occupancy distribution
+give a further consequence for the powered-ratio laws.
+Write \(L(n)=\operatorname{meas}\bigcup_{d\mid n}
+[\log_2 d,\log_2 d+1)\), and let \(f(n)=L(n)/\tau(n)\).
+For \(s=r\log 2\) and \(d\ge0\), elementary estimates give
+\[
+ (1-e^{-s})\min(1,d)\le 1-e^{-sd}
+ \le \max(1,s)\min(1,d).
+\]
+The lower inequality follows from concavity on \([0,1]\)
+and monotonicity on \([1,\infty)\), while the upper follows
+from \(1-e^{-sd}\le \min(1,sd)\).
+Since
+\[
+ L(n)=1+\sum_{i<\tau(n)}
+  \min(1,\log_2 d_{i+1}-\log_2 d_i),
+\]
+the identity \eqref{eq:identity} implies
+\[
+ (1-e^{-s}) f(n)\le G_r(n)\le \max(1,s) f(n).
+\]
+In fact the simpler lower constant \(s e^{-s}>0\)
+from Section~4 also suffices and is the constant used in
+the formal crosswalk.
+
+Pass to the same independent geometric-prime model used above.
+The finite inequalities hold for every smooth prefix and persist
+in the limit. Write \(Z\) for the limiting phase-mean occupancy,
+whose distribution is the limiting dyadic-count law \(\nu\),
+and \(Z_r\) for the deficit limit. With \(a_r=s e^{-s}\)
+and \(b_r=\max(1,s)\), for every real \(z\) we have
+\[
+ \nu(z/b_r)\le \mathbb{P}(Z_r\le z)\le \nu(z/a_r).
+\]
+The matching linear-order result for \(\nu\) therefore gives
+\[
+ \mathbb{P}(Z_r\le z)\asymp_r z,\qquad 0<z<1.
+\]
+For \(z/a_r\ge1\) the upper bound follows from total probability
+at most \(1\), so the conclusion holds throughout the stated
+range. The deficit law is continuous by the preceding proof,
+and \(Z_r=1-R_r\) in the limiting model. Consequently
+\[
+ \lim_{X\to\infty}\frac1X
+ \#\{1\le n\le X:R_r(n)\ge1-z\}\asymp_r z
+ \qquad(0<z<1).
+\]
+The constants are allowed to depend on the fixed power \(r\),
+not on \(z\).
+
+
 \begin{thebibliography}{8}
 \bibitem{E82}
 P.~Erd\H{o}s, Some of my favourite problems which recently have been
@@ -403,6 +456,9 @@ A.~Uyar, Hall--Tenenbaum theorems on dyadic divisor occupancy
 (Erd\H{o}s Problem 448) in Lean 4, technical note, 29 November 2026.
 \href{https://doi.org/10.5281/zenodo.24765141}{DOI};
 \href{https://github.com/lefttosolve2/open-math-agents/pull/66392}{left-closed upper-bound proof}.
+\bibitem{LinearTail}
+\emph{Matching linear bounds for the lower tail of dyadic divisor occupancy}, companion manuscript, 2026.
+\href{https://github.com/73is37backwards/loose-ends/blob/139a2d6bff843c3d7e774d5d204f15b93f0e3684/problems/tenenbaum_occupancy_linear_upper/paper.pdf}{Archived PDF}.
 \end{thebibliography}
 \end{document}
 
