@@ -47,6 +47,12 @@
 
 `complement.lean` checks Section 15 of the notes. `compl_mem_iff`: for even k, a family of k-subsets of a 2k-set in which the number of members containing a set R with |R| < k depends only on |R| is closed under complement; `col_compl` is the complement symmetry c(Aᶜ) = c(A) of a coloring with property k, k even (Section 1 of the notes). `fpf_involution_fixes_colors`: for even k ≥ 4, a symmetry (σ, γ) with σ a fixed-point-free involution has γ = id. A transversal of the transpositions of σ is mapped to its complement, so its color is fixed, and Proposition 12.3 (`matching_identity`, with the weights `mweight_spec_even` valid for every even k) rules out a class with no transversal and no union of transpositions. With Proposition 2 this gives `no_fpf_involution_mod4`: no fixed-point-free involutory symmetry for k ≡ 0 (mod 4). Hence `symmetry_odd_order_mod8`: for k ≡ 4 (mod 8), k ≥ 6 (k = 28, 36, 52, 60, 100, …), g^{2m} = 1 implies g^m = 1 for every symmetry g, so the symmetry group has odd order; and `involution_two_fixed_mod8`: for k ≡ 0 (mod 8) every involutory symmetry fixes exactly two points. `prime_types_k16'` and `prime_types_k18''` refine the tables: at k = 16 the involutions have 15 transpositions and 2 fixed points, and at k = 18 they are fixed-point-free and fix all 19 colors.
 
+## Independent reproduction and limits
+
+The December 2026 audit reran 43 completed Python/JavaScript checks and compiled nine C/C++ sources. The unpruned core-trade enumeration rechecked 536,764,488 configurations with zero survivors. All 2,748 archived mixed-cover CNF hashes were regenerated; each corresponding instance was solved anew with CaDiCaL 2.1.3, and its DRAT refutation was independently checked with DRAT-trim. A satisfiable mutation was rejected as a refutation. The 36 small starter-partition classes 66–101 reproduced all archived counts and multiplicities.
+
+The full historical D17 search, all large completion/cover lists, and the complete 101-class starter-partition census were not executed anew in this audit. Their archival counts and the specified smaller controls were checked; the ordinary cyclic SQS(16) rerun timed out (the historical result is independently known by Phelps). These limitations do not affect the later analytic involution exclusion. No timeout or partial check is a nonexistence certificate.
+
 ## Scripts
 
 | Script | Checks | Result |

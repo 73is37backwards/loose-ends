@@ -1,6 +1,6 @@
 # Trade distance in the order-17 branch of Erdős #835
 
-These are separation bounds, not nonexistence results. They apply without any
+These are the initial separation bounds, not nonexistence results. The [subsequent cyclic trade bound](cyclic_second_trade_volume.md) excludes the second volume at k = 16, and the [later repair and distance paper](../../repair.pdf) gives a stronger bound without assuming cyclic symmetry. They apply without any
 assumption on binary rank. We use the convention that trade volume is the number
 of blocks on **one** side, i.e. half the size of the symmetric difference.
 

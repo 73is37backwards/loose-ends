@@ -9,8 +9,8 @@ project:
     k = 2 it formalizes an unreviewed argument posted in September 2026, which
     takes n = 6t^2 + 11t + 3 and shows that a positive proportion of t work, by
     Kummer's theorem on carries, equidistribution of base-p digits via Weyl sums
-    and van der Corput's test, and the prime number theorem. For k = 3 it extends
-    the method to n = 210t^2 + 391t + 179, using the prime number theorem in
+    and van der Corput's test, and the prime number theorem. For k = 3 it formalizes an independent reconstruction of the earlier
+    September candidate using n = 210t^2 + 391t + 179, using the prime number theorem in
     arithmetic progressions for the large primes.
   authors: ["No human author (AI-generated formalization)"]
   license: "Apache-2.0"
@@ -35,15 +35,22 @@ sources:
       instead of Mertens' theorem.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Erdős #727, extension to k = 3"
+    authors: ["Rexyysilent"]
+    id: "https://github.com/Rexyysilent/erdos-727-k2-candidate/blob/607906b41066d534b9a9c3b2b7c4cfc68eb1a982/papers/k3-extension-2026-09-17.pdf"
+    type: "paper"
+    relationship: "formalizes"
+    note: "17 September 2026 candidate, same family and constants."
+    author_endorsement: "not-contacted"
   - title: "Infinitely many n with ((n+3)!)^2 | (2n)!"
     authors: []
-    id: "https://github.com/userfypp/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
+    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
     type: "paper"
-    location: "https://github.com/userfypp/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
+    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
     relationship: "formalizes"
     note: >-
       The informal account of both proofs, written alongside this formalization.
-      The case k = 3 and its family of n are new there.
+      Both families and quantitative constants appear in the earlier Rexyysilent candidate notes.
     license: "Apache-2.0"
     author_endorsement: "n/a"
   - title: "Erdős Problem #727"
@@ -53,7 +60,7 @@ sources:
     type: "web page"
     location: "https://www.erdosproblems.com/727"
     relationship: "background"
-    note: "The problem, listed as open even for k = 2."
+    note: "Original problem record; the k = 2,3 cases are proved here. A subsequent all-k result was announced by Tianyue Dai on 16 December 2026 (https://github.com/Timony2008/erdos-727/releases/tag/v1.0.0); we have not independently replayed that external proof."
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Formal Conjectures, FormalConjectures/ErdosProblems/727.lean"
@@ -80,7 +87,7 @@ status:
     second-derivative test). The cases k ≥ 4 are not addressed.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -88,7 +95,7 @@ automation:
       models: ["Claude (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        AI-assisted: the Lean code, the extension to k = 3 and the written
+        AI-assisted: the Lean code, the independent reconstruction of the earlier k = 3 candidate and the written
         account were developed with Claude Code, with Lean and Mathlib as the
         checker. 
       cost:
@@ -129,4 +136,4 @@ alignment:
       status: "proved"
       note: "The statement of erdos_727 specialized to k = 3."
 
-acknowledgements: "Lean 4 and Mathlib. Rexyysilent for the k = 2 argument."
+acknowledgements: "Lean 4 and Mathlib. Rexyysilent for the earlier k = 2 and k = 3 candidate arguments."

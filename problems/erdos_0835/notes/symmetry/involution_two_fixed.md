@@ -127,7 +127,7 @@ derived level and give no contradiction by themselves. Setting of `cyclic_star_c
 - T_{σy,σz} = −T_{yz} (σ maps (F∖{y,z}) ∪ t of color 0 to (F∖{σy,σz}) ∪ (−t) of color 0). Hence
   T_{y0,σz} = −T_{y0,z}, T ∩ (−T) = ∅ for z ≠ σz in F∖{y0}, and T_{z,σz} = −T_{z,σz}: the completion
   of (M_z, −M_z) is negation-invariant, it contains every {0, a, −a}, and the derived STS(p+2) on
-  ℤ_p ∪ {z, σz} is the system of Proposition 10.1(ii), which exists for p ≡ ±1 (mod 8).
+  ℤ_p ∪ {z, σz} is the system of Proposition 10.1(ii), for which p ≡ ±1 (mod 8) is necessary. Proposition 10.1 records examples at p = 7, 17, 23, not a general existence theorem.
 - At every level, every σ-invariant k-set has color 0 (γ fixes only color 0), so for a σ-invariant
   D ⊂ F the derived system S_0 contains all σ-invariant subsets of the right size. At level 4 (the
   SQS(p+3) on ℤ_p ∪ {y0, z, σz}) its blocks inside ℤ_p include all C((p−1)/2, 2) sets {a, −a, b, −b}

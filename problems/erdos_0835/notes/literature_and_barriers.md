@@ -148,7 +148,7 @@ So the failing level t is 1 (odd k), q−1 (composite), 2, 3, 4, 4. For k = 16:
   - (v) The cross-class intersection numbers (T1) and the quotient-IP controls (T3) say nothing.
 - **What is not new:** Ma–Tang's mechanism, complement closure, the derived-design reduction, the Kramer–Mesner and Cayley facts.
 - **Speculation.**
-  - The only routes left that are not ruled out by B1–B3 are those using 0/1 structure at growing t: exhaustive search at a fixed small k, or a non-linear invariant such as a sign or determinant of the Latin squares L_T (notes §9 tried signs).
+  - B1–B3 leave nonlinear or 0/1 obstructions, compatibility across multiple restrictions even at bounded t, and nonexistence of isolated restrictions at growing t. Examples are exhaustive search at a fixed small k or a nonlinear invariant such as a sign or determinant of the Latin squares L_T (notes §9 tried signs).
   - Another route is a proof that A(21,4,5) ≤ 1196.
   - I do not see a mod-p argument for prime k+1, and B3 shows that none can be linear.
 - **Confidence:**
