@@ -48,7 +48,7 @@ Scripts: `scripts/lit_t1_intersections.py`, `lit_t2_small_controls.py`, `lit_t3_
 10. **Source.** Keevash, *The existence of designs II*, arXiv:1802.05900, **Thm 1.2:**
     - Statement: for fixed q ≥ r ≥ 1 and n > n0(q,r), if λ | C(n−r, q−r) and C(q−i, r−i) | λ·C(n−i, r−i) for all i, then a large set of (n,q,r,λ)-designs exists.
     - Read from the PDF, p. 3.
-11. **Source (not re-read).** Integral designs. Graver–Jurkat, JCTA 15 (1973) 75–90; R. M. Wilson, Utilitas Math. 4 (1973) 207–217. An integer-weighted t-design exists iff the divisibility conditions hold. This is cited by title only, via search results.
+11. **Source (not re-read).** Integral designs. Graver–Jurkat, [*The module structure of integral designs*](https://doi.org/10.1016/0097-3165(73)90037-X), JCTA 15 (1973), 75–90; R. M. Wilson, [*The necessary conditions for t-designs are sufficient for something*](https://combinatorialpress.com/um/vol4/), Utilitas Math. 4 (1973), 207–215. An integer-weighted t-design exists when the divisibility conditions hold (in the parameter range used here); see also [Keevash, §1.2](https://people.maths.ox.ac.uk/keevash/papers/designsI.pdf). The original 1973 full papers were not re-read.
 
 ## 2. Mechanism behind every known nonexistence
 
@@ -62,7 +62,7 @@ Scripts: `scripts/lit_t1_intersections.py`, `lit_t2_small_controls.py`, `lit_t3_
 
 How the known failures sit in this picture:
 - **Odd k:** t = 1 needs a one-factorization of K_{k+2}, so k+2 is even (Proved).
-- **Composite k+1 (Ma–Tang / Jørgensen):** at t = q−1 with q a prime divisor of k+1, the class size C(p+t, t)/p = C(k+q, q−1)/q is not an integer (Lucas).
+- **Composite k+1 (Ma–Tang / Jørgensen):** at t = q−1 with q a prime divisor of k+1, the class size C(p+t, t)/(t+1) = C(k+q, q−1)/q is not an integer (Lucas).
 - **k = 4:** t = 2 needs 5 pairwise disjoint Fano planes, but at most 2 exist (Cayley).
 - **k = 6:** t = 3 needs 7 disjoint SQS(10), but at most 5 exist (Kramer–Mesner).
 - **k = 10, 12:** t = 4, since S(4,5,15) and S(4,5,17) do not exist.
@@ -97,7 +97,7 @@ So the failing level t is 1 (odd k), q−1 (composite), 2, 3, 4, 4. For k = 16:
 - Then (D, …, D, 𝟙 − kD) is an integer-valued large set: W(𝟙 − kD) = (k+1)𝟙 − k𝟙 = 𝟙.
 - So for any modulus m there is no y with yᵀA ≡ 0 and yᵀb ≢ 0 (mod m) for the full 0/1 system Ax = b of P(k). In particular no mod-p or Lucas-type linear count on the unsymmetrized problem can work.
 - An obstruction must use x ∈ {0,1} (nonnegativity, products, exhaustive search) or a symmetry assumption. This explains the repo's "all-ones vector is in the span" findings (notes §9) for the plain cyclic systems.
-- The mod-p rank gives nothing either: rank_p W_{k−1,k}(2k) = C(2k,k−1) by Wilson's rank formula, since p ∤ (k−i) for 0 ≤ i ≤ k−1. So the mod-p kernel is just the reduction of E_k ∩ ℤ^V (Proved from that formula; formula cited, not re-read).
+- The mod-p rank gives nothing either: rank_p W_{k−1,k}(2k) = C(2k,k−1) by [Wilson's diagonal-form theorem](https://www.sciencedirect.com/science/article/pii/S0195669813800467), Theorem 2 (1990), since p ∤ (k−i) for 0 ≤ i ≤ k−1. The integral kernel is a saturated lattice and its reduction has the same dimension as the mod-p kernel, hence the two coincide.
 
 **B4. Spectral.**
 - P(k) means equality in Hoffman's bound, so each 1_{C_i} − 𝟙/(k+1) ∈ E_k (Source: Kitamura's comment).

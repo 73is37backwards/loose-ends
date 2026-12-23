@@ -58,7 +58,7 @@ points, less than $p$). If $T$ has $r$ finite points, adding a fixed point has
 translation offset zero; adding $y\in\mathbb F_p\setminus T$ has offset
 $y/(r+1)$. Their sum is zero. In these coordinates the choice $x_B=0$
 solves the first moment. It does not generally solve the second moment:
-a row with finite part $\{a,-a\}$, $a\ne0$, has second moment
+when $t\ge2$, a row with finite part $\{a,-a\}$, $a\ne0$, has second moment
 $-2a^2/9\ne0$ at the zero solution, since $p\ge5$.
 
 ## Exact checks at p = 17
