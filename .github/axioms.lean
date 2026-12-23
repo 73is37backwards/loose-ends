@@ -98,6 +98,7 @@ import problems.kiss_bisymmetric_reflexivity.lean.Main
 import problems.pales_jensen_differences.lean.Main
 import problems.pales_power_mean_stability.lean.Main
 import problems.freiman_local_ap_free.lean.SmallDensity
+import problems.erdos_prime_occupation.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -593,3 +594,16 @@ import problems.freiman_local_ap_free.lean.SmallDensity
 #print axioms FreimanLocal.freiman_local_density
 #print axioms FreimanLocal.density34_exact
 #print axioms FreimanLocal.density58_exact
+
+#print axioms PrimeOccupation.partialOccupation_eq_rankHits
+#print axioms PrimeOccupation.windowHitEvent_prob
+#print axioms PrimeOccupation.intervalMean_near_gap
+#print axioms PrimeOccupation.rankJoint_domination
+#print axioms PrimeOccupation.rankJoint_relative
+#print axioms ErdosPrimeTargets.even_gap_exact
+#print axioms ErdosPrimeTargets.even_factorial_gap_transfer
+#print axioms PrimeOccupation.model_factorial_limit_of_gap
+#print axioms PrimeOccupation.even_moments_half_normal
+#print axioms PrimeOccupation.modelHalfNormal
+#print axioms PrimeOccupation.halfNormalOccupation_of_model
+#print axioms PrimeOccupation.erdos_prime_occupation_half_normal
