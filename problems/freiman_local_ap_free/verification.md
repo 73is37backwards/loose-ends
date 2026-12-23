@@ -31,5 +31,7 @@ Supplementary exact Python diagnostics: `python3 scripts/check.py` checks the po
 
 The final TeX was compiled twice with Tectonic, all three pages visually inspected, links checked and no warnings or unresolved references found.
 
-## 5. Release: blocked pending CI
+## 5. Release: pass
+
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
 
