@@ -106,6 +106,7 @@ import problems.kahlig_matkowski_harmonic_symmetry.lean.main
 import problems.parnas_shraibman_circulant_rank.lean.main
 import problems.liu_erdos_mordell.lean.main
 import problems.nonconcave_gini_hardy.lean.main
+import problems.pasteczka_mixed_hardy.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -723,3 +724,32 @@ import problems.nonconcave_gini_hardy.lean.main
 #print axioms GiniHardy.optimal_diagonal_infinite
 #print axioms GiniHardy.optimal_gini_finite
 #print axioms GiniHardy.optimal_gini_infinite
+
+-- Pasteczka: remaining Hardy cases for mixed power means
+#print axioms PasteczkaHardy.powerMean_le_geometric
+#print axioms PasteczkaHardy.geometric_le_powerMean
+#print axioms PasteczkaHardy.mixed_zero_formula
+#print axioms PasteczkaHardy.elem_marked
+#print axioms PasteczkaHardy.elem_sum_erase
+#print axioms PasteczkaHardy.reversed_chebyshev
+#print axioms PasteczkaHardy.maclaurin_proved
+#print axioms PasteczkaHardy.mixed_mean_bound
+#print axioms PasteczkaHardy.convexOn_negative_rpow
+#print axioms PasteczkaHardy.midpoint_secant
+#print axioms PasteczkaHardy.midpoint_prefix_sum
+#print axioms PasteczkaHardy.midpoint_tail_sum
+#print axioms PasteczkaHardy.landau_pointwise
+#print axioms PasteczkaHardy.hardyLandau_proved
+#print axioms PasteczkaHardy.pasteczka_remaining_cases_unconditional
+#print axioms PasteczkaHardy.elem_step_outside
+#print axioms PasteczkaHardy.elem_lower
+#print axioms PasteczkaHardy.avg_elem_lower
+#print axioms PasteczkaHardy.harmonic_power_lower
+#print axioms PasteczkaHardy.harmonic_eventual_lower
+#print axioms PasteczkaHardy.truncHarmonic_sum_bound
+#print axioms PasteczkaHardy.sharp_zero_lower
+#print axioms PasteczkaHardy.sharp_hardy_constant_zero
+#print axioms PasteczkaHardy.pasteczka_original_hardy_property
+#print axioms PasteczkaHardy.minMean_le_geometric
+#print axioms PasteczkaHardy.mixedMinMean_le_mixedZero
+#print axioms PasteczkaHardy.pasteczka_negative_infinity
