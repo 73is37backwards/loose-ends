@@ -2,7 +2,7 @@
 
 **Source:** [O’Neill–Spiro, Conjecture 2](https://doi.org/10.1016/j.ejc.2023.103702).  
 **Status:** Refuted; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Author:** Álex Lidón Murcia (AI-assisted)
 
 ## Statement and result
 
