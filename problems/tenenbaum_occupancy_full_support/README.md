@@ -1,7 +1,8 @@
 # Erdős–Tenenbaum: full support of dyadic divisor occupancy
 
 **Source:** [Erdős–Tenenbaum (1981), p. 19](https://doi.org/10.5802/aif.815); follow-up to the [continuity theorem](../tenenbaum_dyadic_occupancy_continuity/).  
-**Status:** Proved: the limiting law has full support on [0,1].
+**Status:** Proved: the limiting law has full support on [0,1].  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

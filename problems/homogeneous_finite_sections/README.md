@@ -4,6 +4,8 @@
 
 **Status.** Solved, for integral operators and for finite sums, with the conjectured error terms.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $p>1$, $\frac1p+\frac1q=1$, and let $K\ge0$ be measurable and homogeneous of degree $-1$. Let $M,\delta,\gamma$ be the integrals of $K(1,t)t^{-1/p}(\ln t)^j$ over $(0,\infty)$ for $j=0,1,2$, with $0<M<\infty$ and $\gamma<\infty$. If the third absolute logarithmic moment is also finite and $K(1,t)t^{-1/p}$ satisfies a decay condition, Bolmarcich proved that the norm on an interval of logarithmic length $L$ is $M-cL^{-2}+O(L^{-3})$ with $c$ known up to a factor, and conjectured the value of $c$. We prove, with $L=\ln(b/a)\to\infty$ and without the decay condition:

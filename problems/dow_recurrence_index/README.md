@@ -1,7 +1,8 @@
 # Double occurrence words of pattern recurrence index two
 
 **Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).  
-**Status:** Proved; index two checked in Lean.
+**Status:** Proved; index two checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

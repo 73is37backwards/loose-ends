@@ -24,4 +24,6 @@ For paper builds and repository conventions, see [AGENTS.md](AGENTS.md).
 ## Reference
 
 - [Palomar entries](palomar/) · [Citation](CITATION.cff) · [License](LICENSE)
-- [Credits and AI disclosure](CREDITS.md) · [Report a correction](https://github.com/73is37backwards/loose-ends/issues)
+- [Report a correction](https://github.com/73is37backwards/loose-ends/issues)
+
+Each problem page states its authorship. Results marked `Author: none` are AI-generated.

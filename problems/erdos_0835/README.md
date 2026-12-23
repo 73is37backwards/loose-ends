@@ -2,7 +2,7 @@
 
 **Source:** [Erdős Problems #835](https://www.erdosproblems.com/835).  
 **Status:** Partial results. The first open case identified in the research record is $k=16$.  
-**Credit:** [Álex Lidón Murcia](../../CREDITS.md#human-credits).
+**Author:** Álex Lidón Murcia (AI-assisted)
 
 ## Statement and result
 

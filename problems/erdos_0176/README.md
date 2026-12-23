@@ -1,7 +1,8 @@
 # Erdős #176: discrepancy of k-term progressions
 
 **Source:** [Erdős Problems #176](https://www.erdosproblems.com/176).  
-**Status:** Partial result here; the proportional-threshold question was answered externally.
+**Status:** Partial result here; the proportional-threshold question was answered externally.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

@@ -1,7 +1,8 @@
 # Trailing zeros of factorials: square-free counterexample
 
 **Source:** [Oller-Marcén–Grau, Conjecture 2 (2010), journal Conjecture 26 (2011)](https://arxiv.org/abs/1002.4175).  
-**Status:** Refuted; checked in Lean.
+**Status:** Refuted; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

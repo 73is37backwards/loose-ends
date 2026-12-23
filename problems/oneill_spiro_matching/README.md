@@ -1,7 +1,8 @@
 # O’Neill–Spiro Conjecture 1: the unique minimum for a convex geometric matching
 
 **Source:** [O’Neill–Spiro, Conjecture 1](https://doi.org/10.1016/j.ejc.2023.103702).  
-**Status:** Proved, including uniqueness; checked in Lean.
+**Status:** Proved, including uniqueness; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

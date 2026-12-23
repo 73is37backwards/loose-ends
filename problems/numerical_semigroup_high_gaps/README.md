@@ -1,7 +1,8 @@
 # Irreducible decomposition lengths with high special gaps
 
 **Source:** [García-Sánchez–O’Neill, Conjecture 1.1](https://arxiv.org/abs/2602.00404v1); [original 2024 question](https://arxiv.org/abs/2410.13729).  
-**Status:** Partial; high-special-gap class proved.
+**Status:** Partial; high-special-gap class proved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

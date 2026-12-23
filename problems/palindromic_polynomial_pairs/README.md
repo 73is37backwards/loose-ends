@@ -1,7 +1,8 @@
 # Counterexample to the palindromic polynomial-pair conjecture
 
 **Source:** [Ezerman–Meyer–Solé, Conjecture 4](https://arxiv.org/abs/1210.7593).  
-**Status:** Refuted; infinitely many counterexamples.
+**Status:** Refuted; infinitely many counterexamples.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

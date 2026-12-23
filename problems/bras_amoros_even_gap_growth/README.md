@@ -1,7 +1,8 @@
 # Growth of the Bras-Amorós numbers
 
 **Source:** [Bernardini–Torres (2016), conjecture (C)](https://arxiv.org/abs/1612.01212v1), relabelled (D) in the [2017 revision](https://arxiv.org/abs/1612.01212v2).  
-**Status:** Refuted.
+**Status:** Refuted.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

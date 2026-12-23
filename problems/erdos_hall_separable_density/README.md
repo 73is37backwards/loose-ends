@@ -4,6 +4,8 @@
 
 **Status:** Proof of the density-zero assertion.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Two positive integers interlock if between every two distinct divisors greater than one of either integer there is a divisor of the other. An integer is separable if it has an interlocking partner. Let $A(x)$ count separable integers up to $x$.

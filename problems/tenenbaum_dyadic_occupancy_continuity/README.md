@@ -1,7 +1,8 @@
 # Erdős–Tenenbaum: continuity of dyadic divisor occupancy
 
 **Source:** [Erdős–Tenenbaum (1981), p. 19](https://www.numdam.org/articles/10.5802/aif.815/); [Tenenbaum (2013), p. 7, question (ii) after (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Global continuity proved, using the previously established smooth-part approximation and small-ratio estimate.
+**Status:** Global continuity proved, using the previously established smooth-part approximation and small-ratio estimate.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

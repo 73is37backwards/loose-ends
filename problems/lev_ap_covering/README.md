@@ -1,7 +1,8 @@
 # Covering residues by arithmetic progressions
 
 **Source:** [Lev (2000), Conjecture 1](https://doi.org/10.1006/jcta.1999.3034), also recorded as [Croot–Lev Problem 7.8 (2007)](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).  
-**Status:** Proved.
+**Status:** Proved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

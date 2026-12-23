@@ -4,6 +4,8 @@
 
 **Status.** Solved. The answer is negative in every dimension $n\ge2$.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $D\subseteq\mathbb R^n$ be open and convex. A map $p:D\to\mathbb R^n$ is $\varepsilon$-nondecreasing if $\langle p(x)-p(y),x-y\rangle\ge-\varepsilon\|x-y\|$ for all $x,y\in D$, and monotone if this holds with $\varepsilon=0$. Páles asked whether there is a constant $c_n$ such that every $\varepsilon$-nondecreasing map is within uniform distance $c_n\varepsilon$ of a monotone map. For $n=1$ this is true with $c_1=1/2$.
