@@ -1,0 +1,9 @@
+module
+
+public import problems.relative_tau_spectrum.lean.Decision
+public import problems.relative_tau_spectrum.lean.CoefficientRepresentation
+public import problems.relative_tau_spectrum.lean.AllSolutions
+public import problems.relative_tau_spectrum.lean.FixedTauCriterion
+public import problems.relative_tau_spectrum.lean.CyclotomicSpectrum
+
+set_option warningAsError true

@@ -101,6 +101,7 @@ import problems.pales_power_mean_stability.lean.Main
 import problems.freiman_local_ap_free.lean.SmallDensity
 import problems.erdos_prime_occupation.lean.Main
 import problems.zelinsky_cyclotomic.lean.main
+import problems.relative_tau_spectrum.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -633,3 +634,25 @@ import problems.zelinsky_cyclotomic.lean.main
 #print axioms TauConstruction.prime_set_infinite_criterion
 #print axioms TauConstruction.empty_product_only_one
 #print axioms TauSupport.no_fixed_support
+
+-- Abel–Lauer–Redi: prescribed relative divisor counts
+#print axioms TauDecision.exact_decision
+#print axioms TauDecision.accepts_correct
+#print axioms TauDecision.acceptsList_correct
+#print axioms TauDecision.infiniteList_correct
+#print axioms TauDecision.realize_units
+#print axioms TauDecision.finite_solutions_description
+#print axioms TauDecision.infinite_solutions_iff
+#print axioms TauDecision.template_correct
+#print axioms TauDecision.realize_template_primes
+#print axioms TauDecision.all_solutions
+#print axioms TauSpectrum.fixed_count_iff_positive
+#print axioms TauSpectrum.fixed_count_infinite_iff
+#print axioms TauSpectrum.odd_ramified_valuation_one
+#print axioms TauSpectrum.two_ramified_valuation_one
+#print axioms TauSpectrum.primitive_unramified_full_lift
+#print axioms TauSpectrum.odd_local_criterion
+#print axioms TauSpectrum.two_local_criterion
+#print axioms TauSpectrum.exact_cyclotomic_spectrum_positive
+#print axioms TauSpectrum.infinite_cyclotomic_spectrum
+#print axioms TauDecision.polyList_surjective

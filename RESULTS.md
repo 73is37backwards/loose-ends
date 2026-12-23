@@ -12,6 +12,7 @@ Statements proved here, including exact values and classifications.
 
 | Problem | Result | Verification | Files |
 | :--- | :--- | :--- | :--- |
+| [Abel–Lauer–Redi, Open Problems 2 and 3 (2021)](problems/relative_tau_spectrum) | Exact prescribed-count decision, finite/infinite criterion and all-solution templates for arbitrary integer polynomials; explicit cyclotomic-product spectrum | Lean | [Paper](problems/relative_tau_spectrum/paper.pdf) · [Lean](problems/relative_tau_spectrum/lean) · [Checks](problems/relative_tau_spectrum/scripts) |
 | [Bošković–Keszegh Question 4.1](problems/boskovic_keszegh_oriented_saturation) | For every fixed oriented pattern with an arc, the deficit eventually exceeds $n\lfloor\sqrt n\rfloor$ | Lean | [Paper](problems/boskovic_keszegh_oriented_saturation/paper.pdf) · [Lean](problems/boskovic_keszegh_oriented_saturation/lean) |
 | [Bošković–Keszegh: edge-ordered diamond saturation](problems/edge_ordered_diamond_d0) | All four minimum/every-insertion saturation and semisaturation functions are asymptotic to $n\log n/\log\log n$ | Lean | [Paper](problems/edge_ordered_diamond_d0/paper.pdf) · [Lean](problems/edge_ordered_diamond_d0/lean/main.lean) |
 | [Bošković–Keszegh: the six central-minimum diamonds](problems/edge_ordered_diamond_family) | Complete growth classification; three exact $2n-3$ minimum-insertion counts | Lean | [Paper](problems/edge_ordered_diamond_family/paper.pdf) · [Lean](problems/edge_ordered_diamond_family/lean/main.lean) |

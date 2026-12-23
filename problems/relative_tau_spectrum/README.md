@@ -1,0 +1,21 @@
+# Prescribed relative divisor counts
+
+Source: [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.org/10.12697/ACUTM.2021.25.07).
+
+Status: exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
+
+Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+
+## Statement and result
+
+For an arbitrary integer polynomial $Q$ and positive divisor count $T$, decide whether any positive integer $n$ has $\tau(n)=T$ and $T\mid Q(n)$. We give a finite criterion, decide whether its solution set is finite or infinite, and parametrise every solution by finite prime-class templates for each $T$. For products of cyclotomic polynomials, including repeated factors, an explicit prime-by-prime rule replaces the residue search. This is an effective answer to Problems 2 and 3, not a closed-form description for every polynomial or a solution to Problem 1.
+
+## Prior work
+
+[Colton (1999), Theorem 5](https://cs.uwaterloo.ca/journals/JIS/colton/joisol.html) treated $Q=X$. Abel–Lauer–Redi, Proposition 1, established fixed-count infinitude from coprime witnesses. [Muttika (2023), Theorem 3.1](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download) treated a restricted two-prime form. The criterion here covers arbitrary coefficients and counts. See the [earlier cyclotomic classification](../zelinsky_cyclotomic/) for the existence question in that family.
+
+## Verification and files
+
+- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Lean proof](lean/) — exact decision, finite/infinite criterion, parametrisation and cyclotomic rule, without external axioms.
+- [Independent checks](scripts/) · [Verification record](verification.md).
