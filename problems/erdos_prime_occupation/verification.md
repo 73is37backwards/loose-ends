@@ -38,4 +38,6 @@ The final paper was compiled twice with Tectonic, all four pages visually inspec
 
 All 28 repository-qualified modules compile on Lean 4.36 with warnings treated as errors, and the headline and supporting declarations use only standard Lean axioms.
 
-## 5. Release: blocked pending exact-head CI.
+## 5. Release: pass
+
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.

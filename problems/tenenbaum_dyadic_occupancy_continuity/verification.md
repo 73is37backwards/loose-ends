@@ -45,4 +45,4 @@ The exact TeX source was compiled twice with Tectonic, with no unresolved refere
 | Mathematical challenge | PASS; independent full reconstructions and convention/constant checks described above. |
 | Formal and computational evidence | PASS locally; all 61 qualified modules and 16 headline declarations checked, finite diagnostics and negative controls passed. |
 | Manuscript and repository | PASS; both exact builds, all nine pages, source links, statement crosswalk, and release-only file list checked. |
-| Release | Pending exact-head CI and merge verification. |
+| Release | Pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms. |
