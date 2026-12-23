@@ -21,7 +21,7 @@ open Filter Finset
 
 instance : DecidablePred Good := fun _ => inferInstanceAs (Decidable (_ ∣ _))
 
-/-- The central claim of the candidate note. Open. -/
+/-- The central claim of the candidate note, proved in `main.lean`. -/
 def DensityClaim : Prop :=
   ∀ ε > 0, ∀ᶠ T in atTop,
     (rho - ε) * T ≤ (((Icc T (2 * T)).filter fun t => Good (F t)).card : ℝ)

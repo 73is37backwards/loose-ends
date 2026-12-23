@@ -23,7 +23,7 @@ open Nat Finset
 /-- `n` satisfies the condition of the problem for `k = 2`. -/
 def Good (n : ℕ) : Prop := ((n + 2)!) ^ 2 ∣ (2 * n)!
 
-/-- The (open) statement of the problem for `k = 2`. -/
+/-- The statement of the problem for `k = 2`. -/
 def Statement : Prop := {n : ℕ | Good n}.Infinite
 
 /-- Reduction. `((n+2)!)² ∣ (2n)!` if and only if `((n+1)(n+2))² ∣ C(2n, n)`. -/

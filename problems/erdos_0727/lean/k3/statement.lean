@@ -23,7 +23,7 @@ open Nat Finset
 /-- `n` satisfies the condition of the problem for `k = 3`. -/
 def Good (n : ℕ) : Prop := ((n + 3)!) ^ 2 ∣ (2 * n)!
 
-/-- The (open) statement of the problem for `k = 3`. -/
+/-- The statement of the problem for `k = 3`. -/
 def Statement : Prop := {n : ℕ | Good n}.Infinite
 
 /-- Reduction. `((n+3)!)² ∣ (2n)!` if and only if `((n+1)(n+2)(n+3))² ∣ C(2n, n)`. -/

@@ -2,13 +2,13 @@
 
 [Problem overview](README.md)
 
-Let k ≥ 2. Are there infinitely many n with ((n+k)!)² ∣ (2n)!? The problem is listed as open even for k = 2.
+Let k ≥ 2. Are there infinitely many n with ((n+k)!)² ∣ (2n)!? Dai announced a general solution on 16 December 2026 (see the [problem overview](README.md#prior-work)); this record checks only k = 2 and k = 3.
 
 ## Result
 
 `Erdos727.K3.erdos_727_k_3` says that infinitely many n satisfy ((n+3)!)² ∣ (2n)!. It is the case k = 3 of `erdos_727` in formal-conjectures, and it implies k = 2. `Erdos727.erdos_727_k_2` is the formal-conjectures k = 2 variant, copied verbatim and proved first. These statements, in the two `statement.lean` and two `formal_conjectures.lean` files under `lean/` and `lean/k3/`, are all you have to trust.
 
-The k = 2 proof formalizes the candidate argument of [Rexyysilent/erdos-727-k2-candidate](https://github.com/Rexyysilent/erdos-727-k2-candidate) (September 2026), which uses n = 6t² + 11t + 3. The k = 3 proof extends that method to n = 210t² + 391t + 179. The family and the treatment of large primes by residue classes are new. [paper.pdf](paper.pdf) gives both proofs.
+The k = 2 proof formalizes the candidate argument of [Rexyysilent/erdos-727-k2-candidate](https://github.com/Rexyysilent/erdos-727-k2-candidate) (September 2026), which uses n = 6t² + 11t + 3. The k = 3 formalization treats n = 210t² + 391t + 179, exactly the family, residue-class method and lower bound in [Rexyysilent’s 17 September 2026 candidate](https://github.com/Rexyysilent/erdos-727-k2-candidate/blob/607906b41066d534b9a9c3b2b7c4cfc68eb1a982/papers/k3-extension-2026-09-17.pdf). The Git history places that manuscript before the 28 November formalization here. Neither family nor bound is claimed as new. [paper.pdf](paper.pdf) gives both proofs.
 
 ## Idea
 
