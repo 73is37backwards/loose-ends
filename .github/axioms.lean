@@ -112,6 +112,8 @@ import problems.maximal_kernel_instability.lean.main
 
 import problems.stable_maximal_variation.lean.main
 
+import problems.eberhard_nonschurian_cameron.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.densityClaim
@@ -818,3 +820,8 @@ import problems.stable_maximal_variation.lean.main
 #print axioms StableMaximal.raySpan_flow
 #print axioms StableMaximal.avg_path_bound
 #print axioms StableMaximal.abs_variation_le
+
+#print axioms Cameron.Main.primitive_nonschurian_cameron_sandwich
+#print axioms Cameron.VertexCounts.johnson_intermediate_count
+#print axioms Cameron.Johnson.one_johnson_implies_every_johnson
+#print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
