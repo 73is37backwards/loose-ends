@@ -14,4 +14,4 @@ The source establishes the elementary lower bound and the stronger asymptotic lo
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25578943)

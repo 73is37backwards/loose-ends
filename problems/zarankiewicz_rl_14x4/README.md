@@ -14,4 +14,4 @@ Chen–Chen left the value at $14\times4$ open and give the 15-row example used 
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/) · [Reproduction guide](REPRODUCE.md) · [Audit](audit.md)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/) · [Reproduction guide](REPRODUCE.md) · [Audit](audit.md) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25578876)
