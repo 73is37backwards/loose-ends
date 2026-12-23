@@ -55,7 +55,7 @@ For $p=2$ the second term is due to de Bruijn and Wilf \cite{BW}.
 
 \begin{remark}\label{prior}
 Bolmarcich \cite[Theorem 1]{Bol} considered the same operators under the assumption of (ii) and a condition on the decay of $K(1,t)t^{-1/p}$. He proved \eqref{expansion} with $\frac{\pi^2}\vartheta$ in place of $\frac{2\pi^2}{pq}$, where $2\le\vartheta\le\max(p,q)+\varepsilon$, and
-conjectured \cite[p.~87]{Bol} that $\vartheta=\frac{pq}2$. For $p=2$ his theorem already determines the coefficient. He stated the same for sums with decreasing kernels. So Theorems \ref{main}(ii) and \ref{discrete} prove his conjecture for integral operators and for sums. For sums he used the comparison \eqref{sandwich} below with $h=O(\ln^{-3}n)$ \cite[p.~99]{Bol}. It gives the second term, but as far as we can see only the error $O(\frac{\ln\ln n}{\ln^3n})$, because the interval on the right of \eqref{sandwich} has logarithmic length $\ln n+3\ln\ln n+O(1)$. This is also the error in the theorem of Wilf \cite{W} for $p=2$ and symmetric decreasing kernels, as quoted in \cite[p.~86]{Bol}. For the kernel $\frac1{\max(x,y)}$ and $p=2$, \v Stampach \cite{St} removed the factor $\ln\ln n$ and found the next term. We avoid the loss in general by applying Schur's test directly to the matrix. Benyamine \cite[Theorems 2.13 and 3.7]{Be} used Bolmarcich's theorem, with the same range for $\vartheta$, for a multiplicative form of Hilbert's inequality. The largest eigenvalues of convolution operators with even kernels on long intervals were studied by Widom \cite{Wi}. For the kernel of Hardy's inequality, which is not decreasing, the corresponding result for sums is attributed to Ackermans; see \cite[(1.6)]{G}. An exact formula for the norm on an interval for that kernel is given in \cite{LE}. Our upper bound uses the same variant of Schur's test as \cite{Bol}. The new point is the choice of the
+conjectured \cite[p.~87]{Bol} that $\vartheta=\frac{pq}2$. For $p=2$ his theorem already determines the coefficient. He stated the same for sums with decreasing kernels. So Theorems \ref{main}(ii) and \ref{discrete} prove his conjecture for integral operators and for sums. For sums he used the comparison \eqref{sandwich} below with $h=O(\ln^{-3}n)$ \cite[p.~99]{Bol}. It gives the second term, but as far as we can see only the error $O(\frac{\ln\ln n}{\ln^3n})$, because the interval on the right of \eqref{sandwich} has logarithmic length $\ln n+3\ln\ln n+O(1)$. This is also the error in the theorem of Wilf \cite{W} for $p=2$ and symmetric decreasing kernels, as quoted in \cite[p.~86]{Bol}. For the kernel $\frac1{\max(x,y)}$ and $p=2$, \v Stampach \cite{St} removed the factor $\ln\ln n$ and found the next term. We avoid the loss in general by applying Schur's test directly to the matrix. Benyamine \cite[Theorems 2.13 and 3.7]{Be} used Bolmarcich's theorem, with the same range for $\vartheta$, for a multiplicative form of Hilbert's inequality. The largest eigenvalues of convolution operators with even kernels on long intervals were studied by Widom \cite{Wi}. For the kernel of Hardy's inequality, which is not decreasing, the corresponding result for sums was proved by Ackermans \cite[p.~78, formula (1)]{Ack}, using the reciprocal exponent; see also \cite[(1.6)]{G}. An exact formula for the norm on an interval for that kernel is given in \cite{LE}. Our upper bound uses the same variant of Schur's test as \cite{Bol}. The new point is the choice of the
 test functions, which are not equal to trigonometric functions but to their powers with a correction.
 \end{remark}
 
@@ -95,7 +95,7 @@ Let $z=\frac{s+t}2>0$ and $r=s-t$. There is $c\in\R$, depending only on $p$, wit
 By homogeneity $D(s,t)=z^2\Phi(r/z)$ with $\Phi(\rho)=\frac1q(1+\frac\rho2)^2+\frac1p(1-\frac\rho2)^2-(1+\frac\rho2)^\beta(1-\frac\rho2)^\alpha$ and $|\rho|\le2$. This function is continuous on $[-2,2]$ and smooth inside. The first-order terms cancel, since $\frac1q-\frac1p-\frac{\beta-\alpha}2=0$, and the coefficient of
 $\rho^2$ is $\frac14-\frac{\beta(\beta-1)+\alpha(\alpha-1)-2\alpha\beta}8=\frac{\alpha\beta}2=\frac2{pq}$, because $\alpha^2+\beta^2=4-2\alpha\beta$. Taylor's formula for $|\rho|\le1$ and boundedness for $|\rho|>1$ give the claim.
 \end{proof}
-Fix $u$ and apply the lemma with $s=\phi(x)$, $t=\phi(x-u)$. First, $\int_\R(\phi(x)-\phi(x-u))^2dx\le u^2\int\phi'^2=\frac{\pi^2u^2}{2L}$. Second, the substitution $x\mapsto L+u-x$ exchanges $\phi(x)$ and $\phi(x-u)$, so
+Fix $u$ and apply the lemma with $s=\phi(x)$, $t=\phi(x-u)$. First, $\int_\R(\phi(x)-\phi(x-u))^2dx\le u^2\int\phi'^2=\frac{\pi^2u^2}{2L}$. Second, the substitution $x\mapsto L+u-x$ exchanges $\phi(x)$ and $\phi(x-u)$ (we set the quotient to zero where both values vanish), so
 \[
  \int_\R\frac{(\phi(x)-\phi(x-u))^3}{\phi(x)+\phi(x-u)}\,dx=0 .
 \]
@@ -173,7 +173,7 @@ and $\varepsilon$ to first order at $x$. By the bounds on derivatives,
 \[
  \frac{f_0(x-u)}{f_0(x)}=1-uh'+\frac{\alpha u^2}2\bigl(\ell''+\alpha\ell'^2\bigr)-\frac{\alpha u^3}6\bigl(\rho''+3\alpha\rho\rho'+\alpha^2\rho^3\bigr)+O\Bigl(\frac{u^4}{\sigma^4}+\frac{|u|+|u|^3}{\sigma^{7/2}}\Bigr).
 \]
-We integrate against $k$ over $|u|\le\frac\sigma4$. The integrals of $k$, $uk$ and $u^2k$ over this set differ from $1$, $0$ and $S$ by at most $C\sigma^2\omega(\sigma)\cdot\sigma^{j-2}$ for $j=0,1,2$, and the integral of $u^3k$ differs from $\mu(\sigma)$ by at most $C\sigma^3\omega(\sigma)$. The coefficients of $u^j$ are $O(\sigma^{-j})$. This proves \eqref{taylor}.
+For an upper bound we extend the local integration to the full interval $|u|\le\frac\sigma4$, since the extended test functions on $J$ are positive. We integrate against $k$ over that interval. The integrals of $k$, $uk$ and $u^2k$ over this set differ from $1$, $0$ and $S$ by at most $C\sigma^2\omega(\sigma)\cdot\sigma^{j-2}$ for $j=0,1,2$, and the integral of $u^3k$ differs from $\mu(\sigma)$ by at most $C\sigma^3\omega(\sigma)$. The coefficients of $u^j$ are $O(\sigma^{-j})$. This proves \eqref{taylor}.
 
 \emph{Conclusion.} Let $Q_\alpha$ denote the quotient of the left side of the first inequality in Lemma \ref{schur} by $g_0^{q-1}$. As $f_0/g_0^{q-1}=\e^{-2\alpha\varepsilon}$, \eqref{taylor} and $\ell'=\rho+\eta'$ give
 \[
@@ -236,6 +236,9 @@ The accompanying Lean 4 development proves, without external hypotheses, Theorem
 
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{Ack}
+S. T. M. Ackermans, \emph{An asymptotic method in the theory of series}, thesis, Technische Hogeschool Eindhoven, 1964. \href{https://doi.org/10.6100/IR9599}{doi:10.6100/IR9599}.
+
 \bibitem{Be}
 C. A. Benyamine,
 \emph{Sections finies d'in\'egalit\'es multiplicatives de Hilbert et multiplicateurs de l'espace de Dirichlet},
