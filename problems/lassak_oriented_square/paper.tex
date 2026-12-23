@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Squares of prescribed orientation in convex bodies},pdfauthor={}}
+\author{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\Large\bfseries Squares of prescribed orientation in convex bodies}
+\end{center}
+
+\begin{abstract}
+We prove the sharp bound conjectured by Lassak in 2017: every planar convex body of minimum width $w$ contains a square of side $w\sqrt{2-\sqrt3}$ in every prescribed orientation. The proof reduces the problem to triangles and uses only elementary Euclidean inequalities. A suitably oriented equilateral triangle attains equality.
+\end{abstract}
+
+\section{The conjecture}
+The width of a compact convex body $K\subset\R^2$ in a direction is the distance between its two parallel supporting lines perpendicular to that direction. Its minimum over all directions is $w(K)$. Eggleston \cite{Egg} proved the existence of a square of side $(4-2\sqrt3)w(K)$ when the orientation can be chosen freely. Lassak \cite[p.~23]{Lassak} asked for the sharp constant when the direction of a side is instead prescribed, conjecturing the value below.
+
+\begin{theorem}\label{main}
+Let $K$ be a planar compact convex body and let a side direction be prescribed. There is a square in $K$, with a side parallel to that direction, of side length
+\[
+\sqrt{2-\sqrt3}\,w(K)=\frac{\sqrt6-\sqrt2}{2}\,w(K).
+\]
+The constant cannot be increased.
+\end{theorem}
+
+Rotate and scale the coordinates, so the required square is axis-parallel and $w(K)=1$. Write $c=\sqrt{2-\sqrt3}$. Its diagonal $\sqrt2\,c$ is less than $1$.
+
+\section{Reduction to triangles}
+We first explain why it suffices to prove the assertion for triangles of width at least one. This is the planar case of the classical translation form of Helly's theorem \cite[Proposition~6.18]{DGK}; here is the argument.
+
+For a unit outward normal $n=(n_x,n_y)$, write the supporting halfplane of $K$ as $n\cdot x\le h(n)$. These halfplanes determine $K$: a point outside $K$ is separated by the line through its nearest point of $K$, perpendicular to the segment joining them. An axis-parallel square of side $c$ and centre $z$ fits in $K$ exactly when, for all $n$,
+\[
+ n\cdot z\le h(n)-\tfrac c2(|n_x|+|n_y|).
+\]
+If these halfplanes have empty intersection, some finite subfamily already has empty intersection: include the four coordinate halfplanes to bound the possible centres and use compactness. In fact at most three suffice. To see the latter, choose a minimal finite family with empty intersection. If it has at least four members, choose four points, each satisfying all constraints except possibly a different one of those four. Any four planar points can be split into two disjoint nonempty groups whose convex hulls meet (intersecting diagonals, or one point lying in the triangle of the others; collinear points are immediate). Each constraint contains all of one group. Their common point satisfies every constraint, a contradiction.
+
+Two opposite normals cannot obstruct a square of diagonal less than one: the original strip has width at least one, so even after both inward shifts its width is positive. A third, nonparallel constraint can be satisfied by moving along the strip; parallel duplicates are redundant or again form a feasible strip. If the normals have no opposite pair and lie in an open semicircle, moving sufficiently far in the direction opposite that semicircle satisfies all constraints. Otherwise three distinct normals surround the origin with successive angular gaps less than $\pi$. Their original halfplanes form a bounded nondegenerate triangle $T$ containing $K$ (and having width at least one). Thus, if every such triangle contains the square, an obstructing subfamily is impossible.
+
+\section{The triangle calculation}
+Let $A$ be the area of a triangle $T$, $D$ the length of its longest side, and $X,Y$ its horizontal and vertical spans. Its altitude to the longest side is $2A/D$, so $2A\ge D$ whenever $w(T)\ge1$.
+
+\newpage
+\begin{lemma}\label{size}
+The largest axis-parallel square in $T$ has side $2A/(X+Y)$.
+\end{lemma}
+\begin{proof}
+Write $l_i$ for the three side lengths and $n_i=(n_{ix},n_{iy})$ for their unit outward normals. The distances $d_i$ from a centre inside $T$ to the sides satisfy $\sum_i l_i d_i=2A$, by splitting $T$ into three triangles. Conversely, every triple of nonnegative distances with this sum occurs: take the convex combination of the three opposite vertices with weights $l_i d_i/(2A)$. A square of side $s$ fits exactly when $d_i\ge s(|n_{ix}|+|n_{iy}|)/2$ for all $i$. This is possible precisely when the weighted sum of these lower bounds is at most $2A$. The absolute horizontal displacements around the triangle sum to $2X$, and the absolute vertical displacements to $2Y$. Hence $\sum_i l_i(|n_{ix}|+|n_{iy}|)=2(X+Y)$, proving the formula.
+\end{proof}
+
+\begin{lemma}\label{spans}
+$X+Y\le (\sqrt3+1)D/\sqrt2$.
+\end{lemma}
+\begin{proof}
+Choose the edges realizing the horizontal and vertical spans. If they are the same edge, $X+Y\le\sqrt2 D$. Otherwise they share a vertex. Reflect either axis if necessary and let $u,v$ be the vectors from that common vertex, with $u_x=X$ and $v_y=Y$. Put $r=|u+v|$ and $t=|u-v|$. The Cauchy--Schwarz inequality gives
+\[
+ X+Y=\tfrac12\big((u+v)\cdot(1,1)+(u-v)\cdot(1,-1)\big)
+ \le\frac{r+t}{\sqrt2}.
+\]
+The parallelogram identity gives $r^2+t^2=2(|u|^2+|v|^2)\le4D^2$, and $t\le D$. A second application of Cauchy--Schwarz gives
+\[
+ \sqrt3 r+t\le2\sqrt{r^2+t^2}\le4D,
+ \qquad r+t\le\frac{4D}{\sqrt3}+\left(1-\frac1{\sqrt3}\right)t
+ \le(\sqrt3+1)D.
+\]
+This proves the assertion.
+\end{proof}
+Lemmas \ref{size} and \ref{spans} now give
+\[
+ \frac{2A}{X+Y}\ge\frac{D}{X+Y}\ge\frac{\sqrt2}{\sqrt3+1}=\sqrt{2-\sqrt3}.
+\]
+By the reduction, the square fits in every $K$ of width one.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.3, every node/.style={font=\small}]
+\coordinate (O) at (0,0);
+\coordinate (U) at ({2/sqrt(3)*cos(15)},{2/sqrt(3)*sin(15)});
+\coordinate (V) at ({2/sqrt(3)*sin(15)},{2/sqrt(3)*cos(15)});
+\pgfmathsetmacro{\a}{1/sqrt(2)-sqrt(2-sqrt(3))}
+\pgfmathsetmacro{\b}{1/sqrt(2)}
+\fill[blue!12] (\a,\a) rectangle (\b,\b);
+\draw[blue!70!black,thick] (\a,\a) rectangle (\b,\b);
+\draw[thick] (O)--(U)--(V)--cycle;
+\draw[gray,dashed] (O)--(1.2,0);
+\node[below left] at (O) {$O$};
+\node[right] at (U) {$U$};
+\node[above] at (V) {$V$};
+\draw[gray] (.42,0) arc[start angle=0,end angle=15,radius=.42];
+\node[anchor=south] at (.87,.018) {$15^\circ$};
+\node[blue!70!black] at (.45,.44) {$c$};
+\end{tikzpicture}
+
+{\small An optimal square in the unit-width equilateral triangle.}
+\end{center}
+\paragraph{Sharpness.} Take the equilateral triangle of altitude one with its two sides at one vertex making angles $15^\circ$ and $75^\circ$ with the horizontal. It has $2A=D$ and $X=Y=D\cos15^\circ$. Lemma \ref{size} gives the maximum square side as $1/(2\cos15^\circ)=c$. Its minimum width is its altitude: in any direction the triangle lies in a rectangle of that directional width and perpendicular span at most $D$, and every triangle in a rectangle has area at most half the rectangle's area (the signed area is affine in each vertex; maximizing either sign moves all vertices to rectangle corners). This proves sharpness and Theorem \ref{main}.
+
+\paragraph{The companion triangle question.} Lassak also conjectures that an equilateral triangle of minimum width $w(K)/2$ fits in every prescribed orientation. This follows directly from the classical Blaschke--Steinhagen inradius bound $r(K)\ge w(K)/3$ \cite[Section~6.21]{DGK}, because the desired triangle has circumradius $w(K)/3$. In the equilateral container, the reversed orientation requires each distance from the smaller triangle's centre to a side of the container to be at least that circumradius. These distances sum to the altitude, so the triangle cannot be enlarged in that orientation. Thus the companion assertion was already implicit in the classical bound.
+
+\begin{thebibliography}{9}\small
+\bibitem{Lassak} M. Lassak, Approximation of convex bodies by polytopes with respect to minimal width and diameter, \emph{Colloq. Math.} \textbf{149} (2017), 21--32. \href{https://doi.org/10.4064/cm6856-7-2016}{doi:10.4064/cm6856-7-2016}.
+\bibitem{Egg} H. G. Eggleston, Squares contained in plane convex sets, \emph{Quart. J. Math. Oxford Ser. (2)} \textbf{10} (1959), 261--269. \href{https://doi.org/10.1093/qmath/10.1.261}{doi:10.1093/qmath/10.1.261}.
+\bibitem{DGK} L. Danzer, B. Gr\"unbaum and V. Klee, Helly's theorem and its relatives, in \emph{Convexity}, Proc. Sympos. Pure Math. \textbf{7}, Amer. Math. Soc., 1963, 101--180.
+\end{thebibliography}
+\end{document}
