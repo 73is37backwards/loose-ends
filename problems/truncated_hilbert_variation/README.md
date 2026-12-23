@@ -4,6 +4,8 @@
 
 **Status.** The conjecture is false. The optimal power of the ratio is determined.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $I,J$ be bounded intervals, neither contained in the other, and let $H$ be the Hilbert transform. For $f$ supported on $I$ the authors proved

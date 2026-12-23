@@ -1,7 +1,8 @@
 # Nathanson: incomplete coefficients and arithmetic-progression minimisers
 
 **Source:** [Nathanson, Section 6, Problems 1–2 (2007 preprint; 2008 journal)](https://arxiv.org/abs/0708.2304v2).  
-**Status:** Counterexamples to the proposed necessity of coefficient completeness; exact extremal values and all minimisers for an infinite family.
+**Status:** Counterexamples to the proposed necessity of coefficient completeness; exact extremal values and all minimisers for an infinite family.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

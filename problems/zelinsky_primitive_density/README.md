@@ -1,7 +1,8 @@
 # Zelinsky: relative density of primitive tau numbers
 
 **Source:** [J. Zelinsky, Conjecture 36 (2002), p. 10](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
-**Status:** Proved.
+**Status:** Proved.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

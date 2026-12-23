@@ -4,6 +4,8 @@
 
 **Status.** The question was first answered affirmatively by [Schubr (10 December 2026)](https://doi.org/10.5281/zenodo.25077002), with constant $1/(4\sqrt2)$. The optimal constant $1/(\pi\sqrt2)$ is proved here. The order of magnitude in Kozma–Oravecz's Question 2 is determined; an exact formula remains open.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $A$ be a finite set of positive integers and let $f\ge0$ on the circle $\mathbb R/\mathbb Z$ have positive integral, support in $[-r,r]$ and $\widehat f(a)=0$ for all $a\in A$. Steinerberger asks how small $r$ can be, and whether $r\gtrsim(\sum_{a\in A}a^{-2})^{1/2}$. We prove

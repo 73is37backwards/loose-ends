@@ -1,5 +1,7 @@
 # Growth of pure sparse gapsets
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 **Problem.** Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3, asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
 
 **Result.** For every nonnegative integer $w$,

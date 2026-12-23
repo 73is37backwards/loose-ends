@@ -2,7 +2,7 @@
 
 **Source:** [J. Zelinsky, Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
 **Status:** Proved.  
-**Author:** [Álex Lidón Murcia](../../CREDITS.md#human-credits) (draft under author review).
+**Author:** Álex Lidón Murcia (draft under author review)
 
 ## Statement and result
 

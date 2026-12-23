@@ -4,6 +4,8 @@
 
 **Status.** The conjecture is true for every $M$. The constant is optimal.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $H(x)=\cos x$ for $|x|\le\pi/2$ and $H(x)=0$ otherwise. Let $M\ge1$ be an integer and $(\lambda_n)$ a strictly increasing sequence with $\lambda_{n+M}-\lambda_n\ge\pi$ for all $n$. The conjecture states that every finite real sum $G(x)=\sum a_nH^M(x+\lambda_n)$ satisfies

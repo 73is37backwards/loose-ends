@@ -1,7 +1,8 @@
 # TxGraffiti Conjecture 3
 
 **Source:** [Davila–Brimkov–Pepper, Conjecture 3](https://arxiv.org/abs/2507.17780).  
-**Status:** Refuted; checked in Lean.
+**Status:** Refuted; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

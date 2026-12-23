@@ -1,7 +1,8 @@
 # Large-gap swap orbits and obstructions
 
 **Source:** [Serradilla-Merinero, Question 8.2](https://arxiv.org/abs/2612.26281v1).  
-**Status:** Both clauses answered; checked in Lean.
+**Status:** Both clauses answered; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

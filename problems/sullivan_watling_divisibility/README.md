@@ -1,7 +1,8 @@
 # Three conjectures on independent divisibility pairs
 
 **Source:** [Sullivan–Watling, Conjectures 6.5, 6.6 and 6.10 (2013)](https://math.colgate.edu/~integers/n65/n65.pdf).  
-**Status:** All three refuted; checked in Lean.
+**Status:** All three refuted; checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

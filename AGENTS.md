@@ -8,7 +8,6 @@
 | :--- | :--- |
 | [README.md](README.md) | Project landing page; link to the index rather than duplicating it. |
 | [RESULTS.md](RESULTS.md) | Complete index, grouped into proofs, refutations and partial results. |
-| [CREDITS.md](CREDITS.md) | Repository-wide human credits and AI disclosure. |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
 | `paper.tex`, `paper.pdf` | Manuscript source and rendered PDF, kept together. |
 | `lean/`, `scripts/`, `data/`, `notes/` | Formal proofs, reproducible checks, data and detailed notes. Create only the directories needed. |
@@ -24,7 +23,19 @@ Use a title, a `Source` line and a `Status` line, followed by:
 2. **Prior work**: the closest published or independent work and the difference from the result here. Link primary sources.
 3. **Verification and files**: label exactly what Lean, an analytic proof, or a program checks. Link to artefacts rather than copying signatures, full proof sketches, command transcripts or inventories.
 
-Prefer a single screen of text; move longer material to linked detail pages grouped by topic. Credit people only for documented roles and put AI disclosure in [CREDITS.md](CREDITS.md), not in problem READMEs. Do not remove citations, historical attribution, or disclosures required by a publication venue.
+Prefer a single screen of text; move longer material to linked detail pages grouped by topic. Do not remove citations, historical attribution, or disclosures required by a publication venue.
+
+## Authorship and AI disclosure
+
+Authorship is recorded on each problem page, in an `Author` line after `Status`. Credit people only for documented roles. The maintainer decides which case applies; when in doubt, use the last one and ask.
+
+| Case | Manuscript | Problem page |
+| :--- | :--- | :--- |
+| A person contributed and can defend the result | Their name and an AI disclosure | `Author: <name> (AI-assisted)` |
+| A person contributed but cannot yet defend it | No author, or their name marked as a draft under review, with an AI disclosure | `Author: <name> (draft under author review)` |
+| The result was obtained entirely with AI | `\author{}` | `Author: none (AI-generated). Maintainer: Álex Lidón Murcia` |
+
+The disclosure is a `\section*{AI disclosure}` adjusted to what actually happened, for example: “AI tools assisted with exploration, proof development, Lean formalization and checks. The author takes responsibility for the content.” A draft under review states that the verification is not finished instead of claiming responsibility for it.
 
 ## Verification and release
 

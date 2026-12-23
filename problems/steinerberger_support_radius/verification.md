@@ -15,7 +15,7 @@ The search was made on 22 December 2026 and repeated against the final statement
 
 ## 2. Mathematics: pass
 
-A reviewer who did not develop the argument read the sources and the full manuscript and reconstructed the proof. No mathematical error was found. The reviewer also tested the zero sum rule, the one-zero lemma and the budget lemma on 6000 random atomic measures without finding a violation. The minor points raised concerned the justification that $G(\mathrm it)\ne0$, the hypothesis $T>0$, the proof of the Kozma–Oravecz bound, the comparison with Schubr's work and this record. They were addressed, and the reviewer rechecked the corrected passages. One point was left as it is: the manuscript has no author or date line. AI use is disclosed in [CREDITS.md](../../CREDITS.md).
+A reviewer who did not develop the argument read the sources and the full manuscript and reconstructed the proof. No mathematical error was found. The reviewer also tested the zero sum rule, the one-zero lemma and the budget lemma on 6000 random atomic measures without finding a violation. The minor points raised concerned the justification that $G(\mathrm it)\ne0$, the hypothesis $T>0$, the proof of the Kozma–Oravecz bound, the comparison with Schubr's work and this record. They were addressed, and the reviewer rechecked the corrected passages. One point was left as it is: the manuscript has no author or date line. AI use is disclosed on the [problem page](README.md).
 
 ## 3. Formal and computational evidence: pass
 

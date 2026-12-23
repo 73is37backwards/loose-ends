@@ -1,7 +1,8 @@
 # Repeating interior blocks in sum-dominant sets
 
 **Source:** [Chu–Luntzlara–Miller–Shao, §6](https://math.colgate.edu/~integers/uproc5/uproc5.pdf).  
-**Status:** Partial; questions 1, 2 and 4 addressed in the stated scopes.
+**Status:** Partial; questions 1, 2 and 4 addressed in the stated scopes.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

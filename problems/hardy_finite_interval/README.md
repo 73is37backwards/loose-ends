@@ -4,6 +4,8 @@
 
 **Status.** Solved for Hardy's kernel, with power weights: the limit exists and has the conjectured value. It follows from an exact formula for the sharp constant. For other kernels see [homogeneous_finite_sections](../homogeneous_finite_sections).
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Let $p>1$, $q=p/(p-1)$, $0<a<b<\infty$, and let $d(a,b)$ be the best constant in

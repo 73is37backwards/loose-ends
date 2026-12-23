@@ -1,7 +1,8 @@
 # Erdős #727
 
 **Source:** [Erdős Problems #727](https://www.erdosproblems.com/727).  
-**Status:** Partial result; the cases $k=2,3$ are checked in Lean.
+**Status:** Partial result; the cases $k=2,3$ are checked in Lean.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

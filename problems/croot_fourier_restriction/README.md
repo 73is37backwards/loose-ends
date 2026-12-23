@@ -1,5 +1,7 @@
 # Croot's Fourier restriction problem
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 **Problem.** Croot–Lev (2007), Problem 7.7, asks whether functions with sufficiently close Fourier spectra necessarily have comparable subfunctions with similarly close spectra.
 
 **Result.** False, even for indicators. For every integer modulus $p\ge 2^{2^{20}}$, there exist indicators $f,g,h$, with $h\le f$, equal mass for $f,g$ exceeding $p/\log p$, and $h$ of half the mass of $f$, such that

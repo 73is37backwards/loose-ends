@@ -1,7 +1,8 @@
 # Asymmetric Balog–Szemerédi problem
 
 **Source:** [Croot–Lev (2007), Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16), contributed by Terence Tao.  
-**Status:** Refuted.
+**Status:** Refuted.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

@@ -1,7 +1,8 @@
 # Linear oriented saturation for distinct weights on prime tournaments
 
 **Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
-**Status:** Proved for prime bases with distinct weights; Lean plus external substructure results.
+**Status:** Proved for prime bases with distinct weights; Lean plus external substructure results.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 

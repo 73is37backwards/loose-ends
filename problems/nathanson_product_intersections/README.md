@@ -1,7 +1,8 @@
 # Nathanson: intersections of semigroup powers
 
 **Source:** [Nathanson, Problem 10 (v3; Problem 8 in v2)](https://arxiv.org/abs/2604.04781v3).  
-**Status:** Proved; intrinsic characterization.
+**Status:** Proved; intrinsic characterization.  
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
 
