@@ -47,6 +47,7 @@ theorem notFree {F : Finset (Finset α)} (hn : ¬ Free F) :
   classical
   simpa [Free] using hn
 
+omit [DecidableEq α] in
 theorem Fork.swap {b p q z : Finset α} (h : Fork b p q z) : Fork b q p z :=
   ⟨h.2.1,h.1,h.2.2.1.symm,h.2.2.2.1,h.2.2.2.2.2,h.2.2.2.2.1⟩
 

@@ -49,9 +49,7 @@ the following families:
   W_k=\{k^t:t\geq 0,\ t\in\mathbb Z\},
 \]
 with $k\geq3$, $k\geq2$, and $k\geq3$, respectively. The
-authors specifically identify the absence of a general construction
-for $V_p$ when $p$ is prime. We resolve that case and deduce the
-assertion for every $V_k$ and $W_k$.
+authors prove that $V_2$ and $V_3$ are already maximal in their Theorem~5 and observe following Problem~7 that $V_k\subseteq V_p$ whenever the prime $p$ divides $k$. They specifically identify the absence of a general construction for $V_p$ for primes $p\ge5$. We resolve that case and deduce the assertion for every $V_k$ and $W_k$.
 
 Sum-free multiplicative subgroups of finite fields have been studied
 by Alon and Bourgain \cite{AB}. The new step here is to show that
@@ -195,14 +193,12 @@ construction applies.
 \end{proof}
 
 \section{Verification and scope}
-\begin{sloppypar}
-The accompanying \textit{GDExt.lean} (Lean~4.36 with Mathlib) proves
-Theorem~\ref{thm:classification} as
-\texttt{maxGD\_iff\_maximal\_residues}. For a prime divisor $p$ of $k$ or
-of $k-1$, respectively, \texttt{V\_construction} and
-\texttt{W\_construction} prove that $S_H$ is a maximal GD set containing
-$V_k$ or $W_k$ whenever $H$ is an inclusion-maximal sum-free subgroup;
-\texttt{exists\_good\_max} shows that such an $H$ exists.
+The accompanying \textit{GDExt.lean} (Lean~4.36 with Mathlib) proves:
+\begin{itemize}
+\item \texttt{maxGD\_iff\_maximal\_residues}: Theorem~\ref{thm:classification}.
+\item \texttt{V\_construction} and \texttt{W\_construction}: maximality of $S_H$ and inclusion of $V_k$ or $W_k$ for prime divisors $p$ of $k$ or $k-1$, respectively, whenever $H$ is an inclusion-maximal sum-free subgroup.
+\item \texttt{exists\_good\_max}: existence of such an $H$.
+\end{itemize}
 The mere existence of a maximal GD extension follows from Zorn's lemma for
 every GD set; the content here is the explicit description of $S_H$. The
 algorithm that finds $H$ is part of the written proof. The kernel checks the
@@ -213,7 +209,6 @@ and independently checks computed examples for all primes less than
 $200$ by enumerating the cyclic subgroups of $\F_p^\times$.
 Neither the finite-field proof nor its infinite maximality conclusion
 depends on this finite computation.
-\end{sloppypar}
 
 The construction answers Problem~7 of \cite{DT} for the full
 arithmetic and geometric families. No maximal extension construction
