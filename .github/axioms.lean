@@ -97,6 +97,7 @@ import problems.szostok_linear_inequalities.lean.Main
 import problems.kiss_bisymmetric_reflexivity.lean.Main
 import problems.pales_jensen_differences.lean.Main
 import problems.pales_power_mean_stability.lean.Main
+import problems.freiman_local_ap_free.lean.SmallDensity
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -588,3 +589,7 @@ import problems.pales_power_mean_stability.lean.Main
 
 #print axioms PowerMeanStability.Approx.close
 #print axioms PowerMeanStability.stability_of_power_means
+
+#print axioms FreimanLocal.freiman_local_density
+#print axioms FreimanLocal.density34_exact
+#print axioms FreimanLocal.density58_exact
