@@ -10,7 +10,7 @@ A double occurrence word contains each symbol twice. Count words up to relabelin
 
 ## Prior work
 
-The source checked $3\le n\le20$. [Earlier insertion work](https://arxiv.org/abs/1811.11739) treats when different insertions give equivalent words.
+The source checked $3\le n\le20$ and established optimal maximal reductions (Theorem 3.3). [TrureTuring #38397](https://github.com/the-omega-institute/trureturing/pull/38397) proved the index-two count using the same typed-skeleton method earlier on 2 December 2026. The eventual polynomiality and index-three formula are separate contributions. [Earlier insertion work](https://arxiv.org/abs/1811.11739) treats when different insertions give equivalent words.
 
 ## Verification and files
 
