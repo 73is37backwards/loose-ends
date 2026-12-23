@@ -1,3 +1,10 @@
+/-
+Upstream: Rotem Ashkenazi, lean-classics, commit
+7f3ccc270d7261c7d9a0f7c9f411d5d36f83a1e7 (Apache-2.0; see LICENSE).
+Modified for this repository: added the Lean module/public-section wrapper.
+No theorem statements were changed.
+-/
+
 module
 
 public import Mathlib
