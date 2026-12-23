@@ -67,7 +67,7 @@ Otherwise, put $X=2kh^2/(k-s^2)$. Then $N_0\ge k$ and $N_0+3-4h=3+\lceil X\rceil
 $$p^2-p+2\ \le\ N(p,2)\ \le\ 2p^2+2p-4 .$$
 For even $k$, parity gives $N(k,2)=N(k,1)=2^t(k-1)+1\le k^2-k+1$, where $2^t\,\|\,k$.
 
-Part 3 settles the order of growth of $N(p,2)$ over the primes. The constant is not settled. On the forum it is conjectured that $N(k,2)\le k^2$, and that $N(p,2)=p^2-p+2$ for primes $p\ge11$.
+Part 3 settles the order of growth of $N(p,2)$ over the primes. The leading constant was not settled by this argument. Subsequent work [by Perez-Valseca](https://github.com/alejandroperezvalseca/erdos-176) reports the bound $N(k,2)\le k^2$, the limit $N(p,2)/p^2\to1$, and the counterexample $p=31$ to the proposed prime formula. That work credits the weighted second moment here as an antecedent of its general bounds. See [NOTES.md](NOTES.md#prior-and-independent-work) for the exact computational trust assumptions and a direct check of the stripe lower bound.
 
 **Remarks.**
 1. *Comparison with the paper.* The hypothesis $\ell\le1+\sqrt{k/20}$ of Theorems 1–2 of [paper.pdf](paper.pdf) implies $\ell<\sqrt k$ for $k\ge2$, and then $k/(k-s^2)$ is bounded by an absolute constant. So Theorem 4 gives $O(k^2)$ in that range, against $7k^{5/2}$ and $C_\delta k^{2+\delta}$ in the paper. The weights $W$ vanish linearly at both ends of $[N]$, so no boundary term appears. This replaces the cut-off functions, Taylor expansions and bootstrap of the paper.

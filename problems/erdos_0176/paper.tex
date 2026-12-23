@@ -17,7 +17,7 @@
 
 \title[Discrepancy of $k$-term progressions]{Erd\H{o}s Problem \#176: \\ an upper bound $N(k,\ell)\le C_\delta k^{2+\delta}$}
 \author{}
-\date{3 December 2026}
+\date{3 December 2026; bibliographic update 23 December 2026}
 
 \begin{document}
 
@@ -42,7 +42,9 @@ For integers $k\ge1$ and $\ell\ge1$ let $N(k,\ell)$ be the least $N$ such that
 every $f\colon[N]=\{1,\dots,N\}\to\{-1,1\}$ admits a $k$-term arithmetic
 progression $P=\{a,a+d,\dots,a+(k-1)d\}\subseteq[N]$, $d\ge1$, with
 $|\sum_{n\in P}f(n)|\ge\ell$. This is Problem \#176 on erdosproblems.com
-\cite{EP176}, from \cite{ErGr80}. For $\ell=k$ it is the van der Waerden number
+\cite{EP176}, from \cite{ErGr80} and earlier work of Erd\H{o}s
+\cite{Er63}. We use the modern absolute, non-strict threshold; a strict
+absolute threshold is converted by rounding to the next admissible integer. For $\ell=k$ it is the van der Waerden number
 $W(k)$. Spencer \cite{Sp73} proved that $N(k,1)=2^t(k-1)+1$ when
 $k=2^tm$ with $m$ odd. Erd\H{o}s and Graham wrote that ``no decent bound'' was
 known even for $N(k,2)$. They asked whether $N(k,ck)\le C^k$, and the problem
@@ -63,7 +65,7 @@ To see this, colour $[p(p-1)+1]$ $p$-periodically, positive on the residues
 $1,\dots,(p+1)/2$, and then flip the last $(p-1)/2$ entries of the residue
 class of $1$. A progression of difference less than $p$ meets every residue
 class once. The only progression of difference $p$ is the class of $1$
-\cite{EP176,Lystad}. On the forum it is conjectured that $N(k,2)\le k^2$ for
+\cite{EP176,Lystad}. On the forum it was conjectured that $N(k,2)\le k^2$ for
 all $k$, and that $N(p,2)=p^2-p+2$ for primes $p\ge 11$.
 
 On the upper side, Hunter announced on the forum (1 April 2026) a simple
@@ -95,7 +97,16 @@ $N(p,2)=p^{2+o(1)}$.
 the bounds of this paper: it gives $N(k,c\sqrt k)=O_c(k^2)$ for fixed
 $0<c<1$, and $N(p,2)\le2p^2+2p-4$ for odd primes $p$. A negative answer to the
 question whether $N(k,ck)\le C^k$ was reported in December 2026 in the Davis
-collection \cite{Davis176}. The argument below is independent of both.
+collection \cite{Davis176}. Later, Antigravity and GPT, coordinated by Hua Tu
+\cite{Tu176} reported a quadratic bound and the stripe lower bound
+$N(2^m-1,2)\ge(2^m-1)^2$ for $m\ge2$. Perez-Valseca \cite{PV176}
+reported $N(k,2)\le k^2$ for every $k\ge2$, and
+$N(p,2)/p^2\to1$ along the primes. His source explicitly credits
+the Gram note as an antecedent of his general bounds. The universal square
+bound uses native computation for 62 finite cases; the full external
+formalization has not been independently replayed here. The stripe bound
+at $p=31$ refutes the proposed formula $p^2-p+2$. These later results
+leave the historical Fourier argument below unchanged.
 
 The proofs use only progressions of difference $d\le 2k-1$. The threshold
 with this restriction is at least $N(k,\ell)$, so an upper bound for the
@@ -473,8 +484,8 @@ at $k=400$
 \end{remark}
 
 \subsection*{Use of AI}
-The argument was found and written with the assistance of an AI model
-(Claude, Anthropic), working under the author's direction. The lemmas were
+The argument was developed and written in AI-assisted research
+(Claude, Anthropic). The lemmas were
 checked numerically by the scripts in the repository. The proofs above have
 been read line by line, but have not been formalised.
 
@@ -486,6 +497,10 @@ thresholds} (written proof, December 2026),
 \url{https://www.erdosproblems.com/176}, and its forum thread (comments by
 Z.~Hunter, A.~Adenwalla, N.~Sothanaphan, K.~Kitamura and others, 2025--2026),
 accessed 3 December 2026.
+\bibitem{Er63} P.~Erd\H{o}s,
+\emph{Ramsey \'es Van der Waerden t\'etel\'evel kapcsolatos kombinatorikai k\'erd\'esekr\H{o}l},
+Mat. Lapok 14 (1963), 29--37, specifically p.~32,
+\url{https://users.renyi.hu/~p_erdos/1963-15.pdf}.
 \bibitem{ErGr80} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and new problems and
 results in combinatorial number theory}, Monographies de L'Enseignement
 Math\'ematique 28, Gen\`eve, 1980.
@@ -499,6 +514,14 @@ attempt for $N(k,\sqrt k)$}, \url{https://github.com/KitaKen1/erdos176-nksqrtk-p
 \bibitem{Lystad} T.~A.~Lystad, \emph{Erd\H{o}s Problem 176 --- exact small
 values of the discrepancy threshold $N(k,2)$ with machine-checkable DRAT
 certificates}, Zenodo 21840279, 2026.
+\bibitem{PV176} A.~Perez-Valseca,
+\emph{Discrepancy on arithmetic progressions of fixed length},
+21 December 2026, repository and formal proof,
+\url{https://github.com/alejandroperezvalseca/erdos-176}.
+\bibitem{Tu176} Antigravity (Gemini 4 Neon) and GPT (gpt-6.3-astra), coordinated by Hua Tu,
+\emph{Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy},
+v1.0.0, 12 December 2026,
+\url{https://github.com/thpvz1437/erdos-176-quadratic-discrepancy}.
 \bibitem{Sp73} J.~Spencer, Problem 185, \emph{Canad.\ Math.\ Bull.} (1973),
 as cited in \cite{EP176}.
 \end{thebibliography}

@@ -1,7 +1,7 @@
 # Erdős #176: discrepancy of k-term progressions
 
 **Source:** [Erdős Problems #176](https://www.erdosproblems.com/176).  
-**Status:** Partial result here; the proportional-threshold question was answered externally.  
+**Status:** Partial result here; stronger discrepancy-two bounds and a negative proportional-threshold answer have been reported externally.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -10,7 +10,7 @@ Let $N(k,\ell)$ be the least interval length needed to force a $k$-term progress
 
 ## Prior work
 
-The [Davis collection](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/) disproves a fixed exponential upper bound at proportional thresholds. That written proof is separate. The Gram note supersedes this repository's older paper bounds.
+The [Davis collection](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/) disproves a fixed exponential upper bound at proportional thresholds. The Gram note supersedes this repository's older paper bounds. [Perez-Valseca (21 December 2026)](https://github.com/alejandroperezvalseca/erdos-176) reports $N(k,2)\le k^2$ with finite computer-assisted checks, and explicitly credits our Gram argument as an antecedent of the general bounds. See the [technical notes](NOTES.md#prior-and-independent-work) for precise scope and verification.
 
 ## Verification and files
 

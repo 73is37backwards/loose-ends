@@ -2,11 +2,11 @@
 
 [Problem overview](README.md)
 
-Source: [erdosproblems.com/176](https://www.erdosproblems.com/176), from Erdős and Graham (1980) and earlier papers of Erdős.
+Source: [erdosproblems.com/176](https://www.erdosproblems.com/176), from Erdős and Graham (1980) and earlier papers of Erdős. The [1963 paper, p. 32](https://users.renyi.hu/~p_erdos/1963-15.pdf) uses an absolute, non-strict threshold. The [1979 text, p. 331](https://www.renyi.hu/~p_erdos/1979-07.pdf) displays a signed strict inequality, although its prose treats the two classes symmetrically; the meaningful strict absolute-value version is equivalent to our non-strict version after rounding to the next admissible integer. We use the modern absolute, non-strict convention throughout.
 
 Let $N(k,\ell)$ be the least $N$ such that every $f\colon\{1,\dots,N\}\to\{-1,1\}$ has a $k$-term arithmetic progression $P$ with $|\sum_{n\in P}f(n)|\ge\ell$. The problem asks for good upper bounds. In particular, is $N(k,ck)\le C^k$, and what about $N(k,2)$ and $N(k,\sqrt k)$? Erdős and Graham wrote that "no decent bound" was known even for $N(k,2)$.
 
-**Our contribution is separate and partial.** For fixed $0<c<1$, $N(k,c\sqrt k)=O_c(k^2)$. In particular, $p^2-p+2\le N(p,2)\le 2p^2+2p-4$ for odd primes $p$. The 4 December 2026 [Gram-matrix argument](gram_carry_rank.md) supersedes the older bounds in our paper. The external proof does not settle the small or square-root thresholds.
+**Our contribution is separate and partial.** For fixed $0<c<1$, $N(k,c\sqrt k)=O_c(k^2)$. In particular, $p^2-p+2\le N(p,2)\le 2p^2+2p-4$ for odd primes $p$. The 4 December 2026 [Gram-matrix argument](gram_carry_rank.md) supersedes the older bounds in our paper. The Davis proof concerns proportional thresholds, not the small or square-root thresholds. Later work on the latter two is described below.
 
 ## Result
 
@@ -22,7 +22,7 @@ Let $N(k,\ell)$ be the least $N$ such that every $f\colon\{1,\dots,N\}\to\{-1,1\
   - an obstruction to extending it;
   - an open sufficient condition for a negative answer.
 
-The previous upper bound was $O(k^3)$ (see the last section).
+The previous upper bound known to us on 4 December was $O(k^3)$ (see the last section).
 
 ## Proof sketch
 
@@ -71,6 +71,9 @@ All scripts need only Python 3; `fourier_lemmas.py` also needs NumPy. These are 
 - **Z. Hunter** (forum, 1 April 2026) announced a simple argument giving $N(k,c\sqrt k)=O(k^3)$, with others, "to appear in a note". Steps 1–2 above are presumably that argument; we have not seen the note.
 - **K. Kitamura** formalised in Lean $N(k,2)\le\lfloor 2(k^2-1)(k-1)(2k+1)/(k-3)\rfloor+1$ for $k\ge5$ ([repository](https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean), 21 June 2026) and $N(k,\sqrt k)=O(k^5)$ ([repository](https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean), 23 June 2026). N. Sothanaphan screened the first and noted its relation to Hunter's argument.
 - Exact values and the lower bound $N(p,2)\ge p(p-1)+2$: Goss ([Zenodo 21430486](https://zenodo.org/records/21430486), 18 July 2026, and the forum, 19 June 2026), T. A. Lystad ([Zenodo 21840279](https://zenodo.org/records/21840279), DRAT certificates through k = 15, and the forum, 10 August 2026), [Leo-Y-Zhang/DiscrepancyRecords](https://github.com/Leo-Y-Zhang/DiscrepancyRecords) ($N(17,2)=274$, not yet DRAT-checked) and [yotammanor/erdos-176-n19](https://github.com/yotammanor/erdos-176-n19) ($N(19,2)\ge344$). Sequence [A398541](https://oeis.org/A398541).
-- On the forum it is conjectured that $N(k,2)\le k^2$, and that $N(p,2)=p^2-p+2$ for primes $p\ge11$. Both remain open.
+- The forum conjectured $N(k,2)\le k^2$ and $N(p,2)=p^2-p+2$ for primes $p\ge11$. The following later results address these conjectures.
+- **Antigravity (Gemini 4 Neon) and GPT (gpt-6.3-astra), coordinated by Hua Tu (12 December 2026):** [Quadratic Bounds for Fixed-Length Arithmetic Progression Discrepancy, v1.0.0](https://github.com/thpvz1437/erdos-176-quadratic-discrepancy/tree/v1.0.0), reports $N(k,2)\le18k^2$, quadratic bounds at rational fractions of $\sqrt{k}$ (with the classical Matoušek–Spencer lower bound giving the real-valued order), and the stripe lower bound $N(2^m-1,2)\ge(2^m-1)^2$ for $m\ge2$.
+- **Alejandro Perez-Valseca (21 December 2026):** [repository and proof](https://github.com/alejandroperezvalseca/erdos-176) (source revision [89494b0](https://github.com/alejandroperezvalseca/erdos-176/tree/89494b0a114a461e55065f3a0f78ae82cf49f370)) reports $N(k,2)\le k^2$ for every $k\ge2$, equality for Mersenne lengths $k=2^m-1$ and $N(p,2)/p^2\to1$ along primes. It explicitly credits the weighted second moment in our Gram note as an antecedent of its general bounds. Its universal square bound uses standard axioms for $k\ge148$, but the 62 remaining odd lengths use native computation and trust the Lean compiler. The exact endpoint and scope were checked in [CheckUniversal.lean](https://github.com/alejandroperezvalseca/erdos-176/blob/89494b0a114a461e55065f3a0f78ae82cf49f370/formal/CheckUniversal.lean); the entire external proof was not independently replayed here. An [independent reproduction report](https://www.erdosproblemaday.com/day/176-discrepancy-two-square-bound-lean-rebuilt) records rebuilding an earlier pinned revision; it is not peer review. The same repository reports standard-axiom proofs of $N(k,2)\le3^k$ for $k\ge2$ and $N(k,\sqrt{k})\le3^k$ for $k\ge1$.
+- **Direct check of the stripe counterexample.** For $k=2^m-1$, put $L=k+1$ and colour $[k^2-1]$ periodically with $L/2$ plus signs followed by $L/2$ minus signs. Any allowed $k$-term progression has step $d<L$. A progression of $L$ terms in the infinite repetition has sum zero: its visited residues modulo $L$ pair with their translates by $L/2$, because $\gcd(d,L)$ divides $L/2$. Removing the last term leaves sum $\pm1$. Thus $N(k,2)\ge k^2$. At prime $k=31$, this gives $N(31,2)\ge961>932=31^2-31+2$, refuting the proposed prime formula. This elementary construction, credited above, was also checked for every progression in the five lengths $3,7,15,31,63$.
 - Search on 3–4 December 2026 (erdosproblems page and forum, arXiv, Zenodo, GitHub): we found no upper bound below $O(k^3)$ other than the ones here. Zach Hunter is listed on the problem page as currently working on it.
 - OpenAI, *Quantitative superexponential bounds for van der Waerden numbers* ([preprint](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf), 23 September 2026), proves $W(k)>k^{10^{-5}k}$. Since $N(k,k)=W(k)$, an exponential bound fails at $c=1$. Sections 2–5 of the note use its construction.
