@@ -1,8 +1,8 @@
 # The growth rate forced by the Feldheim–Feldheim theorem
 
-**Source.** S. Steinerberger, *A sharp estimate for probability distributions* (2019), [§1.3](https://arxiv.org/abs/1801.00663), and *Some open problems* (version of 6 January 2025), [Problem 27, pp. 29–30](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf).
+**Source:** S. Steinerberger, *A sharp estimate for probability distributions* (2019), [§1.3](https://arxiv.org/abs/1801.00663), and *Some open problems* (version of 6 January 2025), [Problem 27, pp. 29–30](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf).
 
-**Status.** The two proposed constants were refuted, and the existence of smaller ones proved, by [OpenAI Codex and Davis (November 2026)](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/steinerberger-feldheim-tail). The growth rate at arbitrarily large thresholds is determined here for all laws of finite mean. The best constants in the single-threshold bounds remain open.
+**Status:** The two proposed constants were refuted, and the existence of smaller ones proved, by [OpenAI Codex and Davis (November 2026)](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/steinerberger-feldheim-tail). The growth rate at arbitrarily large thresholds is determined here for all laws of finite mean. The best constants in the single-threshold bounds remain open.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

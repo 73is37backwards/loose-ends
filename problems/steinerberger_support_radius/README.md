@@ -1,8 +1,8 @@
 # The sharp constant in Steinerberger's support question
 
-**Source.** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).
+**Source:** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).
 
-**Status.** The question was first answered affirmatively by [Schubr (10 December 2026)](https://doi.org/10.5281/zenodo.25077002), with constant $1/(4\sqrt2)$. The optimal constant $1/(\pi\sqrt2)$ is proved here. The order of magnitude in Kozma–Oravecz's Question 2 is determined; an exact formula remains open.
+**Status:** The question was first answered affirmatively by [Schubr (10 December 2026)](https://doi.org/10.5281/zenodo.25077002), with constant $1/(4\sqrt2)$. The optimal constant $1/(\pi\sqrt2)$ is proved here. The order of magnitude in Kozma–Oravecz's Question 2 is determined; an exact formula remains open.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

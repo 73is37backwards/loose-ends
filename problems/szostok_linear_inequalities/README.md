@@ -1,8 +1,8 @@
 # Szostok's conjecture on linear functional inequalities
 
-**Source.** T. Szostok, *Remark (Open problem on linear functional inequalities)*, in: Report of Meeting, The Twentieth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 34 (2020)](https://doi.org/10.2478/amsil-2020-0007), pp. 301–302.
+**Source:** T. Szostok, *Remark (Open problem on linear functional inequalities)*, in: Report of Meeting, The Twentieth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 34 (2020)](https://doi.org/10.2478/amsil-2020-0007), pp. 301–302.
 
-**Status.** Disproved for every odd $k$. For even $k$ the hypothesis is never satisfied.
+**Status:** Disproved for every odd $k$. For even $k$ the hypothesis is never satisfied.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 

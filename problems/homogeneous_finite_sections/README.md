@@ -1,8 +1,8 @@
 # Finite sections of integral operators with homogeneous kernels
 
-**Source.** J. J. Bolmarcich, *The behavior of the maximum value of finite sections of a class of bilinear forms*, J. Math. Anal. Appl. 56 (1976), 84–101 ([doi](https://doi.org/10.1016/0022-247X(76)90009-3)), Conjecture on p. 87.
+**Source:** J. J. Bolmarcich, *The behavior of the maximum value of finite sections of a class of bilinear forms*, J. Math. Anal. Appl. 56 (1976), 84–101 ([doi](https://doi.org/10.1016/0022-247X(76)90009-3)), Conjecture on p. 87.
 
-**Status.** Solved, for integral operators and for finite sums, with the conjectured error terms.
+**Status:** Solved, for integral operators and for finite sums, with the conjectured error terms.
 
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
