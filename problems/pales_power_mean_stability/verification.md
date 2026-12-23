@@ -9,7 +9,7 @@ Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not ap
 | $M=(M_n)$ quasi-arithmetic on $\mathbb R_+$ and $\varepsilon$-multiplicative; is there $p\in\mathbb R$ with $\varepsilon\le H_{p,n}(x)/M_n(x)\le1/\varepsilon$ for all $n$ and $x\in\mathbb R_+^n$? | Yes, with the same $\varepsilon$: Theorem 1 |
 | The case $\varepsilon=1$ | Known, stated in the source |
 
-The definition of $\varepsilon$-multiplicative means is that of the source. The source writes "for some $\varepsilon\ge0$"; for $\varepsilon=0$ hypothesis and conclusion are empty, and for $\varepsilon>1$ no mean satisfies the hypothesis. Theorem 2 is the same statement for certainty equivalents.
+The definition of $\varepsilon$-multiplicative means is that of the source. The source writes "for some $\varepsilon\ge0$" in its question but defines multiplicativity only for $\varepsilon>0$; no reciprocal is defined at zero. For $\varepsilon>1$ no mean satisfies the hypothesis. Theorem 2 is the same statement for certainty equivalents.
 
 The searches were made on 23 December 2026, for the statement on means and for the additive form. They covered the web, arXiv, Crossref, OpenAlex, Zenodo, GitHub code and issues, and the later reports of the same seminar. The closest result found is the theorem of Mu, Pomatto, Strack and Tamuz (2024) on exactly additive monotone statistics; it does not treat approximate additivity. No earlier answer was found. This is not a guarantee of priority.
 
@@ -44,3 +44,5 @@ The PDF was built from the final source with Tectonic, without warnings or unres
 ## 5. Release: pass
 
 Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/85) before merging: the full build (20039 jobs) completed, and the global audit reports only standard axioms for 437 of 437 listed theorems.
+
+The 23 December audit checked the original 2008 report, p. 95: the definition explicitly assumes $\varepsilon>0$, although the subsequent question prints $\varepsilon\ge0$. The positive range is the literal domain of the reciprocal bounds. The source of the exact-additive representation used for context (Mu–Pomatto–Strack–Tamuz, 2024, Theorem 1) was also checked in the author version.
