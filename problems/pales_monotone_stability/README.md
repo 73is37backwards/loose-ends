@@ -20,7 +20,7 @@ We prove, for every real inner product space of dimension at least two:
 
 ## Verification and files
 
-Lean proves all the statements above, with no external premise.
+Lean proves the statements in the two bullets above, with no external premise.
 
 - [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

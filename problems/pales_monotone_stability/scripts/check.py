@@ -5,8 +5,13 @@ Usage: python3 check.py        (a few seconds; needs numpy)
 1. Lemma 4 on a grid of ratios b/a.
 2. Lemma 5: the inequality F(z) >= F(x) + <P(x), z - x> - 2|z - x| and P(x_k) = v_k, at random points
    on several scales.  Control: without the drift in the normal direction the inequality fails.
+   (The inequality for F itself holds for every maximum of cones with these slopes, so the informative
+   parts are the values P(x_k) and the control.)
 3. Lemma 6: the sum over consecutive points is at most 1/4 - (log N)/2.
-4. Lemma 8: for two blocks along a line, the glued maximum is attained by the block of the point.
+4. Lemma 8 for two blocks: the inequality of Lemma 5 holds for the glued function, and on each ball
+   the maximum is attained by the block of that ball.  The second part is the informative one.
+
+Lemma 7 is not tested here.
 """
 import numpy as np
 
@@ -55,11 +60,21 @@ low = (f - f[:, None] - (v[:, None] * (x - x[:, None])).sum(-1) + 2 * np.linalg.
 assert low < -1
 print(f"control without drift: violation {low:.3f}")
 
-one, two = block(9), block(27, s=0.5, y=(100.0, 3.0))
-z = np.r_[one[0], two[0]]
-a, b = cones(z, *one).max(1), cones(z, *two).max(1)
-gap = np.abs(a - b).max()
-b = b + gap / 20 * (z[:, 0] - 55)
-assert (a[:9] >= b[:9]).all() and (b[9:] >= a[9:]).all()
+# Two blocks in the balls of radius rho about y = (0, 0) and (8, 0), glued as in Lemma 8.
+rho, ys, sizes = 2.0, [(0.0, 0.0), (8.0, 0.0)], [9, 27]
+one, two = [block(n, s=rho / (n + 1), y=y) for n, y in zip(sizes, ys)]
+radius = 1 + 2 * rho + 8
+tau, slack = 4.0, 2.0
+bound = max((abs(f) + (np.linalg.norm(v, axis=1) + 2) * (radius + np.linalg.norm(x, axis=1))).max()
+            for x, v, f in (one, two))
+lam = 2 * bound / slack
+x = np.r_[one[0], two[0]]
+v = np.r_[one[1], two[1] + [lam, 0]]
+f = np.r_[one[2], two[2] + lam * (two[0][:, 0] - tau)]
+ball = rng.normal(size=(600, 2))
+ball *= rho * np.sqrt(rng.random((600, 1))) / np.linalg.norm(ball, axis=1, keepdims=True)
+z = np.r_[ball[:300] + ys[0], ball[300:] + ys[1], rng.uniform(-6, 14, (600, 2))]
+low, i = worst(z, x, v, f)
+assert low >= -2 - 1e-6 and (i[:300] < 9).all() and (i[300:600] >= 9).all()
 print("gluing: ok")
 print("all checks passed")

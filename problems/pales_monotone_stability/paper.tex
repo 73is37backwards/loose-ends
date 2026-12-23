@@ -15,7 +15,7 @@
 {\Large\bfseries Monotone maps are not Hyers--Ulam stable\\[2pt] in dimension two or more}
 \end{center}
 \begin{abstract}
-Let $D\subset\R^n$ be open and convex. A map $p:D\to\R^n$ is called $\eps$-nondecreasing if $\ip{p(x)-p(y)}{x-y}\ge-\eps\|x-y\|$ for all $x,y\in D$. In 2019 P\'ales asked whether there is a constant $c_n$ such that every $\eps$-nondecreasing map is within uniform distance $c_n\eps$ of a map that is nondecreasing, that is, monotone. For $n=1$ this holds with $c_1=1/2$. We show that for $n\ge2$ no such constant exists, for any nonempty $D$. More precisely, on every such $D$ there is an $\eps$-nondecreasing map that is not at finite distance from any monotone map. The same construction shows that a theorem of P\'ales on the decomposition of approximately convex functions of one variable into a convex, a Lipschitz and a bounded function has no analogue in dimension two or more.
+Let $D\subset\R^n$ be open and convex. A map $p:D\to\R^n$ is called $\eps$-nondecreasing if $\ip{p(x)-p(y)}{x-y}\ge-\eps\|x-y\|$ for all $x,y\in D$. In 2019 P\'ales asked whether there is a constant $c_n$ such that every $\eps$-nondecreasing map is within uniform distance $c_n\eps$ of a map that is nondecreasing, that is, monotone. For $n=1$ this holds with $c_1=1/2$. We show that for $n\ge2$ no such constant exists, for any nonempty $D$. More precisely, on every such $D$ there is an $\eps$-nondecreasing map that is not at finite distance from any monotone map. The same construction shows that a theorem of P\'ales on the decomposition of approximately convex functions of one variable into a convex, a Lipschitz and a bounded function has no analogue on a whole space of dimension two or more.
 \end{abstract}
 
 \section{Results}
@@ -50,6 +50,9 @@ Let $E$ be a real inner product space with $\dim E\ge2$, let $D\subset E$ be ope
 \begin{corollary}\label{answer}
 For $n\ge2$ and every nonempty open convex $D\subset\R^n$, the answer to the problem of P\'ales is negative.
 \end{corollary}
+\begin{proof}
+Apply Theorem \ref{main} (i) with $\eps=1$.
+\end{proof}
 
 P\'ales \cite{PalA} proved that a function $f$ on an interval satisfies \eqref{conv} up to an additional constant $\delta$ on the right-hand side, for some $\eps$ and $\delta$, if and only if it is the sum of a convex function, a Lipschitz function and a bounded function. On the whole space this characterization fails already for $\delta=0$.
 
@@ -57,7 +60,7 @@ P\'ales \cite{PalA} proved that a function $f$ on an interval satisfies \eqref{c
 Let $E$ be a real inner product space with $\dim E\ge2$ and let $\eps>0$. There is an $\eps$-convex function on $E$ that is not the sum of a convex function, a Lipschitz function and a bounded function.
 \end{theorem}
 
-Approximately convex functions and approximately monotone operators have been studied in many papers, for example \cite{JLT,NP}. We have not found the problem, or the question whether $\eps$-convex functions of several variables are Lipschitz perturbations of convex functions, treated in the literature.
+Approximately convex functions and approximately monotone operators have been studied in many papers, for example \cite{JLT,LNT,NP}. We have not found the problem, or the question whether $\eps$-convex functions of several variables are Lipschitz perturbations of convex functions, treated in the literature.
 
 Theorems \ref{main} and \ref{whole} and Corollary \ref{answer} have been formalized in Lean 4 with Mathlib.
 
@@ -123,28 +126,28 @@ As $q$ is monotone, $0\le\sum_k\ip{q(x_{k+1})-q(x_k)}{u_k}\le\frac14-\frac12\log
 \end{proof}
 
 \begin{lemma}\label{lowerconv}
-Let $D\subset E$ be convex with $x_1,\dots,x_N\in D$, let $g:D\to\R$ be convex, and let $C,m\ge0$ satisfy $2Nm\le s$ and
+Let $D\subset E$ be convex with $x_1,\dots,x_N\in D$, let $g:D\to\R$ be convex, and let $C,\eta\ge0$ satisfy $2N\eta\le s$ and
 \begin{equation}\label{gsub}
- g(z)\ge g(x_k)+\ip{v_k}{z-x_k}-C\|z-x_k\|-m\qquad(z\in D,\ 1\le k\le N).
+ g(z)\ge g(x_k)+\ip{v_k}{z-x_k}-C\|z-x_k\|-\eta\qquad(z\in D,\ 1\le k\le N).
 \end{equation}
 Then $\log N\le7+12C$.
 \end{lemma}
 \begin{proof}
 Let $m_k=\frac12(x_k+x_{k+1})$ and $d_k=(g(m_k)-g(x_k))/s$ for $1\le k<N$. We show by induction that
 \begin{equation}\label{dk}
- d_k\ge-\frac58-C-\frac14\log k-C\beta(k-1)-(2k-1)\frac ms .
+ d_k\ge-\frac58-C-\frac14\log k-C\beta(k-1)-(2k-1)\frac\eta s .
 \end{equation}
 We have $\ip{v_1}{u_1}=-\frac12-\frac34=-\frac54$, so \eqref{gsub} with $z=m_1=x_1+\frac s2u_1$ gives \eqref{dk} for $k=1$. Let $2\le k<N$. By convexity, $g(x_k)-g(m_{k-1})\ge g(m_{k-1})-g(x_{k-1})=sd_{k-1}$. Moreover, $\frac12(m_{k-1}+m_k)=x_k+\frac s4(u_k-u_{k-1})=x_k+\frac{s\beta}2e_2$, and convexity and \eqref{gsub} give
 \[
- g(m_{k-1})+g(m_k)\ge2g\Bigl(x_k+\frac{s\beta}2e_2\Bigr)\ge2g(x_k)-\frac s{4k}-Cs\beta-2m .
+ g(m_{k-1})+g(m_k)\ge2g\Bigl(x_k+\frac{s\beta}2e_2\Bigr)\ge2g(x_k)-\frac s{4k}-Cs\beta-2\eta .
 \]
-Hence $d_k\ge d_{k-1}-\frac1{4k}-C\beta-\frac{2m}s$, and $\frac1k\le\log\frac k{k-1}$ completes the induction.
+Hence $d_k\ge d_{k-1}-\frac1{4k}-C\beta-\frac{2\eta}s$, and $\frac1k\le\log\frac k{k-1}$ completes the induction.
 
 Let $k=N-1$. By convexity, $g(x_N)-g(m_{N-1})\ge sd_{N-1}$. By \eqref{gsub} for $x_N$ and $z=m_{N-1}=x_N-\frac s2u_{N-1}$,
 \[
- g(x_N)-g(m_{N-1})\le\frac s2\ip{v_N}{u_{N-1}}+Cs+m\le-\frac s2\Bigl(\log N+\frac12\Bigr)+Cs+m .
+ g(x_N)-g(m_{N-1})\le\frac s2\ip{v_N}{u_{N-1}}+Cs+\eta\le-\frac s2\Bigl(\log N+\frac12\Bigr)+Cs+\eta .
 \]
-Together with \eqref{dk}, $\beta(N-2)\le1$ and $(2N-2)m\le s$ we obtain $\frac12\log N+\frac14\le\frac58+3C+\frac14\log N+1$.
+Together with \eqref{dk}, $\beta(N-2)\le1$ and $(2N-2)\eta\le s$ we obtain $\frac12\log N+\frac14\le\frac58+3C+\frac14\log N+1$.
 \end{proof}
 
 \section{Gluing}
@@ -181,19 +184,20 @@ Let $e_1,e_2\in E$ be orthonormal. Since $D$ is open, the set $\{\ip{e_1}x:x\in 
 \[
  g_0(z)\ge g_0(x)+\ip{p_0(x)}{z-x}-\Bigl(2+\frac{4L}\eps\Bigr)\|z-x\| .
 \]
-For the points of the $n$-th block, the convex function $g_0-\ip{w_n}\cdot$ therefore satisfies \eqref{gsub} with $C=2+4L/\eps$ and $m=0$. By Lemma \ref{lowerconv}, $n+1\le7+12C$ for every $n$, a contradiction.
+For the points of the $n$-th block, the convex function $g_0-\ip{w_n}\cdot$ therefore satisfies \eqref{gsub} with $C=2+4L/\eps$ and $\eta=0$. By Lemma \ref{lowerconv}, $n+1\le7+12C$ for every $n$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{whole}]
-Let $D=E$, $N_n=3^{n+1}$, $\rho_n=2(n+1)N_n(N_n+1)$ and $y_n=t_ne_1$ with $t_n=4\sum_{i\le n}\rho_i$. As $\rho_n$ is increasing and $t_{n+1}-t_n=4\rho_{n+1}$, the conditions of Lemma \ref{glue} hold. Define $s_n$, $f_0$, $p_0$ and $f=\frac\eps4f_0$ as in the previous proof. Then $f$ is $\eps$-convex. Suppose that $f=g+\ell+b$, where $g$ is convex, $\ell$ has Lipschitz constant $L$ and $|b|\le M$. As before, $\frac4\eps g-\ip{w_n}\cdot$ satisfies \eqref{gsub} on the $n$-th block with $C=2+4L/\eps$ and $m=8M/\eps$. Since $s_n=2(n+1)N_n$, the condition $2N_nm\le s_n$ holds if $n+1\ge8M/\eps$. So Lemma \ref{lowerconv} gives $n+1\le7+12C$ for all large $n$, a contradiction.
+Let $D=E$, $N_n=3^{n+1}$, $\rho_n=2(n+1)N_n(N_n+1)$ and $y_n=t_ne_1$ with $t_n=4\sum_{i\le n}\rho_i$. As $\rho_n$ is increasing and $t_{n+1}-t_n=4\rho_{n+1}$, the conditions of Lemma \ref{glue} hold. Define $s_n$, $f_0$, $p_0$ and $f=\frac\eps4f_0$ as in the previous proof. Then $f$ is $\eps$-convex. Suppose that $f=g+\ell+b$, where $g$ is convex, $\ell$ has Lipschitz constant $L$ and $|b|\le M$. As before, $\frac4\eps g-\ip{w_n}\cdot$ satisfies \eqref{gsub} on the $n$-th block with $C=2+4L/\eps$ and $\eta=8M/\eps$. Since $s_n=2(n+1)N_n$, the condition $2N_n\eta\le s_n$ holds if $n+1\ge8M/\eps$. So Lemma \ref{lowerconv} gives $n+1\le7+12C$ for all large $n$, a contradiction.
 \end{proof}
 
 \begin{remark}
-The map $p$ satisfies more than \eqref{mono}. By \eqref{sub}, $\sum_i\ip{p(z_i)}{z_{i+1}-z_i}\le\frac\eps2\sum_i\|z_{i+1}-z_i\|$ for every closed polygon $z_1,\dots,z_r,z_{r+1}=z_1$ in $D$. So the answer to the problem remains negative if monotone maps are replaced by cyclically monotone maps in both the hypothesis and the conclusion.
+The map $p$ satisfies more than \eqref{mono}. By \eqref{sub}, $\sum_i\ip{p(z_i)}{z_{i+1}-z_i}\le\frac\eps2\sum_i\|z_{i+1}-z_i\|$ for every closed polygon $z_1,\dots,z_r,z_{r+1}=z_1$ in $D$. So the answer to the problem remains negative if this approximate form of cyclic monotonicity is assumed instead of \eqref{mono}, and also if, in addition, $q$ is required to be cyclically monotone.
 \end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{JLT} A. Jofr\'e, D. T. Luc and M. Th\'era, $\eps$-subdifferential and $\eps$-monotonicity, \emph{Nonlinear Anal.} 33 (1998), 71--90, \href{https://doi.org/10.1016/S0362-546X(97)00511-7}{doi:10.1016/S0362-546X(97)00511-7}.
+\bibitem{LNT} D. T. Luc, H. V. Ngai and M. Th\'era, On $\eps$-convexity and $\eps$-monotonicity, in: \emph{Calculus of Variations and Differential Equations} (A. Ioffe, S. Reich and I. Shafrir, eds.), Chapman \& Hall/CRC, Boca Raton, 1999, 82--100.
 \bibitem{NP} H. V. Ngai and J.-P. Penot, Approximately convex functions and approximately monotonic operators, \emph{Nonlinear Anal.} 66 (2007), 547--564, \href{https://doi.org/10.1016/j.na.2005.11.045}{doi:10.1016/j.na.2005.11.045}.
 \bibitem{PalA} Zs. P\'ales, On approximately convex functions, \emph{Proc. Amer. Math. Soc.} 131 (2003), 243--252, \href{https://doi.org/10.1090/S0002-9939-02-06552-8}{doi:10.1090/S0002-9939-02-06552-8}.
 \bibitem{PalP} Zs. P\'ales, Remark (Open problem on the stability of monotonicity), in: Report of Meeting, The Nineteenth Katowice--Debrecen Winter Seminar on Functional Equations and Inequalities, \emph{Ann. Math. Sil.} 33 (2019), 306--325, at pp. 319--321, \href{https://doi.org/10.2478/amsil-2019-0002}{doi:10.2478/amsil-2019-0002}.
