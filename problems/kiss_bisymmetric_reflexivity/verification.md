@@ -24,13 +24,13 @@ A reviewer who did not develop the argument compared the questions with the sour
 
 - No external premise is used. The last sentence of Theorem 1 (Aczél's theorem), the last remark, and the comment that $F$ has some points of continuity are not formalized.
 - Another reviewer, who did not write the Lean code, stated Questions 6.4 and 6.5 independently, without the structure `IsBisym`, and derived the answers for $[0,1]$, $[0,1)$ and $\mathbb R$. The reviewer found no mismatch in the theorems, and asked to state the properties of formula (1) and Theorem 2 as separate theorems. Both were added.
-- The new modules were compiled locally with the pinned Lean 4.36.0 and Mathlib, without warnings, and the headline theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration (gate 5).
+- The new modules were compiled locally with the pinned Lean 4.36.0 and Mathlib, without warnings, and the headline theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit were run by continuous integration (gate 5).
 - [`scripts/check.py`](scripts/check.py) (standard library only; a few seconds) ends with `all checks passed`. With exact fractions it tests bisymmetry, symmetry, monotonicity and the reflexive points of both examples, associativity of the second, and its jumps. As a control, an operation that averages instead of adding digits is rejected. This is supporting evidence, not proof.
 
 ## 4. Manuscript and repository: pass
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and every page was inspected. The statements in the abstract, theorems, README, results index and Lean files were compared, and links were checked. Apart from this directory, the change adds one import and six lines to `.github/axioms.lean` and one row to `RESULTS.md`.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Waiting for continuous integration on the pull request.
+Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/83) before merging: the full build (20033 jobs) completed, and the global audit reports only standard axioms for 434 of 434 listed theorems.
