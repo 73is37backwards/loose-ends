@@ -15,7 +15,7 @@
 {\Large\bfseries Monotone maps are not Hyers--Ulam stable\\[2pt] in dimension two or more}
 \end{center}
 \begin{abstract}
-Let $D\subset\R^n$ be open and convex. A map $p:D\to\R^n$ is called $\eps$-nondecreasing if $\ip{p(x)-p(y)}{x-y}\ge-\eps\|x-y\|$ for all $x,y\in D$. In 2019 P\'ales asked whether there is a constant $c_n$ such that every $\eps$-nondecreasing map is within uniform distance $c_n\eps$ of a map that is nondecreasing, that is, monotone. For $n=1$ this holds with $c_1=1/2$. We show that for $n\ge2$ no such constant exists, for any nonempty $D$. More precisely, on every such $D$ there is an $\eps$-nondecreasing map that is not at finite distance from any monotone map. The same construction shows that a theorem of P\'ales on the decomposition of approximately convex functions of one variable into a convex, a Lipschitz and a bounded function has no analogue on a whole space of dimension two or more.
+Let $D\subset\R^n$ be open and convex. A map $p:D\to\R^n$ is called $\eps$-nondecreasing if $\ip{p(x)-p(y)}{x-y}\ge-\eps\|x-y\|$ for all $x,y\in D$. In 2019 P\'ales asked whether there is a constant $c_n$ such that every $\eps$-nondecreasing map is within uniform distance $c_n\eps$ of a map that is nondecreasing, that is, monotone. For $n=1$ this holds with $c_1=1/2$. We show that for $n\ge2$ no such constant exists, for any nonempty $D$. More precisely, on every such $D$ there is an $\eps$-nondecreasing map that is not at finite distance from any monotone map. The same construction shows that a theorem of P\'ales on the decomposition of approximately convex functions of one variable into a convex, a Lipschitz and a bounded function has no analogue on a whole space of dimension two or more, answering a second question of P\'ales posed in 2002.
 \end{abstract}
 
 \section{Results}
@@ -54,13 +54,13 @@ For $n\ge2$ and every nonempty open convex $D\subset\R^n$, the answer to the pro
 Apply Theorem \ref{main} (i) with $\eps=1$.
 \end{proof}
 
-P\'ales \cite{PalA} proved that a function $f$ on an interval satisfies \eqref{conv} up to an additional constant $\delta$ on the right-hand side, for some $\eps$ and $\delta$, if and only if it is the sum of a convex function, a Lipschitz function and a bounded function. On the whole space this characterization fails already for $\delta=0$.
+P\'ales \cite{PalA} proved that a function $f$ on an interval satisfies \eqref{conv} up to an additional constant $\delta$ on the right-hand side, for some $\eps$ and $\delta$, if and only if it is the sum of a convex function, a Lipschitz function and a bounded function. At the General Inequalities 8 conference in September 2002, P\'ales asked whether a corresponding decomposition with dimension-dependent bounds holds in $\R^n$ \cite[Problem 3.1, pp.~15--16]{PalB}. In the notation of that problem, set its additive error to zero and its Lipschitz error coefficient to our $\eps>0$. Theorem~\ref{main}(ii) then disproves the proposed bound on every nonempty open convex set in dimension at least two. On the whole space, the following theorem rules out even a decomposition with an arbitrarily large bounded term.
 
 \begin{theorem}\label{whole}
 Let $E$ be a real inner product space with $\dim E\ge2$ and let $\eps>0$. There is an $\eps$-convex function on $E$ that is not the sum of a convex function, a Lipschitz function and a bounded function.
 \end{theorem}
 
-Approximately convex functions and approximately monotone operators have been studied in many papers, for example \cite{JLT,LNT,NP}. We have not found the problem, or the question whether $\eps$-convex functions of several variables are Lipschitz perturbations of convex functions, treated in the literature.
+Approximately convex functions and approximately monotone operators have been studied in many papers, for example \cite{JLT,LNT,NP}. We have not found another resolution of either problem, or another treatment of the question whether $\eps$-convex functions of several variables are Lipschitz perturbations of convex functions, treated in the literature.
 
 Theorems \ref{main} and \ref{whole} and Corollary \ref{answer} have been formalized in Lean 4 with Mathlib.
 
@@ -200,6 +200,7 @@ The map $p$ satisfies more than \eqref{mono}. By \eqref{sub}, $\sum_i\ip{p(z_i)}
 \bibitem{LNT} D. T. Luc, H. V. Ngai and M. Th\'era, On $\eps$-convexity and $\eps$-monotonicity, in: \emph{Calculus of Variations and Differential Equations} (A. Ioffe, S. Reich and I. Shafrir, eds.), Chapman \& Hall/CRC, Boca Raton, 1999, 82--100.
 \bibitem{NP} H. V. Ngai and J.-P. Penot, Approximately convex functions and approximately monotonic operators, \emph{Nonlinear Anal.} 66 (2007), 547--564, \href{https://doi.org/10.1016/j.na.2005.11.045}{doi:10.1016/j.na.2005.11.045}.
 \bibitem{PalA} Zs. P\'ales, On approximately convex functions, \emph{Proc. Amer. Math. Soc.} 131 (2003), 243--252, \href{https://doi.org/10.1090/S0002-9939-02-06552-8}{doi:10.1090/S0002-9939-02-06552-8}.
+\bibitem{PalB} Zs. P\'ales, Problem 3.1, in: Report of the General Inequalities 8 Conference, September 15--21, 2002, Noszvaj, Hungary, \emph{J. Inequal. Pure Appl. Math.} 4 (2003), no.~3, Article 49, pp.~15--16. \href{https://ftp.gwdg.de/pub/misc/EMIS/journals/JIPAM/images/GI8/Art49_v4n3_GI8.pdf}{Original report}.
 \bibitem{PalP} Zs. P\'ales, Remark (Open problem on the stability of monotonicity), in: Report of Meeting, The Nineteenth Katowice--Debrecen Winter Seminar on Functional Equations and Inequalities, \emph{Ann. Math. Sil.} 33 (2019), 306--325, at pp. 319--321, \href{https://doi.org/10.2478/amsil-2019-0002}{doi:10.2478/amsil-2019-0002}.
 \end{thebibliography}
 \end{document}
