@@ -39,7 +39,7 @@ lemma edge_set_card_ge_three {V : Type*} [DecidableEq V] (R : Finset V) (E : Fin
   obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.1 he.2
   have ha : a ∈ R := he.1 (by simp)
   have h := hdeg a ha
-  rw [Finset.filter_singleton, if_pos (by simp)] at h
+  rw [Finset.filter_singleton, ite_eq_left (by simp)] at h
   simp at h
 
 /-- No coloring of the edges of `K_11` with 19 colors has all color degrees even and all color

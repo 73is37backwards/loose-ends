@@ -14,6 +14,7 @@ variable {α : Type*} [DecidableEq α]
 def Good (F : Finset (Finset α)) (B D : Finset α) : Prop :=
   ∀ t ∈ D, t ∉ B → ∃ W ∈ F, t ∈ W ∧ W ≤ insert t B
 
+omit [DecidableEq α] in
 private theorem below_cover {F : Finset (Finset α)} {B D T U : Finset α}
     (h : Cov F B D) (hT : T ∈ F) (hBT : B ≤ T) (hX : B ≤ U) (hX' : U ≤ D)
     (hi : Inc T U) : Inc T D := by

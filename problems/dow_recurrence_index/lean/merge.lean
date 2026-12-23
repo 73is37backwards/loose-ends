@@ -93,8 +93,8 @@ theorem occ_merge_P {σ₁ σ₂ σ₃ : List ℕ} {x y : ℕ} (hxy : x ≠ y)
   have hyx : y ≠ x := Ne.symm hxy
   simp only [occ, List.append_assoc, List.cons_append, blocks_append, blocks_cons,
     List.flatten_append, List.flatten_cons, List.map_append, List.mem_append, List.mem_reverse,
-    List.mem_cons, List.not_mem_nil, hx1, hx2, hy1, hxy, hyx, or_false, false_or, or_true,
-    decide_true, decide_false, List.reverse_cons, List.nil_append, List.reverse_append, true_or]
+    List.mem_cons, List.not_mem_nil, hx1, hx2, hy1, hxy, hyx, or_false, or_true,
+    decide_true, decide_false]
   rw [agree_blocks ht hl hx1 hy1 (s₂ := []) (fun _ _ => Iff.rfl) (ℓ x),
     agree_blocks ht hl hx2 hy2 (s₂ := y :: x :: (σ₁.reverse ++ []))
       (fun c hc => by simp [show c ≠ y from fun e => hy2 (e ▸ hc)]) (ℓ x),
@@ -120,7 +120,7 @@ theorem occ_merge_N {σ₁ σ₂ σ₃ : List ℕ} {x y : ℕ} (hxy : x ≠ y)
   simp only [occ, List.append_assoc, List.cons_append, blocks_append, blocks_cons,
     List.flatten_append, List.flatten_cons, List.map_append, List.mem_append, List.mem_reverse,
     List.mem_cons, List.not_mem_nil, hx1, hx2, hy1, hy2, hxy, hyx, or_false, or_true,
-    decide_true, decide_false, true_or]
+    decide_true, decide_false]
   rw [agree_blocks ht hl hx1 hy1 (s₂ := []) (fun _ _ => Iff.rfl) (ℓ x),
     agree_blocks ht hl hx2 hy2 (s₂ := y :: x :: (σ₁.reverse ++ []))
       (fun c hc => by simp [show c ≠ y from fun e => hy2 (e ▸ hc)]) (ℓ x),
@@ -189,12 +189,11 @@ theorem merge_res {A B C : List ℕ} {x y : ℕ} {ty : Ty} (hxy : x ≠ y)
   set σ := A ++ x :: y :: B ++ (if ty = .P then [x, y] else [y, x]) ++ C with hσdef
   obtain ⟨hx1, hx2, hx3, hy1, hy2, hy3⟩ := notin_of_dow hxy hσ
     (by split_ifs <;> simp)
-  have hyx : y ≠ x := Ne.symm hxy
   have hf : σ.filter (fun a => a != y) = A ++ x :: B ++ x :: C := by
-    simp only [σ, List.filter_append, List.filter_cons, filter_ne_self hx1, filter_ne_self hy1,
-      filter_ne_self hy2, filter_ne_self hy3, bne_iff_ne, ne_eq, hxy, hyx, not_false_eq_true,
-      decide_true, decide_false, not_true_eq_false, ite_true, ite_false, List.filter_nil]
-    split_ifs <;> simp [hxy, hyx]
+    simp only [σ, List.filter_append, List.filter_cons, filter_ne_self hy1,
+      filter_ne_self hy2, filter_ne_self hy3, bne_iff_ne, ne_eq, hxy, not_false_eq_true,
+      not_true_eq_false, ite_true, ite_false]
+    split_ifs <;> simp [hxy]
   rw [hf]
   have hmx : x ∈ σ := by simp [σ]
   have hmy : y ∈ σ := by simp [σ]

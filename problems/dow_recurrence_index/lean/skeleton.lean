@@ -179,11 +179,11 @@ theorem filter_blocks (c : ℕ) {σ s₁ s₂ : List ℕ} (h : ∀ a, a ≠ c �
           blk t ℓ a (decide (a ∈ s₁)) := by
         rw [List.filter_eq_self]
         intro o ho; simp [(mem_blk.1 ho).1, hac]
-      simp only [this, bne_iff_ne, ne_eq, hac, not_false_eq_true, decide_true, ↓reduceIte,
+      simp only [this, bne_iff_ne, ne_eq, hac, not_false_eq_true, ↓reduceIte,
         blocks_cons, List.flatten_cons]
       rw [show decide (a ∈ s₁) = decide (a ∈ s₂) from by simp [h a hac]]
       congr 1
-      exact ih (fun b hb => by simp [hb, h b hb])
+      exact ih (fun b hb => by simp [h b hb])
 
 theorem occ_filter (σ : List ℕ) (c : ℕ) :
     occ t ℓ (σ.filter (fun a => a != c)) = (occ t ℓ σ).filter (fun o => o.1 != c) :=

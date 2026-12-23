@@ -83,7 +83,7 @@ def cf (j s n : ℕ) : ℕ :=
 theorem cf_step (j s n : ℕ) : cf (j + 1) s (n + 2) = cf (j + 1) s (n + 1) + cf j s n := by
   unfold cf
   rcases Nat.eq_zero_or_pos j with rfl | hj
-  · simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ite_false, zero_add, Nat.sub_self,
+  · simp only [one_ne_zero, ite_false, zero_add, Nat.sub_self,
       Nat.choose_zero_right, ite_true]
     split_ifs <;> omega
   · obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩

@@ -71,7 +71,7 @@ theorem anti_of_inseparable {L H : Finset α} {F : Finset (Finset α)}
 /-- A minimal nonbottom row can be witnessed after deleting any one of at least two
     of its nonbottom coordinates. -/
 theorem co_witness {L H : Finset α} {F : Finset (Finset α)} (sat : Sat L H F)
-    {S : Finset α} (atS : Atom L F S) {b : α} (hbs : b ∈ S) (hbl : b ∉ L)
+    {S : Finset α} (atS : Atom L F S) {b : α} (hbs : b ∈ S) (_hbl : b ∉ L)
     (hne : L < S.erase b) :
     ∃ Q ∈ F, S.erase b ≤ Q ∧ b ∉ Q := by
   classical

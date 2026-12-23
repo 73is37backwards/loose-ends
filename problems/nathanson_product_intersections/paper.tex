@@ -77,12 +77,12 @@ Let $S=\mathbb N_0$ with operation $\min$. The product of any nonempty tuple is 
 An infinite set with the multiplication $ab=b$ is left cancellative but not right cancellative; each power of a subset is the subset itself, and every element has infinitely many binary factorizations. The analogous multiplication $ab=a$ gives the right-cancellative example. Both cancellation laws in Theorem~\ref{thm:cancel} are therefore necessary.
 \end{example}
 
-The criterion gives a classification in terms of finite minimal factor supports, rather than a list of isomorphism types of semigroups. The underlying infinite sunflower argument is classical; the conclusion concerns its application to ordered factorization supports and the resulting converse to the sufficient finiteness criterion.
+The criterion gives a classification in terms of finite minimal factor supports, rather than a list of isomorphism types of semigroups. The underlying infinite sunflower argument is classical; the conclusion concerns its application to ordered factorization supports and the resulting converse to the sufficient finiteness criterion. The same binary-fiber/minimal-support characterization was independently published by TrureTuring~\cite{TrureTuring} on 22 December 2026 (PR opened at 00:36 UTC, merged at 00:55 UTC), before the publication of our independent proof (PR~52, opened at 11:03 UTC). We do not claim priority for this characterization.
 
 \paragraph{Formal verification.}
 The accompanying Lean~4.36 development verifies Theorems~\ref{thm:support} and~\ref{thm:cancel}, Lemma~\ref{lem:binary}, Corollary~\ref{cor:problem}, the finite-window formulation and all three examples on $\mathbb N_0$. Ordered products use nonempty lists, with a fixed right-associated convention (immaterial in a semigroup); finiteness is expressed by finite list covers and equality of supports by equality of membership. The formal support argument uses a maximal finite common core in place of the inductive sunflower proof above. The main statements \texttt{comm\_iff\_minimal}, \texttt{exact\_problem10\_windows} and \texttt{cancellative\_equivalence} have only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\begin{thebibliography}{2}
+\begin{thebibliography}{3}
 \bibitem{ErdosRado}
 P.~Erd\H{o}s and R.~Rado,
 Intersection theorems for systems of sets,
@@ -92,5 +92,8 @@ Intersection theorems for systems of sets,
 M.~B. Nathanson,
 \emph{Problems and results on intersections of product sets and sumsets in semigroups},
 \href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 December 2026), Section~3, Problem~10.
+\bibitem{TrureTuring}
+TrureTuring, \emph{Resolve Nathanson v3 Problem 10}, pull request 46403, 22 December 2026.
+\href{https://github.com/the-omega-institute/trureturing/pull/46403}{Prior proof and formalization}.
 \end{thebibliography}
 \end{document}
