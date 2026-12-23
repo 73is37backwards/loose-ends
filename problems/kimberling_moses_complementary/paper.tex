@@ -12,9 +12,7 @@
 \noindent\textbf{Abstract.}
 We solve the complementary equation $a_n=b_{pn}+b_{qn}$ for positive
 integers $p,q$ with $\gcd(p,q)\ge2$. The solutions have explicit periodic
-gap patterns. Specializing to $p=h$, $q=kh$ proves the initial-term and
-first recurrence assertions of Kimberling and Moses's Conjecture~6 (2021)
-and corrects the two period parameters in its remaining assertions.
+gap patterns. The case $p=h$, $q=kh$ is Kimberling and Moses's Conjecture~6 (2021), whose corrected solution was published earlier by Ayre. We independently recover that case and extend it to arbitrary multipliers with a common divisor at least two.
 
 
 \section{Explicit solution}
@@ -76,9 +74,9 @@ sequence from its range.
 \end{proof}
 
 \newpage
-\section{Resolution of Conjecture 6}
+\section{The earlier Conjecture 6 and its extension}
 Kimberling and Moses \cite[Section 3, Conjecture 6, p.~8]{KM}
-consider $a_n=b_{hn}+b_{khn}$, $h,k\ge2$. With $p=h$, $q=kh$,
+consider $a_n=b_{hn}+b_{khn}$, $h,k\ge2$. Ayre (LuminaBench) \cite{Ayre} published the unique solution and both corrected period parameters on 6 December 2026, before our independent proof was published on 22 December. We credit that prior resolution; the general theorem here allows neither multiplier to divide the other (for example, $p=4$, $q=6$). With $p=h$, $q=kh$,
 Theorem~\ref{main} gives $D=k+1$, $H=h(k+1)$ and
 \[
 a_n=(h(k+1)+1)n+c_n,
@@ -114,11 +112,14 @@ b_{19}+b_5=24+7=31\ne30=22+8=b_{18}+b_6.
 These refute the respective assertions as printed. The corrected
 modulus and index above apply for every $h,k\ge2$.
  
-\begin{thebibliography}{1}
+\begin{thebibliography}{2}
 \bibitem{KM}
 C. Kimberling and P. J. C. Moses,
 Complementary equations with advanced subscripts,
 \emph{Journal of Integer Sequences} \textbf{24} (2021), Article 21.3.3.
 \url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}.
+\bibitem{Ayre}
+L. M. Ayre (LuminaBench), \emph{Complementary sequences with multiplied subscripts}, 6 December 2026.
+\href{https://github.com/LuminaBench/solved-conjectures/blob/ef737df8308c78de7f100d7427cd34d305bcef46/solves/kimberling-moses-multiplied-subscripts/paper.tex}{Dated source and proof}.
 \end{thebibliography}
 \end{document}

@@ -1,7 +1,7 @@
 # Counterexample to the palindromic polynomial-pair conjecture
 
 **Source:** [Ezerman–Meyer–Solé, Conjecture 4](https://arxiv.org/abs/1210.7593).  
-**Status:** Refuted; infinitely many counterexamples.  
+**Status:** Alternative infinite counterexample family; earlier refutation by Ayre.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
 ## Statement and result
@@ -10,7 +10,7 @@ The pair $78,87542917$ reverses multiplicatively but its rational digit-polynomi
 
 ## Prior work
 
-The conjecture is from the 2012 preprint and 2015 journal article. The exact polynomial statement is formalized. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The conjecture is from the 2012 preprint and 2015 journal article. The exact polynomial statement is formalized. [Luke Michael Ayre (LuminaBench)](https://github.com/LuminaBench/solved-conjectures/blob/51754c6af44ad956614d406ef3183cb160dbccaf/solves/decimal-reversal-carries/paper.tex) published an infinite family on 3 December 2026, before our independent publication on 22 December. Both proofs use separated decimal blocks; ours uses a different seed, not a new refutation.
 
 ## Verification and files
 

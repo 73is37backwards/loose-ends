@@ -88,8 +88,8 @@ So the failing level t is 1 (odd k), q−1 (composite), 2, 3, 4, 4. For k = 16:
 
 **B2. Fixed-level barrier (Proved, given Keevash II Thm 1.2).**
 - Fix t. Apply Thm 1.2 with q = t+1, r = t, λ = 1, n = p+t: by B1, the divisibility hypotheses hold for every prime p > t+1. So LS(t,t+1,p+t) exists for all primes p > P0(t).
-- Hence **no argument that only uses the restriction of a coloring to (p+t)-sets with t bounded can exclude more than finitely many prime k+1.** The same holds for the derived large sets at (k−1−t)-sets.
-- A general obstruction must use levels t → ∞ together. The known small failures (t ≤ 4) are of the excluded "bounded-t" kind, and only at small p.
+- Hence **nonexistence of an isolated restricted large set at a bounded level t can exclude only finitely many prime k+1.** The same holds for isolated derived large sets at (k−1−t)-sets. This does not exclude arguments using compatibility across many such restrictions, even at a fixed level.
+- An obstruction based solely on nonexistence of an isolated derived large set must use unbounded levels t. The known small failures (t ≤ 4) are of the excluded "bounded-t" kind, and only at small p.
 - The single-design version also holds: S(t,t+1,v) exists for large admissible v (Keevash 2014).
 
 **B3. No linear certificate over Z or Z/m (Proved, given Graver–Jurkat/Wilson).**
@@ -143,7 +143,7 @@ So the failing level t is 1 (odd k), q−1 (composite), 2, 3, 4, 4. For k = 16:
 - **What is new relative to the repo:**
   - (i) Priority. Jørgensen (Feb 2025, DCC) already had the composite case (Prop. 4.5) and k = 10, 12 (Ex. 4.6, from the Zeger–Vardy–Agrell table). The README should cite it ahead of Dec 2025 – Nov 2026.
   - (ii) Proposition A and B1: every reachable substructure is an LS(t,t+1,p+t) with p classes, and Ma–Tang = admissibility of these.
-  - (iii) B2, the Keevash barrier: bounded-t arguments can exclude only finitely many primes p.
+  - (iii) B2, the Keevash barrier: nonexistence of isolated bounded-level restrictions can exclude only finitely many primes p; simultaneous compatibility is not addressed.
   - (iv) B3: integral large sets exist, so there are no linear certificates modulo any m.
   - (v) The cross-class intersection numbers (T1) and the quotient-IP controls (T3) say nothing.
 - **What is not new:** Ma–Tang's mechanism, complement closure, the derived-design reduction, the Kramer–Mesner and Cayley facts.

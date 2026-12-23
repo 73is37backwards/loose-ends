@@ -2,12 +2,16 @@
 
 A result is not accepted merely because its paper looks plausible or Lean compiles. Every new or materially changed mathematical claim must pass these gates in order. Speed, problem age, and apparent importance never waive a gate. Work that fails a gate stays private, or is explicitly narrowed and reviewed again. Do not silently downgrade an incomplete proof into a purported solution.
 
+## 0. Select a worthwhile candidate
+
+For new research, apply the [candidate filter and priority-source checklist](PRIORITY.md) before substantial proof work. Proceed only for an elegant elementary insight or a substantial advance comparable with the strongest existing results. This filter does not restrict corrective audits of existing entries.
+
 ## 1. Identify the exact question and priority
 
 - Obtain the original formulation, with authors, date/version, page and theorem/question number; compare it to current problem lists and formal statements. Record differences rather than silently choosing a convenient variant.
 - Write the source statement and proposed result side by side. Check every quantifier, domain, hypothesis, convention, bound, constant, exceptional case and definition (including whether objects are finite, nonempty, labelled, ordered or induced). Prove an equivalence or implication if the formulations differ.
 - Determine whether the result is a full proof, full refutation, strict subcase, improved bound, conditional result or computation. Check that the conclusion actually settles the stated scope.
-- Search for the exact result, synonyms, equivalent reformulations, stronger theorems, earlier special cases, recent preprints, corrections, discussion and formal proofs. Search current public problem registries and open as well as merged upstream pull requests, forks, and named theorem declarations (an open tag on the default branch may be stale). Read the closest primary sources, not just abstracts or search snippets. Screen priority early, then repeat against the final result just before release. Stop a novelty claim if earlier work implies the result. Record the closest antecedents and what is genuinely different; absence of a match is not proof of priority.
+- Search for the exact result, synonyms, equivalent reformulations, stronger theorems, earlier special cases, recent preprints, corrections, discussion and formal proofs. Search each applicable source in [PRIORITY.md](PRIORITY.md), including direct searches of high-volume solution repositories, current public problem registries and open as well as merged upstream pull requests, forks, and named theorem declarations (an open tag on the default branch may be stale). Read the closest primary sources, not just abstracts or search snippets. Screen priority early, then repeat against the final result just before release. Stop a novelty claim if earlier work implies the result. Record the closest antecedents and what is genuinely different; absence of a match is not proof of priority.
 - Verify every citation against its actual edition: spelling and authorship, title, year, page, theorem numbering, DOI/arXiv version, URL, and the precise assertion cited. Check all applicability conditions, not just the citation's existence.
 
 ## 2. Challenge the mathematics
@@ -37,7 +41,7 @@ A result is not accepted merely because its paper looks plausible or Lean compil
 ## 5. Record evidence and release
 
 Before opening a release PR, make a short evidence record for each new result in `verification.md` or the PR body (not a session log). Include:
-- Original question and exact result scope; closest primary sources and priority caveats.
+- Original question and exact result scope; candidate-filter justification, dated priority searches and closest primary sources, including scope comparisons and priority caveats.
 - Mathematical review findings and resolution, with reviewer distinct from the proof developer.
 - Headline Lean declaration(s), explicit premises, actual build/axiom results; any part not formalized.
 - Computational checks and actual outcomes, including negative tests where appropriate.

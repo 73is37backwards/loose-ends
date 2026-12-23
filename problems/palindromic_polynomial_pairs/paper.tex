@@ -1,8 +1,11 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[hmargin=0.8in,vmargin=0.65in]{geometry}
+\usepackage[hmargin=0.75in,vmargin=0.53in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.0ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}{\normalfont\Large\bfseries}}
+\makeatother
 \title{A counterexample to the palindromic-pair conjecture of Ezerman, Meyer and Sol\'e}
 \author{}
 \date{}
@@ -12,7 +15,7 @@
 \vspace{0.4em}
 \end{center}
 \begin{abstract}
-A conjecture of Ezerman, Meyer and Sol\'e states that if neither factor is a palindrome and reversing the decimal product gives the product of the reversed factors, then the original multiplication is carry-free. We disprove this conjecture with an explicit pair of integers. Separated decimal blocks also yield infinitely many such pairs.
+A conjecture of Ezerman, Meyer and Sol\'e states that if neither factor is a palindrome and reversing the decimal product gives the product of the reversed factors, then the original multiplication is carry-free. We give an alternative explicit counterexample and an infinite family. Ayre had already disproved the conjecture using a related separated-block construction.
 \end{abstract}
 
 \section{The conjecture}
@@ -55,18 +58,21 @@ Since \(AB\) has ten digits and ends in a nonzero digit, the three shifted copie
 \]
 The first factor begins in \(7\) and ends in \(8\), while \(B\) begins in \(8\) and ends in \(7\). Neither is palindromic. The units digit multiplication remains \(8\cdot7=56\), and hence the pair is not polynomial. The values of \(A_k\) strictly increase, yielding infinitely many different counterexamples.
 
-\paragraph{Scope.}
-This result concerns Conjecture 4. It does not settle the separate Conjecture 11 of~\cite{ems}, in which the second factor must be the reversal of the first, but the first factor may itself be a palindrome.
+\paragraph{Scope and priority.}
+Ayre (LuminaBench) \cite{Ayre} refuted Conjecture 4 on 3 December 2026, using the fixed factor $858088$ and copies of the digit $7$ from the Table 1 pair. Our independent family, published on 22 December, uses a different seed; it is not a new refutation. We do not settle Conjecture 11 of~\cite{ems}, where the second factor is the reversal of the first.
 
 \paragraph{Formal verification.}
 The explicit witness and the unbounded family in Section 3 are fully verified in Lean 4 using Mathlib's decimal digit conversion and polynomial evaluation. The proof uses only the standard axioms of Lean.
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{2}
 \bibitem{ems}
 M. F. Ezerman, B. Meyer and P. Sol\'e,
 \newblock On polynomial pairs of integers,
 \newblock \emph{Journal of Integer Sequences} \textbf{18} (2015), Article 15.3.5.
 \newblock Preprint \href{https://arxiv.org/abs/1210.7593}{arXiv:1210.7593}, first submitted 29 October 2012.
+\bibitem{Ayre}
+L. M. Ayre (LuminaBench), \emph{Decimal reversal can preserve a product with carries}, 3 December 2026.
+\href{https://github.com/LuminaBench/solved-conjectures/blob/51754c6af44ad956614d406ef3183cb160dbccaf/solves/decimal-reversal-carries/paper.tex}{Dated source and proof}.
 \end{thebibliography}
 \end{document}
 
