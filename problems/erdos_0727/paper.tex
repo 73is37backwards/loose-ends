@@ -28,9 +28,10 @@
 
 \author{}
 
-\date{28 November 2026}
+\date{28 November 2026; revised 23 December 2026}
 
 \begin{document}
+\raggedbottom
 
 \begin{abstract}
 We show that there are infinitely many positive integers $n$ such that $((n+3)!)^2$
@@ -40,8 +41,8 @@ integer $T$, at least $(\rho-\varepsilon)T$ integers $t\in[T,2T]$ are such that 
 satisfies $((n+2)!)^2\mid(2n)!$, where $\rho=0.2592\ldots$ is an explicit constant. The proof combines Kummer's theorem on
 carries with an equidistribution result for the base-$p$ digits of $F(t)$, proved with
 Weyl sums, and with the prime number theorem. It follows an unreviewed argument
-posted online in September 2026. We then extend it to $k=3$ with the family
-$G(t)=210t^2+391t+179$ and a constant $\rho_3=0.2550\ldots$. The new ingredient is that
+posted online in September 2026. We also formalize the subsequent September candidate for $k=3$, with the family
+$G(t)=210t^2+391t+179$ and a constant $\rho_3=0.2550\ldots$. In this case
 the carries at large primes depend on the residue class of the prime, which brings in the
 prime number theorem in arithmetic progressions. Every step of both proofs has been
 checked in the Lean~4 proof assistant with the Mathlib library.
@@ -51,13 +52,13 @@ checked in the Lean~4 proof assistant with the Mathlib library.
 
 \section{Introduction}
 
-Erd\H{o}s asked whether, for every fixed $k\ge 2$, there are infinitely many $n$ such
+Erd\H{o}s, Graham, Ruzsa and Straus~\cite[p.~90]{EGRS} asked whether, for every fixed $k\ge 2$, there are infinitely many $n$ such
 that
 \begin{equation}\label{eq:problem}
   \bigl((n+k)!\bigr)^2 \mid (2n)!.
 \end{equation}
 The question is Problem \#727 in Bloom's database~\cite{Blo}. The case $k=1$ was settled
-by Balakran, and the problem has been listed as open even for $k=2$ (see~\cite{Blo,FC}).
+by Balakran. Before the developments discussed below, the problem had been listed as open even for $k=2$ (see~\cite{Blo,FC}).
 Since $(2n)!=\binom{2n}{n}(n!)^2$, condition~\eqref{eq:problem} is equivalent to
 \[
   \bigl((n+1)(n+2)\cdots(n+k)\bigr)^2 \mid \binom{2n}{n},
@@ -133,7 +134,9 @@ DeepMind's Formal Conjectures repository~\cite{FC}, copied verbatim. It depends 
 the three standard axioms of Lean. Section~\ref{sec:lean} describes the formal
 development and maps each result below to its Lean counterpart.
 
-The extension to $k=3$ in Section~\ref{sec:k3} is new; it is formalized in the same way.
+The same author posted the $k=3$ extension on 17 September 2026~\cite{Rex3}, with exactly the quadratic family, six linear factors, bad-residue contribution $5/6$, and lower bound $\rho_3$ used in Section~\ref{sec:k3}. It was a candidate proof, not a formal verification. The contribution here is the November Lean formalization of both cases and its accompanying mathematical exposition. No priority claim is made for either quadratic family or bound.
+
+Subsequently, Dai~\cite{Dai26} announced a proof of the all-$k$ problem on 16 December 2026, importing an intermediate result on consecutive central-binomial divisibilities from Elias's proof of Problem~396; the author reports a kernel-checked formalization. That deduction and the distinct quantitative result in this paper should not be conflated. The present formalization proves only $k=2,3$ and their explicit family bounds. We have checked Dai's elementary transfer, but have not independently replayed the imported proof, whose source download was unavailable on 23 December.
 
 This paper is an informal account of that formal proof. It follows the formalization
 closely, so a reader can check every step against the Lean files, but it is meant to be
@@ -882,8 +885,7 @@ $F$ is strictly increasing, infinitely many good~$n$.
 
 \section{The case \texorpdfstring{$k=3$}{k=3}}\label{sec:k3}
 
-The method extends to $k=3$ with a new family. The family and the treatment of large
-primes below are not in the note~\cite{Rex}. Everything else follows
+The method extends to $k=3$ using the subsequent candidate of 17 September~\cite{Rex3}. The family and the treatment of large primes in that candidate differ from the $k=2$ note~\cite{Rex}. Everything else follows
 Sections~\ref{sec:family}--\ref{sec:proof} with numerical changes only, and we describe
 those changes briefly.
 
@@ -930,7 +932,7 @@ with six factors in place of four. Square divisors now cost $6/P$, and the bands
 $6\sum_{J\ge4}2^{1-J}\log\frac{J+1}{J}$.
 
 \subsection*{Large primes}
-The new point is the second digit at primes $p>T^{1/2+\eta}$. Let $L=at+b$ be one of the
+The additional point relative to $k=2$ is the second digit at primes $p>T^{1/2+\eta}$. Let $L=at+b$ be one of the
 six factors, and $L'=a't+b'$ the other factor of the same $n+j$. Put $\Delta=ab'-a'b$,
 so that $aL'=a'L+\Delta$.
 
@@ -1104,7 +1106,7 @@ Proposition~\ref{prop:small} does not depend on $P$, so the parameters can be ch
 either order.
 
 \subsection*{Acknowledgements}
-The argument is due to the candidate note~\cite{Rex}. The Lean formalization and this
+The quadratic arguments are due to the candidate notes~\cite{Rex,Rex3}. The Lean formalization and this
 paper were prepared with the assistance of Claude (Anthropic). Each result listed
 in Table~\ref{tab:lean} has been checked by Lean's kernel. An independent reading of the
 formal statement and of this account is nevertheless welcome.
@@ -1161,6 +1163,12 @@ C.~Pomerance, \emph{Divisors of the middle binomial coefficient}, Amer. Math. Mo
 Rexyysilent, \emph{Erd\H{o}s problem 727, $k=2$: candidate argument seeking review},
 note dated 7 September 2026,
 \url{https://github.com/Rexyysilent/erdos-727-k2-candidate}.
+
+\bibitem[Rex3]{Rex3}
+Rexyysilent, \emph{Six linear factors and a positive parameter bound: a proposed extension to $k=3$ in Erd\H{o}s problem 727}, candidate manuscript, 17 September 2026, available in the same repository at commit \texttt{607906b}, \href{https://github.com/Rexyysilent/erdos-727-k2-candidate/blob/607906b41066d534b9a9c3b2b7c4cfc68eb1a982/papers/k3-extension-2026-09-17.pdf}{PDF}.
+
+\bibitem[Dai26]{Dai26}
+T.~Dai, \emph{On the factorial divisibility problem of Erd\H{o}s, Graham, Ruzsa and Straus}, first draft dated 17 December 2026, release v1.0.0 of 16 December 2026, \href{https://github.com/Timony2008/erdos-727/releases/tag/v1.0.0}{release and formalization}.
 
 \bibitem[Sot26]{Sot}
 N.~Sothanaphan, \emph{Resolution of Erd\H{o}s Problem \#728: a writeup of Aristotle's

@@ -103,8 +103,10 @@ import problems.erdos_prime_occupation.lean.Main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
+#print axioms Erdos727.densityClaim
 #print axioms Erdos727.K3.erdos_727_k_3
 #print axioms Erdos727.K3.statement
+#print axioms Erdos727.K3.densityClaim
 #print axioms DOW.conjecture61
 #print axioms DOW.ncard_leximinOfIndex_two
 #print axioms Erdos835.steiner_of_property
