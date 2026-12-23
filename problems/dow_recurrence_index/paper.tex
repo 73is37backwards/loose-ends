@@ -30,8 +30,8 @@
 The pattern recurrence index of a double occurrence word is the least number of repeat and
 return reductions that turn it into the empty word. Cohen-Rider, Riehl and Wang Hu conjectured
 that the number of leximin double occurrence words of size $n\ge 3$ with pattern recurrence
-index two is $\frac73n^3-6n^2-\frac73n+10$, and checked it for $n\le 20$. We give a proof of the
-conjecture. An earlier proof from the same day by TrureTuring is discussed below.
+index two is $\frac73n^3-6n^2-\frac73n+10$, and checked it for $n\le 20$. We give an independent proof of the
+conjecture, posted later on the same day as TrureTuring's earlier proof.
 A double occurrence word splits uniquely into maximal chains of parallel or nested
 chords. It has index two exactly when it is not a single chain and deleting one maximal chain
 leaves a single chain. Such a word has at most four chains, and whether a chain skeleton has
@@ -70,8 +70,8 @@ a_{n,2}=\frac73n^3-6n^2-\frac73n+10 .
 They checked it for $3\le n\le 20$. We give a proof. A prior formal proof by the
 TrureTuring project~\cite{TT} was made public on 2 December 2026 in pull
 request 38397 (opened at 13:00 UTC, merged at 16:39 UTC), before the
-\href{https://github.com/73is37backwards/loose-ends/pull/7}{first public pull request for this note} (at 19:28 UTC). It uses the same
-typed-skeleton count for index two. We do not claim priority for
+\href{https://github.com/73is37backwards/loose-ends/pull/7}{first public pull request for this note} (at 19:28 UTC). Our proof was obtained independently and posted later that day, using
+the same typed-skeleton count for index two. We do not claim priority for
 that count; the extension to general fixed indices and the index-three
 formula below are separate results. Earlier insertion equivalence work
 is due to Cruz et al.~\cite{CFJNS}.
