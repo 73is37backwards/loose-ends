@@ -1,6 +1,6 @@
 # Damásdi–Frankl–Pach–Pálvölgyi Conjecture 4.1: nearly-Ramsey triangles
 
-**Source:** [Damásdi–Frankl–Pach–Pálvölgyi, Conjecture 4.1](https://arxiv.org/html/2504.10687v2#S4).  
+**Source:** [Damásdi–Frankl–Pach–Pálvölgyi, Conjecture 4.1 (EUROCOMB 2023, p. 324)](https://doi.org/10.5817/CZ.MUNI.EUROCOMB23-044); [expanded version](https://arxiv.org/html/2504.10687v2#S4).\
 **Status:** Proved; checked in Lean.  
 **Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
 
@@ -10,7 +10,7 @@ A triangle is nearly-Ramsey if every two-colouring of the circle contains arbitr
 
 ## Prior work
 
-Earlier work supplies sufficiency for the listed shapes. The contribution here is necessity in the Euclidean chord-distance model; the paper identifies the earlier proofs.
+Earlier work supplies sufficiency, proposes alternating colourings for the converse, and uses integer multiplication for exact avoidance. The contribution here is the strict multiplier theorem giving necessity in the robust chord-distance model.
 
 ## Verification and files
 

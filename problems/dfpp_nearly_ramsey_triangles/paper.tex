@@ -51,14 +51,17 @@ nearly-Ramsey if and only if $c=1/2$ or $(a,b,c)$ is one of
 \end{theorem}
 
 This is Conjecture~4.1 of Dam\'asdi, Frankl, Pach, and
-P\'alv\"olgyi~\cite{dfpp}, with the order of the gaps reversed. The
+P\'alv\"olgyi~\cite{dfpp23,dfpp}, with the order of the gaps reversed.
+The conjecture already appeared in the EUROCOMB 2023 proceedings (p.~324). The
 positive direction is their Theorem~1.6. We include it below to give
 the full classification, and distinguish it from the exact Ramsey
 problem studied in the same paper. The authors also proposed alternating
 intervals for the converse and settled some cases, including triples
 with all three gaps irrational; see their discussion following
-Observation~4.2. The new argument proves the converse for every
-unlisted triple.
+Observation~4.2. The proceedings version also uses integer multiplication for exact
+avoidance immediately before Section~4. The contribution here is a
+uniform strict multiplier theorem for every unlisted triple, including
+real gaps, and hence robust avoidance.
 
 For the proof use $\T$ and the shorter-arc metric
 $\min_{k\in\mathbb Z}|x+k-y|$ on real lifts. The chord distance on
@@ -301,6 +304,11 @@ All the finite decisions needed in the proof are checked by the kernel;
 the accompanying Python program independently reproduces the tables.
 
 \begin{thebibliography}{9}
+\bibitem{dfpp23}
+G.~Dam\'asdi, N.~Frankl, J.~Pach, and D.~P\'alv\"olgyi,
+\emph{Monochromatic configurations on a circle},
+EUROCOMB 2023, pp.~320--327.
+\href{https://doi.org/10.5817/CZ.MUNI.EUROCOMB23-044}{doi:10.5817/CZ.MUNI.EUROCOMB23-044}.
 \bibitem{dfpp}
 G.~Dam\'asdi, N.~Frankl, J.~Pach, and D.~P\'alv\"olgyi,
 \emph{Monochromatic configurations on a circle},
