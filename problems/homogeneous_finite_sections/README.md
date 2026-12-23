@@ -18,7 +18,7 @@ Let $p>1$, $\frac1p+\frac1q=1$, and let $K\ge0$ be measurable and homogeneous of
 - Bolmarcich (1976) proved the expansion with a constant between $\frac{\pi^2}{\max(p,q)}$ and $\frac{\pi^2}2$ in place of $\frac{2\pi^2}{pq}$. This gives the coefficient for $p=2$. He stated the same for sums with decreasing kernels; the comparison he uses appears to give only the error $O(\ln\ln n/\ln^3n)$ there.
 - For $p=2$, de Bruijn and Wilf (1962) treated Hilbert's matrix, [Wilf (1970)](https://doi.org/10.1007/978-3-642-86712-5) symmetric decreasing kernels with error $O(\ln\ln n/\ln^3n)$, and Widom (1961) the largest eigenvalues of convolution operators with even kernels on long intervals. For $1/\max(i,j)$ and $p=2$, Štampach ([arXiv:2202.04116](https://arxiv.org/abs/2202.04116)) removed the factor $\ln\ln n$ and found the next term.
 - Benyamine ([thesis, 2022](https://theses.hal.science/tel-03875875)) applied Bolmarcich's theorem, with its undetermined constant, to a multiplicative form of Hilbert's inequality.
-- For Hardy's kernel, which is not decreasing, the coefficient for sums is attributed to Ackermans (1964), see [arXiv:2612.13332](https://arxiv.org/abs/2612.13332v3). An exact formula for the norm on an interval is in [hardy_finite_interval](../hardy_finite_interval).
+- For Hardy's kernel, which is not decreasing, the coefficient for sums was proved by [Ackermans (1964), p. 78, formula (1)](https://doi.org/10.6100/IR9599); see also [arXiv:2612.13332](https://arxiv.org/abs/2612.13332v3). An exact formula for the norm on an interval is in [hardy_finite_interval](../hardy_finite_interval).
 
 ## Verification and files
 
