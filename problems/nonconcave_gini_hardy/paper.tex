@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the sharp Hardy constant for Gini means with both parameters negative, answering the question left open by P\'ales and Pasteczka. The constant equals the previously known lower bound obtained from the harmonic sequence. The proof uses an explicit homogeneous potential whose increments telescope.
+We give an independent proof and formal verification of the sharp Hardy constant for Gini means with both parameters negative, whose exact value was still presented as open by P\'ales and Pasteczka in 2023. The constant equals the previously known harmonic lower bound and also follows implicitly from a 2022 inequality. Our proof uses an explicit homogeneous potential whose increments telescope.
 \end{abstract}
 
 \section{The problem}
@@ -39,6 +39,26 @@ For every $p,q<0$,
 \]
 \end{theorem}
 For example, the upper bound for $\mathcal H(G_{-1,-2})$ in \cite[pp.~201--202]{Open} is the positive root of $8c^3-12c^2-1=0$ (approximately $1.552$); the exact value is $3/2$.
+
+
+\paragraph{Prior implication.}
+The same sharp upper bound follows from Pasteczka's earlier inequality
+\cite[Proposition~4.4 and proof of Theorem~4.5, pp.~1062--1063]{Weighted2022},
+although the upper bound stated there is weaker. In fact for $q\le p<0$,
+set $r=(q-p)/(1-p)\le0$. The inequality before the final estimate in
+that proof gives, for positive summable $x$,
+\[
+ \sum_n x_n^p G_{p,q}(x_1,\ldots,x_n)^{1-p}
+ \le C(r)\sum_n x_n,
+\]
+where $C(r)=(1-r)^{-1/r}$ for $r<0$ and $C(0)=e$ is the sharp power-mean
+Hardy constant. Jensen's inequality for the convex function
+$t\mapsto t^{1-p}$, with probabilities proportional to $x_n$,
+gives $\mathcal H(G_{p,q})\le C(r)^{1/(1-p)}$, exactly the formula in
+Theorem 1. This applies also to the diagonal with $r=0$, or by continuity.
+Our contribution is a different, direct potential proof, with a complete
+formal verification of the exact optimal constant; we do not claim
+chronological priority for the formula.
 
 \section{The upper bound}
 By symmetry in $p,q$, consider first $p=-u$, $q=-v$ with $0<u<v$. Write $d=v-u$ and put
@@ -162,5 +182,6 @@ AI tools developed the argument, formalisation, numerical checks and manuscript.
 \bibitem{Characterization} Z. P\'ales and P. Pasteczka, Characterization of the Hardy property of means and the best Hardy constants, \emph{Math. Inequal. Appl.} \textbf{19} (2016), 1141--1158.
 \bibitem{Open} Z. P\'ales and P. Pasteczka, Estimating the Hardy constant of nonconcave Gini means, \emph{Math. Inequal. Appl.} \textbf{26} (2023), 195--203, \href{https://doi.org/10.7153/mia-2023-26-15}{doi:10.7153/mia-2023-26-15}; preprint \href{https://arxiv.org/abs/2112.01976}{arXiv:2112.01976}, 2021.
 \bibitem{Envelope} Z. P\'ales and P. Pasteczka, Estimating the Hardy constant of nonconcave homogeneous quasideviation means, \emph{Ann. Math. Silesianae} \textbf{38} (2024), 78--92, \href{https://doi.org/10.2478/amsil-2024-0004}{doi:10.2478/amsil-2024-0004}.
+\bibitem{Weighted2022} P. Pasteczka, On properties of weighted Hardy constant for means, \emph{Math. Inequal. Appl.} \textbf{25} (2022), 1047--1068, \href{https://doi.org/10.7153/mia-2022-25-65}{doi:10.7153/mia-2022-25-65}.
 \end{thebibliography}
 \end{document}
