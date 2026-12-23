@@ -102,6 +102,7 @@ import problems.freiman_local_ap_free.lean.SmallDensity
 import problems.erdos_prime_occupation.lean.Main
 import problems.zelinsky_cyclotomic.lean.main
 import problems.relative_tau_spectrum.lean.main
+import problems.kahlig_matkowski_harmonic_symmetry.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -656,3 +657,11 @@ import problems.relative_tau_spectrum.lean.main
 #print axioms TauSpectrum.exact_cyclotomic_spectrum_positive
 #print axioms TauSpectrum.infinite_cyclotomic_spectrum
 #print axioms TauDecision.polyList_surjective
+
+-- Kahlig–Matkowski: symmetry of the generalized harmonic mean
+#print axioms HarmonicSymmetry.problem_one_counterexample
+#print axioms HarmonicSymmetry.exact_witness
+#print axioms HarmonicSymmetry.Hfg_gt_harmonic
+#print axioms HarmonicSymmetry.rhs_identity
+#print axioms KahligMatkowskiComparison.phi_harmonic_lt_avg
+#print axioms KahligMatkowskiComparison.phi_harmonic_lt_avg_on_I

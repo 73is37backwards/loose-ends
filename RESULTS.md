@@ -64,6 +64,7 @@ Conjectures disproved here. The verification column distinguishes Lean from writ
 
 | Problem | Result | Verification | Files |
 | :--- | :--- | :--- | :--- |
+| [Kahlig–Matkowski, Problem 1 (2020)](problems/kahlig_matkowski_harmonic_symmetry) | The generalized harmonic mean is symmetric for an explicit smooth pair, although all three classical equalities fail off diagonal | Lean | [Paper](problems/kahlig_matkowski_harmonic_symmetry/paper.pdf) · [Lean](problems/kahlig_matkowski_harmonic_symmetry/lean/main.lean) |
 | [Muttika, Hypotheses 2.1–2.2 (2023)](problems/zelinsky_cyclotomic) | Both false; no fixed finite set of prime bases suffices. Complete classification of finite cyclotomic products | Lean | [Paper](problems/zelinsky_cyclotomic/paper.pdf) · [Lean](problems/zelinsky_cyclotomic/lean) · [Checks](problems/zelinsky_cyclotomic/scripts) |
 | [Damásdi–Dong–Scheucher–Zeng: transitive path saturation](problems/ddzs_transitive_saturation) | Problem 24: strict separation from the maximum avoiding order for all path orders $k,\ell\ge5$ | Lean for the smaller colourings; the classical maximum is quoted | [Paper](problems/ddzs_transitive_saturation/paper.pdf) · [Lean](problems/ddzs_transitive_saturation/lean/main.lean) · [Scripts](problems/ddzs_transitive_saturation/scripts) |
 | [O’Neill–Spiro Question 1](problems/oneill_spiro_diagonal) | Neither shared-chord pattern has saturation number asymptotic to $n^2/6$ | Lean | [Paper](problems/oneill_spiro_diagonal/paper.pdf) · [Lean](problems/oneill_spiro_diagonal/lean) |

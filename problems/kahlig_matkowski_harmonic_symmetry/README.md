@@ -1,0 +1,21 @@
+# Symmetry of the generalized harmonic mean
+
+Source: [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/amsil-2020-0015).
+
+Status: refuted; an explicit symmetric strict mean satisfies the original hypotheses but differs from the classical means.
+
+Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+
+## Statement and result
+
+The authors ask whether their generalized harmonic mean can be symmetric only when it and both generating means coincide with the classical harmonic, arithmetic and geometric means. On $(1/3,1/2)$, take $f(x)=1+(\log x-x)/2$ and $g(x)=xe^{-x}$. The generalized mean satisfies $g(H_{f,g}(x,y))=\sqrt{g(x)g(y)}$, so it is symmetric. All three proposed equalities fail whenever $x\ne y$.
+
+## Prior work
+
+The original paper proves restricted symmetry results for linear $f$ or power $g$ (Propositions 3 and 4). This example has neither restriction. Later work on the separate generalized mean $H_f=xy/A_f$ by [Głazowska–Matkowski (2022)](https://doi.org/10.1007/s00025-022-01608-5) and [(2025)](https://doi.org/10.1007/s00010-025-01220-2) does not settle the free-$g$ question.
+
+## Verification and files
+
+- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Lean proof](lean/main.lean) — all hypotheses, symmetry, strict mean property, and three classical inequalities.
+- [Independent checks](scripts/verify.py) · [Verification record](verification.md).
