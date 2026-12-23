@@ -1,0 +1,8 @@
+{
+  "challenge_module": "palomar.oneill_spiro_s3.Challenge",
+  "solution_module": "palomar.oneill_spiro_s3.Solution",
+  "theorem_names": ["ConvexS3.linear_order_of_growth", "ConvexS3.refutes_logarithmic_lower_bound"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

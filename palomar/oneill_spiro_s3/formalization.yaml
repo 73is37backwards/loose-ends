@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Conjecture 2 of O'Neill and Spiro on saturation of the convex geometric pattern S_3"
+  description: >-
+    Two triangles on the vertices of a convex n-gon form S_3 if they share
+    exactly one vertex and the opposite sides cross. O'Neill and Spiro
+    conjectured that the minimum size of an S_3-saturated family of triangles
+    has order n log n. This formalization proves that for n ≥ 4 the minimum is
+    between n and 3n - 8, by an explicit construction, so the conjecture is
+    false.
+  authors:
+    - "Álex Lidón Murcia"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Álex Lidón Murcia"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05D05", "52C10"]
+
+sources:
+  - title: "Linear saturation for the convex geometric pattern S_3"
+    authors:
+      - "Álex Lidón Murcia"
+    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/oneill_spiro_s3/paper.pdf"
+    type: "paper"
+    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/oneill_spiro_s3/paper.pdf"
+    relationship: "formalizes"
+    note: "The informal account of this formalization, written alongside it."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Saturation problems in convex geometric hypergraphs"
+    authors:
+      - "Jason O'Neill"
+      - "Sam Spiro"
+    id: "doi:10.1016/j.ejc.2023.103702"
+    type: "article"
+    location: "https://arxiv.org/abs/2109.09931"
+    relationship: "background"
+    note: >-
+      States the conjecture (Conjecture 2), and proves the upper bound
+      O(n log n) and the lower bound (3/2 - o(1))n (Proposition 4.5 of the
+      preprint), which is stronger than the lower bound n formalized here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The construction of size 3n - 8, its saturation, the lower bound n and the
+    failure of every lower bound c n log_2 n with c > 0 are formalized from the
+    definition of the pattern. The lower bound (3/2 - o(1))n of O'Neill and
+    Spiro is not formalized. The exact minimum is not determined.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra"]
+      framework: "not recorded"
+      tool_setup: >-
+        AI-assisted: the author contributed part of the proof. AI tools
+        assisted with proof development, wrote the Lean code and wrote the
+        English manuscript, with Lean as the checker.
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "not recorded"
+        hardware: "not recorded"
+      prompting_notes: "n/a"
+  spend_usd: "not recorded"
+  notes: >-
+    An independent script checks the construction geometrically for n = 3 to 36:
+    problems/oneill_spiro_s3/scripts/verify.py.
+
+fidelity:
+  divergences: >-
+    None known. The vertices of the convex n-gon are 0, ..., n - 1 in cyclic
+    order and a triangle is its increasing triple of vertices. Crossing of the
+    opposite sides is expressed as alternation of their endpoints, which is
+    equivalent for a strictly convex polygon. A family is a list; the lower
+    bound holds for every list and the construction has no repetitions. The
+    logarithm is Nat.log2, the integer part of log_2.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions and the statement were checked against arXiv:2109.09931v1.
+    No independent mathematical review yet.
+
+alignment:
+  namespace: "ConvexS3"
+  statements:
+    - source: "O'Neill and Spiro, arXiv:2109.09931, Figure 1, the pattern S_3"
+      lean: "ConvexS3.Pattern"
+      module: "palomar.oneill_spiro_s3.Challenge"
+      status: "proved"
+      note: "A definition: a common vertex, and the other four vertices alternate between the triangles."
+    - source: "arXiv:2109.09931, saturated convex geometric hypergraph, for S_3"
+      lean: "ConvexS3.Saturated"
+      module: "palomar.oneill_spiro_s3.Challenge"
+      status: "proved"
+      note: "A definition: no S_3, and adding any missing triangle creates one."
+    - source: "Lidón Murcia, Linear saturation for the convex geometric pattern S_3, Theorem 1"
+      lean: "ConvexS3.linear_order_of_growth"
+      module: "palomar.oneill_spiro_s3.Challenge"
+      status: "proved"
+      note: "For n ≥ 4 the minimum size is between n and 3n - 8."
+    - source: "arXiv:2109.09931, Conjecture 2"
+      lean: "ConvexS3.refutes_logarithmic_lower_bound"
+      module: "palomar.oneill_spiro_s3.Challenge"
+      status: "proved"
+      note: "The lower bound in the conjecture fails for every positive constant, for arbitrarily large n."
+
+acknowledgements: "Lean 4 and Mathlib. J. O'Neill and S. Spiro for the problem."
