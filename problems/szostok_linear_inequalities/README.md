@@ -4,6 +4,8 @@
 
 **Status.** Disproved for every odd $k$. For even $k$ the hypothesis is never satisfied.
 
+**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+
 ## Statement and result
 
 Consider the inequality

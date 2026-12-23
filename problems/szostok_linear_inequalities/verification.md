@@ -31,13 +31,13 @@ A reviewer who did not develop the argument reconstructed every step from the ma
 - `KConvex` is the condition $\Delta_h^{k+1}f\ge0$ for $h\ge0$, which for continuous functions is equivalent to $k$-convexity (Kuczma, Chapter 15). The equivalence is not formalized in general; for $k=1$, `kConvex_one_iff` proves that it agrees with Mathlib's `ConvexOn`.
 - The numerical example after the proof of Theorem 1 and the two remarks are not formalized.
 - A reviewer who did not write the Lean code stated the conjecture independently and derived its negation for every odd $k$ from the theorems here, with the instances $k=1$ and $k=3$. The reviewer asked to allow real weights in Proposition 2, as in the paper, and to correct the name of the inequality for $k=1$, which has six points. Both were done, and the module was compiled again.
-- The module was compiled locally with the pinned Lean 4.36.0 and Mathlib, without warnings, and the three headline theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration (gate 5).
+- The module was compiled locally with the pinned Lean 4.36.0 and Mathlib, without warnings, and the three headline theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit were run by continuous integration (gate 5).
 - [`scripts/check.py`](scripts/check.py) (standard library only; a few seconds) ends with `all checks passed`. It tests the inequality at 40,000 random rational pairs for each of $K=2,4,6$ and the negative difference of Lemma 6. As a control, the same test finds negative sums for the coefficients of $(w-1)^K$. This is supporting evidence, not proof.
 
 ## 4. Manuscript and repository: pass
 
 The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all four pages were inspected. The statements in the abstract, theorems, README, results index and Lean file were compared, and links were checked. Apart from this directory, the change adds one import and three lines to `.github/axioms.lean` and one row to `RESULTS.md`.
 
-## 5. Release: blocked
+## 5. Release: pass
 
-Waiting for continuous integration, which runs the full build and the global axiom audit.
+Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/81) before merging: the full build (20023 jobs) completed, and the global audit reports only standard axioms for 428 of 428 listed theorems.
