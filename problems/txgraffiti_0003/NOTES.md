@@ -2,7 +2,7 @@
 
 [Problem overview](README.md)
 
-TxGraffiti conjectured that every r-regular graph G with r ≥ 1 satisfies i(G) ≤ μ*(G). Here i is the independent domination number and μ* is the size of a smallest maximal matching, which equals the edge domination number γₑ ([Davila, Brimkov and Pepper, arXiv:2507.17780](https://arxiv.org/abs/2507.17780), Conjecture 3). [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2507.17780/3.lean) lists it as open.
+TxGraffiti conjectured that every r-regular graph G with r ≥ 1 satisfies i(G) ≤ μ*(G). Here i is the independent domination number and μ* is the size of a smallest maximal matching, which equals the edge domination number γₑ ([Caro, Davila and Pepper, arXiv:1909.09093v1](https://arxiv.org/abs/1909.09093v1), 19 September 2019, Conjecture 1, p. 10; restated in [Davila, Brimkov and Pepper, arXiv:2507.17780](https://arxiv.org/abs/2507.17780), Conjecture 3). The 2019 paper's Question 1 about the weighted inequality also has a negative answer, since in positive regular degree the common degree factor cancels. [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2507.17780/3.lean) lists it as open.
 
 For each integer $t\ge1$, the construction gives a $3t$-regular graph $G$ on $50t$ vertices with
 
@@ -22,20 +22,20 @@ So the conjecture fails in **every positive degree divisible by 3**. Lean verifi
 
    For t ≥ 3 this gives Δ-regular graphs with Δ ≥ 9 where i > γₑ, although γ ≤ γₑ holds there by Gupta's theorem. The two conjectures therefore separate in every degree 9, 12, 15, …
 
-2. **A cubic counterexample with a short proof.** The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, every literal occurs exactly twice, and a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
+2. **A cubic counterexample with a short proof.** The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, each of the fourteen internal signed literals occurs exactly twice, and the outer literal a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
    - this count is ≥ 7 when a is true;
    - it is ≥ 8 otherwise.
 
-   Each bound is checked over the 3⁷ partial assignments of the gadget. Independent dominating sets of the graph correspond exactly to such partial assignments, and their size is this count. So i ≥ 7 + 8 + 1 = 16 in every case. The perfect matching on the variable pairs is maximal and has 15 edges.
+   Each bound is checked over the 3⁷ partial assignments of the gadget. Independent dominating sets of the graph correspond exactly to such partial assignments: for an assigned variable choose its true literal vertex, and choose a clause vertex exactly when no literal of that clause is true. Every unassigned variable must have both of its literal vertices dominated by chosen clauses. If the outer variable x is assigned, exactly one gadget has its outer literal true and its companion does not, so the total cost is at least 7 + 8 + 1 = 16. If x is unassigned, neither outer literal is true, so the cost is at least 8 + 8 = 16. The matching of the 15 variable-pair edges is maximal because all remaining vertices are clause vertices, which form an independent set.
 
-   The graph is not claimed to be non-isomorphic to the earlier one. Its proof never enumerates the 3¹⁵ assignments of the whole formula.
+   The graph is non-isomorphic to the particular earlier 50-vertex graph studied by Afrasyab: its outer variable edge is a bridge separating the two gadgets, whereas the earlier graph has no bridge (checked by deleting each edge in its published clause representation and testing connectivity). The comparison is not a claim of priority relative to every other published graph. Its proof never enumerates the 3¹⁵ assignments of the whole formula.
 
 ## Still open
 
 - Δ = 4, 5, 7, 8, 10, … for the TxGraffiti inequality.
 - Δ = 4, 5, 6 for γ ≤ γₑ. The blow-ups say nothing about γ. For Δ = 6 the 100-vertex blow-up is within Gupta's verified range (γ ≤ γₑ up to 140 vertices).
 
-The blow-up argument does not reach Δ = 4 from these cubic formula graphs: a twin blow-up needs equal class sizes on the two literals of a variable, and then the degree equations have no positive integer solution for Δ = 4.
+The blow-up argument does not reach Δ = 4 from these cubic formula graphs: the lifted matching on variable pairs requires equal class sizes on the two literals of each variable. With positive integer class sizes and degree 4, every clause has one literal class of size 2 and two of size 1. The degree equation for a literal whose opposite class has size 2 forces both incident clause classes to have size 1. Thus every clause class has size 1, but then all literal class sizes must be 2, contradicting the clause degree equation. This excludes only that matching-lift construction, not other counterexamples in degree 4.
 
 ## Lean
 
@@ -70,13 +70,17 @@ nauty-geng -cq -d4 -D4 14 | ./regular_check
 
 `regular_check.c` reads graph6 lines and reports graphs with i > μ*. Run on all connected regular graphs, it found no counterexample for:
 
-| Degree | Orders |
-|---|---|
-| 3 | n ≤ 20 |
-| 4 | n ≤ 14 |
-| 5 | n ≤ 14 |
-| 6 | n ≤ 13 |
+| Degree | Orders | Connected graphs checked (23 December 2026) |
+|---|---|---:|
+| 3 | n ≤ 20 | 556,471 |
+| 4 | n ≤ 14 | 100,840 |
+| 5 | n ≤ 14 | 3,467,295 |
+| 6 | n ≤ 13 | 376,002 |
+
+Total: 4,500,608 graphs, no positive gap. Generated with nauty 2.9.3; the two largest timeouts (degree 3/order 20 and degree 5/order 14) were completed using all eight disjoint `res/8` classes of `geng`, with generation and processing counts matching in every class. This is only a bounded absence of counterexamples.
 
 These ranges are smaller than those in the research log above.
+
+The independent [gadget and bridge check](scripts/check_audit.py) also verifies both gadget bounds over all partial assignments, and tests non-isomorphism using the bridge invariant.
 
 OR-Tools CP-SAT independently gives i = 32 for the 6-regular blow-up (100 vertices) and i = 48 for the 9-regular one (150 vertices).
