@@ -1,0 +1,230 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The largest body that can hide behind a simplex},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Vol}{\operatorname{vol}_n}
+\newcommand{\pos}[1]{(#1)_+}
+\title{The largest body that can hide behind a simplex}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A convex body hides behind another if, in every direction, its orthogonal
+projection has a translate in the other body's projection. For a simplex host
+in every dimension $n\ge2$ we determine the maximum volume of a body that hides
+behind it and characterize all maximizers. It suffices to test the directions
+of the edges of the simplex. In dimension three a rational polytope gives
+volume ratio $597/512$, exceeding the value conjectured by
+Chen, Khovanova and Klain. The sharp ratio for arbitrary hosts is not determined.
+\end{abstract}
+
+\section{The question}
+
+For a unit vector $u$ in $\R^n$, denote the orthogonal projection onto
+$u^\perp$ by $\pi_u$. Write $K\preceq L$ when, for every $u$, there is
+$v_u\in u^\perp$ with $\pi_u(K)+v_u\subseteq\pi_u(L)$. The translation
+can depend on $u$ but not on the projected point. Throughout, a convex
+body is compact, convex and has nonempty interior in its ambient space.
+
+Chen, Khovanova and Klain \cite[Theorem~4.3]{CKK} proved that
+$\Vol(K)/\Vol(L)\le n/(n-1)$ if $K\preceq L$ and $L$ is an
+$n$-simplex. They conjectured the same bound for unrestricted $L$.
+Separately, they proposed a sharp three-dimensional ratio of about
+$1.1634$, attained by interpolating between a tetrahedron and a scaled
+reflection \cite[p.~1174, after (7.3)]{CKK}. This is the dimension-three
+instance of Chen's Conjecture~1 \cite[p.~10]{Chen}.
+These are different assertions: the sharp-value conjecture is false;
+our theorem does not disprove the bound $n/(n-1)$.
+
+Use barycentric coordinates in the affine hyperplane
+$H=\{x\in\R^{n+1}:\sum_i x_i=1\}$. Put $N=n+1$ and
+$\Delta=\{x\in H:x_i\ge0\ \forall i\}$. For $a\ge0$ define
+\[
+ P_a=\{x\in H:x_i\ge-a,\quad x_i+x_j\ge(n-1)a\quad(i\ne j)\}.
+\]
+\begin{theorem}\label{main}
+Let $n\ge2$ and let $L$ be an $n$-simplex. Set
+\[
+ r=\left(\frac{n}{n+1}\right)^{1/(n-1)},\qquad
+ t_*=\frac{1-r}{2-r},\qquad a_*=\frac{2t_*}{n^2-1}.
+\]
+Among all convex bodies $K$ with $K\preceq L$, the greatest volume
+ratio is
+\[
+ \max_{K\preceq L}\frac{\Vol(K)}{\Vol(L)}
+ =\frac{n}{(n-1)(2-r)^{n-1}} .
+\]
+If $A:H\to\R^n$ is an affine isomorphism carrying $\Delta$ to $L$,
+the maximizers are precisely the translates of $A(P_{a_*})$.
+\end{theorem}
+
+\section{Why only edge directions matter}
+
+For any nonzero vector $q$ parallel to $H$, covering in direction $q$ is
+equivalent to $K+d\subseteq L+\R q$ for some translation vector $d$
+parallel to $H$. Indeed, projection forgets exactly the component along $q$.
+As in \cite[Proposition~4.2]{CKK}, an affine isomorphism carries this condition to the identical condition
+in the image direction, and preserves volume ratios. We may therefore
+work in $H$ with host $\Delta$. The vectors parallel to $H$ satisfy
+$\sum_iq_i=0$.
+
+\begin{lemma}\label{hull}
+Suppose the shadows of $K$ fit into those of $\Delta$ in each of the
+$\binom N2$ directions $e_i-e_j$. Then a translate of $K$ lies in
+$\Delta$ or in some $P_a$, $a>0$. Conversely every nonempty $P_a$
+hides behind $\Delta$.
+\end{lemma}
+\begin{proof}
+Let $m_i=\min_{x\in K}x_i$ and $m=(\sum_i m_i)/N$. Translate by
+$(m-m_i)_i$; its coordinate sum is zero, and afterward all coordinate
+minima equal $m$. If $m\ge0$ the body already lies in $\Delta$.
+Otherwise put $a=-m$. For a fixed $i\ne j$ let $d$ translate the body
+into $\Delta+\R(e_i-e_j)$. The remaining coordinates are unchanged
+along these lines, so $d_k\ge a$ for $k\notin\{i,j\}$. The pair sum
+too is unchanged along each line. Thus, for every $x$ in the normalized
+body,
+\[
+ x_i+x_j\ge-(d_i+d_j)=\sum_{k\ne i,j}d_k\ge(n-1)a.
+\]
+Together with $x_i\ge-a$ this proves the required inclusion.
+
+Conversely, fix $q\ne0$ with coordinate sum zero. Write $h=\sum_{q_i>0}q_i
+=-\sum_{q_j<0}q_j>0$ and choose a single translation for this direction:
+\[
+ d_i=a-\frac{Na}{2h}|q_i|.
+\]
+Its coordinate sum is zero. For $x\in P_a$, put $y_i=x_i+a$.
+Then $y_i\ge0$, and $y_i+y_j\ge Na$ for distinct $i,j$.
+We need a real $s$, which may depend on $x$, such that
+$x+d+sq\in\Delta$. If $q_i=0$, then $x_i+d_i=y_i\ge0$.
+A positive coordinate $q_i=B$ imposes a lower bound on $s$, and a
+negative coordinate $q_j=-C$ an upper bound. These two bounds are
+consistent exactly when $C(x_i+d_i)+B(x_j+d_j)\ge0$. This holds since
+\[
+ C y_i+B y_j\ \ge\ Na\min(B,C)\ \ge\ \frac{NaBC}{h},
+\]
+using $B,C\le h$. Consequently the largest lower bound is no greater
+than the smallest upper bound. Any $s$ between them works. This proves
+$P_a+d\subseteq\Delta+\R q$ for every viewing direction.
+\end{proof}
+The sufficiency of testing edge directions is implicit in Klain's proof of
+Lemma~1.4 and his Theorem~1.3 \cite{Klain}: an inscribed polytope with
+at most $n$ vertices that does not fit is detected in a complementary
+edge direction. Our argument gives the explicit envelopes and translations.
+Each $P_a$ is closed and convex. It is also bounded, since
+$x_i=1-\sum_{j\ne i}x_j\le1+na$.
+
+\section{The volume of the envelope}
+
+Write $z_+=\max(z,0)$. The pair-sum inequalities imply that at most
+one coordinate can fall below $c=(n-1)a/2$. This gives one central
+simplex and $N$ congruent outer pieces; each outer piece can be measured
+as the difference of two simplices.
+
+\begin{lemma}\label{volume}
+For $t=Nc=(n^2-1)a/2$,
+\[
+ F_n(t):=\frac{\Vol(P_a)}{\Vol(\Delta)}
+ =\frac{2n(1-t)_+^n-(n+1)(1-2t)_+^n}{n-1}.
+\]
+\end{lemma}
+\begin{proof}
+Where all $x_i\ge c$, the region is a translate of $(1-t)\Delta$
+for $t<1$ in the affine sense (translate and dilate using the ambient
+vector space). At $t=1$ it is a point and for $t>1$ it is empty.
+Its volume ratio is $(1-t)_+^n$.
+
+In the piece $x_i<c$ the other coordinates satisfy $x_j\ge2c-x_i>c$.
+Conversely these inequalities, $x_i\ge-a$ and $x\in H$ suffice:
+all pairs not involving $i$ automatically have sum at least $2c$.
+Use coordinates $(x_j)_{j\ne i}$ on $H$, so that
+$x_i=1-\sum_{j\ne i}x_j$. In this chart $\Delta$ is the usual
+coordinate simplex $\{x\ge0:\sum x_j\le1\}$, and the chart's constant
+volume factor cancels from ratios. Set $z_j=x_i+x_j-2c$ for $j\ne i$.
+The linear part is $I-J$, where $J$ is the all-ones $n$ by $n$ matrix.
+Its eigenvalues are $1-n$ on the constant vectors and $1$ on their
+orthogonal complement. Thus the absolute Jacobian is $n-1$ and the map
+is invertible. Since
+\[
+ \sum_{j\ne i}z_j=1+(n-1)x_i-2nc,
+\]
+the image of the piece is exactly
+$\{z\ge0:1-2t\le\sum_j z_j<1-t\}$. A coordinate simplex
+$\{z\ge0:\sum z_j\le b\}$ has volume $b_+^n$ times the unit
+simplex volume, including the empty and degenerate cases. Boundary
+hyperplanes have zero $n$-volume. Each piece thus contributes the ratio
+$[(1-t)_+^n-(1-2t)_+^n]/(n-1)$. Adding all $N$ pieces to the central
+simplex gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+$F_n(0)=1$. On $0\le t<1/2$ the sign of its derivative is the sign of
+\[
+ (n+1)\left(\frac{1-2t}{1-t}\right)^{n-1}-n.
+\]
+The ratio in parentheses decreases strictly from $1$ to $0$.
+Hence $F_n$ increases up to $t_*$, decreases from $t_*$ to $1/2$,
+and has $F_n(t_*)>1$. On $[1/2,1]$ only the first term survives
+and decreases to zero; for $t\ge1$ the volume vanishes.
+Substitution of $1-t_*=1/(2-r)$ and $(n+1)r^{n-1}=n$ gives the
+stated maximum. Since $t_*<1/2$, the central simplex in $P_{a_*}$
+has positive volume. By Lemma~\ref{hull} this envelope attains the bound,
+and every maximizing body has a translate contained in it.
+Proper containment between full-dimensional compact convex sets gives
+strict volume inequality: around a point of the larger set outside the
+smaller one, a sufficiently small ball still misses the smaller set and
+meets the interior of the larger one. Thus containment is equality.
+\end{proof}
+
+\section{A rational counterexample in three dimensions}
+
+For $n=2$ the formula gives $3/2$, the known planar value
+\cite[Section~5]{CKK}. For $n=3$, $t=4a$ and
+\[
+ F_3(4a)=3(1-4a)_+^3-2(1-8a)_+^3 .
+\]
+Taking $a=1/32$ gives the polytope
+\[
+ \sum_{i=1}^{4}x_i=1,\qquad
+ 32x_i\ge-1,\qquad 16(x_i+x_j)\ge1\quad (i\ne j)
+\]
+and its ratio is $3(7/8)^3-2(3/4)^3=597/512$.
+For comparison, after a common reflection and scaling the host in
+\cite[(7.3)]{CKK} is $\Delta$, and the hidden body is
+$\alpha\Delta+(1-\alpha)(-\Delta)/2$ for
+$\alpha=(1+2\sqrt{14})/11$. The normalized volume polynomial from
+\cite[Theorem~2]{Chen} is $(1+15\alpha+3\alpha^2-11\alpha^3)/8$.
+Substitution gives $(36+28\sqrt{14})/121$. Our rational example is
+strictly larger, without rounding:
+\[
+ 597\cdot121-36\cdot512=53805>0,\qquad
+ 53805^2-14(28\cdot512)^2=17685481>0 .
+\]
+The maximum for a tetrahedron host is about $1.166500$, attained at
+$a=(5-2\sqrt3)/52$, but even the smaller rational example disproves the
+proposed global value. A different host may admit a still larger ratio.
+
+\section*{AI disclosure}
+AI tools developed the argument and prepared the manuscript. This draft
+makes no claim of human mathematical review or authorship.
+
+\begin{thebibliography}{9}
+\bibitem{CKK} C. Chen, T. Khovanova and D. A. Klain, Volume bounds for
+shadow covering, \emph{Trans. Amer. Math. Soc.} \textbf{366} (2014),
+1161--1177. \href{https://doi.org/10.1090/S0002-9947-2013-05855-2}{doi:10.1090/S0002-9947-2013-05855-2}.
+\bibitem{Chen} C. Chen, Maximizing volume ratios for shadow covering by
+tetrahedra, \href{https://arxiv.org/abs/1201.2580}{arXiv:1201.2580v1}
+(2012).
+\bibitem{Klain} D. A. Klain, Containment and inscribed simplices,
+\emph{Indiana Univ. Math. J.} \textbf{59} (2010), 1231--1244.
+\href{https://faculty.uml.edu/dklain/Klain-Inscribed.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}

@@ -113,6 +113,8 @@ import problems.maximal_kernel_instability.lean.main
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 
+import problems.simplex_shadow_covering.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.densityClaim
@@ -820,3 +822,10 @@ import problems.reduced_body_max_area.lean.main
 #print axioms StableMaximal.avg_path_bound
 #print axioms StableMaximal.abs_variation_le
 #print axioms ReducedBody.reduced_body_max_area
+
+#print axioms SimplexShadow.arbitrary_simplex_shadow
+#print axioms SimplexShadow.tetrahedral_euclidean_counterexample
+#print axioms SimplexShadow.edgeOrthogonalHides_iff
+
+#print axioms SimplexShadow.affine_simplex_shadow
+#print axioms SimplexShadow.tetrahedral_euclidean_ratio_exact
