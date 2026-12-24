@@ -42,7 +42,9 @@ A second independent AI reviewer examined the formalization: the definitions and
 | `Cert32`–`Cert98`, `CertNear` | generated data: 27 potentials, and the pair near the optimum |
 | `Upper`, `Hull`, `Lower`, `Bridge`, `main` | upper bound, construction, and the final statement |
 
-The coefficients in the certificates were found by linear programming in floating-point arithmetic; Lean checks the resulting inequalities exactly. Each certificate needs up to 8 GB of memory, so each one imports the previous one, which makes the build compile them one at a time. All modules were compiled from scratch, one after another, under the repository's pins, without errors (59 modules, 15 minutes).
+The coefficients in the certificates were found by linear programming in floating-point arithmetic; Lean checks the resulting inequalities exactly. The original 59-module organization was reported to compile sequentially on the development machine, but two independent GitHub CI attempts were cancelled and an independent local run exhausted memory in `CertNear`.
+
+The certificate data and the original kernel-checked batches now live in `lean/certificates/`, with a dependency chain to serialize the expensive evaluations. The near-region eight-box check is decomposed into eight kernel-checked lemmas and recombined to prove the same `chk8` predicate. No polynomial, box, tile, hypothesis, conclusion or coverage requirement is removed. The main theorem and its mathematical dependencies are unchanged. Reproducible compilation and the headline axiom audit must pass on the final PR head before release.
 
 **Programs outside Lean.** They were written before the formal proof, for the argument in Sections 6 and 7 of the paper, and are kept as an independent check.
 
