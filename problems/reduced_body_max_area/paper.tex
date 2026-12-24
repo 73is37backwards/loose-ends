@@ -22,7 +22,7 @@ A convex body is reduced if every strictly smaller convex body has smaller thick
 \[
  M=\frac{\pi+\sqrt3}{6}\approx0.81227
 \]
-and that the supremum is not attained. The maximizing sequences constructed here converge to the intersection of a regular hexagon of width $1$ with the unit disc centred at one of its vertices. The upper bound is computer-assisted: an exact reduction to a one-dimensional control problem is followed by two finite computations with explicit error bounds.
+and that the supremum is not attained. The maximizing sequences constructed here converge to the intersection of a regular hexagon of width $1$ with the unit disc centred at one of its vertices. The theorem is formalized in Lean, including the finite computations that the upper bound needs. The paper also contains a second treatment of these computations, with programs outside Lean.
 \end{abstract}
 
 \section{The question and the result}
@@ -47,7 +47,7 @@ The constant is the area of the set $R_\infty$ in Figure~\ref{fig}: a regular he
 \caption{Left: the limit set $R_\infty$. Right: a reduced body of thickness $1$ from Section~\ref{lower}, with $g=55^\circ$, $s=2^\circ$ and area $0.80052$.}\label{fig}
 \end{figure}
 
-\paragraph{Plan.} Section~\ref{structure} describes the boundary of a reduced body: outside a union of angular intervals, called gaps, the width is constant. Section~\ref{area} writes the area as $\frac14(\pi+J)$, where $J$ depends on the gaps and on one function $\rho$ with $|\rho|\le1$; we need $J<\varphi^*:=2\tan\frac\pi6-\frac\pi3=0.107502\ldots$. Section~\ref{lower} gives the lower bound. Section~\ref{control} transforms the upper bound into a control problem. Section~\ref{far} treats all configurations except those near the expected optimum, and Section~\ref{near} the remaining ones. Section~\ref{end} concludes.
+\paragraph{Plan.} Section~\ref{structure} describes the boundary of a reduced body: outside a union of angular intervals, called gaps, the width is constant. Section~\ref{area} writes the area as $\frac14(\pi+J)$, where $J$ depends on the gaps and on one function $\rho$ with $|\rho|\le1$; we need $J<\varphi^*:=2\tan\frac\pi6-\frac\pi3=0.107502\ldots$. Section~\ref{lower} gives the lower bound. Section~\ref{control} transforms the upper bound into a control problem. Section~\ref{far} treats all configurations except those near the expected optimum, and Section~\ref{near} the remaining ones. Section~\ref{end} concludes. Section~\ref{lean} describes the Lean proof, which follows the same reduction but uses a simpler family of examples and other certificates; it does not depend on the programs of Sections~\ref{far} and~\ref{near}.
 
 Throughout, $\Delta(R)=1$.
 
@@ -329,10 +329,32 @@ The lower bound was proved in Section~\ref{lower}. Let $R$ be reduced with $\Del
 
 \paragraph{Remarks.} The set $R_\infty$ is the limit of near-optimal bodies, but it is not reduced; this is the reason why $M$ is not attained. We do not claim here that every maximizing sequence converges to $R_\infty$ up to congruence.
 
-\paragraph{What is verified, and how.} Sections~\ref{structure}--\ref{control} and Lemmas~\ref{super} and~\ref{dual} are proved on paper. Proposition~\ref{nearprop} is verified by interval arithmetic, assuming that the trigonometric functions of the C library have an error below $1.8$ units in the last place. Proposition~\ref{farprop} uses double precision with the explicit error terms described above; its margin is at least $0.0039$. The theorem has not been formalized: the file \texttt{lean/lemmas.lean} contains only the inequality of Lemma~\ref{gaparc}, the inequalities for $\varphi$ and the equality $\frac14(\pi+\varphi^*)=\frac{\pi+\sqrt3}6$.
+\section{The Lean proof}\label{lean}
+The statement proved in Lean (\texttt{ReducedBody.reduced\_body\_max\_area}) is Theorem~\ref{main}: for every reduced $R\subset\R^2$ the area is less than $\frac{\pi+\sqrt3}6\Delta(R)^2$, and for every $c<\frac{\pi+\sqrt3}6$ there is a reduced body of thickness $1$ and area greater than $c$. The definitions are those of the first section; in the definition of a reduced body the smaller sets $K$ may also be flat or empty, which changes nothing because their thickness is $0$. Area is Lebesgue measure. No external result is assumed, and the axioms are the three standard ones of Lean. The formal proof differs from the text in the following points.
+
+\paragraph{Lower bound.} Take $0<r<\frac\pi6$, $T=1/(2\cos r)$, $g=2\arctan T$ and $Q_\pm=(T\sin r,\pm\frac12)$. The body is the convex hull of the origin and of three arcs of unit circles:
+\[
+ u_\theta\ (|\theta|\le r),\qquad Q_-+u_\theta\ \ (r+g\le\theta\le\tfrac\pi2),\qquad Q_++u_{-\theta}\ \ (r+g\le\theta\le\tfrac\pi2).
+\]
+For $r<\frac\pi6$ the last two arcs are not degenerate, since $\cos(r+g)>0$ is equivalent to $(1-2\sin r)(1+\sin r)>0$. In every direction the projections of two of these points differ by at least $1$; and the origin, as well as each interior point of an arc, is the only support point in some direction in which the width is $1$. A smaller convex body misses one of these points, so the body is reduced and has thickness $1$. It contains a sector of angle $2r$ and two triangles, of total area
+\[
+ r+\tfrac12\cos r-T\sin^2r\ \longrightarrow\ \frac\pi6+\frac{\sqrt3}6\qquad(r\to\tfrac\pi6).
+\]
+
+\paragraph{Reduction.} Surface area measures are not used. For directions $\theta_0<\dots<\theta_n=\theta_0+\pi$ in $M$ the area of the circumscribed polygon gives
+\[
+ 4\area(R)\le\sum_i\Bigl(2\tan\tfrac{\delta_i}2-\frac{(d_i^2+d_{i+1}^2)\cos\delta_i-2d_id_{i+1}}{\sin\delta_i}\Bigr),\qquad\delta_i=\theta_{i+1}-\theta_i,\quad d_i=d(\theta_i).
+\]
+Consecutive directions are either close to each other or the ends of a gap. The position of the edges at a gap (Proposition~\ref{struct}) is obtained by cutting off small caps, and the condition $|\rho|\le1$ is replaced by inequalities between chords of length $1$.
+
+\paragraph{Certificates.} With $y=\cot\frac x2$ and $w=\xi/\sin x$, the payoff after $x$, including the constant $\pi$, is bounded by a polynomial $V(y,w)$ of degree $3$ in $w$ with integer coefficients over $2^{24}$. This needs a differential inequality on the arcs, one inequality for each sign of a gap, and one inequality for the initial value. After the substitution of the jumps they state that polynomials in at most three variables are nonnegative on explicit semialgebraic sets. There are two cases for $c=\cot\frac{g_1}2$; here $c\ge1$ by Lemma~\ref{endbounds}. If $c\ge\frac{102}{32}$, the bound of Lemma~\ref{small} is enough. If $1\le c\le\frac{102}{32}$, this range is divided into $27$ intervals, with one potential $V$ for each. For $\frac{52}{32}\le c\le\frac{58}{32}$ these potentials do not cover a second gap which is almost as long as the first and close to it; there a pair of potentials is used, one before and one after the second gap, and the inequality is an equality at the limit configuration $g_1=g_2=60^\circ$, where the strict inequality again comes from Part~3 of Proposition~\ref{struct}.
+
+The potentials were found by linear programming in floating-point arithmetic. This search is not part of the proof: the kernel of Lean checks the nonnegativity of the polynomials in integer arithmetic, from Bernstein coefficients on subdivided boxes, with affine multipliers for the constraints near the equality case.
+
+\paragraph{Programs outside Lean.} Sections~\ref{far} and~\ref{near} are an independent treatment of the same inequalities, found before the formal proof. Proposition~\ref{nearprop} is verified there by interval arithmetic, assuming that the trigonometric functions of the C library have an error below $1.8$ units in the last place. Proposition~\ref{farprop} uses double precision with the explicit error terms described above; its margin is at least $0.0039$. The theorem does not depend on these programs.
 
 \section*{AI disclosure}
-This result, including the proof, the programs and the text, was obtained with AI tools (Claude). No human author has verified it. The maintainer of the repository is \'Alex Lid\'on Murcia.
+This result, including the proof, the Lean formalization, the programs and the text, was obtained with AI tools (Claude). The formal proof is checked by Lean; no human author has verified the text. The maintainer of the repository is \'Alex Lid\'on Murcia.
 
 \begin{thebibliography}{9}
 \bibitem{Heil} E. Heil, \emph{Kleinste konvexe K\"orper gegebener Dicke}, Preprint No.~453, Fachbereich Mathematik der TH Darmstadt, 1978.

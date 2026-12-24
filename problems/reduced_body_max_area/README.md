@@ -2,7 +2,7 @@
 
 Source: [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).
 
-Status: solved; computer-assisted proof. The theorem is not formalized in Lean.
+Status: solved; formalized in Lean.
 
 Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
 
@@ -22,9 +22,12 @@ and $M$ is not attained. Explicit reduced bodies with area tending to $M$ conver
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex): structure of reduced bodies, lower bound, non-attainment and the reduction of the upper bound to two finite computations.
+- [main.lean](lean/main.lean): the complete theorem in Lean, that is, the strict upper bound for every planar reduced body and the optimality of the constant. No external result is assumed.
+- [Paper (PDF)](paper.pdf) · [TeX](paper.tex): the mathematical argument, and a section on the formal proof and its certificates.
+
+The following programs belong to an independent treatment of the same inequalities; the theorem does not depend on them.
+
 - [far_bound.c](scripts/far_bound.c), with its [cases](scripts/far_cases.txt) and [results](scripts/far_results.txt): upper bound away from the expected optimum, in double precision with explicit discretization errors.
 - [local_bound.cpp](scripts/local_bound.cpp): interval-arithmetic proof near the optimum.
 - [check_construction.py](scripts/check_construction.py) and [check_supersolution.py](scripts/check_supersolution.py): independent tests of the lower bound and of the computed function, with negative controls.
-- [lemmas.lean](lean/lemmas.lean): Lean proofs of a few elementary inequalities only.
 - [Review record](verification.md), including the commands and what was not verified.

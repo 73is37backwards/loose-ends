@@ -10,7 +10,7 @@ The question is the extremal problem behind a 2005 conjecture on reduced bodies,
 
 - Source: [Kominers, arXiv:2606.28612v1](https://arxiv.org/abs/2606.28612), 26 June 2026, Section 7: for the supremum $M$ of the areas of planar reduced bodies of thickness $1$, "The exact value of $M$, whether it is attained, and if so by what body, are open questions." The paper answers the first two questions; since $M$ is not attained, the third one is void. The definition of a reduced body is the same.
 - Closest earlier results: Lassak (2005), the bound $\pi/4$ for reduced polygons; Kominers (2026), a reduced body of area $0.786215\ldots$. [Pan and Jin (2026)](https://arxiv.org/abs/2612.11865) prove that strictly convex reduced bodies of any dimension have constant width; they give no area bound, and in the plane this is the case without gaps, where the area is at most $\pi/4$. (Most of that paper was read; the last third only in summary.)
-- Searches on 24 December 2026, at the choice of the problem and again for the final value: `2606.28612`, `Lassak`, `Kominers`, `reduced body/bodies`, `thickness`, `maximal/largest area`, `(π+√3)/6`. General web search, arXiv, OpenAlex and Zenodo; GitHub issues, pull requests and code in TrureTuring, Left to Solve, Formal Conjectures, OpenAI/math, LuminaBench, Cinna Davis, DannyExperiments, Open Math Results, Rethlas, AIM, VibeMath, Vibemathed, sniper and aftd; start or index pages of Palomar, ProofXiv, Hexagon, aiXiv, Is It Solved?, Clopen, Left to Solve, TrureTuring, Open Proof Network, Trough, House of Vibe, Evidence Press, Mathematics Distributed Systems, Orchard Math, AI Proof Watch and Math Release Atlas. No solution was found.
+- Searches on 24 December 2026, at the choice of the problem and again for the final value: `2606.28612`, `Lassak`, `Kominers`, `reduced body/bodies`, `thickness`, `maximal/largest area`, `(π+√3)/6`. General web search, arXiv, OpenAlex and Zenodo; GitHub issues, pull requests and code in TrureTuring, Left to Solve, Formal Conjectures, OpenAI/math, LuminaBench, Cinna Davis, DannyExperiments, Open Math Results, Rethlas, AIM, VibeMath, Vibemathed, sniper and aftd; start or index pages of Palomar, ProofXiv, Hexagon, aiXiv, Is It Solved?, Clopen, Left to Solve, TrureTuring, Open Proof Network, Trough, House of Vibe, Evidence Press, Mathematics Distributed Systems, Orchard Math, AI Proof Watch and Math Release Atlas. No solution was found. The web, arXiv and Zenodo searches were repeated after the formalization, with the same outcome.
 - Limits: Conjectures.io (HTTP 522) and UnsolvedMath (HTTP 429) were not available. Several registry pages load their entries dynamically, so a page without a match is weak evidence. MathOverflow, zbMATH, Google Scholar and Preprints.org were only covered through the general web search. This is not a guarantee of priority.
 
 ## Gate 2 — mathematics (pass)
@@ -26,9 +26,25 @@ The same reviewer then checked the corrected text, the final results and the tab
 
 The reviewer also tried to beat the bound by optimizing two to seven gaps, their signs and the density. The best value was $J=0.107359$, near the expected optimum, against $\varphi^*=0.107503$.
 
+A second independent AI reviewer examined the formalization: the definitions and the final statement, forbidden constructions in all Lean files, the use of every certificate without extra hypotheses, a numerical test of the family in `Lower.lean` (minimal width $1$, area up to $0.812272$), and the agreement of Section 9 of the paper and of these pages with the Lean files. There was no objection to the mathematics or to the formal statement. The remarks on wording were applied. This reviewer did not run Lean and did not check the intermediate modules line by line; those proofs are checked by the kernel.
+
 ## Gate 3 — formal and computational evidence
 
-**Lean: main theorem not formalized.** The result is labelled as a paper with a computer-assisted upper bound. [lemmas.lean](lean/lemmas.lean) contains only elementary ingredients: `gap_inequality` (Lemma 8), `phi_le` (short gaps, Section 6.1), `phi_add` and `sum_phi_le` (used in Lemma 9), and `limit_area` (the two forms of the constant). They compile with warnings as errors under the repository's pins and use only `propext`, `Classical.choice` and `Quot.sound`.
+**Lean: complete theorem.** `ReducedBody.reduced_body_max_area` in [main.lean](lean/main.lean) states that every planar reduced body has area less than $\frac{\pi+\sqrt3}6\Delta^2$, and that for every smaller constant there is a reduced body of thickness $1$ which exceeds it. The definitions of width, thickness and reduced body are in [Basic.lean](lean/Basic.lean); area is Lebesgue measure on the Euclidean plane. There are no hypotheses taken from the literature. The axioms are `propext`, `Classical.choice` and `Quot.sound`; the finite computations are done by the kernel (`decide +kernel`), not by compiled code.
+
+| Files in `lean/` | Content |
+| :--- | :--- |
+| `Basic`, `Cut`, `Gap`, `Structure`, `Chords` | support functions, structure of the gaps, reflection |
+| `Area`, `Polygon`, `AreaSum`, `Path` | area bound from finitely many directions |
+| `Potential`, `Short`, `Reduction`, `Select` | the control problem and the choice of the largest gap |
+| `Pack*`, `Expr`, `Tiles`, `Tree` | verified test for nonnegativity of polynomials on boxes |
+| `PolyPot`, `Far`, `NearPot`, `Near` | certificates and their meaning |
+| `Cert32`–`Cert98`, `CertNear` | generated data: 27 potentials, and the pair near the optimum |
+| `Upper`, `Hull`, `Lower`, `Bridge`, `main` | upper bound, construction, and the final statement |
+
+The coefficients in the certificates were found by linear programming in floating-point arithmetic; Lean checks the resulting inequalities exactly. Each certificate needs up to 8 GB of memory, so each one imports the previous one, which makes the build compile them one at a time. All modules were compiled from scratch, one after another, under the repository's pins, without errors (59 modules, 15 minutes).
+
+**Programs outside Lean.** They were written before the formal proof, for the argument in Sections 6 and 7 of the paper, and are kept as an independent check.
 
 Commands, from `scripts/`:
 
