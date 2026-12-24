@@ -111,7 +111,7 @@ import problems.lassak_oriented_square.lean.main
 import problems.maximal_kernel_instability.lean.main
 
 import problems.stable_maximal_variation.lean.main
-
+import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
@@ -820,6 +820,7 @@ import problems.eberhard_nonschurian_cameron.lean.main
 #print axioms StableMaximal.raySpan_flow
 #print axioms StableMaximal.avg_path_bound
 #print axioms StableMaximal.abs_variation_le
+#print axioms ReducedBody.reduced_body_max_area
 
 #print axioms Cameron.Main.primitive_nonschurian_cameron_sandwich
 #print axioms Cameron.VertexCounts.johnson_intermediate_count

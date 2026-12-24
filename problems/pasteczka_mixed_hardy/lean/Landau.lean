@@ -1,6 +1,6 @@
 module
 
-public import problems.pasteczka_mixed_hardy.lean.Main
+public import problems.pasteczka_mixed_hardy.lean.RemainingCases
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

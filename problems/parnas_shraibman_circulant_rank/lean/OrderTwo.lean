@@ -1,6 +1,6 @@
 module
 
-public import problems.parnas_shraibman_circulant_rank.lean.Main
+public import problems.parnas_shraibman_circulant_rank.lean.EvenOrders
 
 set_option warningAsError true
 @[expose] public section
