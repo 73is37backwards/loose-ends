@@ -111,6 +111,7 @@ import problems.lassak_oriented_square.lean.main
 import problems.maximal_kernel_instability.lean.main
 
 import problems.stable_maximal_variation.lean.main
+import problems.reduced_body_max_area.lean.lemmas
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -818,3 +819,8 @@ import problems.stable_maximal_variation.lean.main
 #print axioms StableMaximal.raySpan_flow
 #print axioms StableMaximal.avg_path_bound
 #print axioms StableMaximal.abs_variation_le
+#print axioms ReducedBodyMaxArea.limit_area
+#print axioms ReducedBodyMaxArea.gap_inequality
+#print axioms ReducedBodyMaxArea.phi_le
+#print axioms ReducedBodyMaxArea.phi_add
+#print axioms ReducedBodyMaxArea.sum_phi_le
