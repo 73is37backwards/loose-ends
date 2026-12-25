@@ -68,7 +68,7 @@
     (function run(now) {
       if (sweeping !== me || SCENES[scene] !== 'sweep') return;
       const upto = T ? Math.min(miss.length, Math.ceil(miss.length * clamp((now - t0) / T))) : miss.length;
-      for (; done < upto; done++) { const hit = S3.blocker(miss[done], F24); if (!hit) { fit++; continue; } const k = [...hit.p, ...hit.q].join(); if (!seen.has(k)) { seen.add(k); stage.marks.push(meet(hit)); } }
+      for (; done < upto; done++) { const hit = S3.blocker(miss[done], F24); /* untested: the theorem says that nothing fits */ if (!hit) { fit++; continue; } const k = [...hit.p, ...hit.q].join(); if (!seen.has(k)) { seen.add(k); stage.marks.push(meet(hit)); } }
       stage.trace = done < miss.length ? miss[Math.max(0, done - 1)] : null; stage.kick(); $('#bar').style.transform = `scaleX(${done / miss.length})`;
       if (done < miss.length) requestAnimationFrame(run); else $('#say').textContent = `${fmt(done)} tested. ${fit} fit. Each red dot is a crossing that stopped one. This checks 24 points; the proof covers every number of points.`;
     })(t0);
@@ -123,5 +123,5 @@
   $('#mins').innerHTML = `<caption class="sr">Fewest triangles for small circles</caption><tr>${cell('th', 'Points')}${M.map(m => cell('td', m.n)).join('')}</tr><tr>${cell('th', 'Proof, 3n − 8')}${M.map(m => cell('td', 3 * m.n - 8)).join('')}</tr><tr>${cell('th', 'True minimum')}${M.map(m => cell('td', m.min, m.min < 3 * m.n - 8 ? 'now' : '')).join('')}</tr>`;
 
   Shell.tray($('#sizes')); reseed(); enter(0); measure(); q = goal; start(6);
-  window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, get scene() { return SCENES[scene]; } };
+  window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, };
 })();

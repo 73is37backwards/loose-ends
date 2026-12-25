@@ -41,7 +41,7 @@
     return { list: out.map(x => x.d), score: new Map(out.map(x => [x.d, x.score])), some, meant, found: new Set(R.flatMap(r => [...r.found])), R };
   }
   /* a word as the texts write it, with its accents and capitals */
-  function spell({ V, flat }, w) { const [d, [f]] = V.get(w).entries().next().value, [t, s] = flat[d][f]; for (const m of s.matchAll(WORD)) if (key(m[0]) === w) return t.slice(m.index, m.index + m[0].length).replace(/['’]s$/, ''); return w; }
+  function spell({ V, flat }, w) { const [d, [f]] = V.get(w).entries().next().value, [t, s] = flat[d][f]; for (const m of s.matchAll(WORD)) if (key(m[0]) === w) return t.slice(m.index, m.index + m[0].length).replace(/['’]s$/, ''); /* untested: every word of the index comes from a text */ return w; }
   /* what the card does not show: the rarest word that is missing from `seen`, with the text around it */
   function why(ix, res, d, seen) {
     const S = new Set(words(seen)), miss = res.R.filter(r => r.got.has(d) && ![...r.found].some(w => S.has(w))).sort((a, b) => b.rare - a.rare)[0]; if (!miss) return null;

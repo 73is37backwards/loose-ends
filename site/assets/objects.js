@@ -2,7 +2,7 @@
    def(slug, caption, pieces, camera): captions are read by build.py and checked by tests/check.js. */
 (function (root) {
   'use strict';
-  const S = root.Solid, { tube, band, plate, lathe, sheet, wall, axis, toDir, qmul, TAU, v: V } = S, OBJ = {};
+  const S = root.Solid, { tube, band, plate, lathe, sheet, wall, axis, toDir, TAU, v: V } = S, OBJ = {};
   const def = (slug, cap, fn, cam) => OBJ[slug] = { cap, make: () => new S.Scene(fn(), cam) };
   /* ---- pieces ---- */
   const ring = (t, r) => [Math.sin(t * TAU) * r, -Math.cos(t * TAU) * r];
@@ -15,7 +15,7 @@
   const TOP = { yaw: 0, pitch: 1.5707, fov: .2 };      // flat problems are seen straight from above
   const range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i), grid = (n, w, fn) => range(0, n).flatMap(i => fn(i + 1, i % w, Math.floor(i / w)) || []);
   /* ---- arithmetic ---- */
-  const divs = n => range(1, n + 1).filter(d => n % d === 0), tau = n => divs(n).length, gcd = (a, b) => b ? gcd(b, a % b) : a, prime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  const divs = n => range(1, n + 1).filter(d => n % d === 0), tau = n => divs(n).length, gcd = (a, b) => b ? gcd(b, a % b) : a, prime = n => { /* untested: nobody asks for 1 today */ if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
 
   def('zelinsky_anti_tau', 'The numbers 1 to 100. Gold pegs are divisible by their number of divisors. Blue pegs are coprime to it.', () => grid(100, 10, (n, x, z) => {
     const t = tau(n), X = (x - 4.5) * .2, Z = (z - 4.5) * .2, o = (x + z) / 18; return n % t === 0 ? disc(X, .17, Z, .078, .17, 'sun', o) : gcd(n, t) === 1 ? disc(X, .07, Z, .078, .07, 'blue', o) : disc(X, .014, Z, .078, .014, 'bone', o);

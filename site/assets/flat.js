@@ -5,6 +5,7 @@
   const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x, ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, out = x => 1 - Math.pow(1 - clamp(x), 3), mix = (a, b, k) => a + (b - a) * k;
   /* the colours of the style sheet, as the canvas needs them */
   const read = () => { const i = document.createElement('i'); i.hidden = true; document.body.append(i); for (const k of ['ink', 'blue', 'sun', 'red', 'leaf', 'paper', 'soft', 'bg']) { i.style.color = `var(--${k})`; P[k] = getComputedStyle(i).color; RGB[k] = P[k].match(/[\d.]+/g).slice(0, 3).map(Number); } i.remove(); };
+  /* untested: a browser may run this before it has the colours of the page; Chrome waits for them */
   read(); addEventListener('load', () => { const was = JSON.stringify(P); read(); if (was !== JSON.stringify(P)) all.forEach(f => f.wake()); }); onTheme(() => { read(); all.forEach(f => f.wake()); });
 
   /* a colour between two of them; a value on its way to another, at the same pace on any screen; and one that swings a little when it arrives */
@@ -16,7 +17,7 @@
   class Flat {
     constructor(el, draw, sized) {
       this.el = el; this.g = el.getContext('2d'); this.draw = draw; this.raf = 0; this.near = false; this.w = 0; all.push(this);
-      new ResizeObserver(([e]) => { const { width: w, height: h } = e.contentRect, d = Math.min(devicePixelRatio || 1, 2); if (!w || !h) return; this.w = w; this.h = h; this.d = d; el.width = Math.round(w * d); el.height = Math.round(h * d); this.paint(performance.now(), 0); if (sized) sized(); this.wake(); }).observe(el);
+      new ResizeObserver(([e]) => { const { width: w, height: h } = e.contentRect, d = Math.min(devicePixelRatio, 2); if (!w || !h) return; this.w = w; this.h = h; this.d = d; el.width = Math.round(w * d); el.height = Math.round(h * d); this.paint(performance.now(), 0); if (sized) sized(); this.wake(); }).observe(el);
       new IntersectionObserver(L => { this.near = L[L.length - 1].isIntersecting; if (this.near) this.wake(); }).observe(el);
     }
     wake() { if (!this.raf && this.near && this.w) { this.last = 0; this.raf = requestAnimationFrame(t => this.step(t)); } }
@@ -45,7 +46,6 @@
     }
     wake() { this.f.wake(); }
     R() { return Math.min(this.f.w, this.f.h) / 2 - this.pad; }
-    xy(a, r) { return on(this.f.w, this.f.h, a, this.R() * r); }
     draw(g, w, h, t, dt) {
       const R = this.R(), a = R * .985, b = R * .8, W = a - b, r = (a + b) / 2, m = this.m, C = [P.blue, P.sun]; let busy = false; if (!m) return false;
       const now = i => this.t0[i] >= 0 && t < this.t0[i] + 260 ? this.o[i] : this.c[i], arc = (i, k, rad, wide, c) => { g.strokeStyle = c; g.lineWidth = wide; g.beginPath(); g.arc(w / 2, h / 2, rad, (i / m - .25) * TAU - .0015, (k / m - .25) * TAU + .0015); g.stroke(); };

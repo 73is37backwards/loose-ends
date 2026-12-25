@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const TAU = Math.PI * 2, N = 40, KEY = 14, STR = 20;
-  const lin = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+  /* untested: no colour here is that dark */ const lin = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
   const hex = h => [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255));
   const PAL = {
     light: { red: '#e2412b', blue: '#2447d6', sun: '#f4ae12', leaf: '#13825a', pink: '#f2a7b5', sky: '#7fb8ea', bone: '#f6f3ec', ink: '#24262c', wood: '#d6a873', mist: '#c9cdcb' },
@@ -17,12 +17,11 @@
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const len = a => Math.hypot(a[0], a[1], a[2]), norm = a => mul(a, 1 / (len(a) || 1));
   const axis = (v, a) => { const s = Math.sin(a / 2); v = norm(v); return [v[0] * s, v[1] * s, v[2] * s, Math.cos(a / 2)]; };
-  const qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
   const rot = (q, v) => { const u = [q[0], q[1], q[2]], t = cross(u, v), w = cross(u, add(t, mul(v, q[3]))); return add(v, mul(w, 2)); };
   /* the turn that takes the y axis to direction d */
   const toDir = d => { d = norm(d); if (d[1] < -.99999) return [1, 0, 0, 0]; const q = [d[2], 0, -d[0], 1 + d[1]], l = Math.hypot(...q); return q.map(x => x / l); };
   const mat = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
-  const view = (e, t) => { const z = norm(sub(e, t)), x = norm(cross(Math.abs(z[1]) > .9999 ? [0, 0, -1] : [0, 1, 0], z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
+  const view = (e, t) => { const z = norm(sub(e, t)), x = norm(cross([0, 1, 0], z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); };
   const ortho = (r, n, f) => new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
 
   /* ---------- templates: [normal, place] per vertex ---------- */
@@ -103,8 +102,8 @@
     if (ready) return !!gl; ready = true;
     const again = !!cv; if (!again) cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: strict }); if (!gl) return false;
     const make = (fs, vs = VS) => {
-      const p = gl.createProgram(), o = {}; for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
-      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return { p, U: new Proxy(o, { get: (o, k) => k in o ? o[k] : o[k] = gl.getUniformLocation(p, k) }) };
+      const p = gl.createProgram(), o = {}; for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) /* untested: an alarm for whoever writes a shader */ throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) /* untested: the same */ throw Error(gl.getProgramInfoLog(p)); return { p, U: new Proxy(o, { get: (o, k) => k in o ? o[k] : o[k] = gl.getUniformLocation(p, k) }) };
     };
     lit = make(FS); flat = make('#version 300 es\nprecision mediump float;out vec4 o;void main(){o=vec4(1.);}'); bake = make(BAKE, FULL); floor = make(FLOOR);
     T.box = tmpl(...boxT(4)); T.lo = tmpl(...boxT(2)); T.disc = tmpl(...discT(56, 4)); T.tri = tmpl(...triT(5, 4));
@@ -119,7 +118,7 @@
     use(lit); gl.uniform3fv(U['uD[0]'], sets[0].flat()); gl.uniform1i(U.uS, 0); use(bake); gl.uniform1i(U.uS, 0); use(floor); gl.uniform1i(U.uT, 1); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
     if (!again) cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; });
     /* the browser may take the graphics away, for instance after sleep: start again, at most three times */
-    if (!again) cv.addEventListener('webglcontextrestored', () => { if (++lives > 3) return; ready = false; T = {}; maps = {}; sets = []; ground = null; for (const v of View.all) if (v.s) v.s.b = v.s.floor = null; View.all.forEach(v => { if (v.seen) v.still(true); }); });
+    if (!again) cv.addEventListener('webglcontextrestored', () => { if (++lives > 3) return; ready = false; T = {}; maps = {}; sets = []; ground = null; for (const v of views) { v.scene.b = v.scene.floor = null; v.still(true); } });
     return true;
   }
   function tmpl(V, I) { const v = gl.createBuffer(), i = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW); return { v, i, n: I.length }; }
@@ -136,7 +135,7 @@
   const KIND = { box: 0, lo: 0, disc: 1, tri: 3 }, Q0 = [0, 0, 0, 1];
   const half = p => p.k === 'tri' ? [Math.max(Math.abs(p.t[0][0]), Math.abs(p.t[1][0]), Math.abs(p.t[2][0])), p.h, Math.max(Math.abs(p.t[0][1]), Math.abs(p.t[1][1]), Math.abs(p.t[2][1]))] : p.k === 'mesh' ? p.m.half.map((v, i) => v * (p.h ? p.h[i] : 1)) : p.k === 'disc' ? [p.h[0], p.h[1], p.h[0]] : p.h;
 
-  /* A scene is a list of pieces: { k, p, q, h, r, c, a, g, o }. o in 0..1 is the order of arrival. */
+  /* A scene is a list of pieces: { k, p, q, h, r, c, a, g, o }. o in 0..1 is the order in which they would be put together; drawing does not use it. */
   class Scene {
     constructor(pieces, cam = {}) {
       this.pieces = pieces; this.cam = { yaw: .5, pitch: .62, fov: .36, pad: 1.1, ...cam }; this.b = null; this.version = 0;
@@ -153,10 +152,8 @@
       const e = add(t, mul(f, d)); let X = 0, Y = 0; for (const p of this.pts) { const v = sub(p, e), z = -dot(v, f) * tan; X = Math.max(X, Math.abs(dot(v, x) / z)); Y = Math.max(Y, Math.abs(dot(v, y) / z)); }
       return this.fit[key] = { t, d, X, Y };
     }
-    /* boards and rings that carry the rest are there from the start */
-    base(p) { const h = half(p); return Math.max(h[0], h[2]) > this.rad * .55 && h[1] < this.rad * .3 && (p.a ?? 1) > .98 && p.p[1] - h[1] < this.lo[1] + .02; }
-    /* write instance data; u is the assembly time, 0..1 */
-    upload(pal, u) {
+    /* write instance data */
+    upload(pal) {
       const B = this.b || (this.b = {}), by = {}; for (const p of this.pieces) (by[p.k === 'mesh' ? 'm' + (p.m.id || (p.m.id = ++mid)) : p.k] = by[p.k === 'mesh' ? 'm' + p.m.id : p.k] || []).push(p);
       for (const k in B) B[k].n = 0;
       this.clear = [];
@@ -164,10 +161,9 @@
         const L = by[k], s = B[k] || (B[k] = { buf: gl.createBuffer(), kind: k[0] === 'm' ? 2 : KIND[k], t: k[0] === 'm' ? tmpl(L[0].m.V, L[0].m.I) : T[k] }); if (!s.vao) s.vao = vao(s.t, s.buf);
         const solid = [], glass = []; for (const p of L) if (!p.hide) ((p.a ?? 1) < .99 ? glass : solid).push(p); const all = [...solid, ...glass], D = s.data && s.data.length >= all.length * STR ? s.data : s.data = new Float32Array(all.length * STR);
         all.forEach((p, i) => {
-          let q = p.q, y = 0, z = 1; if (u < 1 && !((p.o || 0) < .2 && this.base(p))) { const v = Math.max(0, Math.min(1, (u * 1.55 - (p.o || 0)) / .55)), e = 1 - Math.pow(1 - v, 3); z = v <= 0 ? 0 : Math.min(1, .35 + .65 * e + Math.sin(v * Math.PI) * .05); y = (1 - e) * (p.drop ?? .55); }
-          const c = typeof p.c === 'string' ? pal[p.c] : p.c, h = p.h, o = i * STR; D[o] = p.p[0]; D[o + 1] = p.p[1] + y; D[o + 2] = p.p[2]; D[o + 3] = (p.r ?? .02) * z; D.set(q, o + 4);
-          if (k === 'tri') { D[o + 8] = p.t[0][0] * z; D[o + 9] = p.t[0][1] * z; D[o + 10] = p.t[1][0] * z; D[o + 11] = p.t[1][1] * z; D[o + 16] = p.t[2][0] * z; D[o + 17] = p.t[2][1] * z; D[o + 18] = h * z; }
-          else { const H = k[0] === 'm' ? (h || [1, 1, 1]) : k === 'disc' ? [h[0], h[1], 0] : h; D[o + 8] = H[0] * z; D[o + 9] = H[1] * z; D[o + 10] = H[2] * z; D[o + 11] = 0; }
+          const c = typeof p.c === 'string' ? pal[p.c] : p.c, h = p.h, o = i * STR; D[o] = p.p[0]; D[o + 1] = p.p[1]; D[o + 2] = p.p[2]; D[o + 3] = p.r ?? .02; D.set(p.q, o + 4);
+          if (k === 'tri') { D[o + 8] = p.t[0][0]; D[o + 9] = p.t[0][1]; D[o + 10] = p.t[1][0]; D[o + 11] = p.t[1][1]; D[o + 16] = p.t[2][0]; D[o + 17] = p.t[2][1]; D[o + 18] = h; }
+          else { const H = k[0] === 'm' ? (h || [1, 1, 1]) : k === 'disc' ? [h[0], h[1], 0] : h; D[o + 8] = H[0]; D[o + 9] = H[1]; D[o + 10] = H[2]; D[o + 11] = 0; }
           D[o + 12] = c[0]; D[o + 13] = c[1]; D[o + 14] = c[2]; D[o + 15] = p.a ?? 1; D[o + 19] = p.g ?? .45;
           if (i >= solid.length) this.clear.push({ s, i, p: p.p });
         });
@@ -195,27 +191,27 @@
     gl.uniformMatrix4fv(U['uL[0]'], false, Ls); gl.uniform3fv(U['uD[0]'], sets[b].flat()); gl.uniform3fv(U.uMid, c); gl.uniform1f(U.uReach, scene.rad * 2.5); gl.uniform1f(U.uFloor, scene.cam.floor); gl.uniform1f(U.uShade, look.shade); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.colorMask(true, true, true, true); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  /* wide: the pieces come from outside. steps: one set of floor lights per call, so that no frame is late. all: 0..1, how much of the last three sets is shown */
-  function paint(ctx, scene, { w, h, yaw = 0, pitch = 0, zoom = 1, dark = false, u = 1, map = 512, slot = 0, fresh = false, pan = 0, wide = false, steps = false, all = 1, taps = 4 }) {
+  /* wide: the pieces come from outside. steps: one set of floor lights per call, so that no frame is late */
+  function paint(ctx, scene, { w, h, yaw = 0, pitch = 0, zoom = 1, dark = false, map = 512, slot = 0, fresh = false, pan = 0, wide = false, steps = false, taps = 4 }) {
     if (!start()) return false; const theme = dark ? 'dark' : 'light', look = LOOK[theme], pal = PAL[theme];
     if (cv.width < w || cv.height < h) { cv.width = Math.max(cv.width, w); cv.height = Math.max(cv.height, h); }
-    const stale = fresh || !scene.b || scene.theme !== theme || scene.u !== u; if (stale) { scene.upload(pal, u); scene.theme = theme; scene.u = u; scene.laid = 0; }
+    const stale = fresh || !scene.b || scene.theme !== theme; if (stale) { scene.upload(pal); scene.theme = theme; scene.laid = 0; }
     const M = depth(map, slot), R = scene.rad * (wide ? 1.35 : 1), c = scene.mid;
     if (stale || M.last !== scene || M.R !== R) { scene.L = shine(M, map, scene, R, c, 0); M.last = scene; M.R = R; }
     if (scene.cam.floor !== null) {
       if (!scene.laid) { lay(M, scene.L, scene, c, look, 0); scene.laid = 1; if (steps) steps = 0; }
-      if (u === 1 && steps !== 0) for (const to = steps ? Math.min(4, scene.laid + 1) : 4; scene.laid < to; scene.laid++) { const m = depth(512, 'floor'); lay(m, shine(m, 512, scene, scene.rad, c, scene.laid), scene, c, look, scene.laid); }
+      if (steps !== 0) for (const to = steps ? Math.min(4, scene.laid + 1) : 4; scene.laid < to; scene.laid++) { const m = depth(512, 'floor'); lay(m, shine(m, 512, scene, scene.rad, c, scene.laid), scene, c, look, scene.laid); }
     }
     use(lit); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, M.t); gl.uniformMatrix4fv(U['uL[0]'], false, scene.L); gl.uniform1f(U.uLayer, -1); gl.uniform1f(U.uTexel, 2 * R / map); gl.uniform1f(U.uMap, map); gl.uniform1i(U.uTaps, taps);
     const cam = scene.cam, asp = w / h, F = scene.frame(1.065), fit = 1 / Math.max(F.X / (asp * (1 - Math.abs(pan) * .96)), F.Y) / cam.pad, Y = cam.yaw + yaw, P = Math.max(.02, Math.min(1.5707, cam.pitch + pitch)), d = F.d / zoom, e = add(F.t, [Math.sin(Y) * Math.cos(P) * d, Math.sin(P) * d, Math.cos(Y) * Math.cos(P) * d]);
     const n = Math.max(.02, d - scene.rad * 3 - 1), f = d + 60, t = fit / Math.tan(cam.fov / 2), pr = new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, pan, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
-    let V; if (P > 1.565) { const x = [Math.cos(Y), 0, -Math.sin(Y)], z = [0, 1, 0], y = cross(z, x); V = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); } else V = view(e, F.t);
+    const V = view(e, F.t);
     const VP = scene.VP = mat(pr, V); gl.viewport(0, 0, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
     gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uEye, e); gl.uniform3fv(U.uKey, look.key); gl.uniform3fv(U.uSky, look.sky); gl.uniform3fv(U.uLow, look.low); gl.uniform1f(U.uFade, 1);
     gl.disable(gl.BLEND); scene.draw(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (cam.floor !== null) {
-      if (!ground) { ground = new Scene(quad); ground.upload(pal, 1); } const G = ground.b.box, q = new Float32Array(G.data); q[1] = cam.floor - .0105; if (G.y !== q[1]) { G.y = q[1]; gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, q, gl.DYNAMIC_DRAW); }
-      use(floor); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, scene.floor.t); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform1f(U.uLayer, -1); gl.uniform3fv(U.uMid, c); /* the shadow ends where a canvas as high as the object needs would end, so that it is the same at any size */ if (wide) gl.uniform4f(U.uEdge, w / 2, h / 2, 1e6, h / 2 * Math.min(1, fit * cam.pad * F.Y)); else gl.uniform4f(U.uEdge, w / 2, h / 2, w / 2, h / 2); gl.uniform1f(U.uReach, scene.rad * 2.5); gl.uniform1f(U.uRad, scene.rad); gl.uniform1f(U.uGround, look.ground); gl.uniform1f(U.uAll, scene.laid < 4 ? 0 : all); ground.draw(true); use(lit);
+      if (!ground) { ground = new Scene(quad); ground.upload(pal); } const G = ground.b.box, q = new Float32Array(G.data); q[1] = cam.floor - .0105; if (G.y !== q[1]) { G.y = q[1]; gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, q, gl.DYNAMIC_DRAW); }
+      use(floor); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, scene.floor.t); gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform1f(U.uLayer, -1); gl.uniform3fv(U.uMid, c); /* the shadow ends where a canvas as high as the object needs would end, so that it is the same at any size */ if (wide) gl.uniform4f(U.uEdge, w / 2, h / 2, 1e6, h / 2 * Math.min(1, fit * cam.pad * F.Y)); else gl.uniform4f(U.uEdge, w / 2, h / 2, w / 2, h / 2); gl.uniform1f(U.uReach, scene.rad * 2.5); gl.uniform1f(U.uRad, scene.rad); gl.uniform1f(U.uGround, look.ground); gl.uniform1f(U.uAll, scene.laid < 4 ? 0 : 1); ground.draw(true); use(lit);
     }
     if (scene.clear.length) { gl.depthMask(false); scene.clear.sort((a, b) => len(sub(b.p, e)) - len(sub(a.p, e))); for (const { s, i } of scene.clear) { gl.uniform1i(U.uKind, s.kind); gl.bindVertexArray(s.vao); gl.bindBuffer(gl.ARRAY_BUFFER, s.buf); for (let k = 0; k < 5; k++) gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, STR * 4, i * STR * 4 + k * 16); gl.drawElementsInstanced(gl.TRIANGLES, s.t.n, gl.UNSIGNED_INT, 0, 1); for (let k = 0; k < 5; k++) gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, STR * 4, k * 16); } gl.depthMask(true); }
     ctx.clearRect(0, 0, w, h); ctx.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h); return true;
@@ -272,29 +268,25 @@
   /* ---------- a view on the page: rests, turns under the pointer, can be dragged ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const views = new Set();
   class View {
     constructor(el, make, opt = {}) {
-      this.el = el; this.ctx = el.getContext('2d'); this.make = make; this.o = { map: 512, sway: .3, lift: .12, ...opt }; this.y = this.p = this.vy = this.vp = this.ty = this.tp = 0; this.u = this.all = opt.enter && !calm.matches ? 0 : 1; this.taps = 4; this.raf = 0; this.t = 0; this.z = this.tz = this.o.zoom || 1; this.seen = false;
-      View.all.add(this);
+      this.el = el; this.ctx = el.getContext('2d'); this.make = make; this.o = { map: 512, dpr: 2, zoom: 1, sway: .3, lift: .12, pan: () => 0, ...opt }; this.y = this.p = this.vy = this.vp = this.ty = this.tp = 0; this.taps = 4; this.raf = 0; views.add(this);
     }
     get scene() { return this.s || (this.s = this.make()); }
-    size() { const d = Math.min(devicePixelRatio || 1, this.o.dpr || 2), w = Math.round(this.el.clientWidth * d), h = Math.round(this.el.clientHeight * d); if (w && h && (this.el.width !== w || this.el.height !== h)) { this.el.width = w; this.el.height = h; return true; } return false; }
-    still(fresh, steps = false) { this.size(); if (!this.el.width) return; paint(this.ctx, this.scene, { w: this.el.width, h: this.el.height, yaw: this.y, pitch: this.p, zoom: this.z, dark: isDark(), u: this.u, map: this.o.map, slot: this.o.slot, wide: !!this.o.wide, steps, all: this.all, taps: this.taps, pan: typeof this.o.pan === 'function' ? this.o.pan() : this.o.pan || 0, fresh }); this.seen = true; }
+    size() { const d = Math.min(devicePixelRatio, this.o.dpr), w = Math.round(this.el.clientWidth * d), h = Math.round(this.el.clientHeight * d); if (w && h && (this.el.width !== w || this.el.height !== h)) { this.el.width = w; this.el.height = h; return true; } return false; }
+    still(fresh, steps = false) { this.size(); if (!this.el.width) return; paint(this.ctx, this.scene, { w: this.el.width, h: this.el.height, yaw: this.y, pitch: this.p, zoom: this.o.zoom, dark: isDark(), map: this.o.map, slot: this.o.slot, wide: !!this.o.wide, steps, taps: this.taps, pan: this.o.pan(), fresh }); }
     wake() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(t => this.step(t)); } }
     step(now) {
       this.raf = 0; const raw = (now - this.last) / 1000, dt = Math.min(.04, raw); this.last = now; let busy = false;
-      if (this.u < 1) { this.u = Math.min(1, this.u + dt / (this.o.enter || 1.6)); busy = true; } else if (this.all < 1) { if (this.scene.laid > 3) this.all = Math.min(1, this.all + dt / .4); busy = true; }
-      const k = 70, c = 15; this.vy += ((this.ty - this.y) * k - this.vy * c) * dt; this.vp += ((this.tp - this.p) * k - this.vp * c) * dt; this.y += this.vy * dt; this.p += this.vp * dt; this.z += (this.tz - this.z) * Math.min(1, dt * 7);
-      if (Math.abs(this.ty - this.y) + Math.abs(this.tp - this.p) + Math.abs(this.vy) + Math.abs(this.vp) + Math.abs(this.tz - this.z) > .002) busy = true; else { this.y = this.ty; this.p = this.tp; this.z = this.tz; }
+      const k = 70, c = 15; this.vy += ((this.ty - this.y) * k - this.vy * c) * dt; this.vp += ((this.tp - this.p) * k - this.vp * c) * dt; this.y += this.vy * dt; this.p += this.vp * dt;
+      if (Math.abs(this.ty - this.y) + Math.abs(this.tp - this.p) + Math.abs(this.vy) + Math.abs(this.vp) > .002) busy = true; else { this.y = this.ty; this.p = this.tp; }
       /* a slow machine gets plainer shadows, then fewer pixels */
-      this.slow = busy || this.tick ? Math.max(0, (this.slow || 0) + (raw > .0215 && raw < .25 ? 1 : -1)) : 0; if (this.slow > 10) { this.slow = 0; if (this.taps > 1) this.taps = 1; else if ((this.o.dpr || 2) > 1.3) this.o.dpr = 1.25; else if (this.o.map > 512) this.o.map = 512; }
-      let fresh = false; if (this.tick) { this.t += dt; const r = this.tick(this, dt); if (r) { busy = true; fresh = r === 2; } }
-      this.still(fresh, true); if (busy && !this.off) this.wake();
+      this.slow = busy ? Math.max(0, (this.slow || 0) + (raw > .0215 && raw < .25 ? 1 : -1)) : 0; if (this.slow > 10) { this.slow = 0; if (this.taps > 1) this.taps = 1; else if (this.o.dpr > 1.3) this.o.dpr = 1.25; else if (this.o.map > 512) this.o.map = 512; }
+      this.still(false, true); if (busy) this.wake();
     }
-    aim(x, y) { const flat = this.scene.cam.pitch > 1.5 ? .2 : 1; this.ty = (this.by || 0) + x * this.o.sway * flat; this.tp = (this.bp || 0) + y * this.o.lift; this.wake(); }
-    rest() { this.ty = this.by || 0; this.tp = this.bp || 0; this.wake(); }
-    free() { if (this.s) this.s.free(); this.s = null; }
+    aim(x, y) { const flat = this.scene.cam.pitch > 1.5 ? .2 : 1; this.ty = x * this.o.sway * flat; this.tp = y * this.o.lift; this.wake(); }
+    rest() { this.ty = this.tp = 0; this.wake(); }
   }
-  View.all = new Set();
-  root.Solid = { Scene, View, paint, start, tube, lathe, band, sheet, wall, plate, mesh, axis, qmul, rot, toDir, isDark, calm, PAL, TAU, v: { add, sub, mul, dot, cross, len, norm }, /* false without a graphics card: there every frame would be drawn by the processor */ get ok() { return start(true); }, sync() { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } };
+  root.Solid = { Scene, View, paint, start, tube, lathe, band, sheet, wall, plate, mesh, axis, rot, toDir, isDark, calm, PAL, TAU, v: { add, sub, mul, dot, cross, len, norm }, /* false without a graphics card: there every frame would be drawn by the processor */ get ok() { return start(true); }, sync() { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } };
 })(this);

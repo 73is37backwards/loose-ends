@@ -60,7 +60,7 @@
   let ramp; const mkRamp = () => { const st = LAND[isDark() ? 'dark' : 'light'].map(rgb), memo = []; ramp = t => memo[t] || (memo[t] = (() => { const u = Math.min(st.length - 1.001, Math.log2(t) * .78), i = Math.floor(u), f = u - i; return st[i].map((v, q) => v + (st[i + 1][q] - v) * f); })()); };
   mkRamp();
   const map = { el: $('#map'), g: $('#map').getContext('2d'), w: 0, draw() { if (this.w) { this.g.setTransform(this.d, 0, 0, this.d, 0, 0); this.g.clearRect(0, 0, this.w, this.h); drawMap(this.g, this.w, this.h); } } };
-  const fit = new ResizeObserver(() => { const r = map.el.getBoundingClientRect(); if (!r.width || r.width === map.w) return; map.d = Math.min(devicePixelRatio || 1, 2); map.w = r.width; map.h = r.height; map.el.width = Math.round(r.width * map.d); map.el.height = Math.round(r.height * map.d); map.draw(); }); new IntersectionObserver((L, o) => { if (L.some(e => e.isIntersecting)) { o.disconnect(); fit.observe(map.el); } }, { rootMargin: '80% 0px' }).observe(map.el);
+  const fit = new ResizeObserver(() => { const r = map.el.getBoundingClientRect(); if (!r.width || r.width === map.w) return; map.d = Math.min(devicePixelRatio, 2); map.w = r.width; map.h = r.height; map.el.width = Math.round(r.width * map.d); map.el.height = Math.round(r.height * map.d); map.draw(); }); new IntersectionObserver((L, o) => { if (L.some(e => e.isIntersecting)) { o.disconnect(); fit.observe(map.el); } }, { rootMargin: '80% 0px' }).observe(map.el);
   /* screen <-> shape: corner A top, B left, C right */
   const scale = () => map.w * .94 / 1 * view.k;
   const toXY = (px, py) => [view.x + (px - map.w / 2) / scale(), view.y - (py - map.h * .5) / scale()];
@@ -130,7 +130,7 @@
   for (const [txt, a, b] of [...C.SPECIAL.map(({ g, n }) => [g.join(' : '), g[2] * M / n, g[1] * M / n]), ['With a diameter', M / 2, M * .3]]) { const b_ = document.createElement('button'); b_.type = 'button'; b_.className = 'btn line'; b_.textContent = txt; b_.onclick = () => { choose(a, b); if (goal.k > 1) zoom(1); }; $('#pick').append(b_); }
 
   /* the painting that beats the chosen shape, and the same three corners after winding */
-  let colour = () => 0;
+  let colour;
   const trio = (g, w, h, R, p, c) => { const L = p.map(q => on(w, h, q / M, R * .7)); poly(g, L); g.strokeStyle = P.ink; g.lineWidth = R * .026; g.lineJoin = 'round'; g.stroke(); L.forEach((q, i) => { dot(g, q, R * .092, P.paper); dot(g, q, R * .072, col2(c(p[i]))); }); };
   const beat = new Ring($('#beat'), (g, w, h, R, dt) => {
     if (!info) return; const t = info.t || info.t0; if (!calm.matches) spin = (spin + dt * Math.min(.03, .16 / (t || 1))) % 1; const x = Math.floor(spin * M);

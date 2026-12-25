@@ -57,7 +57,7 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
     kick() { this.f.wake(); }
     peek(i) { if (i !== this.hover) { this.hover = i; this.kick(); } this.el.parentElement.style.cursor = this.choose && i >= 0 ? 'pointer' : ''; }
     press(v) { if (v !== this.held) { this.held = v; this.kick(); } }
-    near(e) { const m = this.now; if (!m) return -1; const r = this.el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) / (r.width / 2); if (d < this.rim * (!this.choose ? .74 : m.n < 13 ? .4 : .62) || d > (this.choose ? 1.1 : 1)) return -1; const n = Math.round(m.n), s = m.step || 1; return Math.round((Math.atan2(x, -y) / TAU + 1) * n) % n * s; }
+    near(e) { /* untested: a pointer that comes before the first drawing */ const m = this.now; if (!m) return -1; const r = this.el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) / (r.width / 2); if (d < this.rim * (!this.choose ? .74 : m.n < 13 ? .4 : .62) || d > (this.choose ? 1.1 : 1)) return -1; const n = Math.round(m.n), s = m.step || 1; return Math.round((Math.atan2(x, -y) / TAU + 1) * n) % n * s; }
     pick(sel) { if (!sel.length) this.ends = []; this.sel = sel; this.kick(); }
     xy(a, r = 1) { return this.f.w ? on(this.f.w, this.f.h, a, this.f.w / 2 * this.rim * r) : null; }
     draw(g, w, h, t, dt) {
