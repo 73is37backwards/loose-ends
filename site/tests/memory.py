@@ -2,7 +2,7 @@
 
 Nobody has to keep a list: a test has a server of its own that writes down every file it is asked for, also those that do not exist. To these are added
 the test itself, whatever its text names, the names of the pages and pictures, and the versions of the programs. Without arguments this file tests itself."""
-import hashlib, json, os, platform, re, subprocess, sys, tempfile, time
+import hashlib, importlib.util, json, os, platform, plistlib, re, subprocess, sys, tempfile, time
 from functools import cache
 from pathlib import Path
 
@@ -12,7 +12,9 @@ def versions():
     """the programs that take part, and the options that change what they do"""
     ask = lambda *c: subprocess.run(c, capture_output=True, text=True).stdout.strip()
     chrome = os.environ.get("CHROME") or ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" if sys.platform == "darwin" else "google-chrome")
-    return [platform.platform(), platform.mac_ver()[0], sys.version, ask("node", "--version"), ask(chrome, "--version"), os.environ.get("FLAGS", ""), os.environ.get("CHROME", "")]
+    safari = Path("/Applications/Safari.app/Contents/Info.plist"); safari = plistlib.loads(safari.read_bytes()).get("CFBundleVersion") if safari.is_file() else None
+    pillow = importlib.util.find_spec("PIL") and __import__("PIL").__version__
+    return [safari, pillow, platform.platform(), platform.mac_ver()[0], sys.version, ask("node", "--version"), ask(chrome, "--version"), os.environ.get("FLAGS", ""), os.environ.get("CHROME", "")]
 
 class Memory:
     def __init__(self, site=SITE, folder=None, versions=versions):
@@ -36,11 +38,11 @@ class Memory:
         f = Path(f)
         if f.is_dir(): return "folder " + hashlib.sha1("\n".join(sorted(x.name for x in f.iterdir() if x.name[0] != ".")).encode()).hexdigest()
         return hashlib.sha1(f.read_bytes()).hexdigest() if f.is_file() else "nothing"
-    def same(self, name, cmd):
+    def same(self, name, cmd, also=()):
         """nothing that the test looked at has changed since it passed"""
         try: d = json.loads((self.place(name) / "passed.json").read_text())
         except (OSError, ValueError): return False
-        return d["cmd"] == list(map(str, cmd)) and d["versions"] == self.versions() and {str(f) for f in self.own(cmd)} <= set(d["files"]) and all(self.look(f) == h for f, h in d["files"].items())
+        return d.get("also") == sorted(map(str, also)) and d["cmd"] == list(map(str, cmd)) and d["versions"] == self.versions() and {str(f) for f in self.own(cmd)} <= set(d["files"]) and all(self.look(f) == h for f, h in d["files"].items())
     def forget(self, name): (self.place(name) / "passed.json").unlink(missing_ok=True)
     def keep(self, name, cmd, served, since, also=()):
         """it has passed. If a file was touched meanwhile nobody knows which one was tested, and it will be asked again"""
@@ -49,7 +51,7 @@ class Memory:
             if f.is_dir() and f in map(Path, also): files |= {x for x in f.rglob("*") if x.is_file() and not any(p[0] == "." or p == "__pycache__" for p in x.relative_to(f).parts)}
         if any(f.is_file() and f.stat().st_mtime >= since for f in files): return False
         d = self.place(name); d.mkdir(parents=True, exist_ok=True); tmp = d / "passed.part"
-        tmp.write_text(json.dumps(dict(cmd=list(map(str, cmd)), versions=self.versions(), files={str(f): self.look(f) for f in sorted(files)}), indent=0)); os.replace(tmp, d / "passed.json"); return True
+        tmp.write_text(json.dumps(dict(cmd=list(map(str, cmd)), also=sorted(map(str, also)), versions=self.versions(), files={str(f): self.look(f) for f in sorted(files)}), indent=0)); os.replace(tmp, d / "passed.json"); return True
 
 def itself():
     with tempfile.TemporaryDirectory(prefix="loose-ends-memory-") as d:
@@ -57,14 +59,16 @@ def itself():
         START = {"tests/a.mjs": "/* like other.mjs and 'other.mjs' */ import { x } from './lib.mjs'; read('answers.txt')", "tests/lib.mjs": "need('../assets/core.js')", "tests/b.py": "\"\"\"not 'other.mjs'\"\"\"\nimport os, data      # nor 'other.mjs'", "data.py": "T = 'answers.txt'", "tests/other.mjs": "0", "answers.txt": "1", "assets/core.js": "1", "assets/home.js": "1", "assets/o/x.avif": "1", "p/one.html": "1", "README.md": "1", "looks/a.png": "1"}
         for f, t in START.items(): put(f, t)
         v = ["1"]; M = lambda: Memory(s, versions=lambda: list(v)); a, b = ["node", s / "tests/a.mjs"], ["python3", s / "tests/b.py"]; served = [s / "p/one.html", s / "assets/home.js", s / "missing.js"]; bad = []
+        also = [s / "looks"]
         def see(what, want, name="a", cmd=a):
-            if M().same(name, cmd) is not want: bad.append(f"  PROBLEM {what}: {name} is {'asked again' if want else 'not asked'}")
-        def ready(): return M().keep("a", a, served, time.time(), [s / "looks"]) and M().keep("b", b, [], time.time())
+            if M().same(name, cmd, also if name == "a" else ()) is not want: bad.append(f"  PROBLEM {what}: {name} is {'asked again' if want else 'not asked'}")
+        def ready(): return M().keep("a", a, served, time.time(), also) and M().keep("b", b, [], time.time())
         see("before the first time", False); assert ready(); see("nothing has changed", True); see("nothing has changed", True, "b", b)
         for f, t, wa, wb in (("tests/a.mjs", "0", False, True), ("tests/lib.mjs", "0", False, True), ("assets/core.js", "2", False, True), ("answers.txt", "2", False, False), ("data.py", "2", True, False), ("assets/home.js", "2", False, True), ("p/one.html", "2", False, True), ("missing.js", "", False, True), ("looks/a.png", "2", False, True), ("tests/other.mjs", "2", True, True), ("README.md", "2", True, True)):
             was = (s / f).read_text() if (s / f).exists() else None; put(f, t); see(f, wa); see(f, wb, "b", b); put(f, was) if was is not None else (s / f).unlink(); see(f + " as it was", True)
         for f in ("p/two.html", "assets/o/y.avif"): put(f, "1"); see(f + " is new", False); (s / f).unlink(); see(f + " is gone again", True)
         (s / "assets/core.js").unlink(); see("a file that is gone", False); put("assets/core.js", "1"); see("another option", False, "a", [*a, "20"]); v[0] = "2"; see("another version", False); v[0] = "1"; see("the version as it was", True)
+        also.append(s / "new.txt"); see("one more file in the list", False); also.pop(); see("the list as it was", True)
         M().forget("a"); see("after it failed", False); see("the other is not forgotten", True, "b", b); ready(); os.utime(s / "assets/home.js"); t = time.time() - 60
         if M().keep("a", a, served, t): bad.append("  PROBLEM a file that was touched while the test ran is taken as tested")
         (s / "tests/.memory/a/passed.json").write_text("{"); see("a broken record", False)

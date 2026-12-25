@@ -8,7 +8,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node"]; PY = [sys.executable]
 PARTS = {
     "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
-    "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["tests/small.py"], PY + ["build.py"], PY + ["tests/check.py"]], 7, 90),
+    "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["build.py"], PY + ["tests/check.py"], PY + ["tests/small.py"]], 7, 90),
     "pages": (["catalogue.js", "circle.js", "home.js", "race.js", "flat.js", "stage.js", "shell.js", "seeds.js"], [NODE + ["tests/drawn.mjs"], NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
     "objects": (["solid.js"], [NODE + ["tests/objects.mjs"]], 1, 200),
 }
@@ -35,7 +35,7 @@ def near(a, b):
 def copy(top):
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "--", ".", ":!site"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines():
         if (REPO / f).is_file(): (top / f).parent.mkdir(parents=True, exist_ok=True); near(REPO / f, top / f)      # only read, never written
-    shutil.copytree(SITE, top / "site", ignore=shutil.ignore_patterns("__pycache__", "*.webp", "o", "looks")); (top / "site/assets/o").symlink_to(SITE / "assets/o"); return top / "site"
+    shutil.copytree(SITE, top / "site", ignore=shutil.ignore_patterns("__pycache__", "*.webp", "o", "looks", ".memory")); (top / "site/assets/o").symlink_to(SITE / "assets/o"); return top / "site"
 def run(site, tests, limit):
     """the first test that fails, or nothing"""
     env = {**os.environ}; env.pop("COVER", None); server = None

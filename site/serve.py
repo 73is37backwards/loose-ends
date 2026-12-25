@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A local server for the site. python3 site/serve.py [port], then open http://localhost:8765/site/. The tests start their own, on a free port."""
-import functools, sys, threading
+import functools, os, sys, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -9,7 +9,7 @@ class Quiet(SimpleHTTPRequestHandler):
     log = None
     def translate_path(self, path):
         f = super().translate_path(path)
-        if self.log is not None: self.log.add(f)
+        if self.log is not None: self.log.add(f); os.path.isdir(f) and self.log.add(os.path.join(f, "index.html"))
         return f
     def log_message(self, *a): pass
     def handle(self):
