@@ -27,6 +27,12 @@
     }
     return 0;
   }
+  /* the nearest shape whose three arcs are at least e: where the mark stays when the pointer goes on past the edge of the map */
+  function within(a, b, e) {
+    let L = [a, b, 1 - a - b].map(v => v - e), on = [true, true, true];
+    for (let i = 0; i < 3; i++) { const n = on.filter(Boolean).length, d = (L.reduce((s, v, k) => on[k] ? s + v : s, 0) - 1 + 3 * e) / n; L = L.map((v, k) => on[k] ? v - d : 0); on = L.map((v, k) => on[k] && v > 0); }
+    return [L[0] + e, L[1] + e];
+  }
   /* colour of position p (integer mod m) in the painting with 2t equal arcs */
   const stripe = (t, p, m = M) => 2 * (t * (((p % m) + m) % m) % m) < m ? 0 : 1;
 
@@ -37,6 +43,6 @@
     for (let c = 0; c < 1 << n; c++) if ([...masks].every(m => (c & m) && (c & m) !== m)) return Array.from({ length: n }, (_, i) => c >> i & 1);
     return null;
   }
-  const api = { LINES, SPECIAL, M, trap, winding, windingReal, stripe, dodge };
+  const api = { LINES, SPECIAL, M, trap, winding, windingReal, within, stripe, dodge };
   if (typeof module !== 'undefined') module.exports = api; else root.Circle = api;
 })(this);

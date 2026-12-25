@@ -40,7 +40,7 @@ math{font-size:1.06em}msqrt,mroot{margin-right:var(--root,0)}math[display=block]
 .tell .dice,.brand:focus-visible+.dice{visibility:visible;opacity:.8;transition:opacity var(--move),visibility 0s}.brand:focus-visible::after{transform:none}
 @media(hover:hover){.brand:hover+.dice{visibility:visible;opacity:.8;transition:opacity var(--move),visibility 0s}.brand:hover::after{transform:none}}
 /* under the name, in the empty part of the bar */
-.beta{position:absolute;left:2px;top:41px;font-size:.74rem;font-weight:600;line-height:1;opacity:.6;pointer-events:none;transition:opacity var(--fast)}@media(max-width:900px){.tell .beta,.brand:hover~.beta,.brand:focus-visible~.beta{opacity:0}}
+.beta{position:absolute;left:2px;top:41px;font-size:.74rem;font-weight:600;line-height:1;opacity:.6;pointer-events:none;transition:opacity var(--fast)}/* on a phone the note takes its place: it comes back when the note is gone */@media(max-width:900px){.beta{transition-delay:var(--move)}.tell .beta,.brand:hover~.beta,.brand:focus-visible~.beta{opacity:0;transition-delay:0s}}
 /* no room beside the name: the note takes the place of the word beta for a moment, and its arrow points up */
 @media(max-width:900px){.dice{left:2px;top:38px;height:20px;gap:4px;font-size:.8rem}.dice svg{width:16px;height:8px;transform:rotate(90deg)}}
 
@@ -173,7 +173,8 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 4px
 .why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}.stackv{display:grid;gap:var(--s3);min-width:0;align-content:start}
 .wall{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}.wall button{border:0;background:none;padding:0;aspect-ratio:1;cursor:pointer;transition:background var(--fast)}.wall button:hover{background:var(--tint)}.wall button[aria-pressed=true]{background:var(--ink)}.wall canvas{width:100%;height:100%}
 .lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:start}.map{position:relative;aspect-ratio:1.1547}.map canvas{width:100%;height:100%;touch-action:none;cursor:crosshair}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:var(--s2);align-items:end}.duo canvas{height:auto;aspect-ratio:1}.pick .btn{height:44px;padding-inline:16px}.lab .read b{font-size:1.75rem;white-space:nowrap}
+.pick .btn{height:44px;padding-inline:16px}
+.key{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3) var(--s4);align-items:center}.ramp{position:relative;height:12px;margin-top:12px}.ramp i{position:absolute;left:calc(100%*var(--at,0));top:-5px;width:4px;height:22px;margin-left:-2px;background:var(--ink);outline:2px solid var(--sink);transition:left var(--fast) var(--ease)}.ticks{position:relative;height:1.4em;margin-top:8px}.ticks span{position:absolute;left:calc(100%*var(--x));transform:translateX(-50%)}.ticks span:first-child{transform:none}#mwin{margin-bottom:8px}.both{display:grid}.both>*{grid-area:1/1}.both>[hidden]{display:block;visibility:hidden}.how2{margin-top:var(--s3);display:grid;grid-template-columns:34% minmax(0,1fr);gap:var(--s3);align-items:start}.how2 canvas,#beat{height:auto;aspect-ratio:1}#beat{max-width:440px}.small>.bead{display:inline-block;width:11px;height:11px;margin-right:8px}
 @media(max-width:860px){.hero{display:block;min-height:0}.hero{padding-top:76px}.hero .disc{position:relative;top:auto;right:auto;transform:none;width:min(88vw,50svh);margin-inline:auto}.hero .txt{width:100%;padding-block:32px 40px}.why,.lab{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.wall{grid-template-columns:repeat(8,1fr)}}
 
 /* the race */
@@ -184,7 +185,7 @@ mark{background:none;color:inherit;font-weight:600;text-decoration:underline 4px
 .kinds figcaption{font-size:1.2rem;line-height:1.45;max-width:32ch}
 .lab.even{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cells{width:100%;aspect-ratio:4/3}.swap{display:grid}.swap>div{grid-area:1/1;display:grid;gap:var(--s2);align-content:start}.swap>div[hidden]{display:grid;visibility:hidden}.swap p{font-size:1.2rem;line-height:1.45;max-width:36ch}.swap .big{font-size:clamp(3.4rem,5.4vw,5rem);line-height:1;word-spacing:.12em}.swap .soft{font-size:1.06rem}
 .plot{width:100%;aspect-ratio:2.4;touch-action:pan-y;cursor:crosshair}
-@media(max-width:860px){.lab.even{grid-template-columns:minmax(0,1fr)}.cells{aspect-ratio:1}.kinds{grid-template-columns:minmax(0,1fr)}.plot{aspect-ratio:1}
+@media(max-width:860px){.key{grid-template-columns:minmax(0,1fr)}/* the circle goes above the map: a finger on the map sees both */.atlas>.stackv{display:contents}.atlas #beat{order:-1;width:min(56vw,300px);margin-inline:auto}.lab.even{grid-template-columns:minmax(0,1fr)}.cells{aspect-ratio:1}.kinds{grid-template-columns:minmax(0,1fr)}.plot{aspect-ratio:1}
   /* on a phone the drawing, the name, the score and the button share the first screen; the explanation follows */
   .hero.play{display:flex;flex-direction:column;align-items:stretch;padding:76px var(--pad) 40px}.play>.wrap,.play .txt{display:contents}.hero.play .disc{align-self:center;margin-inline:0;width:min(100%,38svh)}.hero.play h1{font-size:clamp(2rem,9.4vw,3.6rem)}.play .tag{margin-block:16px 8px}.play .score{order:3;margin-top:16px}.play .row{order:5;margin-top:16px}.play .say{order:6;margin-top:12px}.play .txt>p:not(.tag,.say){order:2;margin-top:12px}.play .far{order:4;margin-block:4px -8px}.play .score,.play .far{max-width:none}}
 
@@ -201,7 +202,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
   :root{--pad:20px;--s5:56px}body{font-size:1.06rem}.nav .wrap{height:64px;gap:8px}.nav .tray>a{font-size:.94rem;padding:0 8px}.brand{font-size:1.1rem}.theme button:not([aria-pressed=true]),.theme .thumb{display:none}.theme.tray>button[aria-pressed=true]{color:var(--ink)}
   .find input{height:54px;font-size:1.12rem;padding-left:48px}.find svg{left:16px;top:16px;width:22px;height:22px}.find button{right:8px;top:7px}
   .bar{position:static}.tools{gap:8px 4px}#drops{gap:8px 4px}#more{display:flex}#more[aria-expanded=false]~#drops{display:none}.tools .tray{width:100%}.tools .tray button{flex:1;padding:0 4px;font-size:.94rem;gap:4px}.drop{position:static}.tools{position:relative}.tog,.drop>button{height:44px;padding:0 8px;font-size:.96rem}.drop.right{margin-left:0}
-  .panel-d,.drop.right .panel-d{left:0;right:0;width:auto!important}.panel-d.wide{--k:2;--r:var(--r2)}.beads{--r:var(--r2);--c:var(--c2)}.wide .opt{padding-inline:8px;font-size:.92rem}.lab .read{grid-template-columns:1.5fr .8fr 1.1fr}.lab .read b{font-size:1.4rem}
+  .panel-d,.drop.right .panel-d{left:0;right:0;width:auto!important}.panel-d.wide{--k:2;--r:var(--r2)}.beads{--r:var(--r2);--c:var(--c2)}.wide .opt{padding-inline:8px;font-size:.92rem}
   .cards{gap:12px 4px}.card{padding:0 12px 16px}.pic{margin-inline:-12px}.card .q{font-size:1rem}.card .t{min-height:9.75rem}.card .by,.card .tag{font-size:.86rem}
   .top{margin-top:-64px;padding-top:64px;display:block;min-height:0}.top .txt{padding-block:var(--s3) 0}.top figure{position:static}.obj{--pan:0;position:relative;inset:auto;height:min(92vw,56vh)}.top figcaption{position:static;width:auto;padding:0 var(--pad) 28px;text-align:left}
   .room .txt{grid-template-columns:1fr;justify-items:start}.room .txt>div{max-width:none}.room .disc{width:min(86vw,40svh);top:88px;right:50%;transform:translateX(50%)}.foot .wrap{display:grid}
@@ -217,6 +218,6 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 @media(max-width:400px){.nav .tray>a{font-size:.84rem}.brand{font-size:1.04rem}}
 @media(max-width:640px){.upto.at{padding:0 4px 0 24px}}
 /* the narrowest phones, and a page made four times larger */
-@media(max-width:380px){#where button{padding:0 14px}}
+@media(max-width:380px){#where button{padding:0 12px}}
 @media(max-width:374px){.nav .wrap{gap:4px}.nav .tray>a{padding:0 4px}#where button{padding:0 12px;font-size:.94rem}}
 @media(max-width:350px){:root{--pad:12px}.brand{font-size:1rem}.top h1,.card .t span{hyphens:auto;overflow-wrap:anywhere}}

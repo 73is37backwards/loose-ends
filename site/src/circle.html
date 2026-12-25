@@ -27,17 +27,19 @@
 
 <section class="sec" style="background:var(--sink)"><div class="wrap">
   <div class="head"><h2>Almost any other shape can be avoided</h2>
-  <p>Every point of this map is a triangle shape. Drag across it and a painting that avoids your shape appears. The higher the step, the finer the stripes have to be.</p></div>
-  <div class="lab">
+  <p>Every point of this map is a triangle. Drag the mark to choose one. The circle is then painted so that, however the triangle turns, its three corners never share a colour.</p></div>
+  <div class="lab atlas">
     <div class="stackv">
-      <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of triangle shapes. Arrow keys move the selection."></canvas></div>
-      <div class="row"><button class="btn line" id="zin">Zoom in</button><button class="btn line" id="zout">Zoom out</button></div>
-      <div><p class="soft small" style="margin-bottom:8px">Shapes no painting can avoid</p><div class="pick" id="pick"></div></div>
+      <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of triangle shapes. Arrow keys move the mark."></canvas></div>
+      <div class="key"><div><p class="soft small">Stripes in the painting</p><div class="ramp" id="ramp" aria-hidden="true"><i></i></div><div class="ticks small num" aria-hidden="true"><span style="--x:0">2</span><span style="--x:.301">10</span><span style="--x:.603">50</span><span style="--x:.905">250</span></div></div>
+      <div class="row"><button class="btn line" id="zin">Zoom in</button><button class="btn line" id="zout">Zoom out</button></div></div>
+      <div><p class="soft small" style="margin-bottom:8px"><span class="bead" style="--c:var(--red)"></span>In red, the shapes that no painting avoids</p><div class="pick" id="pick"></div></div>
     </div>
     <div class="stackv">
-      <div class="duo"><canvas class="paper" id="beat" role="img" aria-label="Striped circle with the chosen triangle turning"></canvas><div class="stackv" id="small"><canvas class="paper" id="wind" role="img" aria-label="The same triangle after winding the circle"></canvas></div></div>
-      <div class="read num"><div><b id="ma">–</b><span class="soft small">arcs, in % of the circle</span></div><div><b id="mt">–</b><span class="soft small">stripes</span></div><div><b id="mh">–</b><span class="soft small">matching positions</span></div></div>
-      <p id="msay" role="status" style="min-height:7.5em"></p>
+      <canvas class="paper" id="beat" role="img" aria-label="A painted circle with the chosen triangle turning inside"></canvas>
+      <div role="status"><h3 id="mwin"></h3>
+        <div class="both"><div id="beaten"><p>Turn it as you like: its three corners never share a colour.</p><div class="how2"><canvas class="paper" id="wind" role="img" aria-label="The same triangle after winding the circle"></canvas><p id="mwhy"></p></div></div><p id="msay"></p></div></div>
+      <p class="soft small">Arcs between its corners: <span id="ma">–</span> % of the circle</p>
     </div>
   </div>
 </div></section>

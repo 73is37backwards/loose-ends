@@ -59,6 +59,10 @@
   const LAND = { light: ['#cfd9f4', '#7f9cf0', '#2447d6', '#13825a', '#f4ae12', '#e2412b', '#7a1f3d'], dark: ['#33406e', '#4a6cf5', '#2f8fc4', '#23a274', '#fbbb2a', '#ee5038', '#f7d9cf'] }, rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
   let ramp; const mkRamp = () => { const st = LAND[isDark() ? 'dark' : 'light'].map(rgb), memo = []; ramp = t => memo[t] || (memo[t] = (() => { const u = Math.min(st.length - 1.001, Math.log2(t) * .78), i = Math.floor(u), f = u - i; return st[i].map((v, q) => v + (st[i + 1][q] - v) * f); })()); };
   mkRamp();
+  /* the legend has the same colours. The place of step t on it is the logarithm of t */
+  const TOP = 6 / .78, key = $('#ramp'), legend = () => { key.style.background = `linear-gradient(90deg,${LAND[isDark() ? 'dark' : 'light'].join()})`; }; legend();
+  /* no arc is shorter than EDGE: thinner triangles are nearly lines, and their stripes too fine to see. This strip is the edge of the map, and it grows as one comes near */
+  const EDGE = .004, FAR = 100, rim = e => [[1 - 2 * e, e], [e, 1 - 2 * e], [e, e]].map(p => toPx(...p));
   const map = { el: $('#map'), g: $('#map').getContext('2d'), w: 0, draw() { if (this.w) { this.g.setTransform(this.d, 0, 0, this.d, 0, 0); this.g.clearRect(0, 0, this.w, this.h); drawMap(this.g, this.w, this.h); } } };
   const fit = new ResizeObserver(() => { const r = map.el.getBoundingClientRect(); if (!r.width || r.width === map.w) return; map.d = Math.min(devicePixelRatio, 2); map.w = r.width; map.h = r.height; map.el.width = Math.round(r.width * map.d); map.el.height = Math.round(r.height * map.d); map.draw(); }); new IntersectionObserver((L, o) => { if (L.some(e => e.isIntersecting)) { o.disconnect(); fit.observe(map.el); } }, { rootMargin: '80% 0px' }).observe(map.el);
   /* screen <-> shape: corner A top, B left, C right */
@@ -74,7 +78,7 @@
     for (let j = 0, o = 0; j < H; j++) { const a = (y0 - (j + .5) / k) / (S3 / 2); if (a > 0 && a < 1) for (let i = 0; i < W; i++) { const b = 1 - a - (x0 + (i + .5) / k - a / 2); if (b > 0 && a + b < 1) T[o + i] = C.windingReal(a, b, cap) || cap; } o += W; if (j % 4 === 3) yield; }
     for (let j = 0, o = 0; j < H; j++) {
       for (let i = 0; i < W; i++, o++) {
-        const t = T[o]; if (!t) continue; const c = ramp(t), up = j >= r && i >= r ? T[o - W * r - r] : 0, far = j >= 3 * r && i >= 3 * r ? T[o - 3 * W * r - 3 * r] : 0, dn = j < H - r && i < W - r ? T[o + W * r + r] : 0;
+        const t = T[o]; if (!t) continue; const c = ramp(t), up = j >= r && i >= r && T[o - W * r - r] || t, far = j >= 3 * r && i >= 3 * r && T[o - 3 * W * r - 3 * r] || t, dn = j < H - r && i < W - r && T[o + W * r + r] || t;
         let k = 1; if (up > t) k *= .7; else if (far > t) k *= .86; if (up < t) k *= 1.16; if (dn < t) k *= .9; const e = o * 4, l = k > 1 ? 14 : 0; D[e] = c[0] * k + l; D[e + 1] = c[1] * k + l; D[e + 2] = c[2] * k + l; D[e + 3] = 255;
       }
       if (j % 8 === 7) yield;
@@ -89,8 +93,24 @@
     const key = [w, h, view.x, view.y, view.k, isDark()].join();
     if (moving) { job = drawn = ''; buf = all(render(.4)); } else if (key !== drawn && key !== job) { buf = all(render(.4)); drawn = ''; sharp(key); }
     g.imageSmoothingEnabled = true; g.drawImage(buf, 0, 0, w, h);
-      for (const { g: s, n } of C.SPECIAL) for (const [i, j] of [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]]) { const p = toPx(s[i] / n, s[j] / n); dot(g, p, 7.5, P.paper); dot(g, p, 5.5, P.red); }
-    const p = toPx(vis.a / M, vis.b / M); dot(g, p, 13, P.paper); dot(g, p, 10, P.ink); dot(g, p, 4, P.paper);
+    /* the diameters are the sides of the triangle in the middle */
+    { const L = [[0, .5], [.5, 0], [.5, .5]].map(p => toPx(...p)); g.lineJoin = 'round'; for (const [c, l] of [[P.paper, 5], [P.red, 2.5]]) { poly(g, L); g.strokeStyle = c; g.lineWidth = l; g.stroke(); } }
+    edge(g, w, h);
+    for (const { g: s, n } of C.SPECIAL) for (const [i, j] of [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]]) { const p = toPx(s[i] / n, s[j] / n); dot(g, p, 7.5, P.paper); dot(g, p, 5.5, P.red); }
+    lens(g, w, toPx(vis.a / M, vis.b / M));
+  }
+  function edge(g, w, h) {
+    const O = rim(0), I = rim(EDGE), wide = EDGE * S3 / 2 * scale(), see = Flat.clamp((wide - 4) / 12); g.save(); g.beginPath(); for (const L of [O, I]) { L.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); } g.clip('evenodd'); g.fillStyle = see ? P.paper : P.ink; g.fillRect(0, 0, w, h);
+    if (see) { g.globalAlpha = .35 * see; g.strokeStyle = P.ink; g.lineWidth = 1; g.beginPath(); for (let x = -h; x < w; x += 9) { g.moveTo(x, h); g.lineTo(x + h, 0); } g.stroke(); } g.restore();
+    if (!see) return; g.strokeStyle = P.ink; g.lineWidth = 3; poly(g, I); g.stroke(); if (wide < 30) return;
+    /* its name, on the side that is nearest to the middle of the window */
+    const at = [0, 1, 2].map(i => { const a = I[i], b = I[(i + 1) % 3], c = O[i], d = O[(i + 1) % 3], p = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], u = [(b[0] + d[0]) / 2 - p[0], (b[1] + d[1]) / 2 - p[1]], k = Flat.clamp(((w / 2 - p[0]) * u[0] + (h / 2 - p[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2)), q = [p[0] + u[0] * k, p[1] + u[1] * k]; return { q, u, far: Math.hypot(q[0] - w / 2, q[1] - h / 2) }; }).sort((a, b) => a.far - b.far)[0];
+    const t = 'Edge of the map: almost a line'; let r = Math.atan2(at.u[1], at.u[0]); if (Math.abs(r) > Math.PI / 2) r -= Math.sign(r) * Math.PI; g.save(); g.translate(...at.q); g.rotate(r); g.font = '600 15px Schibsted, sans-serif'; const l = g.measureText(t).width; g.fillStyle = P.paper; g.fillRect(-l / 2 - 10, -12, l + 20, 24); g.fillStyle = P.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 0, 1); g.restore();
+  }
+  /* the mark, and beside it the triangle it stands for. The lens goes above, and to one side where there is no room */
+  function lens(g, w, p) {
+    const r = 27, up = Math.min(56, p[1] - r - 3), side = Math.sqrt(56 ** 2 - up ** 2) * (p[0] > w - 90 ? -1 : 1), q = [p[0] + side, p[1] - up], a = vis.a / M, b = vis.b / M, x = (b - a) / 2, L = [x, x + a, x - b].map(v => { const [i, j] = on(0, 0, v, r * .8); return [q[0] + i, q[1] + j]; });
+    line(g, p, q, 6, P.paper); line(g, p, q, 2.5, P.ink); dot(g, q, r + 2.5, P.ink); dot(g, q, r, P.paper); poly(g, L); g.fillStyle = P.ink; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke(); dot(g, p, 9, P.paper); dot(g, p, 6.5, P.ink);
   }
   let moving = false;
   /* the chosen shape slides to its new place; the map, the triangle and the wound triangle all follow it */
@@ -101,32 +121,35 @@
     map.draw(); if (moving) requestAnimationFrame(glide);
   }
   const centre = () => { const a = shape.a / M, b = shape.b / M; return { x: 1 - a - b + a / 2, y: a * S3 / 2 }; };
-  function zoom(f) { const k = Math.max(1, Math.min(200, goal.k * f)), was = moving; Object.assign(goal, k === 1 ? { x: .5, y: S3 / 4, k } : { ...centre(), k }); $('#zout').disabled = k === 1; $('#zin').disabled = k === 200; if (!was) glide(); }
+  const go = to => { const was = moving; Object.assign(goal, to); if (!was) glide(); };
+  function zoom(f) { const k = Math.max(1, Math.min(FAR, goal.k * f)); go(k === 1 ? { x: .5, y: S3 / 4, k } : { ...centre(), k }); $('#zout').disabled = k === 1; $('#zin').disabled = k === FAR; }
+  /* near, the map follows the mark once it is let go: that is how one travels */
+  const settle = () => { if (goal.k > 1) go(centre()); };
   $('#zin').onclick = () => zoom(2.5); $('#zout').onclick = () => zoom(.4); $('#zout').disabled = true;
 
   const pc = v => (100 * v / M).toFixed(1).replace(/\.0$/, '');
   function choose(a, b) {
-    a = Math.round(a); b = Math.round(b); if (a < 1 || b < 1 || a + b > M - 1) return;
+    a = Math.round(a); b = Math.round(b);
     shape = { a, b }; const c = M - a - b, s = [a, b, c].sort((x, y) => x - y), sp = C.SPECIAL.find(q => q.g.every((v, i) => v * M / q.n === s[i])), half = s[2] * 2 === M;
     const t = sp || half ? 0 : C.winding(a, b, c); info = { a, b, c, t, sp, half, n: 0 };
     if (sp && sp.n !== 7) { info.poly = C.dodge(sp.n, sp.g); info.n = sp.n; }
     if (half) info.t0 = 1; $('#ma').textContent = s.map(pc).join(' · ');
-    $('#small').style.visibility = t ? '' : 'hidden';
-    if (t) {
-      $('#mt').textContent = (2 * t).toLocaleString('en-US'); $('#mh').textContent = 'none';
-      $('#msay').textContent = t === 1 ? 'The centre of the circle is inside this triangle, so no half of the circle can hold all three corners. Two halves are enough.' : `Wind the circle ${t} times around the small one. Now the centre is inside the triangle, so no half can hold all three corners. Unwinding the two halves gives the ${2 * t} stripes.`;
-    } else if (sp && sp.n === 7) { $('#mt').textContent = '–'; $('#mh').textContent = 'always'; $('#msay').textContent = 'This is the triangle from the top of the page. Every painting contains an exact copy with three matching corners.'; }
-    else { $('#mt').textContent = '–'; $('#mh').textContent = 'as close as you like'; $('#msay').textContent = (half ? 'One side is a diameter. ' : `Arcs in the ratio ${sp.g.join(' : ')}. `) + 'This painting dodges every exact copy, but only just. Move the corners a tiny amount near a colour change and all three match. No painting can keep a safe distance.'; }
+    const n = (2 * t).toLocaleString('en-US'), tell = (win, say) => { $('#mwin').textContent = win; $(t ? '#mwhy' : '#msay').textContent = say; $('#beaten').hidden = !t; $('#msay').hidden = !!t; }; key.firstElementChild.hidden = !t; if (t) key.style.setProperty('--at', Math.min(1, Math.log2(t) / TOP));
+    if (t) tell(`${n} stripes beat this triangle`, t === 1 ? 'Why? The centre of the circle is inside the triangle, so no half of the circle can hold all three corners. Two halves are enough.' : `Why? Wind the circle ${t} times around this small one. Now the centre is inside the triangle, so no half can hold all three corners. Unwound, the two halves are the ${n} stripes.`);
+    else if (sp && sp.n === 7) tell('Nothing beats this triangle', 'It is the one from the top of the page. Here are its seven copies on seven points. At every moment one of them has three corners of one colour, and it is filled in.');
+    else tell('Nothing beats this triangle safely', (half ? 'One side is a diameter. ' : `Its arcs are in the ratio ${sp.g.join(' : ')}. `) + 'This painting dodges every exact copy, but only just. Move the corners a tiny amount near a colour change and all three match. No painting keeps a safe distance.');
     if (!sliding) { sliding = performance.now(); requestAnimationFrame(slide); } redraw();
   }
   function pointer(e) {
-    const r = map.el.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let [a, b] = toAB(...toXY(px, py));
+    const r = map.el.getBoundingClientRect(), px = Flat.clamp((e.clientX - r.left) / r.width) * r.width, py = Flat.clamp((e.clientY - r.top) / r.height) * r.height; let [a, b] = toAB(...toXY(px, py));
     for (const { g, n } of C.SPECIAL) for (const [i, j] of [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]]) { const q = toPx(g[i] / n, g[j] / n); if (Math.hypot(q[0] - px, q[1] - py) < 9) return choose(g[i] * M / n, g[j] * M / n); }
     const tol = 4 / scale(); if (Math.abs(a - .5) < tol) a = .5; else if (Math.abs(b - .5) < tol) b = .5; else if (Math.abs(a + b - .5) < tol) b = .5 - a;
-    const e_ = .004; a = Math.max(e_, Math.min(1 - 2 * e_, a)); b = Math.max(e_, Math.min(1 - a - e_, b)); choose(a * M, a + b === .5 ? M / 2 - Math.round(a * M) : b * M);
+    pick(a, b);
   }
-  let drag = false; map.el.addEventListener('pointerdown', e => { if (e.button) return; drag = true; map.el.setPointerCapture(e.pointerId); pointer(e); }); map.el.addEventListener('pointermove', e => drag && pointer(e)); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) map.el.addEventListener(t, () => drag = false);
-  map.el.addEventListener('keydown', e => { const s = Math.max(1, Math.round(M / 160 / view.k)), d = { ArrowUp: [2 * s, -s], ArrowDown: [-2 * s, s], ArrowLeft: [0, s], ArrowRight: [0, -s] }[e.key]; if (d) { e.preventDefault(); choose(shape.a + d[0], shape.b + d[1]); } });
+  /* on the line of the diameters it stays there */
+  function pick(a, b) { const half = a + b === .5; [a, b] = C.within(a, b, EDGE); a = Math.round(a * M); choose(a, half ? M / 2 - a : b * M); }
+  let drag = false; map.el.addEventListener('pointerdown', e => { if (e.button) return; drag = true; map.el.setPointerCapture(e.pointerId); pointer(e); }); map.el.addEventListener('pointermove', e => drag && pointer(e)); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) map.el.addEventListener(t, () => { if (drag) settle(); drag = false; });
+  map.el.addEventListener('keydown', e => { const s = Math.max(1, Math.round(M / 160 / view.k)), d = { ArrowUp: [2 * s, -s], ArrowDown: [-2 * s, s], ArrowLeft: [0, s], ArrowRight: [0, -s] }[e.key]; if (d) { e.preventDefault(); pick((shape.a + d[0]) / M, (shape.b + d[1]) / M); settle(); } });
   for (const [txt, a, b] of [...C.SPECIAL.map(({ g, n }) => [g.join(' : '), g[2] * M / n, g[1] * M / n]), ['With a diameter', M / 2, M * .3]]) { const b_ = document.createElement('button'); b_.type = 'button'; b_.className = 'btn line'; b_.textContent = txt; b_.onclick = () => { choose(a, b); if (goal.k > 1) zoom(1); }; $('#pick').append(b_); }
 
   /* the painting that beats the chosen shape, and the same three corners after winding */
@@ -147,6 +170,6 @@
     else { colour = tile; c = paint; }
     was = now3; since = performance.now(); beat.set(c); wind.wake();
   }
-  onTheme(() => { mkRamp(); map.draw(); });
+  onTheme(() => { mkRamp(); legend(); map.draw(); });
   choose(shape.a, shape.b);
 })();

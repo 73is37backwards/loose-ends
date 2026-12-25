@@ -44,6 +44,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - ✓ `story-scroll` The scroll chooses the scene of a story, forwards and backwards, and the drawing goes there in one movement. It never starts and turns back: near the border between two scenes small touches change nothing.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
+- An object that is turned stays whole: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
 - ✓ `rest` At rest nothing is drawn, except the circle that turns.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 
@@ -52,6 +53,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - The first screen says which problem it is, who asked it and what happened to it.
 - The front door, `index.html`, opens an experience at random, never the same twice in a row. Each experience has an address of its own.
 - The name of the site does the same, and never opens the one already open. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
+- **A drawing says what it is.** A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - **One thing at a time.** The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section. 

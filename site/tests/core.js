@@ -26,7 +26,10 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   for (const m of [12, 30]) for (let t = 1; t < 6; t++) for (let p = -40; p < 80; p++) { const x = ((t * p) % m + m) % m; eq(C.stripe(t, p, m), x < m / 2 ? 0 : 1); } eq([C.stripe(1, 0), C.stripe(1, 41579), C.stripe(1, 41580), C.stripe(2, 41580)], [0, 0, 1, 0]);
   /* the first painting, counted in binary, in which no copy of the shape has one colour */
   for (const [n, g] of [[5, [1, 2, 2]], [6, [2, 2, 2]], [7, [1, 2, 4]], [8, [1, 2, 5]], [9, [1, 3, 5]], [12, [1, 2, 9]], [12, [2, 3, 7]], [3, [1, 1, 1]]]) { let want = null; for (let c = 0; c < 2 ** n && !want; c++) { const col = i => Math.floor(c / 2 ** (i % n)) % 2; let ok = true; for (let i = 0; i < n; i++) for (const L of [[0, g[0], g[0] + g[1]], [0, g[1], g[0] + g[1]]]) if (new Set(L.map(x => col(i + x))).size === 1) ok = false; if (ok) want = Array.from({ length: n }, (_, i) => col(i)); } eq(C.dodge(n, g), want, `${g} of ${n}`); }
-  assert.strictEqual(C.dodge(7, [1, 2, 4]), null); done('circle: traps, windings, stripes and the paintings that dodge');
+  assert.strictEqual(C.dodge(7, [1, 2, 4]), null); 
+  /* the edge of the map: the nearest shape that is allowed, against all the shapes of a fine grid */
+  for (const e of [.05, .1]) for (let i = -8; i <= 24; i += 2) for (let j = -8; j <= 24; j += 3) { const p = [i / 16, j / 16, 1 - i / 16 - j / 16], far = q => Math.hypot(...q.map((v, k) => v - p[k])), [a, b] = C.within(p[0], p[1], e), q = [a, b, 1 - a - b]; if (q.some(v => v < e - 1e-9)) eq(q, 'not allowed', 'within'); let best = 9; for (let x = 0; x <= 60; x++) for (let y = 0; x + y <= 60; y++) best = Math.min(best, far([x, y, 60 - x - y].map(v => e + v / 60 * (1 - 3 * e)))); if (far(q) > best + 1e-9) eq(q, 'nearer to ' + p, 'within'); if (Math.min(...p) >= e && far(q) > 1e-9) eq(q, p, 'within'); }
+  done('circle: traps, windings, stripes and the paintings that dodge');
 }
 
 /* ---- race ---- */
