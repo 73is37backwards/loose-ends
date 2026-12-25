@@ -23,3 +23,5 @@ math.ceil(n / ⟦38→39⟧) | the rows of beads, one more for every 38 problems
 tri(v[:⟦3→4⟧], "b") | the triangle is drawn from the first three corners
 [a, b, 1 - a - b].map(v => v⟦-→+⟧e), on = | the first round of the loop takes the same amount off again
 for (let i = 0; i < ⟦3→4⟧; i++) { const n = on.filter | a third round is always enough: a fourth changes nothing
+if (much < 1) busy = ⟦true→false⟧; } else if (m.clash) | the points are still growing then, and keep the drawing alive
+w.still(⟦false→true⟧, true); Solid.sync(); return performanc | a drawing that is only timed, never seen

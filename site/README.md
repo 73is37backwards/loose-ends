@@ -26,6 +26,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 - `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
 - `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
 - `play.mjs`, `browser.mjs`, `list.mjs`, `visitor.mjs`, `objects.mjs`: a visitor presses, drags, searches and goes back, in both themes and many widths.
+- `drawn.mjs` writes down every order that the experiences give to their canvases, with a false clock, and compares it with `drawn.txt`: a radius that changes by one is seen. After a change on purpose, look at the pages and run `drawn.mjs accept`.
 - `design.mjs` measures the contract. Each ✓ rule of DESIGN.md has a name, and a test with the comment `rule: name`; `check.py` fails when one is missing.
 - `scale.py` builds the site with hundreds of problems.
 - `looks.mjs` photographs every screen, and `looks.py` compares them with the accepted ones. After a change on purpose, look at the pages and run `test.py accept`. The photographs stay on your computer.

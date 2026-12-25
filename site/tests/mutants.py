@@ -1,7 +1,7 @@
 """python3 site/tests/mutants.py [part] [how many] [seed] : do the tests notice a mistake? One small mistake at a time is written into a copy of the site
 (a sign turned, a number moved by one, a condition the other way round) and the tests must fail. What they let pass is printed: either a test is missing,
 or the change makes no difference, and then its line belongs in SAME, with the reason. Parts: core (the mathematics and the search), data (reading and
-building), pages (what moves). Without a part: core and data, all of them."""
+building), pages (what moves and is drawn), objects (the 3D code). Without a part: core and data, all of them."""
 import os, random, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -9,7 +9,8 @@ SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node
 PARTS = {
     "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
     "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["tests/small.py"], PY + ["build.py"], PY + ["tests/check.py"]], 7, 90),
-    "pages": (["catalogue.js", "circle.js", "home.js", "race.js", "flat.js", "stage.js", "shell.js", "seeds.js", "solid.js"], [NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
+    "pages": (["catalogue.js", "circle.js", "home.js", "race.js", "flat.js", "stage.js", "shell.js", "seeds.js"], [NODE + ["tests/drawn.mjs"], NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
+    "objects": (["solid.js"], [NODE + ["tests/objects.mjs"]], 1, 200),
 }
 """changes that make no difference: part of the line, the change, why"""
 SAME = [l.split(" | ") for l in (SITE / "tests" / "same.txt").read_text().splitlines() if l and l[0] != "#"] if (SITE / "tests" / "same.txt").exists() else []
