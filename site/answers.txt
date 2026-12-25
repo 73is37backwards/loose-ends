@@ -9,7 +9,7 @@ dfpp_circular_reconfiguration | There is an exact test. For arcs in rational pro
 dfpp_nearly_ramsey_triangles | Allowing copies as close as you like: four shapes, with corners that cut the circle in the ratios 1 : 2 : 4, 1 : 2 : 5, 1 : 2 : 9 and 2 : 3 : 7, and every triangle with a diameter as a side.
 dow_recurrence_index | There is an exact formula, a cubic polynomial in the number of letters, valid from three letters on. Words that differ only in the names of the letters count as one.
 eberhard_nonschurian_cameron | Yes. For every size $k$ from two up, there is one that colours the pairs of lists of $4(k+1)$ sets with $k$ elements.
-eberhart_quadrisection_nonagon | No. One convex polygon with nine sides has infinitely many. Seamons had already found a pentagon with more than the conjecture allows.
+eberhart_quadrisection_nonagon | No. One convex polygon with nine sides has infinitely many crosses of two perpendicular lines that do. Seamons had already found a pentagon with more than the conjecture allows.
 edge_ordered_diamond_d0 | On $n$ points, about $n\log n/\log\log n$. The ratio between the true number and this estimate tends to one.
 edge_ordered_diamond_family | They split into two groups of three. One needs about $n\log n/\log\log n$ edges on $n$ points, the other only a number proportional to $n$.
 erdos_0176 | A length of order $k^2$ is enough to force a $k$-term progression with an imbalance of $c\sqrt{k}$, for any fixed $c<1$.

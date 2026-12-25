@@ -31,7 +31,7 @@ def inline(t, base):
     def put(h): keep.append(h); return f"\x00{len(keep) - 1}\x00"
     t = re.sub(r"`([^`]+)`", lambda m: put(f"<code>{esc(m[1])}</code>"), t)
     t = re.sub(r"\$\$(.+?)\$\$", lambda m: put(mathml(m[1], True)), t, flags=re.S)
-    t = re.sub(r"\$([^$]+?)\$([.,;:)]?)", lambda m: put(f'<span class="wide-m">{mathml(m[1])}</span>') + m[2] if len(m[1]) > 44 else put(f'<span class="nb">{mathml(m[1])}{m[2]}</span>') if m[2] else put(mathml(m[1])), t)
+    t = re.sub(r"\$([^$]+?)\$([.,;:)]?)", lambda m: put(f'<span class="wide-m">{mathml(m[1])}</span>') + m[2] if len(m[1]) > 44 or len(re.sub(r"\\[a-zA-Z]+|[{}_^\s]", "", m[1])) > 30 else put(f'<span class="nb">{mathml(m[1])}{m[2]}</span>') if m[2] else put(mathml(m[1])), t)
     t = esc(t, quote=False)
     t = re.sub(r"!(?=\[[^\]]*\]\()", "", t)      # a picture of a README becomes a link to it
     t = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(((?:[^()\s]|\([^()]*\))+)\)", lambda m: put(f'<a href="{esc(link(html.unescape(m[2]), base))}">') + m[1] + put("</a>"), t)

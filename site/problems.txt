@@ -9,11 +9,11 @@ dfpp_circular_reconfiguration | Combinatorics | 2026 | Zhou | When can a painted
 dfpp_nearly_ramsey_triangles | Combinatorics | 2023 | Damásdi, Frankl, Pach, Pálvölgyi | Which triangles can no two-colour painting of a circle avoid?
 dow_recurrence_index | Combinatorics | 2026 | Cohen-Rider, Riehl, Wang Hu | How many words that use every letter twice vanish in exactly two steps?
 eberhard_nonschurian_cameron | Algebra | 2022 | Eberhard | Can a very regular colouring have too few symmetries to explain it, beyond the simplest case?
-eberhart_quadrisection_nonagon | Geometry | 2016 | Eberhart | Can only a few perpendicular crosses cut a convex polygon with an odd number of sides into equal quarters?
+eberhart_quadrisection_nonagon | Geometry | 2016 | Eberhart | Can only a few crosses cut a polygon with an odd number of sides into equal quarters?
 edge_ordered_diamond_d0 | Graph theory | - | Bošković, Keszegh | How few edges block one ordered diamond without containing it?
 edge_ordered_diamond_family | Graph theory | - | Bošković, Keszegh | How do the six related ordered diamonds compare?
 erdos_0176 | Combinatorics | - | Erdős | How long must a string of plus and minus signs be before some progression is unbalanced?
-erdos_0610 | Graph theory | 1992 | Erdős, Gallai, Tuza | If you must touch every maximal clique of a graph, how many points can you always leave out?
+erdos_0610 | Graph theory | 1992 | Erdős, Gallai, Tuza | How many points can you leave out and still touch every maximal clique?
 erdos_0727 | Number theory | 1975 | Erdős, Graham, Ruzsa, Straus | Does the square of (n + k)! divide (2n)! for infinitely many n?
 erdos_0835 | Combinatorics | - | Erdős | Can the halves of a set be coloured so that every slightly larger set sees all the colours?
 erdos_divisor_gap_ratio_continuity | Number theory | 1983 | Erdős, Tenenbaum | How are the ratios between neighbouring divisors spread out?
@@ -22,7 +22,7 @@ erdos_prime_occupation | Number theory | 1979 | Erdős | How often does the k‑
 feldheim_tail_rate | Probability | 2019 | Steinerberger | How fast must one unusually large value start to outweigh two moderate ones?
 fo_sparse_graph_minima | Graph theory | - | Calbet, Freschi | Do the sparsest graphs with a property always follow a simple formula?
 freiman_local_ap_free | Number theory | 2007 | Freiman; recorded by Croot, Lev | How dense can a sequence be if no short window contains three equally spaced terms?
-freiman_restricted_deficit | Combinatorics | 2007 | Freiman | If chosen pairs of numbers have only a few different sums, how many different differences can they have?
+freiman_restricted_deficit | Combinatorics | 2007 | Freiman | How many differences can pairs of numbers make, if they make only a few sums?
 fu_li_reverse_rogozin | Probability | 2026 | Fu, Li | If you know the peak of each random number, how low can the peak of their sum be?
 haar_induced_cycles | Graph theory | 2014 | Henning, Joos, Löwenstein, Sasse | Can separate cycles always cover at least half of these symmetric graphs?
 hardy_finite_interval | Analysis | 1976 | Bolmarcich; Gadjev (2026) | What is the best constant in Hardy’s inequality on a bounded interval?
