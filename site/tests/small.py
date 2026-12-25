@@ -133,7 +133,7 @@ def make(top, change=()):
         assert a == "" or F.get(f, "").count(a) >= 1, (f, a); F[f] = F[f].replace(a, b, 1) if a else F.get(f, "") + b
     for f, t in F.items(): p = top / f; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t)
     for f in ("build.py", "data.py", "tex.py", "add.py", "serve.py"): shutil.copy(SITE / f, top / "site" / f)
-def run(top, what): p = subprocess.run([PY, "-B", what], cwd=top / "site", capture_output=True, text=True); return f"({p.returncode}) " + (p.stdout + p.stderr[-300:]).replace(str(top), "").strip()
+def run(top, what): p = subprocess.run([PY, "-B", what], cwd=top / "site", capture_output=True, text=True); e = p.stderr.strip().split("\n")[-1] if "Traceback" in p.stderr else p.stderr[-300:]; return f"({p.returncode}) " + (p.stdout + e).replace(str(top), "").strip()      # of a traceback only the message: the rest changes with the version of Python
 
 TEX = r"""a+b ¦ -a+b ¦ (-1) ¦ a=-1 ¦ a - -b ¦ x^{-1} ¦ n! ¦ 3.14x ¦ a_1^2 ¦ a_{ij} ¦ x'^2 ¦ f' ¦ f'' ¦ f'(x) ¦ x^{a}{}^{b} ¦ \alpha\Gamma\lambda ¦ \infty -1 ¦ x\in A ¦ \{x\mid y\} ¦ \|x\| ¦ |x| ¦ a/b ¦ a,b;c ¦ a*b
 \sum_{i=1}^n i ¦ \sum_i ¦ \prod^n ¦ \int_0^1 f ¦ \bigcup_{i} A_i ¦ \max_{x} f ¦ \limsup_n a_n ¦ \log x ¦ 2\log x ¦ \log(x) ¦ a\log\log n ¦ (\log n) ¦ \gcd(a,b) ¦ \sin^2 x ¦ n \mod 2 ¦ -\log x

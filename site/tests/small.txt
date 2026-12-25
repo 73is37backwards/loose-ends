@@ -3491,8 +3491,6 @@ drawing 3 objects
 === add.py stops when the drawing fails
 (1) it draws beta zeta true
 drawing 2 objects
-ledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
 subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta']' returned non-zero exit status 1.
 
 === a new problem waits
