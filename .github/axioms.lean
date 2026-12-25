@@ -115,6 +115,7 @@ import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
 import problems.fu_li_reverse_rogozin.lean.main
 import problems.eberhart_quadrisection_nonagon.lean.main
+import problems.freiman_restricted_deficit.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -850,3 +851,12 @@ import problems.eberhart_quadrisection_nonagon.lean.main
 #print axioms Eberhart.each_area_126
 #print axioms Eberhart.continuum_quadrisections
 #print axioms Eberhart.eberhart_counterexample
+#print axioms FreimanRestricted.freiman_upper_integer
+#print axioms FreimanRestricted.freiman_upper_real
+#print axioms FreimanRestricted.freiman_sharp_deficit
+#print axioms FreimanRestricted.freiman_upper_clog
+#print axioms FreimanRestricted.freiman_sharp_deficit_clog
+#print axioms FreimanRestricted.freiman_optimum_clog
+
+#print axioms FreimanRestricted.Popular.freiman_stanchescu_popular_optimum
+#print axioms FreimanRestricted.Popular.popular_box_all_ties
