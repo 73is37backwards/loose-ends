@@ -43,7 +43,7 @@
   /* ---------- shaders ---------- */
   const VS = `#version 300 es
   layout(location=0) in vec3 aN;layout(location=1) in vec3 aS;layout(location=2) in vec4 iP;layout(location=3) in vec4 iQ;layout(location=4) in vec4 iH;layout(location=5) in vec4 iC;layout(location=6) in vec4 iE;
-  uniform mat4 uVP;uniform int uKind;uniform float uLayer;out vec3 vP;out vec3 vN;out vec4 vC;out float vG;
+  uniform mat4 uVP;uniform int uKind;uniform float uLayer;centroid out vec3 vP;centroid out vec3 vN;out vec4 vC;out float vG;
   vec3 turn(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
   void main(){vec3 p,n=aN;float r=iP.w;
     if(uKind==0){r=min(r,min(iH.x,min(iH.y,iH.z)));p=aS*(iH.xyz-r)+aN*r;}
@@ -58,7 +58,7 @@
     if(uLayer>=0.&&iC.a<.99&&fract(float(gl_InstanceID+1)*.7548+uLayer*.5698+iP.y*7.3)>iC.a*.62)gl_Position=vec4(2.,2.,2.,1.);}`;
   /* Shading must not depend on the place on the screen or on whether something moves: noise or fewer lights in motion would flicker. */
   const FS = `#version 300 es
-  precision highp float;precision highp sampler2DArrayShadow;in vec3 vP;in vec3 vN;in vec4 vC;in float vG;out vec4 o;
+  precision highp float;precision highp sampler2DArrayShadow;centroid in vec3 vP;centroid in vec3 vN;in vec4 vC;in float vG;out vec4 o;
   uniform sampler2DArrayShadow uS;uniform mat4 uL[${N}];uniform vec3 uD[${N}];uniform vec3 uEye,uKey,uSky,uLow;uniform float uTexel,uMap,uFade;uniform int uTaps;
   void main(){vec3 n=normalize(vN),v=normalize(uEye-vP);if(dot(n,v)<0.)n=-n;
     float key=0.,dome=0.,w=0.;
@@ -87,7 +87,7 @@
       if(i<${KEY}){key+=d*s;k+=d;}else{dome+=d*s;w+=d;}}
     o=vec4(clamp(1.-uShade*key/k-(1.-uShade)*dome/w,0.,1.));}`;
   const FLOOR = `#version 300 es
-  precision highp float;in vec3 vP;out vec4 o;uniform sampler2D uT;uniform vec3 uMid;uniform vec4 uEdge;uniform float uReach,uRad,uGround,uAll;
+  precision highp float;centroid in vec3 vP;out vec4 o;uniform sampler2D uT;uniform vec3 uMid;uniform vec4 uEdge;uniform float uReach,uRad,uGround,uAll;
   void main(){vec2 q=(vP.xz-uMid.xz)/uReach,e=(uEdge.zw-abs(gl_FragCoord.xy-uEdge.xy))/min(uEdge.z,uEdge.w)*.5;float edge=smoothstep(2.5,1.3,length(vP.xz-uMid.xz)/uRad)*smoothstep(0.,.1,min(e.x,e.y));if(edge<=0.){o=vec4(0.);return;}
     vec4 t=texture(uT,q*.5+.5);float s=mix(t.r,dot(t,vec4(.25)),uAll);s=max(0.,s-.035)*1.036;
     float h=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;o=vec4(0.,0.,0.,clamp(s*edge*uGround+h/255.*step(.004,s),0.,1.));}`;
@@ -191,8 +191,10 @@
     gl.uniformMatrix4fv(U['uL[0]'], false, Ls); gl.uniform3fv(U['uD[0]'], sets[b].flat()); gl.uniform3fv(U.uMid, c); gl.uniform1f(U.uReach, scene.rad * 2.5); gl.uniform1f(U.uFloor, scene.cam.floor); gl.uniform1f(U.uShade, look.shade); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.colorMask(true, true, true, true); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  /* wide: the pieces come from outside. steps: one set of floor lights per call, so that no frame is late */
-  function paint(ctx, scene, { w, h, yaw = 0, pitch = 0, zoom = 1, dark = false, map = 512, slot = 0, fresh = false, pan = 0, wide = false, steps = false, taps = 4 }) {
+  /* how much smaller an object has to be drawn in this pose, so that no corner of it leaves the canvas or comes close to the words above and below: 1 at rest. X and Y are the room there is */
+  const room = (scene, V, t, X, Y) => { let k = 1; for (const [x, y, z] of scene.pts) { const d = t / -(V[2] * x + V[6] * y + V[10] * z + V[14]), a = Math.abs(V[0] * x + V[4] * y + V[8] * z + V[12]) * d, b = Math.abs(V[1] * x + V[5] * y + V[9] * z + V[13]) * d; k = Math.min(k, X / a, Y / b); } return k; };
+  /* keep: the whole object stays in sight in every pose. wide: the pieces come from outside. steps: one set of floor lights per call, so that no frame is late */
+  function paint(ctx, scene, { w, h, yaw = 0, pitch = 0, zoom = 1, dark = false, map = 512, slot = 0, fresh = false, pan = 0, wide = false, steps = false, taps = 4, keep = false }) {
     if (!start()) return false; const theme = dark ? 'dark' : 'light', look = LOOK[theme], pal = PAL[theme];
     if (cv.width < w || cv.height < h) { cv.width = Math.max(cv.width, w); cv.height = Math.max(cv.height, h); }
     const stale = fresh || !scene.b || scene.theme !== theme; if (stale) { scene.upload(pal); scene.theme = theme; scene.laid = 0; }
@@ -204,8 +206,7 @@
     }
     use(lit); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, M.t); gl.uniformMatrix4fv(U['uL[0]'], false, scene.L); gl.uniform1f(U.uLayer, -1); gl.uniform1f(U.uTexel, 2 * R / map); gl.uniform1f(U.uMap, map); gl.uniform1i(U.uTaps, taps);
     const cam = scene.cam, asp = w / h, F = scene.frame(1.065), fit = 1 / Math.max(F.X / (asp * (1 - Math.abs(pan) * .96)), F.Y) / cam.pad, Y = cam.yaw + yaw, P = Math.max(.02, Math.min(1.5707, cam.pitch + pitch)), d = F.d / zoom, e = add(F.t, [Math.sin(Y) * Math.cos(P) * d, Math.sin(P) * d, Math.cos(Y) * Math.cos(P) * d]);
-    const n = Math.max(.02, d - scene.rad * 3 - 1), f = d + 60, t = fit / Math.tan(cam.fov / 2), pr = new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, pan, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
-    const V = view(e, F.t);
+    const n = Math.max(.02, d - scene.rad * 3 - 1), f = d + 60, V = view(e, F.t), t0 = fit / Math.tan(cam.fov / 2), t = keep ? t0 * room(scene, V, t0, asp * (1 - Math.abs(pan)) - .02, .92) : t0, pr = new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, pan, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
     const VP = scene.VP = mat(pr, V); gl.viewport(0, 0, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
     gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3fv(U.uEye, e); gl.uniform3fv(U.uKey, look.key); gl.uniform3fv(U.uSky, look.sky); gl.uniform3fv(U.uLow, look.low); gl.uniform1f(U.uFade, 1);
     gl.disable(gl.BLEND); scene.draw(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -275,7 +276,7 @@
     }
     get scene() { return this.s || (this.s = this.make()); }
     size() { const d = Math.min(devicePixelRatio, this.o.dpr), w = Math.round(this.el.clientWidth * d), h = Math.round(this.el.clientHeight * d); if (w && h && (this.el.width !== w || this.el.height !== h)) { this.el.width = w; this.el.height = h; return true; } return false; }
-    still(fresh, steps = false) { this.size(); if (!this.el.width) return; paint(this.ctx, this.scene, { w: this.el.width, h: this.el.height, yaw: this.y, pitch: this.p, zoom: this.o.zoom, dark: isDark(), map: this.o.map, slot: this.o.slot, wide: !!this.o.wide, steps, taps: this.taps, pan: this.o.pan(), fresh }); }
+    still(fresh, steps = false) { this.size(); if (!this.el.width) return; paint(this.ctx, this.scene, { w: this.el.width, h: this.el.height, keep: true, yaw: this.y, pitch: this.p, zoom: this.o.zoom, dark: isDark(), map: this.o.map, slot: this.o.slot, wide: !!this.o.wide, steps, taps: this.taps, pan: this.o.pan(), fresh }); }
     wake() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(t => this.step(t)); } }
     step(now) {
       this.raf = 0; const raw = (now - this.last) / 1000, dt = Math.min(.04, raw); this.last = now; let busy = false;
