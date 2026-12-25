@@ -161,7 +161,7 @@
         const L = by[k], s = B[k] || (B[k] = { buf: gl.createBuffer(), kind: k[0] === 'm' ? 2 : KIND[k], t: k[0] === 'm' ? tmpl(L[0].m.V, L[0].m.I) : T[k] }); if (!s.vao) s.vao = vao(s.t, s.buf);
         const solid = [], glass = []; for (const p of L) if (!p.hide) ((p.a ?? 1) < .99 ? glass : solid).push(p); const all = [...solid, ...glass], D = s.data && s.data.length >= all.length * STR ? s.data : s.data = new Float32Array(all.length * STR);
         all.forEach((p, i) => {
-          const c = typeof p.c === 'string' ? pal[p.c] : p.c, h = p.h, o = i * STR; D[o] = p.p[0]; D[o + 1] = p.p[1]; D[o + 2] = p.p[2]; D[o + 3] = p.r ?? .02; D.set(p.q, o + 4);
+          const c = pal[p.c], h = p.h, o = i * STR; D[o] = p.p[0]; D[o + 1] = p.p[1]; D[o + 2] = p.p[2]; D[o + 3] = p.r ?? .02; D.set(p.q, o + 4);
           if (k === 'tri') { D[o + 8] = p.t[0][0]; D[o + 9] = p.t[0][1]; D[o + 10] = p.t[1][0]; D[o + 11] = p.t[1][1]; D[o + 16] = p.t[2][0]; D[o + 17] = p.t[2][1]; D[o + 18] = h; }
           else { const H = k[0] === 'm' ? (h || [1, 1, 1]) : k === 'disc' ? [h[0], h[1], 0] : h; D[o + 8] = H[0]; D[o + 9] = H[1]; D[o + 10] = H[2]; D[o + 11] = 0; }
           D[o + 12] = c[0]; D[o + 13] = c[1]; D[o + 14] = c[2]; D[o + 15] = p.a ?? 1; D[o + 19] = p.g ?? .45;
@@ -259,7 +259,7 @@
   function plate(O, h, b = .012) {
     const m = O.length, c = [O.reduce((s, p) => s + p[0], 0) / m, O.reduce((s, p) => s + p[1], 0) / m]; let area = 0; O.forEach((p, i) => { const q = O[(i + 1) % m]; area += p[0] * q[1] - q[0] * p[1]; }); if (area < 0) O = [...O].reverse();
     const N2 = O.map((p, i) => { const q = O[(i + 1) % m], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / d, -(q[0] - p[0]) / d]; }), V = [], I = [], prof = []; for (let k = 0; k <= 3; k++) { const t = k / 3 * Math.PI / 2; prof.push([Math.sin(t), h - b + b * Math.cos(t), Math.cos(t)]); } for (let k = 0; k <= 3; k++) { const t = k / 3 * Math.PI / 2; prof.push([Math.cos(t), -h + b - b * Math.sin(t), -Math.sin(t)]); }
-    const vt = O.map((p, i) => { const a = N2[(i + m - 1) % m], n = N2[i], s = [a[0] + n[0], a[1] + n[1]], l = Math.hypot(...s) || 1, smooth = (a[0] * n[0] + a[1] * n[1]) > .8; return { p, s: [s[0] / l, s[1] / l], k: Math.min(3, 2 / l), smooth }; });
+    const vt = O.map((p, i) => { const a = N2[(i + m - 1) % m], n = N2[i], s = [a[0] + n[0], a[1] + n[1]], l = Math.hypot(...s) || 1 /* untested: an outline that turns back on itself */, smooth = (a[0] * n[0] + a[1] * n[1]) > .8; return { p, s: [s[0] / l, s[1] / l], k: Math.min(3, 2 / l), smooth }; });
     for (let i = 0; i < m; i++) { const A = vt[i], B = vt[(i + 1) % m], n = N2[i]; grid(V, I, 1, prof.length - 1, (e, j) => { const q = e ? B : A, [r, y, ny] = prof[j], d = q.smooth ? q.s : n, o = (1 - r) * b * q.k; return [d[0] * r, ny, d[1] * r, q.p[0] - q.s[0] * o, y, q.p[1] - q.s[1] * o]; }, false); }
     for (const s of [1, -1]) { const o = V.length / 6; V.push(0, s, 0, c[0], s * h, c[1]); for (const q of vt) V.push(0, s, 0, q.p[0] - q.s[0] * b * q.k, s * h, q.p[1] - q.s[1] * b * q.k); for (let i = 0; i < m; i++) s > 0 ? I.push(o, o + 1 + (i + 1) % m, o + 1 + i) : I.push(o, o + 1 + i, o + 1 + (i + 1) % m); }
     return mesh(V, I);
@@ -271,7 +271,7 @@
   const views = new Set();
   class View {
     constructor(el, make, opt = {}) {
-      this.el = el; this.ctx = el.getContext('2d'); this.make = make; this.o = { map: 512, dpr: 2, zoom: 1, sway: .3, lift: .12, pan: () => 0, ...opt }; this.y = this.p = this.vy = this.vp = this.ty = this.tp = 0; this.taps = 4; this.raf = 0; views.add(this);
+      this.el = el; this.ctx = el.getContext('2d'); this.make = make; this.o = { map: 512, dpr: 2, zoom: 1, sway: .3, lift: .12, ...opt }; this.y = this.p = this.vy = this.vp = this.ty = this.tp = 0; this.taps = 4; this.raf = 0; views.add(this);
     }
     get scene() { return this.s || (this.s = this.make()); }
     size() { const d = Math.min(devicePixelRatio, this.o.dpr), w = Math.round(this.el.clientWidth * d), h = Math.round(this.el.clientHeight * d); if (w && h && (this.el.width !== w || this.el.height !== h)) { this.el.width = w; this.el.height = h; return true; } return false; }

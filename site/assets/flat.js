@@ -9,7 +9,7 @@
   read(); addEventListener('load', () => { const was = JSON.stringify(P); read(); if (was !== JSON.stringify(P)) all.forEach(f => f.wake()); }); onTheme(() => { read(); all.forEach(f => f.wake()); });
 
   /* a colour between two of them; a value on its way to another, at the same pace on any screen; and one that swings a little when it arrives */
-  const blend = (a, b, k) => k <= 0 ? P[a] : k >= 1 ? P[b] : `rgb(${RGB[a].map((v, i) => Math.round(v + (RGB[b][i] - v) * k)).join()})`;
+  const blend = (a, b, k) => k >= 1 ? P[b] : `rgb(${RGB[a].map((v, i) => Math.round(v + (RGB[b][i] - v) * Math.max(0, k))).join()})`;
   const rgb = (a, b, k = 0) => k <= 0 ? RGB[a] : k >= 1 ? RGB[b] : RGB[a].map((v, i) => v + (RGB[b][i] - v) * k);
   const follow = (x, to, dt, rate = 12, eps = .002) => calm.matches || Math.abs(to - x) < eps ? to : x + (to - x) * (1 - Math.exp(-dt * rate));
   const spring = (o, to, dt, k = 520, c = 30) => { if (calm.matches) { o.x = to; o.v = 0; return false; } for (let i = 0; i < 2; i++) { o.v += ((to - o.x) * k - o.v * c) * dt / 2; o.x += o.v * dt / 2; } if (Math.abs(to - o.x) + Math.abs(o.v) * .05 > .004) return true; o.x = to; o.v = 0; return false; };
