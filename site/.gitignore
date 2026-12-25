@@ -6,3 +6,5 @@
 /assets/o/*.webp
 # photographs of the screens: each computer draws letters in its own way
 /tests/looks/
+# what each test looked at when it last passed on this computer
+/tests/.memory/

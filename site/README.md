@@ -21,13 +21,14 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 ## Tests
 
-`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. [The workflow](../.github/workflows/site.yml) runs `test.py ci` on every pull request: the part that does not depend on the speed of the computer. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
+`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. A second run asks again only the tests that look at something that has changed since they passed; `test.py again` asks all of them. [The workflow](../.github/workflows/site.yml) runs `test.py ci`, the part that does not depend on the speed of the computer, on every pull request that touches the site. One that touches only what the site reads, a README or `RESULTS.md`, runs `test.py quick`. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
 
 - `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
 - `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
 - `play.mjs`, `browser.mjs`, `list.mjs`, `visitor.mjs`, `objects.mjs`: a visitor presses, drags, searches and goes back, in both themes and many widths.
 - `drawn.mjs` writes down every order that the experiences give to their canvases, with a false clock, and compares it with `drawn.txt`: a radius that changes by one is seen. After a change on purpose, look at the pages and run `drawn.mjs accept`.
 - `design.mjs` measures the contract. Each ✓ rule of DESIGN.md has a name, and a test with the comment `rule: name`; `check.py` fails when one is missing.
+- `memory.py` knows what each test looked at when it last passed: its server writes down every file it is asked for. Nobody has to keep a list.
 - `scale.py` builds the site with hundreds of problems.
 - `looks.mjs` photographs every screen, and `looks.py` compares them with the accepted ones. After a change on purpose, look at the pages and run `test.py accept`. The photographs stay on your computer.
 - `cover.py` lists the code that no test has run. Code that cannot be tested says why, in a comment `untested: why`.
@@ -35,7 +36,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 ## A new problem
 
-1. Add its folder to `problems/` and its line to `RESULTS.md`, as always.
+1. Add its folder to `problems/` and its line to `RESULTS.md`, as always. The site can wait: until step 2 it is built without the new problem, and says so.
 2. Run `python3 site/add.py`. The page, the card, the filters, the links and the counts are made from the README. The field, the year and the names are guessed, and the title and the result stand in for the question and the answer.
 3. Its line in `problems.txt` and `answers.txt` is marked as a draft: put the question and the answer in plain words, check the rest, and delete the mark.
 4. Optional: give it an object of its own in `assets/objects.js`, and run `add.py` again. Until then it has the common one, a thread with loose ends.
