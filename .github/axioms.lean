@@ -113,6 +113,7 @@ import problems.maximal_kernel_instability.lean.main
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
+import problems.fu_li_reverse_rogozin.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -826,3 +827,9 @@ import problems.eberhard_nonschurian_cameron.lean.main
 #print axioms Cameron.VertexCounts.johnson_intermediate_count
 #print axioms Cameron.Johnson.one_johnson_implies_every_johnson
 #print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
+
+#print axioms ReverseRogozin.reverse_rogozin_iid_general
+#print axioms ReverseRogozin.reverse_rogozin_iid_measure
+#print axioms ReverseRogozin.reverse_rogozin_iid_exponential_sharp
+#print axioms ReverseRogozin.reverse_rogozin_common_mode
+#print axioms ReverseRogozin.reverse_rogozin_asymmetric_reduction

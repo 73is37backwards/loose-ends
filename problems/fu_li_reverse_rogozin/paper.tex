@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Exp}{Exp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norminf}[1]{\left\lVert #1\right\rVert_{\infty}}
+\title{A sharp reverse Rogozin inequality for arbitrary numbers of i.i.d. log-concave summands on the line}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $n\geq1$ and every log-concave probability density $f$ on $\R$,
+\[
+ \norminf{f^{*n}}\geq \frac{(n-1)^{n-1}e^{-(n-1)}}{(n-1)!}\norminf{f},
+\]
+with the factor interpreted as $1$ for $n=1$. One-sided exponential densities attain this bound. This extends the two-summand result of Fu and Li to arbitrary numbers of independent identically distributed summands, settling that part of their open question. More generally, we prove their comparison with matched exponential laws for independent, possibly differently scaled log-concave densities whose modes have a common quantile. Without this common-quantile condition, we reduce the general problem to a concrete family of asymmetric Laplace convolutions, but do not claim the full comparison. The proof uses a monotone contraction onto each input from a matched asymmetric Laplace law and a complementary-barycentre estimate. The main inequalities are formally verified in Lean.
+\end{abstract}
+
+\section{Statement}
+A probability density $f$ is log-concave if it is nonnegative, integrates to one, and satisfies
+\[
+ f((1-t)x+ty)\geq f(x)^{1-t}f(y)^t\quad (x,y\in\R,\ 0<t<1).
+\]
+The powers at zero have their usual values for strictly positive exponents. The pointwise supremum of a log-concave density equals its essential supremum: if $f(x)>C$, choose a distinct point $y$ with $f(y)>0$; for small positive $t$, log-concavity bounds $f((1-t)x+ty)$ below by $f(x)^{1-t}f(y)^t>C$. Thus the superlevel set has positive length. We write $f^{*n}$ for the $n$-fold convolution, the density of the sum of $n$ independent variables with law $f(x)\,dx$. The norm $\norminf{f}$ is the essential supremum with respect to Lebesgue measure. The order-$\infty$ R\'enyi entropy is $h_\infty(X)=-\log\norminf{f_X}$.
+
+Rogozin \cite{Rogozin} proved a minimum-entropy comparison for sums of independent variables with prescribed maximum densities, in one direction, with uniform distributions. Fu--Li \cite[Theorem 1.2]{FuLi} established the opposite comparison with exponential distributions for \emph{two} independent real log-concave variables. In their Remark 1.3 they explicitly left the comparison for three or more independent summands unresolved. We obtain the exact answer for all i.i.d. summands and the following broader class.
+
+\begin{theorem}[Common mode quantile]\label{thm:weighted}
+Let $n\geq2$, and let $X_1,\ldots,X_n$ be independent real variables with log-concave probability densities $f_i$ of maxima $M_i>0$ at modes $m_i$. Suppose the probabilities to the left of the chosen modes are the same:
+\[
+ \mathbb P(X_i\leq m_i)=p\quad(1\leq i\leq n).
+\]
+For independent standard exponential variables $E_i$ (density $e^{-t}\mathbf 1_{t\geq0}$), put $Z_i=E_i/M_i$. Then
+\[
+ \norminf{f_{X_1+\cdots+X_n}}\geq\norminf{f_{Z_1+\cdots+Z_n}}.
+\]
+In particular this comparison applies to arbitrary positive-weight sums of independent copies of one log-concave variable with a mode. The scales of the exponentials on the right may all differ.
+\end{theorem}
+
+\begin{theorem}[The i.i.d. case]\label{thm:iid}
+Let $f$ be any log-concave probability density on $\R$, not necessarily presented with an attained pointwise maximum. For every integer $n\geq1$,
+\[
+ \norminf{f^{*n}}\geq b_n\norminf{f},\qquad
+ b_n=\frac{(n-1)^{n-1}e^{-(n-1)}}{(n-1)!},\quad b_1=1.
+\]
+The constant is optimal, and is attained by every translated or positively scaled one-sided exponential. Equivalently,
+\[
+ h_\infty(X_1+\cdots+X_n)-h_\infty(X_1)
+ \leq (n-1)-(n-1)\log(n-1)+\log((n-1)!),
+\]
+where the right-hand side is $0$ for $n=1$.
+\end{theorem}
+
+For example, the factors for $n=2,3,4$ are $e^{-1}$, $2e^{-2}$ and $\tfrac92e^{-3}$. They are not obtained by iterating the two-input bound, which would generally lose sharpness.
+
+\section{A comparison map for a single summand}
+For the next argument, assume $f$ attains its maximum $M=f(m)>0$ at a chosen point $m$. Put
+\[
+ F(x)=\int_{-\infty}^x f(u)\,du,\qquad S(x)=1-F(x),
+ \qquad p=F(m),\quad q=1-p.
+\]
+The reference law is that of $L=aE-bE'$, where $E,E'$ are independent standard exponentials and $a=q/M$, $b=p/M$. Its maximum density is $M$ and its mode is zero. When $a,b>0$ its density is
+\[
+ \ell(x)=\begin{cases}M e^{x/b},&x<0,\\ M e^{-x/a},&x\geq0.\end{cases}
+\]
+Indeed, convolution of the two exponential densities gives this formula, using $a+b=1/M$. If $p=0$ or $q=0$, the corresponding zero-scale term is simply zero and the law is a one-sided exponential, supported respectively to the right or left. In all cases its distribution function is
+\[
+ G(x)=\begin{cases}p e^{Mx/p},&x\leq0,\\
+ 1-q e^{-Mx/q},&x\geq0,
+ \end{cases}
+\]
+interpreting an inactive left branch ($p=0$) as $0$ and an inactive right branch ($q=0$) as $1$.
+
+\begin{lemma}[An ordered contraction]\label{lem:transport}
+There is a nondecreasing $1$-Lipschitz map $T:\R\to\R$ satisfying $T(0)=m$ and sending the law of $L$ to the law with density $f$.
+\end{lemma}
+\begin{proof}
+We use the elementary product consequence of log-concavity: whenever $l\leq u,v\leq r$ and $l+r=u+v$,
+\begin{equation}\label{eq:product}
+ f(l)f(r)\leq f(u)f(v).
+\end{equation}
+If an outside factor is zero this is immediate; otherwise the two inner points are complementary convex combinations of $l,r$, so multiplication of the two log-concavity inequalities proves it. For $x\leq m$ and $z\leq0$, apply \eqref{eq:product} at the outside points $x+z,m$ and the inner points $x,m+z$. Integrate in $z$ to get
+\[
+ M F(x)\leq p f(x)\quad(x\leq m).
+\]
+Similarly, with outer points $m,x+z$ for $x\geq m,z>0$, one obtains
+\[
+ M S(x)\leq q f(x)\quad(x\geq m).
+\]
+These are the relevant reverse-hazard and hazard bounds. We need no differentiability at support endpoints. If $x\leq u\leq v\leq y\leq m$ and $p>0$, then
+\[
+ F(v)=F(u)+\int_u^v f(t)\,dt
+ \geq F(u)\left(1+\frac{M}{p}(v-u)\right).
+\]
+Divide $[x,y]$ into $N$ equal subintervals, multiply these successive inequalities, and let $N\to\infty$ to conclude
+\begin{equation}\label{eq:hazard_left}
+ F(y)\geq F(x)e^{M(y-x)/p}\quad (x\leq y\leq m,\ p>0).
+\end{equation}
+The same argument from right to left gives
+\begin{equation}\label{eq:hazard_right}
+ S(x)\geq S(y)e^{M(y-x)/q}\quad(m\leq x\leq y,\ q>0).
+\end{equation}
+
+On the active part of the reference support, define $T(x)=F^{-1}(G(x))$ using the unique inverse for values in $(0,1)$, and set $T(0)=m$. The inverse is well defined there: $F$ is continuous, tends to $0$ and $1$ at the two ends of the line, and is strictly increasing whenever its values lie in $(0,1)$. The last assertion also follows directly from \eqref{eq:hazard_left} and \eqref{eq:hazard_right}, splitting at $m$ if necessary. If an inactive half-line exists, define $T$ constantly as $m$ there. Thus $F(T(x))=G(x)$, including at the inactive endpoint.
+
+The map is nondecreasing. If $x\leq y\leq0$ and $p>0$, substitute $T(x),T(y)$ in \eqref{eq:hazard_left}. Since $G(x)>0$ and $G(y)/G(x)=e^{M(y-x)/p}$,
+\[
+ e^{M(T(y)-T(x))/p}\leq e^{M(y-x)/p}.
+\]
+The desired Lipschitz bound follows. For $0\leq x\leq y$ and $q>0$, use \eqref{eq:hazard_right} and the ratio of the two survival probabilities instead. Constant branches and intervals crossing zero satisfy the same bound, using $T(0)=m$.
+
+Finally $T$ pushes the reference law forward as claimed. For $0<F(t)<1$, the monotonicity and strictness on the active support give $\{x:T(x)\leq t\}=\{x:G(x)\leq F(t)\}$, which has reference probability $F(t)$. At the endpoint values $F(t)=0,1$, the same follows because the reference law gives zero mass to regions where $G=0$ or $G=1$. Equal distribution functions identify the laws.
+\end{proof}
+
+\section{Replacing independent summands}
+We recall why log-concavity is preserved by convolution in the setting needed here. A log-concave nonnegative function $g$ satisfies \eqref{eq:product}. Consequently the kernel $g(x-y)$ has nonnegative $2\times2$ determinants for ordered rows and columns. For two such functions the determinant of their composed kernel is
+\[
+ \frac12\int_{\R^2}
+ \det\!\left[\begin{matrix} f(x_1-s)&f(x_1-t)\\ f(x_2-s)&f(x_2-t)\end{matrix}\right]
+ \det\!\left[\begin{matrix} g(s-y_1)&g(s-y_2)\\ g(t-y_1)&g(t-y_2)\end{matrix}\right]\,ds\,dt.
+\]
+This identity follows by expanding the two determinants and interchanging $s,t$; the integrals are finite for bounded integrable densities. For $s\leq t$ each determinant is nonnegative, and for $s\geq t$ both change sign, so the integral is nonnegative. The composed kernel is $(f*g)(x-y)$. Its determinant inequality implies the midpoint log-concavity inequality for $f*g$. The convolution is continuous (boundedness of one density and continuity of translations in $L^1$ for the other suffice), so repeated midpoint interpolation and continuity give full log-concavity. This is the one-dimensional instance of classical log-concavity preservation by convolution \cite{Prekopa}.
+
+A log-concave density with a mode is unimodal: it is nondecreasing to the left of its mode and nonincreasing to the right, by log-concavity with the mode as one endpoint. A continuous positive-integral log-concave density has a mode: an unbounded interval of values above any fixed positive level would contradict integrability, so a nonempty positive superlevel set is compact and contains the maximum.
+
+\begin{lemma}[Convolution and mode alignment]\label{lem:align}
+Let $h$ be a bounded unimodal probability density with mode $c$, let $Z$ be independent of a variable $Y$ with density $h$, and let $T$ be any nondecreasing $1$-Lipschitz map. Then
+\[
+ \sup_x\mathbb E h(x-Z)\leq \sup_x\mathbb E h(x-T(Z)).
+\]
+\end{lemma}
+\begin{proof}
+For each $x$ put $v=x-c$ and $x'=c+T(v)$. If $z\leq v$, then $0\leq T(v)-T(z)\leq v-z$, so $x'-T(z)$ is between $c$ and $x-z$, both on the right of $c$. If $z\geq v$, both arguments are instead on the left of $c$ and $x'-T(z)$ is again closer to the mode. In either case unimodality gives
+\[
+ h(x-z)\leq h(x'-T(z)).
+\]
+Integrate over the law of $Z$ and then take the supremum.
+\end{proof}
+
+If the original independent variables $X_i$ have modes $m_i$, define $p_i=F_i(m_i)$ and the corresponding reference laws $L_i=((1-p_i)E_i-p_i E'_i)/M_i$, all independent. Lemma \ref{lem:transport} constructs $X_i$ from $L_i$ by an ordered contraction. Replace the reference variables by the inputs one at a time. At each step the sum of the other $n-1$ variables has a log-concave density and hence is unimodal. Lemma \ref{lem:align} applies to that density. For $n\geq2$ all resulting sum densities are continuous, so their suprema equal their essential suprema. This proves:
+\begin{theorem}[General asymmetric-Laplace reduction]\label{thm:reduction}
+For arbitrary independent mode-attaining real log-concave densities and $n\geq2$,
+\[
+ \norminf{f_{\sum_i X_i}}\geq \norminf{f_{\sum_i L_i}}.
+\]
+The $L_i$ need not have the same asymmetry parameter.
+\end{theorem}
+
+\section{Complementary barycentres and the sharp bound}
+\begin{lemma}[Signed copies]\label{lem:signed}
+Let $W,W'$ be independent copies with a log-concave density $g$ attaining its maximum $A$ at $c$. If $a,b\geq0$ and $a+b>0$, then
+\[
+ \norminf{f_{aW-bW'}}\geq \frac{A}{a+b}.
+\]
+\end{lemma}
+\begin{proof}
+We may assume $a\geq b$ by reflection and exchange of the copies. If $b=0$ the statement is the scaling law for densities. Otherwise $a>0$, and put $r=b/a$. The density at $x=(a-b)c$ is
+\[
+ \frac1a\int_\R g((1-r)c+rw)g(w)\,dw.
+\]
+Set $y=(1+r)w-rc$. The two arguments $w$ and $(1-r)c+rw$ are complementary convex combinations of $c,y$, with respective coefficients of $y$ equal to $1/(1+r)$ and $r/(1+r)$. Their sum is $c+y$. By \eqref{eq:product}, the integrand is at least $g(c)g(y)$. The affine change of variable contributes the factor $1/(1+r)$, giving the lower bound
+\[
+ \frac{A}{a(1+r)}\int_\R g(y)\,dy=\frac{A}{a+b}.
+\]
+The density is continuous when both coefficients are positive, so evaluating it at one point gives a lower bound for its essential supremum.
+\end{proof}
+This signed-copy inequality is known in a substantially more general R\'enyi-entropy form \cite[Theorem 3 and Proposition 14]{Han}; the short proof here is included to make the argument self-contained.
+
+\begin{proof}[Proof of Theorem \ref{thm:weighted}]
+With the common value $p_i=p$, the independent reference sum is distributed as
+\[
+ \sum_iL_i=(1-p)W-pW',\qquad W=\sum_i E_i/M_i,
+\]
+where $W'$ is an independent copy of $W$. Its one-sided exponential convolutions are log-concave and have a mode. Lemma \ref{lem:signed}, with coefficients summing to one, bounds the peak of this reference sum below by the peak of $W$. Theorem \ref{thm:reduction} then proves the assertion. Positive scaling of an input changes its peak by the reciprocal scale and leaves its mode quantile unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:iid}]
+First suppose $f$ attains its maximum $M$. Theorem \ref{thm:weighted} bounds the peak of the $n$-fold convolution by that of a sum of $n$ independent exponentials of rate $M$. For rate one the latter density is
+\[
+ g_n(t)=\frac{t^{n-1}}{(n-1)!}e^{-t}\mathbf 1_{t\geq0};
+\]
+this follows by induction from $g_1(t)=e^{-t}\mathbf 1_{t\geq0}$, since convolution with $g_1$ integrates the preceding power over $[0,t]$. Differentiation for $n\geq2$ locates its maximum at $t=n-1$; for $n=1$ the maximum is at zero. Scaling gives peak $M b_n$. These exponentials attain the asserted constant.
+
+To remove any pointwise mode assumption, note that the positive support of $f$ is an interval with nonempty interior. The logarithm of $f$ is finite and concave on that interior, hence $f$ is continuous there. Its boundary has Lebesgue measure zero. Choose any interior point $x$ and compact intervals $I$ in the interior, containing $x$, of probability mass $\alpha=\int_I f$ tending to one. The normalized density $f_I=f\mathbf 1_I/\alpha$ is log-concave and does attain its maximum, at least $f(x)/\alpha$. Positivity of convolution yields $f^{*n}\geq\alpha^n f_I^{*n}$ almost everywhere. Therefore
+\[
+ \norminf{f^{*n}}\geq \alpha^n\norminf{f_I^{*n}}\geq
+ \alpha^{n-1}b_n f(x).
+\]
+Let $\alpha\to1$ and take the essential supremum over the interior. This proves the theorem for every representative and all $n$, with $n=1$ immediate. To see the peak is finite, fix two distinct interior points with positive density. For any $x$ choose one of those points, $y$, whose distance from $x$ is at least half the distance between the fixed points. If $f(x)$ exceeds both fixed values, on the first half of the segment from $x$ to $y$ log-concavity bounds $f$ below by $\sqrt{f(x)f(y)}$. The integral of $f$ is one, forcing a uniform finite bound on $f(x)$.
+\end{proof}
+
+\section{Scope, antecedents, and formal verification}
+The ordered contraction in Lemma \ref{lem:transport} is a dispersive-order comparison. Preservation of that order under convolution with strongly unimodal densities is classical \cite{LewisThompson}; transport-based majorization methods also appear in \cite{MelbourneRoberto}. Our mode-alignment argument proves directly the peak comparison needed here. Fu--Li \cite[Lemma 3.8]{FuLi} use an exponential change of measure for two monotone densities. Their later paper \cite{FuLi2026} studies weighted sums of two vectors in arbitrary dimension and weighted differences with a mismatch term; its Section 3 cites the earlier scalar two-summand result and establishes new dimension-linear estimates. It neither states the sharp common-mode-quantile theorem for arbitrary scalar summands nor resolves the general arbitrary-number scalar comparison in Remark 1.3 of \cite{FuLi}. The present result does not address the multivariate conjecture, the Shannon-entropy endpoint, or the remaining comparison of asymmetric Laplace sums with different parameters $p_i$ in Theorem \ref{thm:reduction}.
+
+The Lean formalization uses actual Lebesgue probability measures, their finite convolutions, and domination by a constant times Lebesgue measure. For a law $\mu=f\,dx$ this means $\mu\leq C\,dx$, equivalently $f\leq C$ almost everywhere. The formal theorems identify the smallest possible bound in this intrinsic form. The proof includes convolution closure, the hazard bounds, the quantile contraction and exact pushforward, the signed-copy estimate, the finite replacement induction, and the density computations. The general i.i.d. theorem includes inputs without an attained mode, via the compact truncation above. It uses no external analytic hypotheses and only the standard Lean axioms. The verification record gives the exact declaration names and pinned-build results.
+
+\section*{AI disclosure}
+This result, proof, manuscript, and formalization were developed with AI assistance; no human authorship or completed human mathematical review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{FuLi} Z. Fu and J. Li, \emph{A reverse entropy power inequality for i.i.d. log-concave random variables}, \href{https://arxiv.org/abs/2510.09206v4}{arXiv:2510.09206v4}, 9 Nov. 2026.
+\bibitem{FuLi2026} Z. Fu and J. Li, \emph{R\'enyi entropy increments of weighted log-concave sums and differences}, \href{https://arxiv.org/abs/2612.29233v1}{arXiv:2612.29233v1}, 17 Dec. 2026.
+\bibitem{Rogozin} B. A. Rogozin, \emph{Estimation of the maximum of a convolution of bounded densities}, Theory Probab. Appl. 32 (1987), 48--56 (English translation), \href{https://doi.org/10.1137/1132004}{doi:10.1137/1132004}.
+\bibitem{Han} B.-X. Han, G. Zhan, C. Zhou and Z.-N. Zhu, \emph{Sharp Rogers--Shephard inequalities for R\'enyi entropy}, \href{https://arxiv.org/abs/2610.15716v1}{arXiv:2610.15716v1}, 11 Oct. 2026.
+\bibitem{LewisThompson} T. Lewis and J. W. Thompson, \emph{Dispersive distributions, and the connection between dispersivity and strong unimodality}, J. Appl. Probab. 18 (1981), 76--90, \href{https://doi.org/10.2307/3213168}{doi:10.2307/3213168}.
+\bibitem{MelbourneRoberto} J. Melbourne and C. Roberto, \emph{Transport-majorization to analytic and geometric inequalities}, J. Funct. Anal. 284 (2023), 109717, \href{https://doi.org/10.1016/j.jfa.2022.109717}{doi:10.1016/j.jfa.2022.109717}.
+\bibitem{Prekopa} A. Pr\'ekopa, \emph{On logarithmic concave measures and functions}, Acta Sci. Math. (Szeged) 34 (1973), 335--343.
+\end{thebibliography}
+\end{document}
