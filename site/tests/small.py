@@ -55,7 +55,7 @@ End, with 2*3*4 and [a [nested] name](lean/main.lean#L3), [the paper](paper.pdf)
  "delta": page("Delta", "Erdős 1900", "Partial", "A. Person (draft under author review)", "For $n=2$ only.", "Mixed."),
  "epsilon": page("Epsilon", "a talk, 2020", "proved", NONE, "Yes.", "Paper."),
  "zeta": page("Zeta", "Erdős and Turán, 1961", "proved", NONE, "Yes, triangles.", "Lean."),
- "eta_0007": page("Eta", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "Paper."),
+ "eta_0007": page("Eta of k-term sums $a-b$", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "Paper."),
  "theta": page("Theta", "Zelinsky, 1976", "proved", NONE, "Yes.", "Lean."),
  "iota": page("Iota", "Moser, 1948", "refuted", NONE, "No triangles.", "Lean."),
 }
@@ -151,7 +151,7 @@ def formulas():
     return "\n".join(out)
 
 NEW = page("Kappa and the constant $c_1$ of a graph with many edges in every one of its very long and winding cycles of odd length, once more", "Someone, arXiv https://arxiv.org/abs/1904.01234 (posted late)", "proved", NONE, "A sum of primes and of divisors of a number.", "Lean."); LAMBDA = page("Lambda", "old [notes](https://example.org/1812/x)", "partial", NONE, "The measure of a function of two variables.", "Paper.")
-MU = page("M" + "any words " * 10 + "four five six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
+MU = page("M" + "any words " * 10 + "sixteen five six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
 MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("RESULTS.md", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - |\n| [Mu](problems/beta_two) | So | Lean | - |\n| [Epsilon]")]
 OWN = [("site/assets/objects.js", "", "".join(f"  def('{s}', 'Own.', () => 1);\n" for s in README if s not in ("alpha", "beta"))), *((f"site/assets/o/{s}-{t}.avif", "", s + t) for s in README if s not in ("alpha", "beta") for t in ("light", "dark", "light-big", "dark-big"))]
 T, W = "site/problems.txt", "site/answers.txt"; E = "site/experiences.json"

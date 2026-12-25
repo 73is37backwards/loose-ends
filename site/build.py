@@ -127,7 +127,7 @@ def problem(s):
     how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
     facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), ("Author of the result", inline(d["author"][:1].upper() + d["author"][1:], base)), ("Source", inline(d["source"], base))]
     page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + (d["short"] if "$" not in d["short"] else d["outcome"] + ".")), "../") + f"""<main id="main">
-<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(d["title"], base)}</p><div class="row">{"".join(files)}</div></div>
+<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
 <figure><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/objects.js" role="img" aria-label="{esc(G[d["obj"]]["cap"])}" style="{G[d["obj"]]["place"]}">{hero(d["obj"])}</div><figcaption>{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</figcaption></figure></div>
 <div class="wrap body"><div class="text">{answer}
 <section><h2>In full</h2>{md(d["st"], base)}</section>

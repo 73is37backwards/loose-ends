@@ -19,3 +19,5 @@ or ⟦9999→10000⟧ | a problem without a year goes last in both cases
 if L[⟦1→2⟧:] else L | two names are joined by "and" in both cases
 range(1, n + ⟦1→2⟧) if n % d == 0 | n + 1 does not divide n
 after = ⟦False→True⟧      # just | nothing has been written yet, and that is asked first
+math.ceil(n / ⟦38→39⟧) | the rows of beads, one more for every 38 problems: a choice of design, not a sum
+tri(v[:⟦3→4⟧], "b") | the triangle is drawn from the first three corners

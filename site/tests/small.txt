@@ -655,7 +655,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=72ebe5">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=0af364">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -830,7 +830,7 @@ tour.html 644
 <span class="by">1976, Zelinsky, Kim, Sós</span>
 </span>
 </a>
-<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="2001" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta kolmogorov probability with  | a bar">
+<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="2001" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -2091,7 +2091,7 @@ theorem x : 1 &lt; 2</code>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eta · Loose Ends</title>
+<title>Eta of k-term sums a-b · Loose Ends</title>
 <meta name="description" content="Is eta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -2145,7 +2145,14 @@ theorem x : 1 &lt; 2</code>
 <div class="txt">
 <p class="tag proved">Proved</p>
 <h1>Is eta true?</h1>
-<p class="formal">Eta</p>
+<p class="formal">Eta of k‑term sums <math>
+<mrow>
+<mi>a</mi>
+<mo>−</mo>
+<mi>b</mi>
+</mrow>
+</math>
+</p>
 <div class="row">
 <a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/eta_0007">All files</a>
 </div>
@@ -3130,7 +3137,7 @@ written by hand
  },
  "eta_0007": {
   "q": "Is eta true?",
-  "title": "Eta",
+  "title": "Eta of k-term sums a−b",
   "who": "Kolmogorov",
   "author": "AI-generated",
   "field": "Probability",
@@ -3187,7 +3194,7 @@ new: lambda
 @@ -3,2 +3,4 @@
  beta | Number theory | 1952 | Turán | Is beta true?
 +# draft, to be written in plain words:
-+beta_two | Geometry | 1920 | - | Many words any words any words any words any words any words any words any words any words any words four…
++beta_two | Geometry | 1920 | - | Many words any words any words any words any words any words any words any words any words any words sixteen…
  # draft, to be written in plain words:
 @@ -8,2 +10,6 @@
  epsilon | Number theory | 2020 | A, B, C | Is epsilon true?
