@@ -4,9 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\newcommand{\safe}{\mathcal{S}}
 \newcommand{\HH}{\mathcal{H}}
-\newcommand{\R}{\mathbb{R}}
 \newcommand{\lgf}{\log_2}
 \title{A logarithmic saving for clique transversals}
 \author{}
@@ -40,7 +38,7 @@ Our argument establishes the displayed bound directly and does not use or repair
 For clarity, we first prove an exact finite-parameter estimate. If the maximum degree of $G$ is $d$, every open neighbourhood is safe, hence $b(G)\ge d$. Every independent set is safe, and the elementary greedy independent-set construction gives $b(G)\ge n/(d+1)$.
 
 \begin{theorem}[Finite estimate]\label{thm:finite}
-Let $t,L$ be positive integers, and put
+Let $G$ be a finite simple graph on $n$ vertices with maximum degree $d$, let $t,L$ be positive integers, and put
 \[
  D=2t+1,\qquad M=1+2t(L+1),\qquad C=2\bigl[D^2(1+6M)\bigr]^{2t}.
 \]
@@ -172,7 +170,8 @@ completing the proof of Theorem~\ref{thm:main}. In the first question of problem
 
 \paragraph{Verification.} The finite local argument, its global summation and the explicit numerical comparison are formalized in Lean. The local weighted sums are finite; the proof uses the standard logical axioms of Lean and no additional mathematical axioms. See the accompanying verification record for exact statements, build and axiom checks, and the bounded priority search.
 
-\paragraph{Provenance.} This proof, manuscript and formalization were generated using AI, with independent AI mathematical checks. No human authorship or completed human mathematical review is asserted.
+\section*{AI disclosure}
+This proof, manuscript and formalization were generated using AI, with independent AI mathematical checks. No human authorship or completed human mathematical review is asserted.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{egt} P.~Erd\H{o}s, T.~Gallai, Zs.~Tuza, \emph{Covering the cliques of a graph with vertices}, Discrete Mathematics 108 (1992), 279--289, \href{https://doi.org/10.1016/0012-365X(92)90681-5}{doi:10.1016/0012-365X(92)90681-5}.
