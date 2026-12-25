@@ -21,7 +21,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 ## Tests
 
-`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. A second run asks again only the tests that look at something that has changed since they passed; `test.py again` asks all of them. [The workflow](../.github/workflows/site.yml) runs `test.py ci`, the part that does not depend on the speed of the computer, on every pull request that touches the site. One that touches only what the site reads, a README or `RESULTS.md`, runs `test.py quick`. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
+`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. A second run asks again only the tests that look at something that has changed since they passed; `test.py again` asks all of them. [The workflow](../.github/workflows/site.yml) runs `test.py ci`, the part that does not depend on the speed of the computer, on every pull request that touches the site. One that touches only what the site reads, a README or `RESULTS.md`, runs `test.py quick` and `test.py published`. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
 
 - `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
 - `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
@@ -38,6 +38,8 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 When a commit on `main` passes its checks and changes something that the site shows, [the workflow](../.github/workflows/publish.yml) runs `python3 site/publish.py folder` and sends the folder to GitHub Pages. It can also be started by hand, from the Actions tab. The folder has the pages, the parts of `assets/` that they ask for, a picture of each page for the links that people share (`share.mjs`) and `sitemap.xml`; the tests, the sources and this file stay out.
 
+- Before the first time: Settings, Pages, Source: GitHub Actions.
+- If a run on `main` fails, its change is not public until it is run again, or until Publish is started by hand.
 - The public address is `HOME` in `data.py`. With a domain of its own, only that line changes.
 - The local server also has the site at `/loose-ends/`, as GitHub does, and shows `404.html` for an address that does not exist.
 - `published.py` makes the folder and walks through it with nothing else at hand, so a file that is missing there is found before it is public.

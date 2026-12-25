@@ -6,7 +6,7 @@ changes.py gate              reads the results of the jobs from NEEDS: every job
 
 lean      something that Lean compiles, or the way it is compiled
 site      the website itself: all its tests
-pages     only what the website reads from the problems: it is built and read again, in seconds
+pages     only what the website reads from the problems: it is built and read again, and the folder for the public is made
 manifest  the files that a manifest of sums protects
 plan      this very file and the workflow that uses it: then everything is checked too
 
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages"
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
 LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
+BUTTONS = r"problems/[^/]+/([^/]*paper[^/]*\.pdf|lean/.*)"
 PAGES = r"RESULTS\.md|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 
@@ -32,8 +33,8 @@ def needed(files, quoted=frozenset()):
     some = lambda pattern: any(re.fullmatch(pattern, f) for _, f in files)
     if some(EVERYTHING): return dict(ALL)
     site = some(SITE)
-    # a file that is gone can leave a broken link in a page
-    pages = some(PAGES) or any(f in quoted or k == "D" for k, f in files)
+    # a file that is gone can leave a broken link in a page, and a new paper or proof gives it a button
+    pages = some(PAGES) or any(f in quoted or k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
     return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
 
 

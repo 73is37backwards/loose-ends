@@ -15,7 +15,7 @@ class Plan(unittest.TestCase):
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
             ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
-            ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
+            ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("A problems/b/paper.pdf",): {"pages"}, ("A problems/b/lean/main.lean",): {"lean", "pages"}, ("A problems/b/paper.tex",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
             ("problems/zarankiewicz_rl_14x4/data/x.txt",): {"manifest"}, ("problems/zarankiewicz_rl_14x4/README.md",): {"manifest", "pages"},
             ("problems/b/README.md", "RESULTS.md", "problems/b/lean/main.lean", ".github/axioms.lean"): {"lean", "pages"}, ("problems/b/README.md", "site/problems.txt"): {"site"},
             ("AGENTS.md",): set(), ("README.md",): set(), ("LICENSE",): set(), (".github/dependabot.yml",): set(), (): set(),
@@ -66,7 +66,7 @@ class Git(unittest.TestCase):
         self.git("mv", "problems/b/lean/x.lean", "problems/b/x.txt"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
 
     def test_strange_names(self):
-        self.put("problems/b/lean/Erdős 1.lean", "x"); self.put('problems/b/lean/"q"\n.lean', "x"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean"})
+        self.put("problems/b/lean/Erdős 1.lean", "x"); self.put('problems/b/lean/"q"\n.lean', "x"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
 
     def test_when_in_doubt_everything(self):
         for event, before in (("push", "0" * 40), ("push", "1" * 40), ("push", ""), ("pull_request", ""), ("workflow_dispatch", ""), ("", "")): self.assertEqual(self.plan(event, before), set(c.CHECKS), (event, before))
@@ -91,7 +91,7 @@ class Workflows(unittest.TestCase):
         for j in ("lean", "site"): self.assertIn("workflow_call:", (HERE / f"workflows/{j}.yml").read_text()); self.assertIn(f"  {j}:\n    needs: changes\n    if: needs.changes.outputs.{j} == 'true'\n    uses: ./.github/workflows/{j}.yml\n", t)
 
     def test_only_main_is_published_and_only_after_the_gate(self):
-        t = (HERE / "workflows/ci.yml").read_text().split("\n  publish:\n")[1]; self.assertIn("needs: [changes, build]\n", t); self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (", t); self.assertNotIn("always()", t)
+        t = (HERE / "workflows/ci.yml").read_text().split("\n  publish:\n")[1]; self.assertIn("needs: [changes, build]\n", t); self.assertIn("if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (", t); self.assertNotIn("always()", t)
         p = (HERE / "workflows/publish.yml").read_text(); self.assertIn("if: github.ref == 'refs/heads/main'\n", p); self.assertIn("ref: main\n", p)
         for f in (HERE / "workflows").glob("*.yml"): self.assertEqual("pages: write" in f.read_text(), f.name in ("ci.yml", "publish.yml"), f.name)
 

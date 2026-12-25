@@ -50,9 +50,19 @@ jobs:
         working-directory: problems/zarankiewicz_rl_14x4
         run: sha256sum --strict -c MANIFEST.sha256
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.plan.outputs.pages == 'true'
+        with:
+          node-version: 24
+
+      # The second test makes the folder that publish.yml sends, so nothing fails there for the first time.
       - name: The website can read the problems
         if: steps.plan.outputs.pages == 'true'
-        run: python3 site/test.py quick
+        env:
+          FLAGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+        run: |
+          python3 site/test.py quick
+          python3 site/test.py published
 
   lean:
     needs: changes
@@ -82,7 +92,8 @@ jobs:
 
   publish:
     needs: [changes, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.changes.outputs.site == 'true' || needs.changes.outputs.pages == 'true')
+    # Without !cancelled() GitHub also skips this job when a check before `build` was not needed.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.changes.outputs.site == 'true' || needs.changes.outputs.pages == 'true') }}
     permissions:
       contents: read
       pages: write
