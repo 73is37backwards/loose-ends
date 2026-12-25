@@ -75,7 +75,6 @@ relative_tau_spectrum | Number theory | 2021 | Abel, Lauer, Redi | Which divisor
 rivera_kth_roots | Combinatorics | 2026 | Rivera | When do even and odd k‑th roots of the identity cancel out?
 serradilla_merinero_gap_swaps | Algebra | 2026 | Serradilla-Merinero | When can the large gaps of a semigroup be swapped all the way to the end?
 stable_maximal_variation | Analysis | 2015 | Carneiro, Finder, Sousa | Can the maximum of symmetric stable averages ever add variation?
-steinerberger_distance_variance | Geometry | 2026 | Steinerberger | In which shape does the distance between two random points vary the least?
 steinerberger_sphere_sequence | Geometry | 2026 | Steinerberger | Is there one endless sequence of points that is well spread over the sphere at every moment?
 steinerberger_support_radius | Analysis | 2025 | Steinerberger | How narrow can a positive function be if some of its frequencies must vanish?
 sullivan_watling_divisibility | Number theory | 2013 | Sullivan, Watling | How large can the number of independent divisibility pairs get?

@@ -6,25 +6,22 @@ prefix='problems.steinerberger_sphere_sequence.lean.'
 src=repo/'problems/steinerberger_sphere_sequence/lean'
 out=Path(tempfile.mkdtemp(prefix='sphere-sequence-public-clean-'))
 tf=out/'problems/steinerberger_sphere_sequence/lean';tf.mkdir(parents=True)
-# Reuse only the separately checked variance dependency's compiled modules.
-# The new problem's entire source closure is copied and rebuilt from scratch.
-variance_build=repo/'.lake/build/lib/lean/problems/steinerberger_distance_variance'
-if not variance_build.is_dir():
-    raise SystemExit('Build the verified variance dependency first')
-(out/'problems/steinerberger_distance_variance').symlink_to(variance_build,target_is_directory=True)
-files=sorted(src.glob('*.lean'))
-dep={p.stem:[] for p in files}
+# Copy the complete source closure, including the support modules.
+files=sorted(src.rglob('*.lean'))
+module_paths={'.'.join(p.relative_to(src).with_suffix('').parts):p for p in files}
+dep={}
 sha={}
-for p in files:
+for m,p in module_paths.items():
  data=p.read_bytes()
- (tf/p.name).write_bytes(data);sha[p.name]=hashlib.sha256(data).hexdigest()
- dep[p.stem]=re.findall(r'(?m)^public import '+re.escape(prefix)+r'(\w+)\s*$',data.decode())
- assert all(d in dep for d in dep[p.stem])
+ target=tf/p.relative_to(src);target.parent.mkdir(parents=True,exist_ok=True)
+ target.write_bytes(data);sha[m]=hashlib.sha256(data).hexdigest()
+ dep[m]=re.findall(r'(?m)^public import '+re.escape(prefix)+r'([\w.]+)\s*$',data.decode())
+ assert all(d in module_paths for d in dep[m]),(m,dep[m])
 env=os.environ.copy()
 env['LEAN_PATH']=str(out)+':'+':'.join(x for x in env.get('LEAN_PATH','').split(':') if x and Path(x).resolve()!=repo/'.lake/build/lib/lean')
 (out/'manifest.json').write_text(json.dumps(sha,indent=2)+'\n')
 def build(m):
- p=tf/(m+'.lean')
+ p=tf/module_paths[m].relative_to(src)
  cp=subprocess.run(['lean','--root',str(out),'-DwarningAsError=true','-o',str(p.with_suffix('.olean')),str(p)],cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
  (out/(m+'.log')).write_text(cp.stdout)
  if cp.returncode:raise RuntimeError(m+'\n'+cp.stdout)

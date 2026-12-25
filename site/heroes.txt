@@ -92,6 +92,5 @@ eberhart_quadrisection_nonagon | --a:1;--x:-0.455;--y:-0.445;--w:0.9075 | width=
 erdos_0610 | --a:1.2283;--x:-0.5033;--y:-0.4275;--w:1.0267 | width="1232" height="1012" | 0fe6df5a77
 fu_li_reverse_rogozin | --a:1.5035;--x:-0.605;--y:-0.3767;--w:1.2017 | width="1442" height="922" | e165aa81ad
 radnaasumberel_weighted_hull_areas | --a:1.1195;--x:-0.4558;--y:-0.4517;--w:0.9725 | width="1167" height="1040" | 68f88797ec
-steinerberger_distance_variance | --a:1.6128;--x:-0.7042;--y:-0.3517;--w:1.5167 | width="1820" height="972" | 9b7ce345a8
 steinerberger_sphere_sequence | --a:1.0067;--x:-0.48;--y:-0.335;--w:1.1567 | width="1388" height="935" | 1376d57d1d
 loose_end | --a:1.172;--x:-0.4625;--y:-0.2658;--w:0.915 | width="1098" height="851" | 7b3c4d0223

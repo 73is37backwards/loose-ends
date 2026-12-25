@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
-public import problems.steinerberger_distance_variance.lean.Height3Law
+public import problems.steinerberger_sphere_sequence.lean.Support.Height3Law
 
 @[expose] public section
 

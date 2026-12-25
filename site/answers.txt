@@ -75,7 +75,6 @@ relative_tau_spectrum | For any polynomial with integer coefficients and any div
 rivera_kth_roots | On two or more points $c$, only if $c(c-1)$ divides $k$. This holds for every positive $k$.
 serradilla_merinero_gap_swaps | Exactly when a condition holds that can be checked at the start, without carrying out the swaps.
 stable_maximal_variation | No. For every symmetric stable law with exponent from 1 to 2, on the real line, the variation never increases.
-steinerberger_distance_variance | Among shapes of the same volume, a ball in dimensions one to four. From dimension five on, always a ball with a hollow centre.
 steinerberger_sphere_sequence | Yes, an explicit one. Wherever you stop, the sum of the distances between its points falls short of the ideal by the smallest possible order.
 steinerberger_support_radius | Its half-width is at least $\frac{1}{\pi\sqrt2}$ times the square root of the sum of $1/a^2$ over the missing frequencies $a$. The constant is the best possible.
 sullivan_watling_divisibility | Above $N/2$ for infinitely many $N$, although on average it is less than $0.144$ of $N$.
