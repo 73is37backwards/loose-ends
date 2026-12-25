@@ -10,7 +10,6 @@ noncomputable section
 namespace DistanceVariance.FiveRatio
 open Set
 open scoped Topology
-set_option maxHeartbeats 1500000
 def Q (q:ℝ) := 1-q^5
 def baseVar (q:ℝ) := 5 * P q / (480249 * A q^4)
 def objective (q:ℝ) := (Q q)^(-(2:ℝ)/5) * baseVar q

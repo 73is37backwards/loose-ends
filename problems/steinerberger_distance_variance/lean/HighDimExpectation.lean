@@ -8,7 +8,6 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-set_option maxHeartbeats 1500000
 noncomputable section
 namespace DistanceVariance.HighDimExpectation
 open MeasureTheory Set HighDimPair HighDimRadial HighDimLaw

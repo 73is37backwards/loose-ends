@@ -6,7 +6,6 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-set_option maxHeartbeats 1500000
 noncomputable section
 namespace DistanceVariance.HighDimPair
 open MeasureTheory
@@ -157,6 +156,7 @@ theorem F_G4_zero {t u h : ℝ} (ht : 0≤t) (hu : 0≤u) (hh : 0≤h) (hh1 : h�
   rw [he]
   nlinarith
 
+set_option maxHeartbeats 600000 in
 /-- The angular integration of a single normalized radial pair, with a uniform cubic
 error in reciprocal dimension. No restriction on the magnitudes of t and u. -/
 theorem integrated_pair (n : ℕ) {t u : ℝ} (ht : 0≤t) (hu : 0≤u) :

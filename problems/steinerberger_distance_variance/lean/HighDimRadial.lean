@@ -5,7 +5,6 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-set_option maxHeartbeats 1000000
 noncomputable section
 namespace DistanceVariance.HighDimRadial
 open Real MeasureTheory intervalIntegral Set

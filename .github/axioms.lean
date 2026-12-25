@@ -837,6 +837,7 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_profiles
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_radii
 #print axioms DistanceVariance.steinerberger_five
+#print axioms DistanceVariance.spherical_strict_concavity_all
 
 #print axioms SphereSequence.point_injective
 #print axioms SphereSequence.normalized_block_bound
