@@ -82,7 +82,7 @@ lemma standard_regular {n : ℕ} (hn : 2≤n) :
   have ht : ((n:ℝ)+1)*c < 1 := by
     change ((n:ℝ)+1)*(((n:ℝ)-1)*optA n/2)<1
     rw [optT_eq hn]
-    exact ((ShadowSimplex.optPoint_props hr hr1).2).trans (by norm_num)
+    exact ((SimplexShadow.optPoint_props hr hr1).2).trans (by norm_num)
   exact realize_body_regular hc hac ht
 
 /-- The sharp hidden-to-host volume ratio for every full-dimensional Euclidean simplex.
@@ -157,7 +157,7 @@ theorem tetrahedral_euclidean_ratio_exact :
   rw [volume_real_realize, volume_real_realize]
   change ratioOf 3 (Body (Fin 4) (1/32)) = 597/512
   rw [model_ratio (by norm_num : 2≤3) (by norm_num : (0:ℝ)≤1/32)]
-  norm_num [ShadowSimplex.ratio, max_def]
+  norm_num [SimplexShadow.ratio, max_def]
 
 /-- An admissible convex compact polytope in actual Euclidean three-space disproves
  the proposed 2014 universal sharp value. -/

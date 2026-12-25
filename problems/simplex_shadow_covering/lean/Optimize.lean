@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
 @[expose] public section
-namespace ShadowSimplex
+namespace SimplexShadow
 open Set
 noncomputable section
 
@@ -217,4 +217,4 @@ lemma ratio_strict_max {n : ℕ} {r : ℝ} (hn : 2≤n) (hr : 0<r) (hr1 : r<1)
 #print axioms root_exists
 
 end
-end ShadowSimplex
+end SimplexShadow

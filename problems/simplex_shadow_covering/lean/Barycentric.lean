@@ -30,7 +30,7 @@ lemma root_props {n : ℕ} (hn : 2≤n) :
 
 lemma optA_pos {n : ℕ} (hn : 2≤n) : 0<optA n := by
   obtain ⟨hr,hr1,_⟩ := root_props hn
-  have ht := (ShadowSimplex.optPoint_props hr hr1).1
+  have ht := (SimplexShadow.optPoint_props hr hr1).1
   have hn' : 1<(n:ℝ) := by exact_mod_cast (show 1<n by omega)
   unfold optA optT
   exact div_pos (by linarith) (by nlinarith)
@@ -49,22 +49,22 @@ lemma simplexVol_pos {n : ℕ} (hn : 2≤n) : 0<chartVol (Simplex (Fin (n+1))) :
   exact Volume.unit_pos n (by omega)
 
 lemma model_ratio {n : ℕ} (hn : 2≤n) {a : ℝ} (ha : 0≤a) :
-    ratioOf n (Body (Fin (n+1)) a) = ShadowSimplex.ratio n (((n:ℝ)+1)*(((n:ℝ)-1)*a/2)) := by
-  unfold ratioOf chartVol ShadowSimplex.ratio
+    ratioOf n (Body (Fin (n+1)) a) = SimplexShadow.ratio n (((n:ℝ)+1)*(((n:ℝ)-1)*a/2)) := by
+  unfold ratioOf chartVol SimplexShadow.ratio
   exact bary_model_volume n hn ha (by ring : 2*(((n:ℝ)-1)*a/2)=((n:ℝ)-1)*a)
 
 lemma model_best {n : ℕ} (hn : 2≤n) :
     ratioOf n (Body (Fin (n+1)) (optA n)) = bestRatio n := by
   rw [model_ratio hn (optA_pos hn).le, optT_eq hn]
   obtain ⟨hr,hr1,hroot⟩ := root_props hn
-  exact ShadowSimplex.ratio_opt_value hn hr hr1 hroot
+  exact SimplexShadow.ratio_opt_value hn hr hr1 hroot
 
 lemma model_le {n : ℕ} (hn : 2≤n) {a : ℝ} (ha : 0≤a) :
     ratioOf n (Body (Fin (n+1)) a) ≤ bestRatio n := by
   rw [model_ratio hn ha, ← model_best hn, model_ratio hn (optA_pos hn).le, optT_eq hn]
   obtain ⟨hr,hr1,hroot⟩ := root_props hn
   have hn' : 1<(n:ℝ) := by exact_mod_cast (show 1<n by omega)
-  exact ShadowSimplex.ratio_max hn hr hr1 hroot _ (mul_nonneg (by positivity) (div_nonneg (mul_nonneg (sub_nonneg.mpr hn'.le) ha) (by norm_num)))
+  exact SimplexShadow.ratio_max hn hr hr1 hroot _ (mul_nonneg (by positivity) (div_nonneg (mul_nonneg (sub_nonneg.mpr hn'.le) ha) (by norm_num)))
 
 lemma model_strict {n : ℕ} (hn : 2≤n) {a : ℝ} (ha : 0≤a) (hne : a≠optA n) :
     ratioOf n (Body (Fin (n+1)) a) < bestRatio n := by
@@ -79,7 +79,7 @@ lemma model_strict {n : ℕ} (hn : 2≤n) {a : ℝ} (ha : 0≤a) (hne : a≠optA
     apply (mul_left_cancel₀ hp.ne')
     nlinarith only [H,h]
   have hn' : 1<(n:ℝ) := by exact_mod_cast (show 1<n by omega)
-  exact ShadowSimplex.ratio_strict_max hn hr hr1 hroot _ (mul_nonneg (by positivity) (div_nonneg (mul_nonneg (sub_nonneg.mpr hn'.le) ha) (by norm_num))) H
+  exact SimplexShadow.ratio_strict_max hn hr hr1 hroot _ (mul_nonneg (by positivity) (div_nonneg (mul_nonneg (sub_nonneg.mpr hn'.le) ha) (by norm_num))) H
 
 lemma body_chart_finite {n : ℕ} (a : ℝ) :
     volume (Chart.bary ⁻¹' Body (Fin (n+1)) a) ≠ ⊤ := by
@@ -102,9 +102,9 @@ theorem tetrahedral_counterexample :
       (36+28*Real.sqrt 14)/121 < ratioOf 3 (Body (Fin 4) (1/32)) := by
   refine ⟨orthogonalHides_iff.mpr (body_hides _ (by norm_num)), ?_⟩
   rw [model_ratio (by norm_num : 2≤3) (by norm_num : (0:ℝ)≤1/32)]
-  have h : ShadowSimplex.ratio 3 (((3:ℝ)+1)*(((3:ℝ)-1)*(1/32)/2)) = (597:ℝ)/512 := by
-    norm_num [ShadowSimplex.ratio, max_def]
-  norm_num [ShadowSimplex.ratio, max_def]
+  have h : SimplexShadow.ratio 3 (((3:ℝ)+1)*(((3:ℝ)-1)*(1/32)/2)) = (597:ℝ)/512 := by
+    norm_num [SimplexShadow.ratio, max_def]
+  norm_num [SimplexShadow.ratio, max_def]
   have := RationalWitness.rational_strictly_greater
   norm_num at this ⊢
   linarith
@@ -139,7 +139,7 @@ lemma body_chart_posInterior {n : ℕ} (hn : 2≤n) :
   have ht : ((n:ℝ)+1)*c < 1 := by
     change ((n:ℝ)+1)*(((n:ℝ)-1)*optA n/2)<1
     rw [optT_eq hn]
-    exact ((ShadowSimplex.optPoint_props hr hr1).2).trans (by norm_num)
+    exact ((SimplexShadow.optPoint_props hr hr1).2).trans (by norm_num)
   exact chart_model_interior n hac ht
 
 lemma body_chart_compact {n : ℕ} (a : ℝ) :

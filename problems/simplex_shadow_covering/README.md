@@ -20,5 +20,7 @@ The original authors proved the coarser simplex-host bound $n/(n-1)$ and the sha
 
 ## Verification and files
 
+The Lean formalization verifies Theorem 1 (sharp ratio, attainment, and uniqueness up to translation for every full-dimensional simplex host), the edge-direction reduction, the exact $597/512$ volume ratio of the three-dimensional rational witness, and the strict refutation of $(36+28\sqrt{14})/121$. Independently, `scripts/check.py` checks the exact rational three-dimensional polytope volume and shadow containment of the $597/512$ witness together with a negative control.
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Exact checker](scripts/check.py) · [Verification](verification.md)
 
