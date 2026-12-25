@@ -4,7 +4,7 @@ GREEK = dict(alpha="α", beta="β", gamma="γ", delta="δ", varepsilon="ε", eps
 GREEK["lambda"] = GREEK.pop("lambda_")
 OPS = dict(ge="≥", geq="≥", le="≤", leq="≤", ne="≠", neq="≠", to="→", rightarrow="→", mapsto="↦", subseteq="⊆", subset="⊂", supseteq="⊇", notin="∉", times="×", cdot="·", pm="±", mp="∓", mid="∣", nmid="∤", sim="∼", asymp="≍", approx="≈", equiv="≡", gtrsim="≳", lesssim="≲", cap="∩", cup="∪", setminus="∖", circ="∘", ldots="…", dots="…", cdots="⋯", langle="⟨", rangle="⟩", lfloor="⌊", rfloor="⌋", lceil="⌈", rceil="⌉", lvert="|", rvert="|", lVert="‖", rVert="‖", oplus="⊕", land="∧", lor="∨", ast="∗", prime="′", iff="⇔", implies="⇒", Rightarrow="⇒", forall="∀", exists="∃", ll="≪", gg="≫", cong="≅", quad=" ", colon=":")
 OPS["in"] = "∈"; OPS["|"] = "‖"; OPS["{"] = "{"; OPS["}"] = "}"
-FUN = "log ln cos sin exp gcd max min sup inf det limsup liminf lim Var mod dim deg".split()
+FUN = "log ln cos sin tan cosh sinh tanh arctan exp gcd max min sup inf det limsup liminf lim Var mod dim deg".split()
 BIG = dict(sum="∑", int="∫", prod="∏", bigcup="⋃", bigcap="⋂")
 FENCE = set("()[]|‖⟨⟩⌊⌋⌈⌉{}")
 BB = dict(R="ℝ", Z="ℤ", N="ℕ", Q="ℚ", C="ℂ", F="𝔽", P="ℙ", E="𝔼", T="𝕋")

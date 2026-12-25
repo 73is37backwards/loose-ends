@@ -87,4 +87,13 @@ stable_maximal_variation | --a:1.5194;--x:-0.5817;--y:-0.325;--w:1.1708 | width=
 maximal_kernel_instability | --a:1.9765;--x:-0.8;--y:-0.3375;--w:1.6067 | width="1928" height="950" | a823ab1958
 feldheim_tail_rate | --a:1;--x:-0.4308;--y:-0.4883;--w:1.0408 | width="1249" height="1100" | 598b42baca
 reduced_body_max_area | --a:1.1234;--x:-0.435;--y:-0.3583;--w:0.8225 | width="987" height="910" | e358647477
+eberhard_nonschurian_cameron | --a:2.2281;--x:-0.9308;--y:-0.4458;--w:1.8667 | width="2240" height="1069" | aefb8cd921
+eberhart_quadrisection_nonagon | --a:1;--x:-0.455;--y:-0.445;--w:0.9075 | width="1089" height="1069" | 0deb3be309
+erdos_0610 | --a:1.2283;--x:-0.5033;--y:-0.4275;--w:1.0267 | width="1232" height="1012" | 0fe6df5a77
+freiman_restricted_deficit | --a:1.9383;--x:-0.7917;--y:-0.4333;--w:1.5875 | width="1905" height="1042" | dcd5b213cb
+fu_li_reverse_rogozin | --a:1.5035;--x:-0.605;--y:-0.3767;--w:1.2017 | width="1442" height="922" | e165aa81ad
+radnaasumberel_weighted_hull_areas | --a:1.1195;--x:-0.4558;--y:-0.4517;--w:0.9725 | width="1167" height="1040" | 68f88797ec
+simplex_shadow_covering | --a:0.8906;--x:-0.3075;--y:-0.3842;--w:0.8983 | width="1078" height="936" | bf06b0416b
+steinerberger_distance_variance | --a:1.6128;--x:-0.7042;--y:-0.3517;--w:1.5167 | width="1820" height="972" | 9b7ce345a8
+steinerberger_sphere_sequence | --a:1.0067;--x:-0.48;--y:-0.335;--w:1.1567 | width="1388" height="935" | 1376d57d1d
 loose_end | --a:1.172;--x:-0.4625;--y:-0.2658;--w:0.915 | width="1098" height="851" | 7b3c4d0223
