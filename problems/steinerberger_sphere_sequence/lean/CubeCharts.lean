@@ -15,7 +15,6 @@ public import Mathlib.Tactic
 
 
 noncomputable section
-set_option maxHeartbeats 1500000
 open Set Metric WithLp
 open scoped Real Topology ContDiff
 namespace SphereSequence.CubeCharts

@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.Determinant
 
 
 noncomputable section
-set_option maxHeartbeats 500000
 open Set Metric WithLp MeasureTheory MeasureTheory.Measure
 open scoped Real Topology ContDiff ENNReal
 namespace SphereSequence.CubeCharts

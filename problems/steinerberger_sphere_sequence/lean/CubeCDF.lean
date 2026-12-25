@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 
 noncomputable section
-set_option maxHeartbeats 400000
-set_option linter.unusedTactic false
-set_option linter.unnecessarySeqFocus false
 open Set Metric WithLp
 open scoped Real Topology ContDiff
 namespace SphereSequence.CubeCharts
@@ -33,7 +30,7 @@ lemma u_den_sqrt {p : P} (hp : p∈square) :
   congr 1
   rw [u_sq_eq hp]
   field_simp [hd.ne']
-  <;> ring
+  ring
 
 lemma U_inverse {p : P} (hp : p∈square) : U (u p)=p.1 := by
   have hd:=t_den_pos hp
@@ -50,7 +47,7 @@ lemma U_inverse {p : P} (hp : p∈square) : U (u p)=p.1 := by
   rw [hratio,show t p=Real.tan (θ p) from rfl,ht]
   unfold θ
   field_simp [Real.pi_ne_zero]
-  <;> ring
+  ring
 
 lemma v_L_sqrt {p : P} (hp : p∈square) :
     L p = Real.sqrt (1+u p^2) * Real.sqrt (2+u p^2) / Real.sqrt (2+u p^2-b p^2) := by
@@ -58,7 +55,7 @@ lemma v_L_sqrt {p : P} (hp : p∈square) :
   have hh : 1+u p^2+v p^2 = (1+u p^2)*(2+u p^2)/(2+u p^2-b p^2) := by
     rw [v_sq_eq hp]
     field_simp [hd.ne']
-    <;> ring
+    ring
   unfold L
   rw [hh,Real.sqrt_div (by positivity : 0≤(1+u p^2)*(2+u p^2)),Real.sqrt_mul (by positivity : 0≤1+u p^2)]
 
@@ -78,7 +75,7 @@ theorem UV_leftInv {p : P} (hp : p∈square) : UV (uv p)=p := Prod.ext (U_invers
 
 lemma U_deriv (x : ℝ) : HasDerivAt U (3/(Real.pi*(1+x^2)*Real.sqrt (2+x^2))) x := by
   have hP : HasDerivAt (fun z:ℝ=>2+z^2) (2*x) x := by
-    convert (hasDerivAt_pow 2 x).const_add (2:ℝ) using 1 <;> ring
+    convert (hasDerivAt_pow 2 x).const_add (2:ℝ) using 1; ring
   have hp : 0<2+x^2 := by positivity
   have hs := (Real.hasDerivAt_sqrt hp.ne').comp x hP
   have hq := (hasDerivAt_id x).div hs (Real.sqrt_pos.mpr hp).ne'
@@ -91,12 +88,12 @@ lemma U_deriv (x : ℝ) : HasDerivAt U (3/(Real.pi*(1+x^2)*Real.sqrt (2+x^2))) x
   · have hs2 := Real.sq_sqrt hp.le
     have hs0 := (Real.sqrt_pos.mpr hp).ne'
     field_simp [Real.pi_ne_zero,hs0,show 1+x^2≠0 by positivity]
-    <;> nlinarith [mul_self_pos.mpr hs0, mul_self_pos.mpr (show 1+x^2≠0 by positivity)]
+    nlinarith [mul_self_pos.mpr hs0, mul_self_pos.mpr (show 1+x^2≠0 by positivity)]
 
 lemma V_deriv (x y : ℝ) : HasDerivAt (V x)
     (Real.sqrt (2+x^2)*(1+x^2)/(2*(Real.sqrt (1+x^2+y^2))^3)) y := by
   have hP : HasDerivAt (fun z:ℝ=>1+x^2+z^2) (2*y) y := by
-    convert (hasDerivAt_pow 2 y).const_add (1+x^2) using 1 <;> ring
+    convert (hasDerivAt_pow 2 y).const_add (1+x^2) using 1; ring
   have hp : 0<1+x^2+y^2 := by positivity
   have hs := (Real.hasDerivAt_sqrt hp.ne').comp y hP
   have hn := (hasDerivAt_id y).const_mul (Real.sqrt (2+x^2))
@@ -109,7 +106,7 @@ lemma V_deriv (x y : ℝ) : HasDerivAt (V x)
   have hs2 := Real.sq_sqrt hp.le
   have hs0 := (Real.sqrt_pos.mpr hp).ne'
   field_simp [hs0]
-  <;> nlinarith [congrArg (fun z=>(Real.sqrt (2+x^2))*z) hs2]
+  nlinarith [congrArg (fun z=>(Real.sqrt (2+x^2))*z) hs2]
 
 lemma U_strictMono : StrictMono U := by
   apply strictMono_of_deriv_pos
@@ -127,23 +124,23 @@ lemma U_neg_one : U (-1)=0 := by
   have H : Real.arctan (1/Real.sqrt 3)=Real.pi/6 := by simp [one_div]
   rw [show 2+(-1:ℝ)^2=3 by norm_num,neg_div,Real.arctan_neg,H]
   field_simp [Real.pi_ne_zero]
-  <;> ring
+  ring
 lemma U_one : U 1=1 := by
   unfold U
   norm_num [Real.arctan_inv_sqrt_three]
   field_simp [Real.pi_ne_zero]
-  <;> ring
+  ring
 
 lemma V_neg_one (x : ℝ) : V x (-1)=0 := by
   unfold V
   have h : 1+x^2+(-1:ℝ)^2=2+x^2 := by ring
   rw [h]; field_simp [show Real.sqrt (2+x^2)≠0 by positivity]
-  <;> ring
+  ring
 lemma V_one (x : ℝ) : V x 1=1 := by
   unfold V
   have h : 1+x^2+(1:ℝ)^2=2+x^2 := by ring
   rw [h]; field_simp [show Real.sqrt (2+x^2)≠0 by positivity]
-  <;> ring
+  ring
 
 lemma UV_mem_square {q : P} (hq : q∈rawSquare) : UV q∈square := by
   change (U q.1∈Icc 0 1) ∧ (V q.1 q.2∈Icc 0 1)

@@ -70,9 +70,9 @@ Define $F_0(U,V)=R(u,v)$. For $j=1,\ldots,5$, the maps $F_j$ are the respective 
 \]
 before dividing by its length. Each chart is injective on the square, and interior points map into the corresponding strict largest-coordinate patch. Normalized Lebesgue measure on the square pushes forward under $F_j$ to six times the restriction of $\sigma$ to that patch. For the inverse formulas, $|t|\le1/\sqrt3<1$ and $2+u^2-b^2\ge1$ throughout the square. By compactness the formulas extend smoothly to a neighborhood, with bounded first and second derivatives. Use the maximum norm on the parameter square and choose a common $L\ge1$ such that
 \begin{align}
- |F_j(x)-F_j(y)|&\le L\norm{x-y},\label{eq:lip}\\
+ |F_j(x)-F_j(y)|&\le L\norm{x-y}_\infty,\label{eq:lip}\\
  \left|\frac{F_j(c+a)+F_j(c-a)}2-F_j(c)\right|
-     &\le L\norm{a}^{2},\label{eq:mid}
+     &\le L\norm{a}_\infty^{2},\label{eq:mid}
 \end{align}
 whenever the arguments lie in the square. The first inequality follows by integration of the first derivative on the segment; the second follows by Taylor's formula with bounded second derivative, since the linear terms cancel.
 
@@ -290,8 +290,11 @@ If $m=0$, the distance to the very first point is at most $2$, and $2\leq20L/\sq
 
 The separation and covering assertion is about all intervening cardinalities, not just complete grids. For comparison, the recent nested spherical designs of Xiao and Zhuang \cite{XZ} have guaranteed separation at a sequence of selected larger cardinalities subject to their extension bound, and are exact designs at prescribed degrees. We do not claim that our prefixes are exact spherical designs, or that quasi-uniformity by itself is new. The simultaneous energy and geometric guarantees of Theorems~\ref{thm:main} and \ref{thm:uniform} concern a single explicit injective sequence.
 
-\paragraph{Scope and disclosure.}
-The paper proves a non-greedy explicit all-prefix construction, not the greedy conjecture or a sharp asymptotic coefficient. The exact all-power energy theorem, injectivity, and the same-sequence separation and covering theorem are verified in Lean, with the latter stated as \texttt{quasi\_uniform\_prefixes}. The integrated 35-module repository-layout development audits all 844 owned declarations, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The classical lower bounds and the cap-discrepancy identity used to state the corollary are not separately formalized here. This manuscript was prepared through AI-assisted mathematical exploration and verification; no human author or human peer review is asserted.
+\section*{Scope and verification}
+The paper proves a non-greedy explicit all-prefix construction, not the greedy conjecture or a sharp asymptotic coefficient. The exact all-power energy theorem, injectivity, and the same-sequence separation and covering theorem are verified in Lean, with the latter stated as \texttt{quasi\_uniform\_prefixes}. The integrated 35-module repository-layout development audits all 844 owned declarations, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The classical lower bounds and the cap-discrepancy identity used to state the corollary are not separately formalized here.
+
+\section*{AI disclosure}
+This manuscript was prepared through AI-assisted mathematical exploration, proof development, Lean formalization, and verification. No human authorship or human peer review is asserted.
 
 \begin{thebibliography}{99}
 \bibitem{Diamond} C. Beltrán, J. Marzo, and J. Ortega-Cerdà, \emph{A set of points with optimal $L^2$ spherical cap discrepancy}, \href{https://arxiv.org/abs/2609.27708v1}{arXiv:2609.27708v1}, 23 September 2026.
@@ -301,8 +304,8 @@ The paper proves a non-greedy explicit all-prefix construction, not the greedy c
 \bibitem{CDLP} L. L. Cristea, J. Dick, G. Leobacher, and F. Pillichshammer, \emph{The tent transformation can improve the convergence rate of quasi-Monte Carlo algorithms using digital nets}, Numer. Math. 105 (2007), 413--455, \href{https://doi.org/10.1007/s00211-006-0046-x}{doi:10.1007/s00211-006-0046-x}.
 \bibitem{Steinerberger} S. Steinerberger, \emph{Some Open Problems}, revision of 31 March 2026, \href{https://faculty.washington.edu/steinerb/openproblems.pdf#page=18}{\S15, p.~18}.
 \bibitem{Stolarsky} K. B. Stolarsky, \emph{Sums of distances between points on a sphere. II}, Proc. Amer. Math. Soc. 41 (1973), 575--582.
-\bibitem{Wagner90} G. Wagner, \emph{On means of distances on the surface of a sphere. I. Lower bounds}, Pacific J. Math. 144 (1990), 389--398.
-\bibitem{Wagner92} G. Wagner, \emph{On means of distances on the surface of a sphere. II. Upper bounds}, Pacific J. Math. 154 (1992), 381--396.
+\bibitem{Wagner90} G. Wagner, \emph{On means of distances on the surface of a sphere (lower bounds)}, Pacific J. Math. 144 (1990), 389--398.
+\bibitem{Wagner92} G. Wagner, \emph{On means of distances on the surface of a sphere. II. (Upper bounds)}, Pacific J. Math. 154 (1992), 381--396.
 \bibitem{XZ} Y. Xiao and X. Zhuang, \emph{Uniformly well-separated nested spherical designs}, \href{https://arxiv.org/abs/2612.15877}{arXiv:2612.15877}, 9 December 2026.
 \end{thebibliography}
 \end{document}

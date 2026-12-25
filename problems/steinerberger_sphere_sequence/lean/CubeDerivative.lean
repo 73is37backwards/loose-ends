@@ -5,7 +5,6 @@ public import problems.steinerberger_sphere_sequence.lean.CubeCharts
 @[expose] public section
 
 noncomputable section
-set_option maxHeartbeats 300000
 open Set Metric WithLp
 open scoped Real Topology ContDiff
 namespace SphereSequence.CubeCharts

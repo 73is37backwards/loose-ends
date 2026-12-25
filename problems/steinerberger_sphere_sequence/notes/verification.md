@@ -50,7 +50,7 @@ Two independent mathematical reviewers reconstructed the proof and audited the f
 
 ## Manuscript artifact
 
-The 9-page final manuscript was compiled twice with Tectonic (no warnings), using the exact TeX source. SHA-256: TeX b0dfc245bfdaf5806f067d76a466f55c2711b809141e9cc2c24e4279f52c3507, PDF e966195ddba54d6f50b6bd2fc4d2bd73b36d0192f57a35862262eee70f5c9680. The external lower bounds and cap identity are explicitly distinguished from the formalized energy theorem.
+The 9-page final manuscript was compiled twice with Tectonic (no warnings), using the exact TeX source. SHA-256: TeX 8b37e002c109de62fcc1983b78bb89773b29f3342ae81afa750d344a8f4fa1eb, PDF f79b994d582c2ecc21eb5f3a769b71b77c9001ab9673f64e654233fec1c980e3. The external lower bounds and cap identity are explicitly distinguished from the formalized energy theorem.
 
 Independent review of the exact TeX/PDF and the final Lean headline chain passed. The reviewer rederived the chart change of variables, reflected block property, signed binomial kernel, finite-difference expansion, derivative normalization, cap and dyadic-ring estimates, all-prefix quantifiers, and cap-discrepancy factor. The reviewer rendered and inspected all nine actual PDF pages at 120 dpi, with no clipping, broken formulas, unresolved references, or pagination issue. The coordinating review also inspected all nine rendered pages. This is automated independent mathematical review, not human peer review.
 
