@@ -56,7 +56,7 @@
   [...where.querySelectorAll('button')].forEach((b, i) => b.onclick = () => { mode = i; from = performance.now(); press(where, b); told.forEach((x, k) => x.hidden = k !== i); cells.wake(); });
 
   /* ---- 3. the whole race: shares of blue and gold, the floor and the roof ---- */
-  let cut = R.FROM, seen = calm.matches ? 1 : 0, show = cut;
+  let cut = R.FROM, seen = calm.matches ? 1 : 0, show = cut, aside = 0, tags = [];
   /* the drawing keeps a margin on every side, wide enough for the marker and for the names of the lines */
   const room = w => w < 600 ? { l: 38, r: 18, t: 16, b: 36 } : { l: 50, r: 130, t: 16, b: 40 };
   const roof = v => .25 + 2 / Math.sqrt(v), floor = v => .375 - .5 / Math.sqrt(v) - .5 / v, share = F => v => { const i = Math.floor(v), k = v - i; return F[i] / i * (1 - k) + (i < R.LIM ? F[i + 1] / (i + 1) * k : 0); };
@@ -81,7 +81,10 @@
     /* the race itself */
     g.lineJoin = g.lineCap = 'round'; g.lineWidth = small ? 3 : 4; for (const [L, c] of [[T, P.sun], [A, P.blue]]) { trail(L); g.strokeStyle = c; g.stroke(); } g.lineCap = 'butt';
     /* every line has its name at its end */
-    const a = clamp(seen * 8 - 7), names = [[R.A[R.LIM] / R.LIM, 'blue', 'ink'], [floor(R.LIM), 'floor for blue', 'soft'], [roof(R.LIM), 'roof for gold', 'soft'], [R.T[R.LIM] / R.LIM, 'gold', 'ink']]; if (a) { g.globalAlpha = a; names.forEach(([s, txt, c], i) => small ? put(txt, l + W - 4, y(s) + [-28, -14, 14, -14][i], 'right', P[c]) : put(txt, l + W + 20, y(s), 'left', P[c])); g.globalAlpha = 1; }
+    const a = clamp(seen * 8 - 7), names = [[share(R.A), 'blue', 'ink'], [floor, 'floor for blue', 'soft'], [roof, 'roof for gold', 'soft'], [share(R.T), 'gold', 'ink']];
+    /* on a phone the names are inside the drawing, and make way while the marker is over them */
+    if (small) { tags = names.map(([f, txt], i) => { const w = g.measureText(txt).width; return [l + W - 4 - w, y(f(R.LIM)) + [-28, -14, 14, -14][i], w]; }); const to = seen >= 1 && x(show) > Math.min(...tags.map(q => q[0])) - 12 ? 1 : 0; aside = follow(aside, to, dt, 18, .01); if (aside !== to) busy = true; }
+    if (a) { g.globalAlpha = a * (1 - aside); names.forEach(([f, txt, c], i) => put(txt, small ? tags[i][0] : l + W + 20, small ? tags[i][1] : y(f(R.LIM)), 'left', P[c])); g.globalAlpha = 1; }
     if (seen >= 1) { const X = x(show); line(g, [X, top], [X, foot], 2, P.ink); for (const [F, k] of [[R.A, P.blue], [R.T, P.sun]]) { const p = [X, y(share(F)(Math.min(R.LIM, Math.max(1, show))))]; dot(g, p, 10, P.ink); dot(g, p, 7, k); } }
     return busy;
   });
@@ -92,5 +95,5 @@
   const slide = $('#at'); put(slide, back(cut)); slide.oninput = () => { cut = at(+slide.value); read(); plot.wake(); }; read();
   { const e = plot.el; const to = ev => { const r = e.getBoundingClientRect(), m = room(r.width); cut = at(clamp((ev.clientX - r.left - m.l) / (r.width - m.l - m.r)) * 1000); put(slide, back(cut)); read(); plot.wake(); }; e.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.pressure) to(ev); }); e.addEventListener('pointerdown', to); }
 
-  window.__race = { R, get n() { return n; }, get m() { return m; }, get sel() { return sel; }, get running() { return !!run; }, get mode() { return mode; }, get cut() { return cut; }, seed };
+  window.__race = { R, get n() { return n; }, get m() { return m; }, get sel() { return sel; }, get running() { return !!run; }, get mode() { return mode; }, get cut() { return cut; }, seed, plot, chart: () => { const w = plot.w, m = room(w); return { names: tags, seen: 1 - aside, at: m.l + Math.log(show) / LOG * (w - m.l - m.r), right: w - m.r }; } };
 })();

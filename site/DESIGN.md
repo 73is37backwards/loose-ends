@@ -31,7 +31,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - ✓ `text-clear` Text never covers a drawing, not even with the empty part of its box, at any window size.
 - ✓ `card-margin` In the list, a drawing stays 16px or more away from every edge of its card, also when the card is pointed at.
 - ✓ `ink-centre` A number in a circle is in the middle by its ink, not by the box of its letters. Every canvas uses `Flat.label` for that.
-- A chart keeps a margin wide enough for its marker, and every line has its name at its end. Dotted lines are made of round points at equal distances along the curve.
+- A chart keeps a margin wide enough for its marker, and every line has its name at its end. ✓ `chart-names` The marker of a chart never covers a name: the names make way for it. No name covers another. Dotted lines are made of round points at equal distances along the curve.
 - ✓ `label-gap` A number beside a point keeps the same gap when the point grows.
 - ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all”, which is a word in a line of text.
 - ✓ `icon-centre` A picture inside a button is in its middle, at rest and when the button is pointed at.
