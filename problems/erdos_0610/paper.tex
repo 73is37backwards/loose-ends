@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\safe}{\mathcal{S}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lgf}{\log_2}
+\title{A logarithmic saving for clique transversals}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph $G$, let $\tau(G)$ be the minimum cardinality of a set meeting every inclusion-maximal clique of order at least two. We prove that every $n$-vertex graph, for $n\ge 2^{65536}$, satisfies
+\[
+ \tau(G)\le n-\frac1{256}\sqrt{\frac{n\log n}{\log\log n}}.
+\]
+This answers the first question of Erd\H{o}s problem~610 independently of the reported sharper clique-colouring bound. The proof uses a finite weighted sum over sets avoiding maximal cliques. A local counting argument groups vertices with identical neighbourhoods in a chosen set; maximality of the obstructing cliques makes each group independent. The edge weights control the cost of the different groups. No colouring theorem, probabilistic concentration theorem, or asymptotic graph theorem is used.
+\end{abstract}
+
+\section{Statement and context}
+A set of vertices is called \emph{safe} if it contains no inclusion-maximal clique of order at least two. Write $b(G)$ for the maximum size of a safe set. Taking complements gives $b(G)=n-\tau(G)$. In particular, isolated vertices impose no restriction.
+
+Erd\H{o}s, Gallai and Tuza~\cite[p.~280]{egt} asked whether $b(G)$ is always at least the minimum independence number of a triangle-free graph on the same number of vertices. Their weaker expectation was that $b(G)/\sqrt n$ tends uniformly to infinity; their Theorem~3 gave $b(G)\ge\sqrt{2n}-\sqrt2$. Erd\H{o}s problem~610 records this weaker assertion and the stronger proposed order $\sqrt{n\log n}$~\cite{ep610}. The exact minimum-independence-number question is separately recorded as problem~151. We prove the first assertion of problem~610, with an explicit improvement.
+
+\begin{theorem}\label{thm:main}
+If $G$ is any finite simple graph on $n\ge 2^{65536}$ vertices, then
+\[
+ b(G)\ge\frac1{256}\sqrt{\frac{n\log n}{\log\log n}}.
+\]
+Here and throughout the paper, $\log$ denotes the natural logarithm, unless the base is explicitly given.
+\end{theorem}
+
+Joret, Micek, Reed and Smid~\cite{jmrs} state a sharper clique-colouring estimate: $O(\sqrt{n/\log n})$ colours suffice to prevent monochromatic nontrivial maximal cliques. Its largest colour class would give the stronger desired bound, as noted in~\cite{ulam}. A specific objection to the reconstruction lemma in the published entropy-compression proof is recorded in~\cite{gap}. Thus the proof of that stronger estimate is in question; we do not assert that the estimate itself is false. For example, the objection concerns the encoding of an erased assignment as an index in an admissible-list assignment space. Consider disjoint independent sets $X,U$ of sizes $q,\Delta-q$, with all edges between them, a vertex $b$ adjacent to $X\cup U$, and a vertex $v$ adjacent only to $U$. Here $q$ is the palette size and $\Delta$ is sufficiently large, so $q\le |U|$. In their algorithm, a positive-probability recolouring of $N(b)$ from the all-blank state assigns every colour in both $X$ and $U$. A subsequent flaw-correction step at $v$ has only Blank in the admissible list of each vertex of $U$: all colours appear among neighbours in $X$, outside $N(v)$. The erased assignment uses nonblank colours and is consequently not in the list assignment space. This obstructs the stated backwards encoding but is not a counterexample to the colouring bound.\par
+Our argument establishes the displayed bound directly and does not use or repair that proof. It does not settle the $\sqrt{n\log n}$ strengthening or problem~151.
+
+For clarity, we first prove an exact finite-parameter estimate. If the maximum degree of $G$ is $d$, every open neighbourhood is safe, hence $b(G)\ge d$. Every independent set is safe, and the elementary greedy independent-set construction gives $b(G)\ge n/(d+1)$.
+
+\begin{theorem}[Finite estimate]\label{thm:finite}
+Let $t,L$ be positive integers, and put
+\[
+ D=2t+1,\qquad M=1+2t(L+1),\qquad C=2\bigl[D^2(1+6M)\bigr]^{2t}.
+\]
+If $tC\le d\le 2^L$, then $4d\,b(G)\ge nt$.
+\end{theorem}
+
+\section{The local argument}
+For $A\subseteq V(G)$ let $e_o(A)$ be the number of ordered pairs of adjacent vertices in $A$, equal to twice the ordinary edge count of $G[A]$. Give each safe set $X$ weight $D^{-e_o(X)}$, and choose $X$ with probability proportional to this weight. All these weights are positive. We will lower bound $\mathbb E|X|$ and hence $b(G)$.
+
+Fix $v\in V(G)$, put $R=N_G(v)$ and $J=G[R]$, and condition on $X\setminus N_G[v]=W$, for any exterior set $W$ of positive probability. In particular $W$ is safe. Let
+\begin{align*}
+ \HH_0&=\{A\subseteq R:W\cup A\text{ is safe}\},\\
+ \HH_1&=\{A\in\HH_0:W\cup A\cup\{v\}\text{ is safe}\}.
+\end{align*}
+These families are closed under taking subsets and both contain the empty set. A subset of $R$ belongs to $\HH_1$ if and only if it belongs to $\HH_0$ and contains no \emph{nonempty} maximal clique of $J$. The nonempty condition includes isolated vertices of $J$: such a singleton, together with $v$, can be a maximal edge of $G$. If $v$ is isolated in $G$, there is no nonempty clique of $J$, so $\HH_1=\HH_0$.
+
+Every inclusion-minimal subset of $R$ outside $\HH_0$ is a clique of $J$. Indeed, if $A\notin\HH_0$, take a nontrivial maximal clique $K$ of $G$ contained in $W\cup A$. Its intersection with $R$ is nonempty because $W$ is safe, and is a subset of $A$ outside $\HH_0$. Minimality implies that this intersection equals $A$.
+
+\begin{lemma}[Independent profile classes]\label{lem:profiles}
+Fix $S\in\HH_1$ and define
+\[
+ R_S=\{x\in R\setminus S:S\cup\{x\}\in\HH_0\setminus\HH_1\},
+ \qquad P_x=N_J(x)\cap S.
+\]
+For any $P\subseteq S$, the class $T_P=\{x\in R_S:P_x=P\}$ is independent in $J$, and each subset of $T_P$ belongs to $\HH_0$. Furthermore, for every $A\in\HH_0$ there is $S\in\HH_1$ with $S\subseteq A$ and $A\setminus S\subseteq R_S$.
+\end{lemma}
+\begin{proof}
+For $x\in R_S$, there is a nonempty maximal clique $K$ of $J$ contained in $S\cup\{x\}$. This clique contains $x$, since $S\in\HH_1$. If another candidate $y$ with the same profile were adjacent to $x$, then $y$ would be adjacent to every vertex in $K\setminus\{x\}$, by equality of the profiles. Thus $K\cup\{y\}$ would be a strictly larger clique. This proves independence.
+
+Each $x\in T_P$ belongs to an allowed singleton of $\HH_0$. If some subset of $T_P$ were forbidden, it would therefore contain an inclusion-minimal forbidden clique of size at least two, contrary to independence. Finally choose $S$ of maximum size among members of $\HH_1$ contained in $A$. For $x\in A\setminus S$, closure under subsets gives $S\cup\{x\}\in\HH_0$, while maximality of the size gives $S\cup\{x\}\notin\HH_1$. Thus $x\in R_S$.
+\end{proof}
+
+Put
+\[
+ \lambda_x=D^{-2|N_G(x)\cap W|},\qquad
+ w(A)=D^{-e_o(A)}\prod_{x\in A}\lambda_x
+ \quad(A\subseteq R),
+\]
+and define the local partition sums
+\[
+ Z_0=\sum_{A\in\HH_0}w(A),\qquad
+ Z_1=\sum_{S\in\HH_1}w(S)D^{-2|S|},\qquad
+ r=\frac{1}{Z_0}\sum_{A\in\HH_0}|A|w(A).
+\]
+The common exterior weight is $D^{-e_o(W)}$. After dividing it out, the weights when $v$ is absent are $w(A)$, and when $v$ is present they are $w(A)D^{-2|A|}$. In particular $0<Z_1\le Z_0$, the conditional probability of choosing $v$ is $Z_1/(Z_0+Z_1)$, and the conditional expected number of chosen neighbours is at least $r/2$.
+
+\begin{lemma}[Low-occupancy partition ratio]\label{lem:ratio}
+Under the assumptions of Theorem~\ref{thm:finite}, if $r<t$, then $Z_0\le C Z_1$.
+\end{lemma}
+\begin{proof}
+The total weight of members $A\in\HH_0$ with $|A|\le 2t$ is at least $Z_0/2$, by averaging. Since every weight is at most~one, counting these subsets (encode a sorted list padded to length $2t$ with a blank symbol) gives
+\begin{equation}\label{eq:z0}
+ Z_0\le 2(d+1)^{2t}\le 2^M.
+\end{equation}
+
+Fix $S\in\HH_1$ with $|S|\le 2t$ and use the classes of Lemma~\ref{lem:profiles}. For each independent class $T_P$, all its subsets lie in $\HH_0$. The sum of their weights is exactly $\prod_{x\in T_P}(1+\lambda_x)\le Z_0$. As $0<\lambda_x\le1$ and $\log(1+a)\ge a/2$ for $0\le a\le1$, we obtain
+\[
+ \sum_{x\in T_P}\lambda_x\le2\log Z_0\le 2M.
+\]
+Here the last step uses~\eqref{eq:z0} and $\log 2\le1$. For a candidate $x$ define $a_x=\lambda_x D^{-2|P_x|}$. Summing over profiles, including the empty profile,
+\begin{equation}\label{eq:profile}
+ \sum_{x\in R_S}a_x
+ \le 2M\sum_{P\subseteq S}D^{-|P|}
+ =2M(1+D^{-1})^{|S|}\le6M.
+\end{equation}
+The last inequality follows from $|S|\le 2t<D$ and $(1+D^{-1})^D\le e<3$.
+
+For every $A\in\HH_0$ of size at most $2t$, choose $S$ as in Lemma~\ref{lem:profiles} and write $B=A\setminus S\subseteq R_S$. Counting adjacencies between the disjoint pieces gives
+\[
+ w(A)=w(S)D^{-e_o(B)}\prod_{x\in B}a_x
+       \le w(S)\prod_{x\in B}a_x.
+\]
+For any nonnegative $a_x$, the expansion of a power gives
+\[
+ \sum_{\substack{B\subseteq R_S\\|B|\le 2t}}\prod_{x\in B}a_x
+ \le\left(1+\sum_{x\in R_S}a_x\right)^{2t}
+ \le(1+6M)^{2t}.
+\]
+Indeed each product of at most $2t$ distinct factors appears at least once on expansion, with all additional terms nonnegative. We may overcount the original members by summing over all possible pairs $(S,B)$. Consequently,
+\begin{align*}
+  Z_0/2&\le\sum_{\substack{A\in\HH_0\\|A|\le2t}}w(A)\\
+  &\le(1+6M)^{2t}\sum_{\substack{S\in\HH_1\\|S|\le2t}}w(S)\\
+  &\le(1+6M)^{2t}D^{4t}Z_1 = (C/2)Z_1.
+\end{align*}
+This proves the claim.
+\end{proof}
+
+\section{The global estimate}
+If $r\ge t$, the conditional expected number of chosen neighbours of $v$ is at least $t/2$. Otherwise Lemma~\ref{lem:ratio} gives conditional probability of $v$ being chosen at least $1/(1+C)\ge1/(2C)$. The hypothesis $d\ge tC$ now implies, in either case,
+\[
+ d\Pr(v\in X\mid W)+\mathbb E[|N_G(v)\cap X|\mid W]\ge t/2.
+\]
+This includes empty neighbourhoods, in which case $Z_0=Z_1=1$. Averaging over the exterior sets removes the conditioning. Summing over vertices and counting neighbours in the opposite order, we get
+\begin{align*}
+ \frac{nt}{2}&\le d\,\mathbb E|X|+\mathbb E\sum_{v\in V(G)}|N_G(v)\cap X|\\
+ &=d\,\mathbb E|X|+\mathbb E\sum_{x\in X}\deg_G(x)
+ \le 2d\,\mathbb E|X|.
+\end{align*}
+Since $b(G)\ge\mathbb E|X|$, Theorem~\ref{thm:finite} follows.
+
+\section{Explicit asymptotic bound}
+For completeness we detail conservative numerical choices for Theorem~\ref{thm:main}. Let
+\[
+ H=\lfloor\lgf n\rfloor\ge65536,\qquad
+ k=\lfloor\lgf(H+1)\rfloor,\qquad
+ t=\left\lfloor\frac{H}{512(k+1)}\right\rfloor.
+\]
+The inequalities $512(k+1)+1\le 2^k$ and $32(k+2)\le2^k$ hold for $k\ge16$ (check at~16, then double the right-hand sides). Hence $t\ge1$ and $16(k+2)\le H$, since $2^k\le H+1$.
+
+If $d\ge2^{\lfloor H/4\rfloor}$, take $L=\lceil\lgf d\rceil$. Then $1\le L\le H+1\le 2^{k+1}$ and $t\le L$. Thus
+\begin{align*}
+ D^2(1+6M)&=(2t+1)^2(1+6(1+2t(L+1)))\\
+ &\le 279 L^4\le 2^{4k+13}.
+\end{align*}
+Using $t\le 2^{k+1}$ we infer $tC\le 2^{k+2+2t(4k+13)}$. The exponent is at most $H/8$, by $16(k+2)\le H$ and $32t(4k+13)\le512t(k+1)\le H$. In particular it is at most $\lfloor H/4\rfloor$. Theorem~\ref{thm:finite} applies, so $b(G)\ge nt/(4d)$ and $b(G)\ge d$ give $4b(G)^2\ge nt$.
+
+If instead $d<2^{\lfloor H/4\rfloor}$, then $d+1\le 2^{\lfloor H/4\rfloor}$ and $t\le H\le 2^{\lfloor H/2\rfloor}$. The last elementary inequality holds for all $H\ge6$. Therefore $(d+1)^2 t\le2^H\le n$, and the greedy bound $b(G)\ge n/(d+1)$ gives $b(G)^2\ge nt$. Thus in both cases $4b(G)^2\ge nt$.
+
+Finally $\tfrac12\le\log 2\le1$ implies $H/2\le\log n\le2H$, so $\log\log n\ge1$. Since $2^k\le H+1\le4\log n$, we have $k/2\le\log(H+1)\le2+\log\log n$, hence $k+1\le7\log\log n$. From the floor defining $t$ and $t\ge1$,
+\[
+ H\le1024t(k+1)\le7168t\log\log n.
+\]
+It follows that $\log n\le14336t\log\log n$. Therefore
+\[
+ b(G)^2\ge\frac{nt}{4}\ge\frac{n\log n}{57344\log\log n}
+       \ge\frac{n\log n}{256^2\log\log n},
+\]
+completing the proof of Theorem~\ref{thm:main}. In the first question of problem~610 one may therefore take $\omega(n)=\tfrac1{256}\sqrt{\log n/\log\log n}$ above the stated threshold, and $\omega(n)=0$ below it.
+
+\paragraph{Verification.} The finite local argument, its global summation and the explicit numerical comparison are formalized in Lean. The local weighted sums are finite; the proof uses the standard logical axioms of Lean and no additional mathematical axioms. See the accompanying verification record for exact statements, build and axiom checks, and the bounded priority search.
+
+\paragraph{Provenance.} This proof, manuscript and formalization were generated using AI, with independent AI mathematical checks. No human authorship or completed human mathematical review is asserted.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{egt} P.~Erd\H{o}s, T.~Gallai, Zs.~Tuza, \emph{Covering the cliques of a graph with vertices}, Discrete Mathematics 108 (1992), 279--289, \href{https://doi.org/10.1016/0012-365X(92)90681-5}{doi:10.1016/0012-365X(92)90681-5}.
+\bibitem{ep610} \emph{Erd\H{o}s Problems}, problem~610, \url{https://www.erdosproblems.com/610}.
+\bibitem{jmrs} G.~Joret, P.~Micek, B.~Reed, M.~Smid, \emph{Tight bounds on the clique chromatic number}, Electronic Journal of Combinatorics 28(3) (2021), P3.51, \href{https://arxiv.org/abs/2006.11353v2}{arXiv:2006.11353v2}.
+\bibitem{ulam} \emph{A note on the clique-transversal number}, 21 April 2026, \url{https://www.ulam.ai/research/erdos610.pdf}.
+\bibitem{gap} I.~Melnyk, \emph{A gap in the proof of Theorem 1 of ``Tight Bounds on the Clique Chromatic Number''}, unpublished note; documented at \url{https://erdosproblems.ai/wiki/library/extremal_graph_theory/joret_2021_tight_bounds_clique_chromatic_number/theorem_1} (accessed 25 December 2026).
+\end{thebibliography}
+
+\end{document}
