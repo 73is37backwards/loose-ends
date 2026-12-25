@@ -225,6 +225,14 @@ a \cdot \log x
     <math><mrow><munder><mi>lim inf</mi><mn>1</mn></munder></mrow></math>
 \log_1^2
     <math><mrow><msubsup><mi>log</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+a_n'
+    <math><mrow><msubsup><mi>a</mi><mi>n</mi><mo>′</mo></msubsup></mrow></math>
+a_n''
+    <math><mrow><msubsup><mi>a</mi><mi>n</mi><mrow><mo>′</mo><mo>′</mo></mrow></msubsup></mrow></math>
+x^2'
+    <math><mrow><msup><mi>x</mi><mrow><mn>2</mn><mo>′</mo></mrow></msup></mrow></math>
+x'_n^2
+    <math><mrow><msubsup><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>n</mi><mn>2</mn></msubsup></mrow></math>
 x^10
     <math><mrow><msup><mi>x</mi><mn>1</mn></msup><mn>0</mn></mrow></math>
 x_12^34
@@ -647,7 +655,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=4eb741">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=72ebe5">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1329,6 +1337,10 @@ A "second" line, it's with <code>code &lt; $5</code> and a * star,<br>broken her
 <a href="beta.html">four</a>
 </td>
 </tr>
+<tr>
+<td>5</td>
+<td>six</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1355,6 +1367,10 @@ theorem x : 1 &lt; 2</code>
 <p>Straight after the code.</p>
 <pre>
 <code>one</code>
+</pre>
+<pre>
+<code>
+</code>
 </pre>
 <h3>Deep</h3>
 <p>End, with 2*3*4 and <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/lean/main.lean#L3">a [nested] name</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">the paper</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/README.md#statement">itself</a>, <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha/lean">the folder</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">all</a>.</p>
@@ -1578,6 +1594,10 @@ theorem x : 1 &lt; 2</code>
 <section>
 <h2>In full</h2>
 <p>No.</p>
+<ul>
+<li>one</li>
+<li>two</li>
+</ul>
 </section>
 
 <section>
@@ -2147,7 +2167,22 @@ theorem x : 1 &lt; 2</code>
 </section>
 <section>
 <h2>In full</h2>
-<p>Yes.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section>
@@ -2517,7 +2552,7 @@ theorem x : 1 &lt; 2</code>
 </section>
 <section>
 <h2>In full</h2>
-<p>No.</p>
+<p>No triangles.</p>
 </section>
 
 <section>
@@ -2891,7 +2926,7 @@ written by hand
 </section>
 <section>
 <h2>In full</h2>
-<p>Yes.</p>
+<p>Yes, triangles.</p>
 </section>
 
 <section>
@@ -3024,7 +3059,7 @@ written by hand
   "result": "False",
   "source": "Moser, 1948 refuted",
   "level": "Fully in Lean",
-  "st": "No.",
+  "st": "No triangles.",
   "ver": "Lean."
  },
  "alpha": {
@@ -3041,7 +3076,7 @@ written by hand
   "result": "The sum a|b is at most ….",
   "source": "Erdős, Problem 1, https://arxiv.org/abs/1234.56789 and https://doi.org/10.1000/xyz_1. proved, fully",
   "level": "Fully in Lean",
-  "st": "Let n≥1. Then a|b, and (x) or y; the bound … holds, and also …, at once. A \"second\" line, it's with code < $5 and a * star, broken here, and there. … A small heading Left a|b Right | side 1 two 3 four one, slanted, a_b_c, _x_y, __x and _so_ goes on two three first second third another inside After the list, see https://example.org/a?b=1&c=(2), or (http://example.org/x_y_). ## not a section theorem x : 1 < 2 Straight after the code. one Deep End, with 2*3*4 and a [nested] name, the paper, itself, the folder, all.",
+  "st": "Let n≥1. Then a|b, and (x) or y; the bound … holds, and also …, at once. A \"second\" line, it's with code < $5 and a * star, broken here, and there. … A small heading Left a|b Right | side 1 two 3 four 5 six one, slanted, a_b_c, _x_y, __x and _so_ goes on two three first second third another inside After the list, see https://example.org/a?b=1&c=(2), or (http://example.org/x_y_). ## not a section theorem x : 1 < 2 Straight after the code. one Deep End, with 2*3*4 and a [nested] name, the paper, itself, the folder, all.",
   "prior": "Known to Gauss, see arXiv https://arxiv.org/pdf/math/0123456 and https://arxiv.org/abs/1234.56789.",
   "ver": "Lean checks it."
  },
@@ -3058,7 +3093,7 @@ written by hand
   "result": "False at n=5",
   "source": "Turán, 1952 refuted",
   "level": "Paper and checks",
-  "st": "No.",
+  "st": "No. one two",
   "ver": "A program."
  },
  "zeta": {
@@ -3074,7 +3109,7 @@ written by hand
   "result": "Yes.",
   "source": "Erdős and Turán, 1961 proved",
   "level": "Fully in Lean",
-  "st": "Yes.",
+  "st": "Yes, triangles.",
   "ver": "Lean."
  },
  "theta": {
@@ -3106,7 +3141,7 @@ written by hand
   "result": "With | a bar",
   "source": "a book, 2001 proved",
   "level": "Paper and checks",
-  "st": "Yes.",
+  "st": "a b c d",
   "ver": "Paper."
  },
  "epsilon": {
@@ -3142,32 +3177,38 @@ written by hand
 
 === add.py says
 (3) then the tests: quick
+new: beta_two
 new: kappa
 new: lambda
-new: mu
 
 === what add.py writes
 --- 
 +++ 
-@@ -8,2 +8,8 @@
+@@ -3,2 +3,4 @@
+ beta | Number theory | 1952 | Turán | Is beta true?
++# draft, to be written in plain words:
++beta_two | Geometry | 1920 | - | Many words any words any words any words any words any words any words any words any words any words four…
+ # draft, to be written in plain words:
+@@ -8,2 +10,6 @@
  epsilon | Number theory | 2020 | A, B, C | Is epsilon true?
 +# draft, to be written in plain words:
 +kappa | Analysis | 2019 | - | Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…
 +# draft, to be written in plain words:
 +lambda | Probability | - | - | Lambda
-+# draft, to be written in plain words:
-+mu | Analysis | 1920 | - | Many words any words any words any words any words any words any words any words any words any words more or…
  zeta | Number theory | 1961 | Erdős, Turán; after Gauss | Is zeta true?
 --- 
 +++ 
-@@ -6,2 +6,8 @@
+@@ -2,2 +2,4 @@
+ beta | No: it fails at 5.
++# draft, to be written in plain words:
++beta_two | So
+ # draft, to be written in plain words:
+@@ -6,2 +8,6 @@
  epsilon | Yes!
 +# draft, to be written in plain words:
 +kappa | It is $a \mid b$ and [this](problems/lambda)
 +# draft, to be written in plain words:
 +lambda | This is an earlier step of Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd length, once more.
-+# draft, to be written in plain words:
-+mu | So
  zeta | Yes.
 
 === build.py after add.py
@@ -3176,6 +3217,21 @@ new: mu
 
 === add.py again
 (3) then the tests: quick
+
+=== add.py draws what is new, old or lost
+(3) it draws alpha beta delta true
+then the tests: quick
+drawing 3 objects
+
+=== add.py draws nothing
+(3) then the tests: quick
+
+=== add.py stops when the drawing fails
+(1) it draws beta zeta true
+drawing 2 objects
+ledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta']' returned non-zero exit status 1.
 
 === every problem has its object
 (0) gone: p/gone.html
@@ -3361,11 +3417,9 @@ heroes.txt: beta has no object
 2 mistakes: nothing was written
 
 === wrong: no common object
-(1) heroes.txt: the pictures of alpha are older than its code. Run: python3 site/add.py
-heroes.txt: the pictures of beta are older than its code. Run: python3 site/add.py
-heroes.txt: loose_end has no object
+(1) heroes.txt: loose_end has no object
 assets/objects.js: loose_end is missing
-4 mistakes: nothing was written
+2 mistakes: nothing was written
 
 === wrong: an old picture
 (1) heroes.txt: the pictures of beta are older than its code. Run: python3 site/add.py
@@ -3435,6 +3489,10 @@ experiences.json: tour: no file assets/stages.js
 === wrong: no page
 (1) experiences.json: tour: no file src/tour.html
 1 mistake: nothing was written
+
+=== wrong: two are enough
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 15
 
 === wrong: a single one
 (1) experiences.json: the front door needs two experiences or more

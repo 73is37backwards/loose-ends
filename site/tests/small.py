@@ -22,6 +22,7 @@ $$\\frac{a}{b} = c$$
 | :--- | :--- |
 | 1 | **two** |
 | 3 | [four](../beta) |
+| 5 | six |
 - one, _slanted_, a_b_c, _x_y, __x and \\_so\\_
   goes on
 - two
@@ -44,17 +45,19 @@ Straight after the code.
 ```
 one
 ```
+```
+```
 #### Deep
 End, with 2*3*4 and [a [nested] name](lean/main.lean#L3), [the paper](paper.pdf), [itself](#statement), [the folder](lean), [all](../../RESULTS.md).
 """.strip(), "- **Lean** checks it.\n\n![a picture](paper.pdf)\n", "Known to [Gauss](http://example.org/?a=1&b=2), see arXiv https://arxiv.org/pdf/math/0123456 and https://arxiv.org/abs/1234.56789."),
- "beta": page("Beta of $\\binom{n}{2}$", "Turán, 1952", "refuted", NONE, "No.", "A program."),
+ "beta": page("Beta of $\\binom{n}{2}$", "Turán, 1952", "refuted", NONE, "No.\n\n- one\n\n- two", "A program."),
  "gamma": page("Gamma, an earlier step", "nobody knows", "partial", NONE, "Half of it.", "By hand."),
  "delta": page("Delta", "Erdős 1900", "Partial", "A. Person (draft under author review)", "For $n=2$ only.", "Mixed."),
  "epsilon": page("Epsilon", "a talk, 2020", "proved", NONE, "Yes.", "Paper."),
- "zeta": page("Zeta", "Erdős and Turán, 1961", "proved", NONE, "Yes.", "Lean."),
- "eta_0007": page("Eta", "a book, 2001", "proved", NONE, "Yes.", "Paper."),
+ "zeta": page("Zeta", "Erdős and Turán, 1961", "proved", NONE, "Yes, triangles.", "Lean."),
+ "eta_0007": page("Eta", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "Paper."),
  "theta": page("Theta", "Zelinsky, 1976", "proved", NONE, "Yes.", "Lean."),
- "iota": page("Iota", "Moser, 1948", "refuted", NONE, "No.", "Lean."),
+ "iota": page("Iota", "Moser, 1948", "refuted", NONE, "No triangles.", "Lean."),
 }
 RESULTS = """# Results
 
@@ -118,10 +121,10 @@ OBJECTS = """  def('loose_end', 'A knot.', () => 1);
 FILES = {"RESULTS.md": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
          **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
          "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
-         "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
+         "site/draw.mjs": "console.log('it draws', ...process.argv.slice(2), /^http:.*site.$/.test(process.env.SITE_URL));process.exit(process.argv.includes('zeta')?1:0)", "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
 def heroes(js):
     """the stamp of an object is the start of the SHA-1 of solid.js, of objects.js without its objects, and of the object. An object goes on until the next one"""
-    L = re.split(r"\n(?=  def)", js); names = [re.search(r"'(\w+)'", x)[1] for x in L]; rest = "solid" + "\n" * (len(L) - 1)
+    L = re.split(r"\n(?=  def)", js); names = [re.search(r"'(\w+)'", x)[1] for x in L]; rest = "solid\n"
     return "".join(f"{s} | --x:{i} | width=\"9{i}\" | {hashlib.sha1((rest + b).encode()).hexdigest()[:10]}\n" for i, (s, b) in enumerate(zip(names, L)))
 def make(top, change=()):
     F = {**FILES, "site/heroes.txt": heroes(OBJECTS + (OWN[0][2] if change is OWN else ""))}
@@ -137,7 +140,7 @@ TEX = r"""a+b ¦ -a+b ¦ (-1) ¦ a=-1 ¦ a - -b ¦ x^{-1} ¦ n! ¦ 3.14x ¦ a_1^
 \frac12 ¦ \frac{a+b}{c} ¦ \dfrac{1}{\sqrt{2}} ¦ \binom{n}{k} ¦ \sqrt[3]{x} ¦ \sqrt x ¦ \widehat{f} ¦ \hat f ¦ \overline{ab} ¦ \bar z ¦ \mathbb R ¦ \mathbb{NZ} ¦ \mathcal{AB} ¦ \mathcal H ¦ \operatorname{ord} ¦ \text{if } x ¦ \mathrm{d}x ¦ a\pmod{n}
 \left(\frac ab\right) ¦ \left. x \right| ¦ \left\{ x \right\} ¦ \bigl(a+b\bigr)^2 ¦ \Bigl[ x \Bigr] ¦ \big| x \big| ¦ \bigl\lfloor x \bigr\rfloor ¦ \begin{cases} a & b \\ c & d \end{cases} ¦ \begin{matrix} 1 & 2 \\ 3 & 4 \\ \end{matrix} ¦ a\,b\;c\:d\ e\quad f\qquad g\!h
 a \le b \ne c ¦ \lfloor x \rfloor - 1 ¦ \lvert x \rvert ¦ \ldots, n ¦ \prime ¦ x_{\max} ¦ {a}{b} ¦ a < b > c ¦ \langle x, y\rangle + 1 ¦ n^{\log n} ¦ \sum_{n \le x} \tau(n) \sim x\log x ¦ 10^{6} ¦ - ¦ \lim_{x \to 0} -x ¦ \exp x, y ¦ |\log x| ¦ a \cdot \log x
-=_a^b ¦ \hat f_1^2 ¦ \widehat{f}_1^2 ¦ \bar z_1^2 ¦ \pmod{n}_1^2 ¦ \big|_1^2 ¦ \,_1^2 ¦ 2_1^2 ¦ {x}_1^2 ¦ \pi_1^2 ¦ \frac12_1^2 ¦ \binom12_1^2 ¦ \sqrt x_1^2 ¦ \sqrt[3]x_1^2 ¦ \mathbb R_1^2 ¦ \mathcal A_1^2 ¦ \text{a}_1^2 ¦ \left(x\right)_1^2 ¦ \bigl(x\bigr)_1^2 ¦ \begin{cases}a\end{cases}_1^2 ¦ \le_1^2 ¦ \int_1^2 ¦ \min_1^2 ¦ \inf_1 ¦ \sup_1 ¦ \lim_1 ¦ \liminf_1 ¦ \log_1^2 ¦ x^10 ¦ x_12^34 ¦ \frac345"""
+=_a^b ¦ \hat f_1^2 ¦ \widehat{f}_1^2 ¦ \bar z_1^2 ¦ \pmod{n}_1^2 ¦ \big|_1^2 ¦ \,_1^2 ¦ 2_1^2 ¦ {x}_1^2 ¦ \pi_1^2 ¦ \frac12_1^2 ¦ \binom12_1^2 ¦ \sqrt x_1^2 ¦ \sqrt[3]x_1^2 ¦ \mathbb R_1^2 ¦ \mathcal A_1^2 ¦ \text{a}_1^2 ¦ \left(x\right)_1^2 ¦ \bigl(x\bigr)_1^2 ¦ \begin{cases}a\end{cases}_1^2 ¦ \le_1^2 ¦ \int_1^2 ¦ \min_1^2 ¦ \inf_1 ¦ \sup_1 ¦ \lim_1 ¦ \liminf_1 ¦ \log_1^2 ¦ a_n' ¦ a_n'' ¦ x^2' ¦ x'_n^2 ¦ x^10 ¦ x_12^34 ¦ \frac345"""
 def formulas():
     sys.path.insert(0, str(SITE)); from tex import mathml; out = []
     for t in re.split(r" ¦ |\n", TEX): out.append(f"{t}\n    {mathml(t)}")
@@ -148,8 +151,8 @@ def formulas():
     return "\n".join(out)
 
 NEW = page("Kappa and the constant $c_1$ of a graph with many edges in every one of its very long and winding cycles of odd length, once more", "Someone, arXiv https://arxiv.org/abs/1904.01234 (posted late)", "proved", NONE, "A sum of primes and of divisors of a number.", "Lean."); LAMBDA = page("Lambda", "old [notes](https://example.org/1812/x)", "partial", NONE, "The measure of a function of two variables.", "Paper.")
-MU = page("M" + "any words " * 10 + "more or so more or not", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with edges and cycles.", "Lean.")
-MORE = [("problems/mu/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("RESULTS.md", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - |\n| [Mu](problems/mu) | So | Lean | - |\n| [Epsilon]")]
+MU = page("M" + "any words " * 10 + "four five six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
+MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("RESULTS.md", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - |\n| [Mu](problems/beta_two) | So | Lean | - |\n| [Epsilon]")]
 OWN = [("site/assets/objects.js", "", "".join(f"  def('{s}', 'Own.', () => 1);\n" for s in README if s not in ("alpha", "beta"))), *((f"site/assets/o/{s}-{t}.avif", "", s + t) for s in README if s not in ("alpha", "beta") for t in ("light", "dark", "light-big", "dark-big"))]
 T, W = "site/problems.txt", "site/answers.txt"; E = "site/experiences.json"
 WRONG = {
@@ -160,7 +163,7 @@ WRONG = {
  "a heading": [("RESULTS.md", "## Refutations", "## Disproofs")], "no link in a line": [("RESULTS.md", "[Beta](problems/beta/)", "Beta, problems/beta")], "five columns": [("RESULTS.md", "| Only $n=2$ |", "| Only | $n=2$ |")], "two lines": [("RESULTS.md", "[Iota](problems/iota/)", "[Iota](problems/beta/)")], "a line of nothing": [("RESULTS.md", "problems/gamma)", "problems/gone)")],
  "no title": [("problems/beta/README.md", "# Beta", "Beta")], "no source": [("problems/beta/README.md", "**Source:** Turán, 1952\n\n", "")], "a section": [("problems/beta/README.md", "## Verification and files", "## Checks")], "two sections": [("problems/beta/README.md", "## Verification and files", "## Statement and result\n\nx\n\n## Verification")], "open code": [("problems/beta/README.md", "A program.", "```\nA program.")], "an author": [("problems/beta/README.md", NONE, "Somebody")], "an author like none": [("problems/beta/README.md", NONE, "(AI)")],
  "two objects": [("site/assets/objects.js", "def('beta'", "def('alpha'")], "an object of nothing": [("site/assets/objects.js", "def('beta'", "def('nothing'")], "no common object": [("site/assets/objects.js", "  def('loose_end', 'A knot.', () => 1);\n", "")], "an old picture": [("site/assets/objects.js", "=> 3", "=> 4")], "every picture is old": [("site/assets/solid.js", "solid", "solid2")], "a lost picture": [("site/assets/o/beta-dark.avif", "", None), ("site/assets/o/beta-light-big.avif", "", None)], "no picture": [("site/heroes.txt", "beta |", "zeta |")],
- "an experience without a name": [(E, '"name": "Points"', '"name": ""')], "of nothing": [(E, '"problem": "iota"', '"problem": "nothing"')], "of a problem without a year": [(T, "iota | Geometry | 1948", "iota | Geometry | -")], "two of one problem": [(E, '"problem": "iota"', '"problem": "theta"')], "a taken name": [(E, '"page": "tour"', '"page": "play"')], "the name of the list": [(E, '"page": "tour"', '"page": "problems"')], "a colour": [(E, '"tint": "geometry"', '"tint": "green"')], "a drawing": [(E, '"room": "two"', '"room": "three"')], "a script": [(E, '["stage"]', '["stages"]')], "a script of the next": [(E, '["seeds"]', '["race"]')], "no script": [("site/assets/tour.js", "", None)], "no page": [("site/src/tour.html", "", None)], "a single one": [(E, json.dumps(ROOMS), json.dumps(ROOMS[:1]))],
+ "an experience without a name": [(E, '"name": "Points"', '"name": ""')], "of nothing": [(E, '"problem": "iota"', '"problem": "nothing"')], "of a problem without a year": [(T, "iota | Geometry | 1948", "iota | Geometry | -")], "two of one problem": [(E, '"problem": "iota"', '"problem": "theta"')], "a taken name": [(E, '"page": "tour"', '"page": "play"')], "the name of the list": [(E, '"page": "tour"', '"page": "problems"')], "a colour": [(E, '"tint": "geometry"', '"tint": "green"')], "a drawing": [(E, '"room": "two"', '"room": "three"')], "a script": [(E, '["stage"]', '["stages"]')], "a script of the next": [(E, '["seeds"]', '["race"]')], "no script": [("site/assets/tour.js", "", None)], "no page": [("site/src/tour.html", "", None)], "two are enough": [(E, json.dumps(ROOMS), json.dumps(ROOMS[:2]))], "a single one": [(E, json.dumps(ROOMS), json.dumps(ROOMS[:1]))],
  "two mistakes": [(T, "| 1952 |", "| 52 |"), (W, "fails at 5.", "fails at 5")],
  "a broken link": [("problems/beta/README.md", "A program.", "[A](x.py) and [B](../../../out.txt)")], "a formula": [("problems/beta/README.md", "No.", "$\\foo$")], "a theorem that is not there": [("site/src/play.html", "main_result}}", "other}}")], "a file that is not there": [("site/src/play.html", "lean/main.lean", "lean/other.lean")], "a sign that is not understood": [("site/src/play.html", "{{pair 0 1 3 2 4 7}}", "{{pair 0 one 3 2 4 7}}{{thing}}{{divs gold}}")]}
 def everything():
@@ -170,6 +173,8 @@ def everything():
         for f in [*sorted(S.glob("*.html")), *sorted((S / "p").glob("*.html"))]: out[str(f.relative_to(S))] = f.read_text().replace("><", ">\n<")
         out["texts.json"] = json.dumps(json.loads((S / "assets/texts.json").read_text()), ensure_ascii=False, indent=1)
         b = (Path(d) / "b").resolve(); make(b, MORE); out["add.py says"] = run(b, "add.py"); L = lambda f, t: "\n".join(x for x in difflib.unified_diff(FILES[f].splitlines(), t.splitlines(), lineterm="", n=1)); out["what add.py writes"] = L(T, (b / T).read_text()) + "\n" + L(W, (b / W).read_text()); out["build.py after add.py"] = run(b, "build.py"); out["add.py again"] = run(b, "add.py")
+        DEF = "  def('{}', 'New.', () => 1);\n"; O = "site/assets/objects.js"
+        for i, (k, change) in enumerate({"add.py draws what is new, old or lost": [(O, "", DEF.format("delta")), (O, "=> 3", "=> 4"), ("site/assets/o/alpha-dark.avif", "", None)], "add.py draws nothing": [], "add.py stops when the drawing fails": [(O, "", DEF.format("zeta"))]}.items()): x = (Path(d) / f"d{i}").resolve(); make(x, change); out[k] = run(x, "add.py")
         o = (Path(d) / "o").resolve(); make(o, OWN); out["every problem has its object"] = run(o, "build.py") + "\n" + re.search(r"<h1>.*", (o / "site/problems.html").read_text())[0]
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")
         for i, (k, change) in enumerate(WRONG.items()): x = (Path(d) / f"w{i}").resolve(); make(x, change); r = run(x, "build.py"); out["wrong: " + k] = r + ("\nIT WROTE" if r[1] != "0" and (x / "site/index.html").exists() else "")

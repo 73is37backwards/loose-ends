@@ -39,7 +39,7 @@ def answer(s):
     return re.sub(r"\s+", " ", re.sub(r"\$[^$]*\$", lambda m: m[0].replace(" | ", r" \mid "), t).replace(" | ", " ∣ "))
 def insert(name, s, line):
     """in alphabetical order, so that two people who add different problems seldom touch the same place"""
-    L = (HERE / name).read_text().splitlines(); at = next((i for i, l in enumerate(L) if l and l[0] != "#" and l.split(" | ")[0] > s), len(L))
+    L = (HERE / name).read_text().splitlines(); at = next((i for i, l in enumerate(L) if l.split(" | ")[0] > s), len(L))
     while at and L[at - 1] == DRAFT: at -= 1
     data.write(HERE / name, "\n".join([*L[:at], DRAFT, line, *L[at:]]) + "\n")
 

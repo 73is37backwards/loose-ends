@@ -13,3 +13,9 @@ length: b.length + ⟦1→2⟧ }, (_, i) => i) | one place more, that nobody rea
 words(F[f][⟦0→1⟧]) | the folded text has the same words
 s + r.rare, ⟦0→1⟧), score, H | one more for every problem: the order is the same
 let at = ⟦0→1⟧; | it always finds the word
+or ⟦9999→10000⟧ | a problem without a year goes last in both cases
+(meta[x]["year"] or ⟦0→1⟧) | without a year the distance is about two thousand years in both cases
+(d["year"] or ⟦0→1⟧) | the same
+if L[⟦1→2⟧:] else L | two names are joined by "and" in both cases
+range(1, n + ⟦1→2⟧) if n % d == 0 | n + 1 does not divide n
+after = ⟦False→True⟧      # just | nothing has been written yet, and that is asked first

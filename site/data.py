@@ -45,8 +45,9 @@ def drafts(): return sorted({m for f in ("problems.txt", "answers.txt") for m in
 
 BLOCK = re.compile(r"^  def\('(" + SLUG + r")', '((?:[^'\\]|\\.)*)'[^\n]*(?:\n(?!  \S)[^\n]*)*(?:\n  \}[^\n]*)?", re.M)
 def objects():
-    """each object, its caption, and a stamp of the code that draws it. A picture with another stamp is out of date (draw.mjs does the same sum)"""
-    t = (ASSETS / "objects.js").read_text(); rest = (ASSETS / "solid.js").read_text() + BLOCK.sub("", t); L = list(BLOCK.finditer(t))
+    """each object, its caption, and a stamp of the code that draws it. A picture with another stamp is out of date (draw.mjs does the same sum).
+    The empty lines that the other objects leave do not count: a new object is one drawing, not all of them again"""
+    t = (ASSETS / "objects.js").read_text(); rest = (ASSETS / "solid.js").read_text() + re.sub(r"\n+", "\n", BLOCK.sub("", t)); L = list(BLOCK.finditer(t))
     return [(m[1], m[2].replace("\\'", "'"), hashlib.sha1((rest + m[0]).encode()).hexdigest()[:10]) for m in L]
 
 cells = lambda l: [c.replace("\x01", "|").strip() for c in re.split(r"(?<!\\)\|", re.sub(r"\$[^$]*\$", lambda m: m[0].replace("|", "\x01"), l))[1:-1]]

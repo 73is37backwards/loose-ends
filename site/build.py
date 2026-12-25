@@ -66,9 +66,9 @@ def md(t, base):
                 if i + 1 < len(L) and not L[i].strip() and re.match(r"\s*([-*]|\d+\.) ", L[i + 1]): i += 1
             out.append(f"<{tag}>" + "".join(f"<li>{inline(x, base)}</li>" for x in items) + f"</{tag}>")
         else:
-            j = i
+            j = i + 1
             while j < len(L) and L[j].strip() and not re.match(r"```|#{2,5} |\||[-*] ", L[j]): j += 1
-            j = max(j, i + 1); b = "\n".join(L[i:j])
+            b = "\n".join(L[i:j])
             out.append(inline(b, base) if re.fullmatch(r"\s*\$\$[^$]+\$\$\s*", b) else f"<p>{inline(b, base)}</p>"); i = j
     return "\n".join(out)
 
@@ -93,7 +93,7 @@ def hero(s): return "".join(f'<img class="{t}" src="../assets/o/{s}-{t}-big.avif
 
 def stamped(m):
     """a file of assets/ is asked for with a stamp of its content, so nobody ever mixes an old script or picture with a new page"""
-    p = m[1].split("assets/", 1)[1]
+    p = m[1].partition("assets/")[2]
     if p not in STAMP: STAMP[p] = hashlib.sha1(OUT["assets/" + p].encode() if "assets/" + p in OUT else (data.ASSETS / p).read_bytes()).hexdigest()[:6]
     return f"{m[1]}?v={STAMP[p]}"
 STAMP = {}
@@ -121,7 +121,7 @@ def problem(s):
     files.append(f'<a class="btn line" href="{GH}tree/main/{base}">All files</a>')
     if not any('class="btn"' in x for x in files): files[0] = files[0].replace("btn line", "btn")
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
-    if len(near) < 4: near += [x for x in order if x != s and x not in near][:4 - len(near)]
+    near = (near + [x for x in order if x != s and x not in near])[:4]
     later = f'<p class="note">This is an earlier step. It is extended by <a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a></p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
     how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
@@ -134,7 +134,7 @@ def problem(s):
 {f'<section><h2>What was known before</h2>{md(d["prior"], base)}</section>' if d["prior"] else ""}
 <section><h2>What has been checked</h2>{how}{md(d["ver"], base)}</section></div>
 <aside><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></aside></div>
-<div class="wrap more"><h2>{"More in " + d["field"].lower() if d["field"] != "Probability" else "More problems"}</h2><div class="cards">{"".join(card(meta[x], "../") for x in near[:4])}</div></div></main>
+<div class="wrap more"><h2>{"More in " + d["field"].lower() if d["field"] != "Probability" else "More problems"}</h2><div class="cards">{"".join(card(meta[x], "../") for x in near)}</div></div></main>
 """ + FOOT + "</body></html>\n"
     write(f"p/{s}.html", page)
 for s in order:
@@ -204,7 +204,7 @@ def page_of(i, e):
     write(e["page"] + ".html", head(esc(e["title"]), esc(e["desc"]), extra=(*libs(e["needs"], after["room_needs"]), e["script"], "rooms"), e=True, base=FLAT).replace('class="nav"', 'class="nav over"') + t + "</main>\n" + FOOT + "</body></html>\n")
 for i, e in enumerate(ROOMS): page_of(i, e)
 door = ", ".join(f'"{e["page"]}"' for e in ROOMS)
-write("index.html", HEAD.format(title="Loose Ends", desc="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", up="", js="").replace("<script>try", f"""<script>{{let L=[{door}];try{{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}}catch{{}}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{{localStorage.setItem("last",to)}}catch{{}}location.replace(to+".html")}}</script><script>try""", 1)
+write("index.html", HEAD.format(title="Loose Ends", desc="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", up="", js="").replace("<script>try", f"""<script>{{let L=[{door}];try{{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}}catch{{}}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{{localStorage.setItem("last",to)}}catch{{}}location.replace(to+".html")}}</script><script>try""")
       + '<main id="main" class="wrap door"><h1>Loose Ends</h1><p>Open problems in mathematics, and what became of them.</p><div class="row">' + "".join(f'<a class="btn line" href="{e["page"]}.html">{esc(e["name"])}</a>' for e in ROOMS) + '<a class="btn" href="problems.html">All problems</a></div></main></body></html>\n')
 
 if errors: stop(list(dict.fromkeys(errors)))
