@@ -1,7 +1,7 @@
 module
 
-public import problems.steinerberger_distance_variance.lean.EuclideanNegativeType
-public import problems.steinerberger_distance_variance.lean.GeneralHeight
+public import problems.steinerberger_sphere_sequence.lean.Support.EuclideanNegativeType
+public import problems.steinerberger_sphere_sequence.lean.Support.GeneralHeight
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Tactic
 

@@ -13,11 +13,11 @@ If neither applies, change candidate. If the literature already settles the stat
 
 ## Search sources
 
-Search by the original authors and question number, arXiv identifier (with and without version suffix), DOI, mathematical statement and equivalent reformulations. Include spelling variations, aliases, and distinctive formula fragments. For GitHub, search **issues, open and closed PRs, repository text, default branch and relevant active branches**; do not rely on a README or a single web-search result. Follow links to the actual statement and proof, and compare their scopes and dates. If a local checkout or index is used, record the fetched revision and refresh it before publication.
+Search by the original authors and question number, arXiv identifier (with and without version suffix), DOI, mathematical statement and equivalent reformulations. Include spelling variations, aliases, and distinctive formula fragments. For GitHub, search **issues, open and closed PRs, repository text, default branch and relevant active branches**; do not rely on a README or a single web-search result. Run unscoped global searches as well as direct searches within the named stores; new independent repositories may not be indexed by ordinary web search. Follow links to the actual statement and proof, and compare their scopes and dates. If a local checkout or index is used, record the fetched revision and refresh it before publication.
 
 ### Primary literature and official problem records
 
-- Original paper, journal, author website and updated arXiv versions; search [arXiv](https://arxiv.org/), [zbMATH Open](https://zbmath.org/), [Crossref](https://search.crossref.org/), [Google Scholar](https://scholar.google.com/) and relevant references/citing papers.
+- Original paper, journal, author website and updated arXiv versions; search [arXiv](https://arxiv.org/), [zbMATH Open](https://zbmath.org/), [Crossref](https://search.crossref.org/), [OpenAlex](https://openalex.org/), [DataCite Commons](https://commons.datacite.org/), [Google Scholar](https://scholar.google.com/) and relevant references/citing papers.
 - [Erdős Problems](https://www.erdosproblems.com/), including the exact problem's forum; [OEIS](https://oeis.org/) including references and internal history; [MathOverflow](https://mathoverflow.net/); authoritative subject-specific lists and author announcements.
 - [Hexagon](https://hexagonmath.org/), [Zenodo](https://zenodo.org/) and [Preprints.org](https://www.preprints.org/): check current manuscripts, version history and associated code.
 
@@ -35,6 +35,10 @@ Search by the original authors and question number, arXiv identifier (with and w
 | [Open Math Results](https://github.com/kolinhuang0427/open-math-results) | Exact question identifiers and proof files. |
 | [Rethlas results](https://github.com/frenzymath/Rethlas_results) | Manuscript index and associated research papers. |
 | [AIM](https://github.com/MColbrook/AIM) | Resolution archive and reviews, especially analysis/operator theory. |
+| [Kiwi Math](https://github.com/aadrianvv/kiwi-math-slopdrop) | Full problem tree, proof files, companion results, dated review reports and earliest commits. |
+| [Truth Mines](https://github.com/tomato414941/truth-mines) | Open and closed PRs, formal statements and first proof commits. |
+| [mxym/math](https://github.com/mxym/math) | Research directories, PRs and exact theorem statements. |
+| [OpenRSI physics-commons](https://github.com/OpenRSI-Foundation/physics-commons), [unsolved-science](https://github.com/Okidoki9903/unsolved-science) | Issues and PRs, linked proof repositories and precise scope. |
 
 ### Registries and cross-project claim indexes
 

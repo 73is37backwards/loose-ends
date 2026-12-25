@@ -26,12 +26,11 @@ Unless a subnamespace is shown, all names above are within `SphereSequence`. Eve
 
 Repository pin: Lean 4.36.0, mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Full repository-layout build for the 35 new source modules passed. A separate dependency-closed cold rebuild of those 35 modules succeeded with warning-as-error, using only the pinned Mathlib caches and the checked compiled distance-variance dependency. A complete `Lean.collectAxioms` environment scan of **all 844 declarations owned by these 35 modules** found only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, `native_decide`, additional axioms, or unformalized external mathematical hypotheses are used.
 
-The reused distance-variance modules are part of the repository's separately verified development; this proof does not duplicate them. The dependency's full pinned cold build and exact-head CI were previously verified at commit `22ce284066b6098c4cf8eb937065244a617495be`. The current result also receives its own exact-head repository CI and axiom check.
+The 26 transitive support modules were previously checked within the distance-variance development (commit `22ce284066b6098c4cf8eb937065244a617495be`). They were relocated unchanged except for import paths into `lean/Support/` after an earlier matching distance-variance result was identified. They remain necessary dependencies, not separate novelty claims. Repository-level CI checks the moved modules and headline axioms. A fresh dependency-closed, warning-as-error local build of all 61 modules (35 original plus 26 support) passed on 25 December 2026 after the move; the all-owner kernel audit checked 1,348 declarations, finding only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Reproduce from repository root:
 
 ```sh
-lake build problems.steinerberger_distance_variance.lean.main
 lake build problems.steinerberger_sphere_sequence.lean.main
 lake env python3 problems/steinerberger_sphere_sequence/scripts/check.py
 lake env lean problems/steinerberger_sphere_sequence/scripts/audit.lean
@@ -40,7 +39,7 @@ python3 problems/steinerberger_sphere_sequence/scripts/check_sequence.py
 python3 problems/steinerberger_sphere_sequence/scripts/check_sequence.py --energy
 ```
 
-The check script copies the new sources into a fresh root and isolates them from the repository's existing build outputs. It reuses the already verified prior problem's compiled module tree, not any precompiled new source. The all-owner audit rejects unexpected axioms by declaration and module name.
+The standalone check copies the source closure, including all 26 support modules, into a fresh root and isolates it from the repository's existing build outputs. The all-owner audit rejects unexpected axioms by declaration and module name.
 
 ## Additional finite checks
 
