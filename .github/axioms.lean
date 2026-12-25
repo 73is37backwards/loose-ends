@@ -114,6 +114,7 @@ import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
 import problems.fu_li_reverse_rogozin.lean.main
+import problems.eberhart_quadrisection_nonagon.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -843,3 +844,9 @@ import problems.fu_li_reverse_rogozin.lean.main
 #print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum_peaks
 #print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_fin_entropy
 #print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_equal_peak
+#print axioms Eberhart.nonagon_eq_hull
+#print axioms Eberhart.extreme_points_nonagon
+#print axioms Eberhart.nonagon_area
+#print axioms Eberhart.each_area_126
+#print axioms Eberhart.continuum_quadrisections
+#print axioms Eberhart.eberhart_counterexample
