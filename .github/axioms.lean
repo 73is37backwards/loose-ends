@@ -117,6 +117,7 @@ import problems.fu_li_reverse_rogozin.lean.main
 import problems.eberhart_quadrisection_nonagon.lean.main
 import problems.freiman_restricted_deficit.lean.main
 import problems.radnaasumberel_weighted_hull_areas.lean.main
+import problems.erdos_0610.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -869,3 +870,7 @@ import problems.radnaasumberel_weighted_hull_areas.lean.main
 #print axioms Radnaasumberel.weighted_triangle_supremum
 #print axioms Radnaasumberel.balanced_hit_formula
 #print axioms Radnaasumberel.triangle_area_sum_bound
+#print axioms Clique610.erdos610_sqrt_log_bound
+#print axioms Clique610.erdos610_first_question
+#print axioms Clique610.erdos610_transversal_sqrt_log_bound
+#print axioms Clique610.erdos610_transversal_explicit
