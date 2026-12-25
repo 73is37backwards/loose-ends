@@ -11,6 +11,7 @@ FIELDS = {"Number theory": "number", "Combinatorics": "combinatorics", "Graph th
 OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of RESULTS.md
 SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a README. One with another name would not be on the site
 PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
+HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
 LIMIT = {"question": 110, "answer": 300}      # a card has room for four lines, an answer is a few sentences
 LIBS = ("s3-core", "s3-minima", "circle-core", "race-core", "stage", "seeds")      # in the order in which they have to run
 SLUG = r"[a-z0-9_]+"; DRAFT = "# draft, to be written in plain words:"; FILES = {"problems.txt": 5, "answers.txt": 2, "heroes.txt": 4}

@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs'; import { join } from 'node:path'; import { ROOMS, SITE, done, sleep, tab } from './chrome.mjs';
 let bad = 0; const say = (...x) => { bad++; console.log('  PROBLEM', ...x); }, css = readFileSync(join(SITE, 'assets/site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-const PLAYS = ROOMS.map(e => e.page + '.html'), ALL = [...PLAYS, 'experiences.html', 'problems.html', 'p/oneill_spiro_s3.html'];
+const PLAYS = ROOMS.map(e => e.page + '.html'), ALL = [...PLAYS, 'experiences.html', 'problems.html', 'p/oneill_spiro_s3.html', '404.html'];
 /* ---- the style sheet. rule: shapes, shadows, two-speeds, grid-4 ---- */
 for (const [, v] of css.matchAll(/border-radius:([^;}]+)/g)) if (!/^(0|50%)$/.test(v.trim())) say('a rounded rectangle:', v);
 for (const [, v] of css.matchAll(/box-shadow:([^;}]+)/g)) if (v !== 'var(--float)') say('a shadow:', v);
@@ -40,7 +40,7 @@ for (const [w, h] of [[1440, 900], [390, 844], [360, 740]]) job('top-bar, note, 
     if (await t.js('__slid')) say(name, p, 'the mark of a selector moves by itself when the page opens');
     const b = await t.js(`[...document.querySelectorAll('.brand,.nav .tray')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.height),Math.round(r.bottom),r.left,r.right]})`); if (new Set(b.map(x => x[0] + ',' + x[1])).size > 1 || b[0][0] !== 40) say(name, p, 'the top bar is not on one line:', JSON.stringify(b)); for (let i = 1; i < b.length; i++) if (b[i][2] < b[i - 1][3] + 3 || b[i][3] > w) say(name, p, 'the top bar does not fit:', JSON.stringify(b));
     const to = await t.js(`document.querySelector('.brand').href`); if (to.endsWith('/' + p) || !PLAYS.includes(to.split('/').pop())) say(name, p, 'the name leads to', to);
-    if (p.startsWith('p/')) continue; for (const k of ['dark', 'light', 'auto']) { await t.js(`document.querySelector('.theme [data-t=${k}]').click()`); await sleep(500); const off = await t.js(`(()=>{const i=document.createElement('i');document.body.append(i);const L=Object.keys(Flat.P).filter(k=>{i.style.color='var(--'+k+')';return getComputedStyle(i).color!==Flat.P[k]});i.remove();return L})()`); if (off.length) say(name, p, k, 'canvas colours differ from the style sheet:', off.join()); }
+    if (!await t.js('!!window.Flat')) { if (PLAYS.includes(p) || p === 'problems.html') say(name, p, 'has nothing that draws'); continue; } for (const k of ['dark', 'light', 'auto']) { await t.js(`document.querySelector('.theme [data-t=${k}]').click()`); await sleep(500); const off = await t.js(`(()=>{const i=document.createElement('i');document.body.append(i);const L=Object.keys(Flat.P).filter(k=>{i.style.color='var(--'+k+')';return getComputedStyle(i).color!==Flat.P[k]});i.remove();return L})()`); if (off.length) say(name, p, k, 'canvas colours differ from the style sheet:', off.join()); }
   }
   await t.close();
 });

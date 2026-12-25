@@ -2,6 +2,7 @@ name: CI
 
 # One plan and one gate. changes.py says which parts a change touches, only those are checked, and
 # `build`, the check that main requires, passes when every one of them did.
+# On main, publish.yml then puts the website online if the change touches something that it shows.
 on:
   push:
     branches: [main]
@@ -25,6 +26,7 @@ jobs:
     outputs:
       lean: ${{ steps.plan.outputs.lean }}
       site: ${{ steps.plan.outputs.site }}
+      pages: ${{ steps.plan.outputs.pages }}
     steps:
       # The whole history without its files: enough to compare two commits, and light.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,3 +79,12 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: python3 .github/changes.py gate
+
+  publish:
+    needs: [changes, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.changes.outputs.site == 'true' || needs.changes.outputs.pages == 'true')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml

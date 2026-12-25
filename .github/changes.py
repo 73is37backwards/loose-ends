@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages", "manifest", "plan"); ALL = {k: True for k in CHECKS}
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
 LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)"
-SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/site\.yml"
+SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
 PAGES = r"RESULTS\.md|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 

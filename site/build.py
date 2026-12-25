@@ -72,12 +72,13 @@ def md(t, base):
             out.append(inline(b, base) if re.fullmatch(r"\s*\$\$[^$]+\$\$\s*", b) else f"<p>{inline(b, base)}</p>"); i = j
     return "\n".join(out)
 
+HOME = data.HOME; BASE = re.sub(r"https?://[^/]+", "", HOME)      # where the site lives, and its path there
 SCRIPTS = ("shell",); FLAT = ("shell", "flat")      # the 3D code is loaded by shell.js when somebody turns an object
 HEAD = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <script>try{{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}}catch{{}}addEventListener("pagereveal",e=>{{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{{}})}})</script>
-<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/site.css">{js}<meta name="generator" content="site/build.py"></head>
+<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/icon.png"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/site.css">{js}<meta name="generator" content="site/build.py"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 """
 NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" data-up="{up}" data-rooms="{rooms}" aria-describedby="dice">Loose Ends</a><span class="dice" id="dice"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M23 6H1M6 1 1 6l5 5"/></svg>Open a random experience</span><span class="beta">beta</span></div>
@@ -97,13 +98,24 @@ def stamped(m):
     if p not in STAMP: STAMP[p] = hashlib.sha1(OUT["assets/" + p].encode() if "assets/" + p in OUT else (data.ASSETS / p).read_bytes()).hexdigest()[:6]
     return f"{m[1]}?v={STAMP[p]}"
 STAMP = {}
+def shared(name, page):
+    """what other places show of a page when somebody shares its link: its title, its first words and a picture (share.mjs makes them).
+    The question of a problem says more than its formal title. Whoever reads the page without scripts, as they do, finds the front door too"""
+    title = re.search(r"<h1[^>]*>(.*?)</h1>", page)[1] if name.startswith("p/") else re.search(r"<title>(.*?)(?: · Loose Ends)?</title>", page)[1]
+    desc = re.search(r'<meta name="description" content="([^"]*)"', page)[1]; desc = desc[len(title):].strip() if desc.startswith(title) else desc; here = HOME + ("" if name == "index.html" else name); picture = HOME + "share/" + ("experiences" if name in ("index.html", "404.html") else name[:-5]) + ".jpg"
+    if name == "404.html": return '<meta name="robots" content="noindex">'
+    PUBLIC.append(here)
+    return f'<link rel="canonical" href="{here}"><meta property="og:site_name" content="Loose Ends"><meta property="og:type" content="{"article" if name.startswith("p/") else "website"}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{here}"><meta property="og:image" content="{picture}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+PUBLIC = []
+
 def write(name, page):
     """scripts go last and in order: there every browser waits for the style sheet before running them (Safari does not with defer)"""
     js = "".join(f'<script src="{x}"></script>' for x in re.findall(r'<link rel="preload" href="([^"]+)" as="script">', page)); assert page.count("</body>") == 1
-    OUT[name] = re.sub(r'(?<=[" ])((?:\.\./)?assets/[\w./-]+\.(?:js|css|avif|json))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
+    page = page.replace('<meta name="generator"', shared(name, page) + '<meta name="generator"', 1)
+    OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|json))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
 def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS):
     js = "".join(f'<link rel="preload" href="{up}assets/{x}.js" as="script">' for x in (*base, *extra)); cur = ' aria-current="page"'
-    return HEAD.format(title=title, desc=desc, up=up, js=css + js + "<noscript><style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style></noscript>") + NAV.format(up=up, rooms=" ".join(e["page"] for e in ROOMS), e=cur if e else "", p=cur if p else "")
+    return HEAD.format(title=title, desc=desc, up=up, js=css + js + "<noscript><style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style></noscript>") + NAV.format(up=up, rooms=" ".join(e["page"] for e in ROOMS), e=cur if e else "", p=cur if p else "")
 
 order = sorted(meta, key=lambda s: (meta[s]["year"] or 9999, s))
 tint = lambda d: f'style="--t:var(--{FIELDS[d["field"]]})"'
@@ -126,7 +138,8 @@ def problem(s):
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
     how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
     facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), ("Author of the result", inline(d["author"][:1].upper() + d["author"][1:], base)), ("Source", inline(d["source"], base))]
-    page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + (d["short"] if "$" not in d["short"] else d["outcome"] + ".")), "../") + f"""<main id="main">
+    words = " ".join(x for x in re.split(r"(?<=[.!?]) (?=[A-Z])", d["short"]) if "$" not in x) or f"{d['outcome']}. " + (f"A question by {d['who']}" + (f", {d['year']}." if d["year"] else ".") if d["who"] != "-" else "See what is known.")      # a formula cannot go in a description
+    page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + words), "../") + f"""<main id="main">
 <div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
 <figure><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/objects.js" role="img" aria-label="{esc(G[d["obj"]]["cap"])}" style="{G[d["obj"]]["place"]}">{hero(d["obj"])}</div><figcaption>{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</figcaption></figure></div>
 <div class="wrap body"><div class="text">{answer}
@@ -211,6 +224,13 @@ for i, e in enumerate(ROOMS): page_of(i, e)
 door = ", ".join(f'"{e["page"]}"' for e in ROOMS)
 write("index.html", HEAD.format(title="Loose Ends", desc="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", up="", js="").replace("<script>try", f"""<script>{{let L=[{door}];try{{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}}catch{{}}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{{localStorage.setItem("last",to)}}catch{{}}location.replace(to+".html")}}</script><script>try""")
       + '<main id="main" class="wrap door"><h1>Loose Ends</h1><p>Open problems in mathematics, and what became of them.</p><div class="row">' + "".join(f'<a class="btn line" href="{e["page"]}.html">{esc(e["name"])}</a>' for e in ROOMS) + '<a class="btn" href="problems.html">All problems</a></div></main></body></html>\n')
+
+# GitHub shows this page for every address that does not exist, at any depth: its links start at the root
+write("404.html", head("Nothing here · Loose Ends", "This page does not exist.", BASE) + f"""<main id="main">
+<div class="top wrap lost" style="--t:var(--combinatorics)"><div class="txt"><p class="tag">Page not found</p><h1>This thread leads nowhere</h1><p class="formal">The address may have a mistake, or the page may have a new name.</p><div class="row"><a class="btn" href="{BASE}problems.html">See all the problems</a><a class="btn line" href="{BASE}experiences.html">Experiences</a></div></div>
+<figure><div class="obj" data-o="{data.COMMON}" data-code="{BASE}assets/solid.js {BASE}assets/objects.js" role="img" aria-label="A thread with two loose ends." style="{G[data.COMMON]["place"]}">{hero(data.COMMON).replace("../", BASE)}</div></figure></div></main>
+""" + FOOT + "</body></html>\n")
+OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{x}</loc></url>\n" for x in PUBLIC) + "</urlset>\n"
 
 if errors: stop(list(dict.fromkeys(errors)))
 changed = sum(data.write(HERE / k, t) for k, t in OUT.items())

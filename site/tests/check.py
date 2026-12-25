@@ -33,7 +33,10 @@ class Page(HTMLParser):
     def handle_data(s, d):
         if not {'script', 'style', 'code'} & set(s.stack): s.text.append(d)
 
-errors, count = [], Counter()
+errors, count = [], Counter(); ROOT = urlparse(data.HOME).path
+def place(f, l):
+    """the file behind an address of the page f. The page for wrong addresses starts them at the root"""
+    x = unquote(urlparse(l).path); return (SITE / x[len(ROOT):] if x.startswith(ROOT) else f.parent / x).resolve()
 try: meta, G, ROOMS = data.load()
 except data.Bad as b: print(*b.errors, sep='\n'); print(f'{len(b.errors)} problems found'); sys.exit(1)
 files = [*SITE.glob('*.html'), *(SITE / 'p').glob('*.html')]
@@ -56,15 +59,16 @@ for f, p in pages.items():
             count['repository'] += 1; t = REPO / unquote(g[1])
             if not t.exists(): say(f'not in the repository: {g[1]}')
             elif g[2] and not re.search(r'\b(theorem|lemma)\b', t.read_text().splitlines()[int(g[2]) - 1]): say(f'no theorem on that line: {l}')
+        elif l.startswith(data.HOME): count['public'] += 1; (SITE / (l[len(data.HOME):] or 'index.html')).is_file() or say(f'missing {l!r}')
         elif urlparse(l).scheme: count['external, not tested'] += 1
         else:
-            u = urlparse(l); t = (f.parent / unquote(u.path)).resolve() if u.path else f
+            u = urlparse(l); t = place(f, l) if u.path else f
             count['internal'] += 1
             if not l or l == '#' or not t.is_file(): say(f'missing {l!r}')
             elif u.fragment and t in pages and u.fragment not in pages[t].ids: say(f'missing anchor {l}')
 
 # files that nobody asks for. Those that git ignores do not go out
-used = {(f.parent / unquote(urlparse(l).path)).resolve() for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
+used = {place(f, l) for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
 used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
 kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
@@ -76,14 +80,14 @@ for p in objects:
     for t in ('light', 'dark', 'light-big', 'dark-big'):
         if not (SITE / f'assets/o/{p}-{t}.avif').exists(): errors.append(f'no picture: {p}-{t}')
 if {f.stem for f in files if f.parent.name == 'p'} != slugs: errors.append('pages and problems differ')
-if {f.stem for f in files if f.parent == SITE} != {'index', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
+if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
 
 for f in files:      # rule: scripts-last
     s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)      # index.html only sends the visitor to an experience
     if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
     for x in re.findall(r'(?:src|href|data-code|data-texts)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
-            if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith(('.woff2', '.svg')): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
+            if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith(('.woff2', '.svg', 'icon.png')): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
 
 # weight, as it travels. More than this is a decision, not an accident: make the thing lighter, or raise the number here
 kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)

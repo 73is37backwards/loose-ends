@@ -34,6 +34,14 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 - `cover.py` lists the code that no test has run. Code that cannot be tested says why, in a comment `untested: why`.
 - `mutants.py` writes small mistakes into a copy, one at a time, and lists those that no test notices. Changes that make no difference are in `same.txt`, with the reason. The round does it for the builder, the mathematics and the search; for what moves and is drawn it takes ten minutes, so it is by hand: `python3 site/test.py mutants`, best after changing a script.
 
+## Publishing
+
+When a commit on `main` passes its checks and changes something that the site shows, [the workflow](../.github/workflows/publish.yml) runs `python3 site/publish.py folder` and sends the folder to GitHub Pages. It can also be started by hand, from the Actions tab. The folder has the pages, the parts of `assets/` that they ask for, a picture of each page for the links that people share (`share.mjs`) and `sitemap.xml`; the tests, the sources and this file stay out.
+
+- The public address is `HOME` in `data.py`. With a domain of its own, only that line changes.
+- The local server also has the site at `/loose-ends/`, as GitHub does, and shows `404.html` for an address that does not exist.
+- `published.py` makes the folder and walks through it with nothing else at hand, so a file that is missing there is found before it is public.
+
 ## A new problem
 
 1. Add its folder to `problems/` and its line to `RESULTS.md`, as always. The site can wait: until step 2 it is built without the new problem, and says so.

@@ -33,7 +33,7 @@ VIEWS = {"light": (1440, 850, False), "dark": (1440, 850, True), "phone": (390, 
 if set(PARTS) - {*VIEWS, "back", "smooth"}: P.kill(); sys.exit(__doc__)
 for w, h, dark in (VIEWS[p] for p in PARTS if p in VIEWS):
     tell(do="size", w=w, h=h, dark=dark)
-    for p in (*PLAYS, "experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html"):
+    for p in (*PLAYS, "experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html", "404.html"):
         os.environ.get("TALK") and print(f"{time.time() - T0:.1f}", w, dark, p, flush=True); go(p); n = 0
         while n < 24 and not js(f"scrollTo({{top:{n}*innerHeight*.9,behavior:'instant'}});await new Promise(r=>setTimeout(r,350));return scrollY+innerHeight>=document.documentElement.scrollHeight-2"): sound(f"{p} at {w}{' dark' if dark else ''}:"); n += 1
         sound(f"{p} at {w}{' dark' if dark else ''}:")

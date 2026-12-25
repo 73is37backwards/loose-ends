@@ -61,6 +61,8 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
 - While the site is a beta, the word stands under its name, small and pale.
+- ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
+- ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
 
 ## Objects in space
 

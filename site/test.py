@@ -5,7 +5,8 @@ quick    the build, the data, the mathematics and the search: without a browser,
 all      quick, then everything in Chrome, the photographs, small mistakes written on purpose, which code has run, and Safari on a Mac (default).
          A test is left out when nothing that it looks at has changed since it passed on this computer: tests/memory.py says how that is known
 again    all, and every test, whatever it remembers
-ci       what does not depend on how fast the computer is: quick, every page at every width, the objects, hundreds of problems, small mistakes.
+ci       what does not depend on how fast the computer is: quick, every page at every width, the objects, hundreds of problems, small mistakes,
+         and the folder that is published.
          A machine without a graphics card moves in jerks, and what plays and drags would fail there for no reason: run all before a pull request
 accept   takes the drawings and new photographs of every screen as the good ones. Look at the pages first: this is the review
 <name>   only the tests whose name contains it, such as: play, browser, safari. `mutants` also writes mistakes into what moves and is drawn: ten minutes
@@ -20,8 +21,8 @@ def node(name, *a): return ["node", str(T / name), *a]
 def py(name, *a): return [PY, str(T / name), *a]
 QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
 CHROME = {"design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "light", "dark", "pages", "narrow")},
-          "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py")}
-STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "objects", "scale")}
+          "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py"), "published": py("published.py")}
+STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "objects", "scale", "published")}
 SAFARI = {f"safari {x}": py("safari.py", x) for x in ("light", "dark", "phone", "narrow", "back")}
 ALONE = {"browser speed": node("browser.mjs", "", "speed"), "safari smooth": py("safari.py", "smooth")}      # they measure time: nothing else may run
 MUTANTS = {f"mutants {x}": py("mutants.py", x, n, str(time.localtime().tm_yday)) for x, n in (("core", "60"), ("data", "60"), ("pages", "16"))}      # other mistakes every day; without a number, all of them
@@ -44,7 +45,7 @@ def whole(): return [f for f in subprocess.run(["git", "ls-files", "-co", "--exc
 def asked(tests, hands, again=False, cover=None):
     """the tests that look at something that has changed since they passed. again: all of them. cover: the folder where each one leaves which code it ran"""
     def one(item):
-        name, cmd = item; place = MEM.place(name) / "cover"; also = [HERE / f for f in whole()] if name.startswith(("scale", "mutants")) else []
+        name, cmd = item; place = MEM.place(name) / "cover"; also = [HERE / f for f in whole()] if name.startswith(("scale", "mutants", "published")) else []
         if not again and MEM.same(name, name_of(cmd), also) and (cover is None or place.is_dir()): UNCHANGED.append(name); return True
         MEM.forget(name); log = set(); t = time.time(); env = {"SITE_URL": serve.start(log=log)}
         if cover is not None: shutil.rmtree(place, ignore_errors=True); place.mkdir(parents=True); env["COVER"] = str(place)

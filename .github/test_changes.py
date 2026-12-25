@@ -13,7 +13,7 @@ class Plan(unittest.TestCase):
         for files, want in {
             ("problems/b/lean/main.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
-            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
+            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
             ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
             ("problems/zarankiewicz_rl_14x4/data/x.txt",): {"manifest"}, ("problems/zarankiewicz_rl_14x4/README.md",): {"manifest", "pages"},
@@ -86,9 +86,14 @@ class Gate(unittest.TestCase):
 class Workflows(unittest.TestCase):
     def test_they_use_what_the_plan_gives(self):
         t = (HERE / "workflows/ci.yml").read_text(); out = re.search(r"    outputs:\n((?:      .*\n)+)", t)[1]; given = set(re.findall(r"^      (\w+): \$\{\{ steps\.plan\.outputs\.\1 \}\}$", out, re.M))
-        self.assertEqual(given, {"lean", "site"}); self.assertEqual(set(re.findall(r"steps\.plan\.outputs\.(\w+)", t)), set(c.CHECKS)); self.assertEqual(set(re.findall(r"needs\.changes\.outputs\.(\w+)", t)), given)
-        jobs = re.findall(r"^  (\w+):\n", t.split("\njobs:\n")[1], re.M); self.assertEqual(jobs, ["changes", *sorted(given), "build"]); self.assertIn("needs: [changes, lean, site]\n    if: always()", t)
-        for j in given: self.assertIn("workflow_call:", (HERE / f"workflows/{j}.yml").read_text()); self.assertIn(f"  {j}:\n    needs: changes\n    if: needs.changes.outputs.{j} == 'true'\n    uses: ./.github/workflows/{j}.yml\n", t)
+        self.assertEqual(given, {"lean", "site", "pages"}); self.assertEqual(set(re.findall(r"steps\.plan\.outputs\.(\w+)", t)), set(c.CHECKS)); self.assertEqual(set(re.findall(r"needs\.changes\.outputs\.(\w+)", t)), given)
+        jobs = re.findall(r"^  (\w+):\n", t.split("\njobs:\n")[1], re.M); self.assertEqual(jobs, ["changes", "lean", "site", "build", "publish"]); self.assertIn("needs: [changes, lean, site]\n    if: always()", t)
+        for j in ("lean", "site"): self.assertIn("workflow_call:", (HERE / f"workflows/{j}.yml").read_text()); self.assertIn(f"  {j}:\n    needs: changes\n    if: needs.changes.outputs.{j} == 'true'\n    uses: ./.github/workflows/{j}.yml\n", t)
+
+    def test_only_main_is_published_and_only_after_the_gate(self):
+        t = (HERE / "workflows/ci.yml").read_text().split("\n  publish:\n")[1]; self.assertIn("needs: [changes, build]\n", t); self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (", t); self.assertNotIn("always()", t)
+        p = (HERE / "workflows/publish.yml").read_text(); self.assertIn("if: github.ref == 'refs/heads/main'\n", p); self.assertIn("ref: main\n", p)
+        for f in (HERE / "workflows").glob("*.yml"): self.assertEqual("pages: write" in f.read_text(), f.name in ("ci.yml", "publish.yml"), f.name)
 
     def test_nothing_else_starts_by_itself(self):
         for f in (HERE / "workflows").glob("*.yml"): t = f.read_text(); self.assertEqual("pull_request:" in t, f.name == "ci.yml", f.name); self.assertIn("permissions:\n  contents: read\n", t); self.assertNotRegex(t, r"uses: [^.\s]\S*@(?![0-9a-f]{40} # v)")

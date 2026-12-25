@@ -258,12 +258,13 @@ x^
 
 === build.py says
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 
 === again
 (0) 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 0
 
 === files
+404.html 644
 assets/texts.json 644
 experiences.html 644
 experiences.json 644
@@ -286,6 +287,95 @@ src/tour.html 644
 third.html 644
 tour.html 644
 
+=== 404.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing here · Loose Ends</title>
+<meta name="description" content="This page does not exist.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="/loose-ends/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/loose-ends/assets/icon.png">
+<link rel="preload" href="/loose-ends/assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/loose-ends/assets/site.css?v=16e4ba">
+<link rel="preload" href="/loose-ends/assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<meta name="robots" content="noindex">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="/loose-ends/index.html" data-up="/loose-ends/" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="/loose-ends/experiences.html">Experiences</a>
+<a href="/loose-ends/problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap lost" style="--t:var(--combinatorics)">
+<div class="txt">
+<p class="tag">Page not found</p>
+<h1>This thread leads nowhere</h1>
+<p class="formal">The address may have a mistake, or the page may have a new name.</p>
+<div class="row">
+<a class="btn" href="/loose-ends/problems.html">See all the problems</a>
+<a class="btn line" href="/loose-ends/experiences.html">Experiences</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="/loose-ends/assets/solid.js?v=69e699 /loose-ends/assets/objects.js?v=a6b79b" role="img" aria-label="A thread with two loose ends." style="--x:0">
+<img class="light" src="/loose-ends/assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="/loose-ends/assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+</figure>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="/loose-ends/assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
 === experiences.html
 <!doctype html>
 <html lang="en">
@@ -296,6 +386,7 @@ tour.html 644
 <meta name="description" content="Problems you can touch: play with them, and see why the answer is what it is.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -306,8 +397,18 @@ tour.html 644
 <link rel="preload" href="assets/seeds.js?v=4d1adc" as="script">
 <link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/experiences.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experiences">
+<meta property="og:description" content="Problems you can touch: play with them, and see why the answer is what it is.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/experiences.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/experiences.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -422,8 +523,19 @@ tour.html 644
 <script>{let L=["play", "tour", "third"];try{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}catch{}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{localStorage.setItem("last",to)}catch{}location.replace(to+".html")}</script>
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loose Ends">
+<meta property="og:description" content="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/experiences.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -451,6 +563,7 @@ tour.html 644
 <meta name="description" content="A &quot;game&quot;.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -461,8 +574,18 @@ tour.html 644
 <link rel="preload" href="assets/play.js?v=8d0e2f" as="script">
 <link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/play.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Theta &lt;1&gt;">
+<meta property="og:description" content="A &quot;game&quot;.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/play.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/play.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -598,6 +721,7 @@ tour.html 644
 <meta name="description" content="9 open problems and what happened to them, with papers and Lean proofs.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -605,8 +729,18 @@ tour.html 644
 <link rel="preload" href="assets/find.js?v=ee22d3" as="script">
 <link rel="preload" href="assets/catalogue.js?v=e5edbd" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/problems.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Problems">
+<meta property="og:description" content="9 open problems and what happened to them, with papers and Lean proofs.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/problems.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/problems.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -901,6 +1035,7 @@ tour.html 644
 <meta name="description" content="A fall.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -909,8 +1044,18 @@ tour.html 644
 <link rel="preload" href="assets/third.js?v=217588" as="script">
 <link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/third.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beta">
+<meta property="og:description" content="A fall.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/third.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/third.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -996,6 +1141,7 @@ tour.html 644
 <meta name="description" content="A tour.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -1005,8 +1151,18 @@ tour.html 644
 <link rel="preload" href="assets/tour.js?v=0b5115" as="script">
 <link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/tour.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iota">
+<meta property="og:description" content="A tour.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/tour.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/tour.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -1094,15 +1250,26 @@ tour.html 644
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sums an^2 of ab &amp; more · Loose Ends</title>
-<meta name="description" content="Is the sum of a-b &amp; c &lt; d always small? Proved.">
+<meta name="description" content="Is the sum of a-b &amp; c &lt; d always small? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/alpha.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is the sum of a‑b &amp; c &lt; d always small?">
+<meta property="og:description" content="Is the sum of a-b &amp; c &lt; d always small? Yes.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/alpha.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/alpha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -1495,12 +1662,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Is beta true? No: it fails at 5.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/beta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is beta true?">
+<meta property="og:description" content="No: it fails at 5.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/beta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/beta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -1708,12 +1886,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Is delta true? Only for 2.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/delta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is delta true?">
+<meta property="og:description" content="Only for 2.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/delta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/delta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -1906,12 +2095,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Is epsilon true? Yes!">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/epsilon.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is epsilon true?">
+<meta property="og:description" content="Yes!">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/epsilon.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/epsilon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -2095,12 +2295,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Is eta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is eta true?">
+<meta property="og:description" content="Yes.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/eta_0007.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -2302,12 +2513,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Gamma, an earlier step This is an earlier step">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/gamma.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gamma, an earlier step">
+<meta property="og:description" content="This is an earlier step">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/gamma.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/gamma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -2486,12 +2708,23 @@ theorem x : 1 &lt; 2</code>
 <meta name="description" content="Is iota true? Is it not?">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/iota.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is iota true?">
+<meta property="og:description" content="Is it not?">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/iota.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/iota.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -2674,12 +2907,23 @@ written by hand
 <meta name="description" content="Is theta true? Yes, for every number.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/theta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is theta true?">
+<meta property="og:description" content="Yes, for every number.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/theta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/theta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -2861,12 +3105,23 @@ written by hand
 <meta name="description" content="Is zeta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,.tray{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/zeta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is zeta true?">
+<meta property="og:description" content="Yes.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/zeta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/zeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="generator" content="site/build.py">
 </head>
 <body>
@@ -3220,7 +3475,7 @@ new: lambda
 
 === build.py after add.py
 (0) gone: p/gone.html
-12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 8, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 19
+12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 8, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 21
 
 === add.py again
 (3) then the tests: quick
@@ -3243,14 +3498,14 @@ subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta
 === a new problem waits
 (0) gone: p/gone.html
 1 not in the site yet: kappa (python3 site/add.py brings them in)
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">Kappa</a>
 This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
 in the list: False, a page: False
 
 === every problem has its object
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 <h1>9 loose ends</h1><p>Questions that mathematicians left open, and what became of them: 6 proved, 2 refuted, 1 settled in part. Each one has its own object, built from its mathematics.</p>
 
 === add.py with mistakes
@@ -3351,7 +3606,7 @@ experiences.json: third: no problem beta
 
 === wrong: a question that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 
 === wrong: a long answer
 (1) answers.txt: beta: the answer has 301 characters, and there is room for 300
@@ -3359,11 +3614,11 @@ experiences.json: third: no problem beta
 
 === wrong: an answer that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 
 === wrong: a long draft
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
 
 === wrong: a long draft of a question
 (1) problems.txt: gamma: the question has 124 characters, and there is room for 110
@@ -3523,7 +3778,7 @@ experiences.json: tour: no file assets/stages.js
 
 === wrong: two are enough
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 15
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 17
 
 === wrong: a single one
 (1) experiences.json: the front door needs two experiences or more

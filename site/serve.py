@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""A local server for the site. python3 site/serve.py [port], then open http://localhost:8765/site/. The tests start their own, on a free port."""
-import functools, os, sys, threading
+"""A local server for the site. python3 site/serve.py [port], then open http://localhost:8765/site/. The tests start their own, on a free port.
+Like GitHub, it also has the site at /loose-ends/, and shows 404.html for every address of the site that does not exist."""
+import functools, os, re, sys, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from data import HOME
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent; PUBLIC = re.sub(r"https?://[^/]+", "", HOME)
 class Quiet(SimpleHTTPRequestHandler):
     log = None
     def translate_path(self, path):
-        f = super().translate_path(path)
+        f = super().translate_path("/site/" + path[len(PUBLIC):] if path.startswith(PUBLIC) else path)
         if self.log is not None: self.log.add(f); os.path.isdir(f) and self.log.add(os.path.join(f, "index.html"))
         return f
+    def send_error(self, code, message=None, explain=None):
+        lost = Path(self.directory) / "site/404.html"
+        if code != 404 or not self.path.startswith(("/site/", PUBLIC)) or not self.path.split("?")[0].endswith(("/", ".html")) or not lost.is_file(): return super().send_error(code, message, explain)
+        page = lost.read_bytes(); self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(page))); self.end_headers()
+        if self.command != "HEAD": self.wfile.write(page)
     def log_message(self, *a): pass
     def handle(self):
         try: super().handle()
