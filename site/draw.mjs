@@ -1,7 +1,7 @@
 /* node site/draw.mjs [slug ...] : draws the small and the large picture of each problem, light and dark, into assets/o/.
    Run it after changing assets/objects.js or assets/solid.js. Needs Chrome, the local server on port 8765, and Python with Pillow 11.3 or later. */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import { SITE, done, tab } from './tests/chrome.mjs';
-const dir = join(SITE, 'assets/o'), tmp = mkdtempSync(join(tmpdir(), 'draw-')), t = await tab(); mkdirSync(dir, { recursive: true }); await t.go('tests/objects.html', 300);
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import { SITE, done, tab } from './tests/chrome.mjs';
+const dir = join(SITE, 'assets/o'), tmp = mkdtempSync(join(tmpdir(), 'draw-')), t = await tab(); process.on('exit', () => rmSync(tmp, { recursive: true, force: true })); mkdirSync(dir, { recursive: true }); await t.go('tests/objects.html', 300);
 const slugs = process.argv.length > 2 ? process.argv.slice(2) : await t.js('Object.keys(OBJ)');
 /* the small picture is drawn three times larger and reduced, which gives clean edges and small files. The object itself, without its shadow, always
    fills the same box in the middle: 440 x 412 of 560 x 526. That keeps every drawing away from the edges of its card. */
