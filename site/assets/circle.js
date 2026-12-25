@@ -1,0 +1,153 @@
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s), C = Circle, M = C.M, { calm, tray, press, onTheme, isDark } = Shell, { P, TAU, on, dot, line, poly, follow, ease } = Flat, col2 = i => i ? P.sun : P.blue, mod = (x, m) => (x % m + m) % m, wide = () => innerWidth > 860;
+
+  /* ---- 1. paint ---- */
+  const N = 210, paint = new Uint8Array(N); let brush = 0, turn = .03, cur = 0, keys = false, shown = -1, fade = 1;
+  const col = x => paint[mod(Math.floor(x), N)], tile = p => paint[Math.floor(mod(p, M) / M * N)];
+  const arcsPaint = k => { const cuts = Array.from({ length: k }, () => Math.floor(Math.random() * N)); for (let i = 0; i < N; i++) paint[i] = cuts.filter(c => c <= i).length % 2; };
+  const say = () => { let ok = 0; for (let x = 0; x < N / 7; x++) if (C.trap(i => col(x + i * N / 7)) >= 0) ok++; $('#live').textContent = `Trapped at ${ok} of ${N / 7} positions of the seven points.`; };
+  const hero = new Ring($('#ring'), (g, w, h, R, dt) => {
+    if (!calm.matches) turn = (turn + dt * .022) % 1; const x = turn * N, k = C.trap(i => col(x + i * N / 7)); if (k !== shown) { shown = k; fade = calm.matches ? 1 : 0; } fade = Math.min(1, fade + dt * 5);
+    Ring.seven(g, w, h, R, turn, i => col(x + i * N / 7), k, Flat.out(fade)); if (keys) { const p = on(w, h, (cur + .5) / N, R * .89); dot(g, p, R * .045, P.paper); dot(g, p, R * .032, P.red); } return fade < 1;
+  }, { spin: true, pad: 12 });
+  let held = null;
+  const where = e => { const r = hero.el.getBoundingClientRect(); return mod(Math.floor(Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) / TAU * N), N); };
+  function stroke(a, b) { let d = mod(b - a, N); if (d > N / 2) d -= N; const s = Math.sign(d) || 1; for (let i = 0; i <= Math.abs(d); i++) for (let q = -3; q <= 3; q++) paint[mod(a + s * i + q, N)] = brush; say(); hero.set(paint, b); }
+  hero.el.addEventListener('pointerdown', e => { if (e.button) return; keys = false; held = where(e); hero.el.setPointerCapture(e.pointerId); stroke(held, held); });
+  hero.el.addEventListener('pointermove', e => { if (held === null) return; const x = where(e); if (x !== held) { stroke(held, x); held = x; } });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) hero.el.addEventListener(t, () => held = null);
+  hero.el.addEventListener('keydown', e => { const d = { ArrowRight: 3, ArrowLeft: -3, ArrowUp: -3, ArrowDown: 3 }[e.key]; if (d) { keys = true; cur = mod(cur + d, N); hero.wake(); } else if (e.key === ' ') { keys = true; stroke(cur, cur); } else return; e.preventDefault(); });
+  hero.el.addEventListener('blur', () => { keys = false; hero.wake(); });
+  tray($('#brush')); [...$('#brush').querySelectorAll('button')].forEach((b, i) => b.onclick = () => { brush = i; press($('#brush'), b); });
+  const redo = f => () => { f(); say(); hero.set(paint, Math.floor(Math.random() * N)); };
+  /* arcs, then a new stripe pattern, then every tile at random */
+  let st = 0, turnOf = 0; $('#mix').onclick = redo(() => { const k = turnOf++ % 3; if (!k) arcsPaint(6 + 2 * Math.floor(Math.random() * 9)); else if (k === 1) { st = st % 12 + 1; for (let i = 0; i < N; i++) paint[i] = C.stripe(st, i, N); } else for (let i = 0; i < N; i++) paint[i] = Math.random() < .5 ? 0 : 1; });
+  { const cuts = [0, 24, 43, 73, 91, 118, 130, 165, 186]; for (let i = 0; i < N; i++) paint[i] = cuts.filter(c => c <= i).length % 2; }
+  hero.set(paint);
+
+  /* ---- 2. seven points ---- */
+  let mask = 0b0010110; const bit = (m, i) => m >> i & 1, mono = m => C.LINES.map(l => bit(m, l[0]) === bit(m, l[1]) && bit(m, l[1]) === bit(m, l[2])), pop = [0, 0, 0, 0, 0, 0, 0], vel = pop.slice(), rise = pop.slice(); let over = -1;
+  const seven = new Flat($('#hept'), (g, w, h, t, dt) => {
+    const R = w / 2 * .8, p = [0, 1, 2, 3, 4, 5, 6].map(i => on(w, h, i / 7, R)), ok = mono(mask); let busy = false;
+    g.globalAlpha = .4; g.strokeStyle = P.ink; g.lineWidth = w / 380; g.beginPath(); for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) { g.moveTo(p[i][0], p[i][1]); g.lineTo(p[j][0], p[j][1]); } g.stroke();
+    for (let i = 0; i < 7; i++) { const k = ok[i] ? 1 : 0; rise[i] = calm.matches || !seven.seen ? k : rise[i] + (k - rise[i]) * Math.min(1, dt * 10); if (Math.abs(k - rise[i]) > .01) busy = true; else rise[i] = k; if (rise[i] > .01) { poly(g, C.LINES[i].map(v => p[v])); g.fillStyle = g.strokeStyle = col2(bit(mask, C.LINES[i][0])); g.globalAlpha = .5 * rise[i]; g.fill(); g.globalAlpha = rise[i]; g.lineWidth = w / 160; g.lineJoin = 'round'; g.stroke(); } }
+    g.globalAlpha = 1; for (let i = 0; i < 7; i++) { const to = over === i ? .16 : 0; vel[i] += ((to - pop[i]) * 420 - vel[i] * 24) * dt; pop[i] += vel[i] * dt; if (calm.matches || Math.abs(to - pop[i]) + Math.abs(vel[i]) * .1 < .004) { pop[i] = to; vel[i] = 0; } else busy = true; const r = w * .052 * (1 + pop[i]); dot(g, p[i], r + w / 90, P.paper); dot(g, p[i], r, col2(bit(mask, i))); } seven.seen = true; return busy;
+  }, () => seven && seven.onsize && seven.onsize());
+  const kick = i => { if (!calm.matches) vel[i] = 5; };
+  const pins = new Pins({ el: seven.el, xy: (a, r = 1) => seven.w ? on(seven.w, seven.h, a, seven.w * .4 * r) : null, set onsize(f) { seven.onsize = f; } }, $('#hpins'), i => { mask ^= 1 << i; kick(i); hept(); }, 104); pins.set(7); pins.b.forEach((b, i) => { b.onpointerenter = () => { over = i; seven.wake(); }; b.onpointerleave = () => { over = -1; seven.wake(); }; });
+  const wall = $('#wall'), small = [];
+  for (let m = 0; m < 128; m++) {
+    const b = document.createElement('button'), c = document.createElement('canvas'); c.width = c.height = 88; b.type = 'button'; b.setAttribute('aria-label', 'Colouring ' + (m + 1)); b.setAttribute('aria-pressed', 'false'); b.append(c); if (m) b.tabIndex = -1; small.push([b, c]);
+    b.onclick = () => { for (let i = 0; i < 7; i++) if (bit(m ^ mask, i)) kick(i); mask = m; hept(); if (!wide()) seven.el.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
+    b.onkeydown = e => { const w = wide() ? 16 : 8, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: w, ArrowUp: -w }[e.key]; if (d) { e.preventDefault(); const x = small[mod(m + d, 128)][0]; small.forEach(y => y[0].tabIndex = -1); x.tabIndex = 0; x.focus(); } };
+  }
+  wall.append(...small.map(x => x[0]));
+  const minis = () => small.forEach(([, c], m) => { const g = c.getContext('2d'), p = [0, 1, 2, 3, 4, 5, 6].map(i => on(88, 88, i / 7, 29)), l = C.LINES[C.trap(i => bit(m, i))]; g.clearRect(0, 0, 88, 88); g.fillStyle = col2(bit(m, l[0])); poly(g, l.map(i => p[i])); g.fill(); p.forEach((q, i) => dot(g, q, 6.6, col2(bit(m, i)))); });
+  new IntersectionObserver((L, o) => { if (L.some(e => e.isIntersecting)) { o.disconnect(); minis(); onTheme(minis); } }, { rootMargin: '60% 0px' }).observe(wall);
+  let chosen = null;
+  function hept() {
+    if (chosen) chosen.setAttribute('aria-pressed', 'false'); chosen = small[mask][0]; chosen.setAttribute('aria-pressed', 'true'); pins.b.forEach((b, i) => b.setAttribute('aria-label', `Point ${i + 1}, ${bit(mask, i) ? 'gold' : 'blue'}`)); seven.wake();
+    const k = mono(mask).filter(Boolean).length; $('#hsay').textContent = `${k} of the 7 triangles ${k === 1 ? 'has' : 'have'} three matching corners. Press a point to change its colour.`;
+  }
+  hept();
+
+  /* ---- 3. map of shapes ---- */
+  const S3 = Math.sqrt(3), view = { x: .5, y: S3 / 4, k: 1 }, goal = { ...view };   /* unit triangle, y up */
+  let shape = { a: Math.round(M * .19), b: Math.round(M * .23) }, spin = 0, info; const vis = { ...shape }; let sliding = 0;
+  /* the map is a stack of paper steps: step t needs 2t stripes. Light falls from the upper left. */
+  const LAND = { light: ['#cfd9f4', '#7f9cf0', '#2447d6', '#13825a', '#f4ae12', '#e2412b', '#7a1f3d'], dark: ['#33406e', '#4a6cf5', '#2f8fc4', '#23a274', '#fbbb2a', '#ee5038', '#f7d9cf'] }, rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  let ramp; const mkRamp = () => { const st = LAND[isDark() ? 'dark' : 'light'].map(rgb), memo = []; ramp = t => memo[t] || (memo[t] = (() => { const u = Math.min(st.length - 1.001, Math.log2(t) * .78), i = Math.floor(u), f = u - i; return st[i].map((v, q) => v + (st[i + 1][q] - v) * f); })()); };
+  mkRamp();
+  const map = { el: $('#map'), g: $('#map').getContext('2d'), w: 0, draw() { if (this.w) { this.g.setTransform(this.d, 0, 0, this.d, 0, 0); this.g.clearRect(0, 0, this.w, this.h); drawMap(this.g, this.w, this.h); } } };
+  const fit = new ResizeObserver(() => { const r = map.el.getBoundingClientRect(); if (!r.width || r.width === map.w) return; map.d = Math.min(devicePixelRatio || 1, 2); map.w = r.width; map.h = r.height; map.el.width = Math.round(r.width * map.d); map.el.height = Math.round(r.height * map.d); map.draw(); }); new IntersectionObserver((L, o) => { if (L.some(e => e.isIntersecting)) { o.disconnect(); fit.observe(map.el); } }, { rootMargin: '80% 0px' }).observe(map.el);
+  /* screen <-> shape: corner A top, B left, C right */
+  const scale = () => map.w * .94 / 1 * view.k;
+  const toXY = (px, py) => [view.x + (px - map.w / 2) / scale(), view.y - (py - map.h * .5) / scale()];
+  const toPx = (a, b) => { const c = 1 - a - b, x = c + a / 2, y = a * S3 / 2; return [map.w / 2 + (x - view.x) * scale(), map.h * .5 - (y - view.y) * scale()]; };
+  const toAB = (x, y) => { const a = y / (S3 / 2), c = x - a / 2; return [a, 1 - a - c]; };
+  /* the terrain: a rough one at once while the view moves, the sharp one a few rows per frame */
+  let drawn = '', job = '', buf = document.createElement('canvas');
+  function* render(q) {
+    const cv = document.createElement('canvas'), W = cv.width = Math.max(2, Math.round(map.w * q)), H = cv.height = Math.max(2, Math.round(map.h * q)), g = cv.getContext('2d'), im = g.createImageData(W, H), D = im.data, cap = Math.min(900, Math.round(90 * Math.sqrt(view.k) + 60)), T = new Uint16Array(W * H), r = Math.max(1, Math.round(q * 1.4));
+    const k = scale() * q, x0 = view.x - map.w * q / 2 / k, y0 = view.y + map.h * q / 2 / k;
+    for (let j = 0, o = 0; j < H; j++) { const a = (y0 - (j + .5) / k) / (S3 / 2); if (a > 0 && a < 1) for (let i = 0; i < W; i++) { const b = 1 - a - (x0 + (i + .5) / k - a / 2); if (b > 0 && a + b < 1) T[o + i] = C.windingReal(a, b, cap) || cap; } o += W; if (j % 4 === 3) yield; }
+    for (let j = 0, o = 0; j < H; j++) {
+      for (let i = 0; i < W; i++, o++) {
+        const t = T[o]; if (!t) continue; const c = ramp(t), up = j >= r && i >= r ? T[o - W * r - r] : 0, far = j >= 3 * r && i >= 3 * r ? T[o - 3 * W * r - 3 * r] : 0, dn = j < H - r && i < W - r ? T[o + W * r + r] : 0;
+        let k = 1; if (up > t) k *= .7; else if (far > t) k *= .86; if (up < t) k *= 1.16; if (dn < t) k *= .9; const e = o * 4, l = k > 1 ? 14 : 0; D[e] = c[0] * k + l; D[e + 1] = c[1] * k + l; D[e + 2] = c[2] * k + l; D[e + 3] = 255;
+      }
+      if (j % 8 === 7) yield;
+    }
+    g.putImageData(im, 0, 0); return cv;
+  }
+  const all = it => { let r; while (!(r = it.next()).done); return r.value; };
+  function sharp(key) {
+    job = key; const it = render(Math.min(map.d, 1.5)), go = () => { if (job !== key) return; const t = performance.now(); let r; do r = it.next(); while (!r.done && performance.now() - t < 5); if (r.done) { buf = r.value; drawn = key; job = ''; map.draw(); } else requestAnimationFrame(go); }; go();
+  }
+  function drawMap(g, w, h) {
+    const key = [w, h, view.x, view.y, view.k, isDark()].join();
+    if (moving) { job = drawn = ''; buf = all(render(.4)); } else if (key !== drawn && key !== job) { buf = all(render(.4)); drawn = ''; sharp(key); }
+    g.imageSmoothingEnabled = true; g.drawImage(buf, 0, 0, w, h);
+      for (const { g: s, n } of C.SPECIAL) for (const [i, j] of [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]]) { const p = toPx(s[i] / n, s[j] / n); dot(g, p, 7.5, P.paper); dot(g, p, 5.5, P.red); }
+    const p = toPx(vis.a / M, vis.b / M); dot(g, p, 13, P.paper); dot(g, p, 10, P.ink); dot(g, p, 4, P.paper);
+  }
+  let moving = false;
+  /* the chosen shape slides to its new place; the map, the triangle and the wound triangle all follow it */
+  function slide(t) { const dt = Math.min(.05, (t - sliding) / 1000); sliding = t; vis.a = follow(vis.a, shape.a, dt, 16, 12); vis.b = follow(vis.b, shape.b, dt, 16, 12); map.draw(); if (vis.a !== shape.a || vis.b !== shape.b) requestAnimationFrame(slide); else sliding = 0; }
+  function glide() {
+    if (calm.matches) Object.assign(view, goal); else { moving = true; const r = .13; view.x += (goal.x - view.x) * r; view.y += (goal.y - view.y) * r; view.k *= Math.pow(goal.k / view.k, r); }
+    if (Math.abs(Math.log(goal.k / view.k)) < .004 && Math.hypot(goal.x - view.x, goal.y - view.y) * view.k < .001) { Object.assign(view, goal); moving = false; }
+    map.draw(); if (moving) requestAnimationFrame(glide);
+  }
+  const centre = () => { const a = shape.a / M, b = shape.b / M; return { x: 1 - a - b + a / 2, y: a * S3 / 2 }; };
+  function zoom(f) { const k = Math.max(1, Math.min(200, goal.k * f)), was = moving; Object.assign(goal, k === 1 ? { x: .5, y: S3 / 4, k } : { ...centre(), k }); $('#zout').disabled = k === 1; $('#zin').disabled = k === 200; if (!was) glide(); }
+  $('#zin').onclick = () => zoom(2.5); $('#zout').onclick = () => zoom(.4); $('#zout').disabled = true;
+
+  const pc = v => (100 * v / M).toFixed(1).replace(/\.0$/, '');
+  function choose(a, b) {
+    a = Math.round(a); b = Math.round(b); if (a < 1 || b < 1 || a + b > M - 1) return;
+    shape = { a, b }; const c = M - a - b, s = [a, b, c].sort((x, y) => x - y), sp = C.SPECIAL.find(q => q.g.every((v, i) => v * M / q.n === s[i])), half = s[2] * 2 === M;
+    const t = sp || half ? 0 : C.winding(a, b, c); info = { a, b, c, t, sp, half, n: 0 };
+    if (sp && sp.n !== 7) { info.poly = C.dodge(sp.n, sp.g); info.n = sp.n; }
+    if (half) info.t0 = 1; $('#ma').textContent = s.map(pc).join(' · ');
+    $('#small').style.visibility = t ? '' : 'hidden';
+    if (t) {
+      $('#mt').textContent = (2 * t).toLocaleString('en-US'); $('#mh').textContent = 'none';
+      $('#msay').textContent = t === 1 ? 'The centre of the circle is inside this triangle, so no half of the circle can hold all three corners. Two halves are enough.' : `Wind the circle ${t} times around the small one. Now the centre is inside the triangle, so no half can hold all three corners. Unwinding the two halves gives the ${2 * t} stripes.`;
+    } else if (sp && sp.n === 7) { $('#mt').textContent = '–'; $('#mh').textContent = 'always'; $('#msay').textContent = 'This is the triangle from the top of the page. Every painting contains an exact copy with three matching corners.'; }
+    else { $('#mt').textContent = '–'; $('#mh').textContent = 'as close as you like'; $('#msay').textContent = (half ? 'One side is a diameter. ' : `Arcs in the ratio ${sp.g.join(' : ')}. `) + 'This painting dodges every exact copy, but only just. Move the corners a tiny amount near a colour change and all three match. No painting can keep a safe distance.'; }
+    if (!sliding) { sliding = performance.now(); requestAnimationFrame(slide); } redraw();
+  }
+  function pointer(e) {
+    const r = map.el.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let [a, b] = toAB(...toXY(px, py));
+    for (const { g, n } of C.SPECIAL) for (const [i, j] of [[0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1]]) { const q = toPx(g[i] / n, g[j] / n); if (Math.hypot(q[0] - px, q[1] - py) < 9) return choose(g[i] * M / n, g[j] * M / n); }
+    const tol = 4 / scale(); if (Math.abs(a - .5) < tol) a = .5; else if (Math.abs(b - .5) < tol) b = .5; else if (Math.abs(a + b - .5) < tol) b = .5 - a;
+    const e_ = .004; a = Math.max(e_, Math.min(1 - 2 * e_, a)); b = Math.max(e_, Math.min(1 - a - e_, b)); choose(a * M, a + b === .5 ? M / 2 - Math.round(a * M) : b * M);
+  }
+  let drag = false; map.el.addEventListener('pointerdown', e => { if (e.button) return; drag = true; map.el.setPointerCapture(e.pointerId); pointer(e); }); map.el.addEventListener('pointermove', e => drag && pointer(e)); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) map.el.addEventListener(t, () => drag = false);
+  map.el.addEventListener('keydown', e => { const s = Math.max(1, Math.round(M / 160 / view.k)), d = { ArrowUp: [2 * s, -s], ArrowDown: [-2 * s, s], ArrowLeft: [0, s], ArrowRight: [0, -s] }[e.key]; if (d) { e.preventDefault(); choose(shape.a + d[0], shape.b + d[1]); } });
+  for (const [txt, a, b] of [...C.SPECIAL.map(({ g, n }) => [g.join(' : '), g[2] * M / n, g[1] * M / n]), ['With a diameter', M / 2, M * .3]]) { const b_ = document.createElement('button'); b_.type = 'button'; b_.className = 'btn line'; b_.textContent = txt; b_.onclick = () => { choose(a, b); if (goal.k > 1) zoom(1); }; $('#pick').append(b_); }
+
+  /* the painting that beats the chosen shape, and the same three corners after winding */
+  let colour = () => 0;
+  const trio = (g, w, h, R, p, c) => { const L = p.map(q => on(w, h, q / M, R * .7)); poly(g, L); g.strokeStyle = P.ink; g.lineWidth = R * .026; g.lineJoin = 'round'; g.stroke(); L.forEach((q, i) => { dot(g, q, R * .092, P.paper); dot(g, q, R * .072, col2(c(p[i]))); }); };
+  const beat = new Ring($('#beat'), (g, w, h, R, dt) => {
+    if (!info) return; const t = info.t || info.t0; if (!calm.matches) spin = (spin + dt * Math.min(.03, .16 / (t || 1))) % 1; const x = Math.floor(spin * M);
+    if (info.sp && info.sp.n === 7) return void Ring.seven(g, w, h, R, spin, i => colour(x + i * M / 7), C.trap(i => colour(x + i * M / 7)));
+    trio(g, w, h, R, [x, x + vis.a, x + vis.a + vis.b], colour);
+  }, { spin: true, pad: 8 });
+  let was = null, now3 = [0, 0, 0], since = 0; const near = (a, b) => mod(b - a + M / 2, M) - M / 2;
+  const wind = new Ring($('#wind'), (g, w, h, R, dt, t) => { if (!info || !info.t) return; const x = Math.floor(spin * M), u = was && !calm.matches ? ease((t - since) / 420) : 1, L = [x, x + info.a, x + info.a + info.b].map(q => info.t * (q % M) % M); now3 = L.map((q, i) => u < 1 ? mod(was[i] + near(was[i], q) * u, M) : q); trio(g, w, h, R, now3, q => 2 * mod(q, M) < M ? 0 : 1); dot(g, [w / 2, h / 2], R * .04, P.red); }, { spin: true, pad: 5 });
+  wind.set(Array.from({ length: 120 }, (_, i) => i < 60 ? 0 : 1));
+  function redraw() {
+    const t = info.t || info.t0; let c;
+    if (t) { const n = 2 * t, m = n > 480 ? 480 : n * Math.ceil(120 / n); colour = p => C.stripe(t, p); c = Array.from({ length: m }, (_, i) => n > 480 ? i % 2 : Math.floor((i + .5) * n / m) % 2); }
+    else if (info.poly) { const n = info.n, m = n * Math.ceil(120 / n), poly = info.poly; colour = p => poly[Math.floor(mod(p, M) * n / M) % n]; c = Array.from({ length: m }, (_, i) => poly[Math.floor((i + .5) * n / m)]); }
+    else { colour = tile; c = paint; }
+    was = now3; since = performance.now(); beat.set(c); wind.wake();
+  }
+  onTheme(() => { mkRamp(); map.draw(); });
+  document.querySelector('[data-lean]').href = 'https://github.com/73is37backwards/loose-ends/blob/main/problems/dfpp_nearly_ramsey_triangles/lean/main.lean#L516';
+  choose(shape.a, shape.b);
+})();

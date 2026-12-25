@@ -1,0 +1,6 @@
+# written by build.py: whoever serves the site builds it first. Two branches never clash over a page
+/*.html
+/p/
+/assets/texts.json
+# an older format of the pictures
+/assets/o/*.webp

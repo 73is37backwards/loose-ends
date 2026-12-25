@@ -1,0 +1,60 @@
+<main id="main">
+<section class="hero play" style="--t:var(--algebra)">
+  <canvas class="paper disc" id="sun" tabindex="0" role="application" aria-label="The numbers from 1 on, in a spiral, blue, gold or grey. Arrow keys move from number to number."></canvas>
+  <div class="wrap"><div class="txt">
+    <p class="tag"><a href="p/zelinsky_anti_tau.html">A conjecture by Zelinsky, 2002. Proved</a></p>
+    <h1>A race between numbers</h1>
+    <p>Some numbers are <mark class="blue">blue</mark> and some are <mark class="sun">gold</mark>. Zelinsky predicted that from 4 on, blue is always ahead.</p>
+    <noscript><p>The drawings on this page need JavaScript. <a href="p/zelinsky_anti_tau.html">Read the result</a> without it.</p></noscript>
+    <div class="read score" role="group" aria-label="The score"><div><b id="upto">40</b><span class="soft small">numbers</span></div><div><b id="nb">21</b><span class="soft small">blue</span></div><div><b id="ng">9</b><span class="soft small">gold</span></div></div>
+    <label class="upto far"><span class="sr">How many numbers</span><input type="range" id="far" min="0" max="1000" value="383" autocomplete="off"></label>
+    <div class="row"><button class="btn" id="run" type="button">Run the race</button></div>
+    <p class="say" id="live" role="status"></p>
+  </div></div></section>
+
+<section class="sec" id="rule"><div class="wrap">
+  <div class="head"><h2>Three kinds of number</h2>
+  <p>Count the divisors of a number. If the count divides the number, it is gold. If the two share no divisor except 1, it is blue. Many numbers are neither.</p></div>
+  <div class="kinds">
+    <figure>{{divs 12 sun}}<figcaption><strong>12 has 6 divisors.</strong> 6 divides 12, so 12 is gold.</figcaption></figure>
+    <figure>{{divs 15 blue}}<figcaption><strong>15 has 4 divisors.</strong> 4 and 15 share only 1, so 15 is blue.</figcaption></figure>
+    <figure>{{divs 10 none}}<figcaption><strong>10 has 4 divisors.</strong> 4 does not divide 10, but they share 2. So 10 is neither.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--sink)"><div class="wrap">
+  <div class="head"><h2>Why blue wins</h2><p>Gold has little room, and blue has plenty. Look at where each colour can be.</p></div>
+  <div class="lab even">
+    <canvas class="cells" id="cells" role="img" aria-label="The first numbers in rows, with the places where each colour can be"></canvas>
+    <div class="stackv">
+      <div><div class="tray" id="where" role="group" aria-label="What to show"><button type="button" aria-pressed="true">Both</button><button type="button" aria-pressed="false">Room for gold</button><button type="button" aria-pressed="false">Surely blue</button></div></div>
+      <div class="swap" id="told" role="status">
+        <div><p class="big">Both</p><p>Here every number has its colour. Choose one colour to see where it can be.</p></div>
+        <div hidden><p class="big">1 in 4</p><p>A gold number is a multiple of 4, a square, or twice a square. There is no other way.</p><p class="soft">If an odd number is gold, its count of divisors is odd, and only squares have an odd count. If twice an odd number is gold, the odd number is gold too, so it is a square.</p></div>
+        <div hidden><p class="big">3 in 8</p><p>An odd number is surely blue unless 9, 25, 49 or another odd square divides it. Those are crossed out: at most a quarter of the odd numbers, plus a few.</p><p class="soft">With no repeated prime, the count of divisors is 1, 2, 4, 8 and so on. It shares nothing with an odd number.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>The gap that never closes</h2><p>The proof puts a floor under blue and a roof over gold. From 441 on, the floor is above the roof. Below 441, a computer counts.</p></div>
+  <canvas class="plot" id="plot" role="img" aria-label="Share of blue and of gold among the first numbers, with the floor and the roof of the proof"></canvas>
+  <label class="upto at"><span class="sr">Move along the race</span><input type="range" id="at" min="0" max="1000" value="661" autocomplete="off"></label>
+  <div class="read"><div><b id="pn">441</b><span class="soft small">numbers</span></div><div><b id="pb">205</b><span class="soft small">blue</span></div><div><b id="pg">45</b><span class="soft small">gold</span></div></div>
+  <p class="say" id="psay" role="status" style="margin-top:var(--s3)"></p>
+</div></section>
+
+<section class="sec" style="background:var(--sink)"><div class="wrap">
+  <div class="head"><h2>What is certain, and why</h2><p>Up to every whole number greater than 3 there are strictly more blue numbers than gold ones.</p></div>
+  <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
+    <tr><td>Blue is ahead from some number on</td><td>Published by Zelinsky in 2002</td><td><a href="https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf">Theorem 58</a></td></tr>
+    <tr><td>Blue is ahead from 4 on (his Conjecture 56)</td><td>Proved here and checked in Lean</td><td><a data-lean="conjecture56">conjecture56</a></td></tr>
+    <tr><td>The colours and scores on this page, up to 10,000</td><td>Counted in your browser from the definitions</td><td><a href="#main">Above</a></td></tr>
+  </tbody></table>
+  <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
+    <p><strong>Author: Álex Lidón Murcia (draft under author review).</strong> AI tools developed the proof, the Lean code, the checks and the first manuscript. The author has not yet finished an independent check of the proof.</p>
+    <div class="row"><a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/zelinsky_anti_tau/paper.pdf">Read the paper</a><a class="btn line" href="https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf">Original conjecture</a></div>
+  </div>
+</div></section>
+<a class="room link" href="triangles.html" style="--t:var(--analysis)"><canvas class="paper disc" data-room="s3" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag refuted">A conjecture from 2021. Refuted</p><h2>How few triangles fill a circle?</h2><p>Two mathematicians made a prediction. One picture shows that it was wrong.</p></div><span class="btn">Start</span></div></a>

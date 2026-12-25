@@ -1,0 +1,57 @@
+<main id="main">
+<section class="hero" style="--t:var(--number)">
+  <canvas class="paper disc" id="ring" tabindex="0" role="application" aria-label="A ring painted in two colours with seven points turning inside. Arrow keys move the brush, space paints."></canvas>
+  <div class="wrap"><div class="txt">
+    <p class="tag"><a href="p/dfpp_nearly_ramsey_triangles.html">A conjecture by Damásdi, Frankl, Pach and Pálvölgyi, 2023. Proved</a></p>
+    <h1>Paint this circle. You cannot escape.</h1>
+    <p>A triangle of one fixed shape turns inside. Drag along the rim and try to stop its three corners from sharing a colour.</p>
+    <noscript><p>The drawings on this page need JavaScript. <a href="p/dfpp_nearly_ramsey_triangles.html">Read the result</a> without it.</p></noscript>
+    <div class="row"><div class="tray" id="brush" role="group" aria-label="Brush colour"><button type="button" aria-pressed="true"><span class="bead" style="--c:var(--blue)"></span>Blue</button><button type="button" aria-pressed="false"><span class="bead" style="--c:var(--sun)"></span>Gold</button></div><button class="btn line" id="mix" type="button">Another pattern</button></div>
+    <p class="say" id="live" role="status"></p>
+  </div></div></section>
+
+<section class="sec" id="why"><div class="wrap">
+  <div class="head"><h2>Seven points, seven triangles</h2>
+  <p>Why does it always catch you? Put seven evenly spaced points on the circle. The triangle fits on them in seven ways, by turning. However you colour the points, one of the seven has three corners of one colour.</p></div>
+  <div class="why">
+    <div class="stackv"><div class="board"><canvas class="paper" id="hept" role="img" aria-label="Seven points on a circle and the triangles between them"></canvas><div class="pins" id="hpins"></div></div><p id="hsay" class="say" role="status"></p></div>
+    <div class="stackv">
+      <p>The arcs between its corners are in the ratio 1 : 2 : 4, so any two of its seven positions share exactly one point.</p>
+      <p>One colour covers at least four of the seven points. There are 35 ways to choose four.</p>
+      <p>Each triangle, plus one of the four remaining points, gives a set of four. That makes 28 sets, all different. The other 7 sets are exactly what is left when a triangle is removed, so there the <em>other</em> colour has a triangle.</p>
+      <p>28 + 7 = 35. Nothing is left over. Here are all 128 ways to colour seven points, each with its triangle. Press one to see it.</p>
+      <div class="wall" id="wall"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--sink)"><div class="wrap">
+  <div class="head"><h2>Almost any other shape can be avoided</h2>
+  <p>Every point of this map is a triangle shape. Drag across it and a painting that avoids your shape appears. The higher the step, the finer the stripes have to be.</p></div>
+  <div class="lab">
+    <div class="stackv">
+      <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of triangle shapes. Arrow keys move the selection."></canvas></div>
+      <div class="row"><button class="btn line" id="zin">Zoom in</button><button class="btn line" id="zout">Zoom out</button></div>
+      <div><p class="soft small" style="margin-bottom:8px">Shapes no painting can avoid</p><div class="pick" id="pick"></div></div>
+    </div>
+    <div class="stackv">
+      <div class="duo"><canvas class="paper" id="beat" role="img" aria-label="Striped circle with the chosen triangle turning"></canvas><div class="stackv" id="small"><canvas class="paper" id="wind" role="img" aria-label="The same triangle after winding the circle"></canvas></div></div>
+      <div class="read num"><div><b id="ma">–</b><span class="soft small">arcs, in % of the circle</span></div><div><b id="mt">–</b><span class="soft small">stripes</span></div><div><b id="mh">–</b><span class="soft small">matching positions</span></div></div>
+      <p id="msay" role="status" style="min-height:7.5em"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>What is certain, and why</h2><p>“Cannot be avoided” means that every painting has three points of one colour forming the shape as closely as you like. For 1 : 2 : 4 the match is always exact.</p></div>
+  <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
+    <tr><td>Four shapes, and all triangles with a diameter as a side, cannot be avoided</td><td>Published by Damásdi, Frankl, Pach and Pálvölgyi; also checked in Lean</td><td><a href="https://doi.org/10.5070/C6.68671">Theorem 1.6</a></td></tr>
+    <tr><td>Every other shape can be avoided, with a margin (their Conjecture 4.1)</td><td>Proved here and checked in Lean</td><td><a data-lean="conjecture41">conjecture41</a></td></tr>
+    <tr><td>Seven points always contain a 1 : 2 : 4 triangle in one colour</td><td>The argument above; all 128 cases run in your browser</td><td><a href="#why">Above</a></td></tr>
+  </tbody></table>
+  <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
+    <p><strong>Author: none (AI-generated).</strong> Maintainer: Álex Lidón Murcia. The proof of the conjecture was obtained entirely with AI.</p>
+    <div class="row"><a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/dfpp_nearly_ramsey_triangles/paper.pdf">Read the paper</a><a class="btn line" href="https://arxiv.org/abs/2504.10687v2">Original conjecture</a></div>
+  </div>
+</div></section>
+<a class="room link" href="race.html" style="--t:var(--algebra)"><canvas class="paper disc" data-room="race" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag">A conjecture from 2002. Proved</p><h2>A race between numbers</h2><p>Blue numbers against gold ones, up to any limit you choose. After 3, blue is always ahead.</p></div><span class="btn">Start</span></div></a>
