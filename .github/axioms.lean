@@ -116,6 +116,7 @@ import problems.eberhard_nonschurian_cameron.lean.main
 import problems.fu_li_reverse_rogozin.lean.main
 import problems.eberhart_quadrisection_nonagon.lean.main
 import problems.freiman_restricted_deficit.lean.main
+import problems.radnaasumberel_weighted_hull_areas.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -860,3 +861,11 @@ import problems.freiman_restricted_deficit.lean.main
 
 #print axioms FreimanRestricted.Popular.freiman_stanchescu_popular_optimum
 #print axioms FreimanRestricted.Popular.popular_box_all_ties
+#print axioms Radnaasumberel.radnaasumberel_unordered
+#print axioms Radnaasumberel.weightedPhi_labelled_max
+#print axioms Radnaasumberel.weightedPhi_strict_lub
+#print axioms Radnaasumberel.balancedTriangle_dominates
+#print axioms Radnaasumberel.all_k_strict_lub
+#print axioms Radnaasumberel.weighted_triangle_supremum
+#print axioms Radnaasumberel.balanced_hit_formula
+#print axioms Radnaasumberel.triangle_area_sum_bound
