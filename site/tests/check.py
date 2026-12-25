@@ -1,26 +1,30 @@
-"""python3 site/tests/check.py : checks links, ids, formulas, objects and unused files of the built pages."""
-import re, sys
+"""python3 site/tests/check.py : checks the data, and the links, ids, formulas, scripts, pictures and weight of the built pages."""
+import gzip, re, subprocess, sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-SITE = Path(__file__).resolve().parent.parent
-REPO = SITE.parent
-GH = re.compile(r'https://github\.com/73is37backwards/loose-ends/(?:blob|tree)/main/([^#?]*)')
+SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; sys.path.insert(0, str(SITE))
+import data
+GH = re.compile(r'https://github\.com/73is37backwards/loose-ends/(?:blob|tree)/main/([^#?]*)(?:#L(\d+))?')
 VOID = set('area base br col embed hr img input link meta source track wbr'.split())
 
 class Page(HTMLParser):
     def __init__(s, f):
-        super().__init__(); s.f, s.ids, s.links, s.stack, s.bad, s.noalt, s.text = f, Counter(), [], [], [], 0, []
+        super().__init__(); s.f, s.ids, s.links, s.stack, s.bad, s.noalt, s.text, s.h1, s.mute, s.refs = f, Counter(), [], [], [], 0, [], 0, [], []
         s.feed(f.read_text()); s.close()
         if s.stack: s.bad.append(f'unclosed {s.stack}')
     def handle_starttag(s, t, a):
-        a = dict(a)
+        a = dict(a); s.h1 += t == 'h1'
         if 'id' in a: s.ids[a['id']] += 1
         for k in ('href', 'src'):
-            if a.get(k): s.links.append(a[k])
+            if k in a: s.links.append(a[k] or '')
+        for k in ('aria-controls', 'aria-describedby', 'aria-labelledby', 'for'):
+            if k in a: s.refs.append(a[k])
         if t == 'img' and 'alt' not in a: s.noalt += 1
+        if t == 'a' and 'href' not in a: s.bad.append('a link that leads nowhere')
+        if t == 'canvas' and not a.get('aria-label') and a.get('aria-hidden') != 'true': s.bad.append(f'a drawing without a description: {a}')
         if t not in VOID: s.stack.append(t)
     def handle_startendtag(s, t, a): s.handle_starttag(t, a); s.stack and t not in VOID and s.stack.pop()
     def handle_endtag(s, t):
@@ -30,6 +34,8 @@ class Page(HTMLParser):
         if not {'script', 'style', 'code'} & set(s.stack): s.text.append(d)
 
 errors, count = [], Counter()
+try: meta, G, ROOMS = data.load()
+except data.Bad as b: print(*b.errors, sep='\n'); print(f'{len(b.errors)} problems found'); sys.exit(1)
 files = [*SITE.glob('*.html'), *(SITE / 'p').glob('*.html')]
 pages = {f.resolve(): Page(f) for f in files}
 for f, p in pages.items():
@@ -37,37 +43,68 @@ for f, p in pages.items():
     for b in p.bad: say(b)
     for i, n in p.ids.items():
         if n > 1: say(f'id {i} used {n} times')
+    for i in p.refs:
+        if i not in p.ids: say(f'nothing has the id {i}')
     if p.noalt: say(f'{p.noalt} images without alt')
+    if p.h1 != 1: say(f'{p.h1} main titles')
     text = ' '.join(p.text)
-    for m in re.findall(r'\\[a-zA-Z]+|\$[^$\s]', text): say(f'raw TeX {m!r}')
+    for m in re.findall(r'\\[a-zA-Z]+|\$[^$\s]|\*\*\w|\{\{|\bundefined\b|\bNaN\b', text): say(f'raw code {m!r}')
     for l in p.links:
         g = GH.match(l)
         if g:
-            count['repository'] += 1
-            if not (REPO / unquote(g[1])).exists(): say(f'not in the repository: {g[1]}')
+            count['repository'] += 1; t = REPO / unquote(g[1])
+            if not t.exists(): say(f'not in the repository: {g[1]}')
+            elif g[2] and not re.search(r'\b(theorem|lemma)\b', t.read_text().splitlines()[int(g[2]) - 1]): say(f'no theorem on that line: {l}')
         elif urlparse(l).scheme: count['external, not tested'] += 1
         else:
             u = urlparse(l); t = (f.parent / unquote(u.path)).resolve() if u.path else f
             count['internal'] += 1
-            if not t.exists(): say(f'missing {l}')
+            if not l or l == '#' or not t.is_file(): say(f'missing {l!r}')
             elif u.fragment and t in pages and u.fragment not in pages[t].ids: say(f'missing anchor {l}')
+
+# files that nobody asks for. Those that git ignores do not go out
 used = {(f.parent / unquote(urlparse(l).path)).resolve() for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
-used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', 'o/loose_end-light.avif', 'o/loose_end-dark.avif', 'o/loose_end-light-big.avif', 'o/loose_end-dark-big.avif')}      # loaded by shell.js, and kept for new problems
+used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
+kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
 for f in (SITE / 'assets').rglob('*'):
-    if f.is_file() and f.suffix != '.txt' and f.name[0] != '.' and f.resolve() not in used: errors.append(f'no page uses {f.relative_to(SITE)}')
-objects = re.findall(r"^  def\('(\w+)'", (SITE / 'assets/objects.js').read_text(), re.M)
-slugs = {d.name for d in (REPO / 'problems').iterdir() if (d / 'README.md').exists()}
+    n = str(f.relative_to(SITE))
+    if f.is_file() and f.suffix != '.txt' and f.name[0] != '.' and f.resolve() not in used and (n in kept or not kept): errors.append(f'no page uses {n}')
+objects = list(G); slugs = set(meta)
 for p in objects:
     for t in ('light', 'dark', 'light-big', 'dark-big'):
         if not (SITE / f'assets/o/{p}-{t}.avif').exists(): errors.append(f'no picture: {p}-{t}')
-for f in files:
-    s = f.read_text(); body = s.find('<script src=')      # index.html only sends the visitor to an experience
-    if f.name != 'index.html' and ('defer' in s or body < s.index('</footer>')): errors.append(f'scripts must go last, without defer: {f.name}')
-if len(set(objects)) != len(objects) or set(objects) - slugs - {'loose_end'}: errors.append(f'objects without a problem: {set(objects) - slugs - {"loose_end"}}')
-if slugs - set(objects): print('note: with the common object, waiting for one of their own:', *sorted(slugs - set(objects)))
-drafts = sorted(set(re.findall(r'^# draft.*\n(\w+)', (SITE / 'problems.txt').read_text() + '\n' + (SITE / 'answers.txt').read_text(), re.M)))
-if drafts: print('note: still a draft in problems.txt or answers.txt:', *drafts)
 if {f.stem for f in files if f.parent.name == 'p'} != slugs: errors.append('pages and problems differ')
+if {f.stem for f in files if f.parent == SITE} != {'index', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
+
+for f in files:      # rule: scripts-last
+    s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)      # index.html only sends the visitor to an experience
+    if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
+    for x in re.findall(r'(?:src|href|data-code|data-texts)="([^"]*assets/[^"]*)"', s):
+        for y in x.split():
+            if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith(('.woff2', '.svg')): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
+
+# weight, as it travels. More than this is a decision, not an accident: make the thing lighter, or raise the number here
+kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)
+def weigh(name, is_, most):
+    if is_ > most: errors.append(f'{name} weighs {is_:.1f} KB, and the limit is {most:.1f} KB')
+weigh('site.css', kb(A / 'site.css'), 12); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
+for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 48)
+for s in objects:
+    for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
+        f = A / f'o/{s}-{t}.avif'
+        if f.exists(): weigh(f'the picture {s}-{t}', f.stat().st_size / 1024, most)
+
+# every rule of the contract that is marked as checked has a test that says so
+tests = ''.join(f.read_text() for f in (SITE / 'tests').glob('*') if f.suffix in ('.py', '.mjs', '.js')); design = (SITE / 'DESIGN.md').read_text()
+rules = re.findall(r'✓ `([a-z0-9-]+)`', design); named = {x for m in re.findall(r'\brule: ([a-z0-9-]+(?:, [a-z0-9-]+)*)', tests) for x in m.split(', ')} - {'name'}
+if len(rules) != len(set(rules)) or len(rules) != design.count('✓') - 1: errors.append('DESIGN.md: every ✓ needs a name of its own after it')
+for x in sorted(set(rules) - named): errors.append(f'DESIGN.md: no test says it checks the rule {x}')
+for x in sorted(named - set(rules)): errors.append(f'a test checks the rule {x}, and DESIGN.md does not have it')
+
+own = sorted(slugs - set(objects))
+if own: print('note: with the common object, waiting for one of their own:', *own[:9], *(['...'] if own[9:] else []))
+if data.drafts(): print('note: still a draft in problems.txt or answers.txt:', *data.drafts())
 print(len(files), 'pages,', len(objects), 'objects, links:', dict(count))
-print(*errors[:40], sep='\n'); print(f'{len(errors)} problems found' if errors else 'all checks passed'); sys.exit(bool(errors))
+print(*errors[:40], sep='\n'); len(errors) > 40 and print('and', len(errors) - 40, 'more')
+print(f'{len(errors)} problems found' if errors else 'all checks passed'); sys.exit(bool(errors))

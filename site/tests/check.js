@@ -115,17 +115,9 @@ done('1:2:5, 1:2:9 and 2:3:7 can be dodged exactly on their own polygon');
   assert(Math.abs(s * h * h - (Math.PI + Math.sqrt(3)) / 6) < 1e-4); done('the limit shape has area (pi + sqrt 3)/6');
 }
 
-/* Lean line numbers quoted by the pages */
-for (const [js, lean] of [['assets/home.js', 'problems/oneill_spiro_s3/lean/main.lean'], ['assets/circle.js', 'problems/dfpp_nearly_ramsey_triangles/lean/main.lean'], ['assets/race.js', 'problems/zelinsky_anti_tau/lean/ZelinskyComplete.lean']]) {
-  const src = fs.readFileSync(root(lean), 'utf8').split('\n'), txt = fs.readFileSync(at(js), 'utf8');
-  const refs = js === 'assets/home.js' ? [...txt.match(/LEAN = \{([^}]*)\}/)[1].matchAll(/(\w+): (\d+)/g)].map(m => [m[1], +m[2]])
-    : [...txt.matchAll(/\.lean#L(\d+)/g)].map(m => [js === 'assets/race.js' ? 'conjecture56' : 'conjecture41', +m[1]]);
-  assert(refs.length, 'no Lean links in ' + js);
-  for (const [name, line] of refs) assert(new RegExp(`theorem ${name}\\b`).test(src[line - 1]), `${name} is not on line ${line} of ${lean}`);
-  done(`${refs.length} Lean links of ${js} point at their theorems`);
-}
 {
-  /* the search: names with and without accents, who solved it, slips of the pen, references, and the reason for each card */
+  /* the search. rule: search-reason */
+  /* names with and without accents, who solved it, slips of the pen, references, and the reason for each card */
   const F = require(at('assets/find.js')), T = JSON.parse(fs.readFileSync(at('assets/texts.json'), 'utf8')), ix = F.index(T), q = s => F.query(ix, s), top = (s, d) => assert(q(s).list.slice(0, 3).includes(d), `"${s}" does not find ${d}`);
   for (const [s, d] of [['erdos 727', 'erdos_0727'], ['Bolmarcich', 'hardy_finite_interval'], ['bolmarchic', 'hardy_finite_interval'], ['oneill', 'oneill_spiro_s3'], ["O'Neill", 'oneill_spiro_s3'], ['neill spiro', 'oneill_spiro_s3'], ['zelinsky 56', 'zelinsky_anti_tau'], ['2306.08172', 'hardy_finite_interval'], ['ackermans', 'hardy_finite_interval'], ['sum-dominant', 'mstd_interior_blocks'], ['"reduced body"', 'reduced_body_max_area'], ['golden ratio', 'bras_amoros_even_gap_growth']]) top(s, d);
   const mine = q('alex lidon murcia'); assert.deepStrictEqual(mine.list.slice().sort(), Object.keys(T).filter(d => T[d].author === 'Álex Lidón Murcia').sort()); assert(q('gadjev').list.length < 4 && !q('xyzzyq').list.length && q('hardy xyzzyq').some && q('...') === null);
