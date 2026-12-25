@@ -1,0 +1,47 @@
+# Heterogeneous scalar reverse Rogozin: priority and scope
+
+25 December 2026. **Complete scalar theorem: arbitrary finite independent log-concave inputs, arbitrary positive input peaks, no common-mode-quantile condition.** Higher dimensions, other entropy orders, and uniqueness of extremizers are outside scope. No human mathematical review is asserted.
+
+## Exact original problem
+
+Zhen Fu and Jiange Li, *A reverse entropy power inequality for i.i.d. log-concave random variables*, arXiv:2510.09206v4 (9 November 2026; first submitted 10 October 2025), [official abstract and version history](https://arxiv.org/abs/2510.09206), [full HTML](https://arxiv.org/html/2510.09206v4), Theorem 1.2 and Remark 1.3, PDF p. 3, HTML lines 56–68 as rechecked on 25 December. Theorem 1.2 is for two independent real log-concave variables and independent exponential reference variables with respective matched min-entropies. The authors explicitly state that the corresponding inequality for three or more independent log-concave variables, or in higher dimensions, was not established. The title’s `i.i.d.` does not restrict Theorem 1.2 or the open heterogeneous extension in Remark 1.3. The displayed min-entropy comparison has direction `h∞(X+Y) ≤ h∞(Z+W)`; since `h∞ = −log ||f||∞`, this is the same as `||f_(X+Y)||∞ ≥ ||f_(Z+W)||∞` (not the opposite). The version history currently ends at v4.
+
+The theorem proved here gives this exact comparison for all finite nonempty scalar independent lists, with no equality assumptions on input peaks, scales, mode quantiles, or distributions. The matched exponentials attain equality for every prescribed positive vector of peaks. In particular for `n=m+1` inputs all with peak `M`, even distinct densities, the optimal lower bound is `M m^m e^(−m)/m!`, interpreted as `M` for `m=0`. This is a complete answer to the scalar but not higher-dimensional portion of the remark. The preceding restricted independent common-quantile and iid development is now subsumed by this stronger theorem.
+
+## Prior work and priority audit
+
+The following primary works were checked, not inferred from generic title matching:
+
+1. Fu–Li v4, above: exact source theorem and remark (HTML lines 56–68 as retrieved), including the scalar, independent and matched-peak hypotheses. Lemma 3.8 treats the exponential comparison by change of measure for two monotone densities. Their prior two-input theorem is not a new contribution of this manuscript.
+2. Fu and Li, *Rényi entropy increments of weighted log-concave sums and differences*, [arXiv:2612.29233v1](https://arxiv.org/html/2612.29233v1), 17 December 2026: §§2–3 treat weighted sums of two vectors and functional-to-geometric estimates, §3.1 explicitly cites the earlier scalar two-summand comparison, and §5 handles weighted differences of different densities with a mismatch correction. No sharp all-n arbitrary-independent scalar reverse Rogozin comparison appears in the results examined.
+3. B.-X. Han, G. Zhan, C. Zhou and Z.-N. Zhu, *Sharp Rogers–Shephard inequalities for Rényi entropy*, [arXiv:2610.15716v1](https://arxiv.org/html/2610.15716v1), 11 October 2026, Theorem 3 and Proposition 14: the signed-copy estimate `h_p(aX−bX′)≤h_p(X)+d log(a+b)` for all p≥1 is established in a stronger form than needed here. Our complementary-barycentre argument is an elementary scalar proof of its p=∞ case; that ingredient itself is known. Its positive-sums discussion in §VIII-B is about the two-copy Shannon conjecture and earlier two-copy min-entropy result, not our many-input positive comparison.
+4. T. Lewis and J. W. Thompson, *Dispersive distributions, and the connection between dispersivity and strong unimodality*, J. Appl. Probab. 18 (1981), 76–90, [doi:10.2307/3213168](https://doi.org/10.2307/3213168): classical dispersive-order preservation. Our elementary mode alignment provides the needed peak ordering directly.
+5. J. Melbourne and C. Roberto, *Transport-majorization to analytic and geometric inequalities*, J. Funct. Anal. 284 (2023), 109717, [doi:10.1016/j.jfa.2022.109717](https://doi.org/10.1016/j.jfa.2022.109717): transport and majorization antecedents. The matching of both peak and mode quantile to an asymmetric-Laplace law, followed by its finite-list application, must be distinguished from elementary order preservation and transport themselves.
+6. A. Prékopa, *On logarithmic concave measures and functions*, Acta Sci. Math. (Szeged) 34 (1973), 335–343, [original article](https://acta.bibl.u-szeged.hu/14411/): classical convolution closure of log-concavity. The manuscript and Lean verify the one-dimensional instance rather than assume it.
+7. B. A. Rogozin, *Estimation of the maximum of a convolution of bounded densities*, Theory Probab. Appl. 32 (1987), 48–56 (English translation), [doi:10.1137/1132004](https://doi.org/10.1137/1132004). The original comparison uses uniforms and is in the opposite direction.
+
+Searches included primary article citations, arXiv, web-indexed research/preprint registries and discussions (Hexagon, Zenodo, Preprints.org, Palomar, ProofXiv, aiXiv, IsItSolved, Conjectures, Clopen, UnsolvedMath, MathOverflow and MathDB), using the arXiv number, authors, reverse Rogozin, log-concave gamma min-entropy convolution and asymmetric Laplace/weighted sums. Nearby MathDB results concerning a transition of Rényi order below one, the entropy curvature literature, and proposed sharp Shannon entropy-power inequalities concern different statements. Search was also repeated directly for the ten named high-volume solution repositories, separately per repository:
+
+| GitHub repository | Default-branch code: `2510.09206`, `Rogozin` | Issues and PRs: `"2510.09206" OR Rogozin` |
+|---|---|---|
+| `the-omega-institute/trureturing` | 0, 0 | 0, 0 |
+| `lefttosolve2/open-math-agents` | 0, 0 | 0, 0 |
+| `google-deepmind/formal-conjectures` | 0, 0 | 0, 0 |
+| `openai/math` | 0, 0 | 0, 0 |
+| `LuminaBench/solved-conjectures` | 0, 0 | 0, 0 |
+| `1337isnot1337/solved-conjectures` | 0, 0 | 0, 0 |
+| `DannyExperiments/Resolved-Open-Problems` | 0, 0 | 0, 0 |
+| `kolinhuang0427/open-math-results` | 0, 0 | 0, 0 |
+| `frenzymath/Rethlas_results` | 0, 0 | 0, 0 |
+| `MColbrook/AIM` | 0, 0 | 0, 0 |
+
+All responses returned successfully; these searches are limited by index coverage (particularly default-branch code, text spelling, renamed identifiers and indexing delays). A broader search of TrureTuring found issues #27134 (discrete Shannon Rogers–Shephard), #25275 (entropy curvature) and #22949 (Jiange Li Conjecture 3.2), distinct from the present scalar min-entropy many-input result. No equivalent all-n heterogeneous scalar result was identified. Independent priority search by a second research agent agreed. This is evidence for an independently obtained extension, not proof of absolute priority. The present extension proves the full arbitrary-independent scalar case; it is not merely the former common-quantile result.
+
+
+## Additional checks for the heterogeneous extension
+
+The matching of arbitrary mode quantiles to asymmetric Laplace references was already obtained in the earlier same-day restricted development; the present proof removes the restriction by weighted integral splitting, endpoint replacement and sign alignment via a convex score for positive exponential convolutions. Fu–Li v4 Lemmas 3.5–3.6 (HTML §3, following Theorem 3.4) already use nested level intervals and decreasing rearrangement for a two-function reverse overlap inequality. These are close antecedents, including their equal-length interval anchors, and the manuscript credits them. They do not iterate directly to prove the full positive-exponential comparison: the decreasing rearrangement of the sum density is not in general the density of an exponential sum. Our orientation argument uses the entire positive hypoexponential groups and monotone centers of their superlevel intervals; it preserves each individual's rate.
+
+The 25 December searches were repeated for `"reverse Rogozin" "independent" exponentials log-concave 2026`, `hypoexponential density log concave third derivative convex score exponential convolution superlevel centers`, `"2510.09206" "Rogozin" conjecture solved exponential sums`, `"asymmetric Laplace" "reverse Rogozin" log-concave convolution` and variants including the exact primary citation, matched exponentials, nonidentical independent inputs, signed exponential sums, and arbitrary n. No equivalent exact full scalar theorem or prior identical proof was identified in the examined results. Nearby work includes the classical dispersive-order preservation, log-concavity under convolution, rearrangement, and signed-copy inequality already credited above. Earlier arXiv versions and current metadata, the recent Fu–Li 2612.29233v1, the Han et al 2610.15716v1 result, and direct default-branch code / issue/PR searches on the ten independent high-volume repositories listed above were examined. The Shannon and lower Rényi-order literature, including recent AI-generated work, concerns different inequalities and does not establish this ∞-Rényi arbitrary-input comparison. This audit supports an independent scalar solution; it cannot establish absolute priority, and further human literature review remains desirable.
+
+Do **not** claim a new proof of Fu–Li's already established two-input case as a newly resolved problem, do not claim the multidimensional extension, and do not claim that the individual classical transport/closure/rearrangement tools originate here.
