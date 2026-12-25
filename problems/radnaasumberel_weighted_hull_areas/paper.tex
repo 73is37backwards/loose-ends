@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\title{A three-color reduction for weighted convex-hull areas of planar point configurations}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(n\) labelled planar points have convex hull of area \(V>0\).
+For an arbitrary collection of subsets of the labels with nonnegative
+weights, the maximum weighted sum of their hull areas divided by \(V\)
+is exactly the maximum weight of subsets meeting all three colors in
+a three-coloring of the labels. The same reduction determines the
+maximum for every finite convex function of the normalized hull areas
+whose value at one is at least its value at zero. In the unweighted
+case, one balanced three-cluster configuration simultaneously maximizes
+these objectives for every subset size; the sharp values are explicit
+binomial expressions. In particular, we prove Conjecture~1 of
+Radnaasumberel (2024) on the sum of all subtriangle areas of a convex
+polygon. For functions continuous at both endpoints, sharpness as a supremum over
+strictly convex polygons follows from a direct parabola perturbation. The proof uses a constant-area
+vertex slide, convexity, and a finite support reduction.
+\end{abstract}
+
+\section{The results}
+For \(p=(p_1,\ldots,p_n)\in(\R^2)^n\) and a subset \(J\subseteq[n]\),
+define
+\[
+ K_J(p)=\conv\{p_i:i\in J\},\qquad A_J(p)=\area K_J(p),\qquad
+ V(p)=A_{[n]}(p).
+\]
+We take the area of an empty, one-point, or two-point hull to be zero.
+Repeated points are allowed. Only families with \(V(p)>0\) are
+considered when dividing by \(V(p)\).
+
+Let \(\mathcal J\) be any collection of subsets of \([n]\), of possibly
+different cardinalities, with weights \(w_J\ge0\). Put
+\[
+ W=\sum_{J\in\mathcal J}w_J,\qquad
+ H=\max_{r:[n]\to\{0,1,2\}}
+       \sum_{\substack{J\in\mathcal J\\|r(J)|=3}}w_J .
+\]
+Thus \(H\) is the highest weight of subsets meeting all three colors.
+
+\begin{theorem}[Weighted three-color reduction]\label{weighted}
+Let \(n\ge3\) and let \(\phi:[0,1]\to\R\) be finite and convex with
+\(\phi(0)\le\phi(1)\). Then
+\[
+ \max_{p:\,V(p)>0}
+       \sum_{J\in\mathcal J} w_J\phi\!\left(\frac{A_J(p)}{V(p)}\right)
+       = W\phi(0)+H\bigl(\phi(1)-\phi(0)\bigr).
+\tag{1}
+\]
+A maximizing configuration places all labels at the vertices of a
+triangle according to a surjective optimal three-coloring. In particular, for
+\(\phi(t)=t\), the maximum is \(H\). If \(\phi\) is also continuous at
+zero and one (relative to \([0,1]\)), the same value is the supremum
+over the vertices of strictly convex unit-area \(n\)-gons.
+\end{theorem}
+
+For the unweighted objective on all \(k\)-element subsets, let
+\[
+ a=\left\lfloor\frac n3\right\rfloor,\qquad
+ b=\left\lfloor\frac{n+1}3\right\rfloor,\qquad
+ c=\left\lfloor\frac{n+2}3\right\rfloor .
+\]
+For \(k\ge1\), put
+\[
+ h_{n,k}=\binom nk-\binom{a+b}{k}-\binom{b+c}{k}-\binom{c+a}{k}
+                +\binom ak+\binom bk+\binom ck,
+\tag{2}
+\]
+and set \(h_{n,0}=0\); binomial coefficients with lower index exceeding
+the upper index are zero.
+
+\begin{theorem}[Simultaneous discrete convex-order bound]\label{allk}
+For every \(n\ge3\), \(k\ge0\), finite convex \(\phi:[0,1]\to\R\)
+with \(\phi(0)\le\phi(1)\), and every \(p\in(\R^2)^n\) with \(V(p)>0\),
+\[
+ \sum_{|J|=k}\phi\!\left(\frac{A_J(p)}{V(p)}\right)
+    \le \binom nk\phi(0)+h_{n,k}\bigl(\phi(1)-\phi(0)\bigr).
+\tag{3}
+\]
+The same configuration---a triangle with group sizes \(a,b,c\)---attains
+equality for every \(k,\phi\). If \(\phi\) is continuous at the endpoints, the
+right-hand side is also the supremum among strictly convex unit-area
+\(n\)-gons. In particular, for a uniformly chosen \(k\)-subset with
+\(k\le n\), the normalized hull area is dominated in increasing convex
+order by a Bernoulli variable of success probability \(h_{n,k}/\binom nk\).
+\end{theorem}
+
+For \(k=3\), \(h_{n,3}=abc\). Therefore
+\begin{corollary}[Radnaasumberel's Conjecture 1]\label{main}
+For every labelled planar family,
+\[
+  \sum_{i<j<\ell}\area\conv\{p_i,p_j,p_\ell\}
+  \le V(p)\left\lfloor\frac n3\right\rfloor
+          \left\lfloor\frac{n+1}3\right\rfloor
+          \left\lfloor\frac{n+2}3\right\rfloor .
+\tag{4}
+\]
+For \(n\ge3\), the right-hand coefficient is the supremum of the sum
+of all subtriangle areas over strictly convex unit-area \(n\)-gons.
+\end{corollary}
+
+Radnaasumberel \cite[Conjecture~1, p.~15]{rad} asks for exactly the
+latter supremum over convex unit-area \(n\)-gons. The paper proves the
+conjecture up to \(n=6\), and obtains the same supremum for the sum
+restricted to triangles of area greater than one half
+\cite[Theorem~2.9]{rad}, which already implies the lower bound on
+the proposed supremum. Our upper bound applies to all labelled
+families, and the weighted formulation treats every subset size.
+
+\section{An elementary reduction}
+Given a labelled family \(p\), let \(S=\{p_i:1\le i\le n\}\) be its
+support. For \(b\in S\), let \(p[b\mapsto z]\) denote the family obtained
+by moving \emph{all} labels at \(b\) to \(z\), leaving every other label
+fixed. Call an objective \(F\) convex under such replacements if, for
+each fixed \(p,b\), the real function
+\(z\mapsto F(p[b\mapsto z])\) is convex on \(\R^2\).
+
+\begin{lemma}[Redundant point]\label{redundant}
+Suppose \(b\in\conv(S\setminus\{b\})\). For any objective convex under
+replacements, all labels at \(b\) can be moved to another point of \(S\)
+without changing the hull or decreasing the objective.
+\end{lemma}
+\begin{proof}
+Express \(b\) as a convex combination of the other points. The objective
+as a function of the new position is convex, hence its value at \(b\)
+is at most its maximum at those points. Choose a maximizer.
+The hull is unchanged since the deleted point was already in the hull
+of the others. The support loses at least one point.
+\end{proof}
+
+\begin{lemma}[Area-preserving slide]\label{slide}
+Suppose every point of \(S\) is extreme in \(\conv S\) and \(|S|>3\).
+An objective convex under replacements admits a replacement that
+preserves the hull area, does not decrease the objective, and makes
+some other support point redundant.
+\end{lemma}
+\begin{proof}
+Choose \(b\in S\) maximizing the squared Euclidean norm.
+For every \(q\in S\setminus\{b\}\), the linear form
+\[
+       h(q-b)=-b\cdot(q-b)
+       =\tfrac12(|b|^2-|q|^2+|q-b|^2)
+\]
+is strictly positive. In particular \(b\ne0\).
+Thus the rays from \(b\) to the other points lie in a common open
+half-plane. Let \(a,c\) be the two extreme rays. More explicitly,
+normalize each \(q-b\) by \(h(q-b)\) to lie on the affine line \(h=1\);
+choose the two extreme points on this line. Distinct rays cannot
+coincide: if two other points are on the same ray from \(b\), the
+nearer one lies on the segment from \(b\) to the farther one,
+contrary to extremality. Hence the extreme rays are distinct and
+every other ray lies strictly between them.
+
+Make an invertible affine change of coordinates taking
+\(b\) to \((0,0)\), \(a\) to \((1,0)\), and \(c\) to \((0,1)\).
+Such a change multiplies every hull area by the same positive factor
+and preserves convexity of the replacement objective.
+Write \(A=(1,0), C=(0,1)\),
+\(Q=\conv(S\setminus\{b\})\) in the new coordinates, and
+\(B_t=(t,-t)\). Each remaining point \(q=(x,y)\ne A,C\)
+has \(x>0,y>0\). Furthermore \(s=x+y>1\), since otherwise
+\(q\) would be in the triangle \(B_0AC\) and would be redundant.
+
+There is at least one such \(q\). Define
+\[
+ L=\max_{q\ne A,C,b}\frac{-x}{s-1}<0,\qquad
+ R=\min_{q\ne A,C,b}\frac{y}{s-1}>0.
+\]
+For \(t\in[L,R]\), every point \(q=(x,y)\) of \(Q\) satisfies
+\[
+              s=x+y\ge1,\qquad
+       x+t(s-1)\ge0,\qquad y-t(s-1)\ge0.
+\tag{S1}
+\]
+These inequalities hold on the defining vertices of \(Q\), including
+\(A,C\), and are affine in \(q\) for fixed \(t\).
+The segment \(B_tq\) meets the line \(x+y=1\) at the point
+\[
+        w=\left(\frac{x+t(s-1)}s,\ \frac{y-t(s-1)}s\right)
+        \in [A,C].
+\]
+Indeed its coordinates are nonnegative and sum to one by (S1).
+The part of the segment from \(B_t\) to \(w\) lies inside
+\(\triangle B_tAC\); the remaining part lies in \(Q\).
+Since the hull of a convex set and one point is the union of such
+segments, we have
+\[
+              \conv(Q\cup\{B_t\})=Q\cup\triangle B_tAC.
+\tag{S2}
+\]
+The two sets on the right have intersection contained in the line
+\(x+y=1\), which has area zero. The area of the triangle is \(1/2\)
+independent of \(t\); thus (S2) has constant area \(\area Q+1/2\).
+
+The replacement objective along \(t\mapsto B_t\) is convex on
+\([L,R]\), so at least one endpoint has value no smaller than its
+value at \(t=0\). At \(t=L\) a point attaining the maximum defining
+\(L\) gives \(w=C\); in this case \(C\) lies on the segment
+from \(B_L\) to that point. Similarly at \(t=R\) an attaining point
+gives \(w=A\). Consequently one of the unchanged support points
+becomes redundant at the chosen endpoint. Also \(B_t\notin Q\),
+as its coordinate sum is zero. This proves the claimed slide
+in the normalized coordinates and hence in the original coordinates.
+\end{proof}
+
+\begin{corollary}[Triangle reduction]\label{reduction}
+For any replacement-convex objective and any finite labelled planar
+family, there is a labelled family with at most three distinct
+support points, the same hull area, and objective value no smaller.
+\end{corollary}
+\begin{proof}
+Whenever more than three support points remain, apply Lemma~\ref{redundant}
+if one is redundant. Otherwise apply Lemma~\ref{slide}, followed
+by Lemma~\ref{redundant}. Each step strictly reduces the number of
+distinct support points while preserving both stated inequalities.
+Iteration terminates with at most three support points.
+\end{proof}
+
+The slide of a vertex parallel to its adjacent chord and the convexity
+of volume under parallel point movements are classical shadow-system
+ideas of Rogers and Shephard \cite{rs}. Compare Campi, Colesanti and
+Gronchi \cite[Theorem~3.3]{ccg}, Campi and Gronchi \cite[Section~3]{cg},
+and Ambrus and B\"or\"oczky \cite[Section~5]{ab}; see also
+Saroglou \cite{sar} for characterization of the continuous-body extremizers. They use related
+deformations of convex bodies, in particular for random simplex and
+random polytope moments when points are sampled uniformly from the
+whole body. Here the labels and subset weights are fixed, and the
+grouped-label collapse converts the problem instead to a finite
+coloring optimization.
+
+\section{Convexity of subhull area}
+When only the triangle case is needed, convexity is immediate:
+\[
+          \area\conv\{x,y,z\}=\tfrac12|\det(y-x,z-x)|.
+\]
+With two vertices fixed, this is the absolute value of an affine
+function divided by two. Moving all labels at a common location
+leaves any summand with two coincident moved labels identically zero.
+For arbitrary subset sizes we need the following version.
+
+\begin{lemma}\label{hullconv}
+For any fixed finite planar set \(Q\), the function
+\(z\mapsto\area\conv(Q\cup\{z\})\) is convex on \(\R^2\).
+\end{lemma}
+\begin{proof}
+It suffices to compare two positions \(z_0,z_1\) and
+\(z_t=(1-t)z_0+tz_1\), \(0\le t\le1\). If \(Q\) is empty or
+\(z_0=z_1\), the assertion is immediate. Otherwise rotate the
+coordinates so the two positions have the same second coordinate.
+Replace \(Q\) by its convex hull. Every point
+\(x\in K_t=\conv(Q\cup\{z_t\})\) can be written
+\(x=(1-s)q+sz_t\) for \(q\in Q\), \(0\le s\le1\).
+Then
+\[
+ x=(1-t)x_0+tx_1,\qquad
+ x_i=(1-s)q+sz_i\in K_i\quad(i=0,1).
+\]
+The three points \(x,x_0,x_1\) have the same height. Thus every
+horizontal section of \(K_t\) lies in the sum of the corresponding
+sections of \(K_0,K_1\), scaled by \(1-t,t\) respectively.
+A nonempty section of a compact convex planar set is a closed interval,
+possibly a singleton. The length of that scaled sum of intervals is
+the corresponding weighted sum of their lengths. If the intermediate
+section is empty its length is zero, and if it is nonempty both
+endpoint sections are nonempty by the representation above.
+Integrating the section length inequality in the height gives
+\[
+ \area K_t\le(1-t)\area K_0+t\area K_1. \qedhere
+\]
+\end{proof}
+
+\section{The weighted maximization}
+Consider first the unnormalized weighted area sum
+\[
+                       F(p)=\sum_{J\in\mathcal J} w_J A_J(p).
+\]
+When all labels at a support point are relocated to \(z\), the
+geometric set defining any one summand either remains fixed
+or has precisely one moving location \(z\) and a fixed set of
+remaining locations. Lemma~\ref{hullconv} and nonnegativity of the
+weights show that \(F\) is convex under replacements.
+Corollary~\ref{reduction} therefore gives a family \(p'\) with at
+most three support points, \(V(p')=V(p)\), and \(F(p')\ge F(p)\).
+If \(V(p)>0\), these three points form a triangle. Assign a color
+to each vertex, obtaining a three-coloring \(r\) of all labels.
+Every subset hull area is exactly \(V(p)\) if the subset meets
+all three colors, and zero otherwise. Consequently
+\[
+                  \sum_{J\in\mathcal J}w_J A_J(p)\le V(p)H .
+\tag{5}
+\]
+The inequality also holds when \(V(p)=0\), as every subset hull
+then has zero area.
+
+Since \(0\le A_J(p)/V(p)\le1\), convexity of \(\phi\) gives the chord
+inequality
+\[
+              \phi(u)\le\phi(0)+u(\phi(1)-\phi(0)),\qquad 0\le u\le1.
+\]
+Using (5) and \(\phi(1)-\phi(0)\ge0\) proves the upper bound in (1).
+An optimal coloring exists because the choice is finite. If it is
+not surjective, its hitting weight is zero. In that case the maximum
+\(H\) is zero, and any surjective coloring attains it because the weights
+are nonnegative and \(n\ge3\). We may therefore take an optimal
+surjective coloring and place the labels at the corresponding
+vertices of a triangle of area one. All normalized areas are endpoints
+zero or one, achieving (1).
+
+\section{Balancing all subset sizes at once}
+In the unweighted case with all subsets of size \(k\), the number
+meeting every color depends only on the group sizes.
+For sizes \(u,v,w\) with \(u+v+w=n\), inclusion-exclusion gives
+\[
+ \binom nk-\binom{u+v}{k}-\binom{v+w}{k}-\binom{w+u}{k}
+   +\binom uk+\binom vk+\binom wk\quad(k\ge1).
+\]
+For \(k=0\) no subset meets every color.
+Fix \(w\) and \(u+v\). Counting by the number \(\ell\) of selected
+labels in the first two groups, the same count is
+\[
+ \sum_{\ell=2}^{k-1}\binom w{k-\ell}
+       \left(\binom{u+v}{\ell}-\binom u\ell-\binom v\ell\right).
+\]
+Whenever \(u\ge v+2\), replace the sizes by \(u-1,v+1,w\).
+Pascal's identity gives
+\[
+ \binom u\ell+\binom v\ell
+    -\binom{u-1}\ell-\binom{v+1}\ell
+    =\binom{u-1}{\ell-1}-\binom v{\ell-1}\ge0.
+\]
+All the summands in the hitting count thus weakly increase.
+The sum of the squared group sizes strictly decreases, so repeating
+these transfers terminates in sizes differing by at most one.
+The same balanced sizes maximize the count for \emph{every} \(k\).
+The resulting value is (2), and Theorem~\ref{weighted} gives
+Theorem~\ref{allk}. When \(k<3\) or \(k>n\) the hitting count is zero;
+for \(k=n\) it is one. The formula requires only the evident
+conventions for empty subsets and degenerate hulls.
+Taking \(k=3\) and \(\phi(u)=u\) proves Corollary~\ref{main}.
+
+\section{Strict convex approximation}
+There is a direct approximation to any three-cluster triangle that uses
+a fixed affine parabola, namely
+\[
+               \gamma(t)=(2t-t^2,(t^2-t)/2).
+\]
+It passes through \(B_0,A,C\) at \(t=0,1,2\), respectively.
+Assign the labels to the three groups by any surjective function
+\(r:\{1,\ldots,n\}\to\{0,1,2\}\).
+For \(0<\varepsilon<1/n\), put
+\[
+                p_i(\varepsilon)=\gamma(r(i)+\varepsilon i).
+\]
+The parameters are all distinct: within one group their differences
+are nonzero multiples of \(\varepsilon\), while parameters belonging
+to different groups lie in disjoint intervals of length less than one.
+For any \(t\in\R\) define the affine function
+\[
+        H_t(x,y)= x+4y-2t(x+2y)+t^2.
+\]
+It satisfies \(H_t(\gamma(u))=(u-t)^2\).
+Consequently at each selected point it is zero for its own parameter
+and strictly positive at all the other selected points.
+This is a strict supporting line at every point: all \(n\) points
+are distinct vertices of their hull.
+
+As \(\varepsilon\to0^+\), the points converge to the triangle-cluster
+configuration, and the hull area tends to \(1/2\).
+Indeed the area is bounded below by the area of a triangle chosen
+with one label from each group, which tends to \(1/2\).
+For any \(\delta>0\), all sufficiently small perturbations have each
+coordinate within \(\delta\) of its limiting coordinate. Hence they
+lie in
+\[
+ \{(x,y):x\ge-\delta,\ y\ge-\delta,\ x+y\le1+2\delta\},
+\]
+of area \((1+4\delta)^2/2\), giving the upper limit.
+For any chosen subset meeting all three groups the same squeeze
+proves that its hull area tends to \(1/2\). If a subset misses a group,
+its points lie within a shrinking neighborhood of a segment or a
+point; their hull is contained in a rectangle of bounded length and
+width tending to zero. Its area therefore tends to zero.
+Hence every normalized subset hull area converges to the corresponding
+indicator \(\mathbf 1_{|r(J)|=3}\). If \(\phi\) is continuous at the
+two endpoints relative to \([0,1]\), continuity of the finite sum of
+these terms proves convergence to the right-hand side of (1) for
+an optimal coloring, or (3) for the balanced coloring.
+
+Scaling the family by \(1/\sqrt{V(p(\varepsilon))}\) produces
+strictly convex unit-area \(n\)-gons without changing the normalized
+areas. This proves the claimed suprema. Endpoint continuity is used
+only in this approximation, not in the upper bounds or the exact
+maxima for labelled configurations allowing coincidences.
+
+\section*{Scope and formalization}
+The weighted bound and exact maximum for arbitrary collections of label
+subsets, the strict-convex least-upper-bound theorem, the simultaneous
+balanced all-subset-size inequality, and the literal triangle conjecture
+are formalized in Lean, including actual two-dimensional Lebesgue area,
+the Fubini section argument, geometric slide, support reduction,
+combinatorial balancing and counting, and convergence for every
+subset hull in the strictly convex approximation. The 27-module
+repository-layout build and all 487 owned-declaration axiom audits
+passed, using only the standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The proof does not
+depend on the known bound for big subtriangles in \cite{rad}.
+A related general bound for finite samples of simplices is
+Koshevoy and Mosler \cite[Theorem~4.2 and equation~(4.5)]{km}.
+In the plane, their lift-zonotope volume bound gives
+\(\sum_{|J|=3}A_J(p)\le n^3V(p)/24\), compared with the sharp coefficient
+\(\lfloor n/3\rfloor\lfloor(n+1)/3\rfloor\lfloor(n+2)/3\rfloor\)
+(hence at most \(n^3/27\)) here. Their bound does not give the
+weighted three-color reduction. A related question posed by Manfred Weis
+\cite{weis} asks about the sum of simplex volumes in arbitrary dimension;
+Corollary~\ref{main} gives its sharp planar bound. Classical shadow-system techniques are
+acknowledged above, and the novelty assessment of the discrete
+weighted theorem and its corollaries remains provisional.
+
+\section*{AI disclosure}
+This manuscript was prepared through AI-assisted mathematical exploration,
+proof development, Lean formalization, and verification. No human
+authorship or human peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{rad}
+G. Radnaasumberel, \emph{On some extremal problems in discrete geometry
+and applications of extremal graphs}, J. Inst. Math. Digital Technol.
+6(1) (2024), 14--23.
+\href{https://doi.org/10.5564/jimdt.v6i1.3761}{doi:10.5564/jimdt.v6i1.3761}.
+
+\bibitem{rs}
+C. A. Rogers and G. C. Shephard,
+\emph{Some extremal problems for convex bodies}, Mathematika 5 (1958), 93--102.
+\href{https://doi.org/10.1112/S0025579300001418}{doi:10.1112/S0025579300001418}.
+
+\bibitem{ccg}
+S. Campi, A. Colesanti and P. Gronchi,
+\emph{A note on Sylvester's problem for random polytopes in a convex body},
+Rend. Istit. Mat. Univ. Trieste 31 (1999), 79--94.
+\href{https://rendiconti.dmi.units.it/volumi/31/06.pdf}{Publisher PDF}.
+
+\bibitem{cg}
+S. Campi and P. Gronchi,
+\emph{Volume inequalities for sets associated with convex bodies},
+in Integral Geometry and Convexity, World Scientific (2006), 1--15.
+\href{https://www3.diism.unisi.it/~campi/files/lavori/cinaproc.pdf}{Author PDF}.
+
+\bibitem{ab}
+G. Ambrus and K. J. B\"or\"oczky,
+\emph{Stability results for the volume of random simplices},
+Amer. J. Math. 136 (2014), 833--857.
+\href{https://arxiv.org/abs/1005.5024}{arXiv:1005.5024}.
+
+\bibitem{km}
+G. Koshevoy and K. Mosler,
+\emph{Lift zonoids, random convex hulls and the variability of random vectors},
+Bernoulli 4(3) (1998), 377--399.
+\href{https://doi.org/10.2307/3318721}{doi:10.2307/3318721}.
+
+\bibitem{sar}
+C. Saroglou,
+\emph{Characterizations of extremals for some functionals on convex bodies},
+Canad. J. Math. 62 (2010), 1404--1418.
+\href{https://doi.org/10.4153/CJM-2010-062-2}{doi:10.4153/CJM-2010-062-2}.
+\bibitem{weis}
+M. Weis, \emph{Sum of simplex volumes with corners from points in convex configuration},
+MathOverflow question 482857, 20 November 2024.
+\href{https://mathoverflow.net/questions/482857}{Question}.
+\end{thebibliography}
+\end{document}

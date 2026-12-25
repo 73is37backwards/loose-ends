@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{One explicit spherical sequence with optimal distance energy at every prefix}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a single explicit injective sequence on the unit two-sphere such that every prefix of length $N$ has distance-power energy deficit $O_\alpha(N^{1-\alpha/2})$, simultaneously for every fixed $0<\alpha<2$. The exponent is optimal. In particular every prefix of the same sequence has optimal-order $L^2$ spherical cap discrepancy, $O(N^{-3/4})$. Every prefix is also quasi-uniform, with minimum pairwise distance bounded below and covering radius bounded above by positive constant multiples of $N^{-1/2}$. This addresses the single-sequence construction question in Steinerberger's \emph{Some Open Problems}, \S15, rather than the separate greedy-sequence question. The construction combines smooth equal-area cube-face charts with a shifted and tent-folded digit-reversal sequence. Every aligned block has a centrally symmetric four-point rule in each equal-area cell. A finite-difference estimate for distance powers, followed by geometric summation over block sizes, gives the uniform prefix bound.
+\end{abstract}
+
+\section{The question and the result}
+Write $\sigma$ for normalized surface area on $\Sph$, with ambient Euclidean norm $|\cdot|$. For $0<\alpha<2$ let
+\[
+ I_\alpha=\iint_{\Sph\times\Sph}|x-y|^\alpha\dd\sigma(x)\dd\sigma(y)
+         =\frac{2^{\alpha+1}}{\alpha+2}.
+\]
+Steinerberger \cite[\S15, p.~18, revision of 31 March 2026]{Steinerberger} asks for good explicit point configurations for the sum of distances ($\alpha=1$), and further for a single sequence with a good bound on all prefixes. The separate question as to whether a greedy sequence attains this bound is not addressed here.
+
+\begin{theorem}\label{thm:main}
+There is an explicit injective sequence $(p_k)_{k\ge0}$ in $\Sph$, independent of $\alpha$, such that for every $0<\alpha<2$ there is $C_\alpha<\infty$ with
+\begin{equation}\label{eq:main}
+ 0\le I_\alpha N^2-\sum_{i,j=0}^{N-1}|p_i-p_j|^\alpha
+       \le C_\alpha N^{1-\alpha/2}\qquad(N\ge1).
+\end{equation}
+In particular the sum of distances in every prefix is at least
+$\frac43 N^2-C_1\sqrt N$.
+\end{theorem}
+
+Beltrán, Marzo and Ortega-Cerdà \cite[Theorem 1]{Diamond} obtain the order in \eqref{eq:main} for explicit fixed-size deterministic Diamond configurations; their construction chooses latitude bands and points according to the given size $N$. Their accompanying Lean formalization also documents local vanishing moments and mixed fourth-derivative energy estimates \cite{DiamondLean}. We do not claim these cancellation ideas or the fixed-size result as new. The assertion here is a \emph{single} nested sequence, constructed using nonsingular charts and symmetric rules on all aligned blocks. The optimality in order follows from the known lower bound on the deficit for any $N$-point configuration (Wagner \cite{Wagner90,Wagner92}; see \cite[equation (3)]{Diamond}). We do not claim new lower bounds or a sharp constant. For greedy sequences, Bilyk, Mastrianni, Matzke and Steinerberger \cite[\S2.5]{Greedy} obtain a weaker cap-discrepancy estimate; their optimal second-order bounds for positive Riesz parameters do not imply the conclusion here. Area-preserving lifts of digital nets to the sphere were studied by Brauchart and Dick \cite{BD}; their proved bound for $L^2$ cap discrepancy is $O(N^{-1/2}\sqrt{\log N})$. Xiao and Zhuang \cite{XZ} prove extensions to nested uniformly well-separated spherical designs at cardinalities satisfying growth thresholds; their result does not give the optimal energy at every intermediate point-by-point prefix. Our construction proves both the energy estimate and quasi-uniformity simultaneously for all prefixes, without claiming exact spherical designs at prescribed degrees. The tent transformation itself is classical in quasi-Monte Carlo integration \cite{CDLP}. The novelty assessment remains provisional.
+
+\section{Six smooth equal-area charts}\label{s:charts}
+Radial projection of the six faces of the cube $[-1,1]^3$ gives six closed patches of $\Sph$ with disjoint interiors. The exceptional set where two coordinates tie for largest absolute value has zero area: it is contained in the finite union of great circles $x_i=\pm x_j$ ($i\ne j$).
+
+On the positive first-coordinate face, use the map
+\[
+ R(u,v)=\frac{(1,u,v)}{\sqrt{1+u^2+v^2}},\qquad -1\le u,v\le1.
+\]
+With $z=(1,u,v)$ and $\ell=|z|$, its partial derivatives are $e_2/\ell-uz/\ell^3$ and $e_3/\ell-vz/\ell^3$. Their Gram matrix has diagonals $(\ell^2-u^2)/\ell^4$, $(\ell^2-v^2)/\ell^4$ and off-diagonal $-uv/\ell^4$, with determinant $\ell^{-6}$. The surface Jacobian is therefore $J(u,v)=(1+u^2+v^2)^{-3/2}$. Its marginal in $u$ is
+\[
+ A(u)=\int_{-1}^1J(u,v)\dd v
+ =\frac{2}{(1+u^2)\sqrt{2+u^2}}
+ =\frac{d}{du}\left(2\arctan\frac{u}{\sqrt{2+u^2}}\right).
+\]
+In particular $\int_{-1}^1 A(u)\dd u=2\pi/3$. The marginal and conditional distribution functions for surface area normalized on this patch are
+\[
+ U=\frac12+\frac3\pi\arctan\frac{u}{\sqrt{2+u^2}},
+ \qquad
+ V=\frac12+\frac{\sqrt{2+u^2}\,v}{2\sqrt{1+u^2+v^2}} .
+\]
+They are strictly increasing in $u$ and (for fixed $u$) in $v$, respectively, each with range $[0,1]$. Differentiating gives $U_u=A(u)/(2\pi/3)$ and $V_v=J(u,v)/A(u)$, so their triangular change of variables takes normalized area to uniform probability on $[0,1]^2$. The inverse is explicit. Given $U,V\in[0,1]$, put
+\begin{equation}\label{eq:chart}
+ t=\tan\left(\frac\pi3(U-\tfrac12)\right),\quad
+ u=\frac{\sqrt2\,t}{\sqrt{1-t^2}},\quad
+ b=2V-1,\quad
+ v=\frac{b\sqrt{1+u^2}}{\sqrt{2+u^2-b^2}} .
+\end{equation}
+Define $F_0(U,V)=R(u,v)$. For $j=1,\ldots,5$, the maps $F_j$ are the respective signed coordinate permutations sending $(1,u,v)$ to
+\[
+ (-1,u,v),\quad(u,1,v),\quad(u,-1,v),\quad(u,v,1),\quad(u,v,-1)
+\]
+before dividing by its length. Each chart is injective on the square, and interior points map into the corresponding strict largest-coordinate patch. Normalized Lebesgue measure on the square pushes forward under $F_j$ to six times the restriction of $\sigma$ to that patch. For the inverse formulas, $|t|\le1/\sqrt3<1$ and $2+u^2-b^2\ge1$ throughout the square. By compactness the formulas extend smoothly to a neighborhood, with bounded first and second derivatives. Use the maximum norm on the parameter square and choose a common $L\ge1$ such that
+\begin{align}
+ |F_j(x)-F_j(y)|&\le L\norm{x-y}_\infty,\label{eq:lip}\\
+ \left|\frac{F_j(c+a)+F_j(c-a)}2-F_j(c)\right|
+     &\le L\norm{a}_\infty^{2},\label{eq:mid}
+\end{align}
+whenever the arguments lie in the square. The first inequality follows by integration of the first derivative on the segment; the second follows by Taylor's formula with bounded second derivative, since the linear terms cancel.
+
+
+\section{A digital sequence with symmetric cells}\label{s:digits}
+For each nonnegative integer $k$ write its finite base-four expansion
+$k=\sum_{j\ge0}(a_j+2b_j)4^j$, where $a_j,b_j\in\{0,1\}$ and the digits are eventually zero. Define
+\[
+ r_1(k)=\sum_{j\ge0}a_j2^{-j-1},\qquad
+ r_2(k)=\sum_{j\ge0}b_j2^{-j-1}.
+\]
+Write $\{x\}=x-\lfloor x\rfloor$ and let $\tau(x)=2\min(x,1-x)$ on $[0,1]$. Our parameter sequence and spherical sequence are
+\begin{equation}\label{eq:seq}
+ w_k=\bigl(\tau(\{r_1(k)+1/3\}),\tau(\{r_2(k)+1/3\})\bigr),
+ \qquad p_{6k+j}=F_j(w_k)\quad(0\le j<6).
+\end{equation}
+The shift ensures both coordinates are strictly between 0 and 1: a dyadic rational plus $1/3$, modulo 1, cannot be 0 or $1/2$. Furthermore two dyadic inputs $r,r'\in[0,1)$ with the same shifted and folded value must have their shifted fractional parts equal or summing to one. In the first case $r-r'\in\mathbb Z$, so $r=r'$; in the second $r+r'+2/3\in\mathbb Z$, which is impossible for dyadic rationals. Since the digit pair $(r_1(k),r_2(k))$ uniquely determines the finite bit strings (pad both strings with trailing zeros), $w_k$ is injective. The six charts are injective and their interior images are disjoint, so $p_k$ is also injective.
+
+\begin{lemma}\label{lem:block}
+Fix $m\ge1$ and $l\ge0$. In the aligned block $l4^m\le k<(l+1)4^m$, partition the parameter square into squares of side $h=2^{1-m}$. Each open cell contains exactly four points $w_k$. The uniform law on those four points is invariant under reflection in the midpoint of the cell.
+\end{lemma}
+\begin{proof}
+Write $k=l4^m+k_0$, $0\le k_0<4^m$. As $k_0$ varies, the low $m$ digit pairs exhaust all bit strings independently; the remaining digits are fixed by $l$. Thus before shifting the two-dimensional set is the Cartesian product of the grids $(i+c_s)/2^m$, $0\le i<2^m$, where $c_s=r_s(l)$, $s=1,2$. Adding $1/3$ modulo 1 just permutes each grid to the grid $(i+\delta_s)/2^m$ with $\delta_s=\{c_s+2^m/3\}$. This follows by reducing $i+\lfloor c_s+2^m/3\rfloor$ modulo $2^m$. Neither $\delta_s$ is 0 or $1/2$, because $c_s$ is dyadic and $2^m/3$ is not.
+
+The first $2^{m-1}$ points in such a grid are sent by $\tau$ to $(i+\delta_s)h$; the remaining points are sent to $(i+1-\delta_s)h$ after reversing their order. Each interval $(ih,(i+1)h)$ therefore contains two different points, exchanged by reflection about its midpoint. Taking products gives four distinct points in every open cell, and simultaneous reflection in both coordinates permutes them.
+\end{proof}
+
+\section{A discrepancy seminorm}\label{s:energy}
+For a finite signed Borel measure $\nu$ of mass zero on $\Sph$ define
+\begin{equation}\label{eq:norm}
+ \norm{\nu}_\alpha^2=-\iint |x-y|^\alpha\dd\nu(x)\dd\nu(y).
+\end{equation}
+This quantity is nonnegative and its square root satisfies the triangle inequality. Indeed let $s=\alpha/2\in(0,1)$. For $0\le q<1$ the binomial series
+\[
+ (1-q x\cdot y)^s=\sum_{k=0}^\infty \binom{s}{k}(-q)^k(x\cdot y)^k
+\]
+converges absolutely and uniformly for $x,y\in\Sph$, since $|x\cdot y|\le1$ and $q<1$. For $k\ge1$ its coefficient is nonpositive: the $k-1$ factors $s-j$ for $1\le j<k$ in $\binom{s}{k}$ are negative. Each power of the inner product has nonnegative signed self-integral,
+\[
+ \iint(x\cdot y)^k\dd\nu(x)\dd\nu(y)
+ =\sum_{i_1,\ldots,i_k\in\{1,2,3\}}
+     \left(\int x_{i_1}\cdots x_{i_k}\dd\nu(x)\right)^2\ge0.
+\]
+The constant term integrates to zero by the mass condition. The double integral of the regularized kernel is therefore nonpositive. As $q\uparrow1$, the kernels are bounded by $2^s$ and converge pointwise to $(1-x\cdot y)^s$. Dominated convergence against total variation gives the same inequality at $q=1$. Multiplying by $2^s$ proves nonnegativity in \eqref{eq:norm}, since $|x-y|^2=2-2x\cdot y$.
+
+The associated symmetric bilinear form is positive semidefinite; apply its nonnegativity to $\mu+t\nu$ for every real $t$ to obtain Cauchy--Schwarz (if $\norm{\nu}_\alpha=0$, varying $t$ forces the mixed term to vanish). Expanding the quadratic form gives the triangle inequality for $\norm{\cdot}_\alpha$. We only need a seminorm, not strict definiteness.
+
+For fixed $x\in\Sph$, $x\cdot y$ is uniform on $[-1,1]$ under $\sigma$: in coordinates with $x$ as the polar axis, the parametrization $(\sqrt{1-z^2}\cos\theta,\sqrt{1-z^2}\sin\theta,z)$ has area element $d\theta\,dz$ for $-1<z<1$. Consequently
+\[
+ \int |x-y|^\alpha\dd\sigma(y)
+ =\frac12\int_{-1}^1(2-2z)^{\alpha/2}\dd z=I_\alpha.
+\]
+For the counting measure $P$ of an arbitrary list of $N$ spherical points, expansion gives the exact identity
+\begin{equation}\label{eq:defect}
+ \norm{P-N\sigma}_\alpha^2=I_\alpha N^2-\sum_{i,j=0}^{N-1}|p_i-p_j|^\alpha .
+\end{equation}
+In particular the left inequality of \eqref{eq:main} holds for any configuration.
+
+
+\section{The aligned-block estimate}\label{s:block}
+Fix $m\ge1$ and $l\ge0$. The corresponding spherical block has $N=6\cdot4^m=24/h^2$ points, where $h=2^{1-m}$. It fills $6/h^2$ spherical cells, each of surface probability $h^2/6$. On a parameter cell $C$ let $\mu_C$ be the uniform probability on its four points and $\rho_C$ uniform Lebesgue probability on $C$. Both are invariant under reflection $u\mapsto2c_C-u$ in its midpoint $c_C$. Write
+\[
+ \lambda_C=\tfrac{h^2}{6}(\mu_C-\rho_C),\qquad \nu_C=(F_j)_*\lambda_C,
+\]
+where $j$ is the face index of the cell. The signed measures have mass zero and total variation at most $h^2/3$. Summing over the six grids gives $\nu=\sum_C\nu_C=P/N-\sigma$: each sample has weight $h^2/24=1/N$, and the cell area laws partition the sphere up to null sets. The samples are strictly in open cells. Their exact affine moments hold in the parameter square, not on the sphere after the nonlinear charts.
+
+Write $x_C=F_j(c_C)$. The images of all cell points are within $Lh$ of $x_C$ by \eqref{eq:lip}. A chord cap of radius $R\le2$ centered at a unit vector has $\sigma$-mass $R^2/4$, by the uniform height law; for $R\ge2$ its mass is 1. Thus the number of cells $D$ with $|x_C-x_D|\le R$ satisfies
+\begin{equation}\label{eq:count}
+ M_C(R)\le\frac{6}{h^2}\cdot\frac{(R+Lh)^2}{4}\le2(R/h+L)^2.
+\end{equation}
+Indeed their disjoint interiors each have mass $h^2/6$ and all lie in the cap of radius $R+Lh$. This estimate is valid also across face seams.
+
+For a pair of cells $C,D$ on charts $F,G$ let $r=|x_C-x_D|$ and
+\[
+ E(C,D)=\iint |F(u)-G(v)|^\alpha\dd\lambda_C(u)\dd\lambda_D(v).
+\]
+All constants below are uniform in $m,l$ and the cells, but may depend on $\alpha,L$. If $r\le16Lh$, the chords are at most $18Lh$, so total variation gives
+\begin{equation}\label{eq:near}
+ |E(C,D)|\le (h^2/3)^2(18Lh)^\alpha=O_\alpha(h^{4+\alpha}).
+\end{equation}
+
+Suppose now that $r>16Lh$. Write $c=c_C$, $d=c_D$, $A_0=F(c)$ and $B_0=G(d)$. For $u\in C$ let $A_1=F(u)$, $A_2=F(2c-u)$; for $v\in D$ let $B_1=G(v)$, $B_2=G(2d-v)$. Set
+\[
+ \begin{aligned}
+ e&=\tfrac12(A_1+A_2)-A_0,& x&=\tfrac12(A_1-A_2),\\
+ f&=B_0-\tfrac12(B_1+B_2),& y&=\tfrac12(B_2-B_1).
+ \end{aligned}
+\]
+By \eqref{eq:mid} and \eqref{eq:lip}, $|e|,|f|\le Lh^2$ and $|x|,|y|\le Lh$. For $\psi(z)=|z|^\alpha$ define commuting finite difference operators
+\[
+ (\Delta_a\psi)(z)=\psi(z+a)-\psi(z),
+ \qquad
+ (T_{e,x}\psi)(z)=\tfrac12[\psi(z+e+x)+\psi(z+e-x)]-\psi(z).
+\]
+Using the zero masses, subtract the kernel at each cell midpoint, i.e. replace $|F(u)-G(v)|^\alpha$ by
+\[
+ |F(u)-G(v)|^\alpha-|F(u)-B_0|^\alpha
+                   -|A_0-G(v)|^\alpha+|A_0-B_0|^\alpha .
+\]
+Now average this centered kernel over the two independent reflections. A direct expansion gives exactly $(T_{e,x}T_{f,y}\psi)(A_0-B_0)$. Both signed cell measures are reflection invariant, so this is a valid replacement inside their double integral.
+
+The elementary operator identity
+\[
+ (T_{e,x}\psi)(z)=(\Delta_e\psi)(z)
+             -\tfrac12(\Delta_x\Delta_{-x}\psi)(z+e)
+\]
+shows that the double symmetric difference equals
+\begin{align*}
+ &\Delta_e\Delta_f\psi(z)
+ -\tfrac12\Delta_e\Delta_y\Delta_{-y}\psi(z+f)\\
+ &\qquad-\tfrac12\Delta_x\Delta_{-x}\Delta_f\psi(z+e)
+ +\tfrac14\Delta_x\Delta_{-x}\Delta_y\Delta_{-y}\psi(z+e+f).
+\end{align*}
+Here $z=A_0-B_0$, with $|z|=r$. To bound these four terms, rescale all arguments and increments by $r$. Homogeneity contributes the factor $r^\alpha$. Put $U=Lh^2/r$, $V=Lh/r$; then $U\le V<1/16$. The rescaled initial point has norm 1 and every argument in the iterated segment integrals differs from it by norm at most $2U+4V\le1/2$. All lie in the compact annulus $1/2\le |z|\le3/2$. The derivatives of $\psi$ of orders two, three and four are bounded there by some $B_\alpha$ because $\psi$ is smooth away from zero. Repeated application of the fundamental theorem of calculus bounds a $k$-fold difference by $B_\alpha$ times the product of the $k$ increment norms: explicitly, it is the integral over $[0,1]^k$ of the $k$th derivative at the displaced point applied to those increments. This gives
+\[
+ |(T_{e,x}T_{f,y}\psi)(A_0-B_0)|
+ \le B_\alpha r^\alpha(U^2+UV^2+V^4/4)
+ \le 7B_\alpha L^4 h^4 r^{\alpha-4}.
+\]
+For the last inequality use $r\le2$ and $L\ge1$, so $U^2\le4L^4h^4/r^4$ and $UV^2\le2L^4h^4/r^4$. Multiplying by the product of the total variations of the two cell measures proves
+\begin{equation}\label{eq:far}
+ |E(C,D)|\le C_\alpha h^8 r^{\alpha-4}\qquad(r>16Lh).
+\end{equation}
+This proof requires only the smooth charts locally; the two charts may be different and the cells may be adjacent to seams.
+
+For each fixed $C$, \eqref{eq:count} gives only a bounded number of near neighbors, hence total near contribution $O_\alpha(h^{4+\alpha})$. Divide the far cells into rings
+\[
+ 16Lh\,2^j<r\le16Lh\,2^{j+1},\qquad j=0,1,\ldots .
+\]
+Each ring has $O(4^j)$ cells by \eqref{eq:count}. Since $\alpha-4<0$, its total contribution by \eqref{eq:far} is $O_\alpha(h^{4+\alpha}2^{j(\alpha-2)})$. The series over $j$ converges because $\alpha<2$. There are $6/h^2$ choices for $C$. Combining all interactions yields
+\[
+ 0\le\norm{P/N-\sigma}_\alpha^2
+       \le\sum_{C,D}|E(C,D)|\le C_\alpha h^{2+\alpha}.
+\]
+Since $N=24/h^2$, taking square roots and undoing the normalization gives, with a possibly larger constant,
+\begin{equation}\label{eq:block}
+ \norm{P-N\sigma}_\alpha\le C_\alpha N^{1/2-\alpha/4}
+\end{equation}
+for every aligned spherical block of length $6\cdot4^m$. For $m=0$ (six points) the same bound holds after enlarging the constant, directly from \eqref{eq:defect} and nonnegativity of the distance powers. The same elementary estimate also uniformly bounds the seminorm of any counting discrepancy with at most five points.
+
+\section{All prefixes}
+Given $N\ge1$, write $N=6q+r$ with $0\le r<6$. If $q=0$, use the small remainder bound. Otherwise write $q=\sum_{m=0}^M d_m4^m$, $0\le d_m\le3$, $d_M>0$. Partition $[0,q)$ into consecutive blocks of lengths $4^m$ in decreasing order, with exactly $d_m$ blocks at scale $m$. Each such block starts at a multiple of $4^m$, because its predecessors have lengths divisible by $4^m$. The corresponding spherical blocks, followed by the last $r$ points, partition the prefix. Their signed counting discrepancies add.
+
+Let $\beta=1/2-\alpha/4>0$. By the triangle inequality and \eqref{eq:block}, if $P_N=\sum_{k<N}\delta_{p_k}$ then
+\[
+ \norm{P_N-N\sigma}_\alpha
+ \le C_\alpha\left(1+\sum_{m=0}^M d_m(6\cdot4^m)^\beta\right)
+ \le C'_\alpha\left(1+4^{M\beta}\sum_{j=0}^M4^{-j\beta}\right)
+ \le C''_\alpha N^\beta.
+\]
+The last series is bounded uniformly in $M$, $4^M\le q\le N/6$, and $N\ge1$. Squaring and using \eqref{eq:defect} proves Theorem~\ref{thm:main}. The formulas \eqref{eq:chart} and \eqref{eq:seq} did not involve $\alpha$.
+
+\paragraph{Cap discrepancy.}
+For a probability measure $\mu$ on $\Sph$ define squared $L^2$ cap discrepancy by
+\[
+ D_{L^2}^C(\mu)^2=\int_{\Sph}\int_{-1}^1
+       |(\mu-\sigma)\{x:w\cdot x\ge t\}|^2\dd t\dd\sigma(w).
+\]
+Stolarsky's invariance principle \cite{Stolarsky} gives $4D_{L^2}^C(\mu)^2=\norm{\mu-\sigma}_1^2$ with this normalization. To see the identity directly, express $|a-b|$ as $\int_{-1}^1|\one_{\{a\ge t\}}-\one_{\{b\ge t\}}|^2\dd t$ for $a,b\in[-1,1]$; integrate against $(\mu-\sigma)\otimes(\mu-\sigma)$ and then over $w$, using the zero mass and
+$\int|w\cdot(x-y)|\dd\sigma(w)=|x-y|/2$. This gives the identity, with all integrations finite. At $\alpha=1$ the theorem therefore shows $D_{L^2}^C(P_N/N)=O(N^{-3/4})$ for every prefix. With the known lower bound this is optimal in order.
+
+
+\section{Quasi-uniformity of the same sequence}\label{s:quasiuniform}
+The all-prefix energy estimate above does not by itself give uniform separation or a covering estimate. The explicit shift in \eqref{eq:seq} and the nonsingular cube-face charts provide these additional properties for the very same points.
+
+\begin{theorem}[Uniform separation and covering]\label{thm:uniform}
+For the sequence $(p_k)$ of \eqref{eq:seq}, there exist constants $c,C>0$ such that for every integer $N\geq1$,
+\begin{align}
+ |p_i-p_j|&\geq c N^{-1/2}\quad(0\leq i,j<N,\ i\ne j),\label{eq:sep}\\
+ \max_{x\in\Sph}\min_{0\leq k<N}|x-p_k|&\leq C N^{-1/2}.\label{eq:cover}
+\end{align}
+Distances are Euclidean chord distances. In particular every prefix has bounded mesh ratio, uniformly in $N\geq2$, in addition to the optimal energy order of Theorem~\ref{thm:main}.
+\end{theorem}
+\begin{proof}
+Write $M_m=6\cdot4^{m+1}$ and $h_m=2^{-m}$ for $m\geq0$. The initial block of $M_m$ spherical points comes from the block of $4^{m+1}$ parameter points in Lemma~\ref{lem:block}, with $l=0$. In that block the fixed tails $c_s$ are zero, so the two coordinates of each $w_k$ have the form
+\[
+ (i+\delta)h_m\quad\text{or}\quad(i+1-\delta)h_m,\qquad
+ \delta=\{2^{m+1}/3\}\in\{1/3,2/3\},\quad 0\leq i<2^m.
+\]
+Consequently all coordinates are multiples of $d_m=h_m/3$ and lie in $[d_m,1-d_m]$. Distinct parameter points in this block differ by at least $d_m$ in maximum norm.
+
+\emph{Separation on a face.} Let $G(u,v)=(U,V)$ be the triangular change of variables in Section~\ref{s:charts}, inverse to \eqref{eq:chart}. Its first derivative is bounded on $[-1,1]^2$, so it is $K$-Lipschitz in maximum norm for some $K\geq1$. On the base face the inverse radial projection has coordinates $u=x_2/x_1$, $v=x_3/x_1$ with $x_1\geq1/\sqrt3\geq1/2$. For any two points $x,x'$ of this face,
+\[
+ \left|\frac{x_i}{x_1}-\frac{x'_i}{x'_1}\right|
+ \leq\frac{|x_i-x'_i|}{x_1}
+        +\frac{|x'_i|\,|x'_1-x_1|}{x_1x'_1}
+ \leq 6|x-x'|\qquad(i=2,3).
+\]
+The signed coordinate permutations preserve distances, so for every face $j$ and all $w,w'\in[0,1]^2$ we obtain
+\begin{equation}\label{eq:invLip}
+ \norm{w-w'}_\infty\leq 6K|F_j(w)-F_j(w')|.
+\end{equation}
+Together with the lattice separation, this gives distance at least $d_m/(6K)$ between distinct points of the initial block on the same face.
+
+\emph{Separation across faces.} The margin in the parameter square also bounds distance from a face seam in the following sense. If $w\in[d_m,1-d_m]^2$ and $(u,v)$ are its raw coordinates, choose a point on the edge $u=\pm1$ nearest to $(u,v)$, keeping $v$ fixed. The map $G$ takes that edge to $U=0$ or $U=1$, so its image is at least $d_m$ away from $w$ in maximum norm. Lipschitz continuity therefore gives $d_m\leq K(1-|u|)$. Applying the same argument to the nearest $v$-edge gives $d_m\leq K(1-|v|)$. Here $V=0$ or $V=1$ on that edge. For $x=F_j(w)$, let $a$ be its primary coordinate axis (the one assigned to face $j$). The radial denominator is $\sqrt{1+u^2+v^2}\leq2$, so for every other axis $b$,
+\begin{equation}\label{eq:gap}
+ |x_a|-|x_b|\geq d_m/(2K).
+\end{equation}
+If another point $y$ of the initial block has primary axis $b\ne a$, its analogous gap gives $|y_b|-|y_a|\geq d_m/(2K)$. Adding the two gaps and regrouping, we find
+\[
+ d_m/K\leq (|x_a|-|y_a|)+(|y_b|-|x_b|)\leq 2|x-y|.
+\]
+If the faces share a primary axis but have opposite signs, both primary coordinates have absolute value at least $1/2$, so their distance is at least $1$. Thus every distinct pair in the initial block, including pairs on adjacent faces, has distance at least
+\begin{equation}\label{eq:gridSep}
+ d_m/(6K)=h_m/(18K).
+\end{equation}
+
+\emph{Covering at complete grids.} Each open parameter cell of side $h_m$ contains four samples by Lemma~\ref{lem:block}. By \eqref{eq:lip}, the entire spherical image of that cell lies within $Lh_m$ of its midpoint image, as does each of its samples. Thus every point of the open spherical cell is within $2Lh_m$ of some sample. The closed union of chord balls of radius $2Lh_m$ around the first $M_m$ points has full $\sigma$-measure, because these open cells partition the sphere up to null sets. In fact it covers the entire sphere: if its complement were nonempty, it would be open and would contain a positive-radius cap of positive area by the cap formula used in \eqref{eq:count}. This proves the covering-radius bound $2Lh_m$ for the complete grid, also at all chart seams.
+
+\emph{Intermediate prefix lengths.} For $N\geq1$, choose the least $m\geq0$ with $N\leq M_m$. If $m>0$, then $6\cdot4^m=M_{m-1}<N$; if $m=0$, then $1\leq N\leq24$. In either case $2^m\leq\sqrt N$. Since the first $N$ points lie in the complete grid with $M_m$ points, \eqref{eq:gridSep} implies \eqref{eq:sep} with $c=1/(18K)$ (the pairwise assertion is vacuous for $N=1$). For covering, when $m>0$ the prefix contains the entire previous complete grid. Moreover $N\leq6\cdot4^{m+1}$ gives $\sqrt N\leq\sqrt{96}\,2^{m-1}<10\cdot2^{m-1}$. Its covering radius is therefore at most
+\[
+ 2Lh_{m-1}=2L\,2^{-(m-1)}\leq20L/\sqrt N.
+\]
+If $m=0$, the distance to the very first point is at most $2$, and $2\leq20L/\sqrt N$ since $N\leq24$ and $L\geq1$. This proves \eqref{eq:cover} with $C=20L$ for every $N$.
+\end{proof}
+
+The separation and covering assertion is about all intervening cardinalities, not just complete grids. For comparison, the recent nested spherical designs of Xiao and Zhuang \cite{XZ} have guaranteed separation at a sequence of selected larger cardinalities subject to their extension bound, and are exact designs at prescribed degrees. We do not claim that our prefixes are exact spherical designs, or that quasi-uniformity by itself is new. The simultaneous energy and geometric guarantees of Theorems~\ref{thm:main} and \ref{thm:uniform} concern a single explicit injective sequence.
+
+\section*{Scope and verification}
+The paper proves a non-greedy explicit all-prefix construction, not the greedy conjecture or a sharp asymptotic coefficient. The exact all-power energy theorem, injectivity, and the same-sequence separation and covering theorem are verified in Lean, with the latter stated as \texttt{quasi\_uniform\_prefixes}. The integrated 35-module repository-layout development audits all 844 owned declarations, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The classical lower bounds and the cap-discrepancy identity used to state the corollary are not separately formalized here.
+
+\section*{AI disclosure}
+This manuscript was prepared through AI-assisted mathematical exploration, proof development, Lean formalization, and verification. No human authorship or human peer review is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Diamond} C. Beltrán, J. Marzo, and J. Ortega-Cerdà, \emph{A set of points with optimal $L^2$ spherical cap discrepancy}, \href{https://arxiv.org/abs/2609.27708v1}{arXiv:2609.27708v1}, 23 September 2026.
+\bibitem{DiamondLean} Accompanying repository of the deterministic Diamond points, \emph{Riesz energy: Lean formalization}, \href{https://github.com/joaquimortega/Rieszenergy/blob/main/LEAN_FORMALIZATION.md}{formalization documentation}, 2026.
+\bibitem{Greedy} D. Bilyk, M. Mastrianni, R. W. Matzke, and S. Steinerberger, \emph{Polarization and greedy energy on the sphere}, \href{https://arxiv.org/abs/2302.13067v2}{arXiv:2302.13067v2}, 30 July 2023.
+\bibitem{BD} J. S. Brauchart and J. Dick, \emph{Quasi-Monte Carlo rules for numerical integration over the unit sphere $\mathbb S^2$}, Numer. Math. 121 (2012), 473--502; \href{https://arxiv.org/abs/1101.5450v5}{arXiv:1101.5450v5}.
+\bibitem{CDLP} L. L. Cristea, J. Dick, G. Leobacher, and F. Pillichshammer, \emph{The tent transformation can improve the convergence rate of quasi-Monte Carlo algorithms using digital nets}, Numer. Math. 105 (2007), 413--455, \href{https://doi.org/10.1007/s00211-006-0046-x}{doi:10.1007/s00211-006-0046-x}.
+\bibitem{Steinerberger} S. Steinerberger, \emph{Some Open Problems}, revision of 31 March 2026, \href{https://faculty.washington.edu/steinerb/openproblems.pdf#page=18}{\S15, p.~18}.
+\bibitem{Stolarsky} K. B. Stolarsky, \emph{Sums of distances between points on a sphere. II}, Proc. Amer. Math. Soc. 41 (1973), 575--582.
+\bibitem{Wagner90} G. Wagner, \emph{On means of distances on the surface of a sphere (lower bounds)}, Pacific J. Math. 144 (1990), 389--398.
+\bibitem{Wagner92} G. Wagner, \emph{On means of distances on the surface of a sphere. II. (Upper bounds)}, Pacific J. Math. 154 (1992), 381--396.
+\bibitem{XZ} Y. Xiao and X. Zhuang, \emph{Uniformly well-separated nested spherical designs}, \href{https://arxiv.org/abs/2612.15877}{arXiv:2612.15877}, 9 December 2026.
+\end{thebibliography}
+\end{document}

@@ -112,6 +112,16 @@ import problems.maximal_kernel_instability.lean.main
 
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
+import problems.eberhard_nonschurian_cameron.lean.main
+import problems.fu_li_reverse_rogozin.lean.main
+import problems.eberhart_quadrisection_nonagon.lean.main
+import problems.freiman_restricted_deficit.lean.main
+import problems.radnaasumberel_weighted_hull_areas.lean.main
+import problems.erdos_0610.lean.main
+import problems.simplex_shadow_covering.lean.main
+import problems.steinerberger_distance_variance.lean.main
+import problems.steinerberger_distance_variance.lean.main
+import problems.steinerberger_sphere_sequence.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -820,3 +830,73 @@ import problems.reduced_body_max_area.lean.main
 #print axioms StableMaximal.avg_path_bound
 #print axioms StableMaximal.abs_variation_le
 #print axioms ReducedBody.reduced_body_max_area
+
+#print axioms Cameron.Main.primitive_nonschurian_cameron_sandwich
+#print axioms Cameron.VertexCounts.johnson_intermediate_count
+#print axioms Cameron.Johnson.one_johnson_implies_every_johnson
+#print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
+
+#print axioms ReverseRogozin.reverse_rogozin_iid_general
+#print axioms ReverseRogozin.reverse_rogozin_iid_measure
+#print axioms ReverseRogozin.reverse_rogozin_iid_exponential_sharp
+#print axioms ReverseRogozin.reverse_rogozin_common_mode
+#print axioms ReverseRogozin.reverse_rogozin_asymmetric_reduction
+
+#print axioms ReverseRogozin.Heterogeneous.exponential_alignment
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_mode
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_sharp
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_fin_entropy
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_equal_peak
+#print axioms Eberhart.nonagon_eq_hull
+#print axioms Eberhart.extreme_points_nonagon
+#print axioms Eberhart.nonagon_area
+#print axioms Eberhart.each_area_126
+#print axioms Eberhart.continuum_quadrisections
+#print axioms Eberhart.eberhart_counterexample
+#print axioms FreimanRestricted.freiman_upper_integer
+#print axioms FreimanRestricted.freiman_upper_real
+#print axioms FreimanRestricted.freiman_sharp_deficit
+#print axioms FreimanRestricted.freiman_upper_clog
+#print axioms FreimanRestricted.freiman_sharp_deficit_clog
+#print axioms FreimanRestricted.freiman_optimum_clog
+
+#print axioms FreimanRestricted.Popular.freiman_stanchescu_popular_optimum
+#print axioms FreimanRestricted.Popular.popular_box_all_ties
+#print axioms Radnaasumberel.radnaasumberel_unordered
+#print axioms Radnaasumberel.weightedPhi_labelled_max
+#print axioms Radnaasumberel.weightedPhi_strict_lub
+#print axioms Radnaasumberel.balancedTriangle_dominates
+#print axioms Radnaasumberel.all_k_strict_lub
+#print axioms Radnaasumberel.weighted_triangle_supremum
+#print axioms Radnaasumberel.balanced_hit_formula
+#print axioms Radnaasumberel.triangle_area_sum_bound
+#print axioms Clique610.erdos610_sqrt_log_bound
+#print axioms Clique610.erdos610_first_question
+#print axioms Clique610.erdos610_transversal_sqrt_log_bound
+#print axioms Clique610.erdos610_transversal_explicit
+#print axioms SimplexShadow.arbitrary_simplex_shadow
+#print axioms SimplexShadow.tetrahedral_euclidean_counterexample
+#print axioms SimplexShadow.edgeOrthogonalHides_iff
+#print axioms SimplexShadow.affine_simplex_shadow
+#print axioms SimplexShadow.tetrahedral_euclidean_ratio_exact
+#print axioms DistanceVariance.steinerberger_low_dimensions
+#print axioms DistanceVariance.steinerberger_high_dimensions
+#print axioms DistanceVariance.steinerberger_matched_shell
+#print axioms DistanceVariance.steinerberger_optimal_parameters
+#print axioms DistanceVariance.optimizing_unit_ball_profiles_exist
+#print axioms DistanceVariance.HighDimComplete.geometric_optimal_profiles
+#print axioms DistanceVariance.HighDimComplete.geometric_optimal_radii
+#print axioms DistanceVariance.steinerberger_five
+#print axioms DistanceVariance.spherical_strict_concavity_all
+
+#print axioms SphereSequence.point_injective
+#print axioms SphereSequence.normalized_block_bound
+#print axioms SphereSequence.optimal_prefixes
+#print axioms SphereSequence.explicit_optimal_sphere_sequence
+#print axioms SphereSequence.steinerberger15
+
+#print axioms SphereSequence.quasi_uniform_prefixes
