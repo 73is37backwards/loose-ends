@@ -9,7 +9,7 @@
   --number:light-dark(#b9d3ea,#223d57);--combinatorics:light-dark(#f2c2c9,#5b2f3c);--graph:light-dark(#b9dcc8,#1f4839);--analysis:light-dark(#f4d585,#70490f);--algebra:light-dark(#d0c6ec,#40386a);--geometry:light-dark(#f3bb9d,#623a29);--probability:light-dark(#c3d6d4,#2e4a4c);
   --font:Schibsted,Fallback,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1);--fast:.16s;--move:.32s;--tint:color-mix(in srgb,var(--ink) 8%,transparent);--float:0 24px 48px -16px rgb(0 0 0/.36);--disc:min(48vw,82vh,800px);
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;--s6:128px;--pad:max(24px,calc((100vw - 1400px)/2))}
-@supports(height:1svh){:root{--disc:min(48vw,82svh,800px)}}
+@supports(height:1svh){:root{--disc:min(48vw,82svh,100svh - 152px,800px)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;background:var(--bg)}
@@ -217,7 +217,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 .wide-m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:none}.nb{white-space:nowrap}
 @media(max-width:860px) and (max-height:760px){.chart{display:none}.room .disc{width:34svh}.step>div,.step:first-child>div{gap:8px}.step p{font-size:1rem;line-height:1.4}.step .tag{font-size:.94rem}}
 @media(max-width:860px) and (min-height:500px) and (max-height:760px){.story{--disc:31svh}.step>div,.step:first-child>div{min-height:calc(69svh - 108px)}}
-@media(max-height:499px){.story{--disc:min(48vw,100svh - 136px)}.step:first-child{padding-top:80px}}
+@media(max-height:499px),(min-width:861px) and (max-height:720px){.step:first-child{padding-top:80px}}
 @media print{:root{color-scheme:light;--day:block;--night:none}html,body,.top{background:none!important}.nav,.skip,.top .row,.more,.foot{display:none!important}.top{padding-top:0}.text section{break-inside:auto}h2{break-after:avoid}}
 @media(max-width:480px){.card .has{font-size:0;gap:0}}
 @media(max-width:400px){.nav .tray>a{font-size:.84rem}.brand{font-size:1.04rem}}

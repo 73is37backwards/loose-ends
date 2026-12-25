@@ -59,12 +59,12 @@ def main(part, many, seed):
             try:
                 f = site / place(name); f.write_text(T[name][:at] + new + T[name][at + len(old):]); x = run(site, ([] if name.endswith(".py") or part == "core" else [PY + ["build.py"]]) + tests, limit); f.write_text(T[name])
                 if part == "data": subprocess.run(PY + ["build.py"], cwd=site, capture_output=True)
+                if not x and not any(a in m[5] for a, *_ in SAME): print(f"  PROBLEM {m[0]}:{m[4]}: nobody notices {m[5]}", flush=True)
                 return m, x
             finally: free.append(site)
         with ThreadPoolExecutor(hands) as pool: R = list(pool.map(one, L))
     left = [m for m, x in R if not x]; same = [m for m in left if any(a in m[5] for a, *_ in SAME)]; left = [m for m in left if m not in same]
     if os.environ.get("TALK"): print(*(f"  {m[0]}:{m[4]} {m[5]}  <- {x}" for m, x in R if x), sep="\n")
-    for m in sorted(left): print(f"  PROBLEM {m[0]}:{m[4]}: nobody notices {m[5]}")
     print(f"{part}: {len(R) - len(left) - len(same)} of {len(R)} mistakes are noticed ({total} possible), {len(same)} make no difference, {len(left)} pass unseen, {time.time() - t0:.0f} s"); return len(left)
 if __name__ == "__main__":
     a = sys.argv[1:]; sys.exit(bool(sum([main(p, int(a[1]) if a[1:] else 0, int(a[2]) if a[2:] else 1) for p in ([a[0]] if a else ["core", "data"])])))
