@@ -13,7 +13,7 @@ The pinned repository toolchain Lean 4.36.0 and exact Mathlib revision were used
 - BoxConstruction, BoxReal: actual finite integer encoding, binary-center disjoint differences, cardinalities, arbitrary padding, exact floor root and real-power bound.
 - Headline, CeilLog, main: literal graph-restricted upper theorem, sharp two-sided statement, actual `Nat.clog`, and existence of an actual finite maximum.
 
-Principal declarations: `FreimanRestricted.freiman_upper_integer`, `FreimanRestricted.freiman_upper_real`, `FreimanRestricted.freiman_sharp_deficit`, `FreimanRestricted.freiman_upper_clog`, `FreimanRestricted.freiman_sharp_deficit_clog`, and `FreimanRestricted.freiman_optimum_clog`. Both final theorems have no unproved hypotheses beyond its stated cardinality and feasibility conditions. Exact-head GitHub Actions CI remains a separate release gate.
+Principal declarations: `FreimanRestricted.freiman_upper_integer`, `FreimanRestricted.freiman_upper_real`, `FreimanRestricted.freiman_sharp_deficit`, `FreimanRestricted.freiman_upper_clog`, `FreimanRestricted.freiman_sharp_deficit_clog`, and `FreimanRestricted.freiman_optimum_clog`. Both headline theorems (`freiman_sharp_deficit_clog` and `freiman_optimum_clog`) have no unproved hypotheses beyond their stated cardinality and feasibility conditions. Exact-head GitHub Actions CI remains a separate release gate.
 
 Reproduce from repository root:
 
@@ -42,7 +42,7 @@ The new exact checker passed 98 intervals, 10 integer boxes, 611 top-fiber subse
 
 Both manuscripts were compiled twice cleanly. The exact final five-page revised original and four-page companion were freshly rendered and individually inspected by the integration reviewer, manuscript agent, and independent mathematical reviewer. All proof, scope, source, citation, layout and formal statement correspondence checks passed.
 
-- Original TeX SHA-256: f82e8d7a1fdfe93f6e0b9860e5805cece1bd8a2a4a48062636861b16d9934221
-- Original PDF SHA-256: 4dfe162b21c8aee6a28df01fddfbba55e40f2b60fb2c61a3ddb9274aecff9d56
+- Original TeX SHA-256: ecc27462a32518eac01e3fb5b64ada963a3b448459b3aea7cf6279af4e3c8c00
+- Original PDF SHA-256: c89e12064f30243e113456f725e4f2635e612312e266ead934d41f0290fbe4ad
 - Companion TeX SHA-256: 24c54092f014db44ead1c7d4b39c687ce9f75f3daac29a0c5a47395988fc2ce0
 - Companion PDF SHA-256: 599597db44b532971d8ec478b2c7246de6511b5abbf2f9d928e9bc40c01b4756
