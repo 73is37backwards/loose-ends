@@ -34,7 +34,7 @@
   addEventListener('pointerdown', e => { if (!e.target.closest('.drop')) drops.forEach(d => d.open(false)); });
   for (const [k, title, , fixed] of FACETS) {
     if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
-    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
+    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
       const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); b.append(el('span', '', v), c); if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
       b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });
@@ -96,7 +96,9 @@
   function apply(animate = true, write = true) {
     hits = state.q ? Find.query(ix, state.q) : null; const order = hits && !state.own ? 'best' : state.sort;
     const list = base.filter(c => ok(c)).sort(SORT[order][1]), n = list.length, active = !!state.q || FACETS.some(([k]) => state[k].size), set = new Set(list);
-    for (const o of opts) { const m = cards.filter(c => ok(c, o.k) && vals.get(c)[o.k].includes(o.v)).length, on = state[o.k].has(o.v); o.c.textContent = o.k === 'who' && m < 2 ? '' : m; o.b.setAttribute('aria-checked', on); o.b.classList.toggle('zero', !m && !on); }
+    /* how many cards each choice would leave: every card is looked at once per menu, however many choices the menu has */
+    const tally = {}; for (const d of drops) if (d.k) { const T = tally[d.k] = new Map(); for (const c of cards) if (ok(c, d.k)) for (const v of vals.get(c)[d.k]) T.set(v, (T.get(v) || 0) + 1); }
+    for (const o of opts) { const m = tally[o.k].get(o.v) || 0, on = state[o.k].has(o.v); o.c.textContent = o.k === 'who' && m < 2 ? '' : m; o.b.setAttribute('aria-checked', on); o.b.classList.toggle('zero', !m && !on); }
     for (const d of drops) if (d.k) { const m = state[d.k].size; if (m) d.n.textContent = m; d.n.classList.toggle('on', m > 0); d.b.setAttribute('aria-label', FACETS.find(f => f[0] === d.k)[1] + (m ? `, ${m} chosen` : '')); }
     { const m = FACETS.reduce((a, [k]) => a + (k === 'outcome' ? 0 : state[k].size), 0), b = more.children[1]; if (m) b.textContent = m; b.classList.toggle('on', m > 0); more.setAttribute('aria-label', 'Filters' + (m ? `, ${m} chosen` : '')); }
     sorter.t.textContent = SORT[order][0]; sorter.p.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', b.dataset.k === order)); sorter.p.querySelector('[data-k=best]').hidden = !hits;
