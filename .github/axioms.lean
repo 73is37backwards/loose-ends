@@ -115,10 +115,8 @@ import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
 import problems.fu_li_reverse_rogozin.lean.main
 import problems.eberhart_quadrisection_nonagon.lean.main
-import problems.freiman_restricted_deficit.lean.main
 import problems.radnaasumberel_weighted_hull_areas.lean.main
 import problems.erdos_0610.lean.main
-import problems.simplex_shadow_covering.lean.main
 import problems.steinerberger_distance_variance.lean.main
 import problems.steinerberger_distance_variance.lean.main
 import problems.steinerberger_sphere_sequence.lean.main
@@ -857,15 +855,6 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms Eberhart.each_area_126
 #print axioms Eberhart.continuum_quadrisections
 #print axioms Eberhart.eberhart_counterexample
-#print axioms FreimanRestricted.freiman_upper_integer
-#print axioms FreimanRestricted.freiman_upper_real
-#print axioms FreimanRestricted.freiman_sharp_deficit
-#print axioms FreimanRestricted.freiman_upper_clog
-#print axioms FreimanRestricted.freiman_sharp_deficit_clog
-#print axioms FreimanRestricted.freiman_optimum_clog
-
-#print axioms FreimanRestricted.Popular.freiman_stanchescu_popular_optimum
-#print axioms FreimanRestricted.Popular.popular_box_all_ties
 #print axioms Radnaasumberel.radnaasumberel_unordered
 #print axioms Radnaasumberel.weightedPhi_labelled_max
 #print axioms Radnaasumberel.weightedPhi_strict_lub
@@ -878,11 +867,6 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms Clique610.erdos610_first_question
 #print axioms Clique610.erdos610_transversal_sqrt_log_bound
 #print axioms Clique610.erdos610_transversal_explicit
-#print axioms SimplexShadow.arbitrary_simplex_shadow
-#print axioms SimplexShadow.tetrahedral_euclidean_counterexample
-#print axioms SimplexShadow.edgeOrthogonalHides_iff
-#print axioms SimplexShadow.affine_simplex_shadow
-#print axioms SimplexShadow.tetrahedral_euclidean_ratio_exact
 #print axioms DistanceVariance.steinerberger_low_dimensions
 #print axioms DistanceVariance.steinerberger_high_dimensions
 #print axioms DistanceVariance.steinerberger_matched_shell
