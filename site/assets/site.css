@@ -217,4 +217,5 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 @media(max-width:400px){.nav .tray>a{font-size:.84rem}.brand{font-size:1.04rem}}
 @media(max-width:640px){.upto.at{padding:0 4px 0 24px}}
 /* the narrowest phones, and a page made four times larger */
-@media(max-width:350px){:root{--pad:12px}.brand{font-size:1rem}.nav .wrap{gap:4px}.nav .tray>a{padding:0 4px}.top h1,.card .t span{hyphens:auto;overflow-wrap:anywhere}#where button{padding:0 12px;font-size:.94rem}}
+@media(max-width:374px){.nav .wrap{gap:4px}.nav .tray>a{padding:0 4px}#where button{padding:0 12px;font-size:.94rem}}
+@media(max-width:350px){:root{--pad:12px}.brand{font-size:1rem}.top h1,.card .t span{hyphens:auto;overflow-wrap:anywhere}}

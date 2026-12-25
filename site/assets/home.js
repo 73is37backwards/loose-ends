@@ -122,8 +122,6 @@
   const M = S3_MINIMA, cell = (tag, x, c = '') => `<${tag}${c && ` class="${c}"`}>${x}</${tag}>`;
   $('#mins').innerHTML = `<caption class="sr">Fewest triangles for small circles</caption><tr>${cell('th', 'Points')}${M.map(m => cell('td', m.n)).join('')}</tr><tr>${cell('th', 'Proof, 3n − 8')}${M.map(m => cell('td', 3 * m.n - 8)).join('')}</tr><tr>${cell('th', 'True minimum')}${M.map(m => cell('td', m.min, m.min < 3 * m.n - 8 ? 'now' : '')).join('')}</tr>`;
 
-  /* line numbers live in one place, checked by site/tests */
-
   Shell.tray($('#sizes')); reseed(); enter(0); measure(); q = goal; start(6);
   window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, get scene() { return SCENES[scene]; } };
 })();
