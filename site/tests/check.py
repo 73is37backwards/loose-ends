@@ -48,6 +48,7 @@ for f, p in pages.items():
     if p.noalt: say(f'{p.noalt} images without alt')
     if p.h1 != 1: say(f'{p.h1} main titles')
     text = ' '.join(p.text)
+    for m in re.finditer(r'<m(?:frac|sup|sub|sqrt)>(?:<m[in][^>]*>[^<]*</m[in]>)?<mo[^>]*>[],;()=[{}|]</mo></m', f.read_text()): say(f'a formula that swallowed a sign: {m[0]}')
     for m in re.findall(r'\\[a-zA-Z]+|\$[^$\s]|\*\*\w|\{\{|\bundefined\b|\bNaN\b', text): say(f'raw code {m!r}')
     for l in p.links:
         g = GH.match(l)

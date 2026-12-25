@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; ASSETS = HERE / "ass
 FIELDS = {"Number theory": "number", "Combinatorics": "combinatorics", "Graph theory": "graph", "Analysis": "analysis", "Algebra": "algebra", "Geometry": "geometry", "Probability": "probability"}
 OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of RESULTS.md
 SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a README. One with another name would not be on the site
-COMMON = "loose_end"      # the object of a problem that has none of its own
+PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
 LIMIT = {"question": 110, "answer": 300}      # a card has room for four lines, an answer is a few sentences
 LIBS = ("s3-core", "s3-minima", "circle-core", "race-core", "stage", "seeds")      # in the order in which they have to run
 SLUG = r"[a-z0-9_]+"; DRAFT = "# draft, to be written in plain words:"; FILES = {"problems.txt": 5, "answers.txt": 2, "heroes.txt": 4}
@@ -127,6 +127,7 @@ def load():
         elif s != COMMON and s not in folders: errors.append(f"assets/objects.js: the object {s} has no problem")
         elif s not in H: errors.append(f"heroes.txt: no picture of {s}. Run: python3 site/add.py")
         elif H[s][2] != stamp: errors.append(f"heroes.txt: the pictures of {s} are older than its code. Run: python3 site/add.py")
+        elif lost := [x for x in PICTURES if not (ASSETS / f"o/{s}-{x}.avif").exists()]: errors.append(f"assets/o: {s} has no picture {', '.join(lost)}. Run: python3 site/add.py")
         G[s] = dict(cap=cap, place=H.get(s, ["", "", ""])[0], size=H.get(s, ["", "", ""])[1])
     for s in sorted(set(H) - set(G)): errors.append(f"heroes.txt: {s} has no object")
     if COMMON not in G: errors.append(f"assets/objects.js: {COMMON} is missing")

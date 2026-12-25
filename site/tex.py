@@ -24,9 +24,9 @@ class P:
             if not d: return o
             o += x
     def row(s, stop=()):
-        out = []
+        out = []; after = False      # just after the name of a function
         while (x := s.peek()) is not None and x not in stop:
-            sign = x in ("-", "+") and (not out or re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}′…∞]*</mo>$", out[-1]))
+            sign = x in ("-", "+") and (not out or after or re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}′…∞]*</mo>$", out[-1]))
             fun = x[1:] in FUN and x[0] == "\\"; a, big = s.atom(); sub = sup = None
             if sign: a = a.replace("<mo", '<mo form="prefix"')
             n = 0
@@ -35,19 +35,24 @@ class P:
             while s.peek() in ("_", "^", "'"):
                 k = s.next()
                 if k == "'": sup = (sup or "") + "<mo>′</mo>"
-                elif k == "_": sub = s.atom()[0]
-                else: sup = (sup or "") + s.atom()[0]
+                elif k == "_": sub = s.group()
+                else: sup = (sup or "") + s.group()
             if sup and sup.count("<m") > 1: sup = f"<mrow>{sup}</mrow>"
             t = ("munderover", "munder", "mover") if big else ("msubsup", "msub", "msup")
             if sub and sup: a = f"<{t[0]}>{a}{sub}{sup}</{t[0]}>"
             elif sub: a = f"<{t[1]}>{a}{sub}</{t[1]}>"
             elif sup: a = f"<{t[2]}>{a}{sup}</{t[2]}>"
             thin = '<mspace width=".17em"/>'      # as TeX does around the name of a function
-            if fun and out and not re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}]*</mo>$", out[-1]): out.append(thin)
+            if fun and out and not after and not re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}]*</mo>$", out[-1]): out.append(thin)
             out.append(a)
+            after = fun
             if fun and (y := s.peek()) and y not in stop and y not in "([,;)]|": out.append(thin)
         return "".join(out)
-    def group(s): return s.atom()[0]
+    def group(s):
+        """what a command or an exponent takes: a group, or one sign. As in TeX, x^10 is x¹0 and \\frac12 is a half"""
+        x = s.peek()
+        if x and x[0].isdigit() and len(x) > 1: s.t[s.i:s.i + 1] = [x[0], x[1:]]
+        return s.atom()[0]
     def op(s, c, st=False):
         c = {"-": "−", "*": "∗"}.get(c, c); a = ' stretchy="false"' if c in FENCE and not st else ""
         if c in "|‖" and not st: a += ' lspace="0" rspace="0"'
@@ -56,6 +61,7 @@ class P:
         return f"<mo{a}>{esc(c)}</mo>"
     def atom(s):
         x = s.next(); assert x is not None, s.src
+        assert x not in "}&", s.src      # one that nobody opened
         if x == "{": r = s.row(("}",)); assert s.next() == "}", s.src; return f"<mrow>{r}</mrow>", False
         if x[0].isdigit(): return f"<mn>{x}</mn>", False
         if x.isalpha() and len(x) == 1: return f"<mi>{x}</mi>", False
@@ -63,7 +69,7 @@ class P:
         c = x[1:]
         if c in GREEK: return f'<mi{" mathvariant=normal".replace("normal", chr(34) + "normal" + chr(34)) if c[0].isupper() else ""}>{GREEK[c]}</mi>', False
         if c in BIG: return f'<mo>{BIG[c]}</mo>', c != "int"
-        if c in FUN: return f"<mi>{'lim sup' if c == 'limsup' else c}</mi>", c in ("max", "min", "sup", "inf", "lim", "limsup", "liminf")
+        if c in FUN: return f"<mi>{dict(limsup='lim sup', liminf='lim inf').get(c, c)}</mi>", c in ("max", "min", "sup", "inf", "lim", "limsup", "liminf")
         if c in ("frac", "dfrac", "tfrac"): return f"<mfrac>{s.group()}{s.group()}</mfrac>", False
         if c == "binom": return f'<mrow><mo>(</mo><mfrac linethickness="0">{s.group()}{s.group()}</mfrac><mo>)</mo></mrow>', False
         if c == "sqrt":

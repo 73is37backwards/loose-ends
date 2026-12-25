@@ -8,7 +8,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node"]; PY = [sys.executable]
 PARTS = {
     "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
-    "data": (["data.py", "tex.py", "build.py"], [PY + ["build.py"], PY + ["tests/check.py"], NODE + ["tests/check.js"]], 5, 60),
+    "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["tests/small.py"], PY + ["build.py"], PY + ["tests/check.py"]], 7, 90),
     "pages": (["catalogue.js", "circle.js", "home.js", "race.js", "flat.js", "stage.js", "shell.js", "seeds.js", "solid.js"], [NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
 }
 """changes that make no difference: part of the line, the change, why"""
@@ -28,8 +28,12 @@ def mistakes(name, t):
             new = str(int(m[0]) + 1) if b is None else b; n = t.count("\n", 0, m.start()); s = t.rfind("\n", 0, m.start()) + 1; L.append((name, m.start(), m[0], new, n + 1, t[max(s, m.start() - 46):m.start()] + f"⟦{m[0].strip()}→{new.strip()}⟧" + t[m.end():m.end() + 40].split("\n")[0]))
     return L
 def place(name): return ("assets/" if name.endswith(".js") else "") + name
+def near(a, b):
+    try: os.link(a, b)
+    except OSError: shutil.copy2(a, b)
 def copy(top):
-    for f in ("problems", "RESULTS.md", "README.md"): (top / f).symlink_to(REPO / f)
+    for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "--", ".", ":!site"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines():
+        if (REPO / f).is_file(): (top / f).parent.mkdir(parents=True, exist_ok=True); near(REPO / f, top / f)      # only read, never written
     shutil.copytree(SITE, top / "site", ignore=shutil.ignore_patterns("__pycache__", "*.webp", "o", "looks")); (top / "site/assets/o").symlink_to(SITE / "assets/o"); return top / "site"
 def run(site, tests, limit):
     """the first test that fails, or nothing"""

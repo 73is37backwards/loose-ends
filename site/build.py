@@ -10,7 +10,7 @@ import data
 from tex import mathml
 
 HERE, ROOT, FIELDS = data.HERE, data.ROOT, data.FIELDS; GH = "https://github.com/73is37backwards/loose-ends/"
-def stop(errors): print(*errors, sep="\n"); raise SystemExit(f"{len(errors)} mistakes: nothing was written")
+def stop(errors): print(*errors, sep="\n"); raise SystemExit(f"{len(errors)} mistake{'s' * (len(errors) != 1)}: nothing was written")
 try: meta, G, ROOMS = data.load()
 except data.Bad as b: stop(b.errors)
 PLAY = {e["problem"]: e for e in ROOMS}; errors = []; OUT = {}
@@ -33,9 +33,11 @@ def inline(t, base):
     t = re.sub(r"\$\$(.+?)\$\$", lambda m: put(mathml(m[1], True)), t, flags=re.S)
     t = re.sub(r"\$([^$]+?)\$([.,;:)]?)", lambda m: put(f'<span class="wide-m">{mathml(m[1])}</span>') + m[2] if len(m[1]) > 44 else put(f'<span class="nb">{mathml(m[1])}{m[2]}</span>') if m[2] else put(mathml(m[1])), t)
     t = esc(t, quote=False)
+    t = re.sub(r"!(?=\[[^\]]*\]\()", "", t)      # a picture of a README becomes a link to it
     t = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(((?:[^()\s]|\([^()]*\))+)\)", lambda m: put(f'<a href="{esc(link(html.unescape(m[2]), base))}">') + m[1] + put("</a>"), t)
     t = re.sub(r"&lt;(https?://[^&]+)&gt;", lambda m: put(f'<a href="{m[1]}">{m[1]}</a>'), t)
-    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t); t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    t = re.sub(r"(?<![\w/])https?://(?:\([^\s<>&()\x00]*\)|[^\s<>&()\x00]|&amp;)+(?<![.,;:])", lambda m: put(f'<a href="{m[0]}">{m[0]}</a>'), t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t); t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t); t = re.sub(r"(?<![\w\\])_(?![\s_])(.+?)(?<![\s\\])_(?!\w)", r"<em>\1</em>", t)
     t = re.sub(r"\\\n|  \n", "<br>", t); t = re.sub(r"\\([*_|\\])", r"\1", t)
     while "\x00" in t: t = re.sub("\x00(\\d+)\x00", lambda m: keep[int(m[1])], t)
     return t
@@ -56,8 +58,8 @@ def md(t, base):
             cell = lambda c: inline(c.replace("\x01", "|"), base)
             out.append('<div class="scroll"><table><thead><tr>' + "".join(f"<th>{cell(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{cell(c)}</td>" for c in r) + "</tr>" for r in rows[2:]) + "</tbody></table></div>"); i = j
         elif re.match(r"\s*([-*]|\d+\.) ", l):
-            tag = "ol" if re.match(r"\s*\d", l) else "ul"; items = []
-            while i < len(L) and L[i].strip():
+            tag = "ol" if re.match(r"\s*\d", l) else "ul"; items = []; other = r"[-*] " if tag == "ol" else r"\d+\. "      # a list of the other kind is another list
+            while i < len(L) and L[i].strip() and not re.match(other, L[i]):
                 if m := re.match(r"\s*([-*]|\d+\.) (.*)", L[i]): items.append(m[2])
                 else: items[-1] += "\n" + L[i].strip()
                 i += 1
@@ -120,9 +122,9 @@ def problem(s):
     if not any('class="btn"' in x for x in files): files[0] = files[0].replace("btn line", "btn")
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
     if len(near) < 4: near += [x for x in order if x != s and x not in near][:4 - len(near)]
-    later = f'<p class="note">This is an earlier step. It is extended by <a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a></p>' if "later" in d and "result" not in d else ""
+    later = f'<p class="note">This is an earlier step. It is extended by <a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a></p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
-    how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], base) }</p>' if d.get("check") else ""
+    how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
     facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), ("Author of the result", inline(d["author"][:1].upper() + d["author"][1:], base)), ("Source", inline(d["source"], base))]
     page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + (d["short"] if "$" not in d["short"] else d["outcome"] + ".")), "../") + f"""<main id="main">
 <div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(d["title"], base)}</p><div class="row">{"".join(files)}</div></div>
@@ -151,7 +153,7 @@ def plain(t, base):
 def texts(d):
     s = d["slug"]; base = f"problems/{s}"; raw = (ROOT / base / "README.md").read_text(); body = lambda t: plain(re.sub(r"^!\[.*$", "", t, flags=re.M), base)
     refs = [m[1] for m in re.finditer(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5}|[a-z-]+/\d{7})", raw)] + [m[1] for m in re.finditer(r"doi\.org/(10\.[^\s>\])]+)", raw)]
-    return {k: v for k, v in dict(q=d["q"], title=plain(d["title"], base), who=d["who"].strip("-"), author=d["by"], field=d["field"], year=f'{d["year"]}, {d["year"] // 10 * 10}s' if d["year"] else "", ref=", ".join(dict.fromkeys(refs)), id=" ".join(x.lstrip("0") or x for x in s.split("_")), outcome=SAYS[d["outcome"]] + (", experience, interactive, play" if s in PLAY else ""), answer=plain(d["short"], base), result=plain(d.get("result", ""), base), source=body(d["source"] + "\n\n" + d["status"]), level=d["level"], st=body(d["st"]), prior=body(d["prior"]), ver=body(d["ver"])).items() if v}
+    return {k: v for k, v in dict(q=d["q"], title=plain(d["title"], base), who=d["who"].strip("-"), author=d["by"], field=d["field"], year=f'{d["year"]}, {d["year"] // 10 * 10}s' if d["year"] else "", ref=", ".join(dict.fromkeys(refs)), id=" ".join(x.lstrip("0") or x for x in s.split("_")), outcome=SAYS[d["outcome"]] + (", experience, interactive, play" if s in PLAY else ""), answer=plain(d["short"], "."), result=plain(d.get("result", ""), "."), source=body(d["source"] + "\n\n" + d["status"]), level=d["level"], st=body(d["st"]), prior=body(d["prior"]), ver=body(d["ver"])).items() if v}
 OUT["assets/texts.json"] = json.dumps({s: texts(meta[s]) for s in order}, ensure_ascii=False, separators=(",", ":"))
 
 # the dots above the list, in as many rows as keep them readable: a wide drawing on a screen, a squarer one on a phone
