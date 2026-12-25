@@ -9,7 +9,7 @@ def page(title, source, status, author, st, ver, prior=None): return f"# {title}
 NONE = "none (AI-generated). Maintainer: Álex Lidón Murcia"
 README = {
  "alpha": page("Sums $a_n^2$ of a_b & more", "Erdős, [Problem 1](https://example.org/a_(b)), https://arxiv.org/abs/1234.56789 and <https://doi.org/10.1000/xyz_1>.\\", "proved, *fully*", "Zoë O’Neill (AI-assisted)", """
-Let $n \\ge 1$. Then $a|b$, and ($x$) or $y$; the bound $\\sum_{k=1}^{n} a_k \\le \\int_0^1 f(x)+1234567$ holds, and also $\\sum_{k=1}^{n} a_k \\le \\int_0^1 f(x)+12345678$, at once.
+Let $n \\ge 1$. Then $a|b$, and ($x$) or $y$; the bound $\\sum_{k=1}^{n} a_k \\le \\int_0^1 f(x)+1234567$ holds, and also $\\sum_{k=1}^{n} a_k \\le \\int_0^1 f(x)+12345678$, at once. The last that stays in its line and the first that scrolls: $f(x)+123456789012345$, $f(x)+1234567890123456$.
 A "second" line, it's with `code < $5` and a \\* star,\\
 broken here,  
 and there.
@@ -93,18 +93,18 @@ delta | Number theory | 1900 | Erdős | Is delta true?
 
 epsilon | Number theory | 2020 | A, B, C | Is epsilon true?
 zeta | Number theory | 1961 | Erdős, Turán; after Gauss | Is zeta true?
-eta_0007 | Probability | 2001 | Kolmogorov | Is eta true?
+eta_0007 | Probability | - | Kolmogorov | Is eta true?
 theta | Analysis | 1976 | Zelinsky, Kim, Sós; after Ito | Is theta true?
 iota | Geometry | 1948 | Moser, Moser | Is iota true?
 """
 ANSWERS = """alpha | Yes. The sum is at most $n^2$, *always*.
 beta | No: it fails at 5.
 # draft, to be written in plain words:
-gamma | This is an earlier step
-delta | Only for 2.
+gamma | This is an earlier step of $m$
+delta | Only for $n=2$.
 epsilon | Yes!
 zeta | Yes.
-eta_0007 | Yes.
+eta_0007 | Yes, $x$.
 theta | Yes, for every number.
 iota | Is it not?
 """

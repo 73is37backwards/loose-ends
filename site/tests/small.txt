@@ -789,7 +789,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=0af364">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=46ed6d">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -964,17 +964,6 @@ tour.html 644
 <span class="by">1976, Zelinsky, Kim, Sós</span>
 </span>
 </a>
-<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="2001" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
-<span class="pic">
-<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
-</span>
-<span class="tag proved">Proved</span>
-<span class="t">
-<span class="q">Is eta true?</span>
-<span class="by">2001, Kolmogorov</span>
-</span>
-</a>
 <a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-author="AI-generated" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -984,6 +973,17 @@ tour.html 644
 <span class="t">
 <span class="q">Is epsilon true?</span>
 <span class="by">2020, A, B, C</span>
+</span>
+</a>
+<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is eta true?</span>
+<span class="by">Kolmogorov</span>
 </span>
 </a>
 <a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-author="AI-generated" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
@@ -1461,7 +1461,28 @@ tour.html 644
 <mn>12345678</mn>
 </mrow>
 </math>
-</span>, at once.
+</span>, at once. The last that stays in its line and the first that scrolls: <span class="nb">
+<math>
+<mrow>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>123456789012345</mn>
+</mrow>
+</math>,</span> <span class="wide-m">
+<math>
+<mrow>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>1234567890123456</mn>
+</mrow>
+</math>
+</span>.
 A "second" line, it's with <code>code &lt; $5</code> and a * star,<br>broken here,<br>and there.</p>
 <math display="block">
 <mrow>
@@ -1885,7 +1906,7 @@ theorem x : 1 &lt; 2</code>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delta · Loose Ends</title>
-<meta name="description" content="Is delta true? Only for 2.">
+<meta name="description" content="Is delta true? Partial. A question by Erdős, 1900.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
@@ -1899,7 +1920,7 @@ theorem x : 1 &lt; 2</code>
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is delta true?">
-<meta property="og:description" content="Only for 2.">
+<meta property="og:description" content="Partial. A question by Erdős, 1900.">
 <meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/delta.html">
 <meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/delta.jpg">
 <meta property="og:image:width" content="1200">
@@ -1966,7 +1987,15 @@ theorem x : 1 &lt; 2</code>
 <div class="text">
 <section class="answer">
 <h2>What is known here</h2>
-<p>Only for 2.</p>
+<p>Only for <span class="nb">
+<math>
+<mrow>
+<mi>n</mi>
+<mo>=</mo>
+<mn>2</mn>
+</mrow>
+</math>.</span>
+</p>
 <p class="exact">Only <span class="nb">
 <math>
 <mrow>
@@ -2294,7 +2323,7 @@ theorem x : 1 &lt; 2</code>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eta of k-term sums a-b · Loose Ends</title>
-<meta name="description" content="Is eta true? Yes.">
+<meta name="description" content="Is eta true? Proved. A question by Kolmogorov.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
@@ -2308,7 +2337,7 @@ theorem x : 1 &lt; 2</code>
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is eta true?">
-<meta property="og:description" content="Yes.">
+<meta property="og:description" content="Proved. A question by Kolmogorov.">
 <meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
 <meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/eta_0007.jpg">
 <meta property="og:image:width" content="1200">
@@ -2382,7 +2411,13 @@ theorem x : 1 &lt; 2</code>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
-<p>Yes.</p>
+<p>Yes, <span class="nb">
+<math>
+<mrow>
+<mi>x</mi>
+</mrow>
+</math>.</span>
+</p>
 <p class="exact">With | a bar.</p>
 </section>
 <section>
@@ -2419,7 +2454,7 @@ theorem x : 1 &lt; 2</code>
 </div>
 <div>
 <dt>Year of the source</dt>
-<dd>2001</dd>
+<dd>Not recorded</dd>
 </div>
 <div>
 <dt>Field</dt>
@@ -2512,7 +2547,7 @@ theorem x : 1 &lt; 2</code>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gamma, an earlier step · Loose Ends</title>
-<meta name="description" content="Gamma, an earlier step This is an earlier step">
+<meta name="description" content="Gamma, an earlier step Proved. See what is known.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
@@ -2526,7 +2561,7 @@ theorem x : 1 &lt; 2</code>
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gamma, an earlier step">
-<meta property="og:description" content="This is an earlier step">
+<meta property="og:description" content="Proved. See what is known.">
 <meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/gamma.html">
 <meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/gamma.jpg">
 <meta property="og:image:width" content="1200">
@@ -2593,7 +2628,12 @@ theorem x : 1 &lt; 2</code>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
-<p>This is an earlier step</p>
+<p>This is an earlier step of <math>
+<mrow>
+<mi>m</mi>
+</mrow>
+</math>
+</p>
 </section>
 <p class="note">This is an earlier step. It is extended by <a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
 </p>
@@ -3303,7 +3343,7 @@ written by hand
   "year": "1900, 1900s",
   "id": "delta",
   "outcome": "Partial, partly settled, open",
-  "answer": "Only for 2.",
+  "answer": "Only for n=2.",
   "result": "Only n=2",
   "source": "Erdős 1900 Partial",
   "level": "Fully in Lean",
@@ -3340,7 +3380,7 @@ written by hand
   "result": "The sum a|b is at most ….",
   "source": "Erdős, Problem 1, https://arxiv.org/abs/1234.56789 and https://doi.org/10.1000/xyz_1. proved, fully",
   "level": "Fully in Lean",
-  "st": "Let n≥1. Then a|b, and (x) or y; the bound … holds, and also …, at once. A \"second\" line, it's with code < $5 and a * star, broken here, and there. … A small heading Left a|b Right | side 1 two 3 four 5 six one, slanted, a_b_c, _x_y, __x and _so_ goes on two three first second third another inside After the list, see https://example.org/a?b=1&c=(2), or (http://example.org/x_y_). ## not a section theorem x : 1 < 2 Straight after the code. one Deep End, with 2*3*4 and a [nested] name, the paper, itself, the folder, all.",
+  "st": "Let n≥1. Then a|b, and (x) or y; the bound … holds, and also …, at once. The last that stays in its line and the first that scrolls: f(x)+123456789012345, f(x)+1234567890123456. A \"second\" line, it's with code < $5 and a * star, broken here, and there. … A small heading Left a|b Right | side 1 two 3 four 5 six one, slanted, a_b_c, _x_y, __x and _so_ goes on two three first second third another inside After the list, see https://example.org/a?b=1&c=(2), or (http://example.org/x_y_). ## not a section theorem x : 1 < 2 Straight after the code. one Deep End, with 2*3*4 and a [nested] name, the paper, itself, the folder, all.",
   "prior": "Known to Gauss, see arXiv https://arxiv.org/pdf/math/0123456 and https://arxiv.org/abs/1234.56789.",
   "ver": "Lean checks it."
  },
@@ -3392,22 +3432,6 @@ written by hand
   "st": "Yes.",
   "ver": "Lean."
  },
- "eta_0007": {
-  "q": "Is eta true?",
-  "title": "Eta of k-term sums a−b",
-  "who": "Kolmogorov",
-  "author": "AI-generated",
-  "field": "Probability",
-  "year": "2001, 2000s",
-  "id": "eta 7",
-  "outcome": "Proved, solved, true",
-  "answer": "Yes.",
-  "result": "With | a bar",
-  "source": "a book, 2001 proved",
-  "level": "Paper and checks",
-  "st": "a b c d",
-  "ver": "Paper."
- },
  "epsilon": {
   "q": "Is epsilon true?",
   "title": "Epsilon",
@@ -3424,6 +3448,21 @@ written by hand
   "st": "Yes.",
   "ver": "Paper."
  },
+ "eta_0007": {
+  "q": "Is eta true?",
+  "title": "Eta of k-term sums a−b",
+  "who": "Kolmogorov",
+  "author": "AI-generated",
+  "field": "Probability",
+  "id": "eta 7",
+  "outcome": "Proved, solved, true",
+  "answer": "Yes, x.",
+  "result": "With | a bar",
+  "source": "a book, 2001 proved",
+  "level": "Paper and checks",
+  "st": "a b c d",
+  "ver": "Paper."
+ },
  "gamma": {
   "q": "Gamma, an earlier step",
   "title": "Gamma, an earlier step",
@@ -3431,7 +3470,7 @@ written by hand
   "field": "Number theory",
   "id": "gamma",
   "outcome": "Proved, solved, true",
-  "answer": "This is an earlier step",
+  "answer": "This is an earlier step of m",
   "source": "nobody knows partial",
   "level": "Fully in Lean",
   "st": "Half of it.",
