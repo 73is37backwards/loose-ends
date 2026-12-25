@@ -93,6 +93,7 @@ math{font-size:1.06em}msqrt,mroot{margin-right:var(--root,0)}math[display=block]
 /* fields carry their colour as a bead */
 .opt{width:100%;break-inside:avoid;display:flex;align-items:center;gap:12px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 0 no-repeat;color:inherit;font-weight:500;line-height:1.25;text-align:left;padding:8px 12px;min-height:40px;transition:background-size var(--fast) var(--ease),background-color var(--fast),color var(--fast)}
 .opt[aria-checked=true]{color:var(--bg);background-size:100% 100%}.opt[aria-checked=true] .c{color:inherit;opacity:.7}
+.panel-d.wide.long,.panel-d.wide.long.open{grid-auto-flow:row;grid-template-rows:none}.opt span:not(.c){min-width:0;overflow-wrap:anywhere}
 .wide .opt{font-size:.96rem;padding:4px 12px;min-height:32px;gap:8px}
 .opt:hover,.opt:focus-visible{background-color:var(--tint)}.opt:focus-visible{outline-offset:-3px}
 .opt .c{margin-left:auto;color:var(--soft);font-size:.88rem;font-variant-numeric:tabular-nums}.opt.zero{opacity:.4}.opt[hidden]{display:none}
@@ -108,14 +109,14 @@ math{font-size:1.06em}msqrt,mroot{margin-right:var(--root,0)}math[display=block]
 .pic{display:block;margin-inline:-20px}.pic img,.ghost img{width:100%;height:auto;aspect-ratio:1/.94}.pic img{transition:transform var(--move) var(--ease)}
 img.light{display:var(--day,block)}img.dark{display:var(--night,none)}:root[data-theme=dark]{--day:none;--night:block}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--day:none;--night:block}}
 .card .q{font-weight:600;font-size:1.13rem;line-height:1.25;letter-spacing:-.018em;margin:8px 0}.card .t{display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:9.35rem}.card .t span{display:block}
-.card .by{font-size:.92rem;line-height:1.35;color:var(--soft)}.card .t .why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card .t span{overflow-wrap:break-word}.card .by{font-size:.92rem;line-height:1.35;color:var(--soft)}.card .t .why{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 /* the words that the search has found */
 ::highlight(found){background-color:color-mix(in srgb,var(--sun) 46%,transparent);color:var(--ink)}
 #none{position:absolute;inset:10vh 0 auto;display:grid;gap:var(--s3);justify-items:center;text-align:center;transition:opacity var(--fast)}#none p{font-size:1.5rem;font-weight:600;letter-spacing:-.02em}#none[hidden]{display:grid;opacity:0;visibility:hidden;transition:none}
 
 /* one problem */
 .top{background:var(--t);margin-top:-80px;padding-top:80px;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;min-height:min(820px,94vh);position:relative;overflow:hidden}
-.top .txt{position:relative;z-index:1;display:grid;gap:var(--s3);padding-block:var(--s4) var(--s5);pointer-events:none}.top .txt a{pointer-events:auto}
+.top .txt{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word;gap:var(--s3);padding-block:var(--s4) var(--s5);pointer-events:none}.top .txt a{pointer-events:auto}
 .top h1{font-size:clamp(2.4rem,4.2vw,4.3rem);line-height:.98;letter-spacing:-.044em}
 .top .formal{font-size:1.1rem;max-width:44ch}
 .top figure{margin:0;position:absolute;inset:0}/* the picture of the object lies exactly where the 3D code would draw it: --a is its width over its height, the rest its box */
@@ -145,7 +146,7 @@ aside{font-size:.98rem;line-height:1.45;position:sticky;top:32px}aside dl{margin
 .disc{position:absolute;aspect-ratio:1;height:auto;width:var(--disc);right:var(--pad);top:50%;transform:translateY(-50%)}
 .stick{background:var(--t,var(--analysis));transition:background var(--move);contain:strict;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .pins{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;left:0;top:0;border:0;padding:0;background:none;color:inherit;border-radius:50%;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.pin:focus-visible{outline-offset:-4px}.keys .pin{pointer-events:none}#hpins .pin:focus-visible{outline-offset:-28px}
+.pin{position:absolute;left:0;top:0;border:0;padding:0;background:none;color:inherit;border-radius:50%;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.pin:focus-visible{outline-offset:-4px}#hpins{overflow:clip}.keys .pin{pointer-events:none}#hpins .pin:focus-visible{outline-offset:-28px}
 .steps{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .step{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-inline:var(--pad)}
 /* the text ends before the drawing begins, at every size */
@@ -212,5 +213,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 .wide-m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:none}.nb{white-space:nowrap}
 @media(max-width:860px) and (max-height:760px){.chart{display:none}.stick .disc{width:31svh}.room .disc{width:34svh}.step>div,.step:first-child>div{gap:8px;min-height:calc(69svh - 108px)}.step p{font-size:1rem;line-height:1.4}.step .tag{font-size:.94rem}}
 @media print{:root{color-scheme:light;--day:block;--night:none}html,body,.top{background:none!important}.nav,.skip,.top .row,.more,.foot{display:none!important}.top{padding-top:0}.text section{break-inside:auto}h2{break-after:avoid}}
+@media(max-width:480px){.card .has{font-size:0;gap:0}}
 @media(max-width:400px){.nav .tray>a{font-size:.84rem}.brand{font-size:1.04rem}}
 @media(max-width:640px){.upto.at{padding:0 4px 0 24px}}
+/* the narrowest phones, and a page made four times larger */
+@media(max-width:350px){:root{--pad:12px}.brand{font-size:1rem}.nav .wrap{gap:4px}.nav .tray>a{padding:0 4px}.top h1,.card .t span{hyphens:auto;overflow-wrap:anywhere}#where button{padding:0 12px;font-size:.94rem}}

@@ -28,6 +28,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 ## Space
 
 - ✓ `grid-4` Margins, padding and gaps are multiples of 4px. Between parts: 8, 16, 24, 40, 72, 128.
+- ✓ `in-page` Nothing leaves the page sideways, down to 320px: texts, buttons and fields keep the margin of the page, words stay inside their card and their button. The page hides what sticks out, so its width proves nothing.
 - ✓ `text-clear` Text never covers a drawing, not even with the empty part of its box, at any window size.
 - ✓ `card-margin` In the list, a drawing stays 16px or more away from every edge of its card, also when the card is pointed at.
 - ✓ `ink-centre` A number in a circle is in the middle by its ink, not by the box of its letters. Every canvas uses `Flat.label` for that.
