@@ -1,0 +1,28 @@
+# Weighted convex-hull areas and Radnaasumberel's Conjecture 1
+
+Source: G. Radnaasumberel, [On some extremal problems in discrete geometry and applications of extremal graphs](https://doi.org/10.5564/jimdt.v6i1.3761), 27 December 2024, Conjecture 1, p. 15.
+
+Status: Unconditional proof of Conjecture 1, and a stronger exact weighted mixed-subset and simultaneous all-k convex-order theorem. Strict convex supremum established when the convex function is continuous at both endpoints.
+
+Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+
+## Statement and result
+
+A sharp three-color reduction for planar labelled point configurations.
+
+Let the full hull have area \(V>0\), and let \(A_J\) be the hull area of the labels in subset \(J\). For any finite collection of subsets of arbitrary sizes with weights \(w_J\ge0\), the maximum of \(\sum_J w_J A_J/V\) is the maximum total weight of subsets meeting all three colors of a three-coloring. For finite convex \(\phi:[0,1]\to\mathbb R\) with \(\phi(0)\le\phi(1)\), the exact maximum of \(\sum_Jw_J\phi(A_J/V)\) is \(W\phi(0)+H(\phi(1)-\phi(0))\). Here \(W\) is total weight and \(H\) is maximum hitting weight. A triangle-cluster family attains it; strictly convex unit-area polygons approximate it when \(\phi\) is continuous at both endpoints.
+
+For all \(k\)-subsets with equal weights, balanced triangle multiplicities simultaneously maximize every k and every such convex objective. In particular
+
+\[
+\sum_{i<j<\ell}\operatorname{area}\operatorname{conv}\{p_i,p_j,p_\ell\}
+\le V\lfloor n/3\rfloor\lfloor(n+1)/3\rfloor\lfloor(n+2)/3\rfloor.
+\]
+
+## Prior work
+
+This proves [Radnaasumberel's Conjecture 1 (2024), p.15](https://doi.org/10.5564/jimdt.v6i1.3761), including its strictly convex unit-area supremum. The proof uses classical constant-area shadow-system vertex slides, a discrete grouped-label support reduction, and balancing. See [paper.pdf](paper.pdf), [paper.tex](paper.tex), and [verification.md](verification.md) for proof, exact scope and provisional priority assessment.
+
+## Verification and files
+
+Formal headline declarations in the pinned Lean development: radnaasumberel_unordered, weightedPhi_labelled_max, weightedPhi_strict_lub, balancedTriangle_dominates, and all_k_strict_lub. Actual Lebesgue area and strict-polygon approximation included. The [exact independent checker](scripts/verify_finite_labels.py) and [independent audit](notes/independent-audit.md) document checks. No human authorship or peer review asserted.
