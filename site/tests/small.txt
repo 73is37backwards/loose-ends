@@ -3240,6 +3240,14 @@ ledProcessError(retcode, process.args,
                              output=stdout, stderr=stderr)
 subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta']' returned non-zero exit status 1.
 
+=== a new problem waits
+(0) gone: p/gone.html
+1 not in the site yet: kappa (python3 site/add.py brings them in)
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
+<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">Kappa</a>
+This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
+in the list: False, a page: False
+
 === every problem has its object
 (0) gone: p/gone.html
 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 16
@@ -3249,10 +3257,6 @@ subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta
 (1) problems.txt or answers.txt: there is no problems/beta. If the folder has a new name, change it there; if it is gone, delete its lines
 RESULTS.md: no line for kappa
 2 mistakes: nothing was written
-
-=== wrong: a new problem
-(1) kappa is new. Run: python3 site/add.py
-1 mistake: nothing was written
 
 === wrong: a folder with a new name
 (1) problems.txt: there is no problems/beta. If the folder has a new name, change it here too
@@ -3264,31 +3268,27 @@ experiences.json: third: no problem beta
 
 === wrong: four parts
 (1) problems.txt:3: 4 parts between ' | ', and there must be 5
-beta is new. Run: python3 site/add.py
 problems.txt: no line for beta
 experiences.json: third: no problem beta
-4 mistakes: nothing was written
+3 mistakes: nothing was written
 
 === wrong: a strange name
 (1) problems.txt:3: 'Beta-1' is not the name of a folder
-beta is new. Run: python3 site/add.py
 problems.txt: no line for beta
 experiences.json: third: no problem beta
-4 mistakes: nothing was written
+3 mistakes: nothing was written
 
 === wrong: a line twice
 (1) problems.txt:3: alpha is there twice
-beta is new. Run: python3 site/add.py
 problems.txt: no line for beta
 experiences.json: third: no problem beta
-4 mistakes: nothing was written
+3 mistakes: nothing was written
 
 === wrong: an empty part
 (1) problems.txt:3: an empty part
-beta is new. Run: python3 site/add.py
 problems.txt: no line for beta
 experiences.json: third: no problem beta
-4 mistakes: nothing was written
+3 mistakes: nothing was written
 
 === wrong: no answer
 (1) answers.txt: no line for beta
@@ -3296,10 +3296,9 @@ experiences.json: third: no problem beta
 2 mistakes: nothing was written
 
 === wrong: no question
-(1) beta is new. Run: python3 site/add.py
-problems.txt: no line for beta
+(1) problems.txt: no line for beta
 experiences.json: third: no problem beta
-3 mistakes: nothing was written
+2 mistakes: nothing was written
 
 === wrong: a field
 (1) problems.txt: eta_0007: the field 'Chance' has no colour; the fields are Number theory, Combinatorics, Graph theory, Analysis, Algebra, Geometry, Probability

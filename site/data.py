@@ -113,9 +113,12 @@ def experiences(meta, errors):
     if len(L) < 2: errors.append("experiences.json: the front door needs two experiences or more")
     return L
 
+def waiting():
+    """the problems that the site does not know yet. They are no mistake: the page is right without them, and add.py brings them in when it is time"""
+    return sorted({p.parent.name for p in ROOT.glob("problems/*/README.md")} - set(table("problems.txt", [])) - set(table("answers.txt", [])))
+
 def load():
     errors = []; P, A, H = (table(f, errors) for f in FILES); folders = {p.parent.name for p in ROOT.glob("problems/*/README.md")}; meta = {}
-    for s in sorted(folders - set(P)): errors.append(f"{s} is new. Run: python3 site/add.py")
     for f, T in (("problems.txt", P), ("answers.txt", A)):
         for s in sorted(set(T) - folders): errors.append(f"{f}: there is no problems/{s}. If the folder has a new name, change it here too")
     for s in sorted(set(P) - set(A)): errors.append(f"answers.txt: no line for {s}")

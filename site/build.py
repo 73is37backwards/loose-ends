@@ -122,7 +122,7 @@ def problem(s):
     if not any('class="btn"' in x for x in files): files[0] = files[0].replace("btn line", "btn")
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
     near = (near + [x for x in order if x != s and x not in near])[:4]
-    later = f'<p class="note">This is an earlier step. It is extended by <a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a></p>' if "later" in d else ""
+    later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
     how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
     facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), ("Author of the result", inline(d["author"][:1].upper() + d["author"][1:], base)), ("Source", inline(d["source"], base))]
@@ -211,4 +211,5 @@ if errors: stop(list(dict.fromkeys(errors)))
 changed = sum(data.write(HERE / k, t) for k, t in OUT.items())
 for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages that this program wrote
     if str(f.relative_to(HERE)) not in OUT and '<meta name="generator" content="site/build.py">' in f.read_text(): f.unlink(); print("gone:", f.relative_to(HERE))
+if W := data.waiting(): print(len(W), "not in the site yet:", *W, "(python3 site/add.py brings them in)")
 print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Paper and checks")}, "with a named author:", sum(d["by"] != "AI-generated" for d in meta.values()), "files changed:", changed)
