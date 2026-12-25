@@ -164,7 +164,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:27px;height:27px;m
 .pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:400px}.pairs figure{margin:0}.pairs figcaption{font-size:.92rem;line-height:1.35;margin-top:8px}.pairs svg{display:block;width:100%;max-width:112px;fill:var(--ink);stroke-width:2.4;stroke-linejoin:round}.pairs .p{fill:var(--paper)}.pairs path{fill-opacity:.24}.pairs .b{fill:var(--blue);stroke:var(--blue)}.pairs .s{fill:var(--sun);stroke:var(--sun)}
 mark{background:none;color:inherit;font-weight:600;text-decoration:underline 4px;text-underline-offset:.2em}mark.sun{text-decoration-color:var(--sun)}mark.red{text-decoration-color:var(--red)}
 .game{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--s5);align-items:center}.board{position:relative;aspect-ratio:1;width:100%;max-width:680px;margin-inline:auto}.board canvas{touch-action:pan-y}.panel{display:grid;gap:var(--s3)}
-.mins th{font-variant-numeric:normal}.mins td,.mins th{text-align:right;padding:12px 0 12px 20px;white-space:nowrap}.mins th:first-child{text-align:left;padding-left:0;color:var(--soft)}.mins .now{color:light-dark(#b8301a,#ff8a70);font-weight:700}
+.mins{table-layout:fixed}.mins th{font-variant-numeric:normal}.mins th:first-child{width:28%}.mins td,.mins th{text-align:right;padding:12px 0 12px 20px;white-space:nowrap}.mins th:first-child{text-align:left;padding-left:0;color:var(--soft)}.mins .now{color:light-dark(#b8301a,#ff8a70);font-weight:700}
 .room.link{text-decoration:none}
 
 /* the painted circle */
@@ -196,8 +196,11 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 .foot{padding-block:var(--s5);font-size:.98rem;color:var(--soft)}.foot .wrap{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between}
 
 @media(max-width:1000px){.panel-d.wide{--k:4;--r:var(--r4)}.body{grid-template-columns:minmax(0,1fr)}aside{position:static}aside dl{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3)}aside dl>div{min-width:0}}
-@media(max-width:860px){.stick{position:sticky}.stick .disc{width:min(84vw,36svh);top:64px;right:50%;transform:translateX(50%)}.step{align-items:flex-end;padding-bottom:28px}.step>div,.step:first-child>div{width:100%;gap:12px;min-height:calc(64svh - 108px);align-content:start}.step h1{font-size:clamp(2.3rem,11vw,4.4rem)}.step p{font-size:1.06rem;max-width:none}.game{grid-template-columns:1fr;gap:var(--s3)}}
-@media(max-width:560px){.chart{font-size:16px}.mins{font-size:14px}.mins td,.mins th{padding:12px 0 12px 4px}.mins th{font-size:13px}.read b{font-size:2rem}}
+@media(max-width:860px){.step h1{font-size:clamp(2.3rem,11vw,4.4rem)}.step p{font-size:1.06rem;max-width:none}.game{grid-template-columns:1fr;gap:var(--s3)}}
+@media(max-width:860px) and (min-height:500px){.stick .disc{top:72px;right:50%;transform:translateX(50%)}
+  /* on a phone the drawing stays above and the text goes away under it, never over it. A phone on its side has room beside the drawing, not under it */
+  .story{--disc:min(84vw,36svh);--top:calc(var(--disc) + 88px);background:var(--t,var(--analysis));transition:background var(--move)}.stick{z-index:1;height:var(--top)}.steps{margin-top:calc(-1*var(--top))}.step{align-items:flex-end;padding-bottom:20px}.step>div,.step:first-child>div{width:100%;gap:12px;min-height:calc(64svh - 108px);align-content:start}}
+@media(max-width:560px){.chart{font-size:16px}.mins{font-size:14px}.mins td,.mins th{padding:12px 0 12px 4px}.mins th{font-size:13px}.mins th:first-child{width:88px}.read b{font-size:2rem}}
 @media(max-width:760px){
   :root{--pad:20px;--s5:56px}body{font-size:1.06rem}.nav .wrap{height:64px;gap:8px}.nav .tray>a{font-size:.94rem;padding:0 8px}.brand{font-size:1.1rem}.theme button:not([aria-pressed=true]),.theme .thumb{display:none}.theme.tray>button[aria-pressed=true]{color:var(--ink)}
   .find input{height:54px;font-size:1.12rem;padding-left:48px}.find svg{left:16px;top:16px;width:22px;height:22px}.find button{right:8px;top:7px}
@@ -212,7 +215,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}@view-transition{navigation:none}}
 .pick{display:flex;flex-wrap:wrap;gap:12px}.read b,.read .small{font-variant-numeric:normal}
 .wide-m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:none}.nb{white-space:nowrap}
-@media(max-width:860px) and (max-height:760px){.chart{display:none}.stick .disc{width:31svh}.room .disc{width:34svh}.step>div,.step:first-child>div{gap:8px;min-height:calc(69svh - 108px)}.step p{font-size:1rem;line-height:1.4}.step .tag{font-size:.94rem}}
+@media(max-width:860px) and (max-height:760px){.chart{display:none}.room .disc{width:34svh}.step>div,.step:first-child>div{gap:8px}.step p{font-size:1rem;line-height:1.4}.step .tag{font-size:.94rem}}
+@media(max-width:860px) and (min-height:500px) and (max-height:760px){.story{--disc:31svh}.step>div,.step:first-child>div{min-height:calc(69svh - 108px)}}
+@media(max-height:499px){.story{--disc:min(48vw,100svh - 136px)}.step:first-child{padding-top:80px}}
 @media print{:root{color-scheme:light;--day:block;--night:none}html,body,.top{background:none!important}.nav,.skip,.top .row,.more,.foot{display:none!important}.top{padding-top:0}.text section{break-inside:auto}h2{break-after:avoid}}
 @media(max-width:480px){.card .has{font-size:0;gap:0}}
 @media(max-width:400px){.nav .tray>a{font-size:.84rem}.brand{font-size:1.04rem}}

@@ -53,6 +53,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - The first screen says which problem it is, who asked it and what happened to it.
 - The front door, `index.html`, opens an experience at random, never the same twice in a row. Each experience has an address of its own.
 - The name of the site does the same, and never opens the one already open. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
+- ✓ `over` No words lie over a drawing, and nothing lies over the bar. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
 - **A drawing says what it is.** A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
