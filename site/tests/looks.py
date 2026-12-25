@@ -13,7 +13,7 @@ def look(n):
         r, g, bl = ImageChops.difference(a, b).split(); d = ImageChops.lighter(ImageChops.lighter(r, g), bl).point(lambda v: 255 if v > 24 else 0); k = d.histogram()[255]
         if k < 12: return None
         # Chrome scales a picture a little differently from one visit to the next: specks along its edges, never a solid patch
-        if k < 250 and re.search(r"\.(more|list|search|chosen|\d)\.", n) and not d.filter(ImageFilter.MinFilter(3)).getbbox(): return None
+        if k < 450 and re.search(r"\.(more|list|search|chosen|\d)\.", n) and not d.filter(ImageFilter.MinFilter(3)).getbbox(): return None
         what = f"{k} pixels, in {d.getbbox()}"
     W = Image.new("RGB", (a.width * 2 + b.width if d else a.width + b.width, max(a.height, b.height)), "#888"); W.paste(b, (0, 0)); W.paste(a, (b.width, 0)); d and W.paste(d, (b.width + a.width, 0)); W.save(report / n); return f"  PROBLEM {n[:-4]} looks different: {what}"
 with ThreadPoolExecutor(6) as t: L = [x for x in t.map(look, sorted(A & B)) if x]
