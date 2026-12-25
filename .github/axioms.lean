@@ -114,6 +114,7 @@ import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
 import problems.steinerberger_distance_variance.lean.main
+import problems.steinerberger_sphere_sequence.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -836,3 +837,9 @@ import problems.steinerberger_distance_variance.lean.main
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_profiles
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_radii
 #print axioms DistanceVariance.steinerberger_five
+
+#print axioms SphereSequence.point_injective
+#print axioms SphereSequence.normalized_block_bound
+#print axioms SphereSequence.optimal_prefixes
+#print axioms SphereSequence.explicit_optimal_sphere_sequence
+#print axioms SphereSequence.steinerberger15
