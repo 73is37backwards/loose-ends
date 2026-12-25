@@ -1,0 +1,52 @@
+# Website
+
+Static pages, no dependencies. From the repository root:
+
+```sh
+python3 site/add.py            # bring in new problems, draw what is missing, rebuild and check
+python3 site/build.py          # only rebuild the pages
+python3 site/serve.py          # then open http://localhost:8765/site/
+python3 site/test.py quick     # the data, the mathematics and the search, in seconds
+python3 site/test.py           # everything, in Chrome and Safari; before a pull request
+```
+
+- Read [DESIGN.md](DESIGN.md) before changing how anything looks or moves.
+- Written by hand: `src/` (text of the three experiences), `assets/`, and `problems.txt` (field, year and plain question of each problem) and `answers.txt` (the plain answer).
+- Generated from those, `RESULTS.md` and the problem pages: every `.html` file here and in `p/`. Do not edit them.
+- `assets/objects.js` holds one object per problem, with its caption. `assets/solid.js` draws them with WebGL on the problem pages. Everything opens with pictures of them, made by `node site/draw.mjs` and kept in `assets/o/`; `heroes.txt` says where each large one goes. The 3D code is loaded only when somebody turns an object.
+- `assets/find.js` is the search of the list. It reads `assets/texts.json`, the plain text of every README, which `build.py` writes.
+- `assets/flat.js` draws everything flat: the three experiences and the dots above the list.
+- `tests/minima_sat.py` reproduces the table of minima on the page of the triangles. It needs CaDiCaL or Kissat.
+- The font is Schibsted Grotesk, cut down to the characters in use; its licence is `assets/font/OFL.txt`.
+
+## Tests
+
+`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. A second run asks again only the tests that look at something that has changed since they passed; `test.py again` asks all of them. [The workflow](../.github/workflows/site.yml) runs `test.py ci`, the part that does not depend on the speed of the computer, on every pull request that touches the site. One that touches only what the site reads, a README or `RESULTS.md`, runs `test.py quick` and `test.py published`. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
+
+- `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
+- `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
+- `play.mjs`, `browser.mjs`, `list.mjs`, `visitor.mjs`, `objects.mjs`: a visitor presses, drags, searches and goes back, in both themes and many widths.
+- `drawn.mjs` writes down every order that the experiences give to their canvases, with a false clock, and compares it with `drawn.txt`: a radius that changes by one is seen. After a change on purpose, look at the pages and run `drawn.mjs accept`.
+- `design.mjs` measures the contract. Each ✓ rule of DESIGN.md has a name, and a test with the comment `rule: name`; `check.py` fails when one is missing.
+- `memory.py` knows what each test looked at when it last passed: its server writes down every file it is asked for. Nobody has to keep a list.
+- `scale.py` builds the site with hundreds of problems.
+- `looks.mjs` photographs every screen, and `looks.py` compares them with the accepted ones. After a change on purpose, look at the pages and run `test.py accept`. The photographs stay on your computer.
+- `cover.py` lists the code that no test has run. Code that cannot be tested says why, in a comment `untested: why`.
+- `mutants.py` writes small mistakes into a copy, one at a time, and lists those that no test notices. Changes that make no difference are in `same.txt`, with the reason. The round does it for the builder, the mathematics and the search; for what moves and is drawn it takes ten minutes, so it is by hand: `python3 site/test.py mutants`, best after changing a script.
+
+## Publishing
+
+When a commit on `main` passes its checks and changes something that the site shows, [the workflow](../.github/workflows/publish.yml) runs `python3 site/publish.py folder` and sends the folder to GitHub Pages. It can also be started by hand, from the Actions tab. The folder has the pages, the parts of `assets/` that they ask for, a picture of each page for the links that people share (`share.mjs`) and `sitemap.xml`; the tests, the sources and this file stay out.
+
+- Before the first time: Settings, Pages, Source: GitHub Actions.
+- If a run on `main` fails, its change is not public until it is run again, or until Publish is started by hand.
+- The public address is `HOME` in `data.py`. With a domain of its own, only that line changes.
+- The local server also has the site at `/loose-ends/`, as GitHub does, and shows `404.html` for an address that does not exist.
+- `published.py` makes the folder and walks through it with nothing else at hand, so a file that is missing there is found before it is public.
+
+## A new problem
+
+1. Add its folder to `problems/` and its line to `RESULTS.md`, as always. The site can wait: until step 2 it is built without the new problem, and says so.
+2. Run `python3 site/add.py`. The page, the card, the filters, the links and the counts are made from the README. The field, the year and the names are guessed, and the title and the result stand in for the question and the answer.
+3. Its line in `problems.txt` and `answers.txt` is marked as a draft: put the question and the answer in plain words, check the rest, and delete the mark.
+4. Optional: give it an object of its own in `assets/objects.js`, and run `add.py` again. Until then it has the common one, a thread with loose ends.

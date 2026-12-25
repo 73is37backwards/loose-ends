@@ -1,0 +1,35 @@
+# Changes tried by mutants.py that make no difference, and why. part of the line, as mutants.py prints it | the reason
+if (!⟧typeof module | the page and Node both end in the same place: the names are given to one of them
+col(l[⟦1→2⟧]) && col(l[1]) === col(l[2]) | three equal colours, compared in another order
+if ((x > ⟦0→1⟧ | x is twice a whole number, never 1
+if ((x > 0 && y > ⟦0→1⟧ | the same
+if ((x > 0 && y > 0 && z > ⟦0→1⟧ | the same
+const c = ⟦1→2⟧ - a - b | only the part after the point of t times c is used
+for (let c = ⟦0→1⟧; c < 1 << n | the painting of a single colour is never the answer
+c < ⟦1→2⟧ << n | the paintings beyond the last one are the same ones again
+return ⟦9→10⟧ | any number above 2 says too far
+.5 : ⟦9→10⟧) | the same
+length: b.length + ⟦1→2⟧ }, (_, i) => i) | one place more, that nobody reads
+words(F[f][⟦0→1⟧]) | the folded text has the same words
+s + r.rare, ⟦0→1⟧), score, H | one more for every problem: the order is the same
+let at = ⟦0→1⟧; | it always finds the word
+or ⟦9999→10000⟧ | a problem without a year goes last in both cases
+(meta[x]["year"] or ⟦0→1⟧) | without a year the distance is about two thousand years in both cases
+(d["year"] or ⟦0→1⟧) | the same
+if L[⟦1→2⟧:] else L | two names are joined by "and" in both cases
+range(1, n + ⟦1→2⟧) if n % d == 0 | n + 1 does not divide n
+after = ⟦False→True⟧      # just | nothing has been written yet, and that is asked first
+math.ceil(n / ⟦38→39⟧) | the rows of beads, one more for every 38 problems: a choice of design, not a sum
+tri(v[:⟦3→4⟧], "b") | the triangle is drawn from the first three corners
+[a, b, 1 - a - b].map(v => v⟦-→+⟧e), on = | the first round of the loop takes the same amount off again
+for (let i = 0; i < ⟦3→4⟧; i++) { const n = on.filter | a third round is always enough: a fourth changes nothing
+if (much < 1) busy = ⟦true→false⟧; } else if (m.clash) | the points are still growing then, and keep the drawing alive
+w.still(⟦false→true⟧, true); Solid.sync(); return performanc | a drawing that is only timed, never seen
+q[1] - py) < ⟦9→10⟧) return choose | how near a press must be to mean the famous shape: a choice of design, not a sum
+i < ⟦7→8⟧; i++) for (let j = i + 1; j < 7; j++) | with an eighth point the inner loop has nothing to do
+d = Math.max(c⟦*→/⟧.9, 9) ** 2 | how far outside a number a pointer may be: a choice of design, not a sum
+grow = sel ? calm.matches ? ⟦1→2⟧ | what is drawn is never more than whole
+(year(a) ?? ⟦9999→10000⟧) | a problem without a year goes last in both cases
+(year(b) ?? ⟦9999→10000⟧) | the same
+antialias: ⟦false→true⟧ | the shader smooths every edge by itself: it would only cost more
+(year(a) ?? 9999)⟦-→+⟧(year(b) ?? 9999) | the cards are already by year in the page, and a sort keeps the order of those that tie

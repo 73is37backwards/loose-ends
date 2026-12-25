@@ -2,6 +2,7 @@ name: CI
 
 # One plan and one gate. changes.py says which parts a change touches, only those are checked, and
 # `build`, the check that main requires, passes when every one of them did.
+# On main, publish.yml then puts the website online if the change touches something that it shows.
 on:
   push:
     branches: [main]
@@ -24,6 +25,8 @@ jobs:
     timeout-minutes: 10
     outputs:
       lean: ${{ steps.plan.outputs.lean }}
+      site: ${{ steps.plan.outputs.site }}
+      pages: ${{ steps.plan.outputs.pages }}
     steps:
       # The whole history without its files: enough to compare two commits, and light.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,13 +50,32 @@ jobs:
         working-directory: problems/zarankiewicz_rl_14x4
         run: sha256sum --strict -c MANIFEST.sha256
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.plan.outputs.pages == 'true'
+        with:
+          node-version: 24
+
+      # The second test makes the folder that publish.yml sends, so nothing fails there for the first time.
+      - name: The website can read the problems
+        if: steps.plan.outputs.pages == 'true'
+        env:
+          FLAGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+        run: |
+          python3 site/test.py quick
+          python3 site/test.py published
+
   lean:
     needs: changes
     if: needs.changes.outputs.lean == 'true'
     uses: ./.github/workflows/lean.yml
 
+  site:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
+    uses: ./.github/workflows/site.yml
+
   build:
-    needs: [changes, lean]
+    needs: [changes, lean, site]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -67,3 +89,13 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: python3 .github/changes.py gate
+
+  publish:
+    needs: [changes, build]
+    # Without !cancelled() GitHub also skips this job when a check before `build` was not needed.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.changes.outputs.site == 'true' || needs.changes.outputs.pages == 'true') }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml

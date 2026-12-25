@@ -6,6 +6,8 @@
 
 **Author:** none (AI-generated). Maintainer: Álex Lidón Murcia.
 
+## Statement and result
+
 For independent uniform points $X,Y$ in a Lebesgue-measurable domain of prescribed positive finite volume, minimize $\text{Var}(|X-Y|)$.
 
 - In dimensions 1–4 the unique minimizer, modulo translation and null sets, is the ball. The four exact optimal variances are given in Theorem 1.
@@ -15,6 +17,10 @@ For independent uniform points $X,Y$ in a Lebesgue-measurable domain of prescrib
 
 Uniqueness of the optimizing radius for $d\ge6$ is not asserted.
 
-**Prior work:** [Lavault (2026)](https://hexagonmath.org/2612.04687v1) proved the one-dimensional result, local ball results in dimensions 2–4, strict nonoptimality of the ball for $d\ge5$, and fixed-profile asymptotics. Global existence, shape, low-dimensional global optimality and the actual moving-optimizer limit were explicitly left open. We recover the prior comparisons without external formal premises. See [priority](priority.md) for related interaction-energy results and search limitations.
+## Prior work
 
-**Verification and files:** [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean entry point](lean/main.lean) · [Verification](verification.md) · [Independent arithmetic checks](scripts/check.py) · [Dimension-five certificate](scripts/check_five.py).
+[Lavault (2026)](https://hexagonmath.org/2612.04687v1) proved the one-dimensional result, local ball results in dimensions 2–4, strict nonoptimality of the ball for $d\ge5$, and fixed-profile asymptotics. Global existence, shape, low-dimensional global optimality and the actual moving-optimizer limit were explicitly left open. We recover the prior comparisons without external formal premises. See [priority](priority.md) for related interaction-energy results and search limitations.
+
+## Verification and files
+
+[Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean entry point](lean/main.lean) · [Verification](verification.md) · [Independent arithmetic checks](scripts/check.py) · [Dimension-five certificate](scripts/check_five.py).

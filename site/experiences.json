@@ -1,0 +1,26 @@
+[
+  {
+    "page": "triangles", "problem": "oneill_spiro_s3", "room": "s3", "kind": "A conjecture", "tint": "analysis",
+    "name": "How few triangles fill a circle?",
+    "text": "Two mathematicians made a prediction. One picture shows that it was wrong.",
+    "title": "Loose Ends: how few triangles fill a circle?",
+    "desc": "A conjecture about triangles on a circle, and the picture that refutes it.",
+    "script": "home", "needs": ["s3-core", "s3-minima", "stage"], "room_needs": ["s3-core", "stage"]
+  },
+  {
+    "page": "circle", "problem": "dfpp_nearly_ramsey_triangles", "room": "circle", "kind": "A conjecture", "tint": "number",
+    "name": "Paint this circle",
+    "text": "Use two colours, any way you like. One triangle always catches you.",
+    "title": "Loose Ends: paint this circle",
+    "desc": "Paint a circle in two colours, any way you like. One triangle always finds three corners of the same colour.",
+    "script": "circle", "needs": ["circle-core"], "room_needs": ["circle-core"]
+  },
+  {
+    "page": "race", "problem": "zelinsky_anti_tau", "room": "race", "kind": "A conjecture", "tint": "algebra",
+    "name": "A race between numbers",
+    "text": "Blue numbers against gold ones, up to any limit you choose. After 3, blue is always ahead.",
+    "title": "Loose Ends: a race between numbers",
+    "desc": "Blue numbers against gold ones. Zelinsky predicted in 2002 that after 3 blue is always ahead.",
+    "script": "race", "needs": ["race-core", "stage", "seeds"], "room_needs": ["race-core", "stage", "seeds"]
+  }
+]

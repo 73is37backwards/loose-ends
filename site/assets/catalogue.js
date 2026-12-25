@@ -1,0 +1,121 @@
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s), { tray, press, calm, put } = Shell, grid = $('#cards'), cards = [...grid.children], N = cards.length, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  const decade = c => c.dataset.year ? c.dataset.year.slice(0, 3) + '0s' : 'Not recorded', year = c => +c.dataset.year || null;
+  /* every surname, so that a question with several authors is found under each of them */
+  const people = c => c.dataset.who.replace(/recorded by|and others|\(\d+\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
+  const FACETS = [
+    ['outcome', '', c => [c.dataset.outcome]],
+    ['field', 'Field', c => [c.dataset.field]],
+    ['decade', 'Period', c => [decade(c)]],
+    ['who', 'Posed by', people],
+    ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Paper and checks']],
+    ['author', 'Result by', c => [c.dataset.author]],
+    ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
+  ];
+  const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
+  const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => rank(a) - rank(b) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
+  let hits = null; const state = { q: '', sort: 'old', own: false }, vals = new Map(cards.map(c => [c, Object.fromEntries(FACETS.map(f => [f[0], f[2](c)]))])), opts = [], drops = [];
+  for (const [k] of FACETS) state[k] = new Set();
+
+  /* ---- menus ---- */
+  function drop(label, cls) {
+    const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d'); p.setAttribute('role', 'menu'); p.setAttribute('aria-label', label); d.append(p);
+    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
+    /* a menu that is still opening cannot take the focus: try again in the next frame, not after a guessed time */
+    const enter = k => { const x = p.querySelector('.opt'); x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
+    b.onclick = e => o.open(!p.classList.contains('open'), e.detail === 0);
+    d.addEventListener('keydown', e => { const L = [...p.children], i = L.indexOf(document.activeElement); if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && p.classList.contains('open')) { e.preventDefault(); L[(i + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); } else if (e.key === 'ArrowDown' && i < 0) { e.preventDefault(); o.open(true, true); } });
+    d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) o.open(false); });
+    drops.push(o); return o;
+  }
+  /* on the window: in Safari a button pressed with the mouse does not get the focus */
+  addEventListener('keydown', e => { const o = e.key === 'Escape' && drops.find(d => d.p.classList.contains('open')); if (o) { o.open(false); o.b.focus(); } });
+  addEventListener('pointerdown', e => { if (!e.target.closest('.drop')) drops.forEach(d => d.open(false)); });
+  for (const [k, title, , fixed] of FACETS) {
+    if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
+    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
+    for (const v of all) {
+      const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); b.append(el('span', '', v), c); if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
+      b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });
+    }
+  }
+  /* on a phone the filters open under a button; it is open when somebody comes with some of them chosen */
+  const more = $('#more'), open = v => { more.setAttribute('aria-expanded', v); if (!v) drops.forEach(d => d !== sorter && d.open(false)); }; more.onclick = () => open(more.getAttribute('aria-expanded') !== 'true');
+  const sorter = drop('Oldest first', 'right'); sorter.p.setAttribute('aria-label', 'Order'); for (const k in SORT) { const b = el('button', 'opt'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'menuitemradio'); b.append(el('span', '', SORT[k][0])); b.onclick = () => { state.own = k !== 'best'; state.sort = state.own ? k : 'old'; sorter.open(false); sorter.b.focus(); apply(); }; sorter.p.append(b); }
+  /* the button keeps the width of its longest label */
+  { const w = Object.values(SORT).map(s => { sorter.t.textContent = s[0]; return sorter.t.offsetWidth; }); sorter.t.style.minWidth = Math.max(...w) + 'px'; }
+
+  /* a menu starts under its button, but never leaves the page */
+  const fit = () => { const end = document.documentElement.clientWidth - 16, L = drops.filter(o => o.p.offsetParent === o.d); for (const o of L) o.p.style.marginLeft = ''; const by = L.map(o => end - o.d.getBoundingClientRect().left - o.p.offsetLeft - o.p.offsetWidth); L.forEach((o, i) => { if (by[i] < 0) o.p.style.marginLeft = by[i] + 'px'; }); };
+  new ResizeObserver(fit).observe($('.tools')); document.fonts.ready.then(fit);
+
+  /* ---- the tray of beads: one per problem, up when it matches ---- */
+  const COL = { Proved: 'leaf', Refuted: 'red', Partial: 'sun' }, base = [...cards], lift = base.map(() => 0), want = base.map(() => 1), speed = base.map(() => 0);
+  const beads = new Flat($('#beads'), (g, w, h, t, dt) => {
+    const rows = +getComputedStyle($('.beads')).getPropertyValue('--r'), cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0; let busy = false;
+    for (let i = 0; i < N; i++) {
+      if (calm.matches) { lift[i] = want[i]; speed[i] = 0; } else { speed[i] += ((want[i] - lift[i]) * 190 - speed[i] * 17) * dt; lift[i] += speed[i] * dt; if (Math.abs(want[i] - lift[i]) + Math.abs(speed[i]) > .004) busy = true; else { lift[i] = want[i]; speed[i] = 0; } }
+      const k = Math.max(0, lift[i]), p = [x0 + Math.floor(i / rows) * d, y0 + i % rows * d]; g.globalAlpha = .3 + .7 * Math.min(1, k); Flat.dot(g, p, d * (.09 + .29 * k), Flat.P[COL[base[i].dataset.outcome]]);
+    }
+    g.globalAlpha = 1; return busy;
+  });
+
+  /* ---- filtering, with every card gliding to its new place ---- */
+  /* the search reads every README. They come when somebody goes to the search; until then it knows what the cards say */
+  let ix = Find.index(Object.fromEntries(cards.map(c => [c.dataset.s, { q: c.querySelector('.q').textContent, who: c.dataset.who, author: c.dataset.author, field: c.dataset.field, year: c.dataset.year, outcome: c.dataset.outcome, title: c.dataset.words }]))), full = false, asked = false;
+  const read = () => { if (asked) return; asked = true; fetch($('#all').dataset.texts).then(r => r.json()).then(t => { ix = Find.index(t); full = true; if (state.q) apply(); }).catch(() => { asked = false; }); };
+  const by = new Map(cards.map(c => { const e = c.querySelector('.by'); return [c, [e, e.textContent]]; })), marks = !!(window.CSS && CSS.highlights && window.Highlight);
+  /* a card that is there for something it does not show says what, in the place of its year and names. The words that were found are marked */
+  function tell(list) {
+    const on = new Set(list);
+    for (const c of cards) { const [e, t] = by.get(c), w = hits && full && on.has(c) ? Find.why(ix, hits, c.dataset.s, c.querySelector('.q').textContent + ' ' + t + ' ' + c.dataset.outcome) : null, x = w ? w[0] + ': ' + w[1] : t; if (e.textContent !== x) { e.textContent = x; e.classList.toggle('why', !!w); }
+    }
+  }
+  /* after the cards are in their places: moving a card would lose its marks */
+  function mark(list) {
+    if (!marks) return; const L = []; if (hits) for (const c of list) for (const n of [c.querySelector('.q'), by.get(c)[0]]) { const T = n.firstChild; if (T) for (const m of Find.fold(T.data).matchAll(Find.WORD)) if (hits.found.has(Find.key(m[0]))) { const r = new Range(); r.setStart(T, m.index); r.setEnd(T, m.index + m[0].length); L.push(r); } }
+    if (L.length) CSS.highlights.set('found', new Highlight(...L)); else CSS.highlights.delete('found');
+  }
+  const ok = (c, skip) => (!hits || hits.score.has(c.dataset.s)) && FACETS.every(([k]) => k === skip || !state[k].size || vals.get(c)[k].some(v => state[k].has(v)));
+  const ease = 'cubic-bezier(.2,.9,.25,1)', moves = new Map(); let shown = cards.slice();
+  function arrange(list, animate) {
+    const same = list.length === shown.length && list.every((c, i) => c === shown[i]); if (same) return;
+    const tall = innerHeight, box = c => c.getBoundingClientRect(), near = r => r.bottom > -100 && r.top < tall + 100, old = animate ? new Map(shown.map(c => [c, box(c)])) : null, was = new Set(shown), will = new Set(list), g0 = animate ? grid.getBoundingClientRect() : 0;
+    for (const m of moves.values()) m.cancel(); moves.clear(); grid.querySelectorAll('.ghost').forEach(x => x.remove());
+    for (const c of cards) c.hidden = !will.has(c); grid.append(...list); shown = list;
+    /* a short list must not leave the reader below it */
+    const bar = $('.bar'), stuck = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0, top = $('#results').getBoundingClientRect().top; if (top < stuck - 1) scrollTo({ top: scrollY + top - stuck, behavior: 'instant' });
+    if (!animate) return; const play = (c, k, o) => { const m = c.animate(k, { easing: ease, ...o }); moves.set(c, m); m.onfinish = () => moves.delete(c); };
+    let i = 0; for (const c of list) { const b = box(c); if (was.has(c)) { const a = old.get(c); if (near(a) || near(b)) { const dx = a.left - b.left, dy = Math.max(-tall, Math.min(tall, a.top - b.top)); if (dx || dy) play(c, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520 }); } } else if (near(b)) play(c, [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: Math.min(i++, 12) * 22, fill: 'backwards' }); }
+    const g = grid.getBoundingClientRect(); for (const [c, a] of old) if (!will.has(c) && near(a)) { const x = el('div', 'ghost'), src = [...c.querySelectorAll('img')].find(m => getComputedStyle(m).display !== 'none'), cp = src.cloneNode(); x.setAttribute('aria-hidden', 'true'); x.style.cssText = `position:absolute;pointer-events:none;left:${a.left - g0.left}px;top:${a.top - g.top}px;width:${a.width}px`; cp.loading = 'eager'; cp.decoding = 'sync'; x.append(cp); grid.append(x); x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.82)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); }
+  }
+  const say = n => `${n} ${n === 1 ? 'problem' : 'problems'}`;
+  /* the address follows the search, but not on every key: Safari refuses more than a hundred changes in a few seconds */
+  let address = null, soon = 0; const save = () => { clearTimeout(soon); if (address === null) return; try { history.replaceState(null, '', address); address = null; } catch { soon = setTimeout(save, 2000); } }; addEventListener('pagehide', save); addEventListener('click', save, true);
+  function apply(animate = true, write = true) {
+    hits = state.q ? Find.query(ix, state.q) : null; const order = hits && !state.own ? 'best' : state.sort;
+    const list = base.filter(c => ok(c)).sort(SORT[order][1]), n = list.length, active = !!state.q || FACETS.some(([k]) => state[k].size), set = new Set(list);
+    /* how many cards each choice would leave: every card is looked at once per menu, however many choices the menu has */
+    const tally = {}; for (const d of drops) if (d.k) { const T = tally[d.k] = new Map(); for (const c of cards) if (ok(c, d.k)) for (const v of vals.get(c)[d.k]) T.set(v, (T.get(v) || 0) + 1); }
+    for (const o of opts) { const m = tally[o.k].get(o.v) || 0, on = state[o.k].has(o.v); o.c.textContent = o.k === 'who' && m < 2 ? '' : m; o.b.setAttribute('aria-checked', on); o.b.classList.toggle('zero', !m && !on); }
+    for (const d of drops) if (d.k) { const m = state[d.k].size; if (m) d.n.textContent = m; d.n.classList.toggle('on', m > 0); d.b.setAttribute('aria-label', FACETS.find(f => f[0] === d.k)[1] + (m ? `, ${m} chosen` : '')); }
+    { const m = FACETS.reduce((a, [k]) => a + (k === 'outcome' ? 0 : state[k].size), 0), b = more.children[1]; if (m) b.textContent = m; b.classList.toggle('on', m > 0); more.setAttribute('aria-label', 'Filters' + (m ? `, ${m} chosen` : '')); }
+    sorter.t.textContent = SORT[order][0]; sorter.p.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', b.dataset.k === order)); sorter.p.querySelector('[data-k=best]').hidden = !hits;
+    const one = [...state.outcome][0] || ''; press($('#outcome'), $(`#outcome [data-v="${one}"]`)); $('.find').classList.toggle('some', !!state.q); $('#play').setAttribute('aria-pressed', state.play.has('yes'));
+    $('#count').textContent = !active ? say(N) : hits && hits.some && n ? `${say(n)} with some of the words` : `${n} of ${say(N)}` + (hits && hits.meant.length && n ? ` for “${hits.meant.map(m => m[1]).join(' ')}”` : '');
+    if (!n) $('#none p').textContent = hits && !hits.list.length ? `Nothing found for “${state.q}”.` : 'No problem matches all of this.'; $('#reset').hidden = !active; $('#none').hidden = n > 0;
+    base.forEach((c, i) => want[i] = set.has(c) ? 1 : 0); beads.wake();
+    tell(list); arrange(list, animate && !calm.matches); mark(list);
+    if (write) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.own && (hits || state.sort !== 'old')) p.set('sort', state.sort); for (const [k] of FACETS) if (state[k].size) p.set(k, [...state[k]].join('~')); address = p.size ? '?' + p : location.pathname; clearTimeout(soon); soon = setTimeout(save, 200); }
+  }
+  const type = v => { state.q = v; put($('#q'), v); }, clear = () => { type(''); for (const [k] of FACETS) state[k].clear(); apply(); };
+  tray($('#outcome')); $('#outcome').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.outcome.clear(); if (b.dataset.v) state.outcome.add(b.dataset.v); apply(); };
+  const p = new URLSearchParams(location.search); type(p.get('q') || ''); if (SORT[p.get('sort')]) { state.sort = p.get('sort'); state.own = true; } for (const [k] of FACETS) (p.get(k) || '').split('~').filter(Boolean).forEach(v => state[k].add(v));
+  $('#play').onclick = () => { state.play.has('yes') ? state.play.clear() : state.play.add('yes'); apply(); };
+  /* Enter or the down arrow goes to the first card */
+  $('#q').onfocus = $('.find').onpointerenter = read; $('#q').onkeydown = e => { if ((e.key === 'Enter' || e.key === 'ArrowDown') && !e.isComposing && shown.length) { e.preventDefault(); shown[0].focus({ preventScroll: true }); shown[0].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); } };
+  $('#q').oninput = e => { read(); state.q = e.target.value.trim(); apply(); }; $('#wipe').onclick = () => { type(''); $('#q').focus(); apply(); }; $('#reset').onclick = $('#reset2').onclick = clear;
+  addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
+  if (FACETS.some(([k]) => k !== 'outcome' && state[k].size)) open(true); apply(false, false); if (state.q) read();
+})();

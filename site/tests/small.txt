@@ -1,0 +1,3853 @@
+=== formulas
+a+b
+    <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>
+-a+b
+    <math><mrow><mo form="prefix">−</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>
+(-1)
+    <math><mrow><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>
+a=-1
+    <math><mrow><mi>a</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow></math>
+a - -b
+    <math><mrow><mi>a</mi><mo>−</mo><mo form="prefix">−</mo><mi>b</mi></mrow></math>
+x^{-1}
+    <math><mrow><msup><mi>x</mi><mrow><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></mrow></msup></mrow></math>
+n!
+    <math><mrow><mi>n</mi><mo>!</mo></mrow></math>
+3.14x
+    <math><mrow><mn>3.14</mn><mi>x</mi></mrow></math>
+a_1^2
+    <math><mrow><msubsup><mi>a</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+a_{ij}
+    <math><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>
+x'^2
+    <math><mrow><msup><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mn>2</mn></msup></mrow></math>
+f'
+    <math><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow></math>
+f''
+    <math><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′′</mo></mrow></mrow></math>
+f'(x)
+    <math><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math>
+x^{a}{}^{b}
+    <math><mrow><msup><mi>x</mi><mrow><mrow><mi>a</mi></mrow></mrow></msup><msup><mrow></mrow><mrow><mrow><mi>b</mi></mrow></mrow></msup></mrow></math>
+\alpha\Gamma\lambda
+    <math><mrow><mi>α</mi><mi mathvariant="normal">Γ</mi><mi>λ</mi></mrow></math>
+\infty -1
+    <math><mrow><mi>∞</mi><mo>−</mo><mn>1</mn></mrow></math>
+x\in A
+    <math><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow></math>
+\{x\mid y\}
+    <math><mrow><mo stretchy="false">{</mo><mi>x</mi><mo>∣</mo><mi>y</mi><mo stretchy="false">}</mo></mrow></math>
+\|x\|
+    <math><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math>
+|x|
+    <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>
+a/b
+    <math><mrow><mi>a</mi><mo lspace="0" rspace="0">/</mo><mi>b</mi></mrow></math>
+a,b;c
+    <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">;</mo><mi>c</mi></mrow></math>
+a*b
+    <math><mrow><mi>a</mi><mo>∗</mo><mi>b</mi></mrow></math>
+\sum_{i=1}^n i
+    <math><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>i</mi></mrow></math>
+\sum_i
+    <math><mrow><munder><mo>∑</mo><mi>i</mi></munder></mrow></math>
+\prod^n
+    <math><mrow><mover><mo>∏</mo><mi>n</mi></mover></mrow></math>
+\int_0^1 f
+    <math><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi></mrow></math>
+\bigcup_{i} A_i
+    <math><mrow><munder><mo>⋃</mo><mrow><mi>i</mi></mrow></munder><msub><mi>A</mi><mi>i</mi></msub></mrow></math>
+\max_{x} f
+    <math><mrow><munder><mi>max</mi><mrow><mi>x</mi></mrow></munder><mspace width=".17em"/><mi>f</mi></mrow></math>
+\limsup_n a_n
+    <math><mrow><munder><mi>lim sup</mi><mi>n</mi></munder><mspace width=".17em"/><msub><mi>a</mi><mi>n</mi></msub></mrow></math>
+\log x
+    <math><mrow><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+2\log x
+    <math><mrow><mn>2</mn><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+\log(x)
+    <math><mrow><mi>log</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math>
+a\log\log n
+    <math><mrow><mi>a</mi><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>n</mi></mrow></math>
+(\log n)
+    <math><mrow><mo stretchy="false">(</mo><mi>log</mi><mspace width=".17em"/><mi>n</mi><mo stretchy="false">)</mo></mrow></math>
+\gcd(a,b)
+    <math><mrow><mi>gcd</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></math>
+\sin^2 x
+    <math><mrow><msup><mi>sin</mi><mn>2</mn></msup><mspace width=".17em"/><mi>x</mi></mrow></math>
+n \mod 2
+    <math><mrow><mi>n</mi><mspace width=".17em"/><mi>mod</mi><mspace width=".17em"/><mn>2</mn></mrow></math>
+-\log x
+    <math><mrow><mo form="prefix">−</mo><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+\frac12
+    <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>
+\frac{a+b}{c}
+    <math><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
+\dfrac{1}{\sqrt{2}}
+    <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></mrow></math>
+\binom{n}{k}
+    <math><mrow><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></mrow></math>
+\sqrt[3]{x}
+    <math><mrow><mroot><mrow><mi>x</mi></mrow><mn>3</mn></mroot></mrow></math>
+\sqrt x
+    <math><mrow><msqrt><mi>x</mi></msqrt></mrow></math>
+\widehat{f}
+    <math><mrow><mover accent="true"><mrow><mi>f</mi></mrow><mo stretchy="true">^</mo></mover></mrow></math>
+\hat f
+    <math><mrow><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover></mrow></math>
+\overline{ab}
+    <math><mrow><mover accent="true"><mrow><mi>a</mi><mi>b</mi></mrow><mo>¯</mo></mover></mrow></math>
+\bar z
+    <math><mrow><mover accent="true"><mi>z</mi><mo>¯</mo></mover></mrow></math>
+\mathbb R
+    <math><mrow><mi>ℝ</mi></mrow></math>
+\mathbb{NZ}
+    <math><mrow><mi>ℕℤ</mi></mrow></math>
+\mathcal{AB}
+    <math><mrow><mi>𝒜ℬ</mi></mrow></math>
+\mathcal H
+    <math><mrow><mi>ℋ</mi></mrow></math>
+\operatorname{ord}
+    <math><mrow><mi mathvariant="normal">ord</mi></mrow></math>
+\text{if } x
+    <math><mrow><mi mathvariant="normal">if </mi><mi>x</mi></mrow></math>
+\mathrm{d}x
+    <math><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></math>
+a\pmod{n}
+    <math><mrow><mi>a</mi><mspace width=".5em"/><mo>(</mo><mi>mod</mi><mspace width=".3em"/><mrow><mi>n</mi></mrow><mo>)</mo></mrow></math>
+\left(\frac ab\right)
+    <math><mrow><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow></mrow></math>
+\left. x \right|
+    <math><mrow><mrow><mi>x</mi><mo>|</mo></mrow></mrow></math>
+\left\{ x \right\}
+    <math><mrow><mrow><mo>{</mo><mi>x</mi><mo>}</mo></mrow></mrow></math>
+\bigl(a+b\bigr)^2
+    <math><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+\Bigl[ x \Bigr]
+    <math><mrow><mrow><mo>[</mo><mi>x</mi><mo>]</mo></mrow></mrow></math>
+\big| x \big|
+    <math><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow></math>
+\bigl\lfloor x \bigr\rfloor
+    <math><mrow><mrow><mo>⌊</mo><mi>x</mi><mo>⌋</mo></mrow></mrow></math>
+\begin{cases} a & b \\ c & d \end{cases}
+    <math><mrow><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></mrow></mrow></math>
+\begin{matrix} 1 & 2 \\ 3 & 4 \\ \end{matrix}
+    <math><mrow><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></mrow></math>
+a\,b\;c\:d\ e\quad f\qquad g\!h
+    <math><mrow><mi>a</mi><mspace width=".17em"/><mi>b</mi><mspace width=".28em"/><mi>c</mi><mspace width=".22em"/><mi>d</mi><mspace width=".3em"/><mi>e</mi><mspace width="1em"/><mi>f</mi><mspace width="2em"/><mi>g</mi><mspace width="0em"/><mi>h</mi></mrow></math>
+a \le b \ne c
+    <math><mrow><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≠</mo><mi>c</mi></mrow></math>
+\lfloor x \rfloor - 1
+    <math><mrow><mo stretchy="false">⌊</mo><mi>x</mi><mo stretchy="false">⌋</mo><mo>−</mo><mn>1</mn></mrow></math>
+\lvert x \rvert
+    <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>
+\ldots, n
+    <math><mrow><mo>…</mo><mo separator="true">,</mo><mi>n</mi></mrow></math>
+\prime
+    <math><mrow><mo>′</mo></mrow></math>
+x_{\max}
+    <math><mrow><msub><mi>x</mi><mrow><mi>max</mi></mrow></msub></mrow></math>
+{a}{b}
+    <math><mrow><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mrow></math>
+a < b > c
+    <math><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi><mo>&gt;</mo><mi>c</mi></mrow></math>
+\langle x, y\rangle + 1
+    <math><mrow><mo stretchy="false">⟨</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">⟩</mo><mo>+</mo><mn>1</mn></mrow></math>
+n^{\log n}
+    <math><mrow><msup><mi>n</mi><mrow><mrow><mi>log</mi><mspace width=".17em"/><mi>n</mi></mrow></mrow></msup></mrow></math>
+\sum_{n \le x} \tau(n) \sim x\log x
+    <math><mrow><munder><mo>∑</mo><mrow><mi>n</mi><mo>≤</mo><mi>x</mi></mrow></munder><mi>τ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>∼</mo><mi>x</mi><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+10^{6}
+    <math><mrow><msup><mn>10</mn><mrow><mrow><mn>6</mn></mrow></mrow></msup></mrow></math>
+-
+    <math><mrow><mo form="prefix">−</mo></mrow></math>
+\lim_{x \to 0} -x
+    <math><mrow><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mspace width=".17em"/><mo form="prefix">−</mo><mi>x</mi></mrow></math>
+\exp x, y
+    <math><mrow><mi>exp</mi><mspace width=".17em"/><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow></math>
+|\log x|
+    <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>
+a \cdot \log x
+    <math><mrow><mi>a</mi><mo>·</mo><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+=_a^b
+    <math><mrow><msubsup><mo>=</mo><mi>a</mi><mi>b</mi></msubsup></mrow></math>
+\hat f_1^2
+    <math><mrow><msubsup><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\widehat{f}_1^2
+    <math><mrow><msubsup><mover accent="true"><mrow><mi>f</mi></mrow><mo stretchy="true">^</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\bar z_1^2
+    <math><mrow><msubsup><mover accent="true"><mi>z</mi><mo>¯</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\pmod{n}_1^2
+    <math><mrow><msubsup><mspace width=".5em"/><mo>(</mo><mi>mod</mi><mspace width=".3em"/><mrow><mi>n</mi></mrow><mo>)</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\big|_1^2
+    <math><mrow><msubsup><mo>|</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\,_1^2
+    <math><mrow><msubsup><mspace width=".17em"/><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+2_1^2
+    <math><mrow><msubsup><mn>2</mn><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+{x}_1^2
+    <math><mrow><msubsup><mrow><mi>x</mi></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\pi_1^2
+    <math><mrow><msubsup><mi>π</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\frac12_1^2
+    <math><mrow><msubsup><mfrac><mn>1</mn><mn>2</mn></mfrac><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\binom12_1^2
+    <math><mrow><msubsup><mrow><mo>(</mo><mfrac linethickness="0"><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\sqrt x_1^2
+    <math><mrow><msubsup><msqrt><mi>x</mi></msqrt><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\sqrt[3]x_1^2
+    <math><mrow><msubsup><mroot><mi>x</mi><mn>3</mn></mroot><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\mathbb R_1^2
+    <math><mrow><msubsup><mi>ℝ</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\mathcal A_1^2
+    <math><mrow><msubsup><mi>𝒜</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\text{a}_1^2
+    <math><mrow><msubsup><mi mathvariant="normal">a</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\left(x\right)_1^2
+    <math><mrow><msubsup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\bigl(x\bigr)_1^2
+    <math><mrow><msubsup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\begin{cases}a\end{cases}_1^2
+    <math><mrow><msubsup><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr></mtable></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\le_1^2
+    <math><mrow><msubsup><mo>≤</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\int_1^2
+    <math><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+\min_1^2
+    <math><mrow><munderover><mi>min</mi><mn>1</mn><mn>2</mn></munderover></mrow></math>
+\inf_1
+    <math><mrow><munder><mi>inf</mi><mn>1</mn></munder></mrow></math>
+\sup_1
+    <math><mrow><munder><mi>sup</mi><mn>1</mn></munder></mrow></math>
+\lim_1
+    <math><mrow><munder><mi>lim</mi><mn>1</mn></munder></mrow></math>
+\liminf_1
+    <math><mrow><munder><mi>lim inf</mi><mn>1</mn></munder></mrow></math>
+\log_1^2
+    <math><mrow><msubsup><mi>log</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+a_n'
+    <math><mrow><msubsup><mi>a</mi><mi>n</mi><mo>′</mo></msubsup></mrow></math>
+a_n''
+    <math><mrow><msubsup><mi>a</mi><mi>n</mi><mrow><mo>′</mo><mo>′</mo></mrow></msubsup></mrow></math>
+x^2'
+    <math><mrow><msup><mi>x</mi><mrow><mn>2</mn><mo>′</mo></mrow></msup></mrow></math>
+x'_n^2
+    <math><mrow><msubsup><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>n</mi><mn>2</mn></msubsup></mrow></math>
+x^10
+    <math><mrow><msup><mi>x</mi><mn>1</mn></msup><mn>0</mn></mrow></math>
+x_12^34
+    <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msup><mn>2</mn><mn>3</mn></msup><mn>4</mn></mrow></math>
+\frac345
+    <math><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mn>5</mn></mrow></math>
+in a line of its own
+    <math display="block"><mrow><mi>x</mi></mrow></math>
+\foo
+    stops: ValueError unknown TeX command \foo in '\\foo'
+{a
+    stops: AssertionError {a
+\frac{a}
+    stops: AssertionError \frac{a}
+a}
+    stops: AssertionError a}
+\mathbb{q}
+    stops: KeyError 'q'
+x^
+    stops: AssertionError x^
+\begin{cases} a
+    stops: AssertionError \begin{cases} a
+
+=== build.py says
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+
+=== again
+(0) 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 0
+
+=== files
+404.html 644
+assets/texts.json 644
+experiences.html 644
+experiences.json 644
+index.html 644
+p/alpha.html 644
+p/beta.html 644
+p/delta.html 644
+p/epsilon.html 644
+p/eta_0007.html 644
+p/gamma.html 644
+p/iota.html 644
+p/mine.html 644
+p/theta.html 644
+p/zeta.html 644
+play.html 644
+problems.html 644
+src/play.html 644
+src/third.html 644
+src/tour.html 644
+third.html 644
+tour.html 644
+
+=== 404.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing here · Loose Ends</title>
+<meta name="description" content="This page does not exist.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="/loose-ends/assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/loose-ends/assets/icon.png?v=d181ad">
+<link rel="preload" href="/loose-ends/assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/loose-ends/assets/site.css?v=16e4ba">
+<link rel="preload" href="/loose-ends/assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<meta name="robots" content="noindex">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="/loose-ends/index.html" data-up="/loose-ends/" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="/loose-ends/experiences.html">Experiences</a>
+<a href="/loose-ends/problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap lost" style="--t:var(--combinatorics)">
+<div class="txt">
+<p class="tag">Page not found</p>
+<h1>This thread leads nowhere</h1>
+<p class="formal">The address may have a mistake, or the page may have a new name.</p>
+<div class="row">
+<a class="btn" href="/loose-ends/problems.html">See all the problems</a>
+<a class="btn line" href="/loose-ends/experiences.html">Experiences</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="/loose-ends/assets/solid.js?v=69e699 /loose-ends/assets/objects.js?v=a6b79b" role="img" aria-label="A thread with two loose ends." style="--x:0">
+<img class="light" src="/loose-ends/assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="/loose-ends/assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+</figure>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="/loose-ends/assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== experiences.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiences · Loose Ends</title>
+<meta name="description" content="Problems you can touch: play with them, and see why the answer is what it is.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/circle-core.js?v=e12fed" as="script">
+<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
+<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
+<link rel="preload" href="assets/seeds.js?v=4d1adc" as="script">
+<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/experiences.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experiences">
+<meta property="og:description" content="Problems you can touch: play with them, and see why the answer is what it is.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/experiences.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/experiences.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html" aria-current="page">Experiences</a>
+<a href="problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<h1 class="sr">Experiences</h1>
+<section class="room" style="--t:var(--analysis);margin-top:-80px">
+<canvas class="paper disc" data-room="one" role="img" aria-label="Gold &amp; blue">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag proved">A race from 1976. Proved</p>
+<h2>Gold &amp; blue</h2>
+<p>Press a number.</p>
+</div>
+<a class="btn" href="play.html">Start</a>
+</div>
+</section>
+<section class="room" style="--t:var(--geometry);">
+<canvas class="paper disc" data-room="two" role="img" aria-label="Points">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag refuted">A question from 1948. Refuted</p>
+<h2>Points</h2>
+<p>Turn it.</p>
+</div>
+<a class="btn" href="tour.html">Start</a>
+</div>
+</section>
+<section class="room" style="--t:var(--number);">
+<canvas class="paper disc" data-room="one" role="img" aria-label="Down">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag refuted">A fall from 1952. Refuted</p>
+<h2>Down</h2>
+<p>Drop it.</p>
+</div>
+<a class="btn" href="third.html">Start</a>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/circle-core.js?v=e12fed">
+</script>
+<script src="assets/race-core.js?v=8b8779">
+</script>
+<script src="assets/stage.js?v=65d26c">
+</script>
+<script src="assets/seeds.js?v=4d1adc">
+</script>
+<script src="assets/rooms.js?v=a58db6">
+</script>
+</body>
+</html>
+
+=== index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loose Ends</title>
+<meta name="description" content="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.">
+<script>{let L=["play", "tour", "third"];try{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}catch{}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{localStorage.setItem("last",to)}catch{}location.replace(to+".html")}</script>
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loose Ends">
+<meta property="og:description" content="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/experiences.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap door">
+<h1>Loose Ends</h1>
+<p>Open problems in mathematics, and what became of them.</p>
+<div class="row">
+<a class="btn line" href="play.html">Gold &amp; blue</a>
+<a class="btn line" href="tour.html">Points</a>
+<a class="btn line" href="third.html">Down</a>
+<a class="btn" href="problems.html">All problems</a>
+</div>
+</main>
+</body>
+</html>
+
+=== play.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theta &lt;1&gt;</title>
+<meta name="description" content="A &quot;game&quot;.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/circle-core.js?v=e12fed" as="script">
+<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
+<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
+<link rel="preload" href="assets/play.js?v=8d0e2f" as="script">
+<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/play.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Theta &lt;1&gt;">
+<meta property="og:description" content="A &quot;game&quot;.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/play.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/play.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav over">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html" aria-current="page">Experiences</a>
+<a href="problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<h1>Theta</h1>
+<p class="tag proved">
+<a href="p/theta.html">A race by Zelinsky, Kim and Sós, 1976. Proved</a>
+</p>
+<p>So <math>
+<mrow>
+<msup>
+<mi>x</mi>
+<mn>2</mn>
+</msup>
+<mo>≤</mo>
+<mn>3</mn>
+</mrow>
+</math>, by <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/main.lean#L4">main_result</a>.</p>
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<circle class="p" cx="50" cy="50" r="50"/>
+<path class="b" d="M50.0 10.0L78.3 21.7L78.3 78.3Z"/>
+<path class="s" d="M90.0 50.0L50.0 90.0L21.7 21.7Z"/>
+<circle cx="50.0" cy="10.0" r="3.4"/>
+<circle cx="78.3" cy="21.7" r="3.4"/>
+<circle cx="90.0" cy="50.0" r="3.4"/>
+<circle cx="78.3" cy="78.3" r="3.4"/>
+<circle cx="50.0" cy="90.0" r="3.4"/>
+<circle cx="21.7" cy="78.3" r="3.4"/>
+<circle cx="10.0" cy="50.0" r="3.4"/>
+<circle cx="21.7" cy="21.7" r="3.4"/>
+</svg>
+<svg viewBox="0 0 308 48" role="img" aria-label="The divisors of 12: 1, 2, 3, 4, 6, 12">
+<circle cx="24" cy="24" r="22" class="p"/>
+<text x="20.53" y="31.03" class="p">1</text>
+<circle cx="76" cy="24" r="22" class="p"/>
+<text x="70.21" y="31.03" class="p">2</text>
+<circle cx="128" cy="24" r="22" class="p"/>
+<text x="122.11" y="31.03" class="p">3</text>
+<circle cx="180" cy="24" r="22" class="p"/>
+<text x="173.80" y="31.03" class="p">4</text>
+<circle cx="232" cy="24" r="22" class="p"/>
+<text x="225.87" y="31.03" class="p">6</text>
+<circle cx="284" cy="24" r="22" class="gold"/>
+<text x="274.29" y="31.03" class="gold">12</text>
+</svg>
+<svg viewBox="0 0 308 48" role="img" aria-label="The divisors of 7: 1, 7">
+<circle cx="24" cy="24" r="22" class="p"/>
+<text x="20.53" y="31.03" class="p">1</text>
+<circle cx="76" cy="24" r="22" class="blue"/>
+<text x="70.39" y="31.03" class="blue">7</text>
+</svg>
+<a class="room link" href="tour.html" style="--t:var(--geometry)">
+<canvas class="paper disc" data-room="two" aria-hidden="true">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag refuted">A question from 1948. Refuted</p>
+<h2>Points</h2>
+<p>Turn it.</p>
+</div>
+<span class="btn">Start</span>
+</div>
+</a>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/circle-core.js?v=e12fed">
+</script>
+<script src="assets/race-core.js?v=8b8779">
+</script>
+<script src="assets/stage.js?v=65d26c">
+</script>
+<script src="assets/play.js?v=8d0e2f">
+</script>
+<script src="assets/rooms.js?v=a58db6">
+</script>
+</body>
+</html>
+
+=== problems.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problems · Loose Ends</title>
+<meta name="description" content="9 open problems and what happened to them, with papers and Lean proofs.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/find.js?v=ee22d3" as="script">
+<link rel="preload" href="assets/catalogue.js?v=e5edbd" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/problems.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Problems">
+<meta property="og:description" content="9 open problems and what happened to them, with papers and Lean proofs.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/problems.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/problems.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html">Experiences</a>
+<a href="problems.html" aria-current="page">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="wrap intro">
+<h1>9 loose ends</h1>
+<p>Questions that mathematicians left open, and what became of them: 6 proved, 2 refuted, 1 settled in part.</p>
+<div class="beads" style="--r1:3;--c1:3;--r2:3;--c2:3">
+<canvas id="beads" aria-hidden="true">
+</canvas>
+</div>
+</section>
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=46ed6d">
+<div class="bar wrap">
+<div class="find">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="10" cy="10" r="7"/>
+<path d="M15.4 15.4 22 22"/>
+</svg>
+<input id="q" type="search" aria-label="Search problems" placeholder="Name, word or year" autocomplete="off" spellcheck="false">
+<button type="button" id="wipe" aria-label="Clear the search">
+<svg viewBox="0 0 20 20">
+<path d="M4 4l12 12M16 4 4 16"/>
+</svg>
+</button>
+</div>
+<div class="tools">
+<div class="tray" id="outcome" role="group" aria-label="Outcome">
+<button type="button" data-v="" aria-pressed="true">All</button>
+<button type="button" data-v="Proved" aria-pressed="false">
+<span class="mark proved">
+</span>Proved</button>
+<button type="button" data-v="Refuted" aria-pressed="false">
+<span class="mark refuted">
+</span>Refuted</button>
+<button type="button" data-v="Partial" aria-pressed="false">
+<span class="mark partial">
+</span>Partial</button>
+</div>
+<button type="button" class="tog" id="more" aria-expanded="false" aria-controls="drops">
+<span>Filters</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+<div id="drops">
+<button type="button" class="tog" id="play" aria-pressed="false">With an experience</button>
+<div class="drop field">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Field</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+<div class="drop decade">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Period</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+<div class="drop who">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Posed by</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+<div class="drop level">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Proof</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+<div class="drop author">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Result by</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+</div>
+<div class="drop right">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Oldest first</span>
+<span class="n" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
+</div>
+<div class="state">
+<span id="count" role="status">9 problems</span>
+<button type="button" id="reset" hidden>Clear all</button>
+</div>
+</div>
+<div class="results wrap" id="results">
+<div class="cards" id="cards">
+<a class="card" href="p/delta.html" style="--t:var(--number)" data-s="delta" data-outcome="Partial" data-field="Number theory" data-year="1900" data-level="Fully in Lean" data-author="A. Person" data-who="Erdős" data-words="is delta true? delta erdős number theory only  ">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Fully in Lean" data-author="AI-generated" data-who="Moser, Moser" data-words="is iota true? iota moser, moser geometry false" data-play>
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is iota true?</span>
+<span class="by">1948, Moser, Moser</span>
+</span>
+</a>
+<a class="card" href="p/alpha.html" style="--t:var(--number)" data-s="alpha" data-outcome="Proved" data-field="Number theory" data-year="1950" data-level="Fully in Lean" data-author="Zoë O’Neill" data-who="Erdős, Turán; after Gauss" data-words="is the sum of a-b &amp; c &lt; d always small? sums $a_n^2$ of a_b &amp; more erdős, turán; after gauss number theory the sum   is at most  .">
+<span class="pic">
+<img class="light" src="assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="p/beta.html" style="--t:var(--number)" data-s="beta" data-outcome="Refuted" data-field="Number theory" data-year="1952" data-level="Paper and checks" data-author="AI-generated" data-who="Turán" data-words="is beta true? beta of $\binom{n}{2}$ turán number theory false at  " data-play>
+<span class="pic">
+<img class="light" src="assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="p/zeta.html" style="--t:var(--number)" data-s="zeta" data-outcome="Proved" data-field="Number theory" data-year="1961" data-level="Fully in Lean" data-author="AI-generated" data-who="Erdős, Turán; after Gauss" data-words="is zeta true? zeta erdős, turán; after gauss number theory yes.">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Partly in Lean" data-author="AI-generated" data-who="Zelinsky, Kim, Sós; after Ito" data-words="is theta true? theta zelinsky, kim, sós; after ito analysis always" data-play>
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is theta true?</span>
+<span class="by">1976, Zelinsky, Kim, Sós</span>
+</span>
+</a>
+<a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-author="AI-generated" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by">2020, A, B, C</span>
+</span>
+</a>
+<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is eta true?</span>
+<span class="by">Kolmogorov</span>
+</span>
+</a>
+<a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-author="AI-generated" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
+<span class="pic">
+<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Gamma, an earlier step</span>
+<span class="by">
+</span>
+</span>
+</a>
+</div>
+<div id="none" hidden>
+<p>No problem matches all of this.</p>
+<button class="btn line" type="button" id="reset2">Clear all</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/find.js?v=ee22d3">
+</script>
+<script src="assets/catalogue.js?v=e5edbd">
+</script>
+</body>
+</html>
+
+=== third.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beta</title>
+<meta name="description" content="A fall.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/seeds.js?v=4d1adc" as="script">
+<link rel="preload" href="assets/third.js?v=217588" as="script">
+<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/third.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beta">
+<meta property="og:description" content="A fall.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/third.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/third.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav over">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html" aria-current="page">Experiences</a>
+<a href="problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<h1>Beta</h1>
+<a class="room link" href="play.html" style="--t:var(--analysis)">
+<canvas class="paper disc" data-room="one" aria-hidden="true">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag proved">A race from 1976. Proved</p>
+<h2>Gold &amp; blue</h2>
+<p>Press a number.</p>
+</div>
+<span class="btn">Start</span>
+</div>
+</a>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/seeds.js?v=4d1adc">
+</script>
+<script src="assets/third.js?v=217588">
+</script>
+<script src="assets/rooms.js?v=a58db6">
+</script>
+</body>
+</html>
+
+=== tour.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iota</title>
+<meta name="description" content="A tour.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
+<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
+<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
+<link rel="preload" href="assets/tour.js?v=0b5115" as="script">
+<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/tour.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iota">
+<meta property="og:description" content="A tour.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/tour.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/tour.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav over">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html" aria-current="page">Experiences</a>
+<a href="problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<h1>Iota</h1>
+<p class="tag refuted">
+<a href="p/iota.html">A question by Moser and Moser, 1948. Refuted</a>
+</p>
+<a class="room link" href="third.html" style="--t:var(--number)">
+<canvas class="paper disc" data-room="one" aria-hidden="true">
+</canvas>
+<div class="wrap txt">
+<div>
+<p class="tag refuted">A fall from 1952. Refuted</p>
+<h2>Down</h2>
+<p>Drop it.</p>
+</div>
+<span class="btn">Start</span>
+</div>
+</a>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/race-core.js?v=8b8779">
+</script>
+<script src="assets/stage.js?v=65d26c">
+</script>
+<script src="assets/tour.js?v=0b5115">
+</script>
+<script src="assets/rooms.js?v=a58db6">
+</script>
+</body>
+</html>
+
+=== p/alpha.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sums an^2 of ab &amp; more · Loose Ends</title>
+<meta name="description" content="Is the sum of a-b &amp; c &lt; d always small? Yes.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/alpha.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is the sum of a‑b &amp; c &lt; d always small?">
+<meta property="og:description" content="Is the sum of a-b &amp; c &lt; d always small? Yes.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/alpha.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/alpha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Is the sum of a‑b &amp; c &lt; d always small?</h1>
+<p class="formal">Sums <math>
+<mrow>
+<msubsup>
+<mi>a</mi>
+<mi>n</mi>
+<mn>2</mn>
+</msubsup>
+</mrow>
+</math> of a_b &amp; more</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">Read the paper</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha/lean">Lean proof</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="alpha" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="It&#x27;s 1 : 2 : 4." style="--x:1">
+<img class="light" src="../assets/o/alpha-light-big.avif?v=ac1c10" width="91" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/alpha-dark-big.avif?v=c99d67" width="91" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>It&#x27;s 1 : 2 : 4.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes. The sum is at most <span class="nb">
+<math>
+<mrow>
+<msup>
+<mi>n</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</math>,</span> <em>always</em>.</p>
+<p class="exact">The sum <math>
+<mrow>
+<mi>a</mi>
+<mo stretchy="false" lspace="0" rspace="0">|</mo>
+<mi>b</mi>
+</mrow>
+</math> is at most <span class="nb">
+<math>
+<mrow>
+<msup>
+<mi>n</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</math>.</span>
+</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>Let <span class="nb">
+<math>
+<mrow>
+<mi>n</mi>
+<mo>≥</mo>
+<mn>1</mn>
+</mrow>
+</math>.</span> Then <span class="nb">
+<math>
+<mrow>
+<mi>a</mi>
+<mo stretchy="false" lspace="0" rspace="0">|</mo>
+<mi>b</mi>
+</mrow>
+</math>,</span> and (<span class="nb">
+<math>
+<mrow>
+<mi>x</mi>
+</mrow>
+</math>)</span> or <span class="nb">
+<math>
+<mrow>
+<mi>y</mi>
+</mrow>
+</math>;</span> the bound <span class="wide-m">
+<math>
+<mrow>
+<munderover>
+<mo>∑</mo>
+<mrow>
+<mi>k</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mrow>
+<mrow>
+<mi>n</mi>
+</mrow>
+</mrow>
+</munderover>
+<msub>
+<mi>a</mi>
+<mi>k</mi>
+</msub>
+<mo>≤</mo>
+<msubsup>
+<mo>∫</mo>
+<mn>0</mn>
+<mn>1</mn>
+</msubsup>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>1234567</mn>
+</mrow>
+</math>
+</span> holds, and also <span class="wide-m">
+<math>
+<mrow>
+<munderover>
+<mo>∑</mo>
+<mrow>
+<mi>k</mi>
+<mo>=</mo>
+<mn>1</mn>
+</mrow>
+<mrow>
+<mrow>
+<mi>n</mi>
+</mrow>
+</mrow>
+</munderover>
+<msub>
+<mi>a</mi>
+<mi>k</mi>
+</msub>
+<mo>≤</mo>
+<msubsup>
+<mo>∫</mo>
+<mn>0</mn>
+<mn>1</mn>
+</msubsup>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>12345678</mn>
+</mrow>
+</math>
+</span>, at once. The last that stays in its line and the first that scrolls: <span class="nb">
+<math>
+<mrow>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>123456789012345</mn>
+</mrow>
+</math>,</span> <span class="wide-m">
+<math>
+<mrow>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<mn>1234567890123456</mn>
+</mrow>
+</math>
+</span>.
+A "second" line, it's with <code>code &lt; $5</code> and a * star,<br>broken here,<br>and there.</p>
+<math display="block">
+<mrow>
+<mfrac>
+<mrow>
+<mi>a</mi>
+</mrow>
+<mrow>
+<mi>b</mi>
+</mrow>
+</mfrac>
+<mo>=</mo>
+<mi>c</mi>
+</mrow>
+</math>
+<h3>A <em>small</em> heading</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Left <math>
+<mrow>
+<mi>a</mi>
+<mo stretchy="false" lspace="0" rspace="0">|</mo>
+<mi>b</mi>
+</mrow>
+</math>
+</th>
+<th>Right | side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>
+<strong>two</strong>
+</td>
+</tr>
+<tr>
+<td>3</td>
+<td>
+<a href="beta.html">four</a>
+</td>
+</tr>
+<tr>
+<td>5</td>
+<td>six</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>one, <em>slanted</em>, a_b_c, _x_y, __x and _so_
+goes on</li>
+<li>two</li>
+<li>three</li>
+</ul>
+<ol>
+<li>first</li>
+<li>second</li>
+<li>third</li>
+</ol>
+<ul>
+<li>another</li>
+<li>inside</li>
+</ul>
+<p>After the list, see <a href="https://example.org/a?b=1&amp;c=(2)">https://example.org/a?b=1&amp;c=(2)</a>, or (<a href="http://example.org/x_y_">http://example.org/x_y_</a>).</p>
+<pre>
+<code>## not a section
+theorem x : 1 &lt; 2</code>
+</pre>
+<p>Straight after the code.</p>
+<pre>
+<code>one</code>
+</pre>
+<pre>
+<code>
+</code>
+</pre>
+<h3>Deep</h3>
+<p>End, with 2*3*4 and <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/lean/main.lean#L3">a [nested] name</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">the paper</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/README.md#statement">itself</a>, <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha/lean">the folder</a>, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">all</a>.</p>
+</section>
+<section>
+<h2>What was known before</h2>
+<p>Known to <a href="http://example.org/?a=1&amp;b=2">Gauss</a>, see arXiv <a href="https://arxiv.org/pdf/math/0123456">https://arxiv.org/pdf/math/0123456</a> and <a href="https://arxiv.org/abs/1234.56789">https://arxiv.org/abs/1234.56789</a>.</p>
+</section>
+<section>
+<h2>What has been checked</h2>
+<p class="how">The result is checked in full by Lean.</p>
+<ul>
+<li>
+<strong>Lean</strong> checks it.</li>
+</ul>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">a picture</a>
+</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Erdős, Turán; after Gauss</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1950</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved, <em>fully</em>
+</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>Zoë O’Neill (AI-assisted)</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Erdős, <a href="https://example.org/a_(b)">Problem 1</a>, <a href="https://arxiv.org/abs/1234.56789">https://arxiv.org/abs/1234.56789</a> and <a href="https://doi.org/10.1000/xyz_1">https://doi.org/10.1000/xyz_1</a>.</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by">2020, A, B, C</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/beta.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beta of \binom{n}{2} · Loose Ends</title>
+<meta name="description" content="Is beta true? No: it fails at 5.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/beta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is beta true?">
+<meta property="og:description" content="No: it fails at 5.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/beta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/beta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag refuted">Refuted</p>
+<h1>Is beta true?</h1>
+<p class="formal">Beta of <math>
+<mrow>
+<mrow>
+<mo>(</mo>
+<mfrac linethickness="0">
+<mrow>
+<mi>n</mi>
+</mrow>
+<mrow>
+<mn>2</mn>
+</mrow>
+</mfrac>
+<mo>)</mo>
+</mrow>
+</mrow>
+</math>
+</p>
+<div class="row">
+<a class="btn" href="../third.html">Play with it</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/beta/a_paper_2.pdf">Read the paper</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/beta">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="beta" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="Two &quot;boxes&quot; &amp; more" style="--x:2">
+<img class="light" src="../assets/o/beta-light-big.avif?v=1f4d30" width="92" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/beta-dark-big.avif?v=d30fdc" width="92" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>Two &quot;boxes&quot; &amp; more</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>No: it fails at 5.</p>
+<p class="exact">False at <span class="nb">
+<math>
+<mrow>
+<mi>n</mi>
+<mo>=</mo>
+<mn>5</mn>
+</mrow>
+</math>.</span>
+</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>No.</p>
+<ul>
+<li>one</li>
+<li>two</li>
+</ul>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">Written proof, with computer checks.</p>
+<p>A program.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Turán</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1952</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Refuted</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Turán, 1952</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by">2020, A, B, C</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/delta.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delta · Loose Ends</title>
+<meta name="description" content="Is delta true? Partial. A question by Erdős, 1900.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/delta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is delta true?">
+<meta property="og:description" content="Partial. A question by Erdős, 1900.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/delta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/delta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag partial">Partial</p>
+<h1>Is delta true?</h1>
+<p class="formal">Delta</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/delta">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>What is known here</h2>
+<p>Only for <span class="nb">
+<math>
+<mrow>
+<mi>n</mi>
+<mo>=</mo>
+<mn>2</mn>
+</mrow>
+</math>.</span>
+</p>
+<p class="exact">Only <span class="nb">
+<math>
+<mrow>
+<mi>n</mi>
+<mo>=</mo>
+<mn>2</mn>
+</mrow>
+</math>.</span>
+</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>For <math>
+<mrow>
+<mi>n</mi>
+<mo>=</mo>
+<mn>2</mn>
+</mrow>
+</math> only.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">The result is checked in full by Lean.</p>
+<p>Mixed.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Erdős</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1900</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Partial</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>A. Person (draft under author review)</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Erdős 1900</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by">2020, A, B, C</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/epsilon.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epsilon · Loose Ends</title>
+<meta name="description" content="Is epsilon true? Yes!">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/epsilon.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is epsilon true?">
+<meta property="og:description" content="Yes!">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/epsilon.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/epsilon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Is epsilon true?</h1>
+<p class="formal">Epsilon</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/epsilon">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes!</p>
+<p class="exact">
+<math>
+<mrow>
+<mi>x</mi>
+</mrow>
+</math> is small.</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>Yes.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">Written proof, with computer checks.</p>
+<p>Paper.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>A, B, C</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>2020</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>a talk, 2020</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/eta_0007.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eta of k-term sums a-b · Loose Ends</title>
+<meta name="description" content="Is eta true? Proved. A question by Kolmogorov.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is eta true?">
+<meta property="og:description" content="Proved. A question by Kolmogorov.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/eta_0007.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--probability)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Is eta true?</h1>
+<p class="formal">Eta of k‑term sums <math>
+<mrow>
+<mi>a</mi>
+<mo>−</mo>
+<mi>b</mi>
+</mrow>
+</math>
+</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/eta_0007">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes, <span class="nb">
+<math>
+<mrow>
+<mi>x</mi>
+</mrow>
+</math>.</span>
+</p>
+<p class="exact">With | a bar.</p>
+</section>
+<section>
+<h2>In full</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">Paper; Lean checks one step</p>
+<p>Paper.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Kolmogorov</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Probability</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>a book, 2001</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More problems</h2>
+<div class="cards">
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="iota.html" style="--t:var(--geometry)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is iota true?</span>
+<span class="by">1948, Moser, Moser</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/gamma.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamma, an earlier step · Loose Ends</title>
+<meta name="description" content="Gamma, an earlier step Proved. See what is known.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/gamma.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gamma, an earlier step">
+<meta property="og:description" content="Proved. See what is known.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/gamma.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/gamma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Gamma, an earlier step</h1>
+<p class="formal">Gamma, an earlier step</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/gamma">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>This is an earlier step of <math>
+<mrow>
+<mi>m</mi>
+</mrow>
+</math>
+</p>
+</section>
+<p class="note">This is an earlier step. It is extended by <a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
+</p>
+<section>
+<h2>In full</h2>
+<p>Half of it.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p>By hand.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Partial</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>nobody knows</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/iota.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iota · Loose Ends</title>
+<meta name="description" content="Is iota true? Is it not?">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/iota.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is iota true?">
+<meta property="og:description" content="Is it not?">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/iota.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/iota.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--geometry)">
+<div class="txt">
+<p class="tag refuted">Refuted</p>
+<h1>Is iota true?</h1>
+<p class="formal">Iota</p>
+<div class="row">
+<a class="btn" href="../tour.html">Play with it</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Is it not?</p>
+<p class="exact">False.</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>No triangles.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">The result is checked in full by Lean.</p>
+<p>Lean.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Moser, Moser</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1948</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Geometry</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Refuted</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Moser, 1948</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in geometry</h2>
+<div class="cards">
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by">1961, Erdős, Turán</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/mine.html
+written by hand
+
+=== p/theta.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theta · Loose Ends</title>
+<meta name="description" content="Is theta true? Yes, for every number.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/theta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is theta true?">
+<meta property="og:description" content="Yes, for every number.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/theta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/theta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--analysis)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Is theta true?</h1>
+<p class="formal">Theta</p>
+<div class="row">
+<a class="btn" href="../play.html">Play with it</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean">Lean proof</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes, for every number.</p>
+<p class="exact">Always.</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>Yes.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">Lean for the main part, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">a file</a> for the rest</p>
+<p>Lean.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Zelinsky, Kim, Sós; after Ito</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1976</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Analysis</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Zelinsky, 1976</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in analysis</h2>
+<div class="cards">
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+<a class="card" href="iota.html" style="--t:var(--geometry)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is iota true?</span>
+<span class="by">1948, Moser, Moser</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== p/zeta.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeta · Loose Ends</title>
+<meta name="description" content="Is zeta true? Yes.">
+<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
+<link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=16e4ba">
+<link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
+<link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/zeta.html">
+<meta property="og:site_name" content="Loose Ends">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is zeta true?">
+<meta property="og:description" content="Yes.">
+<meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/zeta.html">
+<meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/zeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="site/build.py">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
+</div>
+<nav class="tray" aria-label="Main">
+<a href="../experiences.html">Experiences</a>
+<a href="../problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="top wrap" style="--t:var(--number)">
+<div class="txt">
+<p class="tag proved">Proved</p>
+<h1>Is zeta true?</h1>
+<p class="formal">Zeta</p>
+<div class="row">
+<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/zeta">All files</a>
+</div>
+</div>
+<figure>
+<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/objects.js?v=a6b79b" role="img" aria-label="A knot." style="--x:0">
+<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+</div>
+<figcaption>A knot.</figcaption>
+</figure>
+</div>
+<div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes.</p>
+<p class="exact">Yes.</p>
+</section>
+<section>
+<h2>In full</h2>
+<p>Yes, triangles.</p>
+</section>
+
+<section>
+<h2>What has been checked</h2>
+<p class="how">The result is checked in full by Lean.</p>
+<p>Lean.</p>
+</section>
+</div>
+<aside>
+<dl>
+<div>
+<dt>Posed by</dt>
+<dd>Erdős, Turán; after Gauss</dd>
+</div>
+<div>
+<dt>Year of the source</dt>
+<dd>1961</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Author of the result</dt>
+<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Erdős and Turán, 1961</dd>
+</div>
+</dl>
+</aside>
+</div>
+<div class="wrap more">
+<h2>More in number theory</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by">1950, Erdős, Turán</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by">1952, Turán</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by">2020, A, B, C</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by">1900, Erdős</span>
+</span>
+</a>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="../assets/shell.js?v=89edc2">
+</script>
+</body>
+</html>
+
+=== texts.json
+{
+ "delta": {
+  "q": "Is delta true?",
+  "title": "Delta",
+  "who": "Erdős",
+  "author": "A. Person",
+  "field": "Number theory",
+  "year": "1900, 1900s",
+  "id": "delta",
+  "outcome": "Partial, partly settled, open",
+  "answer": "Only for n=2.",
+  "result": "Only n=2",
+  "source": "Erdős 1900 Partial",
+  "level": "Fully in Lean",
+  "st": "For n=2 only.",
+  "ver": "Mixed."
+ },
+ "iota": {
+  "q": "Is iota true?",
+  "title": "Iota",
+  "who": "Moser, Moser",
+  "author": "AI-generated",
+  "field": "Geometry",
+  "year": "1948, 1940s",
+  "id": "iota",
+  "outcome": "Refuted, disproved, false, counterexample, experience, interactive, play",
+  "answer": "Is it not?",
+  "result": "False",
+  "source": "Moser, 1948 refuted",
+  "level": "Fully in Lean",
+  "st": "No triangles.",
+  "ver": "Lean."
+ },
+ "alpha": {
+  "q": "Is the sum of a-b & c < d always small?",
+  "title": "Sums … of a_b & more",
+  "who": "Erdős, Turán; after Gauss",
+  "author": "Zoë O’Neill",
+  "field": "Number theory",
+  "year": "1950, 1950s",
+  "ref": "1234.56789, math/0123456, 10.1000/xyz_1",
+  "id": "alpha",
+  "outcome": "Proved, solved, true",
+  "answer": "Yes. The sum is at most …, always.",
+  "result": "The sum a|b is at most ….",
+  "source": "Erdős, Problem 1, https://arxiv.org/abs/1234.56789 and https://doi.org/10.1000/xyz_1. proved, fully",
+  "level": "Fully in Lean",
+  "st": "Let n≥1. Then a|b, and (x) or y; the bound … holds, and also …, at once. The last that stays in its line and the first that scrolls: f(x)+123456789012345, f(x)+1234567890123456. A \"second\" line, it's with code < $5 and a * star, broken here, and there. … A small heading Left a|b Right | side 1 two 3 four 5 six one, slanted, a_b_c, _x_y, __x and _so_ goes on two three first second third another inside After the list, see https://example.org/a?b=1&c=(2), or (http://example.org/x_y_). ## not a section theorem x : 1 < 2 Straight after the code. one Deep End, with 2*3*4 and a [nested] name, the paper, itself, the folder, all.",
+  "prior": "Known to Gauss, see arXiv https://arxiv.org/pdf/math/0123456 and https://arxiv.org/abs/1234.56789.",
+  "ver": "Lean checks it."
+ },
+ "beta": {
+  "q": "Is beta true?",
+  "title": "Beta of …",
+  "who": "Turán",
+  "author": "AI-generated",
+  "field": "Number theory",
+  "year": "1952, 1950s",
+  "id": "beta",
+  "outcome": "Refuted, disproved, false, counterexample, experience, interactive, play",
+  "answer": "No: it fails at 5.",
+  "result": "False at n=5",
+  "source": "Turán, 1952 refuted",
+  "level": "Paper and checks",
+  "st": "No. one two",
+  "ver": "A program."
+ },
+ "zeta": {
+  "q": "Is zeta true?",
+  "title": "Zeta",
+  "who": "Erdős, Turán; after Gauss",
+  "author": "AI-generated",
+  "field": "Number theory",
+  "year": "1961, 1960s",
+  "id": "zeta",
+  "outcome": "Proved, solved, true",
+  "answer": "Yes.",
+  "result": "Yes.",
+  "source": "Erdős and Turán, 1961 proved",
+  "level": "Fully in Lean",
+  "st": "Yes, triangles.",
+  "ver": "Lean."
+ },
+ "theta": {
+  "q": "Is theta true?",
+  "title": "Theta",
+  "who": "Zelinsky, Kim, Sós; after Ito",
+  "author": "AI-generated",
+  "field": "Analysis",
+  "year": "1976, 1970s",
+  "id": "theta",
+  "outcome": "Proved, solved, true, experience, interactive, play",
+  "answer": "Yes, for every number.",
+  "result": "Always",
+  "source": "Zelinsky, 1976 proved",
+  "level": "Partly in Lean",
+  "st": "Yes.",
+  "ver": "Lean."
+ },
+ "epsilon": {
+  "q": "Is epsilon true?",
+  "title": "Epsilon",
+  "who": "A, B, C",
+  "author": "AI-generated",
+  "field": "Number theory",
+  "year": "2020, 2020s",
+  "id": "epsilon",
+  "outcome": "Proved, solved, true",
+  "answer": "Yes!",
+  "result": "x is small",
+  "source": "a talk, 2020 proved",
+  "level": "Paper and checks",
+  "st": "Yes.",
+  "ver": "Paper."
+ },
+ "eta_0007": {
+  "q": "Is eta true?",
+  "title": "Eta of k-term sums a−b",
+  "who": "Kolmogorov",
+  "author": "AI-generated",
+  "field": "Probability",
+  "id": "eta 7",
+  "outcome": "Proved, solved, true",
+  "answer": "Yes, x.",
+  "result": "With | a bar",
+  "source": "a book, 2001 proved",
+  "level": "Paper and checks",
+  "st": "a b c d",
+  "ver": "Paper."
+ },
+ "gamma": {
+  "q": "Gamma, an earlier step",
+  "title": "Gamma, an earlier step",
+  "author": "AI-generated",
+  "field": "Number theory",
+  "id": "gamma",
+  "outcome": "Proved, solved, true",
+  "answer": "This is an earlier step of m",
+  "source": "nobody knows partial",
+  "level": "Fully in Lean",
+  "st": "Half of it.",
+  "ver": "By hand."
+ }
+}
+
+=== add.py says
+(3) then the tests: quick
+new: beta_two
+new: kappa
+new: lambda
+
+=== what add.py writes
+--- 
++++ 
+@@ -3,2 +3,4 @@
+ beta | Number theory | 1952 | Turán | Is beta true?
++# draft, to be written in plain words:
++beta_two | Geometry | 1920 | - | Many words any words any words any words any words any words any words any words any words any words sixteen…
+ # draft, to be written in plain words:
+@@ -8,2 +10,6 @@
+ epsilon | Number theory | 2020 | A, B, C | Is epsilon true?
++# draft, to be written in plain words:
++kappa | Analysis | 2019 | - | Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…
++# draft, to be written in plain words:
++lambda | Probability | - | - | Lambda
+ zeta | Number theory | 1961 | Erdős, Turán; after Gauss | Is zeta true?
+--- 
++++ 
+@@ -2,2 +2,4 @@
+ beta | No: it fails at 5.
++# draft, to be written in plain words:
++beta_two | So
+ # draft, to be written in plain words:
+@@ -6,2 +8,6 @@
+ epsilon | Yes!
++# draft, to be written in plain words:
++kappa | It is $a \mid b$ and [this](problems/lambda)
++# draft, to be written in plain words:
++lambda | This is an earlier step of Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd length, once more.
+ zeta | Yes.
+
+=== build.py after add.py
+(0) gone: p/gone.html
+12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 8, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 21
+
+=== add.py again
+(3) then the tests: quick
+
+=== add.py draws what is new, old or lost
+(3) it draws alpha beta delta true
+then the tests: quick
+drawing 3 objects
+
+=== add.py draws nothing
+(3) then the tests: quick
+
+=== add.py stops when the drawing fails
+(1) it draws beta zeta true
+drawing 2 objects
+subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta']' returned non-zero exit status 1.
+
+=== a new problem waits
+(0) gone: p/gone.html
+1 not in the site yet: kappa (python3 site/add.py brings them in)
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">Kappa</a>
+This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
+in the list: False, a page: False
+
+=== every problem has its object
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+<h1>9 loose ends</h1><p>Questions that mathematicians left open, and what became of them: 6 proved, 2 refuted, 1 settled in part. Each one has its own object, built from its mathematics.</p>
+
+=== add.py with mistakes
+(1) problems.txt or answers.txt: there is no problems/beta. If the folder has a new name, change it there; if it is gone, delete its lines
+RESULTS.md: no line for kappa
+2 mistakes: nothing was written
+
+=== wrong: one that waits, without a line
+(1) RESULTS.md: no line for kappa
+1 mistake: nothing was written
+
+=== wrong: one that waits, without an author
+(1) problems/kappa/README.md: no Author line before the first section
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken link
+(1) problems/kappa/README.md: broken link x.py
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken formula
+(1) problems/kappa: ValueError: unknown TeX command \foo in '\\foo'
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken line
+(1) RESULTS.md or answers.txt: broken link gone.md
+1 mistake: nothing was written
+
+=== wrong: a problem that loses its lines
+(1) assets/objects.js: beta has an object, and no line in problems.txt or answers.txt. Run: python3 site/add.py
+experiences.json: third: no problem beta
+2 mistakes: nothing was written
+
+=== wrong: a folder with a new name
+(1) problems.txt: there is no problems/beta. If the folder has a new name, change it here too
+answers.txt: there is no problems/beta. If the folder has a new name, change it here too
+RESULTS.md: there is no problems/beta
+assets/objects.js: the object beta has no problem
+experiences.json: third: no problem beta
+5 mistakes: nothing was written
+
+=== wrong: four parts
+(1) problems.txt:3: 4 parts between ' | ', and there must be 5
+problems.txt: no line for beta
+experiences.json: third: no problem beta
+3 mistakes: nothing was written
+
+=== wrong: a strange name
+(1) problems.txt:3: 'Beta-1' is not the name of a folder
+problems.txt: no line for beta
+experiences.json: third: no problem beta
+3 mistakes: nothing was written
+
+=== wrong: a line twice
+(1) problems.txt:3: alpha is there twice
+problems.txt: no line for beta
+experiences.json: third: no problem beta
+3 mistakes: nothing was written
+
+=== wrong: an empty part
+(1) problems.txt:3: an empty part
+problems.txt: no line for beta
+experiences.json: third: no problem beta
+3 mistakes: nothing was written
+
+=== wrong: no answer
+(1) answers.txt: no line for beta
+experiences.json: third: no problem beta
+2 mistakes: nothing was written
+
+=== wrong: no question
+(1) problems.txt: no line for beta
+experiences.json: third: no problem beta
+2 mistakes: nothing was written
+
+=== wrong: a field
+(1) problems.txt: eta_0007: the field 'Chance' has no colour; the fields are Number theory, Combinatorics, Graph theory, Analysis, Algebra, Geometry, Probability
+1 mistake: nothing was written
+
+=== wrong: a year
+(1) problems.txt: beta: the year is '1499'
+1 mistake: nothing was written
+
+=== wrong: a year to come
+(1) problems.txt: beta: the year is '2100'
+1 mistake: nothing was written
+
+=== wrong: no question mark
+(1) problems.txt: beta: the question does not end with a question mark
+1 mistake: nothing was written
+
+=== wrong: no full stop
+(1) answers.txt: beta: the answer does not end with a full stop
+1 mistake: nothing was written
+
+=== wrong: a long question
+(1) problems.txt: beta: the question has 111 characters, and there is room for 110
+1 mistake: nothing was written
+
+=== wrong: a question that just fits
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+
+=== wrong: a long answer
+(1) answers.txt: beta: the answer has 301 characters, and there is room for 300
+1 mistake: nothing was written
+
+=== wrong: an answer that just fits
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+
+=== wrong: a long draft
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 18
+
+=== wrong: a long draft of a question
+(1) problems.txt: gamma: the question has 124 characters, and there is room for 110
+1 mistake: nothing was written
+
+=== wrong: a formula in a question
+(1) problems.txt: beta: plain words only, without TeX or Markdown: 'Is $b$ true?'
+1 mistake: nothing was written
+
+=== wrong: a name in bold
+(1) problems.txt: beta: plain words only, without TeX or Markdown: '**Turán**'
+1 mistake: nothing was written
+
+=== wrong: nobody posed it
+(1) problems.txt: beta: who posed it?
+experiences.json: third: its problem needs a year and names in problems.txt
+2 mistakes: nothing was written
+
+=== wrong: a heading
+(1) RESULTS.md:13: the site does not know the heading 'Disproofs'; it knows Proofs, Refutations, Partial results and specific cases
+RESULTS.md: no line for beta
+RESULTS.md: no line for iota
+3 mistakes: nothing was written
+
+=== wrong: no link in a line
+(1) RESULTS.md:17: the line does not start with a link to problems/<folder>
+RESULTS.md: no line for beta
+2 mistakes: nothing was written
+
+=== wrong: five columns
+(1) RESULTS.md:24: 5 columns, and there must be 4
+RESULTS.md: no line for delta
+2 mistakes: nothing was written
+
+=== wrong: two lines
+(1) RESULTS.md:18: beta already has a line
+RESULTS.md: no line for iota
+2 mistakes: nothing was written
+
+=== wrong: a line of nothing
+(1) RESULTS.md: there is no problems/gone
+RESULTS.md: no line for gamma
+2 mistakes: nothing was written
+
+=== wrong: no title
+(1) problems/beta/README.md: the first line is not a title
+1 mistake: nothing was written
+
+=== wrong: no source
+(1) problems/beta/README.md: no Source line before the first section
+1 mistake: nothing was written
+
+=== wrong: a section
+(1) problems/beta/README.md: the section 'Checks' would not be on the site; the sections are Statement and result, Prior work, Verification
+problems/beta/README.md: no section Verification and files
+2 mistakes: nothing was written
+
+=== wrong: two sections
+(1) problems/beta/README.md: two sections Statement and result
+1 mistake: nothing was written
+
+=== wrong: open code
+(1) problems/beta/README.md: a ``` that is never closed
+1 mistake: nothing was written
+
+=== wrong: an author
+(1) problems/beta/README.md: the Author line is not one of the three cases of AGENTS.md: 'Somebody'
+1 mistake: nothing was written
+
+=== wrong: an author like none
+(1) problems/beta/README.md: the Author line is not one of the three cases of AGENTS.md: '(AI)'
+1 mistake: nothing was written
+
+=== wrong: two objects
+(1) assets/objects.js: two objects alpha
+heroes.txt: beta has no object
+2 mistakes: nothing was written
+
+=== wrong: an object of nothing
+(1) assets/objects.js: the object nothing has no problem
+heroes.txt: beta has no object
+2 mistakes: nothing was written
+
+=== wrong: no common object
+(1) heroes.txt: loose_end has no object
+assets/objects.js: loose_end is missing
+2 mistakes: nothing was written
+
+=== wrong: an old picture
+(1) heroes.txt: the pictures of beta are older than its code. Run: python3 site/add.py
+1 mistake: nothing was written
+
+=== wrong: every picture is old
+(1) heroes.txt: the pictures of loose_end are older than its code. Run: python3 site/add.py
+heroes.txt: the pictures of alpha are older than its code. Run: python3 site/add.py
+heroes.txt: the pictures of beta are older than its code. Run: python3 site/add.py
+3 mistakes: nothing was written
+
+=== wrong: a lost picture
+(1) assets/o: beta has no picture dark, light-big. Run: python3 site/add.py
+1 mistake: nothing was written
+
+=== wrong: no picture
+(1) heroes.txt: no picture of beta. Run: python3 site/add.py
+heroes.txt: zeta has no object
+2 mistakes: nothing was written
+
+=== wrong: an experience without a name
+(1) experiences.json: tour: lacks name
+1 mistake: nothing was written
+
+=== wrong: of nothing
+(1) experiences.json: tour: no problem nothing
+1 mistake: nothing was written
+
+=== wrong: of a problem without a year
+(1) experiences.json: tour: its problem needs a year and names in problems.txt
+1 mistake: nothing was written
+
+=== wrong: two of one problem
+(1) experiences.json: two experiences of one problem
+1 mistake: nothing was written
+
+=== wrong: a taken name
+(1) experiences.json: play: the name of the page is taken
+1 mistake: nothing was written
+
+=== wrong: the name of the list
+(1) experiences.json: problems: the name of the page is taken
+experiences.json: problems: no file src/problems.html
+2 mistakes: nothing was written
+
+=== wrong: a colour
+(1) experiences.json: tour: no colour green
+1 mistake: nothing was written
+
+=== wrong: a drawing
+(1) experiences.json: tour: assets/rooms.js does not draw three
+1 mistake: nothing was written
+
+=== wrong: a script
+(1) experiences.json: tour: needs a script that is not in LIBS of data.py
+experiences.json: tour: no file assets/stages.js
+2 mistakes: nothing was written
+
+=== wrong: a script of the next
+(1) experiences.json: play: needs a script that is not in LIBS of data.py
+1 mistake: nothing was written
+
+=== wrong: no script
+(1) experiences.json: tour: no file assets/tour.js
+1 mistake: nothing was written
+
+=== wrong: no page
+(1) experiences.json: tour: no file src/tour.html
+1 mistake: nothing was written
+
+=== wrong: two are enough
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 17
+
+=== wrong: a single one
+(1) experiences.json: the front door needs two experiences or more
+1 mistake: nothing was written
+
+=== wrong: two mistakes
+(1) problems.txt: beta: the year is '52'
+answers.txt: beta: the answer does not end with a full stop
+2 mistakes: nothing was written
+
+=== wrong: a broken link
+(1) problems/beta/README.md: broken link x.py
+problems/beta/README.md: broken link ../../../out.txt
+2 mistakes: nothing was written
+
+=== wrong: a formula
+(1) problems/beta: ValueError: unknown TeX command \foo in '\\foo'
+1 mistake: nothing was written
+
+=== wrong: a theorem that is not there
+(1) src/play.html: problems/theta/lean/main.lean states other 0 times
+1 mistake: nothing was written
+
+=== wrong: a file that is not there
+(1) src/play.html: problems/theta/lean/other.lean states main_result 0 times
+1 mistake: nothing was written
+
+=== wrong: a sign that is not understood
+(1) src/play.html: {{pair 0 one 3 2 4 7}} is not understood
+src/play.html: {{thing}} is not understood
+src/play.html: {{divs gold}} is not understood
+3 mistakes: nothing was written
+

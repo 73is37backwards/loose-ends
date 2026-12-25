@@ -1,0 +1,13 @@
+/* node site/share.mjs folder [part of a name] : the picture that goes with a link when somebody shares it, 1200 by 630, one for each page.
+   It is the first screen of the page itself, without what can only be pressed. publish.py calls it: the pictures are not kept in git. */
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { ROOMS, SITE, done, sleep, tab } from './tests/chrome.mjs';
+const [to, only = ''] = process.argv.slice(2); mkdirSync(join(to, 'p'), { recursive: true });
+const LOOK = `.nav .tray,.nav .dice,.nav .beta,.row,.btn,.top figcaption,.skip,.say,.upto,.bar{display:none!important}*{scrollbar-width:none!important;caret-color:transparent!important}
+.nav{position:absolute!important;inset:0 0 auto;z-index:9}.intro{padding-top:104px!important}.room{min-height:630px!important;height:630px;margin-top:0!important}.room .disc{top:335px!important}.room~.room{display:none!important}.brand{font-size:1.7rem!important}
+.top{min-height:630px!important;height:630px;margin-top:0!important;padding-top:0!important}.top .txt{padding-block:92px 40px!important}.top h1{font-size:3.5rem!important}.top .formal{font-size:1.35rem!important}.top .tag{font-size:1.25rem!important}.obj{inset:40px 0 40px!important}`;
+const L = [...['experiences', 'problems', ...ROOMS.map(e => e.page)].map(x => x + '.html'), ...readdirSync(join(SITE, 'p')).filter(f => f.endsWith('.html')).map(f => 'p/' + f)].filter(x => x.includes(only)); let bad = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { const t = await tab({ w: 1200, h: 630, scale: 1, calm: true }); await t.S('Emulation.setScrollbarsHidden', { hidden: true });
+  while (L.length) { const p = L.shift(); await t.go(p, 60); await t.js(`(async()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(LOOK)};document.head.append(s);dispatchEvent(new Event('resize'));await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.offsetWidth&&i.getBoundingClientRect().top<630).map(i=>{i.loading='eager';return i.decode()}))})()`); await sleep(p.startsWith('p/') ? 80 : 1800);
+    const tall = await t.js(`Math.max(...[...document.querySelectorAll('.top .txt>*')].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect().bottom),0)`); if (tall > 610) { bad++; console.log('  PROBLEM', p, 'the words do not fit in the picture', tall); }
+    const { data } = await t.S('Page.captureScreenshot', { format: 'jpeg', quality: 84 }); writeFileSync(join(to, p.replace(/html$/, 'jpg')), Buffer.from(data, 'base64')); if (t.errors.length) { bad++; console.log('  PROBLEM', p, t.errors.splice(0)[0]); } } await t.close(); }));
+console.log(bad ? bad + ' problems' : 'the pictures for sharing are made'); done(bad ? 1 : 0);

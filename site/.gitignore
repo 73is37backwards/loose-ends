@@ -1,0 +1,11 @@
+# written by build.py: whoever serves the site builds it first. Two branches never clash over a page
+/*.html
+/p/
+/sitemap.xml
+/assets/texts.json
+# an older format of the pictures
+/assets/o/*.webp
+# photographs of the screens: each computer draws letters in its own way
+/tests/looks/
+# what each test looked at when it last passed on this computer
+/tests/.memory/

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Which checks a change needs, and whether all of them passed. Used by workflows/ci.yml; test_changes.py tries it.
 
-changes.py                   reads the event of GitHub from the environment, and writes lean, manifest and plan = true or false
+changes.py                   reads the event of GitHub from the environment, and writes lean, site, pages, manifest and plan = true or false
 changes.py gate              reads the results of the jobs from NEEDS: every job that was needed must have passed
 
 lean      something that Lean compiles, or the way it is compiled
+site      the website itself: all its tests
+pages     only what the website reads from the problems: it is built and read again, and the folder for the public is made
 manifest  the files that a manifest of sums protects
 plan      this very file and the workflow that uses it: then everything is checked too
 
@@ -13,16 +15,27 @@ When it is not known what changed, everything is checked.
 import json, os, re, subprocess, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "manifest", "plan"); ALL = {k: True for k in CHECKS}
+ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages", "manifest", "plan"); ALL = {k: True for k in CHECKS}
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
 LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)"
+SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
+BUTTONS = r"problems/[^/]+/([^/]*paper[^/]*\.pdf|lean/.*)"
+PAGES = r"RESULTS\.md|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 
-def needed(files):
+def quoted(root=ROOT):
+    """the Lean files whose theorems the pages link to, line by line"""
+    return {p for f in sorted((root / "site/src").glob("*.html")) for p in re.findall(r"\{\{lean (\S+) ", f.read_text())}
+
+
+def needed(files, quoted=frozenset()):
     """files: pairs of a letter (A added, D deleted, anything else changed) and a path"""
     some = lambda pattern: any(re.fullmatch(pattern, f) for _, f in files)
     if some(EVERYTHING): return dict(ALL)
-    return {"lean": some(LEAN), "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
+    site = some(SITE)
+    # a file that is gone can leave a broken link in a page, and a new paper or proof gives it a button
+    pages = some(PAGES) or any(f in quoted or k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
+    return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
 
 
 def changed(base, head="HEAD", cwd=ROOT):
@@ -42,7 +55,7 @@ def plan(event, before, cwd=ROOT):
     if not base or not base.strip("0"): return dict(ALL), "asked for by hand, or without a commit to compare with"
     try: files = changed(base, cwd=cwd)
     except subprocess.CalledProcessError as e: return dict(ALL), "git cannot compare: " + e.stderr.strip()
-    return needed(files), "\n".join(f"{k} {f}" for k, f in files) or "nothing changed"
+    return needed(files, quoted(cwd)), "\n".join(f"{k} {f}" for k, f in files) or "nothing changed"
 
 
 def gate(needs):
