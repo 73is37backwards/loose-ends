@@ -129,12 +129,14 @@ def load():
     for s, cap, stamp in objects():
         if s in G: errors.append(f"assets/objects.js: two objects {s}")
         elif s != COMMON and s not in folders: errors.append(f"assets/objects.js: the object {s} has no problem")
+        elif s != COMMON and s not in P and s not in A: errors.append(f"assets/objects.js: {s} has an object, and no line in problems.txt or answers.txt. Run: python3 site/add.py")
         elif s not in H: errors.append(f"heroes.txt: no picture of {s}. Run: python3 site/add.py")
         elif H[s][2] != stamp: errors.append(f"heroes.txt: the pictures of {s} are older than its code. Run: python3 site/add.py")
         elif lost := [x for x in PICTURES if not (ASSETS / f"o/{s}-{x}.avif").exists()]: errors.append(f"assets/o: {s} has no picture {', '.join(lost)}. Run: python3 site/add.py")
         G[s] = dict(cap=cap, place=H.get(s, ["", "", ""])[0], size=H.get(s, ["", "", ""])[1])
     for s in sorted(set(H) - set(G)): errors.append(f"heroes.txt: {s} has no object")
     if COMMON not in G: errors.append(f"assets/objects.js: {COMMON} is missing")
+    for s in sorted(folders - set(P) - set(A) - set(own) - set(later)): errors.append(f"RESULTS.md: no line for {s}")
     D = set(drafts())
     for s in sorted(folders & set(P) & set(A)):
         field, year, who, q = P[s]; at = f"problems.txt: {s}"

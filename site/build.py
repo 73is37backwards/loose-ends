@@ -21,7 +21,7 @@ def link(url, base):
     if re.match(r"https?:", url): return url
     if url.startswith("#"): return GH + "blob/main/" + base + "/README.md" + url
     path, _, frag = url.partition("#"); p = (ROOT / base / path).resolve()
-    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{base}/README.md: broken link {url}"); return "#"
+    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{'RESULTS.md or answers.txt' if base == '.' else base + '/README.md'}: broken link {url}"); return "#"
     rel = p.relative_to(ROOT)
     m = re.fullmatch(r"problems/([a-z0-9_]+)", str(rel))
     if m and m[1] in meta: return f"{m[1]}.html"
@@ -140,6 +140,11 @@ def problem(s):
 for s in order:
     try: problem(s)
     except Exception as x: errors.append(f"problems/{s}: {type(x).__name__}: {x}")
+WAIT = data.waiting(); LINES = data.results([])[0] if WAIT else {}
+for s in WAIT:      # no page yet, but its README must be one that can be read: better to know now than on the day it comes in
+    d = data.readme(s, errors); base = f"problems/{s}"
+    try: [f(d[k], base) for f, K in ((inline, ("title", "status", "author", "source")), (md, ("st", "prior", "ver"))) for k in K]; [inline(LINES[s][k], ".") for k in ("result", "check") if s in LINES]
+    except Exception as x: errors.append(f"{base}: {type(x).__name__}: {x}")
 if errors: stop(list(dict.fromkeys(errors)))
 
 n = len(meta); count = lambda k, v: sum(d[k] == v for d in meta.values())
@@ -211,5 +216,5 @@ if errors: stop(list(dict.fromkeys(errors)))
 changed = sum(data.write(HERE / k, t) for k, t in OUT.items())
 for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages that this program wrote
     if str(f.relative_to(HERE)) not in OUT and '<meta name="generator" content="site/build.py">' in f.read_text(): f.unlink(); print("gone:", f.relative_to(HERE))
-if W := data.waiting(): print(len(W), "not in the site yet:", *W, "(python3 site/add.py brings them in)")
+if WAIT: print(len(WAIT), "not in the site yet:", *WAIT, "(python3 site/add.py brings them in)")
 print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Paper and checks")}, "with a named author:", sum(d["by"] != "AI-generated" for d in meta.values()), "files changed:", changed)

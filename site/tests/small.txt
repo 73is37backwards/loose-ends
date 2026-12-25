@@ -3258,6 +3258,31 @@ in the list: False, a page: False
 RESULTS.md: no line for kappa
 2 mistakes: nothing was written
 
+=== wrong: one that waits, without a line
+(1) RESULTS.md: no line for kappa
+1 mistake: nothing was written
+
+=== wrong: one that waits, without an author
+(1) problems/kappa/README.md: no Author line before the first section
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken link
+(1) problems/kappa/README.md: broken link x.py
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken formula
+(1) problems/kappa: ValueError: unknown TeX command \foo in '\\foo'
+1 mistake: nothing was written
+
+=== wrong: one that waits, with a broken line
+(1) RESULTS.md or answers.txt: broken link gone.md
+1 mistake: nothing was written
+
+=== wrong: a problem that loses its lines
+(1) assets/objects.js: beta has an object, and no line in problems.txt or answers.txt. Run: python3 site/add.py
+experiences.json: third: no problem beta
+2 mistakes: nothing was written
+
 === wrong: a folder with a new name
 (1) problems.txt: there is no problems/beta. If the folder has a new name, change it here too
 answers.txt: there is no problems/beta. If the folder has a new name, change it here too
