@@ -843,3 +843,5 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms SphereSequence.optimal_prefixes
 #print axioms SphereSequence.explicit_optimal_sphere_sequence
 #print axioms SphereSequence.steinerberger15
+
+#print axioms SphereSequence.quasi_uniform_prefixes

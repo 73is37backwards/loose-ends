@@ -17,13 +17,14 @@ The lower bound showing this order cannot be improved and the Stolarsky cap disc
 | Exact geometric cap counts and shell bound | `BlockCount.block_interaction_bound`, `SphereCells.actual_block_bound` |
 | Actual energy and negative type for all exponents | `spherical_potential`, `empirical_defect`, `sphere_negative_type`, `defect_triangle` |
 | All-prefix assembly | `normalized_block_bound`, `prefix_energy_of_normalized_blocks`, `optimal_prefixes` |
+| Every prefix separation and covering | `quasi_uniform_prefixes` |
 | Complete simultaneous and original distance theorems | `explicit_optimal_sphere_sequence`, `steinerberger15` |
 
 Unless a subnamespace is shown, all names above are within `SphereSequence`. Every component is about actual measures, finite sums, real arithmetic or metric geometry; there is no axiom-only or sorry-containing analytic bridge.
 
 ## Independent checked build
 
-Repository pin: Lean 4.36.0, mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Full repository-layout build for the 31 new source modules passed. A separate dependency-closed cold rebuild of those 31 modules succeeded with warning-as-error, using only the pinned Mathlib caches and the checked compiled distance-variance dependency. A complete `Lean.collectAxioms` environment scan of **all 781 declarations owned by these 31 modules** found only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, `native_decide`, additional axioms, or unformalized external mathematical hypotheses are used.
+Repository pin: Lean 4.36.0, mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Full repository-layout build for the 35 new source modules passed. A separate dependency-closed cold rebuild of those 35 modules succeeded with warning-as-error, using only the pinned Mathlib caches and the checked compiled distance-variance dependency. A complete `Lean.collectAxioms` environment scan of **all 844 declarations owned by these 35 modules** found only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, `native_decide`, additional axioms, or unformalized external mathematical hypotheses are used.
 
 The reused distance-variance modules are part of the repository's separately verified development; this proof does not duplicate them. The dependency's full pinned cold build and exact-head CI were previously verified at commit `22ce284066b6098c4cf8eb937065244a617495be`. The current result also receives its own exact-head repository CI and axiom check.
 
@@ -49,6 +50,8 @@ Two independent mathematical reviewers reconstructed the proof and audited the f
 
 ## Manuscript artifact
 
-The 7-page final manuscript was compiled twice with Tectonic (no warnings), using the exact TeX source. SHA-256: TeX 849aba7229d6630780c439e715721f999cd9077014293e3db3aca6844967cf7a, PDF 8965949d3af69f176ae5f55064a9ca8e064cbc323dbedadcbd7c277900b5d948. The external lower bounds and cap identity are explicitly distinguished from the formalized energy theorem.
+The 9-page final manuscript was compiled twice with Tectonic (no warnings), using the exact TeX source. SHA-256: TeX b0dfc245bfdaf5806f067d76a466f55c2711b809141e9cc2c24e4279f52c3507, PDF e966195ddba54d6f50b6bd2fc4d2bd73b36d0192f57a35862262eee70f5c9680. The external lower bounds and cap identity are explicitly distinguished from the formalized energy theorem.
 
-Independent review of the exact TeX/PDF and the final Lean headline chain passed. The reviewer rederived the chart change of variables, reflected block property, signed binomial kernel, finite-difference expansion, derivative normalization, cap and dyadic-ring estimates, all-prefix quantifiers, and cap-discrepancy factor. The reviewer rendered and inspected all seven actual PDF pages at 120 dpi, with no clipping, broken formulas, unresolved references, or pagination issue. The coordinating review also inspected all seven rendered pages. This is automated independent mathematical review, not human peer review.
+Independent review of the exact TeX/PDF and the final Lean headline chain passed. The reviewer rederived the chart change of variables, reflected block property, signed binomial kernel, finite-difference expansion, derivative normalization, cap and dyadic-ring estimates, all-prefix quantifiers, and cap-discrepancy factor. The reviewer rendered and inspected all nine actual PDF pages at 120 dpi, with no clipping, broken formulas, unresolved references, or pagination issue. The coordinating review also inspected all nine rendered pages. This is automated independent mathematical review, not human peer review.
+
+The optional geometric strengthening uses the very same explicit sequence. Every nonempty prefix is uniformly separated and covering at order $N^{-1/2}$; the exact four added modules were cold rebuilt with the complete development. The geometric proof uses the folded digital lattice, inverse-chart bounds, quantitative face gaps and exact closed-grid covering, including seam points. It was independently mathematically reviewed. No additional unformalized geometry premise is imposed.

@@ -2,6 +2,7 @@ module
 
 public import problems.steinerberger_sphere_sequence.lean.ActualBlock
 public import problems.steinerberger_sphere_sequence.lean.Headline
+public import problems.steinerberger_sphere_sequence.lean.QuasiUniform
 
 @[expose] public section
 
@@ -30,3 +31,5 @@ theorem steinerberger15 :
 #print axioms explicit_optimal_sphere_sequence
 #print axioms steinerberger15
 end SphereSequence
+
+#print axioms SphereSequence.quasi_uniform_prefixes

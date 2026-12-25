@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct a single explicit injective sequence on the unit two-sphere such that every prefix of length $N$ has distance-power energy deficit $O_\alpha(N^{1-\alpha/2})$, simultaneously for every fixed $0<\alpha<2$. The exponent is optimal. In particular every prefix of the same sequence has optimal-order $L^2$ spherical cap discrepancy, $O(N^{-3/4})$. This addresses the single-sequence construction question in Steinerberger's \emph{Some Open Problems}, \S15, rather than the separate greedy-sequence question. The construction combines smooth equal-area cube-face charts with a shifted and tent-folded digit-reversal sequence. Every aligned block has a centrally symmetric four-point rule in each equal-area cell. A finite-difference estimate for distance powers, followed by geometric summation over block sizes, gives the uniform prefix bound.
+We construct a single explicit injective sequence on the unit two-sphere such that every prefix of length $N$ has distance-power energy deficit $O_\alpha(N^{1-\alpha/2})$, simultaneously for every fixed $0<\alpha<2$. The exponent is optimal. In particular every prefix of the same sequence has optimal-order $L^2$ spherical cap discrepancy, $O(N^{-3/4})$. Every prefix is also quasi-uniform, with minimum pairwise distance bounded below and covering radius bounded above by positive constant multiples of $N^{-1/2}$. This addresses the single-sequence construction question in Steinerberger's \emph{Some Open Problems}, \S15, rather than the separate greedy-sequence question. The construction combines smooth equal-area cube-face charts with a shifted and tent-folded digit-reversal sequence. Every aligned block has a centrally symmetric four-point rule in each equal-area cell. A finite-difference estimate for distance powers, followed by geometric summation over block sizes, gives the uniform prefix bound.
 \end{abstract}
 
 \section{The question and the result}
@@ -36,7 +36,7 @@ In particular the sum of distances in every prefix is at least
 $\frac43 N^2-C_1\sqrt N$.
 \end{theorem}
 
-Beltrán, Marzo and Ortega-Cerdà \cite[Theorem 1]{Diamond} obtain the order in \eqref{eq:main} for explicit fixed-size deterministic Diamond configurations; their construction chooses latitude bands and points according to the given size $N$. Their accompanying Lean formalization also documents local vanishing moments and mixed fourth-derivative energy estimates \cite{DiamondLean}. We do not claim these cancellation ideas or the fixed-size result as new. The assertion here is a \emph{single} nested sequence, constructed using nonsingular charts and symmetric rules on all aligned blocks. The optimality in order follows from the known lower bound on the deficit for any $N$-point configuration (Wagner \cite{Wagner90,Wagner92}; see \cite[equation (3)]{Diamond}). We do not claim new lower bounds or a sharp constant. For greedy sequences, Bilyk, Mastrianni, Matzke and Steinerberger \cite[\S2.5]{Greedy} obtain a weaker cap-discrepancy estimate; their optimal second-order bounds for positive Riesz parameters do not imply the conclusion here. Area-preserving lifts of digital nets to the sphere were studied by Brauchart and Dick \cite{BD}; their proved bound for $L^2$ cap discrepancy is $O(N^{-1/2}\sqrt{\log N})$. Xiao and Zhuang \cite{XZ} prove extensions to nested uniformly well-separated spherical designs at cardinalities satisfying growth thresholds; their result does not give the optimal energy at every intermediate point-by-point prefix. The tent transformation itself is classical in quasi-Monte Carlo integration \cite{CDLP}. The novelty assessment remains provisional.
+Beltrán, Marzo and Ortega-Cerdà \cite[Theorem 1]{Diamond} obtain the order in \eqref{eq:main} for explicit fixed-size deterministic Diamond configurations; their construction chooses latitude bands and points according to the given size $N$. Their accompanying Lean formalization also documents local vanishing moments and mixed fourth-derivative energy estimates \cite{DiamondLean}. We do not claim these cancellation ideas or the fixed-size result as new. The assertion here is a \emph{single} nested sequence, constructed using nonsingular charts and symmetric rules on all aligned blocks. The optimality in order follows from the known lower bound on the deficit for any $N$-point configuration (Wagner \cite{Wagner90,Wagner92}; see \cite[equation (3)]{Diamond}). We do not claim new lower bounds or a sharp constant. For greedy sequences, Bilyk, Mastrianni, Matzke and Steinerberger \cite[\S2.5]{Greedy} obtain a weaker cap-discrepancy estimate; their optimal second-order bounds for positive Riesz parameters do not imply the conclusion here. Area-preserving lifts of digital nets to the sphere were studied by Brauchart and Dick \cite{BD}; their proved bound for $L^2$ cap discrepancy is $O(N^{-1/2}\sqrt{\log N})$. Xiao and Zhuang \cite{XZ} prove extensions to nested uniformly well-separated spherical designs at cardinalities satisfying growth thresholds; their result does not give the optimal energy at every intermediate point-by-point prefix. Our construction proves both the energy estimate and quasi-uniformity simultaneously for all prefixes, without claiming exact spherical designs at prescribed degrees. The tent transformation itself is classical in quasi-Monte Carlo integration \cite{CDLP}. The novelty assessment remains provisional.
 
 \section{Six smooth equal-area charts}\label{s:charts}
 Radial projection of the six faces of the cube $[-1,1]^3$ gives six closed patches of $\Sph$ with disjoint interiors. The exceptional set where two coordinates tie for largest absolute value has zero area: it is contained in the finite union of great circles $x_i=\pm x_j$ ($i\ne j$).
@@ -233,8 +233,65 @@ For a probability measure $\mu$ on $\Sph$ define squared $L^2$ cap discrepancy b
 Stolarsky's invariance principle \cite{Stolarsky} gives $4D_{L^2}^C(\mu)^2=\norm{\mu-\sigma}_1^2$ with this normalization. To see the identity directly, express $|a-b|$ as $\int_{-1}^1|\one_{\{a\ge t\}}-\one_{\{b\ge t\}}|^2\dd t$ for $a,b\in[-1,1]$; integrate against $(\mu-\sigma)\otimes(\mu-\sigma)$ and then over $w$, using the zero mass and
 $\int|w\cdot(x-y)|\dd\sigma(w)=|x-y|/2$. This gives the identity, with all integrations finite. At $\alpha=1$ the theorem therefore shows $D_{L^2}^C(P_N/N)=O(N^{-3/4})$ for every prefix. With the known lower bound this is optimal in order.
 
+
+\section{Quasi-uniformity of the same sequence}\label{s:quasiuniform}
+The all-prefix energy estimate above does not by itself give uniform separation or a covering estimate. The explicit shift in \eqref{eq:seq} and the nonsingular cube-face charts provide these additional properties for the very same points.
+
+\begin{theorem}[Uniform separation and covering]\label{thm:uniform}
+For the sequence $(p_k)$ of \eqref{eq:seq}, there exist constants $c,C>0$ such that for every integer $N\geq1$,
+\begin{align}
+ |p_i-p_j|&\geq c N^{-1/2}\quad(0\leq i,j<N,\ i\ne j),\label{eq:sep}\\
+ \max_{x\in\Sph}\min_{0\leq k<N}|x-p_k|&\leq C N^{-1/2}.\label{eq:cover}
+\end{align}
+Distances are Euclidean chord distances. In particular every prefix has bounded mesh ratio, uniformly in $N\geq2$, in addition to the optimal energy order of Theorem~\ref{thm:main}.
+\end{theorem}
+\begin{proof}
+Write $M_m=6\cdot4^{m+1}$ and $h_m=2^{-m}$ for $m\geq0$. The initial block of $M_m$ spherical points comes from the block of $4^{m+1}$ parameter points in Lemma~\ref{lem:block}, with $l=0$. In that block the fixed tails $c_s$ are zero, so the two coordinates of each $w_k$ have the form
+\[
+ (i+\delta)h_m\quad\text{or}\quad(i+1-\delta)h_m,\qquad
+ \delta=\{2^{m+1}/3\}\in\{1/3,2/3\},\quad 0\leq i<2^m.
+\]
+Consequently all coordinates are multiples of $d_m=h_m/3$ and lie in $[d_m,1-d_m]$. Distinct parameter points in this block differ by at least $d_m$ in maximum norm.
+
+\emph{Separation on a face.} Let $G(u,v)=(U,V)$ be the triangular change of variables in Section~\ref{s:charts}, inverse to \eqref{eq:chart}. Its first derivative is bounded on $[-1,1]^2$, so it is $K$-Lipschitz in maximum norm for some $K\geq1$. On the base face the inverse radial projection has coordinates $u=x_2/x_1$, $v=x_3/x_1$ with $x_1\geq1/\sqrt3\geq1/2$. For any two points $x,x'$ of this face,
+\[
+ \left|\frac{x_i}{x_1}-\frac{x'_i}{x'_1}\right|
+ \leq\frac{|x_i-x'_i|}{x_1}
+        +\frac{|x'_i|\,|x'_1-x_1|}{x_1x'_1}
+ \leq 6|x-x'|\qquad(i=2,3).
+\]
+The signed coordinate permutations preserve distances, so for every face $j$ and all $w,w'\in[0,1]^2$ we obtain
+\begin{equation}\label{eq:invLip}
+ \norm{w-w'}_\infty\leq 6K|F_j(w)-F_j(w')|.
+\end{equation}
+Together with the lattice separation, this gives distance at least $d_m/(6K)$ between distinct points of the initial block on the same face.
+
+\emph{Separation across faces.} The margin in the parameter square also bounds distance from a face seam in the following sense. If $w\in[d_m,1-d_m]^2$ and $(u,v)$ are its raw coordinates, choose a point on the edge $u=\pm1$ nearest to $(u,v)$, keeping $v$ fixed. The map $G$ takes that edge to $U=0$ or $U=1$, so its image is at least $d_m$ away from $w$ in maximum norm. Lipschitz continuity therefore gives $d_m\leq K(1-|u|)$. Applying the same argument to the nearest $v$-edge gives $d_m\leq K(1-|v|)$. Here $V=0$ or $V=1$ on that edge. For $x=F_j(w)$, let $a$ be its primary coordinate axis (the one assigned to face $j$). The radial denominator is $\sqrt{1+u^2+v^2}\leq2$, so for every other axis $b$,
+\begin{equation}\label{eq:gap}
+ |x_a|-|x_b|\geq d_m/(2K).
+\end{equation}
+If another point $y$ of the initial block has primary axis $b\ne a$, its analogous gap gives $|y_b|-|y_a|\geq d_m/(2K)$. Adding the two gaps and regrouping, we find
+\[
+ d_m/K\leq (|x_a|-|y_a|)+(|y_b|-|x_b|)\leq 2|x-y|.
+\]
+If the faces share a primary axis but have opposite signs, both primary coordinates have absolute value at least $1/2$, so their distance is at least $1$. Thus every distinct pair in the initial block, including pairs on adjacent faces, has distance at least
+\begin{equation}\label{eq:gridSep}
+ d_m/(6K)=h_m/(18K).
+\end{equation}
+
+\emph{Covering at complete grids.} Each open parameter cell of side $h_m$ contains four samples by Lemma~\ref{lem:block}. By \eqref{eq:lip}, the entire spherical image of that cell lies within $Lh_m$ of its midpoint image, as does each of its samples. Thus every point of the open spherical cell is within $2Lh_m$ of some sample. The closed union of chord balls of radius $2Lh_m$ around the first $M_m$ points has full $\sigma$-measure, because these open cells partition the sphere up to null sets. In fact it covers the entire sphere: if its complement were nonempty, it would be open and would contain a positive-radius cap of positive area by the cap formula used in \eqref{eq:count}. This proves the covering-radius bound $2Lh_m$ for the complete grid, also at all chart seams.
+
+\emph{Intermediate prefix lengths.} For $N\geq1$, choose the least $m\geq0$ with $N\leq M_m$. If $m>0$, then $6\cdot4^m=M_{m-1}<N$; if $m=0$, then $1\leq N\leq24$. In either case $2^m\leq\sqrt N$. Since the first $N$ points lie in the complete grid with $M_m$ points, \eqref{eq:gridSep} implies \eqref{eq:sep} with $c=1/(18K)$ (the pairwise assertion is vacuous for $N=1$). For covering, when $m>0$ the prefix contains the entire previous complete grid. Moreover $N\leq6\cdot4^{m+1}$ gives $\sqrt N\leq\sqrt{96}\,2^{m-1}<10\cdot2^{m-1}$. Its covering radius is therefore at most
+\[
+ 2Lh_{m-1}=2L\,2^{-(m-1)}\leq20L/\sqrt N.
+\]
+If $m=0$, the distance to the very first point is at most $2$, and $2\leq20L/\sqrt N$ since $N\leq24$ and $L\geq1$. This proves \eqref{eq:cover} with $C=20L$ for every $N$.
+\end{proof}
+
+The separation and covering assertion is about all intervening cardinalities, not just complete grids. For comparison, the recent nested spherical designs of Xiao and Zhuang \cite{XZ} have guaranteed separation at a sequence of selected larger cardinalities subject to their extension bound, and are exact designs at prescribed degrees. We do not claim that our prefixes are exact spherical designs, or that quasi-uniformity by itself is new. The simultaneous energy and geometric guarantees of Theorems~\ref{thm:main} and \ref{thm:uniform} concern a single explicit injective sequence.
+
 \paragraph{Scope and disclosure.}
-The paper proves a non-greedy explicit all-prefix construction, not the greedy conjecture or a sharp asymptotic coefficient. The exact all-power energy theorem and injectivity of the displayed sequence are verified in Lean, in 31 repository-layout modules. The axiom audit of all 781 owned declarations passed, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The classical lower bounds and the cap-discrepancy identity used to state the corollary are not separately formalized here. This manuscript was prepared through AI-assisted mathematical exploration and verification; no human author or human peer review is asserted.
+The paper proves a non-greedy explicit all-prefix construction, not the greedy conjecture or a sharp asymptotic coefficient. The exact all-power energy theorem, injectivity, and the same-sequence separation and covering theorem are verified in Lean, with the latter stated as \texttt{quasi\_uniform\_prefixes}. The integrated 35-module repository-layout development audits all 844 owned declarations, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The classical lower bounds and the cap-discrepancy identity used to state the corollary are not separately formalized here. This manuscript was prepared through AI-assisted mathematical exploration and verification; no human author or human peer review is asserted.
 
 \begin{thebibliography}{99}
 \bibitem{Diamond} C. Beltrán, J. Marzo, and J. Ortega-Cerdà, \emph{A set of points with optimal $L^2$ spherical cap discrepancy}, \href{https://arxiv.org/abs/2609.27708v1}{arXiv:2609.27708v1}, 23 September 2026.

@@ -2,7 +2,7 @@
 
 Source: Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).
 
-Status: Unconditional explicit solution of the all-prefix construction question, simultaneously for every distance power $0<\alpha<2$. The separate greedy-sequence question is not asserted.
+Status: Unconditional explicit solution of the all-prefix construction question, simultaneously for every distance power $0<\alpha<2$, and the same sequence has optimal-order separation and covering radius at every prefix. The separate greedy-sequence question is not asserted.
 
 Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
 
@@ -10,7 +10,7 @@ Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
 
 We construct a single explicit injective sequence $(p_k)$ of points on the unit sphere $S^2$ such that, for every $0<\alpha<2$, some $C_\alpha>0$ satisfies
 $$0\leq\frac{2^{\alpha+1}}{\alpha+2}N^2-\sum_{i,j<N}\lVert p_i-p_j\rVert^\alpha\leq C_\alpha N^{1-\alpha/2}$$
-for every $N\geq 1$. For $\alpha=1$ the deficit from $4N^2/3$ is $O(\sqrt N)$, the optimal order. This answers the second construction question in §15. It also implies optimal $L^2$ spherical cap discrepancy of every prefix by the published Stolarsky invariance principle. The same sequence works for all exponents; no numerical tolerance or randomized choice is involved.
+for every $N\geq 1$. For $\alpha=1$ the deficit from $4N^2/3$ is $O(\sqrt N)$, the optimal order. This answers the second construction question in §15. It also implies optimal $L^2$ spherical cap discrepancy of every prefix by the published Stolarsky invariance principle. The same sequence works for all exponents; no numerical tolerance or randomized choice is involved. Additionally, every nonempty prefix has minimum separation at least $c/\sqrt N$ and covering radius at most $C/\sqrt N$ for fixed positive constants $c,C$ independent of $N$.
 
 ## Prior work
 
