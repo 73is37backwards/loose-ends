@@ -1,0 +1,15 @@
+module
+
+public import problems.steinerberger_distance_variance.lean.MainClassification
+public import problems.steinerberger_distance_variance.lean.FiveComplete
+
+@[expose] public section
+
+#print axioms DistanceVariance.steinerberger_low_dimensions
+#print axioms DistanceVariance.steinerberger_high_dimensions
+#print axioms DistanceVariance.steinerberger_matched_shell
+#print axioms DistanceVariance.steinerberger_optimal_parameters
+#print axioms DistanceVariance.optimizing_unit_ball_profiles_exist
+#print axioms DistanceVariance.HighDimComplete.geometric_optimal_profiles
+#print axioms DistanceVariance.HighDimComplete.geometric_optimal_radii
+#print axioms DistanceVariance.steinerberger_five

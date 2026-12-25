@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref,booktabs}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\title{Balls and annuli minimizing the variance of Euclidean distances}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let two independent points be uniform on a measurable set of prescribed positive finite volume. In dimensions one through four, the ball uniquely minimizes the variance of the distance between the points. In every dimension at least five, a minimizer exists and every minimizer is a concentric annulus with a genuine hole. Its optimal radius is specified by a one-dimensional minimization; in dimension five the optimizer is unique up to translation and null sets, with an explicit algebraic radius ratio. In dimensions at least three, the key comparison is stronger: at prescribed volume and centered second moment, the corresponding single annulus maximizes mean distance. The proof combines negative type of Euclidean distance with a chord inequality in squared radius. We also prove convergence of the rescaled radii and second-order optimal values of true high-dimensional minimizers to the profile predicted by Lavault. All principal assertions are formalized in Lean.
+\end{abstract}
+
+\section{Question, normalization and attribution}
+Steinerberger \cite[\S28, p.~30, version of 31 March 2026]{Steinerberger} asks which domains of given volume minimize the variance of Euclidean distance and whether an optimizer is convex. We allow all Lebesgue measurable sets, identify sets up to null sets, and identify translates when classifying optimizers. Let $B=B_d$ be the unit ball in $\R^d$, $v_d=|B|$. By scaling, take $|\Omega|=v_d$. If $\mu=v_d^{-1}\1_\Omega\,dx$ and $X,Y$ are independent with law $\mu$, write $\nu_B=v_d^{-1}\1_B\,dx$ for the ball law and
+\[
+ e(\mu)=\E|X-Y|,\qquad V(\mu)=\Var(|X-Y|).
+\]
+We assign infinite cost if the second moment is infinite: by fixing a bounded ball carrying positive mass and letting the other point be outside twice that radius, the distance has infinite second moment in precisely this case. For finite cost translate the barycenter to the origin and write $m(\mu)=\E |X|^2$. Independence gives $V(\mu)=2m(\mu)-e(\mu)^2$.
+
+Lavault \cite[Theorems 1--5; \S7]{Lavault} proves the interval theorem in one dimension, strict local optimality of the ball in dimensions two through four, a strict annular competitor to the ball in every dimension at least five, and the optimal \emph{fixed-profile} second-order high-dimensional coefficient. These results, especially the nonoptimality threshold, are not claimed here. The claimed new steps are global comparison for arbitrary admissible sets, the low-dimensional global conclusions, and passing from fixed profiles to genuine optimizers in varying dimensions. The squared-radius concavity used below has a close antecedent in Frank and Matzke's treatment of \emph{unconstrained probability measures} for attractive--repulsive interaction energies \cite[Corollary 6 and proof of Proposition 11]{FM}; their optimizing sphere is a surface distribution, not a set of fixed positive volume. We give an elementary proof by projection to three dimensions. Carazzato, Pratelli and Topaloglu \cite[Theorem 3.8]{CPT} proved a ball-or-annulus classification for density-constrained interactions with powers $2<\alpha<4$, $\beta=2$; that pair interaction is different from the variance and from its quadratic-attraction, linear-repulsion first variation here. The novelty assessment is provisional.
+
+\begin{theorem}\label{t:main}
+Under the normalization $|\Omega|=v_d$, for $d=1,2,3,4$ the unique minimizing set is the unit ball, up to translation and null sets. The corresponding sharp variances are
+\[
+ \frac29,\qquad 1-\Big(\frac{128}{45\pi}\Big)^2,\qquad
+ \frac{174}{1225},\qquad
+ \frac43-\Big(\frac{16384}{4725\pi}\Big)^2.
+\]
+For $d\ge5$ a minimizer exists and each minimizer is of the form
+$A(a)=\{x:a<|x|<(1+a^d)^{1/d}\}$ with $a>0$, up to translation and null sets. The sharp variance is $\min_{a\ge0}V(A(a))$. In dimension five the optimizing ratio of the two radii is unique and lies in $(0.2293197770759,0.2293197770760)$; its exact algebraic specification is given in Section~\ref{s:five}. For volume $v$ multiply the sharp variances by $(v/v_d)^{2/d}$.
+\end{theorem}
+
+\section{One affine chord compares all shapes}
+For probability laws $\mu,\nu$ with finite first moments let $g_\nu(x)=\int |x-y|\dd\nu(y)$. The inequality
+\begin{equation}\label{eq:cnd}
+ e(\mu)-e(\nu)\le 2\int g_\nu\dd(\mu-\nu)
+\end{equation}
+is the negative-type property of Euclidean distance. For a direct proof put $\sigma=\mu-\nu$. Given a uniform unit vector $\theta$, write $c_d=(\E|\theta_1|)^{-1}$. Express $|x-y|$ as $c_d$ times the directional average of
+\[
+ \int_{\R}|\1_{\{\theta\cdot x>t\}}-\1_{\{\theta\cdot y>t\}}|^2\dd t .
+\]
+Integrating against $\sigma\otimes\sigma$ yields $-2c_d\E_\theta\int\sigma\{\theta\cdot x>t\}^2\dd t\le0$, since $\sigma(\R^d)=0$. One may first truncate $t$ to a bounded interval and pass to the limit by domination by $|x-y|$ after directional averaging against $|\sigma|\otimes|\sigma|$. Expanding the quadratic form gives \eqref{eq:cnd}.
+
+\begin{lemma}\label{l:conc}
+Let $d\ge3$ and $\nu$ be a rotation-invariant probability supported in a bounded ball. Then $t\mapsto g_\nu(\sqrt t\,e_1)$ is concave on $[0,\infty)$. If $d\ge4$ it is strictly concave.
+\end{lemma}
+\begin{proof}
+Let $K_d(t,u)=\E|\sqrt t\,\theta-\sqrt u\,\omega|$ for independent uniform directions in $\R^d$. If $P$ is projection onto a fixed three-dimensional subspace, write $P\theta=U\xi$ with $U=|P\theta|$ and $\xi$ uniform on the two-sphere, independent of $U$. This follows by rotations within the subspace: for each radius the angular law is the rotation-invariant uniform law. Equivalently, take a standard Gaussian vector divided by its length; the first three Gaussian coordinates have independent length and direction. There is no atom at $U=0$. Let $W$ be an independent copy of $U$. A rotationally invariant vector $Z$ satisfies $\E|PZ|=\E U\,\E|Z|$, by conditioning on its length (an atom at zero contributes nothing). Apply this to $Z=\sqrt t\,\theta-\sqrt u\,\omega$:
+\begin{equation}\label{eq:project}
+ K_d(t,u)=\frac1{\E U}\,\E K_3(t U^2,uW^2).
+\end{equation}
+In dimension three the cosine between two independent directions is uniform on $[-1,1]$ (the spherical area element is constant in the height). For $a,s>0$, integrating $\frac12\int_{-1}^1\sqrt{a^2+s^2-2as z}\dd z$ gives
+\begin{equation}\label{eq:k3}
+ K_3(a^2,s^2)=\begin{cases}s+a^2/(3s),&a\le s,\\ a+s^2/(3a),&a\ge s.\end{cases}
+\end{equation}
+For fixed $s>0$ the two pieces and their derivatives in $t=a^2$ match at $s^2$. The first is affine in $t$; the second has second derivative $(s^2-t)/(4t^{5/2})<0$ for $t>s^2$. When $s=0$ the function is simply $\sqrt t$. Thus $K_3$ is concave in squared radius and so is $K_d$ by \eqref{eq:project}. In $d\ge4$ projection length has positive probability both arbitrarily close to zero and bounded away from zero (open neighborhoods of unit vectors lying in $\ker P$ and in $\operatorname{im}P$). For $u>0$ and $t_1<t_2$, with positive probability $uW^2<t_2 U^2$, making the integrand strictly concave on a nonempty subinterval of $[t_1,t_2]$. It cannot then be affine on that interval, so its strict chord inequality holds at every interior point; averaging gives strict concavity of $K_d$. The case $u=0$ is again $\sqrt t$. Finally, average $K_d(t,|Y|^2)$ over the radii of $Y\sim\nu$ to obtain the assertion about $g_\nu$.
+\end{proof}
+
+\begin{theorem}\label{t:moment}
+For every centered $\Omega$ of volume $v_d$ and finite second moment $m$ there is exactly one centered shell $A(a)$ of that volume and second moment (allowing $a=0$). In $d\ge3$ one has $e(\Omega)\le e(A(a))$, hence $V(\Omega)\ge V(A(a))$. In all these dimensions the inequalities are strict unless $\Omega=A(a)$ a.e.
+\end{theorem}
+\begin{proof}
+The ball has the smallest centered second moment, with equality only for the ball: subtract $1$ from the weight $|x|^2$ and compare the signed densities inside and outside $B$. For $A(a)$ the radius has the law $(a^d+U)^{1/d}$, $U$ uniform on $[0,1]$. Thus $m(A(a))=\int_0^1(a^d+u)^{2/d}\dd u$ is continuous, strictly increasing and unbounded in $a$, proving existence and uniqueness.
+
+Let $\nu$ be uniform on the matching shell, with outer radius $b$. Subtract from $g_\nu(\sqrt t\,e_1)$ the affine chord $\ell(t)$ through $t=a^2,b^2$. The difference is nonnegative inside and nonpositive outside by Lemma~\ref{l:conc}; it is strict in the shell interior when $d\ge4$. This interior strictness also holds in dimension three: every radius $s<b$ carrying shell mass makes $K_3(t,s^2)$ strictly concave on a nonempty subinterval of $(a^2,b^2)$, by the explicit formula above. Its chord therefore lies strictly below it at every interior point; integrate in $s$. The measure $\mu-\nu$ has nonpositive density on the shell and nonnegative density outside, while $\int \ell(|x|^2)\dd(\mu-\nu)=0$. Hence $\int g_\nu\dd(\mu-\nu)\le0$. Spheres have zero volume. Equality forces the entire shell to be present a.e.; equality of the volumes then rules out any excess outside. Apply \eqref{eq:cnd}.
+\end{proof}
+
+To ensure global attainment observe that for independent uniform directions $\theta,\omega$ the kernel
+$K(t,u)=\E|\sqrt{t}\theta-\sqrt{u}\omega|$ is concave in each argument by Lemma~\ref{l:conc} and symmetry. Two applications of Jensen give $e(A(a))\le K(m,m)=k_d\sqrt m$, where $k_d=\E|\theta-\omega|<\sqrt2$ by strict Cauchy--Schwarz (the chord is nonconstant, with second moment $2$). Thus $V(A(a))\ge(2-k_d^2)m(A(a))\to\infty$ as $a\to\infty$. Continuity follows from the uniform-variable representation of the radii, independent uniform directions and dominated convergence on bounded parameter intervals. Hence the optimal shell exists and its optimizing parameters form a compact set. For $d\ge5$ the strict small-cavity improvement, first proved by Lavault \cite[Theorem 2(5)]{Lavault}, rules out $a=0$. Section~\ref{s:cavity} gives an elementary proof for completeness. Every optimizer consequently agrees a.e.\ with a shell having positive inner radius. No convex set agrees a.e.\ with such a shell: a convex set of positive volume has nonempty interior, and its closure is the closure of its interior, while the essential support of this shell equals its closed annulus. This proves the high-dimensional part of Theorem~\ref{t:main}.
+
+\section{Dimensions one and two}
+In one dimension the sharp scalar mean-distance inequality, proved below, gives $e^2\le4m/3$, hence $V\ge2m/3$. Among centered sets of length $2$, the interval $[-1,1]$ strictly minimizes $m$ up to null sets; its moment is $1/3$. Direct integration of its potential $g(x)=(x^2+1)/2$ on the interval gives $e=2/3$, and therefore $V=2/9$. This recovers the known interval result.
+
+\subsection{The planar disk}
+For normalized area $\pi$ the unit disk has $b=e(B)=128/(45\pi)$ and $V(B)=1-b^2$ \cite[Theorem 2(1)]{Lavault}. One way to calculate $b$ is to project onto one coordinate: if $Y,Y'$ are independent disk points, $b=(\pi/2)\E|Y_1-Y'_1|$. Symmetry makes the latter the mean of $\max(|Y_1|,|Y'_1|)$; the density of $|Y_1|$ on $[0,1]$ is $4\sqrt{1-z^2}/\pi$. Integrating first the larger height gives $\E|Y_1-Y'_1|=256/(45\pi^2)$. For a uniform unit-disk point $Y$ the coordinate $Z=Y_1$ has density $h(z)=(2/\pi)\sqrt{1-z^2}$ on $[-1,1]$, by lengths of vertical slices. Consequently $H(a)=\E|a-Z|$ is even and for $a\ge0$ satisfies $H'(a)=2\int_0^a h(z)\dd z\le 4a/\pi$, extending $h$ by zero. Write $C$ for the first coordinate of an independent uniform circle direction. By projection of the rotationally invariant difference $r\theta-Y$, its mean length is $g_B(r)=(\pi/2)\E H(r|C|)$ since $\E|C|=2/\pi$. Integrating the derivative bound on $H$ and using $\E C^2=1/2$ gives
+\[
+ g_B(r_2)-g_B(r_1)\le(r_2^2-r_1^2)/2\qquad (0\le r_1\le r_2).
+\]
+Write $e=e(\mu)$. If $e\le1$, then $\phi_e(r)=r^2-2eg_B(r)$ is nondecreasing (strictly increasing for $e<1$). The ball minimizes the integral of this weight among equal-area sets, by comparing the weight with its boundary value. Using \eqref{eq:cnd} gives
+\[
+ V(\mu)-V(B)-(e-b)^2
+  =2(m(\mu)-m(B))-2e(e-b)
+  \ge 2\int\phi_e\dd(\mu-\nu_B)\ge0.
+\]
+Equality requires $e=b<1$, hence strict radial increase makes $B$ the only optimizer.
+
+If $e>1$, we use the following scalar mean-distance bound (also used in dimension one). Let $Z$ be any scalar variable of finite variance, $Z',Z''$ independent copies, $\sigma(x,y)=\operatorname{sgn}(x-y)$ and $s(x)=\E\sigma(x,Z')$. By antisymmetry,
+\[
+ \E|Z-Z'|=2\E[(Z-\E Z)s(Z)].
+\]
+For any three real numbers, the sum of the three products of the signed comparisons from each number to the other two is at most $1$ (sort the numbers; ties cause no difficulty). Averaging over the three copies gives $3\E[s(Z)^2]\le1$. Cauchy--Schwarz therefore bounds the mean difference by $2\sqrt{\Var(Z)/3}$.
+Average this inequality for $Z=\theta\cdot X$ over a uniform circle direction. Since $\E|\theta_1|=2/\pi$ and $\E_\theta\Var(\theta\cdot X)=m(\mu)/2$, Cauchy--Schwarz yields $e\le(\pi/\sqrt6)\sqrt{m(\mu)}$. Thus $V(\mu)\ge(12/\pi^2-1)e^2>1-b^2$ (e.g.\ use $3.141<\pi<3.142$). This covers all competitors.
+
+
+\section{Two convex-potential comparisons: dimensions three and four}
+In this section let $G(t)=g_B(\sqrt{t}\, e_1)$, $b=e(B)$, $k=\E|\theta-\omega|$, and $e=e(\mu)$. Theorem~\ref{t:moment} and the two Jensen inequalities give $e\le k\sqrt m$ for \emph{every} competitor, so
+\begin{equation}\label{eq:coarse}
+ V(\mu)\ge (2/k^2-1)e^2.
+\end{equation}
+On the other hand $\phi(t)=t-2eG(t)$ is convex by Lemma~\ref{l:conc}, and the negative-type inequality gives
+\begin{equation}\label{eq:potential}
+ V(\mu)-V(B)\ge (e-b)^2+2\int [\phi(|x|^2)-\phi(1)]\dd(\mu-\nu_B).
+\end{equation}
+Set $e_0=1/[2(G(1)-G(0))]$. If $e\le e_0$, then $\phi(0)\le\phi(1)$; convexity gives $\phi(t)\le\phi(1)$ for $0\le t\le1$ and $\phi(t)\ge\phi(1)$ for $t\ge1$. The last integral in \eqref{eq:potential} is therefore nonnegative. For $e<e_0$ both signs are strict away from $t=1$. In particular, if $b<e_0$, equality when $e\le e_0$ forces first $e=b$ and then equality with the ball up to null sets.
+
+The elementary ball constants needed below are \cite[Theorem 2(1)]{Lavault}
+\[
+ \begin{array}{c|c|c|c|c}
+ d& b & k&G(0)&G(1)\\ \hline
+ 3&36/35&4/3&3/4&6/5\\[2pt]
+ 4&16384/(4725\pi)&64/(15\pi)&4/5&9b/8.
+ \end{array}
+\]
+For example $G(0)=d/(d+1)$ by radial integration. Ordering the two radii gives $b=2dG(1)/(2d+1)$, as shown in Section~\ref{s:cavity}. The sphere chord constants are obtained by integrating $\sqrt{2-2z}$ against the spherical cosine density. The three-dimensional ball potential comes directly from \eqref{eq:k3}.
+
+In dimension three $e_0=10/9>b$. If $e>e_0$, \eqref{eq:coarse} gives $V(\mu)>25/162>174/1225=V(B)$. This proves the three-dimensional claim.
+
+In dimension four we need just one lower bound for $G$:
+\begin{equation}\label{eq:quartic}
+ G(t)\ge\frac45+\frac{t}{2}-\frac{t^2}{16}\qquad(0\le t\le1).
+\end{equation}
+To prove this, use the same three-dimensional projection. Let $Y$ be uniform on $B_4$ and $S=|P Y|$. Above each point of the projected unit three-ball the fourth coordinate ranges over an interval of length $2\sqrt{1-S^2}$; hence the density of $S$ is $(16/\pi)s^2\sqrt{1-s^2}$ on $[0,1]$ (normalize by $\int_0^1s^2\sqrt{1-s^2}\dd s=\pi/16$). Now \eqref{eq:k3} can be written, for $a,s>0$, as
+\[
+ K_3(a^2,s^2)=s+\frac{a^2}{3s}-\frac{(a-s)_+^3}{3sa}.
+\]
+Since the density of $S$ is bounded above by $16s^2/\pi$, the last term averaged over $S$ is at most $(16/\pi)a^4/60$, by $\int_0^a(a-s)^3s\dd s=a^5/20$. With $U$ independent of $S$, the projection identity gives $G(t)=\E K_3(tU^2,S^2)/\E U$; take $a=\sqrt t\,U$. For a uniform direction on the three-sphere the last coordinate $z$ has density $(2/\pi)\sqrt{1-z^2}$ on $[-1,1]$ and $U=\sqrt{1-z^2}$. Direct integration gives
+\[
+ \E U=\frac8{3\pi},\qquad \E U^2=\frac34,\qquad \E U^4=\frac58,
+ \qquad \E S^{-1}=\frac{16}{3\pi}.
+\]
+The constant term is $G(0)=4/5$. Substituting these moments into the linear and remainder terms proves \eqref{eq:quartic}, including $t=0$ by continuity.
+
+Let $E=117/100$. The ball constants imply
+\begin{equation}\label{eq:num}
+ (2/k^2-1)E^2>4/3-b^2,\qquad
+ 2E(9b/8-691/720)<2/3,\qquad e_0-b>1/(54e_0).
+\end{equation}
+These are small rational checks: $3.14159<\pi<3.14160$ gives $1.1037<b<1.1038$, $k<1.3582$ and $e_0>1.1317$. In the three comparisons the conservative margins after substituting these bounds exceed respectively $0.00005$, $0.006$, and $0.009$ (the last even with $1/54$ on the right).
+The first comparison and \eqref{eq:coarse} settle $e\ge E$. The range $e\le e_0$ was settled above, including the equality case.
+
+It remains to consider $e_0<e<E$. By \eqref{eq:quartic}, $G(1/3)\ge691/720$, so the second comparison gives $\phi(1/3)\le\phi(1)$. By convexity $\phi\le\phi(1)$ on $[1/3,1]$ and $\phi\ge\phi(1)$ beyond $1$. Write $A=\phi(0)-\phi(1)=e/e_0-1>0$. On $[0,1/3]$, the chord joining $0$ to $1/3$ gives $\phi(t)-\phi(1)\le A(1-3t)$. The possible negative contribution to the last integral in \eqref{eq:potential} comes only from mass removed from that inner ball. Since $t=|X|^2$ for a uniform point of the four-ball has density $2t$ on $[0,1]$, it is at worst
+\[
+ -A\int_0^{1/3}(1-3t)2t\dd t=-A/27.
+\]
+Consequently $V(\mu)-V(B)\ge(e-b)^2-2(e/e_0-1)/27>0$. To see strictness, complete the square: the remainder after subtracting $(e-b-1/(27e_0))^2$ is $2(e_0-b)/(27e_0)-1/(27e_0)^2>0$ by \eqref{eq:num}. This finishes the proof without optimizing a four-dimensional shell integral.
+
+\section{An elementary check of the cavity comparison}\label{s:cavity}
+The strict improvement by a small cavity for each $d\ge5$ is due to
+Lavault \cite[Theorem 2(5)]{Lavault}. For completeness, here is a proof
+of that implication that uses neither Gamma-function inequalities nor a shape derivative.
+
+Use the unit ball $B$, normalizing ambient Lebesgue measure so $|B|=1$.
+Write $g(x)=\int_B|x-y|\,dy$, $G=g(e)$ for $|e|=1$, $p=g(0)=d/(d+1)$,
+and $b=\int_Bg(x)\,dx$. Split the double integral for $b$ into the two
+equal contributions $|y|<|x|$ and $|x|<|y|$; ties are null.
+For fixed $|x|=t$, the inner integral over $|y|<t$ is $t^{d+1}G$
+by scaling and rotation. Hence
+\[
+ b=\frac{2d}{2d+1}G.
+\]
+
+For clarity, the spherical height density used here and below can be obtained from ordinary ball slices. Write $n=d-1$, $Q_j(z)=(1-z^2)^{j/2}$, and $v_n$ for the volume of the $n$-ball. The volume of the part of the unit ball with direction height at least $u\in[0,1]$ is
+\[
+ v_n\left(\frac{u Q_n(u)}{n+1}+\int_u^1 Q_n(z)\,dz\right).
+\]
+For $z<u$ the slice is cut by the cone of slope $\sqrt{1-u^2}/u$; for $z>u$ it is the full ball slice. The endpoints follow by continuity. Since $(zQ_n(z))'=(n+1)Q_n(z)-nQ_{n-2}(z)$, multiplying by $d=n+1$ to pass from cone volume to spherical measure gives the cap area $n v_n\int_u^1Q_{n-2}(z)\,dz$. Reflection yields the entire height law: its normalized density is proportional to $Q_{d-3}$.
+
+Let $M_d(q)$ be the mean distance from a fixed point of norm $q$ to a
+uniform point of the unit sphere. For $0\le q\le1$ and $d\ge5$,
+$M_d(q)\ge M_5(q)$. Indeed the first-coordinate density of a uniform
+direction is proportional to $(1-z^2)^{(d-3)/2}$ on $[-1,1]$ (by the
+spherical slice formula). Relative to dimension five, the density is tilted
+by the decreasing-in-$|z|$ factor $w(z)=(1-z^2)^{(d-5)/2}$. The even part
+of $z\mapsto\sqrt{1+q^2-2qz}$ is likewise nonincreasing in $|z|$.
+The normalized tilt can only increase the expectation: if $z_0$ is a
+crossing of $w$ with its mean, subtract the value of the even integrand at
+$z_0$ and compare the two differences on each side. Their product is
+nonnegative; the constant term integrates to zero. For $d=5$ equality
+is immediate. In dimension five the cosine $Z$ has density $3(1-z^2)/4$ on $[-1,1]$; substituting
+$u=\sqrt{1+q^2-2qz}$ gives, for $q>0$,
+\[
+ M_5(q)=\frac{3}{16q^3}\int_{1-q}^{1+q}
+ u^2\{4q^2-(1+q^2-u^2)^2\}\,du
+ =1+\frac{2q^2}{5}-\frac{q^4}{35}.
+\]
+At $q=0$ the same formula holds directly. Integrating in the radius gives
+\[
+ G\ge\ell_d:=1+\frac{2d}{5(d+2)}-\frac{d}{35(d+4)}.
+\]
+In particular $\ell_d>p$. Multiplying
+$2[2d\ell_d/(2d+1)](\ell_d-p)-1$ by the positive denominator
+$1225(d+1)(d+2)^2(d+4)^2(2d+1)$ and writing $n=d-5$ gives
+\[
+ 46n^6+1617n^5+23410n^4+184734n^3+
+ 867570n^2+2295825n+2506350>0.
+\]
+Thus $2b(G-p)>1$.
+
+Finally remove the ball of radius $r$ and add the outer layer up to
+$R=(1+r^d)^{1/d}$, writing $A$ for the resulting annulus and
+$h=r^d$ for each exchanged mass. For small $r$, $R\le2$. For
+$|x|\le2$ the potential changes by at most $4h$: each added or removed
+contribution lies in $[0,4h]$. The original $g$ is radial and
+$1$-Lipschitz, so on the added layer it is at least $G-(R-1)$,
+and on the removed ball at most $p+r$. By symmetry of the kernel,
+$b(A)-b=\int (g_A+g)(\mathbf 1_A-\mathbf 1_B)$, with
+$g_A(x)=\int_A |x-y|\,dy$. Consequently
+\[
+ b(A)-b\ge 2h[G-p-(R-1)-r-4h].
+\]
+The increase in the single-point second moment is at most $hR^2$.
+Both domains are centered, so after using
+$b(A)^2-b^2\ge2b[b(A)-b]$ we obtain
+\[
+ V(A)-V(B)\le 2h\{R^2-2b[G-p-(R-1)-r-4h]\}<0
+\]
+for all sufficiently small $r>0$, as claimed.
+
+\section{The optimizing radius in dimension five}\label{s:five}
+Normalize volume to that of the unit ball. Write $q$ for the inner radius divided
+by the outer radius, $Q=1-q^5$, and $R=Q^{-1/5}$. For the annulus with radii
+$q,1$, the mean distance is $N/Q^2$, where
+\[
+\begin{aligned}
+N={}&10\left(\frac{1-q^{11}}{11}-q^5\frac{1-q^6}{6}\right)
++\frac{20}{7}\left(\frac{1-q^{11}}{11}-q^7\frac{1-q^4}{4}\right)\\
+&-\frac{10}{63}\left(\frac{1-q^{11}}{11}-q^9\frac{1-q^2}{2}\right).
+\end{aligned}
+\]
+Indeed, integrate over the radial triangle $q\le t\le s\le1$, using the
+normalized radial density $5t^4/Q$, symmetry, and the angular mean
+$s[1+2(t/s)^2/5-(t/s)^4/35]$. The single-point second moment is
+$5(1-q^7)/(7Q)$. Consequently the fixed-volume variance is
+\[
+ W(q)=Q^{-2/5}V_0(q),\qquad V_0(q)=\frac{10(1-q^7)}{7Q}-\frac{N^2}{Q^4}.
+\]
+This expression has one strict minimizer. To certify this algebraically, let
+$A=1+q+q^2+q^3+q^4$ and define the polynomial $D$ by
+\[
+ Q V_0'(q)+2q^4 V_0(q)=-\frac{10q^4}{43659A^4}\,D(q).
+\]
+The degree-$16$ polynomial $(1+z)^{16}D(z/(1+z))$ has coefficients in ascending order
+\[
+\begin{split}
+&341,6820,58049,267402,627972,-131940,-6919320,-29125545,\\
+&-74163375,-133905915,-179507790,-180641340,-135235980,\\
+&-73235745,-27153225,-6179085,-650430 .
+\end{split}
+\]
+Dividing by $z^4$ makes the first five terms nonincreasing and all subsequent
+terms strictly decreasing for $z>0$; the expression goes from $+\infty$ to
+$-\infty$. Since $q=z/(1+z)$ is increasing, $W'$ changes sign once from
+negative to positive. Exact rational evaluation of $D$ at the endpoints gives
+\[
+ \frac{2293197770759}{10^{13}}<q_*<\frac{2293197770760}{10^{13}}.
+\]
+Thus every optimizer in dimension five is, up to translation and a null
+set, the annulus with inner/outer radius ratio $q_*$; the prescribed volume
+fixes its remaining scale. This optimizer is different from the earlier
+explicit competitor with a small hole: that comparison certified the strict
+failure of the ball, not the globally best radius.
+
+\section{Actual optimizers in large dimension}
+\begin{theorem}\label{t:asymp}
+Choose any optimizing annulus with radii $a_d,R_d$ and volume $v_d$, for $d\ge5$. Then
+\[
+ d\log(R_d/a_d)\longrightarrow L_*,
+ \qquad L_*=3\tanh(L_*/2),\quad L_*>0 .
+\]
+Moreover $d^2(\min V-1/(2d))\to 7/16+\Psi(L_*)$, with $\Psi$ defined below.
+\end{theorem}
+\begin{proof}
+Set $q=a_d/R_d$ and $L=-d\log q$, $Z=1-e^{-L}$. All these optimizing annuli have positive inner radius. Denote the variance of the shell with this logarithmic ratio by $V(L)$. A random shell radius has the law $Z^{-1/d}e^{-T/d}$ where $T$ has density $e^{-t}/Z$ on $[0,L]$. Write $k_d=\E|\theta-\omega|$. The angular calculation below gives $2-k_d^2=1/(2d)+O(d^{-2})$, and it gives $V(1)=1/(2d)+O(d^{-2})$ for the fixed competing profile $L=1$. Since $V\ge(2-k_d^2)m$, any optimizer satisfies
+\[
+ (e^L-1)^{-2/d}=R_d^2 e^{-2L/d}\le m
+ \le V(1)/(2-k_d^2)=1+O(d^{-1}).
+\]
+It follows from taking logarithms that $L\ge\delta>0$ uniformly for large $d$. We may consequently restrict to this range, where $|\log Z|$ and $\E e^{T/2}$ are uniformly bounded.
+
+Let $T,U$ be independent copies, $A=(T+U)/2$, $H=T-U$ and $z=\theta\cdot\omega$ an independent spherical inner product. The distance is
+\[
+ Z^{-1/d}\sqrt2\,e^{-A/d}\sqrt{\cosh(H/d)-z}.
+\]
+Odd moments of $z$ vanish; its moments of orders $2,4,6$ are $1/d$, $3/[d(d+2)]$, and $15/[d(d+2)(d+4)]$ by the elementary beta integral on the sphere. The even part of $\sqrt{1-x}$ on $[-1,1]$ is $1-x^2/8-5x^4/128+O(x^6)$, uniformly (Taylor near zero and continuity elsewhere suffice). Thus uniformly for $c\ge1$,
+\[
+ \E_z\sqrt{c-z}=\sqrt c\left[1-\frac1{8dc^2}
+ -\frac{15}{128d(d+2)c^4}+O(d^{-3})\right].
+\]
+In particular $c=1$ gives the asserted spherical expansion. To track the radial terms, put $\eta=\E T$, $s=\E T^2$. Before the $Z^{-1/d}$ radius normalization the moments satisfy
+\begin{align*}
+ \frac{\E D}{\sqrt2}
+ &=1-\frac{\eta+1/8}{d}
+ +\frac{\,(3s-\eta^2)/4+\eta/8-15/128\,}{d^2}
+ +O_\delta(d^{-3}),\\
+ \frac{\E D^2}{2}&=1-\frac{2\eta}{d}+\frac{2s}{d^2}+O_\delta(d^{-3}).
+\end{align*}
+Indeed $\sqrt{\cosh h}=1+h^2/4+O(h^4 e^{|h|})$ and $(\cosh h)^{-2}=1+O(h^2)$, with the analogous bound at power $-4$. Expand $e^{-A/d}$ to second order and use $\E A^2=(s+\eta^2)/2$, $\E H^2=2(s-\eta^2)$. All discarded terms are bounded in expectation by $C_\delta d^{-3}$, since any fixed polynomial in $T+U$ times $e^{(T+U)/d}$ has bounded expectation uniformly for $d$ large enough. The second identity is the expansion of $\E e^{-2T/d}$. Subtracting the square of the first moment and multiplying by $Z^{-2/d}$ gives
+\[
+ V(L)=\frac{1}{2d}+
+       \frac{\,7/16+\Psi(L)\,}{d^2}+O_\delta(d^{-3}),
+ \qquad
+ \Psi(L)=-\log Z-\E T+\Var(T).
+\]
+Lavault obtained this coefficient for fixed bounded radial profiles and separately for the ball \cite[Theorem 5]{Lavault}; the uniformity here allows optimizing $L$ to depend on $d$.
+
+For $0<L<\infty$ integral evaluation gives $\eta=1-L/(e^L-1)$ and $\Var(T)=1-L^2 e^L/(e^L-1)^2$. Hence
+\[
+ \Psi'(L)=\frac{Le^L}{(e^L-1)^2}\left[L\coth(L/2)-3\right].
+\]
+The bracket increases strictly from $-1$ to infinity, as $\sinh t\cosh t>t$ for $t>0$. Thus $\Psi$ has a unique minimum $L_*>0$, strictly below $\Psi(\infty)=0$. Since $\Psi$ tends to zero at infinity and its minimum is strictly negative, it is uniformly separated from its minimum outside any neighborhood of $L_*$. Comparing each optimizing parameter with the fixed $L_*$ and using the uniform expansion forces convergence to $L_*$. This proves convergence of the parameters and of the minimum value.
+
+\end{proof}
+
+\section*{Scope and verification}
+The result concerns all positive finite volumes, all Lebesgue measurable competitors, and extended variance taking infinite value when the second moment diverges. We prove uniqueness of the optimizing radius in dimension five and make no such claim in dimensions at least six. The interval theorem, strict cavity improvement and classical ball moment formulas are not claimed as new; the proof includes independent derivations. The Lean formalization uses actual Euclidean Lebesgue measure, conditional-product sampling, and the geometric optimizer statements rather than an abstract assumed kernel. Absence of prior work after a bounded literature search does not establish absolute priority.
+
+\section*{AI disclosure}
+The proofs were generated, formalized and independently cross-checked using AI. No human authorship or human peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Steinerberger} S. Steinerberger, \emph{Some open problems}, version dated 31 March 2026, \S28 (Geometric probability), p.~30. \url{https://faculty.washington.edu/steinerb/openproblems.pdf}. Section numbers differ between versions.
+\bibitem{Lavault} A. Lavault, \emph{The Ball Fails to Minimize the Variance of Euclidean Distances in Dimensions Five and Higher}, Hexagon 2612.04687v1, 20 December 2026. \url{https://hexagonmath.org/2612.04687v1}.
+\bibitem{FM} R. L. Frank and R. W. Matzke, \emph{Minimizers for an aggregation model with attractive--repulsive interaction}, Arch. Ration. Mech. Anal. \textbf{249} (2025), article 15. \url{https://doi.org/10.1007/s00205-025-02084-1}.
+\bibitem{CPT} D. Carazzato, A. Pratelli and I. Topaloglu, \emph{On the existence of minimizing sets for a weakly-repulsive non-local energy}, Pure Appl. Anal. \textbf{6} (2024). \url{https://doi.org/10.2140/paa.2024.6.995}.
+\end{thebibliography}
+\end{document}
