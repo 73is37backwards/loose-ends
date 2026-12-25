@@ -833,3 +833,13 @@ import problems.fu_li_reverse_rogozin.lean.main
 #print axioms ReverseRogozin.reverse_rogozin_iid_exponential_sharp
 #print axioms ReverseRogozin.reverse_rogozin_common_mode
 #print axioms ReverseRogozin.reverse_rogozin_asymmetric_reduction
+
+#print axioms ReverseRogozin.Heterogeneous.exponential_alignment
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_mode
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_sharp
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_fin_entropy
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_equal_peak
