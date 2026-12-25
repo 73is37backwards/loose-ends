@@ -42,7 +42,7 @@
 
   /* ---- the object of a problem. The page opens with a picture of it; the 3D code is loaded when somebody reaches for it, and
      only stays if the machine draws it with ease. The first frame is the same as the picture. ---- */
-  const box = document.querySelector('.obj'), here = document.currentScript.src, code = ['solid', 'objects'].map(x => new URL(x + '.js', here).href); let v = null, state = 0;
+  const box = document.querySelector('.obj'), code = box ? box.dataset.code.split(' ').map(x => new URL(x, location.href).href) : []; let v = null, state = 0;
   if (box) {
     const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }), frame = () => new Promise(r => requestAnimationFrame(r));
     const bring = async () => {

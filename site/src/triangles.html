@@ -3,7 +3,7 @@
   <div class="stick"><div class="disc"><canvas class="paper" id="stage" role="img" aria-label="Points on a circle and the triangles between them"></canvas><div class="pins" id="pins"></div></div></div>
   <div class="steps">
     <div class="step" data-s="hero"><div>
-      <p class="tag refuted"><a href="p/oneill_spiro_s3.html">A conjecture by O’Neill and Spiro, 2021. Refuted</a></p>
+      {{tag}}
       <h1>How few triangles fill a circle?</h1>
       <p>Place triangles on a circle until no more fit. Two mathematicians predicted how many that takes. Far fewer are enough.</p>
       <noscript><p>The drawings on this page need JavaScript. <a href="p/oneill_spiro_s3.html">Read the result</a> without it.</p></noscript>
@@ -72,9 +72,9 @@
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>What is certain, and why</h2></div>
   <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
-    <tr><td>$3n-8$ triangles are enough, for every $n\ge 3$</td><td>Checked in Lean</td><td><a data-lean="exists_saturated_fan">exists_saturated_fan</a></td></tr>
-    <tr><td>At least $n$ are always needed, for every $n\ge 4$</td><td>Checked in Lean</td><td><a data-lean="linear_lower_bound">linear_lower_bound</a></td></tr>
-    <tr><td>No positive multiple of $n\log_2 n$ is a lower bound for all large $n$</td><td>Checked in Lean</td><td><a data-lean="refutes_logarithmic_lower_bound">refutes_logarithmic_lower_bound</a></td></tr>
+    <tr><td>$3n-8$ triangles are enough, for every $n\ge 3$</td><td>Checked in Lean</td><td>{{lean problems/oneill_spiro_s3/lean/main.lean exists_saturated_fan}}</td></tr>
+    <tr><td>At least $n$ are always needed, for every $n\ge 4$</td><td>Checked in Lean</td><td>{{lean problems/oneill_spiro_s3/lean/main.lean linear_lower_bound}}</td></tr>
+    <tr><td>No positive multiple of $n\log_2 n$ is a lower bound for all large $n$</td><td>Checked in Lean</td><td>{{lean problems/oneill_spiro_s3/lean/main.lean refutes_logarithmic_lower_bound}}</td></tr>
     <tr><td>About $3n/2$ are needed when $n$ is large</td><td>Published by O’Neill and Spiro</td><td><a href="https://arxiv.org/abs/2109.09931">Proposition 4.5</a></td></tr>
     <tr><td>The minimum for small circles</td><td>Computer search, not in Lean</td><td><a href="#mins">Table above</a></td></tr>
     <tr><td>The exact minimum for every $n$</td><td>Open</td><td><a href="#play">Your turn</a></td></tr>
@@ -85,4 +85,4 @@
   </div>
 </div></section>
 
-<a class="room link" href="circle.html" style="--t:var(--number)"><canvas class="paper disc" data-room="circle" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag">A conjecture from 2023. Proved</p><h2>Paint this circle</h2><p>Use two colours, any way you like. One triangle always catches you.</p></div><span class="btn">Start</span></div></a>
+{{next}}

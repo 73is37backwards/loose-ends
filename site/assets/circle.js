@@ -148,6 +148,5 @@
     was = now3; since = performance.now(); beat.set(c); wind.wake();
   }
   onTheme(() => { mkRamp(); map.draw(); });
-  document.querySelector('[data-lean]').href = 'https://github.com/73is37backwards/loose-ends/blob/main/problems/dfpp_nearly_ramsey_triangles/lean/main.lean#L516';
   choose(shape.a, shape.b);
 })();

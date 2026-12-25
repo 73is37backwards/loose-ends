@@ -23,9 +23,9 @@
     $('#live').textContent = a + (sel === 1 ? '1 divides 1, and they share only 1: it is gold and blue at once.' : R.gold[sel] ? `${d} divides ${num(sel)}, so it is gold.` : R.blue[sel] ? `${d} and ${num(sel)} share only 1, so it is blue.` : `${d} does not divide ${num(sel)}, but they share ${g}. It is neither.`);
   }
   function halt() { run = null; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); }
-  function go(a, b, ms, quiet) { if (calm.matches) { n = m = b; tell(); halt(); seed.wake(); return; } sel = 0; run = { a: Math.log(a), b: Math.log(b), ms }; if (!quiet) $('#run').textContent = 'Pause'; why(); seed.wake(); }
+  function go(a, b, ms, quiet) { if (calm.matches) { n = m = b; tell(); halt(); seed.wake(); return; } sel = 0; run = { a: Math.log(a), b: Math.log(b), ms, quiet }; if (!quiet) $('#run').textContent = 'Pause'; why(); seed.wake(); }
   function pick(i) { if (run && i) { halt(); } if (i === sel) return; if (i && sel) grow = 0; sel = i; why(); seed.wake(); }
-  $('#run').onclick = () => { if (run) return halt(); const a = n >= R.LIM ? 1 : n; go(a, R.LIM, 1200 + 7000 * (1 - Math.log(a) / LOG)); };
+  $('#run').onclick = () => { if (run && !run.quiet) return halt(); const a = n >= R.LIM ? 1 : n; go(a, R.LIM, 1200 + 7000 * (1 - Math.log(a) / LOG)); };
   far.oninput = () => { if (run) halt(); sel = 0; keys = false; sliding = true; n = at(+far.value); tell(); sliding = false; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); seed.wake(); };
   const el = seed.el, near = e => { const r = el.getBoundingClientRect(); return seed.hit(e.clientX - r.left, e.clientY - r.top, m); };
   el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !run) { keys = false; pick(near(e)); } });
@@ -92,6 +92,5 @@
   const slide = $('#at'); put(slide, back(cut)); slide.oninput = () => { cut = at(+slide.value); read(); plot.wake(); }; read();
   { const e = plot.el; const to = ev => { const r = e.getBoundingClientRect(), m = room(r.width); cut = at(clamp((ev.clientX - r.left - m.l) / (r.width - m.l - m.r)) * 1000); put(slide, back(cut)); read(); plot.wake(); }; e.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.pressure) to(ev); }); e.addEventListener('pointerdown', to); }
 
-  document.querySelector('[data-lean]').href = 'https://github.com/73is37backwards/loose-ends/blob/main/problems/zelinsky_anti_tau/lean/ZelinskyComplete.lean#L12';
   window.__race = { R, get n() { return n; }, get m() { return m; }, get sel() { return sel; }, get running() { return !!run; }, get mode() { return mode; }, get cut() { return cut; }, seed };
 })();

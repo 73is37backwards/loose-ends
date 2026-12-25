@@ -65,6 +65,7 @@ pasteczka_mixed_hardy | All those in the range that was still open. On one edge 
 prime_tournament_blowup_saturation | With one separate arrow added to the blow-up, a fixed number, known exactly, if the tournament extends by one point in a suitably symmetric way. Otherwise the count grows in proportion to the host.
 pure_sparse_gapsets_growth | By a factor that tends to $1+\sqrt2\approx2.414$ at each step.
 rainbow_ap_supersaturation | A number proportional to $n^2$, when each colour is used $n$ times. No larger order is possible.
+reduced_body_max_area | Its area is always below $(\pi+\sqrt3)/6$, about 0.812, and can come as close to it as you like. The old guess was 0.785.
 relative_tau_spectrum | For any polynomial with integer coefficients and any divisor count, a finite test decides it and describes all the solutions.
 rivera_kth_roots | On two or more points $c$, only if $c(c-1)$ divides $k$. This holds for every positive $k$.
 serradilla_merinero_gap_swaps | Exactly when a condition holds that can be checked at the start, without carrying out the swaps.
@@ -86,4 +87,3 @@ zelinsky_anti_tau | Yes, up to every number greater than 3.
 zelinsky_cyclotomic | No. One polynomial has infinitely many solutions and none of the proposed form, and no fixed set of primes is enough for every polynomial of this type.
 zelinsky_primitive_density | Yes. The share of those that are not tends to zero.
 zelinsky_square_gaps | Yes, once the squares are large enough. The proof gives an explicit, enormous threshold.
-reduced_body_max_area | Its area is always below $(\pi+\sqrt3)/6$, about 0.812, and can come as close to it as you like. The old guess was 0.785.

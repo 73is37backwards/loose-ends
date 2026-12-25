@@ -1,0 +1,5 @@
+# one line per problem: two branches that add different ones are both right
+problems.txt merge=union
+answers.txt merge=union
+heroes.txt merge=union
+assets/o/*.avif binary

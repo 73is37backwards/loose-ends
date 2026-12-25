@@ -2,7 +2,7 @@
 <section class="hero" style="--t:var(--number)">
   <canvas class="paper disc" id="ring" tabindex="0" role="application" aria-label="A ring painted in two colours with seven points turning inside. Arrow keys move the brush, space paints."></canvas>
   <div class="wrap"><div class="txt">
-    <p class="tag"><a href="p/dfpp_nearly_ramsey_triangles.html">A conjecture by Damásdi, Frankl, Pach and Pálvölgyi, 2023. Proved</a></p>
+    {{tag}}
     <h1>Paint this circle. You cannot escape.</h1>
     <p>A triangle of one fixed shape turns inside. Drag along the rim and try to stop its three corners from sharing a colour.</p>
     <noscript><p>The drawings on this page need JavaScript. <a href="p/dfpp_nearly_ramsey_triangles.html">Read the result</a> without it.</p></noscript>
@@ -46,7 +46,7 @@
   <div class="head"><h2>What is certain, and why</h2><p>“Cannot be avoided” means that every painting has three points of one colour forming the shape as closely as you like. For 1 : 2 : 4 the match is always exact.</p></div>
   <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
     <tr><td>Four shapes, and all triangles with a diameter as a side, cannot be avoided</td><td>Published by Damásdi, Frankl, Pach and Pálvölgyi; also checked in Lean</td><td><a href="https://doi.org/10.5070/C6.68671">Theorem 1.6</a></td></tr>
-    <tr><td>Every other shape can be avoided, with a margin (their Conjecture 4.1)</td><td>Proved here and checked in Lean</td><td><a data-lean="conjecture41">conjecture41</a></td></tr>
+    <tr><td>Every other shape can be avoided, with a margin (their Conjecture 4.1)</td><td>Proved here and checked in Lean</td><td>{{lean problems/dfpp_nearly_ramsey_triangles/lean/main.lean conjecture41}}</td></tr>
     <tr><td>Seven points always contain a 1 : 2 : 4 triangle in one colour</td><td>The argument above; all 128 cases run in your browser</td><td><a href="#why">Above</a></td></tr>
   </tbody></table>
   <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
@@ -54,4 +54,4 @@
     <div class="row"><a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/dfpp_nearly_ramsey_triangles/paper.pdf">Read the paper</a><a class="btn line" href="https://arxiv.org/abs/2504.10687v2">Original conjecture</a></div>
   </div>
 </div></section>
-<a class="room link" href="race.html" style="--t:var(--algebra)"><canvas class="paper disc" data-room="race" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag">A conjecture from 2002. Proved</p><h2>A race between numbers</h2><p>Blue numbers against gold ones, up to any limit you choose. After 3, blue is always ahead.</p></div><span class="btn">Start</span></div></a>
+{{next}}

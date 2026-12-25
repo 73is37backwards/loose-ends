@@ -67,7 +67,7 @@ math{font-size:1.06em}msqrt,mroot{margin-right:var(--root,0)}math[display=block]
 /* catalogue */
 .intro{padding-block:clamp(24px,5vh,64px) 0}
 .intro p{font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.38;letter-spacing:-.014em;max-width:none;margin-top:var(--s3)}
-.beads{aspect-ratio:28.84/2.84;margin-block:var(--s4)}.beads canvas{width:100%;height:100%}
+.beads{--r:var(--r1);--c:var(--c1);aspect-ratio:calc(var(--c) - .16)/calc(var(--r) - .16);margin-block:var(--s4)}.beads canvas{width:100%;height:100%}
 /* everything above this line stays while the list moves under it */.has{margin-left:auto;display:inline-flex;align-items:center;gap:8px}.has::before{content:"";border-left:8px solid;border-block:5px solid transparent}
 .door{padding-block:var(--s4);display:grid;gap:var(--s3)}
 .bar{position:sticky;top:0;z-index:15;background:var(--bg);padding-top:16px}.bar::after{content:"";display:block;height:2px;background:var(--line)}
@@ -89,7 +89,7 @@ math{font-size:1.06em}msqrt,mroot{margin-right:var(--root,0)}math[display=block]
 /* where one line is not enough the filters have a line of their own, and on a phone they open under a button */
 @media(max-width:1320px){.tools{gap:12px 8px}.tog,.drop>button{padding:0 8px}}@media(max-width:1240px){#drops{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px 8px}}
 .panel-d.open{visibility:visible;clip-path:inset(0 -60px -80px);transition:clip-path var(--move) var(--ease),visibility 0s}
-.tools{position:relative}.drop.who{position:static}.panel-d.wide{left:0;right:0;columns:7;column-gap:4px;padding:12px}
+.tools{position:relative}.drop.who{position:static}.panel-d.wide{--k:7;--r:var(--r7);left:0;right:0;padding:12px}.panel-d.wide.open,.panel-d.wide{display:grid;grid-auto-flow:column;grid-template:repeat(var(--r),auto)/repeat(var(--k),minmax(0,1fr));column-gap:4px}
 /* fields carry their colour as a bead */
 .opt{width:100%;break-inside:avoid;display:flex;align-items:center;gap:12px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 0 no-repeat;color:inherit;font-weight:500;line-height:1.25;text-align:left;padding:8px 12px;min-height:40px;transition:background-size var(--fast) var(--ease),background-color var(--fast),color var(--fast)}
 .opt[aria-checked=true]{color:var(--bg);background-size:100% 100%}.opt[aria-checked=true] .c{color:inherit;opacity:.7}
@@ -193,14 +193,14 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 .say{min-height:3.1em}
 .foot{padding-block:var(--s5);font-size:.98rem;color:var(--soft)}.foot .wrap{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between}
 
-@media(max-width:1000px){.panel-d.wide{columns:4}.body{grid-template-columns:minmax(0,1fr)}aside{position:static}aside dl{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3)}aside dl>div{min-width:0}}
+@media(max-width:1000px){.panel-d.wide{--k:4;--r:var(--r4)}.body{grid-template-columns:minmax(0,1fr)}aside{position:static}aside dl{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3)}aside dl>div{min-width:0}}
 @media(max-width:860px){.stick{position:sticky}.stick .disc{width:min(84vw,36svh);top:64px;right:50%;transform:translateX(50%)}.step{align-items:flex-end;padding-bottom:28px}.step>div,.step:first-child>div{width:100%;gap:12px;min-height:calc(64svh - 108px);align-content:start}.step h1{font-size:clamp(2.3rem,11vw,4.4rem)}.step p{font-size:1.06rem;max-width:none}.game{grid-template-columns:1fr;gap:var(--s3)}}
 @media(max-width:560px){.chart{font-size:16px}.mins{font-size:14px}.mins td,.mins th{padding:12px 0 12px 4px}.mins th{font-size:13px}.read b{font-size:2rem}}
 @media(max-width:760px){
   :root{--pad:20px;--s5:56px}body{font-size:1.06rem}.nav .wrap{height:64px;gap:8px}.nav .tray>a{font-size:.94rem;padding:0 8px}.brand{font-size:1.1rem}.theme button:not([aria-pressed=true]),.theme .thumb{display:none}.theme.tray>button[aria-pressed=true]{color:var(--ink)}
   .find input{height:54px;font-size:1.12rem;padding-left:48px}.find svg{left:16px;top:16px;width:22px;height:22px}.find button{right:8px;top:7px}
   .bar{position:static}.tools{gap:8px 4px}#drops{gap:8px 4px}#more{display:flex}#more[aria-expanded=false]~#drops{display:none}.tools .tray{width:100%}.tools .tray button{flex:1;padding:0 4px;font-size:.94rem;gap:4px}.drop{position:static}.tools{position:relative}.tog,.drop>button{height:44px;padding:0 8px;font-size:.96rem}.drop.right{margin-left:0}
-  .panel-d,.drop.right .panel-d{left:0;right:0;width:auto!important}.panel-d.wide{columns:2}.wide .opt{padding-inline:8px;font-size:.92rem}.lab .read{grid-template-columns:1.5fr .8fr 1.1fr}.lab .read b{font-size:1.4rem}
+  .panel-d,.drop.right .panel-d{left:0;right:0;width:auto!important}.panel-d.wide{--k:2;--r:var(--r2)}.beads{--r:var(--r2);--c:var(--c2)}.wide .opt{padding-inline:8px;font-size:.92rem}.lab .read{grid-template-columns:1.5fr .8fr 1.1fr}.lab .read b{font-size:1.4rem}
   .cards{gap:12px 4px}.card{padding:0 12px 16px}.pic{margin-inline:-12px}.card .q{font-size:1rem}.card .t{min-height:9.75rem}.card .by,.card .tag{font-size:.86rem}
   .top{margin-top:-64px;padding-top:64px;display:block;min-height:0}.top .txt{padding-block:var(--s3) 0}.top figure{position:static}.obj{--pan:0;position:relative;inset:auto;height:min(92vw,56vh)}.top figcaption{position:static;width:auto;padding:0 var(--pad) 28px;text-align:left}
   .room .txt{grid-template-columns:1fr;justify-items:start}.room .txt>div{max-width:none}.room .disc{width:min(86vw,40svh);top:88px;right:50%;transform:translateX(50%)}.foot .wrap{display:grid}

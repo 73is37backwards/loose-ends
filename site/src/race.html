@@ -2,7 +2,7 @@
 <section class="hero play" style="--t:var(--algebra)">
   <canvas class="paper disc" id="sun" tabindex="0" role="application" aria-label="The numbers from 1 on, in a spiral, blue, gold or grey. Arrow keys move from number to number."></canvas>
   <div class="wrap"><div class="txt">
-    <p class="tag"><a href="p/zelinsky_anti_tau.html">A conjecture by Zelinsky, 2002. Proved</a></p>
+    {{tag}}
     <h1>A race between numbers</h1>
     <p>Some numbers are <mark class="blue">blue</mark> and some are <mark class="sun">gold</mark>. Zelinsky predicted that from 4 on, blue is always ahead.</p>
     <noscript><p>The drawings on this page need JavaScript. <a href="p/zelinsky_anti_tau.html">Read the result</a> without it.</p></noscript>
@@ -49,7 +49,7 @@
   <div class="head"><h2>What is certain, and why</h2><p>Up to every whole number greater than 3 there are strictly more blue numbers than gold ones.</p></div>
   <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
     <tr><td>Blue is ahead from some number on</td><td>Published by Zelinsky in 2002</td><td><a href="https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf">Theorem 58</a></td></tr>
-    <tr><td>Blue is ahead from 4 on (his Conjecture 56)</td><td>Proved here and checked in Lean</td><td><a data-lean="conjecture56">conjecture56</a></td></tr>
+    <tr><td>Blue is ahead from 4 on (his Conjecture 56)</td><td>Proved here and checked in Lean</td><td>{{lean problems/zelinsky_anti_tau/lean/ZelinskyComplete.lean conjecture56}}</td></tr>
     <tr><td>The colours and scores on this page, up to 10,000</td><td>Counted in your browser from the definitions</td><td><a href="#main">Above</a></td></tr>
   </tbody></table>
   <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
@@ -57,4 +57,4 @@
     <div class="row"><a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/zelinsky_anti_tau/paper.pdf">Read the paper</a><a class="btn line" href="https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf">Original conjecture</a></div>
   </div>
 </div></section>
-<a class="room link" href="triangles.html" style="--t:var(--analysis)"><canvas class="paper disc" data-room="s3" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag refuted">A conjecture from 2021. Refuted</p><h2>How few triangles fill a circle?</h2><p>Two mathematicians made a prediction. One picture shows that it was wrong.</p></div><span class="btn">Start</span></div></a>
+{{next}}

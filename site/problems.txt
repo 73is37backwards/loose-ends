@@ -65,6 +65,7 @@ pasteczka_mixed_hardy | Analysis | 2015 | Pasteczka | Which mixed averages stay 
 prime_tournament_blowup_saturation | Graph theory | 2026 | Bošković, Keszegh | How many arrows are needed when the tournament cannot be decomposed?
 pure_sparse_gapsets_growth | Algebra | 2021 | Almeida Filho, Bernardini | How fast do these sparse sets of gaps multiply?
 rainbow_ap_supersaturation | Combinatorics | 2003 | Jungić, Licht, Mahdian, Nešetřil, Radoičić | How many three-colour progressions must appear in a fair colouring?
+reduced_body_max_area | Geometry | 2005 | Lassak, Kominers | How large can a shape of width 1 be if any trimming makes it narrower?
 relative_tau_spectrum | Number theory | 2021 | Abel, Lauer, Redi | Which divisor counts can divide a given polynomial in the same number?
 rivera_kth_roots | Combinatorics | 2026 | Rivera | When do even and odd k‑th roots of the identity cancel out?
 serradilla_merinero_gap_swaps | Algebra | 2026 | Serradilla-Merinero | When can the large gaps of a semigroup be swapped all the way to the end?
@@ -86,4 +87,3 @@ zelinsky_anti_tau | Number theory | 2002 | Zelinsky | Are there more numbers cop
 zelinsky_cyclotomic | Number theory | 2023 | Muttika | Do two or three small primes always suffice to solve these divisor equations?
 zelinsky_primitive_density | Number theory | 2002 | Zelinsky | Are most tau numbers built from smaller ones?
 zelinsky_square_gaps | Number theory | 2002 | Zelinsky | Is there a tau number between any two large consecutive squares?
-reduced_body_max_area | Geometry | 2005 | Lassak, Kominers | How large can a shape of width 1 be if any trimming makes it narrower?

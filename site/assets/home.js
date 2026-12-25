@@ -123,8 +123,6 @@
   $('#mins').innerHTML = `<caption class="sr">Fewest triangles for small circles</caption><tr>${cell('th', 'Points')}${M.map(m => cell('td', m.n)).join('')}</tr><tr>${cell('th', 'Proof, 3n − 8')}${M.map(m => cell('td', 3 * m.n - 8)).join('')}</tr><tr>${cell('th', 'True minimum')}${M.map(m => cell('td', m.min, m.min < 3 * m.n - 8 ? 'now' : '')).join('')}</tr>`;
 
   /* line numbers live in one place, checked by site/tests */
-  const LEAN = { exists_saturated_fan: 258, linear_lower_bound: 248, refutes_logarithmic_lower_bound: 287 };
-  $$('[data-lean]').forEach(a => a.href = 'https://github.com/73is37backwards/loose-ends/blob/main/problems/oneill_spiro_s3/lean/main.lean#L' + LEAN[a.dataset.lean]);
 
   Shell.tray($('#sizes')); reseed(); enter(0); measure(); q = goal; start(6);
   window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, get scene() { return SCENES[scene]; } };

@@ -10,17 +10,20 @@
     ['decade', 'Period', c => [decade(c)]],
     ['who', 'Posed by', people],
     ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Paper and checks']],
-    ['author', 'Result by', c => [c.dataset.author], ['Álex Lidón Murcia', 'AI-generated']],
+    ['author', 'Result by', c => [c.dataset.author]],
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
   ];
-  const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => 'PRa'.indexOf(a.dataset.outcome[0]) - 'PRa'.indexOf(b.dataset.outcome[0]) || a.dataset.outcome.localeCompare(b.dataset.outcome) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
+  const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
+  const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => rank(a) - rank(b) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
   let hits = null; const state = { q: '', sort: 'old', own: false }, vals = new Map(cards.map(c => [c, Object.fromEntries(FACETS.map(f => [f[0], f[2](c)]))])), opts = [], drops = [];
   for (const [k] of FACETS) state[k] = new Set();
 
   /* ---- menus ---- */
   function drop(label, cls) {
     const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d'); p.setAttribute('role', 'menu'); p.setAttribute('aria-label', label); d.append(p);
-    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) setTimeout(() => p.querySelector('.opt').focus({ preventScroll: true }), 30); } };
+    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
+    /* a menu that is still opening cannot take the focus: try again in the next frame, not after a guessed time */
+    const enter = k => { const x = p.querySelector('.opt'); x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
     b.onclick = e => o.open(!p.classList.contains('open'), e.detail === 0);
     d.addEventListener('keydown', e => { const L = [...p.children], i = L.indexOf(document.activeElement); if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && p.classList.contains('open')) { e.preventDefault(); L[(i + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); } else if (e.key === 'ArrowDown' && i < 0) { e.preventDefault(); o.open(true, true); } });
     d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) o.open(false); });
@@ -31,7 +34,7 @@
   addEventListener('pointerdown', e => { if (!e.target.closest('.drop')) drops.forEach(d => d.open(false)); });
   for (const [k, title, , fixed] of FACETS) {
     if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
-    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) o.p.classList.add('wide');
+    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
       const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); b.append(el('span', '', v), c); if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
       b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });
@@ -39,7 +42,7 @@
   }
   /* on a phone the filters open under a button; it is open when somebody comes with some of them chosen */
   const more = $('#more'), open = v => { more.setAttribute('aria-expanded', v); if (!v) drops.forEach(d => d !== sorter && d.open(false)); }; more.onclick = () => open(more.getAttribute('aria-expanded') !== 'true');
-  const sorter = drop('Oldest first', 'right'); sorter.p.setAttribute('aria-label', 'Order'); for (const k in SORT) { const b = el('button', 'opt'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'menuitemradio'); b.append(el('span', '', SORT[k][0])); b.onclick = () => { state.own = k !== 'best'; if (state.own) state.sort = k; sorter.open(false); sorter.b.focus(); apply(); }; sorter.p.append(b); }
+  const sorter = drop('Oldest first', 'right'); sorter.p.setAttribute('aria-label', 'Order'); for (const k in SORT) { const b = el('button', 'opt'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'menuitemradio'); b.append(el('span', '', SORT[k][0])); b.onclick = () => { state.own = k !== 'best'; state.sort = state.own ? k : 'old'; sorter.open(false); sorter.b.focus(); apply(); }; sorter.p.append(b); }
   /* the button keeps the width of its longest label */
   { const w = Object.values(SORT).map(s => { sorter.t.textContent = s[0]; return sorter.t.offsetWidth; }); sorter.t.style.minWidth = Math.max(...w) + 'px'; }
 
@@ -50,7 +53,7 @@
   /* ---- the tray of beads: one per problem, up when it matches ---- */
   const COL = { Proved: 'leaf', Refuted: 'red', Partial: 'sun' }, base = [...cards], lift = base.map(() => 0), want = base.map(() => 1), speed = base.map(() => 0);
   const beads = new Flat($('#beads'), (g, w, h, t, dt) => {
-    const rows = w / h < 6 ? 5 : 3, cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0; let busy = false;
+    const rows = +getComputedStyle($('.beads')).getPropertyValue('--r'), cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0; let busy = false;
     for (let i = 0; i < N; i++) {
       if (calm.matches) { lift[i] = want[i]; speed[i] = 0; } else { speed[i] += ((want[i] - lift[i]) * 190 - speed[i] * 17) * dt; lift[i] += speed[i] * dt; if (Math.abs(want[i] - lift[i]) + Math.abs(speed[i]) > .004) busy = true; else { lift[i] = want[i]; speed[i] = 0; } }
       const k = Math.max(0, lift[i]), p = [x0 + Math.floor(i / rows) * d, y0 + i % rows * d]; g.globalAlpha = .3 + .7 * Math.min(1, k); Flat.dot(g, p, d * (.09 + .29 * k), Flat.P[COL[base[i].dataset.outcome]]);
@@ -61,7 +64,7 @@
   /* ---- filtering, with every card gliding to its new place ---- */
   /* the search reads every README. They come when somebody goes to the search; until then it knows what the cards say */
   let ix = Find.index(Object.fromEntries(cards.map(c => [c.dataset.s, { q: c.querySelector('.q').textContent, who: c.dataset.who, author: c.dataset.author, field: c.dataset.field, year: c.dataset.year, outcome: c.dataset.outcome, title: c.dataset.words }]))), full = false, asked = false;
-  const read = () => { if (asked) return; asked = true; fetch('assets/texts.json').then(r => r.json()).then(t => { ix = Find.index(t); full = true; if (state.q) apply(); }).catch(() => { asked = false; }); };
+  const read = () => { if (asked) return; asked = true; fetch($('#all').dataset.texts).then(r => r.json()).then(t => { ix = Find.index(t); full = true; if (state.q) apply(); }).catch(() => { asked = false; }); };
   const by = new Map(cards.map(c => { const e = c.querySelector('.by'); return [c, [e, e.textContent]]; })), marks = !!(window.CSS && CSS.highlights && window.Highlight);
   /* a card that is there for something it does not show says what, in the place of its year and names. The words that were found are marked */
   function tell(list) {
@@ -88,6 +91,8 @@
     const g = grid.getBoundingClientRect(); for (const [c, a] of old) if (!will.has(c) && near(a)) { const x = el('div', 'ghost'), src = [...c.querySelectorAll('img')].find(m => getComputedStyle(m).display !== 'none'), cp = src.cloneNode(); x.setAttribute('aria-hidden', 'true'); x.style.cssText = `position:absolute;pointer-events:none;left:${a.left - g0.left}px;top:${a.top - g.top}px;width:${a.width}px`; cp.loading = 'eager'; cp.decoding = 'sync'; x.append(cp); grid.append(x); x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.82)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); }
   }
   const say = n => `${n} ${n === 1 ? 'problem' : 'problems'}`;
+  /* the address follows the search, but not on every key: Safari refuses more than a hundred changes in a few seconds */
+  let address = null, soon = 0; const save = () => { clearTimeout(soon); if (address === null) return; try { history.replaceState(null, '', address); address = null; } catch { soon = setTimeout(save, 2000); } }; addEventListener('pagehide', save); addEventListener('click', save, true);
   function apply(animate = true, write = true) {
     hits = state.q ? Find.query(ix, state.q) : null; const order = hits && !state.own ? 'best' : state.sort;
     const list = base.filter(c => ok(c)).sort(SORT[order][1]), n = list.length, active = !!state.q || FACETS.some(([k]) => state[k].size), set = new Set(list);
@@ -100,7 +105,7 @@
     if (!n) $('#none p').textContent = hits && !hits.list.length ? `Nothing found for “${state.q}”.` : 'No problem matches all of this.'; $('#reset').hidden = !active; $('#none').hidden = n > 0;
     base.forEach((c, i) => want[i] = set.has(c) ? 1 : 0); beads.wake();
     tell(list); arrange(list, animate && !calm.matches); mark(list);
-    if (write) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.sort !== 'old' || state.own && hits) p.set('sort', state.sort); for (const [k] of FACETS) if (state[k].size) p.set(k, [...state[k]].join('~')); history.replaceState(null, '', p.size ? '?' + p : location.pathname); }
+    if (write) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.own && (hits || state.sort !== 'old')) p.set('sort', state.sort); for (const [k] of FACETS) if (state[k].size) p.set(k, [...state[k]].join('~')); address = p.size ? '?' + p : location.pathname; clearTimeout(soon); soon = setTimeout(save, 200); }
   }
   const type = v => { state.q = v; put($('#q'), v); }, clear = () => { type(''); for (const [k] of FACETS) state[k].clear(); apply(); };
   tray($('#outcome')); $('#outcome').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.outcome.clear(); if (b.dataset.v) state.outcome.add(b.dataset.v); apply(); };
