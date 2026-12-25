@@ -1,0 +1,46 @@
+name: Lean
+
+# Called by ci.yml when a change touches Lean.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only what this repository compiles is kept: Mathlib has a cache of its own, and comes in half a minute.
+      # With Mathlib inside, four copies filled the 10 GB of GitHub, main lost its copy, and every
+      # pull request compiled all the proofs again, for an hour. Lake looks at the sums of the files, so
+      # an old copy only saves work: what changed, and all that imports it, is compiled.
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: github.event_name != 'schedule'
+        with:
+          path: .lake/build
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        id: lean
+        with:
+          use-github-cache: false
+
+      - name: Check axioms
+        run: |
+          set -o pipefail
+          lake env lean .github/axioms.lean | tee axioms.txt
+          python3 .github/check_axioms.py .github/axioms.lean axioms.txt
+
+      # Also after a mistake in one proof: the others need not be compiled again.
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: ${{ !cancelled() && steps.lean.outcome != 'skipped' }}
+        with:
+          path: .lake/build
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}-${{ github.run_attempt }}

@@ -54,7 +54,7 @@ lake build problems.<slug>.lean.main
 lake env lean .github/axioms.lean
 ```
 
-Run Lean commands from the repository root. Read the actual toolchain pin in [lean-toolchain](lean-toolchain) and workflow in [.github/workflows/ci.yml](.github/workflows/ci.yml). If the cache or a check is unavailable, state what did not run. Use `pdflatex paper.tex` from the manuscript directory unless it documents a different build.
+Run Lean commands from the repository root. Read the actual toolchain pin in [lean-toolchain](lean-toolchain). [The CI workflow](.github/workflows/ci.yml) checks only what a change touches: [.github/changes.py](.github/changes.py) decides between the Lean build, the [website](site/README.md) and the reproduction manifest, and `build`, the required check, passes when all that was needed did. A new kind of file that some check reads goes there, with a case in its test. If the cache or a check is unavailable, state what did not run. Use `pdflatex paper.tex` from the manuscript directory unless it documents a different build.
 
 ## Git
 

@@ -1,22 +1,14 @@
 name: Website
 
+# Called by ci.yml when a change touches the website.
 on:
-  push:
-    branches: [main]
-    paths: ["site/**", "problems/**", "RESULTS.md", ".github/workflows/site.yml"]
-  pull_request:
-    paths: ["site/**", "problems/**", "RESULTS.md", ".github/workflows/site.yml"]
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
-concurrency:
-  group: site-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
