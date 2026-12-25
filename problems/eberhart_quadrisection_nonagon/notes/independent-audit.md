@@ -7,6 +7,7 @@
 - Carl Eberhart, *Revisiting the quadrisection problem of Jacob Bernoulli*, Forum Geometricorum 18 (2018), pp. 7–16; [arXiv:1611.06658v1](https://arxiv.org/abs/1611.06658), posted 21 November 2016, §6, Conjecture 1, PDF p. 7. The conjecture has two assertions: a global upper bound of `2n+1` quadrisections on a convex `(2n+1)`-gon and exact attainment of this count when sufficiently close to regular. We refute the global bound, not the near-regular assertion.
 - Eberhart, *A model for the space of convex quadrilaterals*, [arXiv:2609.26961v1](https://arxiv.org/abs/2609.26961), submitted 22 September 2026, [§5 Questions, full text](https://arxiv.org/html/2609.26961v1), PDF p. 10 / HTML line 192. It restates the global upper bound, explicitly records unsuccessful earlier attempts, and distinguishes possible quadrisections (two perpendicular bisectors) from genuine four-equal-area quadrisections. The result here proves the latter, not merely two area bisectors. The separate question in that same paragraph about the maximum finite number for quadrilaterals is not addressed.
 - The 2016 abstract speaks of perpendicular segments; the 2026 text of perpendicular lines. For the exhibited family, all crossings occur at the origin strictly inside the polygon (a whole unit ball is contained). Restricting either line to the polygon leaves a nondegenerate segment determining its supporting line; our distinct unordered line pairs thus remain distinct as pairs of segments.
+- **Prior refutation of the $2n+1$ bound**: John Seamons, [*Two Exact Witnesses for Perpendicular Quadrisection*](https://doi.org/10.5281/zenodo.23462455), Zenodo (version 1, 20 October 2026; concept DOI `10.5281/zenodo.23462454`), holds chronological priority for first refuting the $2n+1$ upper-bound clause via a strictly convex integer pentagon $(0,-20), (14,0), (12,9), (-12,9), (-14,0)$ (area $514$) with at least $7$ perpendicular quadrisections. The present integer nonagon is an independent, elementary, Lean 4-formalized strengthening refuting finiteness itself (exhibiting a continuum / open real interval of quadrisections for a convex odd-gon).
 - Both official arXiv version histories still showed only v1 when rechecked. The earlier theorem for triangles and the recent work on simplex quadrisections do not concern the present nine-vertex construction. Do not assert absolute priority beyond the literature searches, or claim central symmetry alone makes all orientations quadrisections; the construction depends on actual quarter-turn symmetry of the original octagon.
 
 ## Mathematical check
@@ -17,19 +18,21 @@ For `|t|<1/4`, both removed regions are contained in `[3,12]^2`, so `u=x+t y` an
 
 ## Exact Lean theorem and local check
 
-Source hashes at independent cold rebuild:
+Source hashes at final cold rebuild (matching `SHA256SUMS`):
 
-| Module | SHA-256 |
+| File | SHA-256 |
 |---|---|
-| `CornerCuts.lean` | `63e125ee01a999d4d1947cbcb45e067e0e0d285e934a6df50702f9314e6e08ef` |
-| `Crosses.lean` | `652ce9625602692436ed7e2d78a1df1b8c251e473ae37081dbc4f7d01c8c56f4` |
-| `Area.lean` | `ff03ee5aaad133949c7c3694e8a7a78e0c3345b3d14524b70cc4901540fecf0f` |
-| `Nonagon.lean` | `c5907e6fa2a32416288ed017601720a577a414eab6fda0a53ed7fb14381d665a` |
-| `Counterexample.lean` | `05429ce6db6ddd596453e2147b7150e1a1b1ec513df4432bdf47c3e7b0d6dfff` |
+| `lean/CornerCuts.lean` | `d0ea91577ff3ab4d2f473651c74848e1888a34d39df87441af79f4e205fde32c` |
+| `lean/Nonagon.lean` | `8a528f47638fb6a5f9e92c5127c682887d9dd272edc3966050e376f4667f0bf9` |
+| `lean/Crosses.lean` | `29e5fbeffa2766e6301610217d792f79ac1144be3f494847d44e11d535e613ed` |
+| `lean/Area.lean` | `0e8218b0494c4dd44ebff6b7fbd6b26131c3184d39294f468f22f7bd44a899d3` |
+| `lean/main.lean` | `9bdae1038d7925691e2edf4d157d251542442ff153b34a0a029359de3832d440` |
+| `scripts/check.py` | `4f1f9bd9491489656019afdf0d665bdc1c486516c353320bd713b13d304815dd` |
+| `scripts/audit.lean` | `99d7fb2695d6c40d15229996932892af7f8917bc7e9312724c52255565cfcb8d` |
 
-All five source modules were copied into a fresh private directory without their draft `.olean` objects and independently compiled in dependency order under the pinned repository toolchain with warnings-as-errors. The final theorem `Eberhart.eberhart_counterexample` literally gives a finite set V of card 9, a set K equal to its convex hull, compact and convex and with nonempty interior, K's actual Mathlib extreme points exactly V, and infinitely many unordered pairs C of genuine perpendicular lines with crossing interior and each actual Lebesgue area `volume K / 4`. No auxiliary premises. `Eberhart.continuum_quadrisections` gives the injective real-interval parameter family and `Eberhart.each_area_126` exact areas. Source-level scope matches the original question.
+All five source modules were copied into a fresh temporary directory without existing `.olean` objects via `scripts/check.py` and independently compiled in dependency order under the pinned repository toolchain with `-DwarningAsError=true` and default elaborator limits (no `set_option maxHeartbeats` increases). The final theorem `Eberhart.eberhart_counterexample` literally gives a finite set V of card 9, a set K equal to its convex hull, compact and convex and with nonempty interior, K's actual Mathlib extreme points exactly V, and infinitely many unordered pairs C of genuine perpendicular lines with crossing interior and each actual Lebesgue area `volume K / 4`. No auxiliary premises. `Eberhart.continuum_quadrisections` gives the injective real-interval parameter family and `Eberhart.each_area_126` exact areas. Source-level scope matches the original question.
 
-`AuditAllOwned` independently traversed the entire environment, selecting every owned declaration of all five listed modules, rather than auditing only the top theorem. All 164 declarations depended only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`. Exact cold-build log hash `92fd63b0273b908531993f13e16c5e72b49a4df2b3592688d1605d9fdd1aac8f`, all-owner audit source hash `f543b25888dfffe7dc036e7800a157803a68df33718f103afa4ecc0f96152aa6`, audit log hash `7a15a8ea6174c4f7f191cea93850973845398ca9b5be0625fd98a3f26652a0c6`. This is a local clean rebuild, not a claim about a publication commit or remote CI.
+`scripts/audit.lean` independently traversed the entire environment, selecting every owned declaration of all five committed modules, rather than auditing only the top theorem. All 164 owned declarations depended only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`, and `.github/check_axioms.py` confirmed all 6 headline theorems from `.github/axioms.lean`. This is a local clean rebuild; exact-head GitHub Actions CI remains a separate release gate.
 
 ## Independent rational verifier
 
@@ -45,4 +48,4 @@ Exact verifier SHA-256 `d6c516d3b305c8bcf00fabfc0975cdbe2867a4a691de1c353c3dfae7
 
 ## Final manuscript visual audit
 
-The final frozen two-page source `de248f239830bd6f51c6b570f6656faed22c20db2662fbb56853bb22da61b31d` and PDF `cbaa6421238b2b32048b82dc7dd395706f9d5b8c5715e1009e54f28a6a4431b6` were copied/hashed and rendered independently at 150 dpi. Both pages were individually visually inspected: legible mathematics, exact figure coordinates and labels, scope and both source citations present, no overlap or clipping, compact two-page layout. Mathematical review PASS. The earlier recommendation on wording of the 164-declaration audit was incorporated exactly, and both updated pages were rechecked. Any subsequent change requires recompiling and reviewing the exact final PDF again.
+The final frozen two-page source `paper.tex` (`ece6b3d56f53bbaa9472010b3b0d641f5bec4e07f1caeb621bb176cc63b7704f`) and PDF `paper.pdf` (`b41a302dfa15e5fb16e57fe0dfbc12b9abb498a1b4c1e5d3d4aecabd5d5f733c`) were compiled with `tectonic --reruns 2 paper.tex` (zero warnings or errors) and rendered at high resolution. Both pages were individually visually inspected: legible mathematics, exact figure coordinates and well-spaced labels (`(10,10)` and `18`), scope and all three citations (Eberhart 2016/2018, Eberhart 2026, Seamons 2026) present, no overlap or clipping, compact two-page layout. Visual and mathematical audit PASS. Any subsequent change requires recompiling and reviewing the exact final PDF again.

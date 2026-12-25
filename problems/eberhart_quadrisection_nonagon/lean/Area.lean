@@ -6,7 +6,6 @@ public import problems.eberhart_quadrisection_nonagon.lean.Crosses
 
 
 noncomputable section
-set_option maxHeartbeats 600000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
 namespace Eberhart
@@ -70,7 +69,7 @@ lemma octagon_Qpp_zero_area : (volume:Measure P) (octagon∩Qpp 0)=126 := by
   norm_num
   exact (ENNReal.eq_sub_of_add_eq' (by norm_num) (by norm_num : (126:ENNReal)+18=144)).symm
 
-/-- Actual area of the rational nonagon. -/
+/-- Actual area of the integer nonagon. -/
 theorem nonagon_area : (volume:Measure P) nonagon=504 := by
   have h:=sum_four_areas nonagon nonagon_closed.measurableSet 0
   rcases four_equal_areas 0 zero_slope with ⟨h1,h2,h3⟩

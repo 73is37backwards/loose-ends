@@ -7,7 +7,6 @@ public import problems.eberhart_quadrisection_nonagon.lean.Area
 
 
 noncomputable section
-set_option maxHeartbeats 600000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
 namespace Eberhart

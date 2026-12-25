@@ -8,11 +8,10 @@ public import Mathlib.Data.Set.Card
 
 
 noncomputable section
-set_option maxHeartbeats 1500000
 open Set
 namespace Eberhart
 
-/-- The nine rational vertices in counterclockwise order. -/
+/-- The nine integer vertices in counterclockwise order. -/
 def vertex (i:Fin 9):P := ![(12,3),(10,10),(3,12),(-6,12),(-12,6),(-12,-6),(-6,-12),(6,-12),(12,-6)] i
 
 def vertices : Finset P := Finset.univ.image vertex
@@ -138,7 +137,7 @@ lemma mem_between_vertical {x α β y:ℝ} (hα:α≤y) (hβ:y≤β)
     rwa [he] at H
 
 /-- Exact equality between the half-plane region and the convex hull of
-these nine explicit rational vertices. -/
+these nine explicit integer vertices. -/
 theorem nonagon_eq_hull : nonagon=convexHull ℝ (vertices:Set P) :=by
   apply Set.Subset.antisymm _ (convexHull_min vertices_subset_nonagon nonagon_convex)
   intro p hp

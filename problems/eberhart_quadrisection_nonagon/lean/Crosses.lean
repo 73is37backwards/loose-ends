@@ -7,7 +7,6 @@ public import Mathlib.Order.Interval.Set.Infinite
 
 
 noncomputable section
-set_option maxHeartbeats 600000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
 namespace Eberhart

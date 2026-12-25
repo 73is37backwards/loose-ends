@@ -12,7 +12,6 @@ public import Mathlib.Tactic
 
 
 noncomputable section
-set_option maxHeartbeats 600000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
 namespace Eberhart

@@ -12,11 +12,15 @@
 \maketitle
 \vspace{-2.0em}
 \begin{abstract}
-We construct a convex polygon with exactly nine extreme vertices
-and an open interval of distinct perpendicular quadrisections, each
-through the same interior point. This disproves the global upper
-bound in Eberhart's Conjecture~1. The construction uses only
-equal-area replacement of a corner of a fourfold-symmetric octagon.
+We construct an integer convex polygon with exactly nine extreme
+vertices and an open interval of distinct perpendicular
+quadrisections, each through the same interior point. While the
+$2n+1$ upper-bound clause of Eberhart's Conjecture~1 was first
+refuted by Seamons (20 October 2026) via a convex integer pentagon
+with at least $7$ quadrisections, our independent construction
+refutes finiteness itself for convex odd-gons. The proof uses only
+equal-area replacement of a corner of a fourfold-symmetric octagon
+and is formalized in Lean~4.
 \end{abstract}
 
 \section{The conjecture}
@@ -32,12 +36,21 @@ the regular $(2n+1)$-gon. In his September 2026 preprint
 \cite[\S5, p.~10]{eberhart26}, Eberhart restates the upper bound,
 reports that his efforts to decide it have been unsuccessful, and
 counts perpendicular area-bisecting pairs by their angle modulo
-$\pi/2$. In particular, he notes the infinite family for a square.
-The theorem below refutes the first assertion without addressing the
-near-regular assertion.
+$\pi/2$, noting that centrally symmetric even-gons such as the square
+admit infinitely many quadrisections.
+
+The $2n+1$ upper-bound clause was first refuted on 20 October 2026 by
+Seamons~\cite{seamons26}, who exhibited a strictly convex integer
+pentagon with vertices $(0,-20)$, $(14,0)$, $(12,9)$, $(-12,9)$,
+$(-14,0)$ (area $514$) admitting at least $7$ perpendicular
+quadrisections (exceeding the conjectured bound $5$). The theorem below
+provides an independent, elementary, Lean-formalized construction
+establishing a stronger failure: a convex odd-gon need not even have
+finitely many perpendicular quadrisections. The separate near-regular
+assertion is not addressed.
 
 \begin{theorem}
-There is a convex nonagon of area $504$ with precisely nine exposed
+There is an integer convex nonagon of area $504$ with precisely nine exposed
 vertices for which every pair of lines
 \[
  y=tx,\qquad x=-ty,\qquad -\tfrac14<t<\tfrac14,
@@ -68,10 +81,10 @@ give different unordered pairs of lines.
     \draw[teal!70!black,semithick] (-12,-1.8)--(12,1.8) (-1.8,12)--(1.8,-12);
     \fill (0,0) circle[radius=0.35];
     \foreach \x/\y in {12/3,10/10,3/12,-6/12,-12/6,-12/-6,-6/-12,6/-12,12/-6} {\fill[blue!60!black] (\x,\y) circle[radius=0.38];}
-    \node[anchor=west] at (10.4,10) {\scriptsize $(10,10)$};
+    \node[anchor=north east] at (9.8,9.9) {\scriptsize $(10,10)$};
     \node[anchor=south] at (3,12.5) {\scriptsize $(3,12)$};
     \node[anchor=west] at (12.2,3) {\scriptsize $(12,3)$};
-    \node at (9.5,11) {\scriptsize $18$};
+    \node at (11.0,11.1) {\scriptsize $18$};
     \node at (0,-15) {Nonagon $N$};
   \end{scope}
 \end{tikzpicture}
@@ -108,12 +121,13 @@ Its upper boundary is $x+18,12,(90-2x)/7,(90-7x)/2$
 on the consecutive intervals with endpoints $-12,-6,3,10,12$.
 These follow directly by taking the maximum of the lower bounds and
 minimum of the upper bounds in the defining inequalities. Each boundary
-piece joins two listed points, proving that $N$ is their convex hull.
-At every listed point two different, nonparallel supporting lines are
-active; summing their outward normals exposes just that point.
-Every vertical section of $N$ is the segment joining its two boundary points,
-and conversely $N$ is convex and contains all listed points. Thus all nine
-points are genuine exposed vertices.
+piece joins two listed points, so every vertical section of $N$ is the
+segment joining two points in the convex hull of the listed points;
+conversely, $N$ is convex and contains all nine listed points, proving
+that $N$ is their convex hull. At every listed point two different,
+nonparallel supporting lines are active; summing their outward normals
+exposes just that point. Thus all nine points are genuine exposed
+vertices.
 
 The old removed region $D\setminus O$ has area $18$.
 The new removed region $D\setminus N$ has quadrilateral closure with
@@ -169,5 +183,9 @@ Preprint (21 November 2016),
 C. Eberhart, \emph{A model for the space of convex quadrilaterals},
 \href{https://arxiv.org/abs/2609.26961}{arXiv:2609.26961v1}
 (22 September 2026).
+\bibitem{seamons26}
+J. Seamons, \emph{Two Exact Witnesses for Perpendicular Quadrisection},
+Zenodo (version~1, 20 October 2026),
+\href{https://doi.org/10.5281/zenodo.23462455}{doi:10.5281/zenodo.23462455}.
 \end{thebibliography}
 \end{document}

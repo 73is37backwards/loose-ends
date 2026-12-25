@@ -2,7 +2,7 @@
 
 ## Exact original problem and scope
 
-Read Carl Eberhart, [*Revisiting the quadrisection problem of Jacob Bernoulli*](https://arxiv.org/abs/1611.06658), arXiv:1611.06658v1 (21 November 2016), §6, p.7, Conjecture 1, published in *Forum Geometricorum* 18 (2018), 7–16. It asserts an upper bound of $2n+1$ quadrisections for any convex $$2n+1$$-gon, and separately predicts equality for polygons sufficiently close to regular. The first is disproved here; the second is not addressed. The source defines quadrisections by perpendicular segments making four equal areas, not concurrent cevians.
+Read Carl Eberhart, [*Revisiting the quadrisection problem of Jacob Bernoulli*](https://arxiv.org/abs/1611.06658), arXiv:1611.06658v1 (21 November 2016), §6, p.7, Conjecture 1, published in *Forum Geometricorum* 18 (2018), 7–16. It asserts an upper bound of $2n+1$ quadrisections for any convex $2n+1$-gon, and separately predicts equality for polygons sufficiently close to regular. The first is disproved here (strengthening an earlier finite refutation by Seamons to infinitely many quadrisections); the second is not addressed. The source defines quadrisections by perpendicular segments making four equal areas, not concurrent cevians.
 
 The author's [*A model for the space of convex quadrilaterals*](https://arxiv.org/abs/2609.26961), arXiv:2609.26961v1 (22 September 2026), §5, p.10, explicitly restates the odd-gon bound for polygons with $2n+1$ vertices. It states his attempts had failed to prove or disprove it, explains possible quadrisections as pairs of perpendicular bisecting lines parameterized modulo a quarter turn, and recognizes a square's infinitely many quadrisections. This corroborates the exact counting convention (unordered unoriented pairs), with no genericity or isolation hypothesis in the odd-gon conjecture. The earlier author draft at [sagelets.cocalc.com/images/space_of_quads.pdf](https://sagelets.cocalc.com/images/space_of_quads.pdf) contains the same discussion.
 
@@ -10,7 +10,7 @@ MathDB [entry 334649](https://mathdb.com/p/334649/quadrisection-bound-for-convex
 
 ## Mathematical checks
 
-The explicit compact convex polygon is the intersection of seven common square/diagonal half-planes and two further half-planes. Exact vertical slices show its equality with the convex hull of nine listed rational points; the sum of neighboring supporting normals uniquely exposes each, proving exact extreme-point count (no dummy collinear vertices). A neighborhood of the origin lies inside.
+The explicit compact convex polygon is the intersection of seven common square/diagonal half-planes and two further half-planes. Exact vertical slices show its equality with the convex hull of nine listed integer points; the sum of neighboring supporting normals uniquely exposes each, proving exact extreme-point count (no dummy collinear vertices). A neighborhood of the origin lies inside.
 
 The symmetry of the reference octagon under $(x,y)\mapsto(-y,x)$ yields equal quadrant areas. Its total area is 504. The old and replacement cut areas are both 18. The two cuts lie in $[3,12]^2$; for every slope in $(-1/4,1/4)$ both cuts lie strictly in the same sector. All separating lines have Lebesgue measure zero and all four closed sectors jointly cover the polygon. Equal areas therefore are exactly 126. The zero lines of the two perpendicular normal coordinates cross in the interior, and the unordered pair is injective on the real slope interval; the off-by-quarter-turn identification would require $st=-1$, excluded by $|st|<1/16$.
 
@@ -18,29 +18,37 @@ The independent exact rational verifier checked half-plane/vertex geometry, expo
 
 ## Lean
 
-Five modules, compiled on the repository's pinned Lean 4.36.0/mathlib toolchain with warnings as errors; the independent audit found 164 owned declarations with only standard axioms `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, `native_decide`, or additional axioms. No unformalized mathematical premise remains in the counterexample.
+Five modules, compiled on the repository's pinned Lean 4.36.0/mathlib toolchain with warnings as errors and default elaborator limits; the independent audit found 164 owned declarations with only standard axioms `propext`, `Classical.choice`, and `Quot.sound`. No `sorry`, `admit`, `native_decide`, or additional axioms. No unformalized mathematical premise remains in the counterexample.
 
 | Module | Key statements |
 |---|---|
-| CornerCuts | Actual equal cap areas 18, cut confinement and measurability |
-| Nonagon | `vertices_card`, `nonagon_eq_hull`, `extreme_points_nonagon`, exposed vertices, convexity, interior |
-| Crosses | Quarter-turn measure preserving, `four_equal_areas`, null lines, `cross_injOn` |
-| Area | `sum_four_areas`, `nonagon_area`, `each_area_126` |
-| Counterexample | Actual `IsQuadrisection`, `cross_is_quadrisection`, `continuum_quadrisections`, `eberhart_counterexample` |
+| `lean/CornerCuts.lean` | Actual equal cap areas 18, cut confinement and measurability |
+| `lean/Nonagon.lean` | `vertices_card`, `nonagon_eq_hull`, `extreme_points_nonagon`, exposed vertices, convexity, interior |
+| `lean/Crosses.lean` | Quarter-turn measure preserving, `four_equal_areas`, null lines, `cross_injOn` |
+| `lean/Area.lean` | `sum_four_areas`, `nonagon_area`, `each_area_126` |
+| `lean/main.lean` | Actual `IsQuadrisection`, `cross_is_quadrisection`, `continuum_quadrisections`, `eberhart_counterexample` |
 
 The literal headline asserts existence of a finite vertex set of cardinality 9 whose convex hull is compact and convex with nonempty interior, extreme points exactly that set, and infinitely many true geometric quadrisections. Its geometric definition uses nonzero orthogonal Euclidean normals and actual product Lebesgue measure of four sectors, with each area equal to one fourth of total. The product coordinates are the real planar coordinates (dot products are explicit Euclidean dot products). The interval theorem additionally proves distinct unordered line pairs indexed injectively by an open real interval.
 
-Source SHA-256 (private warning-as-error build; public import-layout changes may alter these file hashes):
+Committed Lean source SHA-256 hashes (matching `SHA256SUMS`):
 
-- CornerCuts.lean: 63e125ee01a999d4d1947cbcb45e067e0e0d285e934a6df50702f9314e6e08ef
-- Nonagon.lean: c5907e6fa2a32416288ed017601720a577a414eab6fda0a53ed7fb14381d665a
-- Crosses.lean: 652ce9625602692436ed7e2d78a1df1b8c251e473ae37081dbc4f7d01c8c56f4
-- Area.lean: ff03ee5aaad133949c7c3694e8a7a78e0c3345b3d14524b70cc4901540fecf0f
-- Counterexample.lean: 05429ce6db6ddd596453e2147b7150e1a1b1ec513df4432bdf47c3e7b0d6dfff
+- `lean/CornerCuts.lean`: `d0ea91577ff3ab4d2f473651c74848e1888a34d39df87441af79f4e205fde32c`
+- `lean/Nonagon.lean`: `8a528f47638fb6a5f9e92c5127c682887d9dd272edc3966050e376f4667f0bf9`
+- `lean/Crosses.lean`: `29e5fbeffa2766e6301610217d792f79ac1144be3f494847d44e11d535e613ed`
+- `lean/Area.lean`: `0e8218b0494c4dd44ebff6b7fbd6b26131c3184d39294f468f22f7bd44a899d3`
+- `lean/main.lean`: `9bdae1038d7925691e2edf4d157d251542442ff153b34a0a029359de3832d440`
 
 ## Priority audit — 25 December 2026
 
-Search aliases: Eberhart; Bernoulli quadrisection; exact original title; arXiv:1611.06658, 1611.06658v1, 2609.26961, 2609.26961v1; Forum Geometricorum 18 (2018) 7–16 and FG201802; quadrisection, quadrisect, perpendicular equal-area partition, convex odd-gon, convex polygon, nonagon, infinitely many quadrisections; exact conjecture clause and equivalent unoriented perpendicular-line formulation. Initial and final checks used academic web indexing, arXiv, Crossref, author pages, MathOverflow and StackExchange searches, problem registries and direct GitHub checks. The author's September 2026 statement that the conjecture was undecided is particularly strong recent primary-source evidence. The published journal PDF link was unavailable in direct access, but the complete original arXiv text and the updated author's arXiv text were obtained and inspected. zbMATH Open returned 403; Preprints.org returned a verification page. No earlier matching counterexample was identified. Absolute priority is not asserted.
+### Prior Zenodo refutation of the $2n+1$ upper bound
+
+- **John Seamons**, [*Two Exact Witnesses for Perpendicular Quadrisection*](https://doi.org/10.5281/zenodo.23462455), Zenodo (version 1, **20 October 2026**), DOI `10.5281/zenodo.23462455` (concept DOI `10.5281/zenodo.23462454`).
+- **Scope and chronological priority**: Seamons exhibits a strictly convex integer pentagon with vertices $(0,-20), (14,0), (12,9), (-12,9), (-14,0)$ (area $514$) admitting at least $7$ perpendicular quadrisections, exceeding Eberhart's conjectured bound $2n+1=5$ for pentagons. Chronological priority for the first refutation of the $2n+1$ upper-bound clause of Eberhart's Conjecture 1 therefore belongs to Seamons (20 October 2026).
+- **Distinct contribution of this entry**: Our construction is an independent, elementary, Lean 4-formalized integer nonagon admitting a **continuum (open real interval / infinitely many)** of distinct perpendicular quadrisections, refuting **finiteness itself** for convex odd-gons (whereas Seamons's pentagon has finitely many quadrisections, and Eberhart's September 2026 §5 remark had associated infinitely many quadrisections with centrally symmetric even-gons such as the square).
+
+### Broader literature and search coverage
+
+Search aliases: Eberhart; Bernoulli quadrisection; exact original title; arXiv:1611.06658, 1611.06658v1, 2609.26961, 2609.26961v1; Forum Geometricorum 18 (2018) 7–16 and FG201802; quadrisection, quadrisect, perpendicular equal-area partition, convex odd-gon, convex polygon, nonagon, infinitely many quadrisections; exact conjecture clause and equivalent unoriented perpendicular-line formulation. Initial and follow-up checks used academic web indexing, arXiv, Zenodo, Crossref, author pages, MathOverflow and StackExchange searches, problem registries and direct GitHub checks. The published journal PDF link was unavailable in direct access, but the complete original arXiv text and the updated author's arXiv text were obtained and inspected. zbMATH Open returned 403; Preprints.org returned a verification page. Apart from Seamons's October 2026 finite pentagon refutation on Zenodo, no earlier counterexample—and in particular no prior construction exhibiting infinitely many perpendicular quadrisections for a convex odd-gon—was identified. Absolute priority is not asserted.
 
 ### Direct solution-store checks
 
@@ -66,13 +74,13 @@ An aggregate authenticated GitHub connector source-text query across the ten mai
 
 ### Registries and publication indexes
 
-Direct accessible listing text for TrureTuring's two catalogues, Left to Solve solved results, Cinna Davis history, Palomar Registry, ProofXiv, aiXiv, Is It Solved?, Clopen Solutions, Open Proof Network (all problems), Trough, House of Vibe Research, Evidence Press releases, Mathematics Distributed Systems, Orchard Math, AI Proof Watch, Math Release Atlas, Hexagon, Erdős Problems and Zenodo did not show a matching exact author, source ID or quadrisection problem. Some catalogues are dynamic or partial; Conjectures.io returned HTTP 522 and UnsolvedMath returned HTTP 429. These limitations are disclosed, not treated as positive evidence of novelty.
+Direct Zenodo search identified John Seamons, [*Two Exact Witnesses for Perpendicular Quadrisection*](https://doi.org/10.5281/zenodo.23462455) (version 1, 20 October 2026; concept DOI `10.5281/zenodo.23462454`), documented above. Direct accessible listing text for TrureTuring's two catalogues, Left to Solve solved results, Cinna Davis history, Palomar Registry, ProofXiv, aiXiv, Is It Solved?, Clopen Solutions, Open Proof Network (all problems), Trough, House of Vibe Research, Evidence Press releases, Mathematics Distributed Systems, Orchard Math, AI Proof Watch, Math Release Atlas, Hexagon, and Erdős Problems did not show a matching exact author, source ID, or quadrisection problem. Some catalogues are dynamic or partial; Conjectures.io returned HTTP 522 and UnsolvedMath returned HTTP 429. These limitations are disclosed, not treated as positive evidence of novelty.
 
 ## Final manuscript
 
-Two Tectonic compilations of the final two-page TeX completed without layout warning. Both pages were rendered and visually inspected. The figure is a vector schematic of the rational polygons and one of the perpendicular crosses, with both caps labelled 18. Final hashes:
+Tectonic compilation (`tectonic --reruns 2 paper.tex`) of the final two-page TeX completed with zero warnings or errors. Both pages were rendered and visually inspected. The figure is a vector schematic of the integer polygons and one of the perpendicular crosses, with both caps labelled 18. Final hashes (matching `SHA256SUMS`):
 
-- paper.tex: 0174c679a8208d09b5de3c48dfc4aa61a256a46c5926561f36b558624d1637d9
-- paper.pdf: e130dd95489351febca390b06d879b7b986041e2c861a926ea3c8f4f046e8d17
+- `paper.tex`: `ece6b3d56f53bbaa9472010b3b0d641f5bec4e07f1caeb621bb176cc63b7704f`
+- `paper.pdf`: `b41a302dfa15e5fb16e57fe0dfbc12b9abb498a1b4c1e5d3d4aecabd5d5f733c`
 
 Independent review of the construction, definitions, exact formalization, and final PDF is recorded separately in the review accompanying the commit. This is AI-developed research; there is no assertion of human authorship, peer review, or absolute priority.
