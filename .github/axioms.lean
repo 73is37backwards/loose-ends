@@ -836,3 +836,4 @@ import problems.steinerberger_distance_variance.lean.main
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_profiles
 #print axioms DistanceVariance.HighDimComplete.geometric_optimal_radii
 #print axioms DistanceVariance.steinerberger_five
+#print axioms DistanceVariance.spherical_strict_concavity_all

@@ -8,7 +8,6 @@ public import Mathlib.Tactic
 @[expose] public section
 
 noncomputable section
-set_option maxHeartbeats 150000
 namespace DistanceVariance.RealNegativeType
 open Set MeasureTheory
 

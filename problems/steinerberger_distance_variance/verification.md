@@ -16,7 +16,7 @@ Pinned Lean 4.36.0, mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. T
 
     lake build problems.steinerberger_distance_variance.lean.main
 
-A separate cold build copied the 101 exact Lean sources into an empty output tree, removed the repository's project build directory from the Lean import search path, and recompiled all 101 modules from source with warnings treated as errors, using the pinned Mathlib dependencies. It completed successfully. An additional Lean.collectAxioms scan audited all 1,885 declarations belonging to the 100 non-entry-point modules, including generated declarations, and found no axioms outside propext, Classical.choice, Quot.sound. The entry point prints eight headline axiom checks. No proof placeholders, custom axioms, native decision shortcuts or external implementations are used. Exact source and artifact hashes are in [SHA256SUMS](SHA256SUMS).
+A separate cold build copied the 101 exact Lean sources into an empty output tree, removed the repository's project build directory from the Lean import search path, and recompiled all 101 modules from source with warnings treated as errors, using the pinned Mathlib dependencies. It completed successfully. An additional Lean.collectAxioms scan audited all 1,885 declarations belonging to the 100 non-entry-point modules, including generated declarations, and found no axioms outside propext, Classical.choice, Quot.sound. The entry point prints nine headline axiom checks. No proof placeholders, custom axioms, native decision shortcuts or external implementations are used. Exact source and artifact hashes are in [SHA256SUMS](SHA256SUMS).
 
 ### Statement-to-formalization crosswalk
 
@@ -43,7 +43,7 @@ Both pass using only Python's standard library. The first independently verifies
 
 ## Gate 4 — manuscript and repository: pass
 
-The final TeX was compiled twice with Tectonic, all references stabilized, and the nine pages independently inspected and rechecked for overflow, visible equations, page breaks, citations and scope. Final TeX SHA-256: 29b9506b3526a933b6a0da4fbfe6dd2f15b45bab5a446c887feee372446d5ac3. PDF SHA-256: 9f62f6598066369f5f0d56952ed14735c9a32fa0099e546f018bd9312d16d52c. The README, index, proof, code and attribution match. The scope does not assert uniqueness of the radius in dimensions at least six. No human authorship or external peer review is asserted.
+The final TeX was compiled twice with Tectonic, all references stabilized, and the nine pages independently inspected and rechecked for overflow, visible equations, page breaks, citations and scope. Final TeX SHA-256: 75a61906c333464a3d0537a98d9f360fde752c743276abb99128aef0831b3360. PDF SHA-256: 8cfbbff91c75c7df9bd2d55db14d1a2b39b38f3fe4a4c56ea01f54bc29b70af9. The README, index, proof, code and attribution match. The scope does not assert uniqueness of the radius in dimensions at least six. No human authorship or external peer review is asserted.
 
 Rebuild the PDF with:
 
