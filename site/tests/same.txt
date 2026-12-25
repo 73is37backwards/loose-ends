@@ -21,3 +21,5 @@ range(1, n + ⟦1→2⟧) if n % d == 0 | n + 1 does not divide n
 after = ⟦False→True⟧      # just | nothing has been written yet, and that is asked first
 math.ceil(n / ⟦38→39⟧) | the rows of beads, one more for every 38 problems: a choice of design, not a sum
 tri(v[:⟦3→4⟧], "b") | the triangle is drawn from the first three corners
+[a, b, 1 - a - b].map(v => v⟦-→+⟧e), on = | the first round of the loop takes the same amount off again
+for (let i = 0; i < ⟦3→4⟧; i++) { const n = on.filter | a third round is always enough: a fourth changes nothing

@@ -44,7 +44,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - ✓ `story-scroll` The scroll chooses the scene of a story, forwards and backwards, and the drawing goes there in one movement. It never starts and turns back: near the border between two scenes small touches change nothing.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
-- An object that is turned stays whole: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
+- ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
 - ✓ `rest` At rest nothing is drawn, except the circle that turns.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 

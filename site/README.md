@@ -21,7 +21,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 ## Tests
 
-`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. [The workflow](../.github/workflows/site.yml) runs the same on every pull request, without Safari, speed and photographs.
+`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. [The workflow](../.github/workflows/site.yml) runs `test.py ci` on every pull request: the part that does not depend on the speed of the computer. What moves is tested only on your computer, so run `test.py` before a pull request that touches `assets/` or `src/`.
 
 - `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
 - `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
