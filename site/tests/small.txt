@@ -296,8 +296,8 @@ tour.html 644
 <title>Nothing here · Loose Ends</title>
 <meta name="description" content="This page does not exist.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="/loose-ends/assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/loose-ends/assets/icon.png">
+<link rel="icon" href="/loose-ends/assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/loose-ends/assets/icon.png?v=d181ad">
 <link rel="preload" href="/loose-ends/assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/loose-ends/assets/site.css?v=16e4ba">
 <link rel="preload" href="/loose-ends/assets/shell.js?v=89edc2" as="script">
@@ -385,8 +385,8 @@ tour.html 644
 <title>Experiences · Loose Ends</title>
 <meta name="description" content="Problems you can touch: play with them, and see why the answer is what it is.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -522,8 +522,8 @@ tour.html 644
 <meta name="description" content="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.">
 <script>{let L=["play", "tour", "third"];try{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}catch{}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{localStorage.setItem("last",to)}catch{}location.replace(to+".html")}</script>
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/">
@@ -562,8 +562,8 @@ tour.html 644
 <title>Theta &lt;1&gt;</title>
 <meta name="description" content="A &quot;game&quot;.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -720,8 +720,8 @@ tour.html 644
 <title>Problems · Loose Ends</title>
 <meta name="description" content="9 open problems and what happened to them, with papers and Lean proofs.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -1034,8 +1034,8 @@ tour.html 644
 <title>Beta</title>
 <meta name="description" content="A fall.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -1140,8 +1140,8 @@ tour.html 644
 <title>Iota</title>
 <meta name="description" content="A tour.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
@@ -1252,8 +1252,8 @@ tour.html 644
 <title>Sums an^2 of ab &amp; more · Loose Ends</title>
 <meta name="description" content="Is the sum of a-b &amp; c &lt; d always small? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -1661,8 +1661,8 @@ theorem x : 1 &lt; 2</code>
 <title>Beta of \binom{n}{2} · Loose Ends</title>
 <meta name="description" content="Is beta true? No: it fails at 5.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -1885,8 +1885,8 @@ theorem x : 1 &lt; 2</code>
 <title>Delta · Loose Ends</title>
 <meta name="description" content="Is delta true? Only for 2.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -2094,8 +2094,8 @@ theorem x : 1 &lt; 2</code>
 <title>Epsilon · Loose Ends</title>
 <meta name="description" content="Is epsilon true? Yes!">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -2294,8 +2294,8 @@ theorem x : 1 &lt; 2</code>
 <title>Eta of k-term sums a-b · Loose Ends</title>
 <meta name="description" content="Is eta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -2512,8 +2512,8 @@ theorem x : 1 &lt; 2</code>
 <title>Gamma, an earlier step · Loose Ends</title>
 <meta name="description" content="Gamma, an earlier step This is an earlier step">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -2707,8 +2707,8 @@ theorem x : 1 &lt; 2</code>
 <title>Iota · Loose Ends</title>
 <meta name="description" content="Is iota true? Is it not?">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -2906,8 +2906,8 @@ written by hand
 <title>Theta · Loose Ends</title>
 <meta name="description" content="Is theta true? Yes, for every number.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
@@ -3104,8 +3104,8 @@ written by hand
 <title>Zeta · Loose Ends</title>
 <meta name="description" content="Is zeta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">

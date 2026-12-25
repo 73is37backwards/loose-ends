@@ -87,7 +87,7 @@ for f in files:      # rule: scripts-last
     if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
     for x in re.findall(r'(?:src|href|data-code|data-texts)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
-            if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith(('.woff2', '.svg', 'icon.png')): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
+            if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith('.woff2'): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
 
 # weight, as it travels. More than this is a decision, not an accident: make the thing lighter, or raise the number here
 kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)
