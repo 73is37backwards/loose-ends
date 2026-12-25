@@ -4,3 +4,5 @@
 /assets/texts.json
 # an older format of the pictures
 /assets/o/*.webp
+# photographs of the screens: each computer draws letters in its own way
+/tests/looks/

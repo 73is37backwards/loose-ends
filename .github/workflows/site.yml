@@ -1,0 +1,35 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "problems/**", "RESULTS.md", ".github/workflows/site.yml"]
+  pull_request:
+    paths: ["site/**", "problems/**", "RESULTS.md", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # The machine has no graphics card: Chrome draws WebGL with its own software.
+      - name: Build and test
+        env:
+          FLAGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+        run: python3 site/test.py ci

@@ -3,13 +3,11 @@
 Static pages, no dependencies. From the repository root:
 
 ```sh
-python3 site/add.py                            # bring in new problems, draw what is missing, rebuild and check
-python3 site/build.py                          # only rebuild the pages
-python3 -m http.server 8765 --bind 127.0.0.1   # then open http://localhost:8765/site/
-node site/tests/check.js                       # mathematics shown on the pages
-python3 site/tests/check.py                    # links, formulas and objects
-node site/tests/browser.mjs                    # layout, keyboard and speed in Chrome; needs the server
-node site/tests/design.mjs                     # the visual contract, DESIGN.md; needs the server
+python3 site/add.py            # bring in new problems, draw what is missing, rebuild and check
+python3 site/build.py          # only rebuild the pages
+python3 site/serve.py          # then open http://localhost:8765/site/
+python3 site/test.py quick     # the data, the mathematics and the search, in seconds
+python3 site/test.py           # everything, in Chrome and Safari; before a pull request
 ```
 
 - Read [DESIGN.md](DESIGN.md) before changing how anything looks or moves.
@@ -20,6 +18,19 @@ node site/tests/design.mjs                     # the visual contract, DESIGN.md;
 - `assets/flat.js` draws everything flat: the three experiences and the dots above the list.
 - `tests/minima_sat.py` reproduces the table of minima on the page of the triangles. It needs CaDiCaL or Kissat.
 - The font is Schibsted Grotesk, cut down to the characters in use; its licence is `assets/font/OFL.txt`.
+
+## Tests
+
+`python3 site/test.py` builds the site and runs everything on a server of its own; `test.py browser` runs only the tests with that name, and `test.py --help` lists the rest. It needs Python 3.12 with Pillow, Node 22 and Chrome, and Safari on a Mac. [The workflow](../.github/workflows/site.yml) runs the same on every pull request, without Safari, speed and photographs.
+
+- `check.py`, `check.js`, `core.js`: links, formulas, objects, the mathematics on the pages and the search.
+- `small.py` builds a small invented repository with every rare case and compares it letter by letter with `small.txt`. After a change on purpose, `small.py accept` writes it again: read the difference.
+- `play.mjs`, `browser.mjs`, `list.mjs`, `visitor.mjs`, `objects.mjs`: a visitor presses, drags, searches and goes back, in both themes and many widths.
+- `design.mjs` measures the contract. Each ✓ rule of DESIGN.md has a name, and a test with the comment `rule: name`; `check.py` fails when one is missing.
+- `scale.py` builds the site with hundreds of problems.
+- `looks.mjs` photographs every screen, and `looks.py` compares them with the accepted ones. After a change on purpose, look at the pages and run `test.py accept`. The photographs stay on your computer.
+- `cover.py` lists the code that no test has run. Code that cannot be tested says why, in a comment `untested: why`.
+- `mutants.py` writes small mistakes into a copy, one at a time, and lists those that no test notices. Changes that make no difference are in `same.txt`, with the reason.
 
 ## A new problem
 
