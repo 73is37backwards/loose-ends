@@ -8,7 +8,7 @@ ci       what does not depend on how fast the computer is: quick, every page at 
 accept   takes the drawings and new photographs of every screen as the good ones. Look at the pages first: this is the review
 <name>   only the tests whose name contains it, such as: play, browser, safari. `mutants` also writes mistakes into what moves and is drawn: ten minutes
 """
-import os, shutil, signal, subprocess, sys, tempfile, time
+import os, re, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -35,6 +35,10 @@ def run(name, cmd, env=None):
 def group(tests, hands, env=None):
     with ThreadPoolExecutor(hands) as pool: return all(list(pool.map(lambda x: run(*x, env), tests.items())))
 
+def dark():
+    """the Mac is locked: then Safari draws nothing, and how smooth it is cannot be measured"""
+    return MAC and re.search(r"CGSSessionScreenIsLocked</key>\s*<true/>", subprocess.run(["ioreg", "-n", "Root", "-d1", "-a"], capture_output=True, text=True, errors="replace").stdout) is not None
+
 def built():
     """the pages are made, and made again in another order of chance: not one letter may change"""
     ok = run("build", [PY, str(HERE / "build.py")], {"PYTHONHASHSEED": "1"})
@@ -53,7 +57,9 @@ def main(what):
         if not some: print("no test is called", what + ". There are:", ", ".join(every)); return False
     if what == "quick": return group(QUICK, 4)
     sys.path.insert(0, str(HERE)); import serve; env = {"SITE_URL": serve.start()}
-    if what not in ("all", "ci", "accept"): return group(some, 1, env)
+    if what not in ("all", "ci", "accept"):
+        if "safari smooth" in some and dark(): del some["safari smooth"]; print("not checked: how smooth Safari is, because the screen is locked")
+        return group(some, 1, env)
     with tempfile.TemporaryDirectory(prefix="loose-ends-test-") as d:
         d = Path(d); new = d / "new"; report = Path(tempfile.gettempdir()) / "loose-ends-looks"
         if what == "accept" and not run("drawn", node("drawn.mjs", "accept"), env): return False
@@ -70,7 +76,9 @@ def main(what):
         ok &= group(SURE, 1)
         if MAC: ok &= group(SAFARI, 3, env)
         else: left.append("Safari")
-        ok &= group(ALONE if MAC else {"browser speed": ALONE["browser speed"]}, 1, env)
+        ok &= group({"browser speed": ALONE["browser speed"]}, 1, env)
+        if dark(): left.append("how smooth Safari is, because the screen is locked: test.py smooth")
+        elif MAC: ok &= group({"safari smooth": ALONE["safari smooth"]}, 1, env)
     if left: print("not checked:", "; ".join(left))
     return ok
 

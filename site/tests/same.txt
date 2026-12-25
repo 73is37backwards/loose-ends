@@ -32,3 +32,4 @@ grow = sel ? calm.matches ? ⟦1→2⟧ | what is drawn is never more than whole
 (year(a) ?? ⟦9999→10000⟧) | a problem without a year goes last in both cases
 (year(b) ?? ⟦9999→10000⟧) | the same
 antialias: ⟦false→true⟧ | the shader smooths every edge by itself: it would only cost more
+(year(a) ?? 9999)⟦-→+⟧(year(b) ?? 9999) | the cards are already by year in the page, and a sort keeps the order of those that tie
