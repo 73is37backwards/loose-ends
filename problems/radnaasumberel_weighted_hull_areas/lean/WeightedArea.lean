@@ -9,7 +9,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.UnorderedBridge
 
 
 noncomputable section
-set_option maxHeartbeats 1000000
 open Set Finset Filter
 open scoped BigOperators Topology
 namespace Radnaasumberel

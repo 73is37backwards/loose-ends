@@ -7,7 +7,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.HitCount
 
 
 noncomputable section
-set_option maxHeartbeats 900000
 open Set Finset Filter MeasureTheory
 open scoped BigOperators Topology
 namespace Radnaasumberel

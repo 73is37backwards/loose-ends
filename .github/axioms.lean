@@ -834,3 +834,5 @@ import problems.radnaasumberel_weighted_hull_areas.lean.main
 #print axioms Radnaasumberel.balancedTriangle_dominates
 #print axioms Radnaasumberel.all_k_strict_lub
 #print axioms Radnaasumberel.weighted_triangle_supremum
+#print axioms Radnaasumberel.balanced_hit_formula
+#print axioms Radnaasumberel.triangle_area_sum_bound

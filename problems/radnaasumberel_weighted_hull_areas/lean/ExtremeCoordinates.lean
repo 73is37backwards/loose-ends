@@ -6,7 +6,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.SlideEndpoint
 
 
 noncomputable section
-set_option maxHeartbeats 600000
 open Set
 namespace Radnaasumberel
 

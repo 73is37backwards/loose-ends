@@ -7,7 +7,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.WeightedArea
 
 
 noncomputable section
-set_option maxHeartbeats 800000
 open Set Finset Filter
 open scoped BigOperators Topology
 namespace Radnaasumberel

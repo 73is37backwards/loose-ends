@@ -9,7 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Real
 
 
 noncomputable section
-set_option maxHeartbeats 500000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal Pointwise
 namespace Radnaasumberel

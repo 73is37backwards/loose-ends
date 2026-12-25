@@ -7,7 +7,6 @@ public import Mathlib.Data.Finset.Powerset
 
 
 noncomputable section
-set_option maxHeartbeats 1000000
 open Set Finset
 open scoped BigOperators
 namespace Radnaasumberel

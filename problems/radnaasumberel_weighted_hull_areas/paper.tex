@@ -61,7 +61,7 @@ Let \(n\ge3\) and let \(\phi:[0,1]\to\R\) be finite and convex with
 \tag{1}
 \]
 A maximizing configuration places all labels at the vertices of a
-triangle according to an optimal three-coloring. In particular, for
+triangle according to a surjective optimal three-coloring. In particular, for
 \(\phi(t)=t\), the maximum is \(H\). If \(\phi\) is also continuous at
 zero and one (relative to \([0,1]\)), the same value is the supremum
 over the vertices of strictly convex unit-area \(n\)-gons.
@@ -83,8 +83,8 @@ and set \(h_{n,0}=0\); binomial coefficients with lower index exceeding
 the upper index are zero.
 
 \begin{theorem}[Simultaneous discrete convex-order bound]\label{allk}
-For every \(n\ge3\), \(k\ge0\), and finite convex \(\phi:[0,1]\to\R\)
-with \(\phi(0)\le\phi(1)\),
+For every \(n\ge3\), \(k\ge0\), finite convex \(\phi:[0,1]\to\R\)
+with \(\phi(0)\le\phi(1)\), and every \(p\in(\R^2)^n\) with \(V(p)>0\),
 \[
  \sum_{|J|=k}\phi\!\left(\frac{A_J(p)}{V(p)}\right)
     \le \binom nk\phi(0)+h_{n,k}\bigl(\phi(1)-\phi(0)\bigr).
@@ -233,7 +233,7 @@ The slide of a vertex parallel to its adjacent chord and the convexity
 of volume under parallel point movements are classical shadow-system
 ideas of Rogers and Shephard \cite{rs}. Compare Campi, Colesanti and
 Gronchi \cite[Theorem~3.3]{ccg}, Campi and Gronchi \cite[Section~3]{cg},
-and Ambrus and B\H{o}r\H{o}czky \cite[Section~5]{ab}; see also
+and Ambrus and B\"or\"oczky \cite[Section~5]{ab}; see also
 Saroglou \cite{sar} for characterization of the continuous-body extremizers. They use related
 deformations of convex bodies, in particular for random simplex and
 random polytope moments when points are sampled uniformly from the
@@ -278,7 +278,7 @@ section is empty its length is zero, and if it is nonempty both
 endpoint sections are nonempty by the representation above.
 Integrating the section length inequality in the height gives
 \[
- \area K_t\le(1-t)\area K_0+t\area K_1.
+ \area K_t\le(1-t)\area K_0+t\area K_1. \qedhere
 \]
 \end{proof}
 
@@ -405,7 +405,7 @@ areas. This proves the claimed suprema. Endpoint continuity is used
 only in this approximation, not in the upper bounds or the exact
 maxima for labelled configurations allowing coincidences.
 
-\paragraph{Scope and disclosure.}
+\section*{Scope and formalization}
 The weighted bound and exact maximum for arbitrary collections of label
 subsets, the strict-convex least-upper-bound theorem, the simultaneous
 balanced all-subset-size inequality, and the literal triangle conjecture
@@ -428,8 +428,11 @@ weighted three-color reduction. A related question posed by Manfred Weis
 Corollary~\ref{main} gives its sharp planar bound. Classical shadow-system techniques are
 acknowledged above, and the novelty assessment of the discrete
 weighted theorem and its corollaries remains provisional.
-This manuscript was prepared through AI-assisted mathematical exploration
-and verification. No human authorship or human peer review is asserted.
+
+\section*{AI disclosure}
+This manuscript was prepared through AI-assisted mathematical exploration,
+proof development, Lean formalization, and verification. No human
+authorship or human peer review is asserted.
 
 \begin{thebibliography}{9}
 \bibitem{rad}
@@ -452,11 +455,11 @@ Rend. Istit. Mat. Univ. Trieste 31 (1999), 79--94.
 \bibitem{cg}
 S. Campi and P. Gronchi,
 \emph{Volume inequalities for sets associated with convex bodies},
-in Integral Geometry and Convexity, World Scientific (2006), 1--16.
+in Integral Geometry and Convexity, World Scientific (2006), 1--15.
 \href{https://www3.diism.unisi.it/~campi/files/lavori/cinaproc.pdf}{Author PDF}.
 
 \bibitem{ab}
-G. Ambrus and K. J. B\H{o}r\H{o}czky,
+G. Ambrus and K. J. B\"or\"oczky,
 \emph{Stability results for the volume of random simplices},
 Amer. J. Math. 136 (2014), 833--857.
 \href{https://arxiv.org/abs/1005.5024}{arXiv:1005.5024}.
@@ -465,6 +468,7 @@ Amer. J. Math. 136 (2014), 833--857.
 G. Koshevoy and K. Mosler,
 \emph{Lift zonoids, random convex hulls and the variability of random vectors},
 Bernoulli 4(3) (1998), 377--399.
+\href{https://doi.org/10.2307/3318721}{doi:10.2307/3318721}.
 
 \bibitem{sar}
 C. Saroglou,

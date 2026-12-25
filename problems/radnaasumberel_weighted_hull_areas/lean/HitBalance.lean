@@ -7,7 +7,6 @@ public import Mathlib.Data.Nat.Choose.Sum
 
 
 noncomputable section
-set_option maxHeartbeats 1000000
 open Finset
 open scoped BigOperators
 namespace Radnaasumberel

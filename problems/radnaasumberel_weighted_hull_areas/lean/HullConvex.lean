@@ -7,7 +7,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.StrictApproxGeome
 
 
 noncomputable section
-set_option maxHeartbeats 800000
 open Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal Pointwise
 namespace Radnaasumberel

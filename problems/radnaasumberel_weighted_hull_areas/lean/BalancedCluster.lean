@@ -6,7 +6,6 @@ public import problems.radnaasumberel_weighted_hull_areas.lean.LabelBase
 
 
 noncomputable section
-set_option maxHeartbeats 1000000
 open Set Finset
 open scoped BigOperators
 namespace Radnaasumberel
