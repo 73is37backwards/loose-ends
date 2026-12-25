@@ -112,7 +112,7 @@ import problems.maximal_kernel_instability.lean.main
 
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
-
+import problems.eberhard_nonschurian_cameron.lean.main
 import problems.simplex_shadow_covering.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
@@ -823,9 +823,13 @@ import problems.simplex_shadow_covering.lean.main
 #print axioms StableMaximal.abs_variation_le
 #print axioms ReducedBody.reduced_body_max_area
 
+#print axioms Cameron.Main.primitive_nonschurian_cameron_sandwich
+#print axioms Cameron.VertexCounts.johnson_intermediate_count
+#print axioms Cameron.Johnson.one_johnson_implies_every_johnson
+#print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
+
 #print axioms SimplexShadow.arbitrary_simplex_shadow
 #print axioms SimplexShadow.tetrahedral_euclidean_counterexample
 #print axioms SimplexShadow.edgeOrthogonalHides_iff
-
 #print axioms SimplexShadow.affine_simplex_shadow
 #print axioms SimplexShadow.tetrahedral_euclidean_ratio_exact
