@@ -1393,7 +1393,8 @@ tour.html 644
 <mrow>
 <mi>y</mi>
 </mrow>
-</math>;</span> the bound <math>
+</math>;</span> the bound <span class="wide-m">
+<math>
 <mrow>
 <munderover>
 <mo>∑</mo>
@@ -1425,7 +1426,8 @@ tour.html 644
 <mo>+</mo>
 <mn>1234567</mn>
 </mrow>
-</math> holds, and also <span class="wide-m">
+</math>
+</span> holds, and also <span class="wide-m">
 <math>
 <mrow>
 <munderover>
