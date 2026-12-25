@@ -1,0 +1,15 @@
+# Changes tried by mutants.py that make no difference, and why. part of the line, as mutants.py prints it | the reason
+if (!⟧typeof module | the page and Node both end in the same place: the names are given to one of them
+col(l[⟦1→2⟧]) && col(l[1]) === col(l[2]) | three equal colours, compared in another order
+if ((x > ⟦0→1⟧ | x is twice a whole number, never 1
+if ((x > 0 && y > ⟦0→1⟧ | the same
+if ((x > 0 && y > 0 && z > ⟦0→1⟧ | the same
+const c = ⟦1→2⟧ - a - b | only the part after the point of t times c is used
+for (let c = ⟦0→1⟧; c < 1 << n | the painting of a single colour is never the answer
+c < ⟦1→2⟧ << n | the paintings beyond the last one are the same ones again
+return ⟦9→10⟧ | any number above 2 says too far
+.5 : ⟦9→10⟧) | the same
+length: b.length + ⟦1→2⟧ }, (_, i) => i) | one place more, that nobody reads
+words(F[f][⟦0→1⟧]) | the folded text has the same words
+s + r.rare, ⟦0→1⟧), score, H | one more for every problem: the order is the same
+let at = ⟦0→1⟧; | it always finds the word
