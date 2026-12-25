@@ -6,7 +6,7 @@ all      quick, then everything in Chrome, the photographs, small mistakes writt
 ci       what does not depend on how fast the computer is: quick, every page at every width, the objects, hundreds of problems, small mistakes.
          A machine without a graphics card moves in jerks, and what plays and drags would fail there for no reason: run all before a pull request
 accept   takes the drawings and new photographs of every screen as the good ones. Look at the pages first: this is the review
-<name>   only the tests whose name contains it, such as: play, browser, safari
+<name>   only the tests whose name contains it, such as: play, browser, safari. `mutants` also writes mistakes into what moves and is drawn: ten minutes
 """
 import os, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -22,6 +22,7 @@ STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "objects", "s
 SAFARI = {f"safari {x}": py("safari.py", x) for x in ("light", "dark", "phone", "narrow", "back")}
 ALONE = {"browser speed": node("browser.mjs", "", "speed"), "safari smooth": py("safari.py", "smooth")}      # they measure time: nothing else may run
 MUTANTS = {f"mutants {x}": py("mutants.py", x, n, str(time.localtime().tm_yday)) for x, n in (("core", "60"), ("data", "60"), ("pages", "16"))}      # other mistakes every day; without a number, all of them
+SURE = {k: v for k, v in MUTANTS.items() if "pages" not in k}      # the pages take ten minutes, and what they find is seldom of today: by hand, with test.py mutants
 
 def run(name, cmd, env=None):
     """one test. It fails with its exit code, with a PROBLEM in what it prints, by saying nothing at all, and by never ending"""
@@ -60,13 +61,13 @@ def main(what):
             if not (photographs(env, new) and photographs(env, d / "again") and run("the same twice", py("looks.py", str(d / "again"), str(new), str(report)))): return False
             shutil.rmtree(LOOKS, ignore_errors=True); shutil.copytree(new, LOOKS); print(f"{len(list(LOOKS.glob('*.png')))} screens accepted"); return True
         if what == "ci":
-            ok &= group(QUICK, 4) and group(STILL, 1, env); ok &= group({k: v for k, v in MUTANTS.items() if "pages" not in k}, 1); print("not checked here: what moves, the photographs, Safari, speed"); return ok
+            ok &= group(QUICK, 4) and group(STILL, 1, env); ok &= group(SURE, 1); print("not checked here: what moves, the photographs, Safari, speed"); return ok
         cover = d / "cover"; cover.mkdir(); seen = {**env, "COVER": str(cover)}
         ok &= group(QUICK, 4, {"NODE_V8_COVERAGE": str(cover)}); ok &= group(CHROME, hands, seen)
         ok &= run("cover", py("cover.py", str(cover)))
         if LOOKS.is_dir(): ok &= photographs(env, new) and run("looks", py("looks.py", str(new), str(LOOKS), str(report)))
         else: left.append("the photographs: none is accepted yet, see test.py accept")
-        ok &= group(MUTANTS, 1)
+        ok &= group(SURE, 1)
         if MAC: ok &= group(SAFARI, 3, env)
         else: left.append("Safari")
         ok &= group(ALONE if MAC else {"browser speed": ALONE["browser speed"]}, 1, env)

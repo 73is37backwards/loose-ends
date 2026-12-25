@@ -31,7 +31,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 - `scale.py` builds the site with hundreds of problems.
 - `looks.mjs` photographs every screen, and `looks.py` compares them with the accepted ones. After a change on purpose, look at the pages and run `test.py accept`. The photographs stay on your computer.
 - `cover.py` lists the code that no test has run. Code that cannot be tested says why, in a comment `untested: why`.
-- `mutants.py` writes small mistakes into a copy, one at a time, and lists those that no test notices. Changes that make no difference are in `same.txt`, with the reason.
+- `mutants.py` writes small mistakes into a copy, one at a time, and lists those that no test notices. Changes that make no difference are in `same.txt`, with the reason. The round does it for the builder, the mathematics and the search; for what moves and is drawn it takes ten minutes, so it is by hand: `python3 site/test.py mutants`, best after changing a script.
 
 ## A new problem
 
