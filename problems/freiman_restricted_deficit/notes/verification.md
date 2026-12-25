@@ -4,7 +4,7 @@ The full result concerns actual finite sets of integers and arbitrary finite set
 
 ## Lean
 
-The pinned repository toolchain Lean 4.36.0 and exact Mathlib revision were used. All 12 final repository-layout modules built; a fresh cold compilation of all 12 modules, excluding existing project proof artifacts, passed with warnings as errors. A full audit of all 261 owned declarations across those modules returned only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The pinned repository toolchain Lean 4.36.0 and exact Mathlib revision were used. The initial 12-module arbitrary-pair development passed cold compilation and all 261 owned-declaration audits. The expanded 18-module development (including the six most-represented-fiber modules) passed the final full repository-layout build and a fresh cold compilation of all 18 modules, excluding existing project proof artifacts, with warnings as errors. The final full audit covered all 437 owned declarations and returned only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 - ReflectionDefects: actual reflection domains and difference fibers, subset/union cardinalities, translation defect triangle inequality, sum and overlap deficits, positivity, actual restricted graph inclusion and injective shift-pair counting.
 - ParityRelations: short integral relation span in the finite binary vector space, basis lift, exact coordinate parity collisions, direct zero-length case.
@@ -13,7 +13,7 @@ The pinned repository toolchain Lean 4.36.0 and exact Mathlib revision were used
 - BoxConstruction, BoxReal: actual finite integer encoding, binary-center disjoint differences, cardinalities, arbitrary padding, exact floor root and real-power bound.
 - Headline, CeilLog, main: literal graph-restricted upper theorem, sharp two-sided statement, actual `Nat.clog`, and existence of an actual finite maximum.
 
-Principal declarations: `FreimanRestricted.freiman_upper_integer`, `FreimanRestricted.freiman_upper_real`, `FreimanRestricted.freiman_sharp_deficit`, `FreimanRestricted.freiman_upper_clog`, `FreimanRestricted.freiman_sharp_deficit_clog`, and `FreimanRestricted.freiman_optimum_clog`. The final theorem has no unproved hypotheses beyond its stated cardinality and feasibility conditions. Exact-head GitHub Actions CI remains a separate release gate.
+Principal declarations: `FreimanRestricted.freiman_upper_integer`, `FreimanRestricted.freiman_upper_real`, `FreimanRestricted.freiman_sharp_deficit`, `FreimanRestricted.freiman_upper_clog`, `FreimanRestricted.freiman_sharp_deficit_clog`, and `FreimanRestricted.freiman_optimum_clog`. Both final theorems have no unproved hypotheses beyond its stated cardinality and feasibility conditions. Exact-head GitHub Actions CI remains a separate release gate.
 
 Reproduce from repository root:
 
@@ -23,6 +23,7 @@ lake env python3 problems/freiman_restricted_deficit/scripts/check.py
 lake env lean -DwarningAsError=true problems/freiman_restricted_deficit/scripts/audit.lean
 python3 problems/freiman_restricted_deficit/scripts/verify_exact.py
 python3 problems/freiman_restricted_deficit/scripts/verify_independent.py
+python3 problems/freiman_restricted_deficit/scripts/verify_popular.py
 ```
 
 ## Supplemental exact checks
@@ -31,8 +32,17 @@ The first checker passed 49,953 reflection/upper-bound cases, 480 short-relation
 
 The literature and public solution-store checks are separately documented in [priority.md](priority.md); no absolute priority is claimed.
 
-## Final manuscript
+## Most-represented-fiber extension
 
-Five pages, compiled twice cleanly. The exact final pages were visually inspected by the integration reviewer and manuscript agent; no clipping or layout issues were found. Frozen TeX SHA-256: c1645415c06ef999dbf1184fc557af4e85797fb47e6f1bb8ad3192027bda7d91. Frozen PDF SHA-256: 6a03e4e111624fbd8d2447fc610379f652b4c7752bf6c2a93c5e00c291d5113f.
+Six added modules (PopularInterval, PopularBox, PopularDiff, PopularPadding, PopularMain, PopularTie) formalize the ordered representation counts, top-fiber choice including ties, punctured interval construction, disjoint differences, sparse padding, and existence of the actual optimum with uniform sharp bounds. The principal declarations are FreimanRestricted.Popular.freiman_stanchescu_popular_optimum and FreimanRestricted.Popular.popular_box_all_ties. See [the detailed additional verification](popular-verification.md) and [independent audit](popular-independent-audit.md).
 
-Independent final manuscript audit: all five pages of the exact hash pair above were freshly rendered and individually checked. The proof, statement correspondence, citation and editorial corrections, parameter limits, references and layout passed; no unresolved issue was reported.
+The new exact checker passed 98 intervals, 10 integer boxes, 611 top-fiber subsets, 50 padding steps and 66,198 exact arithmetic examples. The independent enumeration passed 15 boxes, 60 padded configurations, 5,460 maximal-fiber selections and 1,400 ordered difference-fiber pairs. The 2011 four-center planar optimum is credited in both manuscripts: no novelty is claimed for m≤4.
+
+## Final manuscripts
+
+Both manuscripts were compiled twice cleanly. The exact final five-page revised original and four-page companion were freshly rendered and individually inspected by the integration reviewer, manuscript agent, and independent mathematical reviewer. All proof, scope, source, citation, layout and formal statement correspondence checks passed.
+
+- Original TeX SHA-256: f82e8d7a1fdfe93f6e0b9860e5805cece1bd8a2a4a48062636861b16d9934221
+- Original PDF SHA-256: 4dfe162b21c8aee6a28df01fddfbba55e40f2b60fb2c61a3ddb9274aecff9d56
+- Companion TeX SHA-256: 24c54092f014db44ead1c7d4b39c687ce9f75f3daac29a0c5a47395988fc2ce0
+- Companion PDF SHA-256: 599597db44b532971d8ec478b2c7246de6511b5abbf2f9d928e9bc40c01b4756

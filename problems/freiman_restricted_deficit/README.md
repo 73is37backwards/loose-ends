@@ -16,7 +16,7 @@ More precisely, for every feasible $n>0$, $mn-|D_G|>n^{1-1/d}/(32m^2)$; for ever
 
 ## Prior work
 
-The original source reports exact results for one, two and three sums. We credit Freiman–Stanchescu's [2007 article](https://doi.org/10.7169/facm/1229618746) and [2009 follow-up](https://doi.org/10.7169/facm/1261157808), which concern most-represented sum fibers and the small-case theory. The present theorem treats arbitrary restricted pairs as stated by Croot–Lev. See the [priority record](notes/priority.md) for detailed searches and limitations.
+The original source reports exact results for one, two and three sums. We credit Freiman–Stanchescu's [2007 article](https://doi.org/10.7169/facm/1229618746) and [2009 follow-up](https://doi.org/10.7169/facm/1261157808), which concern most-represented sum fibers and the small-case theory. Freiman–Stanchescu's [2011 four-center planar result](https://doi.org/10.1142/S1793042111004174) reports the exact optimum and extremal structure for four centers; novelty is not claimed for $m\le4$. The main theorem treats arbitrary restricted pairs as stated by Croot–Lev. The accompanying [most-represented-fiber note](popular.pdf) establishes the same exponent for their 2007 Remark 4.2 convention: for $n\ge5^d$, the optimum deficit lies strictly above $n^{1-1/d}/(32m^2)$ and at most $3mdn^{1-1/d}$, independently of tie-breaking. See the [priority record](notes/priority.md) for detailed searches and limitations.
 
 ## Verification and files
 

@@ -1,6 +1,7 @@
 module
 
 public import problems.freiman_restricted_deficit.lean.CeilLog
+public import problems.freiman_restricted_deficit.lean.PopularTie
 
 @[expose] public section
 

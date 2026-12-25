@@ -834,3 +834,6 @@ import problems.freiman_restricted_deficit.lean.main
 #print axioms FreimanRestricted.freiman_upper_clog
 #print axioms FreimanRestricted.freiman_sharp_deficit_clog
 #print axioms FreimanRestricted.freiman_optimum_clog
+
+#print axioms FreimanRestricted.Popular.freiman_stanchescu_popular_optimum
+#print axioms FreimanRestricted.Popular.popular_box_all_ties
