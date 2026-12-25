@@ -113,6 +113,7 @@ import problems.maximal_kernel_instability.lean.main
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
+import problems.fu_li_reverse_rogozin.lean.main
 import problems.eberhart_quadrisection_nonagon.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
@@ -828,6 +829,21 @@ import problems.eberhart_quadrisection_nonagon.lean.main
 #print axioms Cameron.Johnson.one_johnson_implies_every_johnson
 #print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
 
+#print axioms ReverseRogozin.reverse_rogozin_iid_general
+#print axioms ReverseRogozin.reverse_rogozin_iid_measure
+#print axioms ReverseRogozin.reverse_rogozin_iid_exponential_sharp
+#print axioms ReverseRogozin.reverse_rogozin_common_mode
+#print axioms ReverseRogozin.reverse_rogozin_asymmetric_reduction
+
+#print axioms ReverseRogozin.Heterogeneous.exponential_alignment
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_mode
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_heterogeneous_sharp
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_sum_peaks
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_independent_fin_entropy
+#print axioms ReverseRogozin.Heterogeneous.reverse_rogozin_equal_peak
 #print axioms Eberhart.nonagon_eq_hull
 #print axioms Eberhart.extreme_points_nonagon
 #print axioms Eberhart.nonagon_area
