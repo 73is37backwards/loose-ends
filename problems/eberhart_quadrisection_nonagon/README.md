@@ -20,9 +20,9 @@ Its area is $504$. For every $-1/4<t<1/4$, the two lines $y=tx$ and $x=-ty$ give
 
 The original 2016 conjecture and Eberhart's September 2026 restatement state an explicit global upper bound of $2n+1$ quadrisections for convex $(2n+1)$-gons; the 2026 preprint reports unsuccessful attempts at proof or disproof and associates infinitely many quadrisections with centrally symmetric even-gons such as the square.
 
-Chronological priority for the first refutation of the $2n+1$ upper-bound clause belongs to **John Seamons**, [*Two Exact Witnesses for Perpendicular Quadrisection*](https://doi.org/10.5281/zenodo.23462455) (Zenodo, 20 October 2026; concept DOI `10.5281/zenodo.23462454`), who exhibited a strictly convex integer pentagon with vertices $(0,-20), (14,0), (12,9), (-12,9), (-14,0)$ (area $514$) admitting at least $7$ perpendicular quadrisections (exceeding the conjectured bound $5$).
+The $2n+1$ upper-bound clause was already refuted by **John Seamons**, [*Two Exact Witnesses for Perpendicular Quadrisection*](https://doi.org/10.5281/zenodo.23462455) (Zenodo, 20 October 2026; concept DOI `10.5281/zenodo.23462454`), who exhibited a strictly convex integer pentagon with vertices $(0,-20), (14,0), (12,9), (-12,9), (-14,0)$ (area $514$) admitting at least $7$ perpendicular quadrisections (exceeding the conjectured bound $5$).
 
-Our contribution here is an independent, elementary, Lean 4-formalized integer nonagon establishing a stronger failure: whereas Seamons's pentagon has finitely many quadrisections, our nonagon admits a continuum (an open real interval) of distinct perpendicular quadrisections, refuting finiteness itself for convex odd-gons. The separate near-regular assertion is not addressed. See the [priority record](notes/priority.md) for primary sources and search limitations.
+Our contribution here is an independent, elementary, Lean 4-formalized integer nonagon establishing a stronger failure: whereas Seamons proves the existence of at least seven quadrisections without determining their total number, our nonagon admits a continuum (an open real interval) of distinct perpendicular quadrisections, refuting finiteness itself for convex odd-gons. The separate near-regular assertion is not addressed. See the [priority record](notes/priority.md) for primary sources and search limitations.
 
 ## Verification and files
 

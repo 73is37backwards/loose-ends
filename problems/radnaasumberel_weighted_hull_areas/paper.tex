@@ -24,9 +24,9 @@ maximum for every finite convex function of the normalized hull areas
 whose value at one is at least its value at zero. In the unweighted
 case, one balanced three-cluster configuration simultaneously maximizes
 these objectives for every subset size; the sharp values are explicit
-binomial expressions. In particular, we prove Conjecture~1 of
-Radnaasumberel (2024) on the sum of all subtriangle areas of a convex
-polygon. For functions continuous at both endpoints, sharpness as a supremum over
+binomial expressions. This supplies an independent public proof of
+Radnaasumberel's Conjecture~1 (2024), whose resolution was announced by
+O'Keeffe on 16 December 2026 without disclosure of the proof. For functions continuous at both endpoints, sharpness as a supremum over
 strictly convex polygons follows from a direct parabola perturbation. The proof uses a constant-area
 vertex slide, convexity, and a finite support reduction.
 \end{abstract}
@@ -118,7 +118,13 @@ conjecture up to \(n=6\), and obtains the same supremum for the sum
 restricted to triangles of area greater than one half
 \cite[Theorem~2.9]{rad}, which already implies the lower bound on
 the proposed supremum. Our upper bound applies to all labelled
-families, and the weighted formulation treats every subset size.
+families, and the weighted formulation treats every subset size. An earlier
+research announcement by O'Keeffe~\cite{okeeffe} reports the full
+unweighted conjecture and Lean verification, but explicitly withholds
+the proof, constructions, equations, and formal source files. It does
+not state the weighted mixed-subset or simultaneous convex-order
+results (1)--(3). The present proof is independent, and we do not
+claim the first resolution of the original conjecture.
 
 \section{An elementary reduction}
 Given a labelled family \(p\), let \(S=\{p_i:1\le i\le n\}\) be its
@@ -440,6 +446,12 @@ G. Radnaasumberel, \emph{On some extremal problems in discrete geometry
 and applications of extremal graphs}, J. Inst. Math. Digital Technol.
 6(1) (2024), 14--23.
 \href{https://doi.org/10.5564/jimdt.v6i1.3761}{doi:10.5564/jimdt.v6i1.3761}.
+
+\bibitem{okeeffe}
+R. O'Keeffe, \emph{A Resolution of Radnaasumberel's 2024 Convex-Polygon
+Subtriangle-Area Conjecture: A Sharp Extremal Bound with Formal Lean 4
+Verification}, research announcement, Zenodo, version 1 (16 December
+2026). \href{https://doi.org/10.5281/zenodo.25269082}{doi:10.5281/zenodo.25269082}.
 
 \bibitem{rs}
 C. A. Rogers and G. C. Shephard,
