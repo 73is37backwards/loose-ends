@@ -26,3 +26,6 @@ for (let i = 0; i < ⟦3→4⟧; i++) { const n = on.filter | a third round is a
 if (much < 1) busy = ⟦true→false⟧; } else if (m.clash) | the points are still growing then, and keep the drawing alive
 w.still(⟦false→true⟧, true); Solid.sync(); return performanc | a drawing that is only timed, never seen
 q[1] - py) < ⟦9→10⟧) return choose | how near a press must be to mean the famous shape: a choice of design, not a sum
+i < ⟦7→8⟧; i++) for (let j = i + 1; j < 7; j++) | with an eighth point the inner loop has nothing to do
+d = Math.max(c⟦*→/⟧.9, 9) ** 2 | how far outside a number a pointer may be: a choice of design, not a sum
+grow = sel ? calm.matches ? ⟦1→2⟧ | what is drawn is never more than whole
