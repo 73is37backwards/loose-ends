@@ -111,7 +111,7 @@ PUBLIC = []
 def write(name, page):
     """scripts go last and in order: there every browser waits for the style sheet before running them (Safari does not with defer)"""
     js = "".join(f'<script src="{x}"></script>' for x in re.findall(r'<link rel="preload" href="([^"]+)" as="script">', page)); assert page.count("</body>") == 1
-    page = page.replace('<meta name="generator"', shared(name, page) + '<meta name="generator"', 1)
+    page = page.replace('<meta name="generator"', shared(name, page) + '<meta name="generator"')
     OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|json))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
 def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS):
     js = "".join(f'<link rel="preload" href="{up}assets/{x}.js" as="script">' for x in (*base, *extra)); cur = ' aria-current="page"'
