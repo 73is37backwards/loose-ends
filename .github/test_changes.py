@@ -2,7 +2,7 @@
 import re, subprocess, tempfile, unittest
 from pathlib import Path
 
-import changes as c
+import changes as c, orphans
 
 HERE = Path(__file__).resolve().parent; Q = frozenset({"problems/a/lean/main.lean"})
 on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else ("M", f) for f in files], Q).items() if v}
@@ -11,11 +11,11 @@ on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else
 class Plan(unittest.TestCase):
     def test_each_kind(self):
         for files, want in {
-            ("problems/b/lean/main.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean"}, (".github/check_axioms.py",): {"lean"},
+            ("problems/b/lean/main.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
             ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
-            ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): set(),
+            ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
             ("problems/zarankiewicz_rl_14x4/data/x.txt",): {"manifest"}, ("problems/zarankiewicz_rl_14x4/README.md",): {"manifest", "pages"},
             ("problems/b/README.md", "RESULTS.md", "problems/b/lean/main.lean", ".github/axioms.lean"): {"lean", "pages"}, ("problems/b/README.md", "site/problems.txt"): {"site"},
             ("AGENTS.md",): set(), ("README.md",): set(), ("LICENSE",): set(), (".github/dependabot.yml",): set(), (): set(),
@@ -29,6 +29,18 @@ class Plan(unittest.TestCase):
             if f.endswith(".lean"): self.assertIn("lean", n, f)
             if f.startswith("site/"): self.assertTrue(n & {"site", "pages"}, f)
         self.assertTrue(all((c.ROOT / f).is_file() for f in c.quoted()) and c.quoted())
+
+
+class Orphans(unittest.TestCase):
+    def test_only_what_has_no_source_goes(self):
+        with tempfile.TemporaryDirectory() as d:
+            put = lambda f: ((Path(d) / f).parent.mkdir(parents=True, exist_ok=True), (Path(d) / f).write_text(""))
+            for f in ("problems/a/lean/main.lean", "problems/a/lean/k3/x.lean", "problems/b/README.md", "problems/c/lean/Main.lean"): put(f)
+            keep = [f".lake/build/{x}" for x in ("lib/lean/problems/a/lean/main.olean", "lib/lean/problems/a/lean/main.olean.private.hash", "ir/problems/a/lean/main.setup.json", "lib/lean/problems/a/lean/k3/x.trace")]
+            gone = [f".lake/build/{x}" for x in ("lib/lean/problems/a/lean/old.olean", "ir/problems/a/lean/k3.c", "lib/lean/problems/b/lean/main.olean", "lib/lean/problems/c/lean/main.olean", "ir/problems/zz/lean/main.ir.sig.hash")]
+            for f in (*keep, *gone): put(f)
+            self.assertEqual({str(f.relative_to(d)) for f in orphans.orphans(d)}, set(gone))
+        with tempfile.TemporaryDirectory() as d: self.assertEqual(orphans.orphans(d), [])
 
 
 class Git(unittest.TestCase):

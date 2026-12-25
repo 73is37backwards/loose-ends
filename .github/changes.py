@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages", "manifest", "plan"); ALL = {k: True for k in CHECKS}
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
-LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|workflows/lean\.yml)"
+LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/site\.yml"
 PAGES = r"RESULTS\.md|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
@@ -33,7 +33,7 @@ def needed(files, quoted=frozenset()):
     if some(EVERYTHING): return dict(ALL)
     site = some(SITE)
     # a file that is gone can leave a broken link in a page
-    pages = some(PAGES) or any(f in quoted or k == "D" and f.startswith("problems/") for k, f in files)
+    pages = some(PAGES) or any(f in quoted or k == "D" for k, f in files)
     return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
 
 
