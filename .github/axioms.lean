@@ -113,6 +113,7 @@ import problems.maximal_kernel_instability.lean.main
 import problems.stable_maximal_variation.lean.main
 import problems.reduced_body_max_area.lean.main
 import problems.eberhard_nonschurian_cameron.lean.main
+import problems.eberhart_quadrisection_nonagon.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -826,3 +827,10 @@ import problems.eberhard_nonschurian_cameron.lean.main
 #print axioms Cameron.VertexCounts.johnson_intermediate_count
 #print axioms Cameron.Johnson.one_johnson_implies_every_johnson
 #print axioms Cameron.Johnson.johnson_actual_coherent_iff_all_transforms
+
+#print axioms Eberhart.nonagon_eq_hull
+#print axioms Eberhart.extreme_points_nonagon
+#print axioms Eberhart.nonagon_area
+#print axioms Eberhart.each_area_126
+#print axioms Eberhart.continuum_quadrisections
+#print axioms Eberhart.eberhart_counterexample

@@ -1,0 +1,173 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.79in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\title{A convex nonagon with infinitely many\\perpendicular quadrisections}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\begin{abstract}
+We construct a convex polygon with exactly nine extreme vertices
+and an open interval of distinct perpendicular quadrisections, each
+through the same interior point. This disproves the global upper
+bound in Eberhart's Conjecture~1. The construction uses only
+equal-area replacement of a corner of a fourfold-symmetric octagon.
+\end{abstract}
+
+\section{The conjecture}
+
+A \emph{quadrisection} of a convex polygon is an unordered pair of
+unoriented perpendicular lines whose four sectors intersect the polygon
+in regions of equal area. The lines equivalently give two perpendicular
+segments on restriction to the polygon. Eberhart's 2016 preprint
+\cite[\S6, p.~7]{eberhart16}, published in 2018, conjectures that
+a convex $(2n+1)$-gon has at most $2n+1$ quadrisections.
+The same conjecture also predicts exactly $2n+1$ quadrisections near
+the regular $(2n+1)$-gon. In his September 2026 preprint
+\cite[\S5, p.~10]{eberhart26}, Eberhart restates the upper bound,
+reports that his efforts to decide it have been unsuccessful, and
+counts perpendicular area-bisecting pairs by their angle modulo
+$\pi/2$. In particular, he notes the infinite family for a square.
+The theorem below refutes the first assertion without addressing the
+near-regular assertion.
+
+\begin{theorem}
+There is a convex nonagon of area $504$ with precisely nine exposed
+vertices for which every pair of lines
+\[
+ y=tx,\qquad x=-ty,\qquad -\tfrac14<t<\tfrac14,
+\]
+is a quadrisection into four pieces of area $126$. Different parameters
+give different unordered pairs of lines.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=0.168cm,y=0.168cm,font=\small]
+  \begin{scope}[xshift=-3.0cm]
+    \fill[gray!13] (-12,-12) rectangle (12,12);
+    \fill[blue!12] (-6,12)--(-12,6)--(-12,-6)--(-6,-12)--(6,-12)--(12,-6)--(12,6)--(6,12)--cycle;
+    \draw[gray,densely dashed] (-12,-12) rectangle (12,12);
+    \fill[orange!45] (6,12)--(12,6)--(12,12)--cycle;
+    \draw[blue!60!black,very thick] (-6,12)--(-12,6)--(-12,-6)--(-6,-12)--(6,-12)--(12,-6)--(12,6)--(6,12)--cycle;
+    \draw[teal!70!black,semithick] (-12,-1.8)--(12,1.8) (-1.8,12)--(1.8,-12);
+    \fill (0,0) circle[radius=0.35];
+    \node at (9.5,10) {\scriptsize $18$};
+    \node at (0,-15) {Octagon $O$};
+  \end{scope}
+  \begin{scope}[xshift=3.0cm]
+    \fill[gray!13] (-12,-12) rectangle (12,12);
+    \fill[blue!12] (-6,12)--(-12,6)--(-12,-6)--(-6,-12)--(6,-12)--(12,-6)--(12,3)--(10,10)--(3,12)--cycle;
+    \draw[gray,densely dashed] (-12,-12) rectangle (12,12);
+    \fill[orange!45] (3,12)--(10,10)--(12,3)--(12,12)--cycle;
+    \draw[blue!60!black,very thick] (-6,12)--(-12,6)--(-12,-6)--(-6,-12)--(6,-12)--(12,-6)--(12,3)--(10,10)--(3,12)--cycle;
+    \draw[teal!70!black,semithick] (-12,-1.8)--(12,1.8) (-1.8,12)--(1.8,-12);
+    \fill (0,0) circle[radius=0.35];
+    \foreach \x/\y in {12/3,10/10,3/12,-6/12,-12/6,-12/-6,-6/-12,6/-12,12/-6} {\fill[blue!60!black] (\x,\y) circle[radius=0.38];}
+    \node[anchor=west] at (10.4,10) {\scriptsize $(10,10)$};
+    \node[anchor=south] at (3,12.5) {\scriptsize $(3,12)$};
+    \node[anchor=west] at (12.2,3) {\scriptsize $(12,3)$};
+    \node at (9.5,11) {\scriptsize $18$};
+    \node at (0,-15) {Nonagon $N$};
+  \end{scope}
+\end{tikzpicture}
+\par\small\textbf{Figure 1.} The top-right cut of the octagon is replaced by a different cut
+of exactly the same area. Both cuts lie wholly inside one sector of each
+cross in the claimed open interval.
+\end{center}
+
+\section{Proof}
+
+Let $D$ be the square $[-12,12]^2$ with its three corner triangles
+other than the top-right one removed, by the inequalities
+\[
+  x-y\le18,\qquad y-x\le18,\qquad -x-y\le18.
+\]
+The octagon $O=D\cap\{x+y\le18\}$ is invariant under the quarter-turn
+$(x,y)\mapsto(-y,x)$. Each of its four removed corner triangles has
+perpendicular legs of length $6$; hence
+$|O|=24^2-4\cdot(6^2/2)=504$, where $|\cdot|$ denotes planar area.
+
+Now replace only the top-right cut, setting
+\[
+ N=D\cap\{7x+2y\le90,\ 2x+7y\le90\}.
+\]
+This intersection of half-planes and the square is convex and compact,
+and contains a neighborhood of the origin. Its vertices, in cyclic order, are
+\[
+ (12,3),\ (10,10),\ (3,12),\ (-6,12),\ (-12,6),\ (-12,-6),\
+ (-6,-12),\ (6,-12),\ (12,-6).
+\]
+For completeness, its lower vertical boundary is $-x-18,-12,x-18$
+on the consecutive intervals with endpoints $-12,-6,6,12$.
+Its upper boundary is $x+18,12,(90-2x)/7,(90-7x)/2$
+on the consecutive intervals with endpoints $-12,-6,3,10,12$.
+These follow directly by taking the maximum of the lower bounds and
+minimum of the upper bounds in the defining inequalities. Each boundary
+piece joins two listed points, proving that $N$ is their convex hull.
+At every listed point two different, nonparallel supporting lines are
+active; summing their outward normals exposes just that point.
+Every vertical section of $N$ is the segment joining its two boundary points,
+and conversely $N$ is convex and contains all listed points. Thus all nine
+points are genuine exposed vertices.
+
+The old removed region $D\setminus O$ has area $18$.
+The new removed region $D\setminus N$ has quadrilateral closure with
+vertices $(12,12),(12,3),(10,10),(3,12)$. Dividing it by the segment
+from $(12,12)$ to $(10,10)$ gives two triangles, each of area
+$9\cdot2/2=9$. Thus the new cut also has area $18$. Both removed
+regions are wholly contained in $[3,12]^2$, and $|N|=|O|=504$.
+
+For a real $t$ with $|t|<1/4$, write
+\[
+ u=x+ty,\qquad v=y-tx.
+\]
+Their zero lines are perpendicular, with direction vectors
+$(-t,1)$ and $(1,t)$. A quarter-turn changes $(u,v)$ into $(-v,u)$.
+Because it preserves $O$ and area, the four sign sectors of $(u,v)$
+have equal intersections with $O$; their areas are therefore $126$.
+For any $(x,y)$ in either removed region,
+\[
+  u\ge x-|t|y>3-\tfrac14\,12=0,
+  \qquad v\ge y-|t|x>3-\tfrac14\,12=0.
+\]
+Hence both cuts lie in the same open sector $u,v>0$. Changing the
+old cut to the new equal-area cut leaves all four sector areas
+unchanged. Their boundaries are line segments, of zero area.
+Consequently these perpendicular lines quadrisect $N$.
+
+Finally suppose two parameters $s,t$ give the same unordered pair.
+The point $(1,t)$ on the first line $y=tx$ must then lie on either
+$y=sx$ or $x=-sy$. The former gives $t=s$; the latter gives
+$1+st=0$, impossible because $|st|<1/16$.
+There are therefore infinitely many distinct quadrisections, proving the theorem.
+\qed
+
+\paragraph{Verification.}
+The accompanying Lean~4 development formalizes the actual product
+Lebesgue measure, equal-area cuts, exact nine-vertex convex hull,
+nonempty interior, quarter-turn invariance, null separating lines,
+exact area $126$ of every sector, perpendicular affine lines,
+and injectivity of the unordered line-pair family on a real open interval.
+All five modules compile with warnings as errors; the audit of 164 owned
+declarations finds only standard Lean axioms.
+\section*{AI disclosure}
+The argument and formalization were developed with AI assistance; no human
+authorship or human mathematical review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{eberhart16}
+C. Eberhart, \emph{Revisiting the quadrisection problem of Jacob Bernoulli},
+Forum Geometricorum \textbf{18} (2018), 7--16.
+Preprint (21 November 2016),
+\href{https://arxiv.org/abs/1611.06658}{arXiv:1611.06658}.
+\bibitem{eberhart26}
+C. Eberhart, \emph{A model for the space of convex quadrilaterals},
+\href{https://arxiv.org/abs/2609.26961}{arXiv:2609.26961v1}
+(22 September 2026).
+\end{thebibliography}
+\end{document}
