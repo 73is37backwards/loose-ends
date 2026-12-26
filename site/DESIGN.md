@@ -58,6 +58,7 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - **One thing at a time.** The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section. 
+- Where the first action is to go on reading, it is not a button: a quiet line of text with the thin arrow of the note, pointing down.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
 - While the site is a beta, the word stands under its name, small and pale.
