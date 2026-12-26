@@ -11,7 +11,7 @@ Headline declarations:
 - `Hosoya.sequence_equal_iff_prime_exclusions`, `Hosoya.sequence_endpoint_criterion_primitive`, and `Hosoya.endpoint_single_modulus_iff_prime_power`;
 - `Hosoya.endpoint_modulus_fib_double` (the stated single modulus when the Lucas number is a prime power).
 
-The repository-qualified modules compile under the pinned Lean 4.36/Mathlib toolchain; the headline declarations depend only on the standard axiom set (`propext`, `Classical.choice`, `Quot.sound`), or no axioms. The PDF was built using Tectonic, references resolved, all four pages visually inspected.
+The repository-qualified modules compile under the pinned Lean 4.36/Mathlib toolchain; the headline declarations depend only on the standard axiom set (`propext`, `Classical.choice`, `Quot.sound`), or no axioms.
 
 The normalized prime-power criterion, its equivalent globally primitive endpoint form (equation (3)), the complete endpoint-only classification, and the explicit modulus in the prime-power case are also kernel-checked. The globally normalized case reduces to coprime initial seeds. The primary-source comparison includes the original paper and the later polynomial unit-step formulas. No priority guarantee is made.
 

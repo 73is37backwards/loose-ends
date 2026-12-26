@@ -6,14 +6,14 @@ Use this checklist before committing substantial time to a problem, and repeat i
 
 A new result must meet at least one of these two standards:
 
-- **Elegant elementary idea.** The difficult part is finding the decisive insight, not following the resulting proof. Prefer a short chain of transparent algebraic identities, inequalities or transformations that a motivated secondary-school student can reconstruct and defend after learning the necessary definitions. A routine calculation, mechanical finite check or trivial special case is not enough.
-- **Substantial research advance.** The result would rank among the strongest in [RESULTS.md](RESULTS.md) by scope, depth, difficulty, and significance in the original literature. Compare it with the closest existing theorem and explain exactly what changes. Age, length, the number of cases checked and the use of advanced tools are not substitutes for importance.
+- Elegant elementary idea. The difficult part is finding the decisive insight, not following the resulting proof. Prefer a short chain of transparent algebraic identities, inequalities or transformations that a motivated secondary-school student can reconstruct and defend after learning the necessary definitions. A routine calculation, mechanical finite check or trivial special case is not enough.
+- Substantial research advance. The result would rank among the strongest in [RESULTS.md](RESULTS.md) by scope, depth, difficulty, and significance in the original literature. Compare it with the closest existing theorem and explain exactly what changes. Age, length, the number of cases checked and the use of advanced tools are not substitutes for importance.
 
 If neither applies, change candidate. If the literature already settles the stated question, stop the novelty investigation; consider an extension only if it independently meets one of these standards. An elegant independent proof may be useful for exposition, but must be labelled as such, with the earlier result and its date.
 
 ## Search sources
 
-Search by the original authors and question number, arXiv identifier (with and without version suffix), DOI, mathematical statement and equivalent reformulations. Include spelling variations, aliases, and distinctive formula fragments. For GitHub, search **issues, open and closed PRs, repository text, default branch and relevant active branches**; do not rely on a README or a single web-search result. Run unscoped global searches as well as direct searches within the named stores; new independent repositories may not be indexed by ordinary web search. Follow links to the actual statement and proof, and compare their scopes and dates. If a local checkout or index is used, record the fetched revision and refresh it before publication.
+Search by the original authors and question number, arXiv identifier (with and without version suffix), DOI, mathematical statement and equivalent reformulations. Include spelling variations, aliases, and distinctive formula fragments. For GitHub, search issues, open and closed PRs, repository text, default branch and relevant active branches; do not rely on a README or a single web-search result. Run unscoped global searches as well as direct searches within the named stores; new independent repositories may not be indexed by ordinary web search. Follow links to the actual statement and proof, and compare their scopes and dates. If a local checkout or index is used, record the fetched revision and refresh it before publication.
 
 ### Primary literature and official problem records
 
@@ -52,4 +52,4 @@ No directory or index is authoritative for novelty. Distinguish a source that po
 
 ## Evidence required
 
-In the problem's `verification.md` or PR body, record the search date, original source/version, exact query aliases, source groups checked, relevant matches or lack of matches, inaccessible sources, and the closest prior result with its exact scope and date. Repeat for the **final result**, including all new corollaries and extensions. An unresolved serious overlap or missing applicable source check blocks a novelty claim. A query returning no result is not a guarantee of priority.
+In the problem's `verification.md` or PR body, record the search date, original source/version, exact query aliases, source groups checked, relevant matches or lack of matches, inaccessible sources, and the closest prior result with its exact scope and date. Repeat for the final result, including all new corollaries and extensions. An unresolved serious overlap or missing applicable source check blocks a novelty claim. A query returning no result is not a guarantee of priority.

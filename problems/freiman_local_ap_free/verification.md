@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/freiman_local_ap_free/paper.pdf).
+
 Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
@@ -27,11 +29,6 @@ All seven exact repository-qualified modules were freshly compiled with Lean 4.3
 
 Supplementary exact Python diagnostics: `python3 scripts/check.py` checks the potential over 40 valid small tuples, compression over 560 inputs and 6,083 replacements, and 13,999 prefix bounds; next-length mutations are rejected. All passed.
 
-## 4. Manuscript and repository: pass
-
-The final TeX was compiled twice with Tectonic, all three pages visually inspected, links checked and no warnings or unresolved references found.
-
-## 5. Release: pass
+## 4. Repository build: pass
 
 Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
-

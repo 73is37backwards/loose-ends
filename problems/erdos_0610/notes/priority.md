@@ -1,5 +1,7 @@
 # Source and priority check (25 December 2026)
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf).
+
 ## Exact target and scope
 
 The primary source is P. Erdős, T. Gallai and Zs. Tuza, *Covering the cliques of a graph with vertices*, Discrete Mathematics 108 (1992), 279–289, [DOI](https://doi.org/10.1016/0012-365X(92)90681-5), received 4 January 1991. Read the [publisher's article text](https://www.sciencedirect.com/science/article/pii/0012365X92906815), including the full OCR of the printed pages beyond the abstract. The exact inequality symbols and radicals omitted by the OCR were cross-checked against the [page-image transcription and page references](https://erdosproblems.ai/wiki/library/extremal_graph_theory/erdos_1992_covering_cliques_graph_vertices), especially [Problem 1 and the paragraph following it](https://erdosproblems.ai/wiki/library/extremal_graph_theory/erdos_1992_covering_cliques_graph_vertices/problem_1). The publisher's standalone PDF download returned a browser-error page; no claim is made to have downloaded or visually inspected that scan ourselves. The author/year/pagination are corroborated by [DBLP](https://dblp.dagstuhl.de/rec/journals/dm/ErdosGT92.html) and the [zbMATH review](https://emis.muni.cz/classics/Erdos/cit/76605063.htm).

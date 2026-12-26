@@ -1,8 +1,7 @@
 # Symmetry of the generalized harmonic mean
 
-Source: [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/amsil-2020-0015).
-
-Status: refuted; an explicit symmetric strict mean satisfies the original hypotheses but differs from the classical means.
+**Source:** [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/amsil-2020-0015).  
+**Status:** Refuted; an explicit symmetric strict mean satisfies the original hypotheses but differs from the classical means.
 
 ## Statement and result
 
@@ -10,7 +9,7 @@ The authors ask whether their generalized harmonic mean can be symmetric only wh
 
 ## Prior work
 
-The original paper proves restricted symmetry results for linear $f$ or power $g$ (Propositions 3 and 4). This example has neither restriction. Later work on the separate generalized mean $H_f=xy/A_f$ by [Głazowska–Matkowski (2022)](https://doi.org/10.1007/s00025-022-01608-5) and [(2025)](https://doi.org/10.1007/s00010-025-01220-2) does not settle the free-$g$ question.
+The original paper proves restricted symmetry results for linear $f$ or power $g$ (Propositions 3 and 4). This example has neither restriction. Later work on the separate generalized mean $H_f=xy/A_f$ by [Głazowska–Matkowski (2022)](https://doi.org/10.1007/s00025-022-01608-5) and [(2025)](https://doi.org/10.1007/s00010-025-01220-2) does not settle the question with $g$ free.
 
 ## Verification and files
 

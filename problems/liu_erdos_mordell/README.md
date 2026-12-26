@@ -1,8 +1,7 @@
 # Two refinements of the Erdős–Mordell inequality
 
-Source: [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf).
-
-Status: both refuted; their two proposed bounds are identically equal.
+**Source:** [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf).  
+**Status:** Both refuted; their two proposed bounds are identically equal.
 
 ## Statement and result
 

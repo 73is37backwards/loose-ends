@@ -6,12 +6,12 @@
 
 ## Statement and result
 
-Let $D\subseteq\mathbb R^n$ be open and convex. A map $p:D\to\mathbb R^n$ is $\varepsilon$-nondecreasing if $\langle p(x)-p(y),x-y\rangle\ge-\varepsilon\|x-y\|$ for all $x,y\in D$, and monotone if this holds with $\varepsilon=0$. Páles asked whether there is a constant $c_n$ such that every $\varepsilon$-nondecreasing map is within uniform distance $c_n\varepsilon$ of a monotone map. For $n=1$ this is true with $c_1=1/2$.
+Let $D\subseteq\mathbb R^n$ be open and convex. A map $p:D\to\mathbb R^n$ is $\varepsilon$-nondecreasing if $\langle p(x)-p(y),x-y\rangle\ge-\varepsilon\lVert x-y\rVert$ for all $x,y\in D$, and monotone if this holds with $\varepsilon=0$. Páles asked whether there is a constant $c_n$ such that every $\varepsilon$-nondecreasing map is within uniform distance $c_n\varepsilon$ of a monotone map. For $n=1$ this is true with $c_1=1/2$.
 
 We prove, for every real inner product space of dimension at least two:
 
-- **Maps.** On every nonempty open $D$ and for every $\varepsilon>0$ there is an $\varepsilon$-nondecreasing map that is not at finite uniform distance from any monotone map. So no constant $c_n$ exists for $n\ge2$, whatever $D$ is.
-- **Functions.** On every nonempty open convex $D$ there is a function with $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)+\varepsilon t(1-t)\|x-y\|$ that is not the sum of a convex and a Lipschitz function. On the whole space there is one that is not the sum of a convex, a Lipschitz and a bounded function. This also refutes the 2002 problem on approximate convexity: set its additive error to zero and its distance-dependent error coefficient to $\varepsilon$.
+- Maps. On every nonempty open $D$ and for every $\varepsilon>0$ there is an $\varepsilon$-nondecreasing map that is not at finite uniform distance from any monotone map. So no constant $c_n$ exists for $n\ge2$, whatever $D$ is.
+- Functions. On every nonempty open convex $D$ there is a function with $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)+\varepsilon t(1-t)\lVert x-y\rVert$ that is not the sum of a convex and a Lipschitz function. On the whole space there is one that is not the sum of a convex, a Lipschitz and a bounded function. This also refutes the 2002 problem on approximate convexity: set its additive error to zero and its distance-dependent error coefficient to $\varepsilon$.
 
 ## Prior work
 

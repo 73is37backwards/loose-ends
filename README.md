@@ -28,6 +28,6 @@ For repository conventions, see [AGENTS.md](AGENTS.md).
 
 ## Authorship
 
-I maintain this repository and take responsibility for the results that carry my name: I helped solve them and checked that they are correct. The other results were obtained with AI, and that responsibility does not extend to them. Claims of priority may be wrong; if you know of earlier work, please [tell me](https://github.com/73is37backwards/loose-ends/issues).
+I curate every result in this repository. I am confident in the ones that carry my name: I helped solve them and checked that they are correct. The others, obtained with AI, I have not yet checked as thoroughly as I would like. Claims of priority may be wrong; if you know of earlier work, please [tell me](https://github.com/73is37backwards/loose-ends/issues).
 
 Álex Lidón Murcia

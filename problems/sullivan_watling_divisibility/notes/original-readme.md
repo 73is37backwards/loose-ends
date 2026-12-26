@@ -1,6 +1,6 @@
 # Standalone verification notes
 
-These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current manuscript and script paths are linked from the problem README.
+These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current script paths are linked from the problem README. Archived papers: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/paper.pdf), [extrema.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/extrema.pdf).
 
 # Counterexamples to three conjectures on independent divisibility pairs
 
@@ -16,7 +16,6 @@ The first two witnesses come from disjoint intervals and exact integer finite su
 
 ## Files
 
-- `paper.tex`, `paper.pdf`: self-contained human-readable proof, including source citations.
 - `proof/`: Lean 4.36 with pinned Mathlib. The literal finite count and the limiting mean are formalized. `modules.txt` lists sources in dependency order. `DivPairsResults.lean` contains the literal negations of Conjectures 6.5 and 6.6; `AllResults.lean` proves arbitrarily large counterexamples. `MeanComplete.lean` contains `SullivanMean.actual_mean`, the unconditional limiting-average refutation. All final theorems use only `propext`, `Classical.choice`, and `Quot.sound`.
 - `verification/`: independent exact Python checkers and Lean verification logs.
 

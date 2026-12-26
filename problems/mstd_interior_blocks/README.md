@@ -9,10 +9,10 @@ Question 1: the gain per gap is unbounded, in particular exceeding 1.2; exact ra
 
 ## Prior work
 
-The manuscript distinguishes these results from the earlier refutation by Kumar–Mohan–Pandey (2024). A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The archived paper distinguishes these results from the earlier refutation by Kumar–Mohan–Pandey (2024). A literature screen located no matching earlier result within this scope; priority is not guaranteed.
 
 ## Verification and files
 
-Lean checks the identities, the examples, the existence of the affine formulas, the criterion, and the eventual slopes as explicit cell counts. Computability of the intercepts is proved in the paper and implemented in Python.
+Lean checks the identities, the examples, the existence of the affine formulas, the criterion, and the eventual slopes as explicit cell counts. Computability of the intercepts is proved in the archived paper and implemented in Python.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mstd_interior_blocks/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

@@ -12,8 +12,8 @@ $$R(z)=\frac{\mathbb P(X+Y\ge2z,\ \min(X,Y)\le z)}{\mathbb P(X+Y\ge2z,\ \min(X,Y
 
 Feldheim and Feldheim proved $\limsup R(z)=\infty$. Steinerberger asked how fast $R$ must grow, with a linear rate as the first guess. Let $\varphi>0$ be nondecreasing with $\varphi(z)=o(z)$.
 
-- **Finite mean.** Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$. So $R(z)/\sqrt{z\log z}$ is always unbounded, while $R(z)\le\sqrt z(\log z)^\beta$ is possible for every $\beta>1/2$.
-- **A single law, any mean.** If the integral diverges and $\varphi(2z)=O(\varphi(z))$, then $R=O(\varphi)$ if and only if $1/\mathbb P(X\ge z)=O(\varphi)$.
+- Finite mean. Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$. So $R(z)/\sqrt{z\log z}$ is always unbounded, while $R(z)\le\sqrt z(\log z)^\beta$ is possible for every $\beta>1/2$.
+- A single law, any mean. If the integral diverges and $\varphi(2z)=O(\varphi(z))$, then $R=O(\varphi)$ if and only if $1/\mathbb P(X\ge z)=O(\varphi)$.
 
 Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slowly.
 

@@ -9,7 +9,7 @@ For a finite first-order sentence defining a class of finite simple graphs, the 
 
 ## Prior work
 
-The saturation consequence was announced by Calbet–Freschi. The paper proves it from a general first-order minimum theorem.
+The saturation consequence was announced by Calbet–Freschi. The archived paper proves it from a general first-order minimum theorem.
 
 ## Verification and files
 

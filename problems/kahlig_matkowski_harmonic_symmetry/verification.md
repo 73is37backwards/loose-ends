@@ -25,10 +25,6 @@ Pinned Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Clean exac
 
 Run `python scripts/verify.py` (mpmath, 70-digit arithmetic). All 14,520 ordered off-diagonal pairs, 121 diagonal cases and four independently bisected inverse checks passed. Largest product-identity residual $1.36\times10^{-71}$; smallest positive transformed harmonic gap $1.16\times10^{-9}$. The mutant with the ordinary arithmetic generator is rejected. An independent reviewer also evaluated all 14,520 pairs using a separate implementation. Numerical checks supplement the universal proof.
 
-## 4. Manuscript and repository — pass
+## 4. Scope
 
-The final paper states only the exact refutation and the stronger failures, with no claim of global classification of means. All pages of the final PDF visually inspected after two successful TeX runs. The paper and the exact theorem agree. No human authorship claimed.
-
-## 5. Release
-
-All local applicable gates pass. Repository level CI and axiom checks must pass on final PR head before merge.
+The result is only the exact refutation and the stronger failures, with no claim of global classification of means.

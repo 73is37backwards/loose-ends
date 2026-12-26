@@ -47,6 +47,6 @@ Before opening a release PR, make a short evidence record for each new result in
 - Computational checks and actual outcomes, including negative tests where appropriate.
 - Manuscript/TeX/PDF consistency, citation and link checks; any remaining limitations.
 
-Each gate must be marked **pass**, **not applicable (with reason)** or **blocked (with reason)** with concrete evidence, never assumed complete. A blocked applicable gate prevents release as an accepted result. A correction invalidating a prior check requires rerunning that check and its dependent checks.
+Each gate must be marked pass, not applicable (with reason) or blocked (with reason) with concrete evidence, never assumed complete. A blocked applicable gate prevents release as an accepted result. A correction invalidating a prior check requires rerunning that check and its dependent checks.
 
 Open the PR only after the above review. Inspect the exact change set and verify the CI run for its current head, including the Lean axiom audit; rerun checks after changes, and merge only with authorized scope and successful checks. Confirm the final main branch contains the intended files. For post-release errors, correct the affected claims/artifacts and re-review the impacted dependencies; do not merely edit their description to conceal the issue.

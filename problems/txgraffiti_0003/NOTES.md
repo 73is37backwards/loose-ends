@@ -8,7 +8,7 @@ For each integer $t\ge1$, the construction gives a $3t$-regular graph $G$ on $50
 
 $\mu^*(G)\le15t<16t=i(G).$
 
-So the conjecture fails in **every positive degree divisible by 3**. Lean verifies the construction for all $t$.
+So the conjecture fails in every positive degree divisible by 3. Lean verifies the construction for all $t$.
 
 ## What was known
 
@@ -19,11 +19,11 @@ So the conjecture fails in **every positive degree divisible by 3**. Lean verifi
 
 ## Independent formal verification
 
-1. **Every degree divisible by 3 (earlier Butz result).** Let G be a cubic graph with i(G) > μ*(G). Replace each vertex by t pairwise non-adjacent twins, joining two copies whenever the original vertices are adjacent. The result is 3t-regular. A maximal independent set of the blow-up is a union of whole twin classes, so i multiplies by t. A matching of size μ*(G) lifts to a maximal matching of size t·μ*(G). Hence i − μ* ≥ t.
+1. Every degree divisible by 3 (earlier Butz result). Let G be a cubic graph with i(G) > μ*(G). Replace each vertex by t pairwise non-adjacent twins, joining two copies whenever the original vertices are adjacent. The result is 3t-regular. A maximal independent set of the blow-up is a union of whole twin classes, so i multiplies by t. A matching of size μ*(G) lifts to a maximal matching of size t·μ*(G). Hence i − μ* ≥ t.
 
    For t ≥ 3 this gives Δ-regular graphs with Δ ≥ 9 where i > γₑ, although γ ≤ γₑ holds there by Gupta's theorem. The two conjectures therefore separate in every degree 9, 12, 15, …
 
-2. **A short, independently reconstructed proof for the earlier R6+R6 graph.** The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, each of the fourteen internal signed literals occurs exactly twice, and the outer literal a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
+2. A short, independently reconstructed proof for the earlier R6+R6 graph. The base graph is the incidence graph of a 3-CNF built from a 7-variable gadget U(a), found by computer search. U(a) has ten clauses, each of the fourteen internal signed literals occurs exactly twice, and the outer literal a occurs twice. The formula is U(x) ∧ U(¬x), with 15 variables and 20 clauses. For partial assignments in which every unassigned variable has both literals in clauses with no true literal, count the assigned variables plus the clauses with no true literal. The gadget satisfies:
    - this count is ≥ 7 when a is true;
    - it is ≥ 8 otherwise.
 

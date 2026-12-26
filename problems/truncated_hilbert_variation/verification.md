@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/truncated_hilbert_variation/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -36,10 +38,6 @@ A reviewer who did not develop the argument reconstructed every step: the functi
 - A reviewer who did not write the Lean code compared the statements with the paper and the source, including the intervals, the class of functions, the order of quantifiers, and the values that Mathlib assigns to divergent integrals and non-measurable functions, and found them faithful and not vacuous. The reviewer asked for a more exact description of what Lean covers and the removal of an unused lemma. Both were done, and the build was repeated.
 - [`scripts/check.py`](scripts/check.py) (numpy, scipy and mpmath; a few seconds) ends with `All checks passed`. It checks the orthogonality and norms of $\varphi$, computes $Hf$ at one point with 220 digits and finds that $-\log|Hf|$ grows like a power of the ratio that approaches 2, checks the powers of $n$ for several $p$, and tests Proposition 6 and the sharpness of its power. As controls, the orthogonality fails for a low frequency, and the power is 1 without localisation. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all six pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared, and links were checked. Apart from this directory, the change adds one import and three lines to `.github/axioms.lean` and one row to `RESULTS.md`.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/77) before merging.

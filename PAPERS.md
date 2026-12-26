@@ -8,12 +8,12 @@ Only results that carry their author's name get a paper. The proof of any other 
 
 Start from [templates/paper.tex](templates/paper.tex) and keep its preamble. The parts have these titles, in this order:
 
-1. **Abstract**: the question, the answer and the main idea.
-2. **Introduction**: the question, the main theorem, the idea of the proof and what stays open. It ends with **Prior work**: what was known, independent proofs and what is new.
+1. Abstract: the question, the answer and the main idea.
+2. Introduction: the question, the main theorem, the idea of the proof and what stays open. It ends with Prior work: what was known, independent proofs and what is new.
 3. The sections of the proof, each with a title that says what it does.
-4. **Formal verification**: what Lean checks and what it does not.
-5. **AI disclosure**: one to three sentences on which tool was used and how it helped with this paper.
-6. **References**, with a DOI or arXiv link where there is one.
+4. Formal verification: what Lean checks and what it does not.
+5. AI disclosure: one to three sentences on which tool was used and how it helped with this paper.
+6. References, with a DOI or arXiv link where there is one.
 
 ## Writing
 

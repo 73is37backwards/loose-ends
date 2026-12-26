@@ -9,7 +9,7 @@ Replace the vertices of a prime tournament of order at least three by independen
 
 ## Prior work
 
-The earlier result needed two prime vertex-deletion cards. Classical prime-subtournament theorems supply a structural certificate for the extension; Lean checks the bounds from that certificate.
+Our [directed-triangle page](../oriented_weighted_triangle_saturation/) already covers triangles with all weights at least two. The general case uses the prime-subtournament theorems of Ehrenfeucht–Rozenberg and Belkhechine–Boudabbous ([arXiv:1007.3049](https://arxiv.org/abs/1007.3049)). They are cited, not formalized: Lean checks the bounds from the structure that they provide.
 
 ## Verification and files
 

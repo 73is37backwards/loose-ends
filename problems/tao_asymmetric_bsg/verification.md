@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tao_asymmetric_bsg/paper.pdf).
+
 ## Source and scope
 
 E. S. Croot III and V. F. Lev, *Open problems in additive combinatorics*, CRM Proc. Lecture Notes 43 (2007), 207–233, [DOI](https://doi.org/10.1090/crmp/043/10), [author's preprint, p. 16, Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16). In [Lev's hosted manuscript](https://math.haifa.ac.il/seva/Papers/Montpr.pdf#page=17) the corresponding problem is on p. 17. The source asks for constants $c,C$ depending only on the edge-density parameter $\delta$ and restricted-sumset factor $K$, with $m\ge n>0$, $|G|\ge\delta mn$, and $|A+_G B|<Km$. It concerns ordinary (not distinct-term restricted) sums of two sets, with restriction only to the given graph.
@@ -31,7 +33,7 @@ python3 problems/tao_asymmetric_bsg/scripts/check.py
 
 The checker uses only the Python standard library. It verifies seven finite cube instances, exact graph and exterior-sum cardinalities, injection, the entire-cube variance identity for every nonempty index subset, and 5,686 pairs of subsets (exhaustive in small instances and deterministic seeded choices in larger ones). It rejects the signed digit-collision mutation with base $L$ instead of $L+1$, and the mutation admitting all zero-digit pairs to the restricted graph. All tests passed. A separate independent checker enumerated 24 cubes with 504 exact variance identities and 4,032 subset inequality checks, also with no failures. These are exact finite diagnostics, not substitutes for the universal Lean proof.
 
-The manuscript was compiled twice using Tectonic from the exact final TeX source. All three rendered pages were inspected, with no unresolved references or layout warnings. The book DOI and cited exercise/page numbers were checked against the publisher and the primary text.
+The book DOI and cited exercise/page numbers were checked against the publisher and the primary text.
 
 ## Priority screen
 

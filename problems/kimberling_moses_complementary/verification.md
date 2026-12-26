@@ -18,7 +18,7 @@ An independent Python calculation constructs the complementary sequences greedil
 145 parameter pairs; 17400 a-terms; 377022 b-terms; all checks passed.
 ```
 
-This bounded test is supplementary evidence, not the proof. The two-page PDF was built with Tectonic, references resolved, and both pages visually inspected.
+This bounded test is supplementary evidence, not the proof.
 
 ## Source and priority screen
 

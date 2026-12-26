@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-A double occurrence word contains each symbol twice. Count words up to relabeling by how many repeat or return reductions they need to become empty. The number of size-$n$ words with index two is $7n^3/3-6n^2-7n/3+10$ for $n\ge3$. The paper also treats index three and eventual polynomiality; those parts are not formalized.
+A double occurrence word contains each symbol twice. Count words up to relabeling by how many repeat or return reductions they need to become empty. The number of words of size $n$ with index two is $7n^3/3-6n^2-7n/3+10$ for $n\ge3$. The archived paper also treats index three and eventual polynomiality; those parts are not formalized.
 
 ## Prior work
 

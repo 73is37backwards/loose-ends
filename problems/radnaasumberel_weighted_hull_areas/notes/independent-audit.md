@@ -1,6 +1,6 @@
 # Independent audit of finite labels and planar reduction
 
-All statements below were checked privately on 25 December 2026 using the pinned Lean 4.36.0 and repository mathlib. This is a supplemental report, not a claim of publication or absolute priority.
+All statements below were checked on 25 December 2026 using the pinned Lean 4.36.0 and repository mathlib.
 
 ## Original question and geometric logic
 
@@ -36,4 +36,4 @@ The 511 nonempty subsets of the 3×3 integer grid (and empty subset) and 140 det
 
 ## Antecedents and scope
 
-The geometric movement is an instance of the classical Rogers–Shephard shadow-system idea, with elementary coordinate and area proof here. See [Campi–Gronchi, *Volume inequalities for sets associated with convex bodies*](https://www3.diism.unisi.it/~campi/files/lavori/cinaproc.pdf), p.8, and [Ambrus–Böröczky, *Stability results for the volume of random simplices*](https://users.renyi.hu/~carlos/randomsimplex.pdf), Definition 1 and p.18 (the latter's polygon basic linear shadow system moves a vertex parallel to the adjacent chord and takes expected hull volume for independently uniformly sampled points of the body's interior). The latter is not the fixed finite labeled subset problem; nevertheless the geometric technique has clear classical precedents and should be acknowledged. Independent keyword searches for Radnaasumberel, the formula, random finite subset/vertex-sampled hull area, arbitrary triple weights and rainbow hypergraph coloring found no matching theorem, but this is not proof of novelty. The team has conducted a separate broader priority screen.
+The geometric movement is an instance of the classical Rogers–Shephard shadow-system idea, with elementary coordinate and area proof here. See [Campi–Gronchi, *Volume inequalities for sets associated with convex bodies*](https://www3.diism.unisi.it/~campi/files/lavori/cinaproc.pdf), p.8, and [Ambrus–Böröczky, *Stability results for the volume of random simplices*](https://users.renyi.hu/~carlos/randomsimplex.pdf), Definition 1 and p.18 (the latter's polygon basic linear shadow system moves a vertex parallel to the adjacent chord and takes expected hull volume for independently uniformly sampled points of the body's interior). The latter is not the fixed finite labeled subset problem; nevertheless the geometric technique has clear classical precedents and should be acknowledged. Independent keyword searches for Radnaasumberel, the formula, random finite subset/vertex-sampled hull area, arbitrary triple weights and rainbow hypergraph coloring found no matching theorem. The team has conducted a separate broader priority screen.

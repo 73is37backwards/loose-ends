@@ -13,6 +13,6 @@ The [balanced result](../oriented_tournament_blowup_saturation/) includes equal 
 
 ## Verification and files
 
-For the linear cases, the paper proves an upper bound of $rn$, where $r=a+b+c$. The [Lean theorem](lean/main.lean) checks $2rn$ and the same linear lower bound.
+For the linear cases, the archived paper proves an upper bound of $rn$, where $r=a+b+c$. The [Lean theorem](lean/main.lean) checks $2rn$ and the same linear lower bound.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_weighted_triangle_saturation/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

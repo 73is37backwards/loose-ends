@@ -7,7 +7,7 @@
 
 Blow up the vertices of a prime tournament $Q$ into independent parts of positive sizes, then add a disjoint directed arc. Assume the smallest size $u$ and largest size $M$ satisfy $u<M<2u$.
 
-Saturation is bounded precisely when $Q$ is vertex-transitive and exactly one part has size $u$ while all others have the same size $s$. Vertex-transitive means symmetries can move any vertex to any other; it does not mean all arcs point forward in some order. For $q$ base vertices the eventual minimum is $E=\binom{qs}{2}$ when $s=u+1$, and $E=s^2\binom q2$ otherwise. These values hold for $n\ge\max\{qs,2E\}$. All other profiles in range give linear growth.
+Saturation is bounded precisely when $Q$ is vertex-transitive and exactly one part has size $u$ while all others have the same size $s$. Vertex-transitive means symmetries can move any vertex to any other; it does not mean all arcs point forward in some order. For $q$ base vertices the eventual minimum is $E=\binom{qs}{2}$ when $s=u+1$, and $E=s^2\binom q2$ otherwise. These values hold for $n\ge\max(qs,2E)$. All other profiles in range give linear growth.
 
 ## Prior work
 

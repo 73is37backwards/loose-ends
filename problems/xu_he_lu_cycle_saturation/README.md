@@ -1,7 +1,7 @@
 # Bipartite even-cycle saturation (Xu–He–Lu, Conjecture 6.2)
 
 **Source:** [Xu–He–Lu, Conjecture 6.2](https://doi.org/10.1016/j.disc.2025.114802).  
-**Status:** Refuted on paper, with reproducible checks; not formalized in Lean or peer reviewed.
+**Status:** Refuted by a written proof, with reproducible checks; not formalized in Lean.
 
 ## Statement and result
 

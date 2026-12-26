@@ -9,7 +9,7 @@ A static criterion is necessary and sufficient for an entire large-gap swap orbi
 
 ## Prior work
 
-The manuscript distinguishes Question 8.2 from the previously studied stabilization of Question 8.1. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The archived paper distinguishes Question 8.2 from the previously studied stabilization of Question 8.1. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
 
 ## Verification and files
 

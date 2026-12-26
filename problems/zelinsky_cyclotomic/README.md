@@ -1,8 +1,7 @@
 # Relative divisor counts: cyclotomic products and Muttika's hypotheses
 
-Source: [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.
-
-Status: Both 2023 hypotheses refuted; complete classification of finite cyclotomic products, and general finite-support obstruction.
+**Source:** [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.  
+**Status:** Both 2023 hypotheses refuted; complete classification of finite cyclotomic products, and general finite-support obstruction.
 
 ## Statement and result
 
@@ -10,7 +9,7 @@ Let $\tau(n)$ count positive divisors. Muttika asked whether a nontrivial soluti
 
 For $Q=\Phi_{292}\Phi_{365}$ there are infinitely many solutions but none of those forms. An explicit witness is $3^{72}5^{6570}$.
 
-The manuscript classifies all finite cyclotomic products, including repetitions. More strongly, no fixed finite set of prime bases suffices to find nontrivial solutions for every type-II polynomial, even when infinitely many solutions exist.
+The archived paper classifies all finite cyclotomic products, including repetitions. More strongly, no fixed finite set of prime bases suffices to find nontrivial solutions for every type-II polynomial, even when infinitely many solutions exist.
 
 ## Prior work
 

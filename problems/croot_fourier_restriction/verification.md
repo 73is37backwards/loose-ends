@@ -4,7 +4,7 @@
 
 E. S. Croot III and V. F. Lev, *Open problems in additive combinatorics*, CRM Proc. Lecture Notes 43 (2007), 207–233, [DOI](https://doi.org/10.1090/crmp/043/10), [author's preprint, p. 24, Problem 7.7](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24). The primary statement was inspected directly. Its Fourier transform is the unnormalised positive-sign transform; $f,g,h,h_0$ all take values in $[0,1]$; $h\le f$, $h_0\le g$. The hypotheses require equal input mass and a strict bound on the input error at nonzero frequencies. There is no equality-of-mass requirement on $h_0$, and none is imposed here.
 
-The counterexample takes $\varepsilon=1/2$, $A=1$, $B=5$, for every integer modulus above an explicit threshold. It applies in particular to every sufficiently large prime, since the finite interval of representatives $\{0,\ldots,p-1\}$ is exactly the underlying set of $\mathbb F_p$ and the characters are $e(ax/p)$. The theorem strengthens the input condition to include zero frequency and the three constructed functions are indicators. It tests arbitrary real competitors bounded between zero and $g$.
+The counterexample takes $\varepsilon=1/2$, $A=1$, $B=5$, for every integer modulus above an explicit threshold. It applies in particular to every sufficiently large prime, since the finite interval of representatives $`\{0,\ldots,p-1\}`$ is exactly the underlying set of $\mathbb F_p$ and the characters are $e(ax/p)$. The theorem strengthens the input condition to include zero frequency and the three constructed functions are indicators. It tests arbitrary real competitors bounded between zero and $g$.
 
 The signed binary digit sequence and its classical exponential-sum savings are credited to A. O. Gelfond, *Acta Arithmetica* 13 (1968), 259–265, [DOI](https://doi.org/10.4064/aa-13-3-259-265). The simple estimate required here is proved directly. For context, the dense model theorem exposition of Reingold, Trevisan, Tulsiani and Vadhan ([arXiv:0806.0381](https://arxiv.org/abs/0806.0381)) involves different quantitative hypotheses. Neither reference is used as an unproved mathematical assumption.
 
@@ -26,8 +26,6 @@ python3 problems/croot_fourier_restriction/scripts/check.py
 
 The standard-library-only checker independently enumerates 279,620 exact binary vectors for $m=1,3,5,7,9$; checks the masses and signed majority identity, using the extremal indicator competitor; and compares discrete Fourier transforms with the product and square-wave expansions, off-grid estimates, Wiener bounds and the Parseval pairing for $p=5,17,61,67,127,257,1031$. Two negative controls (negative-majority support and omitted Fourier normalization) are rejected. The integer counts are exact; the discrete Fourier diagnostics use floating-point arithmetic with tolerance. The numerical tests also include a seeded fractional competitor for each tested modulus. They are bounded diagnostics, not substitutes for Lean's universal result or a numerical test at the enormous proved threshold.
 
-The TeX manuscript was compiled using Tectonic with local Computer Modern fonts, and its synchronized four-page PDF was rendered and examined page by page. No broken citations, clipped equations, or layout defects were found.
-
 ## Priority screen
 
 Search performed on 22 December 2026 using the exact source title, problem number, DOI, author, Fourier spectrum restricted to subsets, Fourier partner functions, dense model theorem, Thue–Morse parity and quantitative counterexample terminology. No matching earlier resolution was located. Related articles include the cited dense model theorem exposition and earlier exponential-sum estimates; these do not supply the stated prime cyclic Fourier partner counterexample.
@@ -38,4 +36,3 @@ Search performed on 22 December 2026 using the exact source title, problem numbe
 - Global all-state GitHub PR queries for the exact problem title and DOI returned none. Broader `Croot "7.7" Fourier` and `Croot Fourier restriction` returned unrelated results, including Erdős 142 and reciprocal Roth bounds. Fork-inclusive repository queries with the exact title and the two broader terms returned no repositories. The current repository's results and existing PRs were also checked; Problem 7.8 is distinct.
 
 This is a bounded priority screen, not proof of absence of every private or unindexed result.
-

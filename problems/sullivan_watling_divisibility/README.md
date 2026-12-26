@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-For the number $v(N)$ of independent divisibility pairs on $\{1,\ldots,N\}$, arbitrarily large $N$ have $v(N)>N/2$; arbitrarily large $N$ with $7\nmid N$ have $v(N)>0.45N$. The mean of $v(N)/N$ has an exact convergent-series limit strictly below $0.14387$. The companion extrema paper gives a universal divisor-weight asymptotic formula and exact limit superior and inferior, including the limit superior restricted to $7\nmid N$.
+For the number $v(N)$ of independent divisibility pairs on $\lbrace 1,\ldots,N\rbrace$, arbitrarily large $N$ have $v(N)>N/2$; arbitrarily large $N$ with $7\nmid N$ have $v(N)>0.45N$. The mean of $v(N)/N$ has an exact convergent-series limit strictly below $0.14387$. The companion extrema paper gives a universal divisor-weight asymptotic formula and exact limit superior and inferior, including the limit superior restricted to $7\nmid N$.
 
 ## Prior work
 

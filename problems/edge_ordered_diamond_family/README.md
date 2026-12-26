@@ -9,7 +9,7 @@ The six diamond edge orders with the shared edge first fall into two groups. For
 
 ## Prior work
 
-The scope is limited to the six listed orders. The [companion $D_0$ proof](../edge_ordered_diamond_d0/) treats that order in detail.
+The scope is limited to the six listed orders. The [companion proof](../edge_ordered_diamond_d0/) treats that order in detail.
 
 ## Verification and files
 

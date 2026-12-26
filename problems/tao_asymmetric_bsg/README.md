@@ -9,7 +9,11 @@ For finite integer sets $A,B$ with $|A|=m\ge n=|B|>0$, and $G\subseteq A\times B
 
 The answer is negative for every $0<\delta<1$ and $K>1$. The digit-box construction makes the restricted sums a subset of $A$, but for arbitrary $c,C>0$ every $A'\subseteq A$, $B'\subseteq B$ with $|A'|\ge cm$, $|B'|\ge cn$ has $|A'+B'|>Cm$. The density-one case is immediate, so the restriction on $\delta$ is sharp.
 
-## Verification
+## Prior work
+
+The closest earlier material is Ruzsa's example in Tao–Vu, [*Additive Combinatorics*](https://doi.org/10.1017/CBO9780511755149) (2006), Exercises 2.6.1 and 2.6.2, about unrestricted sumsets and difference sets. The [verification record](verification.md#priority-screen) compares the two.
+
+## Verification and files
 
 The full counterexample, including the integer encoding, graph density, exact second moment, and arbitrary real constants, is verified in Lean 4.36. The proof does not assume a structural theorem.
 

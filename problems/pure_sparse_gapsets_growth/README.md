@@ -6,7 +6,7 @@
 
 ## Statement and result
 
-The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting gapsets of genus $3w$ with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
 
 For every nonnegative integer $w$,
 

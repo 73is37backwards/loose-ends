@@ -365,7 +365,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -489,7 +489,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -688,7 +688,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1008,7 +1008,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1112,7 +1112,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1222,7 +1222,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1666,7 +1666,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1886,7 +1886,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2103,7 +2103,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2299,7 +2299,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2519,7 +2519,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2715,7 +2715,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2907,7 +2907,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -3104,7 +3104,7 @@ written by hand
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -3295,7 +3295,7 @@ written by hand
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>

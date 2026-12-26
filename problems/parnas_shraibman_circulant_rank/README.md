@@ -1,8 +1,7 @@
 # Uniqueness of extremal circulant rank matrices
 
-Source: [Parnas–Shraibman (2025), final question, p. 5](https://arxiv.org/abs/2507.05824v2); journal version [Discrete Applied Mathematics (2026)](https://doi.org/10.1016/j.dam.2026.02.014).
-
-Status: exact classification for even orders; unique at 4 and 6 (previously proved), nonunique at every even order from 8 and at order 2.
+**Source:** [Parnas–Shraibman (2025), final question, p. 5](https://arxiv.org/abs/2507.05824v2); journal version [Discrete Applied Mathematics (2026)](https://doi.org/10.1016/j.dam.2026.02.014).  
+**Status:** Exact classification for even orders; unique at 4 and 6 (previously proved), nonunique at every even order from 8 and at order 2.
 
 ## Statement and result
 

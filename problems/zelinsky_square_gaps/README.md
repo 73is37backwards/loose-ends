@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-A tau number is a positive integer divisible by its number of positive divisors. For every sufficiently large integer $n$, there is a tau number strictly between $n^2$ and $(n+1)^2$. The proof gives an explicit sufficient threshold $2^{4\cdot2^{40}}$. The all-$n$ statement with inclusive endpoints (Conjecture 31) is not addressed.
+A tau number is a positive integer divisible by its number of positive divisors. For every sufficiently large integer $n$, there is a tau number strictly between $n^2$ and $(n+1)^2$. The proof gives an explicit sufficient threshold $2^{4\cdot2^{40}}$. The statement for all $n$ with inclusive endpoints (Conjecture 31) is not addressed.
 
 ## Prior work
 

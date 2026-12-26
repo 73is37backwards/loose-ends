@@ -19,9 +19,9 @@ Keep this file static: no triage, dates, session logs, or problem-specific findi
 
 Use a title, a `Source` line and a `Status` line, followed by:
 
-1. **Statement and result**: the question, what the result settles, important hypotheses and what remains open.
-2. **Prior work**: the closest published or independent work and the difference from the result here. Link primary sources.
-3. **Verification and files**: label exactly what Lean, an analytic proof, or a program checks. Link to artefacts rather than copying signatures, full proof sketches, command transcripts or inventories.
+1. Statement and result: the question, what the result settles, important hypotheses and what remains open.
+2. Prior work: the closest published or independent work and the difference from the result here. Link primary sources.
+3. Verification and files: label exactly what Lean, an analytic proof, or a program checks. Link to artefacts rather than copying signatures, full proof sketches, command transcripts or inventories.
 
 Prefer a single screen of text; move longer material to linked detail pages grouped by topic. Do not remove citations, historical attribution, or disclosures required by a publication venue.
 

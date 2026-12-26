@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/relative_tau_spectrum/paper.pdf).
+
 ## 0. Candidate selection — pass
 
 The decisive reduction is the gcd of the numbers $q-1$ over the prime divisors of the remaining divisor count. This replaces unbounded search over integers by one bounded residue variable per exponent choice. The converse follows by Bézout's identity and Dirichlet's theorem. For cyclotomic products, exact ramified valuations and the order of a residue give a closed local criterion even for repeated indices. These are structural results, not just computed cases.
@@ -34,10 +36,6 @@ Run from this directory using Python and SymPy 1.14.0:
 
 These computations supplement the universal Lean theorems.
 
-## 4. Manuscript and repository — pass
+## 4. Citations and scope — pass
 
-The exact final TeX was compiled twice with stable references, no build warnings; all four PDF pages visually inspected. Primary citations and examples were checked; the paper and Lean statements use the same domain and scope. No human authorship is claimed. The paper explicitly distinguishes the effective parametrisation from a closed-form global classification.
-
-## 5. Release
-
-Local gates pass for the stated scope. Repository CI and the global axiom audit must pass on the final PR head before merge.
+Primary citations and examples were checked; the paper and Lean statements use the same domain and scope. The paper explicitly distinguishes the effective parametrisation from a closed-form global classification.

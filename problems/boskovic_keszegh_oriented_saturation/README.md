@@ -5,11 +5,11 @@
 
 ## Statement and result
 
-For each fixed oriented pattern $F$ with at least one arc, a saturated host with $n$ vertices can omit a positive constant times $n^2$ of the possible pairs. The constant may depend on $F$. The result also gives a saving of $n\lfloor\sqrt n\rfloor$ with an $F$-dependent threshold. It does not give the exact saturation number.
+For each fixed oriented pattern $F$ with at least one arc, there is a constant $c>0$ such that, for all large $n$, some saturated graph on $n$ vertices omits at least $cn^2$ of the possible pairs. The constant depends on $F$. The result also gives a saving of $n\lfloor\sqrt n\rfloor$ once $n$ exceeds a threshold that depends on $F$. It does not give the exact saturation number.
 
 ## Prior work
 
-[Jacobson–Tennenhouse](https://combinatorialpress.com/jcmcc-articles/volume-080/oriented-graph-saturation/) had shown a strict saving; the new bound quantifies it for every fixed pattern in scope.
+[Jacobson–Tennenhouse](https://combinatorialpress.com/jcmcc-articles/volume-080/oriented-graph-saturation/) had shown a strict saving; the new bound quantifies it for every fixed pattern with at least one arc.
 
 ## Verification and files
 

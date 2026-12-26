@@ -1,6 +1,8 @@
 # Heterogeneous scalar reverse Rogozin: priority and scope
 
-25 December 2026. **Complete scalar theorem: arbitrary finite independent log-concave inputs, arbitrary positive input peaks, no common-mode-quantile condition.** Higher dimensions, other entropy orders, and uniqueness of extremizers are outside scope. No human mathematical review is asserted.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/fu_li_reverse_rogozin/paper.pdf).
+
+25 December 2026. Complete scalar theorem: arbitrary finite independent log-concave inputs, arbitrary positive input peaks, no common-mode-quantile condition. Higher dimensions, other entropy orders, and uniqueness of extremizers are outside scope. No human mathematical review is asserted.
 
 ## Exact original problem
 
@@ -35,8 +37,7 @@ Searches included primary article citations, arXiv, web-indexed research/preprin
 | `frenzymath/Rethlas_results` | 0, 0 | 0, 0 |
 | `MColbrook/AIM` | 0, 0 | 0, 0 |
 
-All responses returned successfully; these searches are limited by index coverage (particularly default-branch code, text spelling, renamed identifiers and indexing delays). A broader search of TrureTuring found issues #27134 (discrete Shannon Rogers–Shephard), #25275 (entropy curvature) and #22949 (Jiange Li Conjecture 3.2), distinct from the present scalar min-entropy many-input result. No equivalent all-n heterogeneous scalar result was identified. Independent priority search by a second research agent agreed. This is evidence for an independently obtained extension, not proof of absolute priority. The present extension proves the full arbitrary-independent scalar case; it is not merely the former common-quantile result.
-
+All responses returned successfully; these searches are limited by index coverage (particularly default-branch code, text spelling, renamed identifiers and indexing delays). A broader search of TrureTuring found issues #27134 (discrete Shannon Rogers–Shephard), #25275 (entropy curvature) and #22949 (Jiange Li Conjecture 3.2), distinct from the present scalar min-entropy many-input result. No equivalent all-n heterogeneous scalar result was identified. Independent priority search by a second research agent agreed. This is evidence for an independently obtained extension. The present extension proves the full arbitrary-independent scalar case; it is not merely the former common-quantile result.
 
 ## Additional checks for the heterogeneous extension
 
@@ -44,4 +45,4 @@ The matching of arbitrary mode quantiles to asymmetric Laplace references was al
 
 The 25 December searches were repeated for `"reverse Rogozin" "independent" exponentials log-concave 2026`, `hypoexponential density log concave third derivative convex score exponential convolution superlevel centers`, `"2510.09206" "Rogozin" conjecture solved exponential sums`, `"asymmetric Laplace" "reverse Rogozin" log-concave convolution` and variants including the exact primary citation, matched exponentials, nonidentical independent inputs, signed exponential sums, and arbitrary n. No equivalent exact full scalar theorem or prior identical proof was identified in the examined results. Nearby work includes the classical dispersive-order preservation, log-concavity under convolution, rearrangement, and signed-copy inequality already credited above. Earlier arXiv versions and current metadata, the recent Fu–Li 2612.29233v1, the Han et al 2610.15716v1 result, and direct default-branch code / issue/PR searches on the ten independent high-volume repositories listed above were examined. The Shannon and lower Rényi-order literature, including recent AI-generated work, concerns different inequalities and does not establish this ∞-Rényi arbitrary-input comparison. This audit supports an independent scalar solution; it cannot establish absolute priority, and further human literature review remains desirable.
 
-Do **not** claim a new proof of Fu–Li's already established two-input case as a newly resolved problem, do not claim the multidimensional extension, and do not claim that the individual classical transport/closure/rearrangement tools originate here.
+Do not claim a new proof of Fu–Li's already established two-input case as a newly resolved problem, do not claim the multidimensional extension, and do not claim that the individual classical transport/closure/rearrangement tools originate here.

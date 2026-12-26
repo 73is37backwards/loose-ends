@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_support_radius/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -9,7 +11,7 @@ Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not ap
 | Steinerberger, *Some open problems* (6 January 2025), Problem 44, pp. 43–44: for a finite set $A$ of positive integers, how small can the support radius $r$ of $f\ge0$ on the circle be if $\widehat f$ vanishes on $A$; is there an estimate like $r\gtrsim(\sum_{a\in A} a^{-2})^{1/2}$, "or something along these lines"? | Sharp inequality $r\ge\frac1{\pi\sqrt2}(\sum_{a\in A} a^{-2})^{1/2}$ on $\mathbb R/\mathbb Z$. This is not the first affirmative answer. The smallest $r$ for a given $A$ is not determined. The source asks for support in the open interval $(-r,r)$; the closed interval is allowed here, which is more general. |
 | Kozma–Oravecz (2002/03), Question 2: for the frequencies $\pm n^2$, $N\le n\le N+K$, is the asymptotic of the longest zero-free interval truly $O(1/N)$ or lower; is there an exact formula? | Two-sided bound with ratio $2e$ between the sides, hence the exact order, which is $1/N$ once $K\ge N$. The exact formula remains open. |
 
-The closest antecedent is [Schubr's preprint of 10 December 2026](https://doi.org/10.5281/zenodo.25077002). It answers Problem 44 with constant $1/(4\sqrt2)$, proves the density bound used here for the squares, treats the block $\{n,\dots,2n\}$, and states that its constant is not optimized. What is added here is the optimal constant, the equality case, the dual statements for polynomials and the order for squares.
+The closest antecedent is [Schubr's preprint of 10 December 2026](https://doi.org/10.5281/zenodo.25077002). It answers Problem 44 with constant $1/(4\sqrt2)$, proves the density bound used here for the squares, treats the block $`\{n,\dots,2n\}`$, and states that its constant is not optimized. What is added here is the optimal constant, the equality case, the dual statements for polynomials and the order for squares.
 
 The search was made on 22 December 2026 and repeated against the final statements. It covered arXiv, Semantic Scholar citations, OpenAlex, Zenodo, Formal Conjectures, GitHub pull requests and the web. No earlier proof of the added statements was found. This is not a guarantee of priority. The cited sources were read directly, and all external links were opened.
 
@@ -34,10 +36,6 @@ A reviewer who did not develop the argument read the sources and the full manusc
 - A second reviewer compared every statement with the Lean types. The review led to a stronger formal optimality statement (odd integers), an explicit extremal measure and more precise credit to Schubr. The reviewer confirmed these corrections and rejected one badly chosen numerical test, which was replaced as the reviewer proposed.
 - [`scripts/check.py`](scripts/check.py) (numpy, scipy; a few seconds) ends with `All checks passed`. It solves linear programs for 1500 random frequency sets and eight near-extremal ones (truncations of the odd integers, where a measure exists within 2.1 percent of the bound for the shortest set and 0.25 percent for the longest), tests the kernel inequality on a grid, and brackets the critical radius for seven pairs $(N,K)$. As a negative control, the constant 2.2 in place of 2 is rejected. The programs only see measures on a grid and are supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all six pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared. Relative and external links were checked. The final diff was inspected: apart from this directory it only adds one import and ten lines to `.github/axioms.lean` and one row to `RESULTS.md`; there are no scratch files or build products.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/73) before merging.

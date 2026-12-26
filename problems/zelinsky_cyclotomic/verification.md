@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_cyclotomic/paper.pdf).
+
 ## 0. Candidate selection — pass
 
 The Muttika hypotheses (2023) admit a single explicit counterexample. The underlying algebraic obstruction starts from the prime factorisation of $n$ and a minimum valuation of $q-1$. The argument gives a complete classification for finite products of cyclotomic polynomials, with a stronger theorem excluding any prescribed finite set of prime bases. This meets the elegant elementary insight filter, rather than relying on a finite search.
@@ -41,10 +43,6 @@ Run from the problem folder, with Python and SymPy 1.14.0:
 
 These finite checks supplement, rather than substitute for, the universal Lean proofs.
 
-## 4. Manuscript and repository — pass
+## 4. Review — pass
 
-Two pdflatex runs on the final source, no build warnings; all five exact PDF pages visually inspected. Reviewed the final prose and statement/Lean mapping, corrected prior-work attribution, checked the modular table independently, and used no unsupported GitHub math macros. No human author claimed. Independent reviewer additionally inspected all pages before the final reviewed finite-support addition. The PDF and source are paired.
-
-## 5. Release
-
-Local review gates above pass for the precisely stated scope. Repository-level CI and its axiom audit must pass on the final PR head before merge.
+The statement/Lean mapping was reviewed, prior-work attribution corrected and the modular table checked independently.

@@ -5,11 +5,11 @@
 
 ## Statement and result
 
-Replace each vertex of a $q$-vertex tournament $Q$ by an independent $s$-set, with $q,s\ge2$, and add a disjoint directed arc to the pattern. The eventual saturation number is $\binom{qs+1}{2}$ for transitive $Q$, and $s^2\binom{q+1}{2}$ for nontransitive $Q$ with a twin-free completion whose vertex deletions all give $Q$. Otherwise it grows linearly.
+Replace each vertex of a $q$-vertex tournament $Q$ by an independent $s$-set, with $q,s\ge2$, and add a disjoint directed arc to the pattern. The eventual saturation number is $\binom{qs+1}{2}$ for transitive $Q$, and $s^2\binom{q+1}{2}$ for nontransitive $Q$ when some tournament on $q+1$ vertices has no twins and becomes $Q$ whenever one vertex is deleted. Two vertices are twins if every other vertex is joined to both in the same direction. Otherwise it grows linearly.
 
 ## Prior work
 
-The previous theorem handled [prime bases](../prime_tournament_blowup_saturation/). This does not resolve Question 4.4 for arbitrary oriented patterns or weights.
+Bošković–Keszegh settled the case $s=1$ (Lemma 3.2) and proved boundedness for transitive $Q$ (Theorem 1.9). Our earlier theorem handled [prime bases](../prime_tournament_blowup_saturation/). This does not resolve Question 4.4 for arbitrary oriented patterns or weights.
 
 ## Verification and files
 

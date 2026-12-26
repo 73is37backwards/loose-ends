@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/reduced_body_max_area/paper.pdf).
+
 Review date: 24 December 2026.
 
 ## Gate 0 — candidate (pass)
@@ -30,7 +32,7 @@ A second independent AI reviewer examined the formalization: the definitions and
 
 ## Gate 3 — formal and computational evidence
 
-**Lean: complete theorem.** `ReducedBody.reduced_body_max_area` in [main.lean](lean/main.lean) states that every planar reduced body has area less than $\frac{\pi+\sqrt3}6\Delta^2$, and that for every smaller constant there is a reduced body of thickness $1$ which exceeds it. The definitions of width, thickness and reduced body are in [Basic.lean](lean/Basic.lean); area is Lebesgue measure on the Euclidean plane. There are no hypotheses taken from the literature. The axioms are `propext`, `Classical.choice` and `Quot.sound`; the finite computations are done by the kernel (`decide +kernel`), not by compiled code.
+Lean: complete theorem. `ReducedBody.reduced_body_max_area` in [main.lean](lean/main.lean) states that every planar reduced body has area less than $\frac{\pi+\sqrt3}6\Delta^2$, and that for every smaller constant there is a reduced body of thickness $1$ which exceeds it. The definitions of width, thickness and reduced body are in [Basic.lean](lean/Basic.lean); area is Lebesgue measure on the Euclidean plane. There are no hypotheses taken from the literature. The axioms are `propext`, `Classical.choice` and `Quot.sound`; the finite computations are done by the kernel (`decide +kernel`), not by compiled code.
 
 | Files in `lean/` | Content |
 | :--- | :--- |
@@ -44,9 +46,9 @@ A second independent AI reviewer examined the formalization: the definitions and
 
 The coefficients in the certificates were found by linear programming in floating-point arithmetic; Lean checks the resulting inequalities exactly. The original 59-module organization was reported to compile sequentially on the development machine, but two independent GitHub CI attempts were cancelled and an independent local run exhausted memory in `CertNear`.
 
-The certificate data and the original kernel-checked batches now live in `lean/certificates/`, with a dependency chain to serialize the expensive evaluations. The near-region eight-box check is decomposed into eight kernel-checked lemmas and recombined to prove the same `chk8` predicate. No polynomial, box, tile, hypothesis, conclusion or coverage requirement is removed. The main theorem and its mathematical dependencies are unchanged. Reproducible compilation and the headline axiom audit must pass on the final PR head before release.
+The certificate data and the original kernel-checked batches now live in `lean/certificates/`, with a dependency chain to serialize the expensive evaluations. The near-region eight-box check is decomposed into eight kernel-checked lemmas and recombined to prove the same `chk8` predicate. No polynomial, box, tile, hypothesis, conclusion or coverage requirement is removed. The main theorem and its mathematical dependencies are unchanged.
 
-**Programs outside Lean.** They were written before the formal proof, for the argument in Sections 6 and 7 of the paper, and are kept as an independent check.
+Programs outside Lean. They were written before the formal proof, for the argument in Sections 6 and 7 of the paper, and are kept as an independent check.
 
 Commands, from `scripts/`:
 
@@ -71,10 +73,6 @@ The run of `far_bound` with $N=2000$ in the last test prints `FAIL`: this mesh i
 
 Limits: `check_supersolution.py` tests only the function $V_2$ (case (a) and the last state of case (b)), not $V_0$ and $V_1$; the reviewer tested their transitions once, on a coarse mesh, without finding a violation. `far_bound.c` uses double precision with an allowance of $10^{-12}$ per step, not interval arithmetic. `local_bound.cpp` assumes that the C library's trigonometric functions have an error below 1.8 units in the last place. The programs were run on one machine (Apple silicon, clang).
 
-## Gate 4 — presentation (pass)
+## Gate 4 — citations (pass)
 
-The paper was compiled with Tectonic (which repeats the run until the references are stable) without warnings about references or overfull boxes. All pages were inspected as rendered. Author, year, volume and pages of the references by Lassak and by Lassak and Martini were compared with Crossref; the quotation and the definition were compared with the text of the arXiv paper.
-
-## Gate 5 — release
-
-The CI of the pull request must pass on its final head. Merging is the maintainer's decision.
+Author, year, volume and pages of the references by Lassak and by Lassak and Martini were compared with Crossref; the quotation and the definition were compared with the text of the arXiv paper.

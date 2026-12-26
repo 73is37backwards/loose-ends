@@ -1,8 +1,7 @@
 # Steinerberger §15: one optimal sequence on the sphere
 
-Source: Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).
-
-Status: Unconditional explicit solution of the all-prefix construction question, simultaneously for every distance power $0<\alpha<2$, and the same sequence has optimal-order separation and covering radius at every prefix. The separate greedy-sequence question is not asserted.
+**Source:** Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).  
+**Status:** Unconditional explicit solution of the all-prefix construction question, simultaneously for every distance power $0<\alpha<2$, and the same sequence has optimal-order separation and covering radius at every prefix. The separate greedy-sequence question is not asserted.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ Beltrán, Marzo and Ortega-Cerdà [proved the optimal bound for explicit fixed-s
 
 ## Verification and files
 
-The [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_sphere_sequence/paper.pdf), [Lean](lean/main.lean) and [verification record](notes/verification.md) prove the actual ordered-pair energy inequality and injectivity in $S^2$, not a surrogate model. The exact [digital checker](scripts/check_sequence.py) exercises independent finite arithmetic and deliberately wrong variants; optional floating-point energies are diagnostic only. The development includes [supporting sphere-measure and negative-type lemmas](lean/Support) retained from a separately checked earlier development; they are dependencies, not separate novelty claims. Mathematical review has been independently performed by AI; no human review is asserted.
+The [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_sphere_sequence/paper.pdf), [Lean](lean/main.lean) and [verification record](notes/verification.md) prove the actual ordered-pair energy inequality and injectivity in $S^2$, not a surrogate model. The exact [digital checker](scripts/check_sequence.py) exercises independent finite arithmetic and deliberately wrong variants; optional floating-point energies are diagnostic only. The development includes [supporting sphere-measure and negative-type lemmas](lean/Support) retained from a separately checked earlier development.

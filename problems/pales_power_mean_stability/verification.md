@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_power_mean_stability/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -21,7 +23,7 @@ A reviewer who did not develop the argument compared the paper with the source a
 
 | Paper | Lean, namespace `PowerMeanStability` |
 | :--- | :--- |
-| $\mathcal P$, $\int u\,\mathrm d\mu$, $K_p$, hypothesis of Theorem 2 | `Prob`, `integ`, `K`, `Approx` |
+| $\mathcal P$, $`\int u\,\mathrm d\mu`$, $K_p$, hypothesis of Theorem 2 | `Prob`, `integ`, `K`, `Approx` |
 | Lemma 3 | `Approx.exists_limit` |
 | Lemma 4 | `Limit.mix_le`, `Limit.mix_congr` |
 | Lemma 5 | `Limit.continuousOn_mix` |
@@ -34,14 +36,10 @@ A reviewer who did not develop the argument compared the paper with the source a
 - No mathematical premise is assumed. The remarks are not formalized.
 - In Lean, finitely supported measures are elements of the group algebra of $(\mathbb R,+)$ over $\mathbb R$, and $\mathcal P$ is the convex hull of the point masses. The tuple `tupleMul x y` lists the products in another order than the source; quasi-arithmetic means are symmetric.
 - A reviewer who did not write the Lean code compared the definitions and both theorems with the paper and the source. In a separate file the reviewer checked that the arithmetic mean satisfies the hypotheses, that `powerMean` gives the arithmetic mean for $p=1$ and the geometric mean of two numbers for $p=0$, and one value of `tupleMul`. No mismatch was found. The reviewer asked for one more exact docstring and one word in the README; both were done.
-- The two modules were compiled locally with the pinned Lean 4.36.0 and Mathlib, and both theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration (gate 5).
+- The two modules were compiled locally with the pinned Lean 4.36.0 and Mathlib, and both theorems use only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration.
 - [`scripts/check.py`](scripts/check.py) (standard library; under a second) ends with `all checks passed`. For a generator that oscillates around $e^t$ it tests the telescoping bound of Lemma 3 on random measures and their convolution powers, and it tests Lemma 4 for $K_1$. As a control, the error of additivity for the generator $t^3$ grows without bound. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all four pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared, and links were checked. Apart from this directory, the change adds one import and two lines to `.github/axioms.lean` and one row to `RESULTS.md`.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/85) before merging: the full build (20039 jobs) completed, and the global audit reports only standard axioms for 437 of 437 listed theorems.
 

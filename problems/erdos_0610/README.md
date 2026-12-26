@@ -1,8 +1,7 @@
 # Erdős #610: clique transversals
 
-Source: P. Erdős, T. Gallai and Zs. Tuza, [Covering the cliques of a graph with vertices](https://doi.org/10.1016/0012-365X(92)90681-5), Discrete Mathematics 108 (1992), 279–289, p. 280; [Erdős Problems #610](https://www.erdosproblems.com/610).
-
-Status: Unconditional independent proof of the first assertion of #610; near-sharp lower bound on the complementary safe-set size. The stronger requested order remains unresolved by this proof.
+**Source:** P. Erdős, T. Gallai and Zs. Tuza, [Covering the cliques of a graph with vertices](https://doi.org/10.1016/0012-365X(92)90681-5), Discrete Mathematics 108 (1992), 279–289, p. 280; [Erdős Problems #610](https://www.erdosproblems.com/610).  
+**Status:** Unconditional independent proof of the first assertion of #610; near-sharp lower bound on the complementary safe-set size. The stronger requested order remains unresolved by this proof.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ Joret, Micek, Reed and Smid [state a stronger clique-colouring bound](https://ar
 
 ## Verification and files
 
-The complete [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf), [Lean development](lean/main.lean), [verification record](notes/verification.md), and [finite checks](notes/finite-checks.md) include all graph hypotheses, arithmetic constants, and eventual quantifiers. Lean verifies the actual maximal-clique transversal result without unformalized mathematical premises. A separate exact [checker](scripts/verify_finite_fibers.py) exhausts labeled graphs of order at most five, testing structural identities and deliberate errors, not the asymptotic conclusion. Independent AI review has been completed; no human mathematical review is asserted.
+The complete [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf), [Lean development](lean/main.lean), [verification record](notes/verification.md), and [finite checks](notes/finite-checks.md) include all graph hypotheses, arithmetic constants, and eventual quantifiers. Lean verifies the actual maximal-clique transversal result without unformalized mathematical premises. A separate exact [checker](scripts/verify_finite_fibers.py) exhausts labeled graphs of order at most five, testing structural identities and deliberate errors, not the asymptotic conclusion.

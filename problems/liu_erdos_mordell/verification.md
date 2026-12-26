@@ -28,10 +28,6 @@ Pinned Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Clean exac
 
 Run `python scripts/verify.py` (mpmath, 75 digits). Exact rational bounds, barycentric coefficients, and independently evaluated distances pass; original oblique certificate $L=2.00982157924318\ldots<K=2.01196931515569\ldots$ and a boundary mutant rejected. Exact rational checks of both new coefficients and 1,028 right-triangle parameters, including $t=7$ and $t=10^{19}$, all passed. A separate reviewer independently checked 1,018 parameters from $t=8$ to $10^{19}$ and verified the strengthened endpoint algebraically. Computations supplement the universal Lean proof.
 
-## 4. Manuscript and repository — pass
+## 4. Consistency — pass
 
-Final TeX compiled twice, no warnings; both PDF pages visually inspected. The strengthened uniform family is the main result; the initial oblique certificate is retained as a separate formal and numerical control. The original source definitions, exact conjecture scope and final theorem agree. No human authorship claimed.
-
-## 5. Release
-
-Local gates pass for the stated scope. Repository-level CI and global axiom checks must pass on final PR head before merge.
+The strengthened uniform family is the main result; the initial oblique certificate is retained as a separate formal and numerical control. The original source definitions, exact conjecture scope and final theorem agree.

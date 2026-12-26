@@ -1,6 +1,6 @@
 # Standalone verification notes
 
-These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current manuscript and script paths are linked from the problem README.
+These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current script paths are linked from the problem README. Archived papers: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mandal_mohan_fibonacci_means/paper.pdf), [even-strides-paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mandal_mohan_fibonacci_means/even-strides-paper.pdf).
 
 # Odd integral means along Fibonacci progressions
 
@@ -23,7 +23,6 @@ The attached logs are from direct kernel compilation of all modules, in a worksp
 
 ## Files
 
-- `paper.tex`, `paper.pdf`: mathematical proof.
 - `FibStrideCore.lean`: shift-operator recurrence and periodic sums.
 - `FibStrideBinet.lean`: explicit integer annihilator and Binet expansion.
 - `FibStrideAssembly.lean`: integrality, period and finite exceptional-prime lemmas.
@@ -40,20 +39,18 @@ under the Apache-2.0 licence (`ROTE_LICENSE`). The upstream sources had SHA-256
 c41fadd26c7d78aec0547d3b09578beee71fd332670d808d6ccf03cae34b3428
 (FibHarmonic.lean). In FibCubes.lean, the polynomial coefficient projection is type-qualified and an unused simp argument is removed for Lean 4.36 compatibility. No mathematical statement is changed. These files supply the prior congruence and supporting lemmas, not the new general result.
 
-The original Flynn-Connolly congruence is attributed in the manuscript. This result is an extension of earlier work; nonzero offsets remain outside the scope.
-
+The original Flynn-Connolly congruence is attributed in the paper. This result is an extension of earlier work; nonzero offsets remain outside the scope.
 
 ---
 
 # Odd integral means along even-step Fibonacci progressions
 
-**Result.** For even d ≥ 4, d ≠ 6, and every positive exponent k, there exists an odd q > 1 depending only on d, k, such that every offset r ≥ 0 and every a ≥ 0 satisfy
+Result. For even d ≥ 4, d ≠ 6, and every positive exponent k, there exists an odd q > 1 depending only on d, k, such that every offset r ≥ 0 and every a ≥ 0 satisfy
 
     q^a | sum_{i=1}^{q^a} F_{r+di}^k.
 
 This settles Mandal–Mohan, arXiv:2611.32519v1, Remark 1.6 for all d ≡ 2 (mod 4), d ≥ 10, with arbitrary offsets. It also extends previously proved special powers (1, 2, 3) for d divisible by 4. The proof does not settle odd steps, step 6, or step 2.
 
-- `paper.tex` and `paper.pdf`: human-readable proof.
 - `EvenStride.lean`, `Lift.lean`, `EvenStrideMain.lean` (called `Main.lean` in the standalone package), `Anti.lean`, `ExtraLift.lean`, `ExtraFib.lean`, `Final.lean`: standalone formal proof. The main declarations are `EvenStrideFinal.uniformOddBase` and `EvenStrideFinal.allEvenStridesExceptTwoAndSix`. The latter states unbounded odd lengths directly.
 - `verify.sh`: compile all modules using Lean 4.36.0 (set `LEAN` to an executable path if needed); no Mathlib or external dependency. The two main declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 - `check.py`: independent finite numerical check by modular recurrence; no external dependency.

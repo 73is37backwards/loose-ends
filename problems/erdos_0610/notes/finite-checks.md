@@ -1,5 +1,7 @@
 # Independent finite sanity checks
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf).
+
 `verify_finite_fibers.py` uses only Python 3.10+ standard-library integers, bitmasks, `Fraction`, and exhaustive iteration over all labeled simple graphs on 0–5 vertices. Run:
 
 ```sh
@@ -28,4 +30,4 @@ negative controls: 3 passed
 
 The three negative controls detect (i) omitting local singleton maximal cliques, using a single edge; (ii) replacing inclusion-maximal cliques by all cliques or using ordinary edge counts instead of ordered edge counts, using a triangle; and (iii) grouping candidate profiles by their cardinalities rather than exact sets, using the graph obtained by joining a universal vertex to a path on four vertices. In the last example two adjacent candidates have one-element but different profiles.
 
-The graphs are too small for the large-degree hypothesis `t C(t,L) ≤ d`; hence these finite checks are **not** tests of the asymptotic numerical theorem. They are supplemental sanity checks on the proof's structural and algebraic ingredients. The unconditional bound and uniform eventual quantifiers are established by the Lean development, not numerical extrapolation.
+The graphs are too small for the large-degree hypothesis `t C(t,L) ≤ d`; hence these finite checks are not tests of the asymptotic numerical theorem. They are supplemental sanity checks on the proof's structural and algebraic ingredients. The unconditional bound and uniform eventual quantifiers are established by the Lean development, not numerical extrapolation.

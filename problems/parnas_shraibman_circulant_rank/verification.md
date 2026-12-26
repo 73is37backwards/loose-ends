@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/parnas_shraibman_circulant_rank/paper.pdf).
+
 ## 0. Candidate selection — pass
 
 A single reversible off-diagonal sign change yields an infinite family with all four ranks fixed. The real-rank calculation is just the sum/difference change of basis and the identity $v^TBv=\lVert v\rVert^2$; a local common-ones invariant distinguishes the construction from the circulant matrices. This is a complete answer to a stated research question and an elementary algebraic construction.
@@ -34,10 +36,6 @@ Reproduce the supplemental exact computations from the problem directory:
 
 The finite checks are not a substitute for the universal Lean proof.
 
-## 4. Manuscript and repository — pass
+## 4. Sources and scope — pass
 
-Final TeX compiled twice, no warnings, both pages visually inspected. The original source and later journal version were checked, and the manuscript identifies the prior uniqueness cases separately. The theorem and factorisation bridges use the same domain and definitions. No human author claimed.
-
-## 5. Release
-
-Local gates pass for the stated scope. Repository-level CI and global axiom checks must pass on final PR head before merge.
+The original source and later journal version were checked, and the manuscript identifies the prior uniqueness cases separately. The theorem and factorisation bridges use the same domain and definitions.

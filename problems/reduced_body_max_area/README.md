@@ -1,8 +1,7 @@
 # The largest area of a planar reduced body
 
-Source: [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).
-
-Status: solved; formalized in Lean.
+**Source:** [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).  
+**Status:** Solved; formalized in Lean.
 
 ## Statement and result
 
@@ -16,7 +15,7 @@ and $M$ is not attained. Explicit reduced bodies with area tending to $M$ conver
 
 ## Prior work
 
-[Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159) proved the bound $\pi/4$ for reduced polygons. It is [Problem 3 in the survey by Lassak and Martini (2011)](https://doi.org/10.1016/j.exmath.2011.01.006). [Kominers (2026)](https://arxiv.org/abs/2606.28612) gave a reduced body of area $0.786215\ldots$; the lower bound here is larger, and the matching upper bound is new as far as the [recorded searches](verification.md) show. Lassak's 1990 structure theory of planar reduced bodies is the starting point; the version that is needed is proved in the paper.
+[Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159) proved the bound $\pi/4$ for reduced polygons. It is [Problem 3 in the survey by Lassak and Martini (2011)](https://doi.org/10.1016/j.exmath.2011.01.006). [Kominers (2026)](https://arxiv.org/abs/2606.28612) gave a reduced body of area $0.786215\ldots$; the lower bound here is larger, and the matching upper bound is new as far as the [recorded searches](verification.md) show. Lassak's 1990 structure theory of planar reduced bodies is the starting point; the version that is needed is proved in the archived paper.
 
 ## Verification and files
 

@@ -1,7 +1,7 @@
 # Induced cycles in cubic abelian Haar graphs
 
 **Source:** [Henning–Joos–Löwenstein–Sasse, Conjecture 1](https://arxiv.org/abs/1406.0606).  
-**Status:** Partial result; paper and reproducible checks, with arithmetic in Lean.
+**Status:** Partial result; written proof and reproducible checks, with the arithmetic in Lean.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ Every connected cubic Haar graph over a finite abelian group has an induced coll
 
 ## Prior work
 
-The paper distinguishes the [Davis short-factor cases](https://itsdavis.com/solved-conjectures/results/induced-cycles-short-factors/) and previously classified families from the full Haar case. No external bound is used in the proofs.
+The archived paper distinguishes the [Davis short-factor cases](https://itsdavis.com/solved-conjectures/results/induced-cycles-short-factors/) and previously classified families from the full Haar case. No external bound is used in the proofs.
 
 ## Verification and files
 

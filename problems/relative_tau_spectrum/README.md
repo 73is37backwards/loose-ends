@@ -1,8 +1,7 @@
 # Prescribed relative divisor counts
 
-Source: [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.org/10.12697/ACUTM.2021.25.07).
-
-Status: exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
+**Source:** [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.org/10.12697/ACUTM.2021.25.07).  
+**Status:** Exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
 
 ## Statement and result
 

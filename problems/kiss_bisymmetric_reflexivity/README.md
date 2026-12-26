@@ -9,7 +9,7 @@
 Let $I$ be a real interval with more than one point, and let $F:I^2\to I$ be symmetric, strictly increasing in each variable, and bisymmetric: $F(F(x,y),F(u,v))=F(F(x,u),F(y,v))$. Continuity is not assumed. A point $x$ is reflexive if $F(x,x)=x$.
 
 - **Question 6.4.** If $F$ has two distinct reflexive points, must $F$ be continuous on $I^2$? Yes if $I$ is compact. No for every other interval.
-- **Question 6.5.** If $F$ is reflexive on a nondegenerate subinterval, must it be reflexive on $I$? Yes if $I$ is compact. No for every other interval. On $\mathbb R$ and on $[0,\infty)$ a counterexample to both questions is $F(x,y)=\lfloor x\rfloor+\lfloor y\rfloor+\frac{\{x\}+\{y\}}2$.
+- **Question 6.5.** If $F$ is reflexive on a nondegenerate subinterval, must it be reflexive on $I$? Yes if $I$ is compact. No for every other interval. On $\mathbb R$ and on $[0,\infty)$ a counterexample to both questions is $F(x,y)=\lfloor x\rfloor+\lfloor y\rfloor+\frac{\lbrace x\rbrace+\lbrace y\rbrace}2$.
 - **Question 6.6.** There is an associative $F$ on $\mathbb R$ with these properties whose only reflexive point is $0$, and such that $x\mapsto F(x,y)$ is discontinuous on a dense set for every $y\notin\mathbb Z$. So $F$ is not continuous on any nonempty open subset of $\mathbb R^2$. It is also not continuous at $(0,0)$. It adds the digits of numbers written in different bases.
 
 Questions 6.1 and 6.2 of the source, which ask for a description of all such operations without continuity, remain open.

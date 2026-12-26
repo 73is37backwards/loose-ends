@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lassak_oriented_square/paper.pdf).
+
 Review date: 23 December 2026. All new mathematical assertions below concern the prescribed-orientation square. The companion triangle assertion is a classical consequence and is not a second novelty claim.
 
 ## Gate 0 — candidate (pass)
@@ -36,11 +38,3 @@ For clarity, the dual proof takes nonnegative certificate weights $\lambda_i$ an
 The exact ten integrated modules were compiled with the repository's Lean 4.36 and Mathlib pins, under `warningAsError`. All 21 selected declarations, including both headline theorems, were checked with `#print axioms`; each depends only on `propext`, `Classical.choice`, and `Quot.sound`. No proof holes or native/unsafe shortcuts occur. The exact declarations are also included in the repository axiom audit. The companion triangle statement is credited to the classical inradius theorem and is not part of the advertised new Lean result.
 
 Run `python3 scripts/check_geometry.py` from this problem directory. The standard-library-only script exhaustively tests 28,561 integer-coordinate pairs of edges on the grid $[-6,6]^2$, then 10,000 seeded large-integer samples, including degenerate triangles for the inequality, computing all square contacts for nondegenerate ones using exact fractions. It checks both the barycentric and closed edge-vector formulations, and rejects a tightened squared span factor of $3.7$ via a rational witness. Expected output: `38561 exact integer triangles; barycentric contacts and dual-vector identities passed; tightened constant rejected.` This corroborates the algebra but is not the universal proof.
-
-## Gate 4 — presentation (pass)
-
-The final paper and source were compiled twice from the same TeX with no reference, box or font warnings. Both pages were inspected at 120 dpi, with correct equation/lemma numbers, an exact sharp diagram, unclipped references and no running-title collision. A separate reviewer read the final manuscript; scope and proof were checked against the exact Lean statement. Source title, author, year, page and DOI were checked, and limitations on older literature access are stated above. No human authorship is attributed. All affected Markdown paths and manuscript files were checked.
-
-## Gate 5 — release evidence
-
-The mathematical, formal, independent computational and presentation checks above passed. The repository's full CI and axiom check must pass on the exact PR head before merging; local module checks are not a substitute for that final integration gate.

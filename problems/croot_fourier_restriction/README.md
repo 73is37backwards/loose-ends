@@ -18,7 +18,7 @@ This refutes the original prime-modulus question with $\varepsilon=1/2,A=1,B=5$.
 
 ## Prior work
 
-The input uses the classical Thue–Morse exponential-sum savings, credited to Gelfond in the paper. The separation of bounded subfunctions is the result here. No earlier matching answer was located in the sources checked.
+The input uses the classical Thue–Morse exponential-sum savings, credited to Gelfond in the archived paper. The separation of bounded subfunctions is the result here. No earlier matching answer was located in the sources checked.
 
 ## Verification and files
 

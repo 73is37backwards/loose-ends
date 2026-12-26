@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/hardy_finite_interval/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -11,7 +13,7 @@ Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not ap
 
 The closest antecedent is Bolmarcich's paper, which was read in full. Its Theorem 1 covers the integral Hardy operator (its condition (3) is used only as an upper bound, and the author applies the theorem to Hardy's inequality) and gives the order $L^{-2}$ with a constant known only up to a factor; the exact value is stated there as a conjecture that "cannot be proven here". That his value equals ours was checked symbolically. New here are the exact formula for $d$, the proof of the value for these kernels, and the next term. The method is classical: Boyd (1969) reduces the problem for general weights to a boundary value problem. For the discrete inequality the value is attributed to Ackermans, and one of the two inequalities in the limit follows from it by a lemma of Gadjev, as the paper says.
 
-The searches were made and repeated on 22 December 2026. They covered arXiv, Zenodo, GitHub repositories with collections of solved problems, the citations of Gadjev's and Bolmarcich's papers, and the web, including the literature on half-linear equations and truncated convolution operators. No proof of the conjecture and no exact formula for $p\ne2$ was found. The citation service refused the query for one related paper. The works of Beesack and Tomaselli were not read in the original. The subsequent audit of 23 December checked Ackermans directly: p. 78, formula (1), with reciprocal exponent and the input raised to the $p$th power, gives the stated discrete coefficient and an $O((\ln n)^{-3})$ error. Boyd's Theorem 1 (pp. 368–369) was also checked in the original. The Bolmarcich publisher link was unavailable during the subsequent audit; the original-source comparison above records the earlier review. This is not a guarantee of priority.
+The searches were made and repeated on 22 December 2026. They covered arXiv, Zenodo, GitHub repositories with collections of solved problems, the citations of Gadjev's and Bolmarcich's papers, and the web, including the literature on half-linear equations and truncated convolution operators. No proof of the conjecture and no exact formula for $p\ne2$ was found. The citation service refused the query for one related paper. The works of Beesack and Tomaselli were not read in the original. The subsequent audit of 23 December checked Ackermans directly: p. 78, formula (1), with reciprocal exponent and the input raised to the $`p`$th power, gives the stated discrete coefficient and an $O((\ln n)^{-3})$ error. Boyd's Theorem 1 (pp. 368–369) was also checked in the original. The Bolmarcich publisher link was unavailable during the subsequent audit; the original-source comparison above records the earlier review. This is not a guarantee of priority.
 
 ## 2. Mathematics: pass
 
@@ -33,10 +35,6 @@ A reviewer who did not develop the argument reconstructed every proof and compar
 - A second reviewer compared every statement with the Lean types and found no mismatch. The reviewer asked for exact wording about finite right sides and for stronger numerical tests; both were done and rechecked, with no objection left.
 - [`scripts/check.py`](scripts/check.py) (numpy and scipy; under a second) ends with `All checks passed`. It compares the exact formula with a direct maximization in 36 cases and tests both asymptotic terms. Two controls, a perturbed length and a different coefficient, are rejected. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all five pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared. Links were checked. Apart from this directory, the change adds one import and seven lines to `.github/axioms.lean` and one row to `RESULTS.md`.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/75) before merging.

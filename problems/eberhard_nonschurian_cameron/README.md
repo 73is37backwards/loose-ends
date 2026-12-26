@@ -1,13 +1,13 @@
 # Primitive Cameron sandwiches in all higher Johnson ranks
 
-Source: Sean Eberhard, [*Hamming sandwiches*](https://doi.org/10.1007/s00493-023-00004-z), §4 (2022 preprint; 2023 journal article).  
-Status: All-parameter construction; sharp transfer threshold. Not the Sandwich Conjecture.
+**Source:** Sean Eberhard, [*Hamming sandwiches*](https://doi.org/10.1007/s00493-023-00004-z), §4 (2022 preprint; 2023 journal article).  
+**Status:** All-parameter construction; sharp transfer threshold. Not the Sandwich Conjecture.
 
 ## Statement and result
 
 A pair of tuples of $k$-sets has a coordinate-by-coordinate list of distances. A Cameron sandwich colors such pairs using at least as much information as the histogram of that list but no more than the list itself. For every $k\ge 2$ and $m\ge 2k+1$, we construct one on $4(k+1)$ coordinates whose colors cannot be the pair-orbits of any permutation group. No nontrivial partition of the vertices can be described as a union of colors (scheme primitivity), yet the full color-preserving group preserves one.
 
-For fixed $k$ and dimension, checking coherence at any **one** admissible $m\ge 2k$ suffices for all admissible $m$.
+For fixed $k$ and dimension, checking coherence at any one admissible $m\ge 2k$ suffices for all admissible $m$.
 
 ## Prior work
 
