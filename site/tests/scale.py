@@ -23,7 +23,7 @@ def grow():
         s, src = f"z{i:03}_grown", seen[i % len(seen)]; r = meta[src]; shutil.copytree(top / "problems" / src, top / "problems" / s, copy_function=near)
         f = top / "problems" / s / "README.md"; t = f.read_text().replace(f"../{src}", f"../{s}"); f.unlink()      # a new file: the old one is shared with the repository
         t = re.sub(r"^# (.+)", lambda m: f"# {m[1]} & <i>number</i> {i}" + " and so on" * (i % 9), t)
-        if i % 5 == 0: t = re.sub(r"^\**Author:\**.*?(?=\n\s*\n)", f"**Author:** {BY[i // 5 % 4]} (AI-assisted)", t, count=1, flags=re.S | re.M)
+        if i % 5 == 0: t = re.sub(r"^\**Author:\**[^\n]*\n", "", t, flags=re.M).replace("\n## ", f"\n**Author:** {BY[i // 5 % 4]} (AI-assisted)\n\n## ", 1)
         f.write_text(t); at, line = own[src]; L.setdefault(at, []).append(line.replace(f"problems/{src}", f"problems/{s}"))
         who = ", ".join(sorted({pick(NAMES) if chance.random() < .3 else pick("BCDFGHKLMNPRSTVW") + pick("aeiouáéö") + pick(["ndr", "lk", "rt", "ss", "v", "mb"]) + pick(["ov", "ez", "ini", "berg", "son", "ić", "a"]) for _ in range(pick([1, 2, 2, 3, 5]))}))
         P.append(f"{s} | {pick(list(data.FIELDS))} | {pick(['-', *map(str, range(1890, 2030, 3))])} | {who} | {LONG if i % 7 == 0 else r['q']}"); A.append(f"{s} | {('It is <u>so</u> & more. ' * 20)[:data.LIMIT['answer'] - 1].rstrip(' .') + '.' if i % 7 == 0 else r['short']}")

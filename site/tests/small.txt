@@ -365,7 +365,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -489,7 +489,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -688,7 +688,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -789,7 +789,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=46ed6d">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=a90044">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -906,7 +906,7 @@ tour.html 644
 <span class="by" translate="no">1900, Erdős</span>
 </span>
 </a>
-<a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Fully in Lean" data-author="AI-generated" data-who="Moser, Moser" data-words="is iota true? iota moser, moser geometry false" data-play>
+<a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Fully in Lean" data-author="" data-who="Moser, Moser" data-words="is iota true? iota moser, moser geometry false" data-play>
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -929,7 +929,7 @@ tour.html 644
 <span class="by" translate="no">1950, Erdős, Turán</span>
 </span>
 </a>
-<a class="card" href="p/beta.html" style="--t:var(--number)" data-s="beta" data-outcome="Refuted" data-field="Number theory" data-year="1952" data-level="Paper and checks" data-author="AI-generated" data-who="Turán" data-words="is beta true? beta of $\binom{n}{2}$ turán number theory false at  " data-play>
+<a class="card" href="p/beta.html" style="--t:var(--number)" data-s="beta" data-outcome="Refuted" data-field="Number theory" data-year="1952" data-level="Paper and checks" data-author="" data-who="Turán" data-words="is beta true? beta of $\binom{n}{2}$ turán number theory false at  " data-play>
 <span class="pic">
 <img class="light" src="assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -941,7 +941,7 @@ tour.html 644
 <span class="by" translate="no">1952, Turán</span>
 </span>
 </a>
-<a class="card" href="p/zeta.html" style="--t:var(--number)" data-s="zeta" data-outcome="Proved" data-field="Number theory" data-year="1961" data-level="Fully in Lean" data-author="AI-generated" data-who="Erdős, Turán; after Gauss" data-words="is zeta true? zeta erdős, turán; after gauss number theory yes.">
+<a class="card" href="p/zeta.html" style="--t:var(--number)" data-s="zeta" data-outcome="Proved" data-field="Number theory" data-year="1961" data-level="Fully in Lean" data-author="" data-who="Erdős, Turán; after Gauss" data-words="is zeta true? zeta erdős, turán; after gauss number theory yes.">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -952,7 +952,7 @@ tour.html 644
 <span class="by" translate="no">1961, Erdős, Turán</span>
 </span>
 </a>
-<a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Partly in Lean" data-author="AI-generated" data-who="Zelinsky, Kim, Sós; after Ito" data-words="is theta true? theta zelinsky, kim, sós; after ito analysis always" data-play>
+<a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Partly in Lean" data-author="" data-who="Zelinsky, Kim, Sós; after Ito" data-words="is theta true? theta zelinsky, kim, sós; after ito analysis always" data-play>
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -964,7 +964,7 @@ tour.html 644
 <span class="by" translate="no">1976, Zelinsky, Kim, Sós</span>
 </span>
 </a>
-<a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-author="AI-generated" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
+<a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-author="" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -975,7 +975,7 @@ tour.html 644
 <span class="by" translate="no">2020, A, B, C</span>
 </span>
 </a>
-<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-author="AI-generated" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
+<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-author="" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -986,7 +986,7 @@ tour.html 644
 <span class="by" translate="no">Kolmogorov</span>
 </span>
 </a>
-<a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-author="AI-generated" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
+<a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-author="" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -1008,7 +1008,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1112,7 +1112,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1222,7 +1222,7 @@ tour.html 644
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1604,7 +1604,7 @@ theorem x : 1 &lt; 2</code>
 </div>
 <div>
 <dt>Author of the result</dt>
-<dd>Zoë O’Neill (AI-assisted)</dd>
+<dd>Zoë O’Neill</dd>
 </div>
 <div>
 <dt>Source</dt>
@@ -1666,7 +1666,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -1828,10 +1828,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Refuted</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Turán, 1952</dd>
 </div>
@@ -1890,7 +1886,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2045,7 +2041,7 @@ theorem x : 1 &lt; 2</code>
 </div>
 <div>
 <dt>Author of the result</dt>
-<dd>A. Person (draft under author review)</dd>
+<dd>A. Person (the first half)</dd>
 </div>
 <div>
 <dt>Source</dt>
@@ -2107,7 +2103,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2244,10 +2240,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Proved</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>a talk, 2020</dd>
 </div>
@@ -2307,7 +2299,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2467,10 +2459,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Proved</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>a book, 2001</dd>
 </div>
@@ -2531,7 +2519,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2668,10 +2656,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Partial</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>nobody knows</dd>
 </div>
@@ -2731,7 +2715,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -2864,10 +2848,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Refuted</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Moser, 1948</dd>
 </div>
@@ -2927,7 +2907,7 @@ theorem x : 1 &lt; 2</code>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -3064,10 +3044,6 @@ written by hand
 <dd>Proved</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Zelinsky, 1976</dd>
 </div>
@@ -3128,7 +3104,7 @@ written by hand
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -3260,10 +3236,6 @@ written by hand
 <dd>Proved</dd>
 </div>
 <div>
-<dt>Author of the result</dt>
-<dd>None (AI-generated). Maintainer: Álex Lidón Murcia</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Erdős and Turán, 1961</dd>
 </div>
@@ -3323,7 +3295,7 @@ written by hand
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p>
+<p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia maintains the site and answers for the results that carry that name. The others were obtained with AI. Claims of priority may be wrong.</p>
 <p>
 <a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
 </p>
@@ -3356,7 +3328,6 @@ written by hand
   "q": "Is iota true?",
   "title": "Iota",
   "who": "Moser, Moser",
-  "author": "AI-generated",
   "field": "Geometry",
   "year": "1948, 1940s",
   "id": "iota",
@@ -3390,7 +3361,6 @@ written by hand
   "q": "Is beta true?",
   "title": "Beta of …",
   "who": "Turán",
-  "author": "AI-generated",
   "field": "Number theory",
   "year": "1952, 1950s",
   "id": "beta",
@@ -3406,7 +3376,6 @@ written by hand
   "q": "Is zeta true?",
   "title": "Zeta",
   "who": "Erdős, Turán; after Gauss",
-  "author": "AI-generated",
   "field": "Number theory",
   "year": "1961, 1960s",
   "id": "zeta",
@@ -3422,7 +3391,6 @@ written by hand
   "q": "Is theta true?",
   "title": "Theta",
   "who": "Zelinsky, Kim, Sós; after Ito",
-  "author": "AI-generated",
   "field": "Analysis",
   "year": "1976, 1970s",
   "id": "theta",
@@ -3438,7 +3406,6 @@ written by hand
   "q": "Is epsilon true?",
   "title": "Epsilon",
   "who": "A, B, C",
-  "author": "AI-generated",
   "field": "Number theory",
   "year": "2020, 2020s",
   "id": "epsilon",
@@ -3454,7 +3421,6 @@ written by hand
   "q": "Is eta true?",
   "title": "Eta of k-term sums a−b",
   "who": "Kolmogorov",
-  "author": "AI-generated",
   "field": "Probability",
   "id": "eta 7",
   "outcome": "Proved, solved, true",
@@ -3468,7 +3434,6 @@ written by hand
  "gamma": {
   "q": "Gamma, an earlier step",
   "title": "Gamma, an earlier step",
-  "author": "AI-generated",
   "field": "Number theory",
   "id": "gamma",
   "outcome": "Proved, solved, true",
@@ -3499,7 +3464,7 @@ new: lambda
 +# draft, to be written in plain words:
 +kappa | Analysis | 2019 | - | Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…
 +# draft, to be written in plain words:
-+lambda | Probability | - | - | Lambda
++lambda | Number theory | - | - | Lambda
  zeta | Number theory | 1961 | Erdős, Turán; after Gauss | Is zeta true?
 --- 
 +++ 
@@ -3558,8 +3523,8 @@ RESULTS.md: no line for kappa
 (1) RESULTS.md: no line for kappa
 1 mistake: nothing was written
 
-=== wrong: one that waits, without an author
-(1) problems/kappa/README.md: no Author line before the first section
+=== wrong: one that waits, with an author like none
+(1) problems/kappa/README.md: the Author line is a name, or it is not there: 'none (AI)'
 1 mistake: nothing was written
 
 === wrong: one that waits, with a broken link
@@ -3725,12 +3690,16 @@ problems/beta/README.md: no section Verification and files
 (1) problems/beta/README.md: a ``` that is never closed
 1 mistake: nothing was written
 
-=== wrong: an author
-(1) problems/beta/README.md: the Author line is not one of the three cases of AGENTS.md: 'Somebody'
+=== wrong: an author who is nobody
+(1) problems/beta/README.md: the Author line is a name, or it is not there: 'None'
 1 mistake: nothing was written
 
-=== wrong: an author like none
-(1) problems/beta/README.md: the Author line is not one of the three cases of AGENTS.md: '(AI)'
+=== wrong: an author without a name
+(1) problems/beta/README.md: the Author line is a name, or it is not there: '(AI)'
+1 mistake: nothing was written
+
+=== wrong: an empty author
+(1) problems/beta/README.md: the Author line is empty: leave it out
 1 mistake: nothing was written
 
 === wrong: two objects
