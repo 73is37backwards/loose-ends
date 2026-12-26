@@ -60,8 +60,8 @@ if "smooth" in PARTS:
     for p in (*PLAYS, "experiences.html", "problems.html", "p/hardy_finite_interval.html"):
         best = None      # the machine itself stops now and then; a page that is slow is slow every time
         for _ in range(3):
-            go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: x[2])
-            if best[2] <= 3: break
+            go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: (x[0] > 18, x[2]))
+            if best[2] <= 3 and best[0] <= 18: break      # one long stop is one late frame, and it still spoils the mean
         print(f"{p}: mean {best[0]:.1f} ms, worst {best[1]:.0f} ms, {best[2]} of {best[3]} frames late")
         if best[2] > 6 or best[0] > 18: say(p, "is not smooth in Safari")
 P.stdin.write('{"do":"quit"}\n'); P.stdin.close(); print(f"{len(set(bad))} problems in Safari" if bad else "Safari: all is well"); sys.exit(bool(bad))
