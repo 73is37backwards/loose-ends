@@ -6,6 +6,7 @@ import os, random, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node"]; PY = [sys.executable]
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"      # a compiled file is taken for good if the new text is as long and of the same second: the mistake would not be tried
 PARTS = {
     "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
     "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["build.py"], PY + ["tests/check.py"], PY + ["tests/small.py"]], 7, 90),
