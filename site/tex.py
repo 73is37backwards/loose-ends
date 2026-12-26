@@ -107,4 +107,4 @@ class P:
 
 def mathml(t, block=False):
     p = P(t.strip()); r = p.row(); assert p.peek() is None, t
-    return f'<math{" display=" + chr(34) + "block" + chr(34) if block else ""}><mrow>{r}</mrow></math>'
+    return f'<math{" display=" + chr(34) + "block" + chr(34) if block else ""}><mrow translate="no">{r}</mrow></math>'      # Chrome translates n as a word. The inside is marked and not the formula: Edge takes a marked formula out of its sentence

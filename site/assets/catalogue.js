@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const $ = s => document.querySelector(s), { tray, press, calm, put } = Shell, grid = $('#cards'), cards = [...grid.children], N = cards.length, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  const $ = s => document.querySelector(s), { tray, press, calm, put, words } = Shell, grid = $('#cards'), cards = [...grid.children], N = cards.length, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
   const decade = c => c.dataset.year ? c.dataset.year.slice(0, 3) + '0s' : 'Not recorded', year = c => +c.dataset.year || null;
   /* every surname, so that a question with several authors is found under each of them */
   const people = c => c.dataset.who.replace(/recorded by|and others|\(\d+\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
@@ -36,7 +36,7 @@
     if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
     const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
-      const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); b.append(el('span', '', v), c); if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
+      const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); c.translate = false; { const s = el('span', '', v); if (k === 'who') s.translate = false; b.append(s, c); } if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
       b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });
     }
   }
@@ -90,7 +90,6 @@
     let i = 0; for (const c of list) { const b = box(c); if (was.has(c)) { const a = old.get(c); if (near(a) || near(b)) { const dx = a.left - b.left, dy = Math.max(-tall, Math.min(tall, a.top - b.top)); if (dx || dy) play(c, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520 }); } } else if (near(b)) play(c, [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: Math.min(i++, 12) * 22, fill: 'backwards' }); }
     const g = grid.getBoundingClientRect(); for (const [c, a] of old) if (!will.has(c) && near(a)) { const x = el('div', 'ghost'), src = [...c.querySelectorAll('img')].find(m => getComputedStyle(m).display !== 'none'), cp = src.cloneNode(); x.setAttribute('aria-hidden', 'true'); x.style.cssText = `position:absolute;pointer-events:none;left:${a.left - g0.left}px;top:${a.top - g.top}px;width:${a.width}px`; cp.loading = 'eager'; cp.decoding = 'sync'; x.append(cp); grid.append(x); x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.82)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); }
   }
-  const say = n => `${n} ${n === 1 ? 'problem' : 'problems'}`;
   /* the address follows the search, but not on every key: Safari refuses more than a hundred changes in a few seconds */
   let address = null, soon = 0; const save = () => { clearTimeout(soon); if (address === null) return; try { history.replaceState(null, '', address); address = null; } catch { soon = setTimeout(save, 2000); } }; addEventListener('pagehide', save); addEventListener('click', save, true);
   function apply(animate = true, write = true) {
@@ -103,8 +102,8 @@
     { const m = FACETS.reduce((a, [k]) => a + (k === 'outcome' ? 0 : state[k].size), 0), b = more.children[1]; if (m) b.textContent = m; b.classList.toggle('on', m > 0); more.setAttribute('aria-label', 'Filters' + (m ? `, ${m} chosen` : '')); }
     sorter.t.textContent = SORT[order][0]; sorter.p.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', b.dataset.k === order)); sorter.p.querySelector('[data-k=best]').hidden = !hits;
     const one = [...state.outcome][0] || ''; press($('#outcome'), $(`#outcome [data-v="${one}"]`)); $('.find').classList.toggle('some', !!state.q); $('#play').setAttribute('aria-pressed', state.play.has('yes'));
-    $('#count').textContent = !active ? say(N) : hits && hits.some && n ? `${say(n)} with some of the words` : `${n} of ${say(N)}` + (hits && hits.meant.length && n ? ` for “${hits.meant.map(m => m[1]).join(' ')}”` : '');
-    if (!n) $('#none p').textContent = hits && !hits.list.length ? `Nothing found for “${state.q}”.` : 'No problem matches all of this.'; $('#reset').hidden = !active; $('#none').hidden = n > 0;
+    { const e = $('#count'); if (!active) words(e, '{0} problems', N); else if (hits && hits.some && n) words(e, n === 1 ? '{0} problem with some of the words' : '{0} problems with some of the words', n); else if (hits && hits.meant.length && n) words(e, '{0} of {1} problems for “{2}”', n, N, hits.meant.map(m => m[1]).join(' ')); else words(e, '{0} of {1} problems', n, N); }
+    if (!n) { if (hits && !hits.list.length) words($('#none p'), 'Nothing found for “{0}”.', state.q); else words($('#none p'), 'No problem matches all of this.'); } $('#reset').hidden = !active; $('#none').hidden = n > 0;
     base.forEach((c, i) => want[i] = set.has(c) ? 1 : 0); beads.wake();
     tell(list); arrange(list, animate && !calm.matches); mark(list);
     if (write) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.own && (hits || state.sort !== 'old')) p.set('sort', state.sort); for (const [k] of FACETS) if (state[k].size) p.set(k, [...state[k]].join('~')); address = p.size ? '?' + p : location.pathname; clearTimeout(soon); soon = setTimeout(save, 200); }

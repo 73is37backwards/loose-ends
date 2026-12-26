@@ -75,5 +75,18 @@
   /* a number that runs to its new value */
   const runs = new WeakMap();
   function count(e, to) { const from = +e.textContent, t0 = performance.now(), me = {}; runs.set(e, me); if (calm.matches || !(from >= 0) || from === to || e.textContent === '') { e.textContent = to; return; } (function go(t) { if (runs.get(e) !== me) return; const u = Math.min(1, Math.max(0, (t - t0) / 320)); e.textContent = Math.round(from + (to - from) * (1 - (1 - u) ** 3)); if (u < 1) requestAnimationFrame(go); })(t0 + 16); }
-  window.Shell = { count, put, tray, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
+  /* a sentence that changes while somebody plays. It is written once, with a place for every number, and stays in the page: from then on only
+     the numbers change, and they are not for translators. The translator of a browser answers late: if a sentence were written again each time,
+     the words of an old one would land on it. words(e, 'It has {0} points.', 7); without a text, nothing is said */
+  const said = new WeakMap();
+  /* the spaces beside a number stand alone: a translator drops those at the end of its piece */
+  const compose = x => { x.e.textContent = ''; x.places = 0; x.text.split(/( ?)\{(\d)\}( ?)/).forEach((p, i) => { if (i % 4 !== 2) return p && x.e.append(p); const b = document.createElement('span'); b.translate = false; b.dataset.i = p; x.e.append(b); x.places++; }); };
+  /* Edge empties the places, and another may lose one: the numbers go back, and a sentence without its places is written again and left as it is */
+  const fill = x => { if (!x) return; const L = () => x.e.querySelectorAll('[data-i]'); if (L().length !== x.places) { compose(x); x.e.translate = false; } for (const b of L()) { const w = '' + x.v[b.dataset.i]; if (b.textContent !== w) b.textContent = w; } };
+  function words(e, text, ...v) {
+    let S = said.get(e); if (!S) { said.set(e, S = { all: new Map(), now: null }); e.textContent = ''; new MutationObserver(() => fill(S.now)).observe(e, { subtree: true, childList: true, characterData: true }); }
+    let x = null; if (text) { x = S.all.get(text); if (!x) { x = { e: document.createElement('span'), text }; compose(x); S.all.set(text, x); e.append(x.e); } x.v = v; fill(x); }
+    if (x !== S.now) { if (S.now) S.now.e.hidden = true; if (x) x.e.hidden = false; S.now = x; }
+  }
+  window.Shell = { count, words, put, tray, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
 })();

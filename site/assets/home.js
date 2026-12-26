@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], { clamp, ease, mix, follow } = Flat, { win, open, turn } = Stage;
-  const N = 24, fmt = x => x.toLocaleString('en-US'), name = t => t.map(v => v + 1).join('–'), calm = Shell.calm, count = Shell.count;
+  const N = 24, fmt = x => x.toLocaleString('en-US'), name = t => t.map(v => v + 1).join('–'), calm = Shell.calm, { count, words } = Shell;
 
   /* ---- the story: the scroll chooses the scene, and the drawing goes there ---- */
   const SCENES = ['hero', 'rule', 'chaos', 'chaos2', 'fan', 'sweep', 'grow'], FILL = [.07, .07, .07, .07, .86, .3, .86], TINT = ['analysis', 'number', 'analysis', 'combinatorics', 'graph', 'number', 'algebra'];
@@ -40,7 +40,7 @@
   const legend = $$('.legend button'), drop = () => { sweeping++; stage.marks = []; stage.trace = null; $('#bar').style.transform = 'scaleX(0)'; };
   const stage = new Stage($('#stage'), { glass: true, touch: true, model }), pins = new Pins(stage, $('#pins'), pick), have = new Set(FAN.tris.map(f => S3.key(f.v))), F24 = FAN.tris.map(f => f.v);
   stage.test = t => have.has(S3.key(t)) ? { has: true } : { hit: S3.blocker(t, F24) };
-  function enter(s) { scene = s; drop(); stage.part = legend.indexOf(document.activeElement); stage.pick([]); pins.set(SCENES[s] === 'sweep' ? N : 0); pins.mark([]); $('#say').textContent = ''; $('.story').style.setProperty('--t', `var(--${TINT[s]})`); }
+  function enter(s) { scene = s; drop(); stage.part = legend.indexOf(document.activeElement); stage.pick([]); pins.set(SCENES[s] === 'sweep' ? N : 0); pins.mark([]); words($('#say')); $('.story').style.setProperty('--t', `var(--${TINT[s]})`); }
 
   /* a scene gives way when the scroll is 6 tenths of the way to the next one, in either direction. Between 4 and 6 tenths nothing
      changes, so that small touches around the border do not start anything. What starts is always finished. */
@@ -56,21 +56,21 @@
   function pick(i) {
     drop(); let sel = stage.sel.length === 3 ? [] : stage.sel; if (stage.sel.length === 3) stage.pick([]);
     sel = sel.includes(i) ? sel.filter(v => v !== i) : [...sel, i]; pins.mark(sel); stage.pick(sel);
-    if (sel.length < 3) { $('#say').textContent = sel.length === 1 ? 'Pick two more points.' : sel.length ? 'Pick one more point.' : ''; return; }
+    if (sel.length < 3) { words($('#say'), sel.length === 1 ? 'Pick two more points.' : sel.length ? 'Pick one more point.' : ''); return; }
     const t = [...sel].sort((a, b) => a - b), { has, hit } = stage.test(t);
-    $('#say').textContent = has ? `Triangle ${name(t)} is already there. Try another.` : `Triangle ${name(t)} clashes with ${name(hit.s)}. They share point ${hit.r + 1}, and the opposite sides cross.`;
+    if (has) words($('#say'), 'Triangle {0} is already there. Try another.', name(t)); else words($('#say'), 'Triangles {0} and {1} clash: they share point {2} and the opposite sides cross.', name(t), name(hit.s), hit.r + 1);
   }
   /* every missing triangle leaves a red dot where it crosses one that is there */
   const meet = h => { const [a, b, c, d] = [...h.p, ...h.q].map(i => Flat.on(0, 0, i / N, 1)), D = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]), k = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / D; return [mix(a[0], b[0], k), mix(a[1], b[1], k)]; };
   $('#sweep').onclick = () => {
     const miss = S3.triples(N).filter(t => !have.has(S3.key(t))), seen = new Set(); drop(); stage.pick([]); pins.mark([]);
-    const me = sweeping, T = calm.matches ? 0 : 4500, t0 = performance.now(); let done = 0, fit = 0; $('#say').textContent = '';
+    const me = sweeping, T = calm.matches ? 0 : 4500, t0 = performance.now(); let done = 0, fit = 0; words($('#say'));
     (function run(now) {
       if (sweeping !== me || SCENES[scene] !== 'sweep') return;
       const upto = T ? Math.min(miss.length, Math.ceil(miss.length * clamp((now - t0) / T))) : miss.length;
       for (; done < upto; done++) { const hit = S3.blocker(miss[done], F24); /* untested: the theorem says that nothing fits */ if (!hit) { fit++; continue; } const k = [...hit.p, ...hit.q].join(); if (!seen.has(k)) { seen.add(k); stage.marks.push(meet(hit)); } }
       stage.trace = done < miss.length ? miss[Math.max(0, done - 1)] : null; stage.kick(); $('#bar').style.transform = `scaleX(${done / miss.length})`;
-      if (done < miss.length) requestAnimationFrame(run); else $('#say').textContent = `${fmt(done)} tested. ${fit} fit. Each red dot is a crossing that stopped one. This checks 24 points; the proof covers every number of points.`;
+      if (done < miss.length) requestAnimationFrame(run); else words($('#say'), '{0} tested. {1} fit. Each red dot is a crossing that stopped one. This checks 24 points; the proof covers every number of points.', fmt(done), fit);
     })(t0);
   };
   const LX = n => 8 + (Math.log10(n) - Math.log10(5)) / (6 - Math.log10(5)) * 424, LY = v => 116 - v * 28;
@@ -90,34 +90,34 @@
   const store = Shell.store, best = () => +store.get('s3-best-' + n) || 0, mini = () => S3_MINIMA.find(m => m.n === n);
   for (const m of S3_MINIMA) if (m.n >= 5 && m.n <= 10) { const b = document.createElement('button'); b.type = 'button'; b.textContent = m.n; b.dataset.n = m.n; b.setAttribute('aria-label', m.n + ' points'); b.onclick = () => start(m.n); $('#sizes').append(b); }
   const reset = () => { board.pick([]); bp.mark([]); };
-  function start(k) { n = k; H = []; reset(); bp.set(n); Shell.press($('#sizes'), $(`#sizes [data-n="${n}"]`)); paint(`Fill ${n} points. The proof does it with ${3 * n - 8}.`); }
+  function start(k) { n = k; H = []; reset(); bp.set(n); Shell.press($('#sizes'), $(`#sizes [data-n="${n}"]`)); paint(['Fill {0} points. The proof does it with {1}.', n, 3 * n - 8]); }
   /* what is drawn follows the list H: new triangles open one after the other, the ones that left close */
   function paint(msg, landed) {
     const by = new Map(T.map(q => [q.id, q])), fresh = H.filter(h => !by.has(h.id)); for (const q of T) if (!H.some(h => h.id === q.id)) { q.to = 0; q.wait = 0; }
     fresh.forEach((h, i) => T.push({ ...h, u: landed ? 1 : 0, to: 1, wait: calm.matches ? 0 : i * .05, glow: landed ? .9 : 0 }));
     const f = S3.fits(n, H.map(h => h.v)), left = new Set(hint ? f.map(S3.key) : []); for (const [k, x] of G) x.keep = left.has(k); if (hint) for (const v of f) if (!G.has(S3.key(v))) G.set(S3.key(v), { v, k: 0, keep: true }); board.kick();
     count($('#gt'), H.length); count($('#gf'), f.length); $('#undo').disabled = $('#clear').disabled = !H.length;
-    if (!f.length && !(H.demo && msg)) {
+    if (!f.length && !(H.demo && msg && msg.length)) {
       const k = H.length, m = mini().min; if (!H.demo && (!best() || k < best())) store.set('s3-best-' + n, k);
-      msg = `Full with ${k}. ` + (k === m ? (m < 3 * n - 8 ? `That is the fewest possible, and it beats the ${3 * n - 8} of the proof.` : 'That is the fewest possible.') : `The fewest possible is ${m}.`);
+      msg = ['Full with {0}. ' + (k !== m ? 'The fewest possible is {1}.' : m < 3 * n - 8 ? 'That is the fewest possible, and it beats the {2} of the proof.' : 'That is the fewest possible.'), k, m, 3 * n - 8];
     }
-    $('#gb').textContent = best() || '–'; if (msg !== undefined) $('#gsay').textContent = msg;
+    $('#gb').textContent = best() || '–'; if (msg) words($('#gsay'), ...msg);
   }
   function place(i) {
     let sel = board.sel; if (sel.length === 3) { board.pick([]); sel = []; }
     sel = sel.includes(i) ? sel.filter(v => v !== i) : [...sel, i]; bp.mark(sel); board.pick(sel); if (sel.length < 3) return;
     const t = [...sel].sort((a, b) => a - b), { has, hit } = board.test(t);
-    if (has) { reset(); $('#gsay').textContent = `Triangle ${name(t)} is already placed.`; return; }
-    if (hit) { $('#gsay').textContent = `${name(t)} clashes with ${name(hit.s)}. They share point ${hit.r + 1}, and the opposite sides cross.`; return; }
+    if (has) { reset(); words($('#gsay'), 'Triangle {0} is already placed.', name(t)); return; }
+    if (hit) { words($('#gsay'), 'Triangles {0} and {1} clash: they share point {2} and the opposite sides cross.', name(t), name(hit.s), hit.r + 1); return; }
     /* a pointer has already drawn it; a finger has not */
-    const landed = board.hover === i && board.ends.length === 3; H = keep([...H, { id: 'g' + uid++, v: t, c: H.length % 3 }]); reset(); paint('', landed);
+    const landed = board.hover === i && board.ends.length === 3; H = keep([...H, { id: 'g' + uid++, v: t, c: H.length % 3 }]); reset(); paint([], landed);
   }
   /* a family that started from the shown answer never counts as the player's best */
   const keep = L => { L.demo = H.demo && L.length > 0; return L; };
-  $('#undo').onclick = () => { reset(); H = keep(H.slice(0, -1)); paint(''); };
-  $('#clear').onclick = () => { reset(); H = []; paint(''); };
+  $('#undo').onclick = () => { reset(); H = keep(H.slice(0, -1)); paint([]); };
+  $('#clear').onclick = () => { reset(); H = []; paint([]); };
   $('#hint').onclick = e => { hint = !hint; e.target.setAttribute('aria-pressed', hint); paint(); };
-  $('#show').onclick = () => { reset(); H = mini().family.map((v, i) => ({ id: 'g' + uid++, v, c: i % 3 })); H.demo = true; paint(`A full circle with ${mini().min} triangles, the fewest possible for ${n} points.`); };
+  $('#show').onclick = () => { reset(); H = mini().family.map((v, i) => ({ id: 'g' + uid++, v, c: i % 3 })); H.demo = true; paint(['A full circle with {0} triangles, the fewest possible for {1} points.', mini().min, n]); };
 
   const M = S3_MINIMA, cell = (tag, x, c = '') => `<${tag}${c && ` class="${c}"`}>${x}</${tag}>`;
   $('#mins').innerHTML = `<tr>${cell('th', 'Points')}${M.map(m => cell('td', m.n)).join('')}</tr><tr>${cell('th', 'Proof, 3n − 8')}${M.map(m => cell('td', 3 * m.n - 8)).join('')}</tr><tr>${cell('th', 'True minimum')}${M.map(m => cell('td', m.min, m.min < 3 * m.n - 8 ? 'now' : '')).join('')}</tr>`;
