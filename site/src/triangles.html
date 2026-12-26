@@ -7,7 +7,7 @@
       <h1>How few triangles fill a circle?</h1>
       <p>Place triangles on a circle until no more fit. Two mathematicians predicted how many that takes. Far fewer are enough.</p>
       <noscript><p>The drawings on this page need JavaScript. <a href="p/oneill_spiro_s3.html">Read the result</a> without it.</p></noscript>
-      <div class="row"><a class="btn" href="#rule">See the rule</a></div>
+      <div class="row"><a class="down" href="#rule">Scroll to see the rule<svg viewBox="0 0 12 24" aria-hidden="true"><path d="M6 1v22M1 18l5 5 5-5"/></svg></a></div>
     </div></div>
     <div class="step" data-s="rule" id="rule"><div>
       <h2>One rule</h2>
@@ -18,7 +18,7 @@
     <div class="step" data-s="chaos"><div>
       <h2>Fill the circle</h2>
       <p>Add triangles at random and skip every clash. Sooner or later nothing else fits.</p>
-      <p><span class="big num" data-chaos>142</span><br><span class="soft">triangles this time</span></p>
+      <p><span class="big num" data-chaos translate="no">142</span><br><span class="soft">triangles this time</span></p>
       <div class="row"><button class="btn line" id="again" type="button">Fill it again</button></div>
     </div></div>
     <div class="step" data-s="chaos2"><div>
@@ -30,9 +30,9 @@
       <h2>64 are enough</h2>
       <p>The same 24 points, just as full. The pattern has three parts:</p>
       <ul class="legend">
-        <li><button type="button"><i style="background:var(--blue)"></i><span>Side 1–2, joined to every other point</span><b class="num">22</b></button></li>
-        <li><button type="button"><i style="background:var(--sun)"></i><span>Point 1, joined to each pair of neighbours</span><b class="num">21</b></button></li>
-        <li><button type="button"><i style="background:var(--red)"></i><span>Three points in a row</span><b class="num">21</b></button></li>
+        <li><button type="button"><i style="background:var(--blue)"></i><span>Side 1–2, joined to every other point</span><b class="num" translate="no">22</b></button></li>
+        <li><button type="button"><i style="background:var(--sun)"></i><span>Point 1, joined to each pair of neighbours</span><b class="num" translate="no">21</b></button></li>
+        <li><button type="button"><i style="background:var(--red)"></i><span>Three points in a row</span><b class="num" translate="no">21</b></button></li>
       </ul>
     </div></div>
     <div class="step" data-s="sweep"><div>
@@ -46,7 +46,7 @@
       <h2>Never three per point</h2>
       <p>For $n$ points, the pattern uses $3n-8$ triangles.</p>
       <label><span class="sr">Number of points</span><input type="range" id="n" min="5" max="72" value="24" autocomplete="off"></label>
-      <div class="read num"><div><b id="rn">24</b><span class="soft small">points</span></div><div><b id="rt">64</b><span class="soft small">triangles</span></div><div><b id="rp">2.67</b><span class="soft small">per point</span></div></div>
+      <div class="read num"><div><b id="rn" translate="no">24</b><span class="soft small">points</span></div><div><b id="rt" translate="no">64</b><span class="soft small">triangles</span></div><div><b id="rp" translate="no">2.67</b><span class="soft small">per point</span></div></div>
       <svg class="chart" viewBox="0 0 440 144" role="img" aria-label="Triangles per point, from 5 points to a million. The conjecture needs a line that rises for ever. This pattern stays under 3."><path class="axis" d="M8 116H432"/><path class="three" d="M8 32H432"/><path class="want" d="M8 80L432 7"/><path id="curve"/><g id="here"><circle r="7"/></g><text x="8" y="138">5 points</text><text x="432" y="138" text-anchor="end">a million</text><text x="8" y="24">3 per point</text><text class="lab" x="432" y="56" text-anchor="end">This pattern</text><text class="lab" x="318" y="14" text-anchor="end">The conjecture</text></svg>
       <p>The conjecture needs a number per point that rises for ever. This one stays under 3, so the conjecture is false.</p>
     </div></div>
@@ -60,7 +60,7 @@
     <div class="board"><canvas class="paper" id="board" role="img" aria-label="Game board"></canvas><div class="pins" id="bpins"></div></div>
     <div class="panel">
       <div><p class="soft small" id="ln" style="margin-bottom:8px">Points on the circle</p><div class="tray" id="sizes" role="group" aria-labelledby="ln"></div></div>
-      <div class="read num"><div><b id="gt">0</b><span class="soft small">placed</span></div><div><b id="gf">0</b><span class="soft small">still fit</span></div><div><b id="gb">–</b><span class="soft small">your best</span></div></div>
+      <div class="read num"><div><b id="gt" translate="no">0</b><span class="soft small">placed</span></div><div><b id="gf" translate="no">0</b><span class="soft small">still fit</span></div><div><b id="gb" translate="no">–</b><span class="soft small">your best</span></div></div>
       <p class="say" id="gsay" role="status"></p>
       <div class="row"><button class="btn line" id="undo" type="button">Undo</button><button class="btn line" id="clear" type="button">Clear</button><button class="btn line" id="hint" type="button" aria-pressed="false">What still fits</button><button class="btn line" id="show" type="button">A best one</button></div>
     </div>

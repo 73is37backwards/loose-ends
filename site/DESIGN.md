@@ -57,7 +57,9 @@ The site is made of **points, lines and flat paper**, like the mathematics in it
 - **A drawing says what it is.** A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
-- **One thing at a time.** The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section. 
+- **One thing at a time.** The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section.
+- Where the first action is to go on reading, it is not a button: a quiet line of text with the thin arrow of the note, pointing down.
+- ✓ `translated` **The page can be read through the translator of a browser.** A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
 - While the site is a beta, the word stands under its name, small and pale.

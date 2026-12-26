@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const $ = s => document.querySelector(s), R = Race, { calm, tray, press, put } = Shell, { P, TAU, dot, line, follow, clamp, out } = Flat, LOG = Math.log(R.LIM), at = v => Math.max(1, Math.min(R.LIM, Math.round(Math.exp(v / 1000 * LOG)))), back = n => Math.log(n) / LOG * 1000, num = n => n.toLocaleString('en-US');
+  const $ = s => document.querySelector(s), R = Race, { calm, tray, press, put, words } = Shell, { P, TAU, dot, line, follow, clamp, out } = Flat, LOG = Math.log(R.LIM), at = v => Math.max(1, Math.min(R.LIM, Math.round(Math.exp(v / 1000 * LOG)))), back = n => Math.log(n) / LOG * 1000, num = n => n.toLocaleString('en-US');
 
   /* ---- 1. the numbers in a spiral. n is where the race is, m what is shown: everything draws in as the crowd grows ---- */
   const FIRST = 40;
@@ -18,9 +18,11 @@
   const far = $('#far'); let sliding = false;
   function tell() { $('#upto').textContent = num(n); $('#nb').textContent = num(R.A[n]); $('#ng').textContent = num(R.T[n]); if (!sliding) put(far, back(n)); far.setAttribute('aria-valuetext', num(n)); }
   function why() {
-    if (!sel) { $('#live').textContent = ''; return; }
-    const d = R.tau[sel], g = R.gcd(sel, d), a = `${num(sel)} has ${d} divisor${d > 1 ? 's' : ''}. `;
-    $('#live').textContent = a + (sel === 1 ? '1 divides 1, and they share only 1: it is gold and blue at once.' : R.gold[sel] ? `${d} divides ${num(sel)}, so it is gold.` : R.blue[sel] ? `${d} and ${num(sel)} share only 1, so it is blue.` : `${d} does not divide ${num(sel)}, but they share ${g}. It is neither.`);
+    const d = R.tau[sel], live = $('#live'); if (!sel) return words(live);
+    if (sel === 1) words(live, '1 has 1 divisor. 1 divides 1, and they share only 1: it is gold and blue at once.');
+    else if (R.gold[sel]) words(live, '{0} has {1} divisors. {1} divides {0}, so it is gold.', num(sel), d);
+    else if (R.blue[sel]) words(live, '{0} has {1} divisors. {1} and {0} share only 1, so it is blue.', num(sel), d);
+    else words(live, '{0} has {1} divisors. {1} does not divide {0} but shares {2} with it, so it is neither.', num(sel), d, R.gcd(sel, d));
   }
   function halt() { run = null; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); }
   function go(a, b, ms, quiet) { if (calm.matches) { n = m = b; tell(); halt(); seed.wake(); return; } sel = 0; run = { a: Math.log(a), b: Math.log(b), ms, quiet }; if (!quiet) $('#run').textContent = 'Pause'; why(); seed.wake(); }
@@ -90,7 +92,8 @@
   });
   function read() {
     const i = cut, d = R.A[i] - R.T[i]; $('#pn').textContent = num(i); $('#pb').textContent = num(R.A[i]); $('#pg').textContent = num(R.T[i]);
-    $('#psay').textContent = i < 4 ? (d < 0 ? 'Gold leads, for the only time.' : 'A tie. The prediction starts at 4.') : i < R.FROM ? 'Below 441 the lead of blue is checked by counting. Six comparisons are enough.' : `The proof alone gives at least ${num(Math.ceil(R.floor(i)))} blue numbers and at most ${num(R.roof(i))} gold ones.`;
+    const say = $('#psay'); if (i >= R.FROM) words(say, 'The proof alone gives at least {0} blue numbers and at most {1} gold ones.', num(Math.ceil(R.floor(i))), num(R.roof(i)));
+    else words(say, i >= 4 ? 'Below 441 the lead of blue is checked by counting. Six comparisons are enough.' : d < 0 ? 'Gold leads, for the only time.' : 'A tie. The prediction starts at 4.');
   }
   const slide = $('#at'); put(slide, back(cut)); slide.oninput = () => { cut = at(+slide.value); read(); plot.wake(); }; read();
   { const e = plot.el; const to = ev => { const r = e.getBoundingClientRect(), m = room(r.width); cut = at(clamp((ev.clientX - r.left - m.l) / (r.width - m.l - m.r)) * 1000); put(slide, back(cut)); read(); plot.wake(); }; e.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.pressure) to(ev); }); e.addEventListener('pointerdown', to); }

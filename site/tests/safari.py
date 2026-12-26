@@ -40,12 +40,12 @@ for w, h, dark in (VIEWS[p] for p in PARTS if p in VIEWS):
 if "back" in PARTS:
     tell(do="size", w=1440, h=850)
     # away and back: the page comes back from memory, and what its fields say must be what it shows
-    go("problems.html"); js(SET % ("#q", "hardy")); a = js("window.__same=1;return [document.querySelector('#q').value,document.querySelector('#count').textContent,location.search]"); js("document.querySelector('.card:not([hidden])').click()"); tell(do="wait", wait=1.5)
+    go("problems.html"); js(SET % ("#q", "hardy")); a = js("window.__same=1;return [document.querySelector('#q').value,document.querySelector('#count').innerText,location.search]"); js("document.querySelector('.card:not([hidden])').click()"); tell(do="wait", wait=1.5)
     if "/p/" not in js("return location.pathname"): say("a card does not open its problem")
     tell(do="back", wait=1.5)
-    b = js("return [document.querySelector('#q').value,document.querySelector('#count').textContent,location.search]")
+    b = js("return [document.querySelector('#q').value,document.querySelector('#count').innerText,location.search]")
     if a != b or a[0] != "hardy" or a[2] != "?q=hardy": say("the search does not survive going back:", a, b)
-    js("document.querySelector('#wipe').click();await new Promise(r=>setTimeout(r,600))"); c = js("return [document.querySelector('#q').value,document.querySelector('#count').textContent,location.search]")
+    js("document.querySelector('#wipe').click();await new Promise(r=>setTimeout(r,600))"); c = js("return [document.querySelector('#q').value,document.querySelector('#count').innerText,location.search]")
     if c[0] or c[2] or c[1] != js("return document.querySelectorAll('.card').length+' problems'"): say("the cross does not clear the search after going back:", c)
     for p, f, v, shown in (("race.html", "#far", "700", "#upto"), ("race.html", "#at", "930", "#at"), ("triangles.html", "#n", "60", "#rn")):
         go(p); js(SET % (f, v)); look = f"return [document.querySelector('{f}').value,document.querySelector('{shown}').textContent]"; a = js(look); go("problems.html"); tell(do="back", wait=1.5); b = js(look)
@@ -60,8 +60,8 @@ if "smooth" in PARTS:
     for p in (*PLAYS, "experiences.html", "problems.html", "p/hardy_finite_interval.html"):
         best = None      # the machine itself stops now and then; a page that is slow is slow every time
         for _ in range(3):
-            go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: x[2])
-            if best[2] <= 3: break
+            go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: (x[0] > 18, x[2]))
+            if best[2] <= 3 and best[0] <= 18: break      # one long stop is one late frame, and it still spoils the mean
         print(f"{p}: mean {best[0]:.1f} ms, worst {best[1]:.0f} ms, {best[2]} of {best[3]} frames late")
         if best[2] > 6 or best[0] > 18: say(p, "is not smooth in Safari")
 P.stdin.write('{"do":"quit"}\n'); P.stdin.close(); print(f"{len(set(bad))} problems in Safari" if bad else "Safari: all is well"); sys.exit(bool(bad))

@@ -1,12 +1,12 @@
 (function () {
   'use strict';
-  const $ = s => document.querySelector(s), C = Circle, M = C.M, { calm, tray, press, onTheme, isDark } = Shell, { P, TAU, on, dot, line, poly, follow, ease } = Flat, col2 = i => i ? P.sun : P.blue, mod = (x, m) => (x % m + m) % m, wide = () => innerWidth > 860;
+  const $ = s => document.querySelector(s), C = Circle, M = C.M, { calm, tray, press, onTheme, isDark, words } = Shell, { P, TAU, on, dot, line, poly, follow, ease } = Flat, col2 = i => i ? P.sun : P.blue, mod = (x, m) => (x % m + m) % m, wide = () => innerWidth > 860;
 
   /* ---- 1. paint ---- */
   const N = 210, paint = new Uint8Array(N); let brush = 0, turn = .03, cur = 0, keys = false, shown = -1, fade = 1;
   const col = x => paint[mod(Math.floor(x), N)], tile = p => paint[Math.floor(mod(p, M) / M * N)];
   const arcsPaint = k => { const cuts = Array.from({ length: k }, () => Math.floor(Math.random() * N)); for (let i = 0; i < N; i++) paint[i] = cuts.filter(c => c <= i).length % 2; };
-  const say = () => { let ok = 0; for (let x = 0; x < N / 7; x++) if (C.trap(i => col(x + i * N / 7)) >= 0) ok++; $('#live').textContent = `Trapped at ${ok} of ${N / 7} positions of the seven points.`; };
+  const say = () => { let ok = 0; for (let x = 0; x < N / 7; x++) if (C.trap(i => col(x + i * N / 7)) >= 0) ok++; words($('#live'), 'Trapped at {0} of 30 positions of the seven points.', ok); };
   const hero = new Ring($('#ring'), (g, w, h, R, dt) => {
     if (!calm.matches) turn = (turn + dt * .022) % 1; const x = turn * N, k = C.trap(i => col(x + i * N / 7)); if (k !== shown) { shown = k; fade = calm.matches ? 1 : 0; } fade = Math.min(1, fade + dt * 5);
     Ring.seven(g, w, h, R, turn, i => col(x + i * N / 7), k, Flat.out(fade)); if (keys) { const p = on(w, h, (cur + .5) / N, R * .89); dot(g, p, R * .045, P.paper); dot(g, p, R * .032, P.red); } return fade < 1;
@@ -48,7 +48,7 @@
   let chosen = null;
   function hept() {
     if (chosen) chosen.setAttribute('aria-pressed', 'false'); chosen = small[mask][0]; chosen.setAttribute('aria-pressed', 'true'); pins.b.forEach((b, i) => b.setAttribute('aria-label', `Point ${i + 1}, ${bit(mask, i) ? 'gold' : 'blue'}`)); seven.wake();
-    const k = mono(mask).filter(Boolean).length; $('#hsay').textContent = `${k} of the 7 triangles ${k === 1 ? 'has' : 'have'} three matching corners. Press a point to change its colour.`;
+    const k = mono(mask).filter(Boolean).length; words($('#hsay'), k === 1 ? '{0} of the 7 triangles has three matching corners. Press a point to change its colour.' : '{0} of the 7 triangles have three matching corners. Press a point to change its colour.', k);
   }
   hept();
 
@@ -133,11 +133,11 @@
     shape = { a, b }; const c = M - a - b, s = [a, b, c].sort((x, y) => x - y), sp = C.SPECIAL.find(q => q.g.every((v, i) => v * M / q.n === s[i])), half = s[2] * 2 === M;
     const t = sp || half ? 0 : C.winding(a, b, c); info = { a, b, c, t, sp, half, n: 0 };
     if (sp && sp.n !== 7) { info.poly = C.dodge(sp.n, sp.g); info.n = sp.n; }
-    if (half) info.t0 = 1; $('#ma').textContent = s.map(pc).join(' · ');
-    const n = (2 * t).toLocaleString('en-US'), tell = (win, say) => { $('#mwin').textContent = win; $(t ? '#mwhy' : '#msay').textContent = say; $('#beaten').hidden = !t; $('#msay').hidden = !!t; }; key.firstElementChild.hidden = !t; if (t) key.style.setProperty('--at', Math.min(1, Math.log2(t) / TOP));
-    if (t) tell(`${n} stripes beat this triangle`, t === 1 ? 'Why? The centre of the circle is inside the triangle, so no half of the circle can hold all three corners. Two halves are enough.' : `Why? Wind the circle ${t} times around this small one. Now the centre is inside the triangle, so no half can hold all three corners. Unwound, the two halves are the ${n} stripes.`);
+    if (half) info.t0 = 1; words($('#arcs'), 'Arcs between its corners: {0} % of the circle', s.map(pc).join(' · '));
+    const n = (2 * t).toLocaleString('en-US'), tell = (win, say, ...v) => { words($('#mwin'), win, n); words($(t ? '#mwhy' : '#msay'), say, ...v); $('#beaten').hidden = !t; $('#msay').hidden = !!t; }; key.firstElementChild.hidden = !t; if (t) key.style.setProperty('--at', Math.min(1, Math.log2(t) / TOP));
+    if (t) tell('{0} stripes beat this triangle', t === 1 ? 'Why? The centre of the circle is inside the triangle, so no half of the circle can hold all three corners. Two halves are enough.' : 'Why? Wind the circle {0} times around this small one. Now the centre is inside the triangle, so no half can hold all three corners. Unwound, the two halves are the {1} stripes.', t, n);
     else if (sp && sp.n === 7) tell('Nothing beats this triangle', 'It is the one from the top of the page. Here are its seven copies on seven points. At every moment one of them has three corners of one colour, and it is filled in.');
-    else tell('Nothing beats this triangle safely', (half ? 'One side is a diameter. ' : `Its arcs are in the ratio ${sp.g.join(' : ')}. `) + 'This painting dodges every exact copy, but only just. Move the corners a tiny amount near a colour change and all three match. No painting keeps a safe distance.');
+    else tell('Nothing beats this triangle safely', (half ? 'One side is a diameter. ' : 'Its arcs are in the ratio {0}. ') + 'This painting dodges every exact copy, but only just. Move the corners a tiny amount near a colour change and all three match. No painting keeps a safe distance.', sp && sp.g.join(' : '));
     if (!sliding) { sliding = performance.now(); requestAnimationFrame(slide); } redraw();
   }
   function pointer(e) {
