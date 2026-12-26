@@ -42,6 +42,17 @@ sources:
       the same day and earlier, with a different proof that uses Dwork's lemma.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Truncated versions of Dwork's lemma for exponentials of power series and p-divisibility of arithmetic functions"
+    authors:
+      - "Christian Krattenthaler"
+      - "Thomas W. Müller"
+    id: "arXiv:1412.7014"
+    type: "article"
+    location: "https://arxiv.org/abs/1412.7014"
+    relationship: "background"
+    note: "The valuation formula, and with it the conjecture, is a special case of Corollary 4 and equation (2.13). The proof formalized here is independent."
+    license: "unknown"
+    author_endorsement: "not-contacted"
   - title: "On the parity of kth roots of permutations"
     authors:
       - "Luis Manuel Rivera"
@@ -54,6 +65,9 @@ sources:
     author_endorsement: "other"
 
 related_formalizations:
+  - id: "https://github.com/vexpaer/justsomepaper/tree/4535d9f5b92a65660dd3d20619990f66a45951ef/formalizations/rivera-kth-roots-parity"
+    relationship: "independent"
+    note: "Earlier formal proof of the conjecture by Ximing Wang, 1 December 2026, some hours before this one."
   - id: "https://github.com/the-omega-institute/trureturing/pull/38224"
     relationship: "independent"
     note: "Subsequent formal proof of the even-k conjecture, 2 December 2026."
