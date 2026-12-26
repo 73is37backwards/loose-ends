@@ -1,59 +1,59 @@
 # slug | field | year of the source ("-" if not recorded) | posed by | the question in plain words
 augmented_happy_functions | Number theory | 2014 | Baker Swart and others | Can arbitrarily long runs of consecutive numbers all end up in the same cycle?
-boskovic_keszegh_oriented_saturation | Graph theory | 2026 | Bošković, Keszegh | Can a full oriented graph always leave out a lot of its possible arrows?
-bras_amoros_even_gap_growth | Algebra | 2016 | Bernardini, Torres | Do certain numerical semigroups multiply at the rate of the golden ratio?
-croot_fourier_restriction | Number theory | 2007 | Croot, Lev | If two functions have nearly the same frequencies, do pieces of them match too?
+boskovic_keszegh_oriented_saturation | Graph theory | 2026 | Bošković, Keszegh | Can a graph saturated for a fixed oriented pattern omit a positive fraction of possible pairs?
+bras_amoros_even_gap_growth | Algebra | 2016 | Bernardini, Torres | Does the count of these numerical semigroups grow at the rate of the square of the golden ratio?
+croot_fourier_restriction | Number theory | 2007 | Croot; recorded by Croot, Lev | If two functions have nearly the same frequencies, do pieces of them match too?
 ddzs_transitive_saturation | Combinatorics | 2025 | Damásdi, Dong, Scheucher, Zeng | Must a colouring that cannot be extended be as large as possible?
 demirov_trifonov_gd_sets | Number theory | 2026 | Demirov, Trifonov | How far can these arithmetic and geometric families of numbers be extended?
-dfpp_circular_reconfiguration | Combinatorics | 2026 | Zhou | When can a painted circle be turned by recolouring one point at a time?
-dfpp_nearly_ramsey_triangles | Combinatorics | 2023 | Damásdi, Frankl, Pach, Pálvölgyi | Which triangles can no two-colour painting of a circle avoid?
-dow_recurrence_index | Combinatorics | 2026 | Cohen-Rider, Riehl, Wang Hu | How many words that use every letter twice vanish in exactly two steps?
+dfpp_circular_reconfiguration | Combinatorics | 2026 | Zhou | Can single-point recolourings characterize when rational circle patterns can be robustly avoided?
+dfpp_nearly_ramsey_triangles | Combinatorics | 2023 | Damásdi, Frankl, Pach, Pálvölgyi | Which triangles have arbitrarily close monochromatic copies in every two-colouring of the circle?
+dow_recurrence_index | Combinatorics | 2026 | Cohen-Rider, Riehl, Wang Hu | How many words using every letter twice require exactly a given number of repeat or return deletions to erase?
 eberhard_nonschurian_cameron | Algebra | 2022 | Eberhard | Can a very regular colouring have too few symmetries to explain it, beyond the simplest case?
 eberhart_quadrisection_nonagon | Geometry | 2016 | Eberhart | Can only a few crosses cut a polygon with an odd number of sides into equal quarters?
-edge_ordered_diamond_d0 | Graph theory | - | Bošković, Keszegh | How few edges block one ordered diamond without containing it?
-edge_ordered_diamond_family | Graph theory | - | Bošković, Keszegh | How do the six related ordered diamonds compare?
+edge_ordered_diamond_d0 | Graph theory | 2024 | Bošković, Keszegh | How few edges can an ordered graph have if it avoids this diamond but adding any missing edge creates one?
+edge_ordered_diamond_family | Graph theory | 2024 | Bošković, Keszegh | How do the six related ordered diamonds compare?
 erdos_0176 | Combinatorics | - | Erdős | How long must a string of plus and minus signs be before some progression is unbalanced?
-erdos_0610 | Graph theory | 1992 | Erdős, Gallai, Tuza | How many points can you leave out and still touch every maximal clique?
-erdos_0727 | Number theory | 1975 | Erdős, Graham, Ruzsa, Straus | Does the square of (n + k)! divide (2n)! for infinitely many n?
-erdos_0835 | Combinatorics | - | Erdős | Can the halves of a set be coloured so that every slightly larger set sees all the colours?
+erdos_0610 | Graph theory | 1992 | Erdős, Gallai, Tuza | How many vertices can you leave out while still meeting every maximal clique of size at least two?
+erdos_0727 | Number theory | 1975 | Erdős, Graham, Ruzsa, Straus | For each fixed k ≥ 2, does the square of (n+k)! divide (2n)! for infinitely many n?
+erdos_0835 | Combinatorics | - | Erdős | For some k > 2, can the k-subsets of a 2k-set use k+1 colours so each (k+1)-subset sees all of them?
 erdos_divisor_gap_ratio_continuity | Number theory | 1983 | Erdős, Tenenbaum | How are the ratios between neighbouring divisors spread out?
 erdos_hall_separable_density | Number theory | 1978 | Erdős, Hall | How common are numbers whose divisors interlock with those of another number?
 erdos_prime_occupation | Number theory | 1979 | Erdős | How often does the k‑th prime factor of a number land where it is expected?
 feldheim_tail_rate | Probability | 2019 | Steinerberger | How fast must one unusually large value start to outweigh two moderate ones?
-fo_sparse_graph_minima | Graph theory | - | Calbet, Freschi | Do the sparsest graphs with a property always follow a simple formula?
+fo_sparse_graph_minima | Graph theory | 2024 | Calbet, Freschi | Do the sparsest graphs with a property always follow a simple formula?
 freiman_local_ap_free | Number theory | 2007 | Freiman; recorded by Croot, Lev | How dense can a sequence be if no short window contains three equally spaced terms?
 fu_li_reverse_rogozin | Probability | 2026 | Fu, Li | If you know the peak of each random number, how low can the peak of their sum be?
-haar_induced_cycles | Graph theory | 2014 | Henning, Joos, Löwenstein, Sasse | Can separate cycles always cover at least half of these symmetric graphs?
+haar_induced_cycles | Graph theory | 2014 | Henning, Joos, Löwenstein, Sasse | In every connected cubic graph, can at least half the vertices induce a disjoint union of cycles?
 hardy_finite_interval | Analysis | 1976 | Bolmarcich; Gadjev (2026) | What is the best constant in Hardy’s inequality on a bounded interval?
-homogeneous_finite_sections | Analysis | 1976 | Bolmarcich | How quickly do truncated operators approach the full one?
+homogeneous_finite_sections | Analysis | 1976 | Bolmarcich | How quickly do the norms of truncated operators with homogeneous kernels approach the full norm?
 hosoya_star_gcd | Number theory | 2014 | Flórez, Higuita, Junes | Which stars in a Fibonacci triangle have matching common divisors?
-ivan_jaffe_fork_isolate | Combinatorics | 2026 | Ivan, Jaffe | What is the smallest family of sets that is one step away from containing a fork and a point?
+ivan_jaffe_fork_isolate | Combinatorics | 2026 | Ivan, Jaffe | How small can a family be if it avoids an induced fork and point, but any addition creates one?
 kahlig_matkowski_harmonic_symmetry | Analysis | 2020 | Kahlig, Matkowski | Is the classical harmonic mean the only symmetric one of its kind?
 kimberling_moses_complementary | Number theory | 2021 | Kimberling, Moses | Which two sequences share out all the whole numbers and obey one shared rule?
 kiss_bisymmetric_reflexivity | Analysis | 2026 | Kiss | Must an operation that averages like a mean be continuous?
 komornik_loreti_bernstein | Analysis | 2010 | Komornik, Loreti | How steep can a sum of well-separated cosine bumps be?
-lassak_oriented_square | Geometry | 2017 | Lassak | How large a square, turned any way you like, fits in every convex shape?
+lassak_oriented_square | Geometry | 2017 | Lassak | How large a square of prescribed orientation fits in every convex body of minimum width one?
 lev_ap_covering | Number theory | 2000 | Lev | How well can evenly spaced steps cover a few points on a clock with p hours?
 li_xu_gerbner_liu_unique_diamond | Graph theory | 2025 | Li, Xu, Gerbner, Liu | In which graphs does every new edge create exactly one diamond?
 lifted_zero_sum_prime_powers | Number theory | 2026 | Li, Ling, Sun, Zhu | How many vectors guarantee that some of them add up to zero in a stronger sense?
 liu_erdos_mordell | Geometry | 2022 | Liu | Can the Erdős–Mordell inequality for triangles be sharpened in these two ways?
 mandal_mohan_fibonacci_means | Number theory | 2026 | Mandal, Mohan | When is an average of Fibonacci numbers a whole number?
-mary_partition_residues | Number theory | 2017 | Żmija; Zindulka | Which remainders appear when numbers are split into powers of m?
+mary_partition_residues | Number theory | 2017 | Żmija (2017); Zindulka (2026) | Which remainders recur when counting partitions of an integer into powers of a fixed integer base?
 maximal_kernel_instability | Analysis | 2026 | Carneiro, Weigt | Does taking the largest average always make a function less wiggly?
 moment_curve_triangulation_extension | Geometry | 2025 | Lee, Nevo | How fast can a partial triangulation on a twisted curve be completed?
 moment_curve_triangulation_extension_4d | Geometry | 2025 | Lee, Nevo | Can the same completion be done as fast in four dimensions?
-mstd_interior_blocks | Number theory | - | Chu, Luntzlara, Miller, Shao | How much can repeating a block help a set have more sums than differences?
-nathanson_binary_dense_comparison | Number theory | 2006 | Nathanson | On a random set, which of two linear forms usually takes more values?
+mstd_interior_blocks | Number theory | 2020 | Chu, Luntzlara, Miller, Shao | How much can repeating a block help a set have more sums than differences?
+nathanson_binary_dense_comparison | Number theory | 2006 | Nathanson | On a random set, which of two distinct normalized binary forms usually takes more values?
 nathanson_incomplete_coefficients | Number theory | 2007 | Nathanson | Must the coefficients of a form be complete for it to reach its minimum size?
 nathanson_linear_forms_comparison | Number theory | 2006 | Nathanson | Can either of two linear forms be made to take more values than the other?
 nathanson_product_intersections | Algebra | 2026 | Nathanson | In which semigroups do powers of nested sets intersect as expected?
 nathanson_rminimal_bases | Number theory | 2008 | Nathanson | Are there bases that survive losing a few members, but never more?
 nonconcave_gini_hardy | Analysis | 2021 | Páles, Pasteczka | How much larger can a running average be than the sequence itself?
-numerical_semigroup_high_gaps | Algebra | 2024 | García-Sánchez, O’Neill | Can a semigroup be broken into pieces of every length between two extremes?
+numerical_semigroup_high_gaps | Algebra | 2024 | García-Sánchez, O’Neill | Do irredundant decomposition lengths of a numerical semigroup form an interval?
 oller_grau_trailing_zeros | Number theory | 2010 | Oller-Marcén, Grau | How far can the zeros at the end of a factorial fall short of the estimate?
 oneill_spiro_diagonal | Combinatorics | 2021 | O’Neill, Spiro | Do two triangles on a shared chord follow the predicted count?
 oneill_spiro_matching | Combinatorics | 2021 | O’Neill, Spiro | What is the smallest family of polygons in which no two are disjoint and nothing fits?
-oneill_spiro_s3 | Combinatorics | 2021 | O’Neill, Spiro | How few triangles fill a circle so that no other can be added?
+oneill_spiro_s3 | Combinatorics | 2021 | O’Neill, Spiro | How few triangles on a circle can avoid the crossing pattern when adding any other triangle creates it?
 oriented_distinct_weight_saturation | Graph theory | 2026 | Bošković, Keszegh | What happens when every part of a blown-up tournament has a different size?
 oriented_double_weight_saturation | Graph theory | 2026 | Bošković, Keszegh | What changes when one part of a blown-up tournament is doubled?
 oriented_prime_near_uniform_saturation | Graph theory | 2026 | Bošković, Keszegh | What if the parts of a blown-up tournament are almost equal?
@@ -78,10 +78,10 @@ stable_maximal_variation | Analysis | 2015 | Carneiro, Finder, Sousa | Can the m
 steinerberger_sphere_sequence | Geometry | 2026 | Steinerberger | Is there one endless sequence of points that is well spread over the sphere at every moment?
 steinerberger_support_radius | Analysis | 2025 | Steinerberger | How narrow can a positive function be if some of its frequencies must vanish?
 sullivan_watling_divisibility | Number theory | 2013 | Sullivan, Watling | How large can the number of independent divisibility pairs get?
-szostok_linear_inequalities | Analysis | 2020 | Szostok | If an inequality describes convexity for smooth functions, does it do so for wild ones?
+szostok_linear_inequalities | Analysis | 2020 | Szostok | If an inequality characterizes continuous higher-order convexity, must every solution have that sign?
 tao_asymmetric_bsg | Number theory | 2007 | Tao; recorded by Croot, Lev | Does having few sums on part of a grid force structure when the sets differ in size?
 tenenbaum_dyadic_occupancy_continuity | Number theory | 1981 | Erdős, Tenenbaum | Are the divisors of a number spread over the powers of two without sudden jumps?
-tenenbaum_occupancy_full_support | Number theory | 1981 | Erdős, Tenenbaum | Can the ratio of occupied doublings to divisors be anything between 0 and 1?
+tenenbaum_occupancy_full_support | Number theory | 1981 | Erdős, Tenenbaum | For each open interval inside [0,1], do a positive proportion of integers have a ratio in it?
 tenenbaum_occupancy_linear_lower | Number theory | 2013 | Tenenbaum | How often are the divisors of a number packed into few doublings, at least?
 tenenbaum_occupancy_linear_upper | Number theory | 2013 | Tenenbaum | How often are the divisors of a number packed into few doublings, at most?
 truncated_hilbert_variation | Analysis | 2016 | Alaifari, Pierce, Steinerberger | How much of a signal survives when it is only seen from the side?

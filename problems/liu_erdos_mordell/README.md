@@ -1,7 +1,7 @@
 # Two refinements of the Erdős–Mordell inequality
 
 **Source:** [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf).  
-**Status:** Already known; proved again here and checked in Lean. Both refuted: their two proposed bounds are identically equal.
+**Status:** Already known; proved again here and checked in Lean. He proved the two bounds equivalent and gave a strict counterexample; this proof treats an explicit family of right triangles.
 
 ## Statement and result
 

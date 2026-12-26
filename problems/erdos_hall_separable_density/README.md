@@ -12,7 +12,7 @@ We prove $A(x)=o(x)$. This holds for the modern definition above, which is at le
 
 ## Prior work
 
-Erdős and Hall established a lower bound proportional to $x/\log\log x$. [Cambie and van Doorn (2026), §1](https://arxiv.org/abs/2510.19727v2) resolved two other separability conjectures and stated that the density question remained open. The proof uses the published divisor-concentration theorem of Maier and Tenenbaum (2009) and classical Mertens estimates for primes.
+Erdős and Hall established a lower bound proportional to $x/\log\log x$. [Cambie and van Doorn (2026), §1](https://arxiv.org/abs/2510.19727v2) resolved two other separability conjectures and stated that the density question remained open. The proof uses the published divisor-concentration theorem of Maier and Tenenbaum (2009) and classical Mertens estimates for primes. [Alexey Kravatskiy’s later proof](https://github.com/alexlegeartis/MathNotSlop/blob/20bd05a30d89438d80515230db75a360cef1c046/results/number-theory/erdos-hall-separable-density/proof.md) appeared on 26 December 2026, after [our PR of 22 December](https://github.com/73is37backwards/loose-ends/pull/63); it proves the same density-zero assertion.
 
 ## Verification and files
 

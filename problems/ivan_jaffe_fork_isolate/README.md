@@ -9,7 +9,7 @@ For the fork together with an isolated point, the exact induced saturation numbe
 
 ## Prior work
 
-Ivan–Jaffe give the upper construction. The new lower bound completes the exact value. This is not their Conjecture 10.
+Ivan–Jaffe gave a linear lower bound and the $n+2$ construction. The new lower bound completes the exact value. This is not their Conjecture 10.
 
 ## Verification and files
 

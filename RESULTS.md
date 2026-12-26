@@ -8,13 +8,13 @@ New results of this repository, as far as we know. Each link opens the statement
 
 | | Problem | | Problem |
 | :---: | :--- | :---: | :--- |
-| ✅ | [Fu–Li, reverse Rogozin inequality](problems/fu_li_reverse_rogozin) | ✅ | [Radnaasumberel, areas of subtriangles](problems/radnaasumberel_weighted_hull_areas) |
+| ✅ | [Fu–Li, reverse Rogozin inequality](problems/fu_li_reverse_rogozin) | ✅ | [Radnaasumberel, weighted hull areas](problems/radnaasumberel_weighted_hull_areas) |
 | ✅ | [Steinerberger, spherical sequences](problems/steinerberger_sphere_sequence) | ✅ | [Eberhard, Cameron sandwiches](problems/eberhard_nonschurian_cameron) |
 | ✅ | [Lassak, reduced bodies](problems/reduced_body_max_area) | ✅ | [Carneiro et al., stable maximal functions](problems/stable_maximal_variation) |
 | ✅ | [Lassak, squares in a given direction](problems/lassak_oriented_square) | ✅ | [Pasteczka, mixed power means](problems/pasteczka_mixed_hardy) |
 | ✅ | [Abel–Lauer–Redi, divisor counts](problems/relative_tau_spectrum) | ✅ | [Bošković–Keszegh, oriented graphs](problems/boskovic_keszegh_oriented_saturation) |
 | ✅ | [Bošković–Keszegh, edge-ordered diamond](problems/edge_ordered_diamond_d0) | ✅ | [Bošković–Keszegh, six diamonds](problems/edge_ordered_diamond_family) |
-| ✅ | [Double occurrence words](problems/dow_recurrence_index) | ✅ | [Ivan–Jaffe, fork plus an isolated point](problems/ivan_jaffe_fork_isolate) |
+| ✅ | [Double occurrence words, higher indices](problems/dow_recurrence_index) | ✅ | [Ivan–Jaffe, fork plus an isolated point](problems/ivan_jaffe_fork_isolate) |
 | ✅ | [Nearly-Ramsey triangles](problems/dfpp_nearly_ramsey_triangles) | ✅ | [O’Neill–Spiro, convex matchings](problems/oneill_spiro_matching) |
 | ✅ | [Chen–Chen, Zarankiewicz number 14 × 4](problems/zarankiewicz_rl_14x4) | ✅ | [Sparse first-order graph classes](problems/fo_sparse_graph_minima) |
 | ✅ | [Robust colorings of the circle](problems/dfpp_circular_reconfiguration) | ✅ | [Li et al., unique diamond saturation](problems/li_xu_gerbner_liu_unique_diamond) |

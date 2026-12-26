@@ -2,11 +2,11 @@
 
 **Source:** [Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3](https://doi.org/10.1007/s00233-022-10254-w).
 
-**Status:** Proved, including both tabulated ratio limits; Lean deduction from their stabilization theorem.
+**Status:** Asymptotic formula and both tabulated ratio limits proved; Lean deduction from the published stabilization theorem.
 
 ## Statement and result
 
-The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting gapsets of genus $3w$ with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+Question 6.3 asks for properties of the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting gapsets of genus $3w$ with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
 
 For every nonnegative integer $w$,
 
@@ -16,7 +16,7 @@ Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$.
 
 ## Prior work
 
-The proof uses the authors’ stabilization theorem (Theorem 5.1) as an explicit published input.
+The proof uses the authors’ stabilization theorem (Theorem 5.1) as an explicit published input. [Almeida Filho and Vieira (2024)](https://arxiv.org/abs/2407.21563) study an adjacent sequence, OEIS A374773, rather than A348619.
 
 ## Verification and files
 

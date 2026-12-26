@@ -9,7 +9,7 @@ For a finite first-order sentence defining a class of finite simple graphs, the 
 
 ## Prior work
 
-The saturation consequence was announced by Calbet–Freschi. The archived paper proves it from a general first-order minimum theorem.
+For graph saturation, [Calbet–Freschi, Theorem 2 and Remark 3 (preprint numbering)](https://arxiv.org/pdf/2401.10847#page=3) describe sparse affine regimes and announce that finite forbidden families have only finitely many sparse slopes. The proof here gives one common period and an exact affine description below the cutoff for arbitrary first-order graph classes.
 
 ## Verification and files
 

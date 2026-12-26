@@ -13,7 +13,7 @@ Headline declarations:
 
 The repository-qualified modules compile under the pinned Lean 4.36/Mathlib toolchain; the headline declarations depend only on the standard axiom set (`propext`, `Classical.choice`, `Quot.sound`), or no axioms.
 
-The normalized prime-power criterion, its equivalent globally primitive endpoint form (equation (3)), the complete endpoint-only classification, and the explicit modulus in the prime-power case are also kernel-checked. The globally normalized case reduces to coprime initial seeds. The primary-source comparison includes the original paper and the later polynomial unit-step formulas. No priority guarantee is made.
+The normalized prime-power criterion, its equivalent globally primitive endpoint form (equation (3)), the complete endpoint-only classification, and the explicit modulus in the prime-power case are also kernel-checked. The globally normalized case reduces to coprime initial seeds. [He, Theorems 1–2 (30 November 2026)](https://worldresearchstate.com/research/papers/WRS-P000652/v/1/paper.pdf) gives the joint GCD of the six vertices, answering Question 2 when the two triangle GCDs agree, and rules out the conjectured modulus at length four. It does not give the separate formulas or equality criterion. A [26 December proof](https://github.com/alexlegeartis/MathNotSlop/blob/1dd9863ac772f367fd638291b25d879732f7458b/results/number-theory/generalized-hosoya-star-gcds/proof.md) also gives an all-length equality criterion and refutes the proposed modulus at length four, after this repository's 22 December commit. No priority guarantee is made.
 
 Independently run `python3 scripts/check.py` here. Expected result:
 

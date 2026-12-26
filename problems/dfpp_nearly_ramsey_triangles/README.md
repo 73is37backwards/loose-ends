@@ -9,7 +9,7 @@ A triangle is nearly-Ramsey if every two-colouring of the circle contains arbitr
 
 ## Prior work
 
-Earlier work supplies sufficiency, proposes alternating colourings for the converse, and uses integer multiplication for exact avoidance. Averkov, Krümpelmann and Weltge ([2015, Theorem 4](https://arxiv.org/abs/1509.05200)) classified the maximal lattice-free polygons with half-integral vertices, a closely related finite list; whether the necessity below can be read off from it has not been written out. The contribution here is the strict multiplier theorem giving necessity in the robust chord-distance model.
+Damásdi–Frankl–Pach–Pálvölgyi proved sufficiency and proposed alternating colourings for the converse. For rational gaps, the strict multiplier exceptions also follow from [Averkov–Krümpelmann–Weltge, Theorem 4](https://arxiv.org/pdf/1509.05200#page=10) after a change of lattice and a finite check: outside the diameter case, a triple with no strict multiplier has reduced denominator at most 18. Their theorem classifies lattice-free polygons, not nearly-Ramsey triangles. The proof here treats all gap triples and gives an avoiding colouring with a positive margin for each excluded shape.
 
 ## Verification and files
 

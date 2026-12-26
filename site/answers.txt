@@ -1,93 +1,93 @@
 # slug | the answer to the question of problems.txt in plain words, with the limits stated in the README of the problem
-augmented_happy_functions | Yes, in every odd base, when an odd number is added at each step. Runs of any length end in whichever cycle you choose.
-boskovic_keszegh_oriented_saturation | Yes. Whatever the pattern, some full graph leaves out at least a fixed share of all possible arrows.
+augmented_happy_functions | Yes, for every odd base at least three and every positive odd number added at each step. Runs of any length reach the chosen cycle.
+boskovic_keszegh_oriented_saturation | Yes. For each fixed pattern containing an arrow, all sufficiently large sizes admit such a graph. The omitted fraction and the threshold can depend on the pattern.
 bras_amoros_even_gap_growth | No, they grow faster than that. The exact rate is still open.
 croot_fourier_restriction | Not always. Two functions can have almost the same frequencies while a piece of one has no equally close piece in the other.
 ddzs_transitive_saturation | No. When paths of five points are forbidden in both colours, one colouring is already stuck at 19 points, although another reaches 20.
-demirov_trifonov_gd_sets | The arithmetic and geometric families now have explicit extensions that cannot be enlarged. The family of perfect powers is still open.
-dfpp_circular_reconfiguration | There is an exact test. For arcs in rational proportions, a pattern can be avoided robustly exactly when some allowed colouring can be turned this way.
+demirov_trifonov_gd_sets | TrureTuring gave explicit maximal extensions for the arithmetic and geometric families; this repository checks those cases in Lean. The perfect-power family is not settled here.
+dfpp_circular_reconfiguration | Yes for rational gap patterns: some allowed colour word must be able to reach its one-step cyclic shift, changing one position at a time and remaining allowed throughout. This condition is both necessary and sufficient.
 dfpp_nearly_ramsey_triangles | Allowing copies as close as you like: four shapes, with corners that cut the circle in the ratios 1 : 2 : 4, 1 : 2 : 5, 1 : 2 : 9 and 2 : 3 : 7, and every triangle with a diameter as a side.
-dow_recurrence_index | There is an exact formula, a cubic polynomial in the number of letters, valid from three letters on. Words that differ only in the names of the letters count as one.
+dow_recurrence_index | For each fixed number of reductions, the count is eventually a polynomial in the number of letters, up to renaming the letters. Index three gives an explicit degree-six formula from five letters on. The cubic for two deletions was known earlier.
 eberhard_nonschurian_cameron | Yes. For every size $k$ from two up, there is one that colours the pairs of lists of $4(k+1)$ sets with $k$ elements.
 eberhart_quadrisection_nonagon | No. One convex polygon with nine sides has infinitely many crosses of two perpendicular lines that do. Seamons had already found a pentagon with more than the conjecture allows.
 edge_ordered_diamond_d0 | On $n$ points, about $n\log n/\log\log n$. The ratio between the true number and this estimate tends to one.
 edge_ordered_diamond_family | They split into two groups of three. One needs about $n\log n/\log\log n$ edges on $n$ points, the other only a number proportional to $n$.
-erdos_0176 | A length of order $k^2$ is enough to force a $k$-term progression with an imbalance of $c\sqrt{k}$, for any fixed $c<1$.
-erdos_0610 | With $n$ points, more and more times $\sqrt n$ as $n$ grows, which is what was asked. A stronger bound, of the order of $\sqrt{n\log n}$, is not settled here.
-erdos_0727 | Yes for $k=2$ and $k=3$. Larger values of $k$ are not covered here.
+erdos_0176 | A length of order $k^2$ suffices for imbalance $c\sqrt{k}$ for any fixed $0<c<1$. This does not address thresholds proportional to $k$.
+erdos_0610 | For large $n$, at least a constant times $\sqrt{n\log n/\log\log n}$. This improves two earlier proofs that the number omitted grows faster than $\sqrt n$. The stronger order $\sqrt{n\log n}$ is not proved here.
+erdos_0727 | Yes. This repository formalizes earlier proofs for $k=2,3$; later work reports a solution for every fixed $k$.
 erdos_0835 | Still open. These results only restrict what such a colouring could look like. The first undecided case is $k=16$.
 erdos_divisor_gap_ratio_continuity | In a stable way. The average ratio between neighbours follows a limiting distribution without jumps.
 erdos_hall_separable_density | Rare. Their share among the numbers up to $x$ shrinks to zero as $x$ grows.
 erdos_prime_occupation | Typically a number of times comparable to $\sqrt{\log\log n}$. The factor in front varies like the absolute value of a bell-curve variable.
-feldheim_tail_rate | More slowly than the first guess, a linear rate. An exact test tells which rates are possible for laws with a finite mean.
+feldheim_tail_rate | A linear rate is not forced. Among laws with a finite mean, an integral test characterizes which slower upper bounds are attainable.
 fo_sparse_graph_minima | Yes for properties that first-order logic can express, once the graphs are large and as long as the minimum stays below a certain linear cutoff. It then follows a finite, repeating list of exact formulas.
 freiman_local_ap_free | At most $2/3$ for windows of 3 or 4 terms, and $4/9$ for 5 to 8. For every window length the best density can be computed, and a repeating sequence reaches it.
-fu_li_reverse_rogozin | For log-concave random numbers, never lower than for exponential ones with those same peaks. In more dimensions the question is still open.
+fu_li_reverse_rogozin | For independent real random variables with log-concave densities, the sum's density peak is at least that of a sum of independent exponentials with the same individual peaks. This does not settle the higher-dimensional question.
 haar_induced_cycles | Yes for this family, the connected cubic abelian Haar graphs. The conjecture for all cubic graphs is still open.
-hardy_finite_interval | There is now an exact formula for it, for every exponent $p>1$, together with all the functions that attain it.
-homogeneous_finite_sections | The gap shrinks like $1/L^2$, where $L$ is the logarithm of the ratio between the two ends. The constant in front is now known.
+hardy_finite_interval | One integral equation determines the best constant for every exponent $p>1$ and every power weight. The Hilbert-space case and the critical-weight Volterra constant were known.
+homogeneous_finite_sections | For the kernels here, the leading gap is proportional to $1/L^2$, where $L$ is the logarithmic length. Bolmarcich already obtained the integral coefficient for $p=2$; the formula here covers every $p>1$.
 hosoya_star_gcd | An exact test, prime by prime, decides it. The single rule that had been proposed does not work for any size of star.
 ivan_jaffe_fork_isolate | Exactly $n+2$ sets, for every ground set of $n\ge2$ elements.
-kahlig_matkowski_harmonic_symmetry | No. An explicit pair of smooth functions gives another symmetric mean of the same kind.
+kahlig_matkowski_harmonic_symmetry | No. Kravatskiy gave an explicit pair of smooth functions yielding a different symmetric mean. The example is verified here in Lean.
 kimberling_moses_complementary | Exactly one pair, with a formula for every term, whenever the two multipliers in the rule share a factor of at least two.
 kiss_bisymmetric_reflexivity | Yes on a closed and bounded interval, if it leaves two points fixed. On every other interval there are counterexamples.
-komornik_loreti_bernstein | Take bumps of the form $\cos^M$, with at most $M$ of them starting in any stretch shorter than $\pi$. In mean square, the slope is at most $M$ times the sum itself, and that constant cannot be improved.
+komornik_loreti_bernstein | Take bumps of the form $\cos^M$, with at most $M$ of them starting in any stretch shorter than $\pi$. The $L^2$ norm of the slope is at most $M$ times the $L^2$ norm of the sum, and that constant cannot be improved.
 lassak_oriented_square | One with side at least $\sqrt{2-\sqrt3}\approx0.518$ times the width of the shape. No larger factor works for every shape.
-lev_ap_covering | For $n$ points, the worst case needs about $2n^{-1/(n-1)}p^{1-1/(n-1)}$ steps when the prime $p$ is large. The estimate is sharp.
+lev_ap_covering | For each fixed $n\ge3$, the largest span needed for $n$ points is about $2n^{-1/(n-1)}p^{1-1/(n-1)}$ steps as the prime $p$ grows. The three-point case was already known.
 li_xu_gerbner_liu_unique_diamond | Among graphs on at least four points that contain no diamond, only the paw, a triangle with one extra edge, and the strongly regular graphs without triangles where any two unjoined points have exactly two common neighbours.
 lifted_zero_sum_prime_powers | For a prime power $q$ and vectors with $r$ coordinates, exactly $2r(q-1)+1$ vectors. With one fewer it can fail.
-liu_erdos_mordell | No. The two proposed inequalities turn out to be the same one, and it fails for an explicit family of right triangles.
-mandal_mohan_fibonacci_means | Infinitely often when the sum starts at zero, with suitable signs. For other starting points this is known for even steps except 2 and 6.
+liu_erdos_mordell | No. He showed that the two proposed bounds coincide and fail. Here they fail for a whole family of right triangles.
+mandal_mohan_fibonacci_means | At zero offset, signed means are integers at infinitely many odd lengths, for every positive stride and power with a suitable sign. For any offset the unsigned result holds for every positive power at even strides other than 2 and 6. Some first-power cases were already known.
 mary_partition_residues | If the modulus uses only primes that divide $m$, every remainder returns infinitely often for $m\ge3$, except when $m=6$ and 12 divides the modulus: then those that leave 7 or 11 on division by 12 do not. For $m=2$ some remainders stop appearing.
 maximal_kernel_instability | No. As close as you like to any averaging kernel of this type there is one that fails. The plain moving average remains undecided.
 moment_curve_triangulation_extension | In a time that grows with the square of the number of points, when they are given in order along the curve. No method that writes out the result can be faster.
-moment_curve_triangulation_extension_4d | Yes. The time still grows with the square of the number of points, which is the best possible when the result is written out.
+moment_curve_triangulation_extension_4d | Yes. Given the vertices in curve order, the extension can be written out in quadratic time, matching Lee and Nevo’s output-size lower bound.
 mstd_interior_blocks | As much as you like: the gain per gap has no upper bound. There is also an exact test for whether a given block works.
-nathanson_binary_dense_comparison | Almost surely the one whose coefficients have the larger total, ignoring signs. When the totals are equal, each one wins with positive probability.
-nathanson_incomplete_coefficients | No. An infinite family of incomplete forms reaches it, and only on evenly spaced sets.
+nathanson_binary_dense_comparison | The form with the larger sum of absolute coefficients wins with probability tending to one. At equal weights, each wins with probability bounded away from zero; which form wins more often is not determined in general.
+nathanson_incomplete_coefficients | No. For every set size of at least three, an infinite family of incomplete forms reaches the stated minimum, and only on evenly spaced sets.
 nathanson_linear_forms_comparison | Yes, in both directions, whenever the forms are genuinely different and have at least three variables.
 nathanson_product_intersections | Exactly in those where every element has, for each number of factors, only finitely many minimal sets of factors.
 nathanson_rminimal_bases | Yes. For every order $h\ge3$ and every $r\ge2$ there is a basis that survives losing any $r-1$ members and fails after losing any $r$.
 nonconcave_gini_hardy | For Gini means with two negative parameters there is an exact formula. With parameters $-1$ and $-2$, the sum of the averages is at most $3/2$ of the original sum.
-numerical_semigroup_high_gaps | Yes. Dong proved it for every numerical semigroup; the proof here covers those with all their special gaps in the upper half.
-oller_grau_trailing_zeros | Further than conjectured. In an explicit example the shortfall has two digits in base 2310, where the conjecture allowed one.
+numerical_semigroup_high_gaps | Yes. Dong proved the general theorem; this proof treats semigroups with only high special gaps.
+oller_grau_trailing_zeros | Further than conjectured. Liu's earlier counterexample has a two-digit shortfall in base 2310, where the conjecture allowed one. The same example is checked here.
 oneill_spiro_diagonal | No. For one of the two arrangements the minimum is larger than the predicted $n^2/6$, and for the other it falls below it again and again.
 oneill_spiro_matching | The family that was conjectured, and no other up to rotation, once the polygon has enough corners.
-oneill_spiro_s3 | At most $3n-8$ triangles on $n$ points, far fewer than the conjectured order of $n\log n$. The exact minimum is not known.
+oneill_spiro_s3 | For $n\ge4$ points, at most $3n-8$ triangles suffice. The order is linear, not the conjectured $n\log n$; the exact minimum is unknown.
 oriented_distinct_weight_saturation | For tournaments of at least three points that cannot be decomposed, with one separate arrow added to the blow-up, the number of arrows needed always grows in proportion to the number of points.
 oriented_double_weight_saturation | With parts of at least two points and one separate arrow added, only the carousels keep the count bounded among the tournaments that cannot be decomposed. Their exact minimum is known for large hosts.
-oriented_prime_near_uniform_saturation | Take a tournament that cannot be decomposed, plus one separate arrow, with a largest part under twice the smallest. The count stays bounded exactly when one part is smaller, all the others are equal, and the tournament looks the same from every point.
+oriented_prime_near_uniform_saturation | For a prime tournament plus a separate arc, with unequal parts and largest under twice the smallest, the count is bounded exactly if one part is smaller, the others equal, and the tournament vertex-transitive.
 oriented_tournament_blowup_saturation | With one separate arrow added to the blow-up, either a fixed number, which is known exactly, or an amount that grows in proportion to the host. A test on the tournament decides which.
 oriented_transitive_weight_saturation | With at least two parts and one separate arrow added to the pattern, exactly $\binom{r+1}{2}$ arrows, where $r$ is the total size of the parts, as soon as the host has enough points.
 oriented_weighted_triangle_saturation | With one separate arrow added and at least two points in each part, only three kinds, up to rotation: $(s,s,u)$ with $u\le s-2$, $(s,s,s-1)$ and $(2u,u,u)$. For all other sizes the count grows without limit.
-pales_jensen_differences | No. One bounded function passes the test and is not such a difference on any interval.
+pales_jensen_differences | No. One bounded function passes the test and is not such a difference on any nonempty open interval.
 pales_monotone_stability | Only on a line. From two dimensions on, some almost monotone maps are infinitely far from every monotone map.
 pales_power_mean_stability | Yes, for quasi-arithmetic means. One that respects products up to a factor stays within that same factor of a power mean.
-palindromic_polynomial_pairs | Not always. The pair 78 and 87542917 is a counterexample, and there are infinitely many.
+palindromic_polynomial_pairs | No. Ayre had already given an infinite family; 78 and 87542917 give a different starting pair for another family.
 parnas_shraibman_circulant_rank | Only for sizes 4 and 6. From 8 on, every even size has a different matrix with the same ranks.
-pasteczka_mixed_hardy | All those in the range that was still open. On one edge of that range the best constant is known exactly.
+pasteczka_mixed_hardy | The previously unresolved cases with at least three entries per subset all satisfy the Hardy inequality. The best constant is determined when the inner mean is geometric; the two-entry cases follow from earlier work.
 prime_tournament_blowup_saturation | With one separate arrow added to the blow-up, a fixed number, known exactly, if the tournament extends by one point in a suitably symmetric way. Otherwise the count grows in proportion to the host.
 pure_sparse_gapsets_growth | By a factor that tends to $1+\sqrt2\approx2.414$ at each step.
-radnaasumberel_weighted_hull_areas | At most $\lfloor n/3\rfloor\lfloor(n+1)/3\rfloor\lfloor(n+2)/3\rfloor$, as conjectured. Three equal groups of points, gathered at the corners of a triangle, reach it.
-rainbow_ap_supersaturation | A number proportional to $n^2$, when each colour is used $n$ times. No larger order is possible.
+radnaasumberel_weighted_hull_areas | The sharp bound is $\lfloor n/3\rfloor\lfloor(n+1)/3\rfloor\lfloor(n+2)/3\rfloor$. Split the labels as evenly as possible among three vertices of a triangle. Strictly convex polygons can approach the bound. The result here also allows weighted collections of label subsets of any size.
+rainbow_ap_supersaturation | When each colour is used $n$ times, the minimum count lies between two positive constant multiples of $n^2$ for all large $n$. The best leading coefficient is not determined.
 reduced_body_max_area | Its area is always below $(\pi+\sqrt3)/6$, about 0.812, and can come as close to it as you like. The old guess was 0.785.
 relative_tau_spectrum | For any polynomial with integer coefficients and any divisor count, a finite test decides it and describes all the solutions.
 rivera_kth_roots | On two or more points $c$, only if $c(c-1)$ divides $k$. This holds for every positive $k$.
 serradilla_merinero_gap_swaps | Exactly when a condition holds that can be checked at the start, without carrying out the swaps.
 stable_maximal_variation | No. For every symmetric stable law with exponent from 1 to 2, on the real line, the variation never increases.
 steinerberger_sphere_sequence | Yes, an explicit one. Wherever you stop, the sum of the distances between its points falls short of the ideal by the smallest possible order.
-steinerberger_support_radius | Its half-width is at least $\frac{1}{\pi\sqrt2}$ times the square root of the sum of $1/a^2$ over the missing frequencies $a$. The constant is the best possible.
-sullivan_watling_divisibility | Above $N/2$ for infinitely many $N$, although on average it is less than $0.144$ of $N$.
+steinerberger_support_radius | Reshetnikov proved that its half-width is at least $\frac{1}{\pi\sqrt2}$ times the square root of the sum of $1/a^2$ over the missing frequencies $a$. The constant is the best possible.
+sullivan_watling_divisibility | The count exceeds $N/2$ infinitely often. Chen had already refuted two proposed upper bounds; the limiting mean of $v(N)/N$ is below $0.14387$.
 szostok_linear_inequalities | Not always. Even for ordinary convexity, one inequality has exactly the convex functions as its continuous solutions, and also a wild solution that is not convex.
 tao_asymmetric_bsg | No. Unless all the pairs are used, the sums can be few while no sizeable parts of the two sets have few sums.
 tenenbaum_dyadic_occupancy_continuity | Yes. The number of doublings that contain a divisor, divided by the number of divisors, follows a limiting distribution without jumps.
-tenenbaum_occupancy_full_support | Yes. The ratio falls in every interval between 0 and 1, however short, for a positive share of the numbers.
+tenenbaum_occupancy_full_support | Yes. Each such interval has positive limiting probability, however short it is.
 tenenbaum_occupancy_linear_lower | The share of numbers whose ratio of occupied doublings to divisors is at most $z$ is at least a constant times $z$.
 tenenbaum_occupancy_linear_upper | The share of numbers whose ratio of occupied doublings to divisors is at most $z$ is at most a constant times $z$. The lower bound has the same order.
 truncated_hilbert_variation | Less than conjectured, if only the total variation of the signal is controlled. The proposed bound fails, and the best possible exponent is given.
-txgraffiti_0003 | No. There are counterexamples in every degree divisible by three.
-xu_he_lu_cycle_saturation | Not the number that was conjectured. In large hosts with sides $m$ and $n$, the minimum exceeds $m+n$ by an amount of order $\log\ell$, for a cycle of length $2\ell$.
-zarankiewicz_rl_14x4 | Exactly 37, under the strengthened recursive form of the rule. A mark is a single cell or a pair of cells.
+txgraffiti_0003 | No. Butz already had counterexamples in every positive degree divisible by three. This repository verifies that family in Lean.
+xu_he_lu_cycle_saturation | Liu had already found counterexamples for cycles of lengths 8 and 10. The proposed formula fails throughout its range; when both sides have size at least $4\ell$, the excess above $m+n$ has order $\log\ell$.
+zarankiewicz_rl_14x4 | Exactly 37, under the strengthened recursive form of the rule. A mark is a single cell or a pair of cells, and the number of single cells must be as large as possible (20).
 zelinsky_ancestor_density | No. The descendants of any fixed tau number are a vanishing share of all tau numbers.
 zelinsky_anti_tau | Yes, up to every number greater than 3.
 zelinsky_cyclotomic | No. One polynomial has infinitely many solutions and none of the proposed form, and no fixed set of primes is enough for every polynomial of this type.

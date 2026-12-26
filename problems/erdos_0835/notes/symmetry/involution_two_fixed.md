@@ -14,7 +14,7 @@ with σ an involution of the 2k points with exactly two fixed points. Consequent
    |G| then G = ℤ_17; otherwise |G| divides 105.
 
 The argument is a small extension of Theorem 15.2 (transversal ↦ complement) combined with
-Proposition 12.3, exactly as in Corollary 12.5. The new input is one line: with two fixed points
+Proposition 12.3, exactly as in Corollary 12.5. [Yu’s earlier involution theorem](../prior_work.md#prior-and-independent-work) already implies the exclusion of two fixed points. The additional step in this derivation is one line: with two fixed points
 x, y, a transversal B of τ = σ∘(x y) and its neighbour (x y)B have colors exchanged by γ, so no
 transversal has a γ-fixed color (T = 0). Corollary 12.5 only used T ≥ 0, which is enough for
 k ≡ 2 (mod 4) but not for k ≡ 0 (mod 4). The dihedral structure (starters, completions, G(M*))

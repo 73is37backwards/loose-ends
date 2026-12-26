@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-Let $N(k,\ell)$ be the least interval length needed to force a $k$-term progression of discrepancy at least $\ell$ in every two-colouring. For fixed $0<c<1$, the [Gram argument](gram_carry_rank.md) gives $N(k,c\sqrt{k})=O_c(k^2)$ with the threshold rounded as in the note. For odd primes $p$, it gives $p^2-p+2\le N(p,2)\le2p^2+2p-4$.
+Let $N(k,\ell)$ be the least interval length needed to force a $k$-term progression of discrepancy at least $\ell$ in every two-colouring. For fixed $0<c<1$, the [Gram argument](gram_carry_rank.md) gives $N(k,c\sqrt{k})=O_c(k^2)$ with the threshold rounded as in the note. For odd primes $p$, the Gram upper bound and the [earlier lower bound of Goss](https://doi.org/10.5281/zenodo.21430486) give $p^2-p+2\le N(p,2)\le2p^2+2p-4$.
 
 ## Prior work
 
