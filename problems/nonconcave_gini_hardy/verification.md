@@ -6,7 +6,9 @@ References to this result's paper (its sections, lemmas and theorem numbers) are
 
 Determining the exact Hardy constant of nonconcave Gini means is a complete open region in the established Hardy-means programme. The independent proof finds a homogeneous potential that telescopes and gives a full exact formalization. A later scrutiny of the 2022 antecedent identified a direct implicit deduction of the same sharp value, so the contribution is the independent proof and formalization rather than the priority of the formula.
 
-## 1. Statement and priority — pass for the stated scope
+## 1. Statement and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Wu (16 November 2026) had already published the same constant with the same kind of potential. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 The primary source is Zsolt Páles and Paweł Pasteczka, *Estimating the Hardy constant of nonconcave Gini means*, Math. Inequal. Appl. 26 (2023), 195–203, [DOI 10.7153/mia-2023-26-15](https://doi.org/10.7153/mia-2023-26-15), exact definition (2.2), printed p. 198 (arXiv:2112.01976v1, December 2021, p. 4). The paper explicitly says the exact value remains unknown for $\max(p,q)<0$, while the harmonic-sequence limit supplies a lower bound. The present theorem proves the optimal constant in the infinite Hardy inequality for all positive summable sequences, for every $p,q<0$ in either order, including $p=q$. The printed diagonal condition in the displayed lower-limit formula reads $p=q=0$; the diagonal is proved independently here. The Hardy-property criterion (2015) and the concave range (2016, DOI 10.7153/mia-19-84) are earlier results. The 2024 paper [DOI 10.2478/amsil-2024-0004](https://doi.org/10.2478/amsil-2024-0004), pp. 79–80 and Theorem 4.4, generalises the concave-majorant upper-bound method, not the exact negative quadrant.
 

@@ -4,7 +4,9 @@
 
 The key is an elementary logarithmic cancellation. Taking $g(x)=xe^{-x}$ makes $g(t)/t=e^{-t}$, and the particular choice of $f$ makes the whole argument of the inverse the geometric mean of $g(x)$ and $g(y)$. The proof is short, conceptual and gives a counterexample to a published open question, not a numerically isolated case.
 
-## 1. Statement and priority — pass for the stated scope
+## 1. Statement and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Kravatskiy had published the same example some hours earlier. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 The original paper is Peter Kahlig and Janusz Matkowski, *Generalization of the harmonic weighted mean via Pythagorean invariance identity and application*, Ann. Math. Siles. 34(1) (2020), 104–122, [DOI 10.2478/amsil-2020-0015](https://doi.org/10.2478/amsil-2020-0015). The exact definition is Theorem 1, formula (1), p. 111; the question is Problem 1, p. 118. The proposed example satisfies all four strict monotonicity hypotheses and the additional condition (2) of Theorem 1(ii), and the cancellation also implies (3). It refutes the forward implication of the proposed equivalence. The restricted results in Propositions 3 and 4 concern linear $f$ or power $g$, neither of which holds here.
 

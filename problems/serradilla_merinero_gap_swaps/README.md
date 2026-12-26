@@ -1,7 +1,7 @@
 # Large-gap swap orbits and obstructions
 
 **Source:** [Serradilla-Merinero, Question 8.2](https://arxiv.org/abs/2612.26281v1).  
-**Status:** Both clauses answered; checked in Lean.
+**Status:** Already known for $k\ge4$, the range of the question; proved again here and checked in Lean, also for $k=3$.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ A static criterion is necessary and sufficient for an entire large-gap swap orbi
 
 ## Prior work
 
-The archived paper distinguishes Question 8.2 from the previously studied stabilization of Question 8.1. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The archived paper distinguishes Question 8.2 from the previously studied stabilization of Question 8.1. [He (18 December 2026)](https://worldresearchstate.com/research/papers/WRS-P010223/v/1/), Theorems 1 and 2, answered Question 8.2 four days before this page: the same criterion for whole orbits, and a stronger count of type-A obstructions, with its leading coefficient and an eventual quasipolynomial. For $k=3$ the source already had the upper bound; the matching lower bound is proved here.
 
 ## Verification and files
 

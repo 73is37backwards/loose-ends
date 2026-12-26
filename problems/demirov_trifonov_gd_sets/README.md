@@ -1,7 +1,7 @@
 # Maximal GD extensions of progressions
 
 **Source:** [Demirov–Trifonov, Problem 7](https://arxiv.org/abs/2607.09937v1).  
-**Status:** Partial; the arithmetic and geometric families are solved.
+**Status:** Already known; proved again here and checked in Lean, for the arithmetic and geometric families. The perfect powers remain open.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ The arithmetic $V_k$ and geometric $W_k$ families admit explicit maximal GD exte
 
 ## Prior work
 
-Demirov–Trifonov already proved maximality of $V_2,V_3$ (Theorem 5) and noted the reduction to prime moduli after Problem 7. The archived paper credits Alon–Bourgain’s study of sum-free subgroups (GAFA 2014); the lifting classification is the result here. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+Demirov–Trifonov already proved maximality of $V_2,V_3$ (Theorem 5) and noted the reduction to prime moduli after Problem 7. The archived paper credits Alon–Bourgain’s study of sum-free subgroups (GAFA 2014). [TrureTuring #25425](https://github.com/the-omega-institute/trureturing/issues/25425), opened on 1 November 2026, contains a written proof of the same classification at prime moduli and of the explicit extensions of $V_k$ and $W_k$. This page came later, on 22 December; what it adds is the Lean proof.
 
 ## Verification and files
 

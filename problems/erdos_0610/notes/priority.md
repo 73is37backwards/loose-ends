@@ -1,5 +1,7 @@
 # Source and priority check (25 December 2026)
 
+**Correction, 26 December 2026.** This search missed two earlier proofs of the first assertion, by Kravatskiy (22 December) and Yanitski (24 December). The bound here is stronger than theirs. See the [problem page](../README.md#prior-work).
+
 References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf).
 
 ## Exact target and scope

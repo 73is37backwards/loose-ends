@@ -1,7 +1,7 @@
 # Three conjectures on independent divisibility pairs
 
 **Source:** [Sullivan–Watling, Conjectures 6.5, 6.6 and 6.10 (2013)](https://math.colgate.edu/~integers/n65/n65.pdf).  
-**Status:** All three refuted; checked in Lean.
+**Status:** All three refuted; checked in Lean. Conjectures 6.5 and 6.6 had been refuted earlier by Chen.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ For the number $v(N)$ of independent divisibility pairs on $\lbrace 1,\ldots,N\r
 
 ## Prior work
 
-The original characterization and interval bounds are the starting point. The proof supplies exact finite certificates and the full limiting argument. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The original characterization and interval bounds are the starting point. The proof supplies exact finite certificates and the full limiting argument. [Gerald Chen (15 December 2026)](https://doi.org/10.5281/zenodo.25218626) refuted Conjectures 6.5 and 6.6 with explicit numbers a week before this page. The contributions here are the refutation of Conjecture 6.10, the exact limit of the mean and the exact limit superior and inferior.
 
 ## Verification and files
 

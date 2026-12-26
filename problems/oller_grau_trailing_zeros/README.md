@@ -1,7 +1,7 @@
 # Trailing zeros of factorials: square-free counterexample
 
 **Source:** [Oller-Marcén–Grau, Conjecture 2 (2010), journal Conjecture 26 (2011)](https://arxiv.org/abs/1002.4175).  
-**Status:** Refuted; checked in Lean.
+**Status:** Already known; proved again here and checked in Lean. Refuted.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ At square-free base $2310$ and exponent $2309$, the base-eleven digit sum is 257
 
 ## Prior work
 
-Legendre’s formula and the source’s limiting coefficient are standard. This refutes the defect-length conjecture, not the distinct conjecture counting unequal digits. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+Legendre’s formula and the source’s limiting coefficient are standard. [Yufeng Liu (30 November 2026)](https://github.com/wray-lee/oeis-conjectures-lean/commit/dfd308e067fa2763f3d13b471b961c3f04c72f0c) refuted the conjecture with the same base and exponent, under both conventions, and checked it in Lean; a [note](https://doi.org/10.5281/zenodo.24729099) followed on 1 December. This page came later, on 22 December. The distinct conjecture counting unequal digits is not addressed.
 
 ## Verification and files
 

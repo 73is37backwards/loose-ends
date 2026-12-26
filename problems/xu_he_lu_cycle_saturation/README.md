@@ -1,7 +1,7 @@
 # Bipartite even-cycle saturation (Xu–He–Lu, Conjecture 6.2)
 
 **Source:** [Xu–He–Lu, Conjecture 6.2](https://doi.org/10.1016/j.disc.2025.114802).  
-**Status:** Refuted by a written proof, with reproducible checks; not formalized in Lean.
+**Status:** Refuted for every cycle length by a written proof, with reproducible checks; not formalized in Lean.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ The proposed exact saturation count for a spanning $C_{2\ell}$-free subgraph of 
 
 ## Prior work
 
-The proof credits the known Moon–Moser extremal graph for the two-block core. The ring paper proves the large-host logarithmic bound.
+The proof credits the known Moon–Moser extremal graph for the two-block core. The ring paper proves the large-host logarithmic bound. [Liu (6 December 2026)](https://github.com/thriller1982/bipartite-cycle-saturation-disproof) had already refuted the conjecture for $C_8$ and $C_{10}$, checked in Lean, so the first counterexamples are not ours. The result here, of 19 December, covers every length and gives both orders of growth. [A later paper by Liu (23 December 2026)](https://github.com/thriller1982/even-cycle-saturation-uniform-linear) also proves the linear order for the worst host.
 
 ## Verification and files
 

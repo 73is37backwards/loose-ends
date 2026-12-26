@@ -1,7 +1,7 @@
 # Generalized Hosoya stars of arbitrary length
 
 **Source:** [Flórez–Higuita–Junes, 2014, Section 5, Open Questions 1–2 and Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL17/Florez/florez3.pdf).  
-**Status:** Questions 1–2 answered; Conjecture 13 refuted.
+**Status:** Questions 1–2 answered; Conjecture 13 refuted. Question 2 and the refutation had been settled earlier by He.
 
 ## Statement and result
 
@@ -11,7 +11,7 @@ The two triangle GCDs are exactly $gh\gcd(X_2,Y_2,L_s^2)$ and $gh\gcd(X_0,Y_0,L_
 
 ## Prior work
 
-The length-two and length-three cases appear in the source. [Flórez–Higuita–Mukherjee (2018), Theorems 2–3 and Lemma 8](https://cs.uwaterloo.ca/journals/JIS/VOL21/Florez2/florez8.pdf) treats unit-step polynomial stars. A literature screen located no earlier solution of the unrestricted questions or refutation of Conjecture 13; priority is not guaranteed.
+The length-two and length-three cases appear in the source. [Flórez–Higuita–Mukherjee (2018), Theorems 2–3 and Lemma 8](https://cs.uwaterloo.ca/journals/JIS/VOL21/Florez2/florez8.pdf) treats unit-step polynomial stars. [He (30 November 2026)](https://worldresearchstate.com/research/papers/WRS-P000652/v/1/) computed the common divisor of the six vertices at every length, which answers Question 2, and refuted Conjecture 13 with two stars of length four. The contributions here are the separate formulas for the two triangles, the characterization of when they agree (Question 1), the failure of the conjecture at every length, and the classification of the endpoint-only variant.
 
 ## Verification and files
 

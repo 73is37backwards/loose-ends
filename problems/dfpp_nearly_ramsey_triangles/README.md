@@ -9,7 +9,7 @@ A triangle is nearly-Ramsey if every two-colouring of the circle contains arbitr
 
 ## Prior work
 
-Earlier work supplies sufficiency, proposes alternating colourings for the converse, and uses integer multiplication for exact avoidance. The contribution here is the strict multiplier theorem giving necessity in the robust chord-distance model.
+Earlier work supplies sufficiency, proposes alternating colourings for the converse, and uses integer multiplication for exact avoidance. Averkov, Krümpelmann and Weltge ([2015, Theorem 4](https://arxiv.org/abs/1509.05200)) classified the maximal lattice-free polygons with half-integral vertices, a closely related finite list; whether the necessity below can be read off from it has not been written out. The contribution here is the strict multiplier theorem giving necessity in the robust chord-distance model.
 
 ## Verification and files
 

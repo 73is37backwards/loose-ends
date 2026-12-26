@@ -1,7 +1,7 @@
 # Freiman: local progression-free density
 
 **Source:** [Croot–Lev (2007), §3.5, p. 12 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf).  
-**Status:** Exact finite characterization for every local window length; exact values for lengths 3–8.
+**Status:** Already known; proved again here and checked in Lean. Exact finite characterization for every local window length; exact values for lengths 3–8.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ Among increasing sequences of nonnegative integers in which every $s$ consecutiv
 
 ## Prior work
 
-The survey gives general factor-two estimates and examples of density $2/3$ at $s=4$ and $4/9$ at $s=8$. The result here proves periodic optimality, rationality, a finite characterization and matching bounds for the stated lengths. Searches found no equivalent earlier characterization; this is not a guarantee of priority.
+The survey gives general factor-two estimates and examples of density $2/3$ at $s=4$ and $4/9$ at $s=8$. [Ferudun (29 September 2026)](https://eulersolve.org/papers/aim-combinatorics-0209/) proved the finite characterization, with rationality, a periodic optimum and the value 4/9 for $5\le s\le8$, and also described all the optimal sequences. What this page adds is the Lean proof.
 
 ## Verification and files
 

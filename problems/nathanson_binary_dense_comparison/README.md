@@ -13,7 +13,7 @@ This completes the almost-all classification in the stated model, not the exact 
 
 ## Prior work
 
-[Martin and O'Bryant (2007)](https://doi.org/10.1090/crmp/043/16) proved that both strict comparisons have positive proportion for sums and differences, and developed the method of fixing the endpoints. The result here covers arbitrary normalized forms and has theirs as a known special case.
+[Martin and O'Bryant (2007)](https://doi.org/10.1090/crmp/043/16) proved that both strict comparisons have positive proportion for sums and differences, and developed the method of fixing the endpoints. The result here covers arbitrary normalized forms and has theirs as a known special case. When the coefficient weights differ, the comparison also follows from [Hegarty and Miller (2009)](https://arxiv.org/abs/0707.3417), Theorems 1.1 and 3.1: a sparser random subset of $A$ already gives almost every possible value of $f$. The contribution here is the case of equal weights.
 
 ## Verification and files
 

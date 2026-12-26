@@ -1,7 +1,7 @@
 # Erdős #727
 
 **Source:** [Erdős Problems #727](https://www.erdosproblems.com/727); [Erdős–Graham–Ruzsa–Straus (1975), p. 90](https://fanchung.ucsd.edu/ron/papers/75_03_prime_factors.pdf#page=8).\
-**Status:** Partial formalization; the cases $k=2,3$ and their quantitative family bounds are checked in Lean. A later solution for all $k$ has been announced.
+**Status:** Already known; partial formalization of earlier candidate proofs: the cases $k=2,3$ and their quantitative family bounds are checked in Lean. A later solution for all $k$ has been announced.
 
 ## Statement and result
 

@@ -4,7 +4,9 @@ References to this result's paper (its sections, lemmas and theorem numbers) are
 
 Record for the [release gate](../../REVIEW.md).
 
-## 1. Question and priority: pass
+## 1. Question and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Kravatskiy had answered the 2019 question some hours earlier. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 | Source statement (Páles, [Ann. Math. Sil. 33 (2019)](https://doi.org/10.2478/amsil-2019-0002), pp. 319–321) | Result here |
 | :--- | :--- |

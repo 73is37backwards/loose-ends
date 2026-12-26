@@ -11,7 +11,7 @@ The proof identifies the limiting random variable using independent geometric pr
 
 ## Prior work
 
-Hall–Tenenbaum established the existence of the limiting distribution and its lower-tail bound in 1988, and Tenenbaum proved continuity at 1 in 2013. The global continuity question is separate from the already-refuted original Erdős problem 448, and from strict increase, which is established in the [full-support follow-up](../tenenbaum_occupancy_full_support/). The [linear lower-bound follow-up](../tenenbaum_occupancy_linear_lower/) improves the older quantitative estimate; the [matching-bounds follow-up](../tenenbaum_occupancy_linear_upper/) determines the sharp order at zero.
+Hall–Tenenbaum established the existence of the limiting distribution and its lower-tail bound in 1988, and Tenenbaum proved continuity at 1 in 2013. [Uyar (3 December 2026)](https://doi.org/10.5281/zenodo.24765141) checked in Lean the existence of the limit and the bound $O(z\log(2/z))$ for small ratios. The global continuity question is separate from the already-refuted original Erdős problem 448, and from strict increase, which is established in the [full-support follow-up](../tenenbaum_occupancy_full_support/). The [linear lower-bound follow-up](../tenenbaum_occupancy_linear_lower/) improves the older quantitative estimate; the [matching-bounds follow-up](../tenenbaum_occupancy_linear_upper/) determines the sharp order at zero.
 
 ## Verification and files
 

@@ -4,7 +4,9 @@ References to this result's paper (its sections, lemmas and theorem numbers) are
 
 Record for the [release gate](../../REVIEW.md).
 
-## 1. Question and priority: pass
+## 1. Question and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Ferudun (29 September 2026) had already proved the finite characterization and the values up to 8. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 The literal question is in Croot–Lev (2007), §3.5, p. 12 of the [author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf), published pp. 207–233 ([DOI](https://doi.org/10.1090/crmp/043/10)). It concerns strictly increasing sequences of nonnegative integers with no three-term progression among any window of s consecutive terms. The source gives general estimates and periodic examples at s=4 and s=8. Our result gives a finite exact optimization problem, rationality and periodic attainment for every s≥3, and evaluates the first six window lengths. No closed elementary expression in s is claimed. Searches on the literal wording, equivalent phrases and the named problem in primary literature, ProofXiv, Palomar, Left to Solve and GitHub found no equivalent result. This is not absolute priority assurance.
 

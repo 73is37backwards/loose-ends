@@ -4,7 +4,9 @@ References to this result's paper (its sections, lemmas and theorem numbers) are
 
 Record for the [release gate](../../REVIEW.md).
 
-## 1. Question and priority: pass
+## 1. Question and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Reshetnikov (28 November 2026) had already proved the sharp constant and the order for squares. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 | Source statement | Result here |
 | :--- | :--- |

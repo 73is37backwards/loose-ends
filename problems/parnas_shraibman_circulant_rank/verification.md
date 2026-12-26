@@ -6,7 +6,9 @@ References to this result's paper (its sections, lemmas and theorem numbers) are
 
 A single reversible off-diagonal sign change yields an infinite family with all four ranks fixed. The real-rank calculation is just the sum/difference change of basis and the identity $v^TBv=\lVert v\rVert^2$; a local common-ones invariant distinguishes the construction from the circulant matrices. This is a complete answer to a stated research question and an elementary algebraic construction.
 
-## 1. Statement and priority — pass for the stated scope
+## 1. Statement and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Pullagurla (6 December 2026) had already settled every even order from 8 on. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 The original question appears in [Parnas–Shraibman, arXiv:2507.05824v2 (2025), p. 5](https://arxiv.org/pdf/2507.05824v2), and unchanged in the peer-reviewed journal version [Discrete Applied Mathematics 386 (2026), 264–278, DOI 10.1016/j.dam.2026.02.014](https://www.sciencedirect.com/science/article/pii/S0166218X26000909), Section 1.1. The published full text was checked, including the factorisation definitions and rectangle equivalences in Section 1, the equivalence convention in Section 1.2, and the original uniqueness cases in Corollaries 19 and 21. For every even $n\ge8$ the new proof gives nonuniqueness; order 2, outside the paper's main range $n\ge4$, is explicitly treated. Odd order cannot satisfy the integer-valued real rank condition. The proof does not address the separate question of maximal binary rank given real rank.
 

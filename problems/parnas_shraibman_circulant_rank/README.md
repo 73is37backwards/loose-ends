@@ -1,7 +1,7 @@
 # Uniqueness of extremal circulant rank matrices
 
 **Source:** [Parnas–Shraibman (2025), final question, p. 5](https://arxiv.org/abs/2507.05824v2); journal version [Discrete Applied Mathematics (2026)](https://doi.org/10.1016/j.dam.2026.02.014).  
-**Status:** Exact classification for even orders; unique at 4 and 6 (previously proved), nonunique at every even order from 8 and at order 2.
+**Status:** Already known; proved again here and checked in Lean. Exact classification for even orders: unique at 4 and 6 (previously proved), nonunique at every even order from 8 and at order 2.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ For even $n$, the authors ask when the half-one, half-zero circulant matrix is t
 
 ## Prior work
 
-Parnas and Shraibman proved the uniqueness cases 4 and 6 in Corollaries 19 and 21 and used the circulant matrices to establish the rank gap. The construction here resolves nonuniqueness in all remaining even orders; it does not address the separate problem of the largest binary rank at a fixed real rank.
+Parnas and Shraibman proved the uniqueness cases 4 and 6 in Corollaries 19 and 21 and used the circulant matrices to establish the rank gap. [Pullagurla (6 December 2026)](https://doi.org/10.5281/zenodo.24889045), Theorems 4 and 5, settled every even order from 8 on with two explicit families, one of them built from tournaments like the one here. This page came later, on 23 December; it adds the Lean proof and the trivial order 2. The separate problem of the largest binary rank at a fixed real rank is not addressed.
 
 ## Verification and files
 

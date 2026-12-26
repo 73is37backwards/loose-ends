@@ -1,7 +1,7 @@
 # Residue classification of integer-base partitions
 
 **Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).  
-**Status:** Complete for prime-supported moduli; refutes the first clause of Zindulka's Problem 2 and answers Żmija's Problem 7.2 negatively.
+**Status:** Complete for prime-supported moduli; both cited problems had already been answered negatively.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ Let $b_m(n)$ count partitions into powers of $m\ge2$. For a positive modulus who
 
 ## Prior work
 
-The digit formulae and classical congruences of Andrews–Fraenkel–Sellers and Żmija are credited; Churchhouse (1969) established the binary exclusion, while the converse coverage is proved here. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The digit formulae and classical congruences of Andrews–Fraenkel–Sellers and Żmija are credited; Churchhouse (1969) established the binary exclusion, while the converse coverage is proved here. [He (30 November 2026)](https://worldresearchstate.com/research/papers/WRS-P000571/v/1/) answered Żmija's Problem 7.2 negatively with other recurrences, and [TrureTuring (19 December 2026)](https://github.com/the-omega-institute/trureturing/issues/45746#issuecomment-7866232092) proved the case $m=6$ modulo 12, with the missing residues 7 and 11, which refutes the first clause of Zindulka's Problem 2. The contribution here is the classification for every base $m\ge2$ and every modulus supported on its primes.
 
 ## Verification and files
 

@@ -1,15 +1,15 @@
 # Irreducible decomposition lengths with high special gaps
 
 **Source:** [García-Sánchez–O’Neill, Conjecture 1.1](https://arxiv.org/abs/2602.00404v1); [original 2024 question](https://arxiv.org/abs/2410.13729).  
-**Status:** Partial; high-special-gap class proved.
+**Status:** Already known; proved again here and checked in Lean, for one class of semigroups. The full conjecture has been proved by Dong (20 November 2026).
 
 ## Statement and result
 
-If every special gap exceeds half the Frobenius number, the possible lengths of irredundant irreducible decompositions form the full interval from the minimum to the number of special gaps. This includes all ordinary numerical semigroups. The general conjecture remains open.
+If every special gap exceeds half the Frobenius number, the possible lengths of irredundant irreducible decompositions form the full interval from the minimum to the number of special gaps. This includes all ordinary numerical semigroups.
 
 ## Prior work
 
-The complementary-pair move is due to [Blanco–Rosales](https://arxiv.org/abs/1105.2147). The proof combines a gap-preserving move and cover exchange; it extends the earlier ordinary-family results. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+The complementary-pair move is due to [Blanco–Rosales](https://arxiv.org/abs/1105.2147). The proof combines a gap-preserving move and cover exchange; it extends the earlier ordinary-family results. [Dong (20 November 2026)](https://doi.org/10.5281/zenodo.24399110) proved [the conjecture for every numerical semigroup](https://github.com/Horace-Maxwell/ai4math-results/blob/v1.24.0/papers/numerical-semigroup-lengths/note.tex) (Theorem 1), and Lemma 7 and Remark 2 give the upper end of the interval in the class treated here. The result of this page, published on 22 December, is therefore a special case; its Lean proof is separate.
 
 ## Verification and files
 

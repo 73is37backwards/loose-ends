@@ -9,7 +9,7 @@ Question 1: the gain per gap is unbounded, in particular exceeding 1.2; exact ra
 
 ## Prior work
 
-The archived paper distinguishes these results from the earlier refutation by Kumar–Mohan–Pandey (2024). A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+Growth under block repetition goes back to [Spohn (1971)](https://doi.org/10.4153/CMB-1971-085-4), and the base-expansion product used for the unbounded gain is classical; see [Hegarty (2007)](https://doi.org/10.4064/aa130-1-4). The archived paper distinguishes these results from the earlier refutation by Kumar–Mohan–Pandey (2024). A literature screen located no matching earlier result within this scope; priority is not guaranteed.
 
 ## Verification and files
 
