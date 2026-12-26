@@ -46,7 +46,7 @@ When a commit on `main` passes its checks and changes something that the site sh
 
 ## A new problem
 
-1. Add its folder to `problems/` and its line to `results.txt`. If the result is new, add a short line to `RESULTS.md` too; `check.py` says when the two lists do not agree. The site can wait: until step 2 it is built without the new problem, and says so.
+1. Add its folder to `problems/` and its line to `results.txt`. If the result is new, add its name and icon to `RESULTS.md` too, two problems per row; `check.py` says when the two lists do not agree. The site can wait: until step 2 it is built without the new problem, and says so.
 2. Run `python3 site/add.py`. The page, the card, the filters, the links and the counts are made from the README. The field, the year and the names are guessed, and the title and the result stand in for the question and the answer.
 3. Its line in `problems.txt` and `answers.txt` is marked as a draft: put the question and the answer in plain words, check the rest, and delete the mark.
 4. Optional: give it an object of its own in `assets/objects.js`, and run `add.py` again. Until then it has the common one, a thread with loose ends.

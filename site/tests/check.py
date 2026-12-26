@@ -101,11 +101,13 @@ for s in objects:
         if f.exists(): weigh(f'the picture {s}-{t}', f.stat().st_size / 1024, most)
 
 # RESULTS.md has only what is new here: a problem whose status starts with "Already known" stays out of it, and every other one is in it
-listed = Counter(re.findall(r'^\| \[.*?\]\(problems/([a-z0-9_]+)/?\)', (REPO / 'RESULTS.md').read_text(), re.M)); new = {s for s in data.results([])[0] if not data.readme(s, [])['status'].startswith('Already known')}
+short = re.findall(r'\| (\S+) \| \[[^]]*\]\(problems/([a-z0-9_]+)\)', (REPO / 'RESULTS.md').read_text()); listed = Counter(s for _, s in short); every = data.results([])[0]; new = {s for s in every if not data.readme(s, [])['status'].startswith('Already known')}
 for s in sorted(new - set(listed)): errors.append(f'RESULTS.md: no line for {s}. If somebody proved it before, its status must start with "Already known"')
 for s in sorted(set(listed) - new): errors.append(f'RESULTS.md: {s} was already known, or has no line of its own in results.txt')
 for s, n in listed.items():
     if n > 1: errors.append(f'RESULTS.md: {n} lines for {s}')
+for icon, s in short:
+    if s in every and icon != {'Proved': '✅', 'Refuted': '❌', 'Partial': '🟡'}[every[s]['outcome']]: errors.append(f'RESULTS.md: {s} has {icon}, and results.txt says {every[s]["outcome"]}')
 
 # every rule of the contract that is marked as checked has a test that says so
 tests = ''.join(f.read_text() for f in (SITE / 'tests').glob('*') if f.suffix in ('.py', '.mjs', '.js')); design = (SITE / 'DESIGN.md').read_text()

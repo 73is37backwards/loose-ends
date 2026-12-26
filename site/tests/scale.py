@@ -28,7 +28,7 @@ def grow():
         who = ", ".join(sorted({pick(NAMES) if chance.random() < .3 else pick("BCDFGHKLMNPRSTVW") + pick("aeiouáéö") + pick(["ndr", "lk", "rt", "ss", "v", "mb"]) + pick(["ov", "ez", "ini", "berg", "son", "ić", "a"]) for _ in range(pick([1, 2, 2, 3, 5]))}))
         P.append(f"{s} | {pick(list(data.FIELDS))} | {pick(['-', *map(str, range(1890, 2030, 3))])} | {who} | {LONG if i % 7 == 0 else r['q']}"); A.append(f"{s} | {('It is <u>so</u> & more. ' * 20)[:data.LIMIT['answer'] - 1].rstrip(' .') + '.' if i % 7 == 0 else r['short']}")
     (T / "results.txt").write_text("\n".join(x for i, l in enumerate(R) for x in (l, *L.get(i, []))) + "\n"); short = (top / "RESULTS.md").read_text().splitlines(); (top / "RESULTS.md").unlink()
-    (top / "RESULTS.md").write_text("\n".join(x for l in short for x in (l, *(l.replace(f"problems/{src})", f"problems/{s})") for src, s in twins if f"](problems/{src})" in l))) + "\n")
+    (top / "RESULTS.md").write_text("\n".join([*short, *(f"| {m[1]} | [{s}](problems/{s}) | | |" for src, s in twins if (m := re.search(rf"\| (\S+) \| \[[^]]*\]\(problems/{src}\)", "\n".join(short))))]) + "\n")
     for n, x in (("problems.txt", P), ("answers.txt", A)): (T / n).write_text((T / n).read_text() + "\n".join(x) + "\n")
     free = [x.split(" | ")[0] for x in P if x.split(" | ")[2] != "-"]; more = []
     for i in range(PLAYS - len(E)):

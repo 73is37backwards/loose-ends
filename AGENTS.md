@@ -7,7 +7,7 @@
 | Path | Purpose |
 | :--- | :--- |
 | [README.md](README.md) | Project landing page; link to the index rather than duplicating it. |
-| [RESULTS.md](RESULTS.md) | Results that are new here, one short line each, grouped into proofs, refutations and partial results. |
+| [RESULTS.md](RESULTS.md) | Results that are new here: two per row, each with its name and an icon for proved, refuted or partial. |
 | [site/results.txt](site/results.txt) | Complete index of the problem folders, read by the website. |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
 | `paper.tex`, `paper.pdf` | Paper of a signed result; see [PAPERS.md](PAPERS.md). |
