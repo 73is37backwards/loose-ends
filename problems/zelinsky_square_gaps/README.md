@@ -1,8 +1,7 @@
 # Zelinsky: tau numbers between consecutive squares
 
 **Source:** [J. Zelinsky, Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
-**Status:** Proved.  
-**Author:** Álex Lidón Murcia (draft under author review)
+**Status:** Proved; under study by the maintainer.
 
 ## Statement and result
 
@@ -14,5 +13,5 @@ The proof uses the classical divisor-count formula and a self-contained odd-squa
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Checks](scripts/check.py) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_square_gaps/paper.pdf) · [Lean](lean/) · [Checks](scripts/check.py) · [Verification](verification.md)
 

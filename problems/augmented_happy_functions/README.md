@@ -1,8 +1,7 @@
 # Augmented generalized happy functions
 
 **Source:** [Baker Swart et al., Conjecture 3.3 (2017; preprint C2.3 in 2014)](https://arxiv.org/abs/1410.0297v2).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ The original authors’ backward-transfer and merging techniques are explicitly 
 
 Lean checks both statements from the `Nat.digits` definition: `Happy.swart_beck_conjecture` for consecutive runs and `Happy.finite_cycle_good` for finite sets, using only `propext`, `Classical.choice` and `Quot.sound`. The scripts are finite checks only.
 
-[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/augmented_happy_functions/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

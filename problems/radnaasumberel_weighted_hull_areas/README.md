@@ -4,8 +4,6 @@ Source: G. Radnaasumberel, [On some extremal problems in discrete geometry and a
 
 Status: Exact weighted mixed-subset and simultaneous all-k convex-order theorem. This gives an independent public proof of Conjecture 1, whose resolution was previously announced by [Ryan O’Keeffe](https://doi.org/10.5281/zenodo.25269082) (16 December 2026; proof and Lean source not disclosed). Strict convex supremum established when the convex function is continuous at both endpoints.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 A sharp three-color reduction for planar labelled point configurations.
@@ -21,7 +19,7 @@ $$
 
 ## Prior work
 
-The unweighted triangle result is precisely [Radnaasumberel's Conjecture 1 (2024), p.15](https://doi.org/10.5564/jimdt.v6i1.3761), including its strictly convex unit-area supremum. O’Keeffe's [earlier public announcement](https://doi.org/10.5281/zenodo.25269082) (16 December 2026) claims that resolution and Lean verification, but withholds all arguments and formal source files. It does not disclose the weighted mixed-subset or simultaneous convex-order statements. Our public proof is independent; no claim of first resolution or absolute priority is made. The proof uses classical constant-area shadow-system vertex slides, a discrete grouped-label support reduction, and balancing. See [paper.pdf](paper.pdf), [paper.tex](paper.tex), and [verification.md](verification.md) for proof, exact scope and provisional priority assessment.
+The unweighted triangle result is precisely [Radnaasumberel's Conjecture 1 (2024), p.15](https://doi.org/10.5564/jimdt.v6i1.3761), including its strictly convex unit-area supremum. O’Keeffe's [earlier public announcement](https://doi.org/10.5281/zenodo.25269082) (16 December 2026) claims that resolution and Lean verification, but withholds all arguments and formal source files. It does not disclose the weighted mixed-subset or simultaneous convex-order statements. Our public proof is independent; no claim of first resolution or absolute priority is made. The proof uses classical constant-area shadow-system vertex slides, a discrete grouped-label support reduction, and balancing. See [paper.pdf (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/radnaasumberel_weighted_hull_areas/paper.pdf), [paper.tex (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/radnaasumberel_weighted_hull_areas/paper.tex), and [verification.md](verification.md) for proof, exact scope and provisional priority assessment.
 
 ## Verification and files
 

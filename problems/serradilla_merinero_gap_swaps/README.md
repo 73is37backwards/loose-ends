@@ -1,8 +1,7 @@
 # Large-gap swap orbits and obstructions
 
 **Source:** [Serradilla-Merinero, Question 8.2](https://arxiv.org/abs/2612.26281v1).  
-**Status:** Both clauses answered; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Both clauses answered; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The manuscript distinguishes Question 8.2 from the previously studied stabilizat
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/serradilla_merinero_gap_swaps/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

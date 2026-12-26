@@ -1,8 +1,7 @@
 # Erdős #727
 
 **Source:** [Erdős Problems #727](https://www.erdosproblems.com/727); [Erdős–Graham–Ruzsa–Straus (1975), p. 90](https://fanchung.ucsd.edu/ron/papers/75_03_prime_factors.pdf#page=8).\
-**Status:** Partial formalization; the cases $k=2,3$ and their quantitative family bounds are checked in Lean. A subsequent all-$k$ solution has been announced.\
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Partial formalization; the cases $k=2,3$ and their quantitative family bounds are checked in Lean. A subsequent all-$k$ solution has been announced.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Both proofs formalize the September 2026 candidate arguments by Rexyysilent ([k=
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/) · [Technical notes and computed counts](NOTES.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0727/paper.pdf) · [Lean](lean/) · [Checks](scripts/) · [Technical notes and computed counts](NOTES.md)

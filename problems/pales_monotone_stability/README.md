@@ -4,8 +4,6 @@
 
 **Status:** Solved. Both stability questions have negative answers in every dimension $n\ge2$.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $D\subseteq\mathbb R^n$ be open and convex. A map $p:D\to\mathbb R^n$ is $\varepsilon$-nondecreasing if $\langle p(x)-p(y),x-y\rangle\ge-\varepsilon\|x-y\|$ for all $x,y\in D$, and monotone if this holds with $\varepsilon=0$. Páles asked whether there is a constant $c_n$ such that every $\varepsilon$-nondecreasing map is within uniform distance $c_n\varepsilon$ of a monotone map. For $n=1$ this is true with $c_1=1/2$.
@@ -24,5 +22,5 @@ We prove, for every real inner product space of dimension at least two:
 
 Lean proves the statements in the two bullets above, with no external premise.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_monotone_stability/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

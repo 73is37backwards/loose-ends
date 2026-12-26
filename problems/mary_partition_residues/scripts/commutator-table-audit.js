@@ -1,4 +1,4 @@
-// Recompute the commutator table of paper.tex (columns C, C', C^2, K_0) and compare it.
+// Recompute the commutator table of the archived paper.tex (columns C, C', C^2, K_0) and compare it.
 // Usage: node commutator-table-audit.js           prints the eight rows and "Exact match all eight rows."
 //        node commutator-table-audit.js --wrong   changes one entry of the stored table; must throw.
 const text=x=>console.log(JSON.stringify(x));
@@ -14,7 +14,7 @@ let table=[];for(let m of [2,10])for(let u of [3,7,11,15]){
  let C=[T,Tu,invmixed(T),invmixed(Tu)].reduce(mixedmul),D=[T,Td,invmixed(T),invmixed(Td)].reduce(mixedmul);
  table.push([m,u,flat(C),flat(D),flat(mixedmul(C,C)),flat(mixedmul(D,invmixed(C)))]);
 }
-// The table as printed in paper.tex.
+// The table as printed in the archived paper.tex.
 const paper=[
  [2, 3, "15,4,0,7", "11,12,4,3", "1,8,0,1", "5,8,4,5"],
  [2, 7, "3,12,4,3", "7,4,0,7", "9,8,0,1", "13,8,4,5"],

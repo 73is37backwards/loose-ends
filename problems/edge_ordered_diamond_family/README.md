@@ -1,8 +1,7 @@
 # Saturation of the six central-minimum ordered diamonds
 
 **Source:** [Bošković–Keszegh, Figure 1](https://doi.org/10.37236/13742).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The scope is limited to the six listed orders. The [companion $D_0$ proof](../ed
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/edge_ordered_diamond_family/paper.pdf) · [Lean](lean/)

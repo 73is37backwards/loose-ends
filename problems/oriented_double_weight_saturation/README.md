@@ -1,8 +1,7 @@
 # Oriented saturation with one doubled tournament class
 
 **Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
-**Status:** Proved for the stated weights and prime bases; Lean plus external classification.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved for the stated weights and prime bases; Lean plus external classification.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Lean checks the parent criterion and carousel result. The paper uses the Schmerl
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_double_weight_saturation/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

@@ -1,8 +1,7 @@
 # Integral means along Fibonacci progressions
 
 **Source:** [Mandal–Mohan, Remark 1.6](https://arxiv.org/abs/2611.32519v1).  
-**Status:** Partial; two infinite families proved.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Partial; two infinite families proved.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ The manuscripts credit the original near-identity lifting lemmas and prior Fibon
 
 Lean checks the zero-offset theorem, the finiteness of the exceptional primes behind it, and the even-stride theorem for every offset. The Python programs are finite checks only.
 
-[Paper](paper.pdf) · [Even-stride paper](even-strides-paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mandal_mohan_fibonacci_means/paper.pdf) · [Even-stride paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mandal_mohan_fibonacci_means/even-strides-paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

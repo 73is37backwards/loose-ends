@@ -1,8 +1,7 @@
 # Optimal triangulation extension in dimensions three and four
 
 **Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).  
-**Status:** Solved in dimensions three and four; paper and computational checks, with a Lean core.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Solved in dimensions three and four; paper and computational checks, with a Lean core.
 
 ## Statement and result
 
@@ -14,6 +13,6 @@ Lee–Nevo establish extension. This result gives an optimal algorithm.
 
 ## Verification and files
 
-Lean checks greedy maximality, the threshold tests and the calendar invariants; the combined test assumes that each calendar read returns the live minimum. The geometry, the full algorithm and the running time are proved only in the paper.
+Lean checks greedy maximality, the threshold tests and the calendar invariants; the combined test assumes that each calendar read returns the live minimum. The geometry, the full algorithm and the running time are proved only in the archived paper.
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/moment_curve_triangulation_extension_4d/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

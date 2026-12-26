@@ -22,7 +22,7 @@ An isomorphism of two such large sets conjugates their full groups, so lies in $
 
 **Proposition.** No hypothetical coloring P(16) admits a subgroup D₁₄. Its full group has order at most 30.
 
-This bound has since been superseded: [symmetries.tex](../../symmetries.tex) gives $|G|\in\lbrace 1,3,5,7,15,17,21\rbrace$ at $k=16$.
+This bound has since been superseded: [symmetries.tex (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/symmetries.tex) gives $|G|\in\lbrace 1,3,5,7,15,17,21\rbrace$ at $k=16$.
 
 A rotation of order seven has four fixed points and three fixed colors; a reflection has two fixed points and one fixed color (Sections 6 and 15). The reflection must interchange the two seven-cycles in the palette, otherwise each would contribute one fixed color. It transposes two of the three rotation-fixed colors. On points it preserves two or zero of the four seven-cycles. If it preserves two, their union is an invariant 14-set $I$. Color edges on the 18 remaining points by the color of $I\cup\{u,v\}$. At each vertex all 17 colors appear, giving an equivariant 1-factorization. On the four rotation-fixed points this gives the three matchings of $K_4$, with the rotation-fixed colors. The reflection acts there by a double transposition, which fixes all three matchings, a contradiction.
 

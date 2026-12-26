@@ -1,8 +1,7 @@
 # Repeating interior blocks in sum-dominant sets
 
 **Source:** [Chu–Luntzlara–Miller–Shao, §6](https://math.colgate.edu/~integers/uproc5/uproc5.pdf).  
-**Status:** Partial; questions 1, 2 and 4 addressed in the stated scopes.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Partial; questions 1, 2 and 4 addressed in the stated scopes.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ The manuscript distinguishes these results from the earlier refutation by Kumar�
 
 Lean checks the identities, the examples, the existence of the affine formulas, the criterion, and the eventual slopes as explicit cell counts. Computability of the intercepts is proved in the paper and implemented in Python.
 
-[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mstd_interior_blocks/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

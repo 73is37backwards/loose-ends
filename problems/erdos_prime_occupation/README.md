@@ -1,8 +1,7 @@
 # Erdős: prime-factor occupation law
 
 **Source:** [Erdős (1979), equation (4), p. 77](https://www.numdam.org/item/AST_1979__61__73_0.pdf).  
-**Status:** Exact limiting distribution established.  
-**Author:** none (AI-generated). Maintainer: Álex Lidón Murcia
+**Status:** Exact limiting distribution established.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Erdős noted the correct scale in 1979 and asked to calculate the distribution. 
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Exact checks](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_prime_occupation/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Exact checks](scripts/check.py)

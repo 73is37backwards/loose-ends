@@ -4,8 +4,6 @@ Source: [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/d
 
 Status: Both 2023 hypotheses refuted; complete classification of finite cyclotomic products, and general finite-support obstruction.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 Let $\tau(n)$ count positive divisors. Muttika asked whether a nontrivial solution to $\tau(n)\mid Q(n)$, for an integral polynomial with $|Q(0)Q(1)|=1$, guarantees one of the form $2^a3^b$ with positive even exponents, or with exponents one less than distinct primes greater than 3.
@@ -20,6 +18,6 @@ The manuscript classifies all finite cyclotomic products, including repetitions.
 
 ## Verification and files
 
-- [Manuscript](paper.pdf) ([TeX](paper.tex)).
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_cyclotomic/paper.pdf).
 - [Lean formalisation](lean/): exact refutations and classification.
 - [Reproducible checks](scripts/check.py) and [verification record](verification.md).

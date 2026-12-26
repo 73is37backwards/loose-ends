@@ -4,8 +4,6 @@ Source: [Marek Lassak (2017), p. 23](https://doi.org/10.4064/cm6856-7-2016).
 
 Status: proved, with the sharp constant.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 Every compact planar convex body of minimum width $w$ contains a square, with any prescribed side direction, of side $w\sqrt{2-\sqrt3}$. The factor is optimal: an equilateral triangle of altitude one, with sides at $15^\circ$ and $75^\circ$ to the prescribed direction, attains the bound.
@@ -16,7 +14,7 @@ Every compact planar convex body of minimum width $w$ contains a square, with an
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex): two-page geometric proof and sharp example.
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lassak_oriented_square/paper.pdf): two-page geometric proof and sharp example.
 - [Lean](lean/main.lean): full square theorem, including prescribed orientation and optimality, by a corresponding dual halfplane argument.
 - [Independent checks](scripts/check_geometry.py): exact integer triangles, contact formula and a deliberately tightened constant.
 - [Review record](verification.md).

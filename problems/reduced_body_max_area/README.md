@@ -4,8 +4,6 @@ Source: [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612
 
 Status: solved; formalized in Lean.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 A convex body is *reduced* if every strictly smaller convex body has smaller minimal width. Lassak conjectured that a planar reduced body of minimal width $1$ has area at most $\pi/4$. Kominers found a counterexample and asked for the supremum $M$ of the areas and whether it is attained.
@@ -23,7 +21,7 @@ and $M$ is not attained. Explicit reduced bodies with area tending to $M$ conver
 ## Verification and files
 
 - [main.lean](lean/main.lean): the complete theorem in Lean, that is, the strict upper bound for every planar reduced body and the optimality of the constant. No external result is assumed.
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex): the mathematical argument, and a section on the formal proof and its certificates.
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/reduced_body_max_area/paper.pdf): the mathematical argument, and a section on the formal proof and its certificates.
 
 The following programs belong to an independent treatment of the same inequalities; the theorem does not depend on them.
 

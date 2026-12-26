@@ -4,8 +4,6 @@
 
 **Status:** Refuted, even for indicators.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 The problem asks whether functions with sufficiently close Fourier spectra necessarily have comparable subfunctions with similarly close spectra. For every integer modulus $p\ge 2^{2^{20}}$, there exist indicators $f,g,h$, with $h\le f$, equal mass for $f,g$ exceeding $p/\log p$, and $h$ of half the mass of $f$, such that
@@ -24,7 +22,7 @@ The input uses the classical Thue–Morse exponential-sum savings, credited to G
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/croot_fourier_restriction/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Independent checker](scripts/check.py)
 - [Original problem](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24) · [Published survey](https://doi.org/10.1090/crmp/043/10)
 

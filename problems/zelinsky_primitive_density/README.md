@@ -1,8 +1,7 @@
 # Zelinsky: relative density of primitive tau numbers
 
 **Source:** [J. Zelinsky, Conjecture 36 (2002), p. 10](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
-**Status:** Proved.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The prime-support characterisation of primitive tau numbers is recorded in [OEIS
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_primitive_density/paper.pdf) · [Lean](lean/) · [Verification](verification.md)

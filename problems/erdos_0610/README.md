@@ -4,8 +4,6 @@ Source: P. Erdős, T. Gallai and Zs. Tuza, [Covering the cliques of a graph with
 
 Status: Unconditional independent proof of the first assertion of #610; near-sharp lower bound on the complementary safe-set size. The stronger requested order remains unresolved by this proof.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 For a finite simple graph on $n$ vertices, let $\tau(G)$ be the minimum cardinality of a set intersecting each inclusion-maximal clique of size at least two. For $n\geq 2^{65536}$ we prove
@@ -18,4 +16,4 @@ Joret, Micek, Reed and Smid [state a stronger clique-colouring bound](https://ar
 
 ## Verification and files
 
-The complete [paper](paper.pdf) ([source](paper.tex)), [Lean development](lean/main.lean), [verification record](notes/verification.md), and [finite checks](notes/finite-checks.md) include all graph hypotheses, arithmetic constants, and eventual quantifiers. Lean verifies the actual maximal-clique transversal result without unformalized mathematical premises. A separate exact [checker](scripts/verify_finite_fibers.py) exhausts labeled graphs of order at most five, testing structural identities and deliberate errors, not the asymptotic conclusion. Independent AI review has been completed; no human mathematical review is asserted.
+The complete [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0610/paper.pdf), [Lean development](lean/main.lean), [verification record](notes/verification.md), and [finite checks](notes/finite-checks.md) include all graph hypotheses, arithmetic constants, and eventual quantifiers. Lean verifies the actual maximal-clique transversal result without unformalized mathematical premises. A separate exact [checker](scripts/verify_finite_fibers.py) exhausts labeled graphs of order at most five, testing structural identities and deliberate errors, not the asymptotic conclusion. Independent AI review has been completed; no human mathematical review is asserted.

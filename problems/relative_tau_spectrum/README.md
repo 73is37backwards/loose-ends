@@ -4,8 +4,6 @@ Source: [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.
 
 Status: exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 For an arbitrary integer polynomial $Q$ and positive divisor count $T$, decide whether any positive integer $n$ has $\tau(n)=T$ and $T\mid Q(n)$. We give a finite criterion, decide whether its solution set is finite or infinite, and parametrise every solution by finite prime-class templates for each $T$. For products of cyclotomic polynomials, including repeated factors, an explicit prime-by-prime rule replaces the residue search. This is an effective answer to Problems 2 and 3, not a closed-form description for every polynomial or a solution to Problem 1.
@@ -16,6 +14,6 @@ For an arbitrary integer polynomial $Q$ and positive divisor count $T$, decide w
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/relative_tau_spectrum/paper.pdf)
 - [Lean proof](lean/) — exact decision, finite/infinite criterion, parametrisation and cyclotomic rule, without external axioms.
 - [Independent checks](scripts/) · [Verification record](verification.md).

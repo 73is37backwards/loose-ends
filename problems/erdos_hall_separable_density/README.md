@@ -4,8 +4,6 @@
 
 **Status:** Proof of the density-zero assertion.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Two positive integers interlock if between every two distinct divisors greater than one of either integer there is a divisor of the other. An integer is separable if it has an interlocking partner. Let $A(x)$ count separable integers up to $x$.
@@ -18,6 +16,6 @@ Erdős and Hall established a lower bound proportional to $x/\log\log x$. [Cambi
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_hall_separable_density/paper.pdf)
 - [Lean](lean/) verifies the deduction from the explicitly stated published analytic inputs; those external analytic theorems are not re-proved in Lean.
 - [Verification record](verification.md) · [Independent checks](scripts/check.py)

@@ -1,8 +1,7 @@
 # Residue classification of integer-base partitions
 
 **Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).  
-**Status:** Complete for prime-supported moduli; refutes the first clause of Zindulka's Problem 2 and answers Żmija's Problem 7.2 negatively.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Complete for prime-supported moduli; refutes the first clause of Zindulka's Problem 2 and answers Żmija's Problem 7.2 negatively.
 
 ## Statement and result
 
@@ -14,6 +13,6 @@ The digit formulae and classical congruences of Andrews–Fraenkel–Sellers and
 
 ## Verification and files
 
-Lean checks the full classification, both occurrence infinitely often and nonoccurrence, for the literal count of $m$-ary partitions. The deduction about Żmija's Problem 7.2 is in the paper only. The JavaScript audits are finite checks and stop with an error on any mismatch.
+Lean checks the full classification, both occurrence infinitely often and nonoccurrence, for the literal count of $m$-ary partitions. The deduction about Żmija's Problem 7.2 is only in the archived paper. The JavaScript audits are finite checks and stop with an error on any mismatch.
 
-[Paper](paper.pdf) · [Binary paper](binary-paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/paper.pdf) · [Binary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/binary-paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

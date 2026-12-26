@@ -1,8 +1,7 @@
 # Zelinsky: anti-tau numbers outnumber tau numbers
 
 **Source:** [J. Zelinsky, Conjecture 56 (2002)](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
-**Status:** Proved.  
-**Author:** Álex Lidón Murcia (draft under author review)
+**Status:** Proved; under study by the maintainer.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Zelinsky proved the inequality for all sufficiently large integers (Theorem 58).
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Independent finite check](scripts/check.py) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_anti_tau/paper.pdf) · [Lean](lean/) · [Independent finite check](scripts/check.py) · [Verification](verification.md)

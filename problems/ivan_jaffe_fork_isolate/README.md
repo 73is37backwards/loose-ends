@@ -1,8 +1,7 @@
 # Ivan–Jaffe: exact induced saturation for a fork and an isolated point
 
 **Source:** [Ivan–Jaffe, §5](https://arxiv.org/html/2610.06527v1#S5).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Ivan–Jaffe give the upper construction. The new lower bound completes the exac
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/ivan_jaffe_fork_isolate/paper.pdf) · [Lean](lean/)

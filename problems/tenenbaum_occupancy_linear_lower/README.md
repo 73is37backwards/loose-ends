@@ -1,8 +1,7 @@
 # Tenenbaum: linear lower bound for dyadic divisor occupancy
 
 **Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Improved lower bound; the matching upper bound is established in the [follow-up](../tenenbaum_occupancy_linear_upper/).  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Improved lower bound; the matching upper bound is established in the [follow-up](../tenenbaum_occupancy_linear_upper/).
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ The 1988 Hall–Tenenbaum bounds were restated as equation (15) in Tenenbaum's 2
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_lower/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)

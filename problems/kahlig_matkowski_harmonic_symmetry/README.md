@@ -4,8 +4,6 @@ Source: [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/a
 
 Status: refuted; an explicit symmetric strict mean satisfies the original hypotheses but differs from the classical means.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 The authors ask whether their generalized harmonic mean can be symmetric only when it and both generating means coincide with the classical harmonic, arithmetic and geometric means. On $(1/3,1/2)$, take $f(x)=1+(\log x-x)/2$ and $g(x)=xe^{-x}$. The generalized mean satisfies $g(H_{f,g}(x,y))=\sqrt{g(x)g(y)}$, so it is symmetric. All three proposed equalities fail whenever $x\ne y$.
@@ -16,6 +14,6 @@ The original paper proves restricted symmetry results for linear $f$ or power $g
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/kahlig_matkowski_harmonic_symmetry/paper.pdf)
 - [Lean proof](lean/main.lean) — all hypotheses, symmetry, strict mean property, and three classical inequalities.
 - [Independent checks](scripts/verify.py) · [Verification record](verification.md).

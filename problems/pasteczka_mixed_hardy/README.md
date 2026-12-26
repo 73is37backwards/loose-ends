@@ -4,8 +4,6 @@ Source: [Pasteczka (2015), Section 3.1, p. 172](https://doi.org/10.5486/PMD.2015
 
 Status: exact Hardy-property classification completed; sharp constant on the geometric-inner boundary.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 For the Carlson–Meany–Nelson mixed power mean with subset size $k\ge2$, outer parameter $1<s<k$ and inner parameter $q\le0$, the mean is bounded by the power mean of order $s/k$. Hence it satisfies the Hardy inequality with constant at most $(1-s/k)^{-k/s}$. This constant is exact when $q=0$, and the upper bound also covers the endpoint $q=-\infty$. The remaining parameter region of the Hardy-property classification is thereby settled.
@@ -16,6 +14,6 @@ The Hardy property in the other parameter regions was proved in the 2015 paper. 
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pasteczka_mixed_hardy/paper.pdf)
 - [Lean proof](lean/) — Maclaurin, Hardy–Landau, the new Hardy region including the minimum endpoint, and the sharp constant for $q=0$. Earlier classification cases are cited.
 - [Independent checks](scripts/verify.py) · [Verification record](verification.md).

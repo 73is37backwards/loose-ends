@@ -4,8 +4,6 @@
 
 **Status:** The conjecture is false. The optimal power of the ratio is determined.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $I,J$ be bounded intervals, neither contained in the other, and let $H$ be the Hilbert transform. For $f$ supported on $I$ the authors proved
@@ -27,7 +25,7 @@ The question (2.5) of the source, on lower bounds in terms of the norm of $f$ on
 
 ## Verification and files
 
-Lean proves the refutation, and that no smaller power is possible for $1\le p\le2$, with no external premise. The lower bounds, the case $p>2$ and the consequence for reconstruction are proved only in the paper.
+Lean proves the refutation, and that no smaller power is possible for $1\le p\le2$, with no external premise. The lower bounds, the case $p>2$ and the consequence for reconstruction are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/truncated_hilbert_variation/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

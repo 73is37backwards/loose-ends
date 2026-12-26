@@ -1,8 +1,7 @@
 # Irreducible decomposition lengths with high special gaps
 
 **Source:** [García-Sánchez–O’Neill, Conjecture 1.1](https://arxiv.org/abs/2602.00404v1); [original 2024 question](https://arxiv.org/abs/2410.13729).  
-**Status:** Partial; high-special-gap class proved.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Partial; high-special-gap class proved.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The complementary-pair move is due to [Blanco–Rosales](https://arxiv.org/abs/1
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/numerical_semigroup_high_gaps/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)

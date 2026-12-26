@@ -2,7 +2,7 @@
 
 **Source:** [Rivera, Conjecture 1.4](https://arxiv.org/abs/2611.38356v1).  
 **Status:** Proved for positive $k$; checked in Lean.  
-**Author:** Álex Lidón Murcia (AI-assisted)
+**Author:** Álex Lidón Murcia
 
 ## Statement and result
 

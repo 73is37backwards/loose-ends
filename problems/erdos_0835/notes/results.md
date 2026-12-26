@@ -4,9 +4,9 @@
 
 ## Exponential gap, 12 December 2026
 
-[An exponential gap for partial colorings of Johnson graphs](../stability.pdf) · [Source](../stability.tex) · [Checks and limitations](../PROBLEM.md#repair-and-distance)
+[An exponential gap for partial colorings of Johnson graphs (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/stability.pdf) · [Checks and limitations](../PROBLEM.md#repair-and-distance)
 
-**Written proof, pending independent review.** For $k\ge65536$ any proper partial $(k+1)$-coloring with $m\le 2^{k/1024}$ blanks can be completed after changing at most $m/2000$ assigned colors. Exactly one full coloring lies within this cost bound. In particular, if a full coloring is impossible then every assignment of the colors to all vertices has more than $2^{k/1024}$ monochromatic edges. For prime $k+1$ the maximum packing size $A(2k,4,k)$ either attains $N=\binom{2k}{k}/(k+1)$ or falls short by more than $2^{k/1024}$. No symmetry is assumed. The threshold is exponentially small relative to the graph.
+**Written proof, under study.** For $k\ge65536$ any proper partial $(k+1)$-coloring with $m\le 2^{k/1024}$ blanks can be completed after changing at most $m/2000$ assigned colors. Exactly one full coloring lies within this cost bound. In particular, if a full coloring is impossible then every assignment of the colors to all vertices has more than $2^{k/1024}$ monochromatic edges. For prime $k+1$ the maximum packing size $A(2k,4,k)$ either attains $N=\binom{2k}{k}/(k+1)$ or falls short by more than $2^{k/1024}$. No symmetry is assumed. The threshold is exponentially small relative to the graph.
 
 **Checked in Lean.** For $k\ge32$, assign integer weights to the vertices with sum one through each $(k-1)$-set. If any weight lies outside $\{0,1\}$, at least $2^{\lfloor k/32\rfloor}$ do. In a signed coloring each vertex has $k+1$ integer coordinates summing to one, and each coordinate satisfies the same face equations. Fewer than $2^{\lfloor k/32\rfloor}$ vertices with any negative coordinate force the original property. Signed colorings exist for every prime $k+1$ by integral design theory. We have no construction with that few negative vertices.
 
@@ -24,9 +24,9 @@
 
 ## Symmetry bound, 12 December 2026
 
-[How much symmetry can a first solution to Erdős problem 835 have?](../symmetries.pdf) · [LaTeX](../symmetries.tex) · [Verification record](../PROBLEM.md)
+[How much symmetry can a first solution to Erdős problem 835 have? (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/symmetries.pdf) · [Verification record](../PROBLEM.md)
 
-**Paper theorem.** If k is the least solution above 2, the group of point permutations preserving the color partition has order at most k². The permutations may relabel the colors. For k = 16 the only group orders left by the argument are 1, 3, 5, 7, 15, 17 and 21. These are necessary conditions. No solution is known, and an asymmetric one would satisfy the bound.
+**Written proof, under study.** If k is the least solution above 2, the group of point permutations preserving the color partition has order at most k². The permutations may relabel the colors. For k = 16 the only group orders left by the argument are 1, 3, 5, 7, 15, 17 and 21. These are necessary conditions. No solution is known, and an asymmetric one would satisfy the bound.
 
 1. Complete the matching of an involution by pairing its two fixed points. A transversal meets its image once, impossible for two blocks. Every union of pairs must be a block. The matching identity forbids these counts in a single S(k−1,k,2k) for even k ≥ 4.
 2. In a coloring, every involution acts freely on points and fixes all colors. When 4 divides k the group has odd order. This excludes dihedral symmetry for every candidate, independently of the D₁₇ computation.

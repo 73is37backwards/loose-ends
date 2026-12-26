@@ -4,8 +4,6 @@
 
 **Status:** The two proposed constants were refuted, and the existence of smaller ones proved, by [OpenAI Codex and Davis (November 2026)](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/steinerberger-feldheim-tail). The growth rate at arbitrarily large thresholds is determined here for all laws of finite mean. The best constants in the single-threshold bounds remain open.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $X,Y\ge0$ be independent with the same law of unbounded support, and
@@ -26,7 +24,7 @@ Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slo
 
 ## Verification and files
 
-Lean proves both statements for the literal ratio, with no external premise. The examples of rates and the remark on slow growth are proved only in the paper.
+Lean proves both statements for the literal ratio, with no external premise. The examples of rates and the remark on slow growth are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/feldheim_tail_rate/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

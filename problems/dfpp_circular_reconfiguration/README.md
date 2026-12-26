@@ -1,8 +1,7 @@
 # Robust circle colourings and single-vertex recolouring
 
 **Source:** [Zhou, §4.3, Lemma 4.5](https://hexagonmath.org/pdf/2611.00619v1#page=11) and the [circle-colouring problem](../dfpp_nearly_ramsey_triangles/).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Zhou supplies the path-to-colouring direction. The reverse implication and the s
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dfpp_circular_reconfiguration/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

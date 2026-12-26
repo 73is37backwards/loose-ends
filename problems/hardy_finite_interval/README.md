@@ -4,8 +4,6 @@
 
 **Status:** Solved for Hardy's kernel, with power weights: the limit exists and has the conjectured value. It follows from an exact formula for the sharp constant. For other kernels see [homogeneous_finite_sections](../homogeneous_finite_sections).
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $p>1$, $q=p/(p-1)$, $0<a<b<\infty$, and let $d(a,b)$ be the best constant in
@@ -27,7 +25,7 @@ Both hold with a power weight $x^\theta$ on both sides, the first for all real $
 
 ## Verification and files
 
-Lean proves the exact formula, existence and uniqueness of $\mu$, that equality with a finite right side holds, among measurable $f\ge0$, exactly for the nonnegative multiples, almost everywhere, of one positive function, and the limit, for all weights as above and with no external premise. The explicit form of the extremal function is used inside the Lean proof but is not part of the final statement. The next term of the expansion and the short-interval asymptotics are proved only in the paper.
+Lean proves the exact formula, existence and uniqueness of $\mu$, that equality with a finite right side holds, among measurable $f\ge0$, exactly for the nonnegative multiples, almost everywhere, of one positive function, and the limit, for all weights as above and with no external premise. The explicit form of the extremal function is used inside the Lean proof but is not part of the final statement. The next term of the expansion and the short-interval asymptotics are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/hardy_finite_interval/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

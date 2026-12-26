@@ -1,8 +1,7 @@
 # Covering residues by arithmetic progressions
 
 **Source:** [Lev (2000), Conjecture 1](https://doi.org/10.1006/jcta.1999.3034), also recorded as [Croot–Lev Problem 7.8 (2007)](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).  
-**Status:** Proved.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved.
 
 ## Statement and result
 
@@ -20,4 +19,4 @@ Lev proved the upper bound. The new lower bound combines a sharp lattice for the
 
 Lean checks the new lower-bound deduction and literal two-sided asymptotic, with both published theorems as explicit premises.
 
-[Paper](paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Script](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lev_ap_covering/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Script](scripts/check.py)

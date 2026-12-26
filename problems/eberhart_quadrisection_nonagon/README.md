@@ -4,8 +4,6 @@ Source: C. Eberhart, [Revisiting the quadrisection problem of Jacob Bernoulli](h
 
 Status: Unconditional counterexample refuting finiteness (and hence the $2n+1$ upper bound) for convex odd-gons; independent strengthening of [Seamons's earlier pentagon refutation](https://doi.org/10.5281/zenodo.23462455) (20 October 2026). The assertion concerning polygons sufficiently close to regular is not resolved here.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 The conjecture bounds the number of perpendicular equal-area quadrisections of any convex polygon with $2n+1$ vertices by $2n+1$. The following integer convex nonagon instead admits an injective open interval (infinitely many) of distinct unordered perpendicular line pairs, all dividing its area into four equal parts, refuting finiteness itself for convex odd-gons.
@@ -26,4 +24,4 @@ Our contribution here is an independent, elementary, Lean 4-formalized integer n
 
 ## Verification and files
 
-The [illustrated paper](paper.pdf) ([TeX](paper.tex)), [Lean development](lean/main.lean), [verification record](notes/verification.md) and [independent audit](notes/independent-audit.md) contain the actual Lebesgue areas, a precise finite convex hull with exactly nine exposed vertices, and an infinite family of genuine geometric quadrisections. The independent [rational checker](scripts/verify_nonagon.py) provides supplemental tests. No external mathematical premises, human authorship or completed human peer review are asserted.
+The [illustrated paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/eberhart_quadrisection_nonagon/paper.pdf), [Lean development](lean/main.lean), [verification record](notes/verification.md) and [independent audit](notes/independent-audit.md) contain the actual Lebesgue areas, a precise finite convex hull with exactly nine exposed vertices, and an infinite family of genuine geometric quadrisections. The independent [rational checker](scripts/verify_nonagon.py) provides supplemental tests. No external mathematical premises, human authorship or completed human peer review are asserted.

@@ -1,8 +1,7 @@
 # Asymmetric Balog–Szemerédi problem
 
 **Source:** [Croot–Lev (2007), Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16), contributed by Terence Tao.  
-**Status:** Refuted.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Refuted.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The answer is negative for every $0<\delta<1$ and $K>1$. The digit-box construct
 
 The full counterexample, including the integer encoding, graph density, exact second moment, and arbitrary real constants, is verified in Lean 4.36. The proof does not assume a structural theorem.
 
-[Paper](paper.pdf) · [Lean](lean/Main.lean) · [Verification](verification.md) · [Checker](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tao_asymmetric_bsg/paper.pdf) · [Lean](lean/Main.lean) · [Verification](verification.md) · [Checker](scripts/check.py)

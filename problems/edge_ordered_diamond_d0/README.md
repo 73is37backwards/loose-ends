@@ -1,8 +1,7 @@
 # Sharp first-order saturation for an edge-ordered diamond
 
 **Source:** [Bošković–Keszegh, Figure 1](https://doi.org/10.37236/13742).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The source defines the four variants. This proof sharpens their growth to a firs
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/edge_ordered_diamond_d0/paper.pdf) · [Lean](lean/)

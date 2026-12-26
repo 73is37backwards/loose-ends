@@ -4,8 +4,6 @@ Source: Zhen Fu and Jiange Li, [A reverse entropy power inequality for i.i.d. lo
 
 Status: Unconditional sharp solution of the arbitrary independent scalar summand question; the multidimensional extension is not claimed.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 Let $X_1,\ldots,X_n$ be independent real log-concave random variables with respective probability density peaks $M_i=\|f_i\|_\infty$. For independent rate-one exponentials $E_i$,
@@ -19,4 +17,4 @@ Fu and Li proved the two-input scalar theorem, leaving the comparison for more i
 
 ## Verification and files
 
-The [manuscript](paper.pdf) ([source](paper.tex)), [Lean](lean/main.lean), [proof and verification record](notes/verification.md) and [independent review](notes/independent-audit.md) check the actual scalar probability laws, finite convolutions, independent random variables and min-entropy inequality, with no external unformalized mathematical premise. The [clean rebuild](scripts/check.py) and [full axiom audit](scripts/audit.lean) provide reproducibility. The multidimensional, other Rényi orders, Shannon entropy, discrete analog and extremizer uniqueness are outside this result. No human mathematical review is asserted.
+The [archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/fu_li_reverse_rogozin/paper.pdf), [Lean](lean/main.lean), [proof and verification record](notes/verification.md) and [independent review](notes/independent-audit.md) check the actual scalar probability laws, finite convolutions, independent random variables and min-entropy inequality, with no external unformalized mathematical premise. The [clean rebuild](scripts/check.py) and [full axiom audit](scripts/audit.lean) provide reproducibility. The multidimensional, other Rényi orders, Shannon entropy, discrete analog and extremizer uniqueness are outside this result. No human mathematical review is asserted.

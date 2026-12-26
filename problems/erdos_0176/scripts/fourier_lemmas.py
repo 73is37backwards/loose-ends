@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerical sanity check of the Fourier lemmas in paper.tex (Erdős #176).
+"""Numerical sanity check of the Fourier lemmas in the archived paper.tex (Erdős #176).
 
 For each k it samples theta on a uniform grid of [0, 1/2] (K and the sums are
 even and 1-periodic) with 40*k*D points, D = 2k-1, together with theta = 1/(2k), and checks

@@ -1,8 +1,7 @@
 # Erdős–Tenenbaum: continuity of dyadic divisor occupancy
 
 **Source:** [Erdős–Tenenbaum (1981), p. 19](https://www.numdam.org/articles/10.5802/aif.815/); [Tenenbaum (2013), p. 7, question (ii) after (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Global continuity proved, using the previously established smooth-part approximation and small-ratio estimate.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Global continuity proved, using the previously established smooth-part approximation and small-ratio estimate.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ Hall–Tenenbaum established the existence of the limiting distribution and its 
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_dyadic_occupancy_continuity/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)

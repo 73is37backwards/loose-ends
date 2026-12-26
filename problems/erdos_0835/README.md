@@ -2,7 +2,7 @@
 
 **Source:** [Erdős Problems #835](https://www.erdosproblems.com/835).  
 **Status:** Partial results. The first open case identified in the research record is $k=16$.  
-**Author:** Álex Lidón Murcia (AI-assisted)
+**Author:** Álex Lidón Murcia (the two papers linked below)
 
 ## Statement and result
 
@@ -16,6 +16,7 @@ Can the $k$-subsets of a $2k$-element set be coloured with $k+1$ colours, for so
 
 | Start here | What you will find |
 | :--- | :--- |
-| [Results by topic](notes/results.md) | The four main results, their exact scope, and links to the papers. |
+| [The cases k = 10 and 12](paper.pdf) · [Repair and distance](repair.pdf) | The two papers. |
+| [Results by topic](notes/results.md) | The four main results and their exact scope. The exponential gap and the symmetry bound are still under study. |
 | [Verification record](PROBLEM.md) · [Lean and checks](notes/verification.md) | Which statements are checked in Lean, and how to reproduce computations. |
 | [Research notes](notes/) | Cyclic and symmetry reductions, earlier arguments, and exploratory work. |

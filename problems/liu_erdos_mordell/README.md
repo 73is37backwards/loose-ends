@@ -4,8 +4,6 @@ Source: [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.co
 
 Status: both refuted; their two proposed bounds are identically equal.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 Liu proposed two stronger lower bounds for the ratio of the sum of distances from an interior point to a triangle's vertices to the sum of distances to its three side lines. The bounds coincide by the exradius formulas. Both fail throughout the family $A=(0,0)$, $B=(1,0)$, $C=(1,t)$ for every real $t\ge7$. With $\varepsilon=1/(1000t^2)$ and $P=(\varepsilon/2)A+(\varepsilon/2)B+(1-\varepsilon)C$, the ratio is strictly below $2+51/(100t^2)$ while both proposed bounds exceed it.
@@ -16,6 +14,6 @@ The conjectures strengthen the classical Erdős–Mordell inequality, which rema
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/liu_erdos_mordell/paper.pdf)
 - [Lean proof](lean/main.lean) — a full family of nondegenerate triangles, explicit interior points, distance-to-line formula and both strict inequalities; equivalence of the two bounds.
 - [Independent check](scripts/verify.py) · [Verification record](verification.md).

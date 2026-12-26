@@ -1,8 +1,7 @@
 # Bipartite even-cycle saturation (Xu–He–Lu, Conjecture 6.2)
 
 **Source:** [Xu–He–Lu, Conjecture 6.2](https://doi.org/10.1016/j.disc.2025.114802).  
-**Status:** Refuted on paper, with reproducible checks; not formalized in Lean or peer reviewed.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Refuted on paper, with reproducible checks; not formalized in Lean or peer reviewed.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The proof credits the known Moon–Moser extremal graph for the two-block core. 
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Checks](scripts/) · [Ring paper](ring.pdf) · [Ring TeX](ring.tex)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/xu_he_lu_cycle_saturation/paper.pdf) · [Checks](scripts/) · [Ring paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/xu_he_lu_cycle_saturation/ring.pdf)

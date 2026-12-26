@@ -1,8 +1,7 @@
 # Damásdi–Frankl–Pach–Pálvölgyi Conjecture 4.1: nearly-Ramsey triangles
 
 **Source:** [Damásdi–Frankl–Pach–Pálvölgyi, Conjecture 4.1 (EUROCOMB 2023, p. 324)](https://doi.org/10.5817/CZ.MUNI.EUROCOMB23-044); [expanded version](https://arxiv.org/html/2504.10687v2#S4).\
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ Earlier work supplies sufficiency, proposes alternating colourings for the conve
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dfpp_nearly_ramsey_triangles/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

@@ -4,8 +4,6 @@
 
 **Status:** Solved. The answer is affirmative, with the constant asked for.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $M_n(x)=\varphi^{-1}\bigl(\frac1n\sum\varphi(x_i)\bigr)$ be a quasi-arithmetic mean on the positive reals, with $\varphi$ continuous and strictly monotone. Let $x*y$ be the tuple of all products $x_iy_j$. If $M(x*y)=M(x)M(y)$ for all tuples, then $M$ is a power mean. Páles asked whether this is stable. It is:
@@ -26,5 +24,5 @@ Whether the constant $\varepsilon$ can be improved is not settled here.
 
 Lean proves both statements above, with no external premise. The remarks at the end of the paper are not formalized.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_power_mean_stability/paper.pdf)
 - [Lean: additive form](lean/Core.lean) · [Lean: means](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

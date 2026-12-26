@@ -4,8 +4,6 @@
 
 **Status:** Solved. The answer is negative on every nonempty open interval, even for bounded functions.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 The classical second-variation characterization states that a function on an open interval is a difference of two convex functions if and only if its second-order variation is finite on every compact subinterval $[a,b]$. For a difference of two Jensen convex functions, the variation over partitions with $(t_i-a)/(b-a)\in\mathbb Q$ is finite. Páles asked for a proof of the converse.
@@ -27,5 +25,5 @@ For continuous $f$ the converse holds and follows from the theorem of Riesz.
 
 Lean proves the two bullets above, with no external premise. The remark on continuous functions is not formalized.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_jensen_differences/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Checks](scripts/check.py)

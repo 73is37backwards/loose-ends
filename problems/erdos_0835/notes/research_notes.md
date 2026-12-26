@@ -1,6 +1,6 @@
 # Erdős #835: structural research notes
 
-**Update, 12 December 2026.** The [follow-up paper](../symmetries.pdf) proves the quadratic bound for a least solution and supersedes the preliminary symmetry tables and group restrictions in Sections 6 and 10–15. In particular every involution in a coloring at even k ≥ 6 is fixed-point-free, and no involution occurs at k = 16 or k = 18. The [verification record](../PROBLEM.md) distinguishes the formal results from the group arguments. The dated notes below preserve the earlier stages.
+**Update, 12 December 2026.** The [follow-up paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/symmetries.pdf) proves the quadratic bound for a least solution and supersedes the preliminary symmetry tables and group restrictions in Sections 6 and 10–15. In particular every involution in a coloring at even k ≥ 6 is fixed-point-free, and no involution occurs at k = 16 or k = 18. The [verification record](../PROBLEM.md) distinguishes the formal results from the group arguments. The dated notes below preserve the earlier stages.
 
 **Status:** Work in progress, 4 December 2026. Written proofs below; only the parts marked by a *Lean* paragraph are formalized in Lean. No further value of k is excluded; no claim of novelty is made. Prepared with ChatGPT assistance.
 

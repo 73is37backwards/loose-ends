@@ -4,8 +4,6 @@
 
 **Status:** Disproved for every odd $k$. For even $k$ the hypothesis is never satisfied.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Consider the inequality
@@ -29,5 +27,5 @@ The irregular solutions are unbounded on every interval and are not explicit on 
 
 Lean proves the three bullets above, with no external premise. There, $k$-convexity of a continuous function means $\Delta_h^{k+1}f\ge0$ for $h\ge0$, and for $k=1$ it is shown to agree with Mathlib's `ConvexOn`.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/szostok_linear_inequalities/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

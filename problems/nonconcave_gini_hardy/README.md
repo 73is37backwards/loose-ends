@@ -4,8 +4,6 @@ Source: [Páles–Pasteczka (2023), Section 2.2, p. 198](https://doi.org/10.7153
 
 Status: independently derived and formally verified exact sharp constant for every pair of negative parameters, including the diagonal. The formula is an implicit consequence of earlier work.
 
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
-
 ## Statement and result
 
 For a positive summable sequence, the Hardy constant of a mean is the least factor bounding the sum of its successive prefix means by the sum of the original sequence. For Gini means with both parameters negative, the 2023 paper explicitly left the exact value open. We independently prove that it equals
@@ -20,6 +18,6 @@ The Hardy property of Gini means was characterized in 2015 and the sharp constan
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nonconcave_gini_hardy/paper.pdf)
 - [Lean proof](lean/) — exact least constant for finite and infinite inequalities, including equal parameters; no external hypotheses.
 - [Independent checks](scripts/) · [Verification record](verification.md).

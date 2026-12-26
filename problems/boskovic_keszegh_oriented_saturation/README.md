@@ -1,8 +1,7 @@
 # Bošković–Keszegh Question 4.1: a universal upper bound for oriented saturation
 
 **Source:** [Bošković–Keszegh, Question 4.1](https://arxiv.org/html/2610.18600v1#S4).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ For each fixed oriented pattern $F$ with at least one arc, a saturated host with
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/boskovic_keszegh_oriented_saturation/paper.pdf) · [Lean](lean/)

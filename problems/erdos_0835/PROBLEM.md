@@ -1,6 +1,6 @@
 # Erdős #835: verification record
 
-[Statement](https://www.erdosproblems.com/835) · [Paper](symmetries.pdf) · [Source](symmetries.tex) · [Prior work](notes/prior_work.md#prior-and-independent-work)
+[Statement](https://www.erdosproblems.com/835) · [Archived paper on symmetries](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/symmetries.pdf) · [Prior work](notes/prior_work.md#prior-and-independent-work)
 
 Does there exist a natural number k > 2 and a map from the k-subsets of a 2k-set to k+1 colors such that every (k+1)-set contains a k-set of every color? The target in Lean is `∃ k : ℕ, 2 < k ∧ Erdos835.Property k`. This remains open.
 
@@ -12,7 +12,7 @@ Follow-up on 12 December 2026, from revision 1c5e488. The target remains the sta
 
 | Source | What is proved |
 |---|---|
-| [exceptional](lean/exceptional.lean) | For $k\ge32$ and $2k$ points, arbitrary integer weights with down sums one have either no exceptional entries or at least $2^{\lfloor k/32\rfloor}$ of them. The second conclusion of [the paper](stability.pdf) on signed colorings is checked as Exceptional.signed_to_property. It concludes the original Property k given Signed k w and fewer than the threshold number of vertices carrying any negative coordinate. |
+| [exceptional](lean/exceptional.lean) | For $k\ge32$ and $2k$ points, arbitrary integer weights with down sums one have either no exceptional entries or at least $2^{\lfloor k/32\rfloor}$ of them. The second conclusion of [the paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/stability.pdf) on signed colorings is checked as Exceptional.signed_to_property. It concludes the original Property k given Signed k w and fewer than the threshold number of vertices carrying any negative coordinate. |
 | [projection](lean/projection.lean) | Projection.exponential takes a local propagation rule as a hypothesis. The proof of Exceptional.exponential discharges that hypothesis using the integer equations. |
 | [shortening](lean/shortening.lean) | For even $k\ge2$ and distinct omitted points, Property k is equivalent to the existence of a proper coloring of the remaining $(k-1)$-sets using $k+1$ colors. |
 | [leave](lean/leave.lean) | A nonempty divisible family of fewer than $k(k-1)$ faces contains a boundary. A packing of deficiency below $k-1$ extends at admissible orders. Specializations cover 1,194 quintuples on 21 points and 35,357,656 blocks at k = 16. |
@@ -25,7 +25,7 @@ Follow-up on 12 December 2026, from revision 1c5e488. The target remains the sta
 - Local definitions include Exceptional.up, down, q, exceptions, Signed and negatives, Projection.Propagates, Shortening.Proper, Leave.through, Divisible, Filled, Packing and uncovered, as well as the existing Property, IsSteiner and sng. Weights outside the relevant layers do not enter the equations. Signed requires both the face sums for every coordinate and the vertex sums. The bound counts distinct vertices, independent of how many coordinates are negative. The lower bound on exceptional entries needs only the face equations. The signed solution used for the nonvacuity discussion follows from the integral design theorem in the literature. This existence argument is separate from Lean.
 - Integer division k/32 is the intended floor and k is at least 32. The r−1 layer in Exceptional.identity is explicitly replaced by zero at r = 0. In Projection.reach the decreasing natural measure is bounded by the terminal sizes. The ratio estimate subtracts a number no larger than either size. In the leave results $k\ge2$, a face has size $k-1$, the divisibility test uses $j<k$, and the packing bound is stated before division. In Trade.distance the exponent $k/2-1$ uses even $k\ge4$. The finite caps use exact rational arithmetic with binomials checked by kernel reduction. The shortened graph removes two distinct points.
 - The existence of two full systems at the open orders is unknown. A theorem about two such systems could have no instances. The sharp costs and the counts per full system require existence too. The shortened equivalence asserts no existence on either side. At prime k+1 integral designs need not be ordinary designs. Checking signed equations alone cannot decide the problem.
-- The exact error thresholds for the first paper are in [repair.tex](repair.tex). For the exponential theorem the two quantities in the proof at $k=65536$, $b=2^{64}$ are $R=1568$ and $\lfloor k/32\rfloor=2048$. The median construction bounds all intermediate norms. The final support argument separately forces the right layer and the face sums, before applying the Lean-checked exception theorem.
+- The exact error thresholds for the repair theorem are in [repair.tex](repair.tex). For the exponential theorem the two quantities in the proof at $k=65536$, $b=2^{64}$ are $R=1568$ and $\lfloor k/32\rfloor=2048$. The median construction bounds all intermediate norms. The final support argument separately forces the right layer and the face sums, before applying the Lean-checked exception theorem.
 
 ### Tests and failed variants
 
@@ -39,7 +39,6 @@ python3 problems/erdos_0835/scripts/check_stability.py
 lake build
 lake env lean .github/axioms.lean
 tectonic -C problems/erdos_0835/repair.tex
-tectonic -C problems/erdos_0835/stability.tex
 ~~~
 
 - Signed leaves with one fixed negative face through the equality threshold gave 6, 24, 0, 24 solutions for $(k,n)=(3,5),(3,6),(4,6),(4,7)$. Exhausted 792 single exchanges in the Witt system on 12 points. Fixing one nonblock gave 15, 120 and 626 pairs at deficiencies 8, 9 and 10. A constructed large set of Steiner triple systems on nine points passed all 3,570 single and double deletions. A recoloring with three blanks defeats extension without changes. Numerical inequalities were checked for $16\le k\le500$.
@@ -96,7 +95,6 @@ python3 problems/erdos_0835/scripts/completed_matching.py
 python3 problems/erdos_0835/scripts/stabilizer_checks.py
 lake build
 lake env lean .github/axioms.lean
-tectonic -C problems/erdos_0835/symmetries.tex
 ```
 
 Lean 4.36.0, Mathlib as pinned. The build finished and every declaration listed in `.github/axioms.lean` on the combined branch printed only propext, Classical.choice and Quot.sound. The lab's lean_audit.py approved prime_order, pair_count, transversal, minimal and orbit_descent. The first two rely on the central axioms file. The pre-existing Palomar challenge templates have placeholders outside these proofs. The PDF was built with Tectonic from the local cache and reviewed as page images. The draft pull request includes the paper.

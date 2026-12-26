@@ -14,7 +14,7 @@ Let $N(k,\ell)$ be the least $N$ such that every $f\colon\{1,\dots,N\}\to\{-1,1\
   - $N(k,c\sqrt k)\le 2(k-1)^2/(1-c^2)+4k-3$ for $0<c<1$;
   - $N(k,\sqrt k)\le 2k(k-1)^2+4(k-1)$;
   - $N(k,2)\le 2k^2+2k-4$ for odd $k$.
-- **Paper** ([paper.pdf](paper.pdf), now superseded by the Gram bound):
+- **Paper** ([paper.pdf (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0176/paper.pdf), now superseded by the Gram bound):
   - Theorem 1: $N(k,\ell)\le 7k^{5/2}$ for $k\ge20$ and $\ell\le1+\sqrt{k/20}$;
   - Theorem 2: $N(k,\ell)\le C_\delta k^{2+\delta}$ in the same range.
 - **Linear threshold (historical).** Our earlier partial steps towards "is $N(k,ck)\le C^k$?" are in Sections 2–5 of the note. They build on a preprint of OpenAI on van der Waerden numbers, and were not a solution to the proportional question:
@@ -49,7 +49,7 @@ The exponent $2$ cannot be improved in general, because $N(p,2)\ge p^2-p+2$. The
 ## Files
 
 - [gram_carry_rank.md](gram_carry_rank.md): the Gram bound with full proofs, and the partial results on the linear threshold.
-- [paper.tex](paper.tex), [paper.pdf](paper.pdf): the earlier Fourier-analytic proof of $C_\delta k^{2+\delta}$, with explicit constants.
+- [paper.tex (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0176/paper.tex), [paper.pdf (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0176/paper.pdf): the earlier Fourier-analytic proof of $C_\delta k^{2+\delta}$, with explicit constants.
 
 ## Scripts
 
