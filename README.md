@@ -8,7 +8,7 @@ Proofs, counterexamples and partial results on open mathematics problems, checke
 [Explore the website →](https://73is37backwards.github.io/loose-ends/)\
 [View all results →](RESULTS.md)
 
-The index separates proofs, refutations and partial results. Each problem page states what was established, how it was verified and where to find the proof.
+The table of results lists what is new here; the website also has our independent proofs of results that were already known. Each problem page states what was established, how it was verified and where to find the proof.
 
 ## Verify the results
 

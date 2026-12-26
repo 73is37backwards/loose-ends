@@ -3516,11 +3516,11 @@ in the list: False, a page: False
 
 === add.py with mistakes
 (1) problems.txt or answers.txt: there is no problems/beta. If the folder has a new name, change it there; if it is gone, delete its lines
-RESULTS.md: no line for kappa
+results.txt: no line for kappa
 2 mistakes: nothing was written
 
 === wrong: one that waits, without a line
-(1) RESULTS.md: no line for kappa
+(1) results.txt: no line for kappa
 1 mistake: nothing was written
 
 === wrong: one that waits, with an author like none
@@ -3536,7 +3536,7 @@ RESULTS.md: no line for kappa
 1 mistake: nothing was written
 
 === wrong: one that waits, with a broken line
-(1) RESULTS.md or answers.txt: broken link gone.md
+(1) results.txt or answers.txt: broken link gone.md
 1 mistake: nothing was written
 
 === wrong: a problem that loses its lines
@@ -3547,7 +3547,7 @@ experiences.json: third: no problem beta
 === wrong: a folder with a new name
 (1) problems.txt: there is no problems/beta. If the folder has a new name, change it here too
 answers.txt: there is no problems/beta. If the folder has a new name, change it here too
-RESULTS.md: there is no problems/beta
+results.txt: there is no problems/beta
 assets/objects.js: the object beta has no problem
 experiences.json: third: no problem beta
 5 mistakes: nothing was written
@@ -3644,29 +3644,29 @@ experiences.json: third: its problem needs a year and names in problems.txt
 2 mistakes: nothing was written
 
 === wrong: a heading
-(1) RESULTS.md:13: the site does not know the heading 'Disproofs'; it knows Proofs, Refutations, Partial results and specific cases
-RESULTS.md: no line for beta
-RESULTS.md: no line for iota
+(1) results.txt:13: the site does not know the heading 'Disproofs'; it knows Proofs, Refutations, Partial results and specific cases
+results.txt: no line for beta
+results.txt: no line for iota
 3 mistakes: nothing was written
 
 === wrong: no link in a line
-(1) RESULTS.md:17: the line does not start with a link to problems/<folder>
-RESULTS.md: no line for beta
+(1) results.txt:17: the line does not start with a link to problems/<folder>
+results.txt: no line for beta
 2 mistakes: nothing was written
 
 === wrong: five columns
-(1) RESULTS.md:24: 5 columns, and there must be 4
-RESULTS.md: no line for delta
+(1) results.txt:24: 5 columns, and there must be 4
+results.txt: no line for delta
 2 mistakes: nothing was written
 
 === wrong: two lines
-(1) RESULTS.md:18: beta already has a line
-RESULTS.md: no line for iota
+(1) results.txt:18: beta already has a line
+results.txt: no line for iota
 2 mistakes: nothing was written
 
 === wrong: a line of nothing
-(1) RESULTS.md: there is no problems/gone
-RESULTS.md: no line for gamma
+(1) results.txt: there is no problems/gone
+results.txt: no line for gamma
 2 mistakes: nothing was written
 
 === wrong: no title

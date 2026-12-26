@@ -100,6 +100,13 @@ for s in objects:
         f = A / f'o/{s}-{t}.avif'
         if f.exists(): weigh(f'the picture {s}-{t}', f.stat().st_size / 1024, most)
 
+# RESULTS.md has only what is new here: a problem whose status starts with "Already known" stays out of it, and every other one is in it
+listed = Counter(re.findall(r'^\| \[.*?\]\(problems/([a-z0-9_]+)/?\)', (REPO / 'RESULTS.md').read_text(), re.M)); new = {s for s in data.results([])[0] if not data.readme(s, [])['status'].startswith('Already known')}
+for s in sorted(new - set(listed)): errors.append(f'RESULTS.md: no line for {s}. If somebody proved it before, its status must start with "Already known"')
+for s in sorted(set(listed) - new): errors.append(f'RESULTS.md: {s} was already known, or has no line of its own in results.txt')
+for s, n in listed.items():
+    if n > 1: errors.append(f'RESULTS.md: {n} lines for {s}')
+
 # every rule of the contract that is marked as checked has a test that says so
 tests = ''.join(f.read_text() for f in (SITE / 'tests').glob('*') if f.suffix in ('.py', '.mjs', '.js')); design = (SITE / 'DESIGN.md').read_text()
 rules = re.findall(r'✓ `([a-z0-9-]+)`', design); named = {x for m in re.findall(r'\brule: ([a-z0-9-]+(?:, [a-z0-9-]+)*)', tests) for x in m.split(', ')} - {'name'}

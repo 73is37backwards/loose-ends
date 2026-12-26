@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; ASSETS = HERE / "assets"
 FIELDS = {"Number theory": "number", "Combinatorics": "combinatorics", "Graph theory": "graph", "Analysis": "analysis", "Algebra": "algebra", "Geometry": "geometry", "Probability": "probability"}
-OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of RESULTS.md
+OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of results.txt
 SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a README. One with another name would not be on the site
 PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
 HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
@@ -53,10 +53,10 @@ def objects():
 
 cells = lambda l: [c.replace("\x01", "|").strip() for c in re.split(r"(?<!\\)\|", re.sub(r"\$[^$]*\$", lambda m: m[0].replace("|", "\x01"), l))[1:-1]]
 def results(errors):
-    """the lines of RESULTS.md: what each problem owns, and the problems that a later one extends"""
+    """the lines of results.txt: what each problem owns, and the problems that a later one extends"""
     own, later, group = {}, {}, None
-    for i, l in enumerate((ROOT / "RESULTS.md").read_text().splitlines(), 1):
-        at = f"RESULTS.md:{i}"
+    for i, l in enumerate((HERE / "results.txt").read_text().splitlines(), 1):
+        at = f"results.txt:{i}"
         if l.startswith("## "):
             group = OUTCOMES.get(l[3:].strip())
             if not group: errors.append(f"{at}: the site does not know the heading {l[3:]!r}; it knows {', '.join(OUTCOMES)}")
@@ -126,7 +126,7 @@ def load():
     for s in sorted(set(A) - set(P)): errors.append(f"problems.txt: no line for {s}")
     own, later = results(errors); G = {}
     for s in sorted(set(own) | set(later)):
-        if s not in folders: errors.append(f"RESULTS.md: there is no problems/{s}")
+        if s not in folders: errors.append(f"results.txt: there is no problems/{s}")
     for s, cap, stamp in objects():
         if s in G: errors.append(f"assets/objects.js: two objects {s}")
         elif s != COMMON and s not in folders: errors.append(f"assets/objects.js: the object {s} has no problem")
@@ -137,7 +137,7 @@ def load():
         G[s] = dict(cap=cap, place=H.get(s, ["", "", ""])[0], size=H.get(s, ["", "", ""])[1])
     for s in sorted(set(H) - set(G)): errors.append(f"heroes.txt: {s} has no object")
     if COMMON not in G: errors.append(f"assets/objects.js: {COMMON} is missing")
-    for s in sorted(folders - set(P) - set(A) - set(own) - set(later)): errors.append(f"RESULTS.md: no line for {s}")
+    for s in sorted(folders - set(P) - set(A) - set(own) - set(later)): errors.append(f"results.txt: no line for {s}")
     D = set(drafts())
     for s in sorted(folders & set(P) & set(A)):
         field, year, who, q = P[s]; at = f"problems.txt: {s}"
@@ -153,7 +153,7 @@ def load():
         if who == "-" and s not in D: errors.append(f"{at}: who posed it?")
         if s in own: d.update(own[s])
         elif s in later: d["later"], d["outcome"] = later[s]
-        else: errors.append(f"RESULTS.md: no line for {s}"); continue
+        else: errors.append(f"results.txt: no line for {s}"); continue
         k = d.get("check") or own.get(d["later"], {}).get("check", ""); d["level"] = "Fully in Lean" if k == "Lean" else "Partly in Lean" if "Lean" in k and not k.startswith("Paper") else "Paper and checks"
         f = ROOT / "problems" / s; d["paper"] = next((x.name for x in (f / "paper.pdf", *sorted(f.glob("*paper*.pdf"))) if x.exists()), None); d["lean"] = (f / "lean").is_dir()
     E = experiences(meta, errors)

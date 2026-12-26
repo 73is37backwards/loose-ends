@@ -2,7 +2,7 @@
 """Build the site: the experiences, the list and one page per problem.
 
 Usage: python3 site/build.py            (Python 3.12 or later; only the standard library)
-Input: RESULTS.md and the README of each problem; problems.txt, answers.txt, experiences.json, src/ and assets/ here. data.py reads and checks it.
+Input: the README of each problem; problems.txt, answers.txt, results.txt, experiences.json, src/ and assets/ here. data.py reads and checks it.
 Output: every site/*.html, site/p/ and assets/texts.json. They are written at the end, all or none, and pages of problems that no longer exist go.
 """
 import hashlib, html, json, math, re, sys
@@ -21,7 +21,7 @@ def link(url, base):
     if re.match(r"https?:", url): return url
     if url.startswith("#"): return GH + "blob/main/" + base + "/README.md" + url
     path, _, frag = url.partition("#"); p = (ROOT / base / path).resolve()
-    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{'RESULTS.md or answers.txt' if base == '.' else base + '/README.md'}: broken link {url}"); return "#"
+    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{'results.txt or answers.txt' if base == '.' else base + '/README.md'}: broken link {url}"); return "#"
     rel = p.relative_to(ROOT)
     m = re.fullmatch(r"problems/([a-z0-9_]+)", str(rel))
     if m and m[1] in meta: return f"{m[1]}.html"

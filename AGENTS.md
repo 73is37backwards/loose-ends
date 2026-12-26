@@ -7,7 +7,8 @@
 | Path | Purpose |
 | :--- | :--- |
 | [README.md](README.md) | Project landing page; link to the index rather than duplicating it. |
-| [RESULTS.md](RESULTS.md) | Complete index, grouped into proofs, refutations and partial results. |
+| [RESULTS.md](RESULTS.md) | Results that are new here, one short line each, grouped into proofs, refutations and partial results. |
+| [site/results.txt](site/results.txt) | Complete index of the problem folders, read by the website. |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
 | `paper.tex`, `paper.pdf` | Paper of a signed result; see [PAPERS.md](PAPERS.md). |
 | `lean/`, `scripts/`, `data/`, `notes/` | Formal proofs, reproducible checks, data and detailed notes. Create only the directories needed. |
@@ -17,7 +18,7 @@ Keep this file static: no triage, dates, session logs, or problem-specific findi
 
 ## Problem pages
 
-Use a title, a `Source` line and a `Status` line, followed by:
+Use a title, a `Source` line and a `Status` line, followed by the sections below. When the main result had been proved before, the status starts with “Already known” and the problem stays out of `RESULTS.md`; the website keeps it.
 
 1. Statement and result: the question, what the result settles, important hypotheses and what remains open.
 2. Prior work: the closest published or independent work and the difference from the result here. Link primary sources.

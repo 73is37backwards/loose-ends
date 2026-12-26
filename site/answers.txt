@@ -49,7 +49,7 @@ nathanson_linear_forms_comparison | Yes, in both directions, whenever the forms 
 nathanson_product_intersections | Exactly in those where every element has, for each number of factors, only finitely many minimal sets of factors.
 nathanson_rminimal_bases | Yes. For every order $h\ge3$ and every $r\ge2$ there is a basis that survives losing any $r-1$ members and fails after losing any $r$.
 nonconcave_gini_hardy | For Gini means with two negative parameters there is an exact formula. With parameters $-1$ and $-2$, the sum of the averages is at most $3/2$ of the original sum.
-numerical_semigroup_high_gaps | Yes, when all its special gaps lie in the upper half. In general the question is still open.
+numerical_semigroup_high_gaps | Yes. Dong proved it for every numerical semigroup; the proof here covers those with all their special gaps in the upper half.
 oller_grau_trailing_zeros | Further than conjectured. In an explicit example the shortfall has two digits in base 2310, where the conjecture allowed one.
 oneill_spiro_diagonal | No. For one of the two arrangements the minimum is larger than the predicted $n^2/6$, and for the other it falls below it again and again.
 oneill_spiro_matching | The family that was conjectured, and no other up to rotation, once the polygon has enough corners.
