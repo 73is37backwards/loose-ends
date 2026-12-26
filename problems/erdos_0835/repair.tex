@@ -793,8 +793,10 @@ $t=1$ this gives the first two rows of the table. Let $t=2$, and let $A,C$ be th
 blocks. They are not adjacent. If they have $s$ common neighbors in $\cS$, then
 $b=2k-2-s$, so $s=1$ or $s=2$. Conversely, given two nonadjacent $k$-sets $A,C$ that are not blocks of $\cS$ and have
 $s\in\{1,2\}$ common neighbors in $\cS$, insert them and delete their neighbors in $\cS$. No
-block of $\cS$ can be added back. If another set could be added, we would have
-$t=3$ with a smaller deficiency, against Step~4. So this packing is maximal.
+block of $\cS$ can be added back. If another set could be added, the new packing
+would have three blocks outside $\cS$ and deficiency at most $2k-4$. The inequality for $b$ in
+Step~4 holds for every full system, and for $t=3$ its right side is greater than $2k-3$, a
+contradiction. So this packing is maximal.
 
 \emph{Step 6: counting.} Fix one of the $Q$ sets $A$ that are not blocks. It has $k$ neighbors in $\cS$, and any two
 of them are at distance two. Their four common neighbors form a square that contains $A$. None of
@@ -826,11 +828,11 @@ $k=16$ it completes any packing with at least $35{,}357{,}656$ blocks without re
 in the table. The names are \lean{distance}, \lean{distance_matching}, \lean{distance16} and
 \lean{distance18}, all in \lean{Erdos835.Trade}.
 \end{itemize}
-The rest is proved only on paper. This includes Theorem~\ref{repair}, the equality case of
+The following are proved only on paper: Theorem~\ref{repair}, the equality case of
 Theorem~\ref{leave}, the uniqueness in Theorem~\ref{short}, the second bound of
-Theorem~\ref{concentration}, the bound $69{,}632$ and Theorem~\ref{fourlargest}. The scripts
-\lean{check_completion.py}, \lean{check_shortening.py} and \lean{check_distance.py} test small
-cases, and no proof depends on them.
+Theorem~\ref{concentration}, the bound $69{,}632$ and Theorem~\ref{fourlargest}. Small cases are
+tested by the scripts \lean{check_completion.py}, \lean{check_shortening.py} and
+\lean{check_distance.py}. No proof depends on them.
 
 \section*{AI disclosure}
 AI tools helped explore the problem, develop the proofs, write and check the Lean code, and draft
