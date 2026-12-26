@@ -19,11 +19,15 @@ lake build
 lake env lean .github/axioms.lean
 ```
 
-For paper builds and repository conventions, see [AGENTS.md](AGENTS.md).
+For repository conventions, see [AGENTS.md](AGENTS.md).
 
 ## Reference
 
 - [Palomar entries](palomar/) · [Citation](CITATION.cff) · [License](LICENSE)
 - [Report a correction](https://github.com/73is37backwards/loose-ends/issues)
 
-Each problem page states its authorship. Results marked `Author: none` are AI-generated.
+## Authorship
+
+I maintain this repository and take responsibility for the results that carry my name: I helped solve them and checked that they are correct. The other results were obtained with AI, and that responsibility does not extend to them. Claims of priority may be wrong; if you know of earlier work, please [tell me](https://github.com/73is37backwards/loose-ends/issues).
+
+Álex Lidón Murcia
