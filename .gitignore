@@ -1,5 +1,4 @@
 .lake/
-.DS_Store
 
 # compiled scripts: files without an extension under problems/
 problems/**/*
@@ -9,3 +8,6 @@ problems/**/*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Finder files; last, because the rules for problems/ would bring them back
+.DS_Store
