@@ -1,111 +1,128 @@
-\documentclass[11pt]{amsart}
-\usepackage{amssymb}
-\usepackage[margin=1.2in]{geometry}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[margin=28mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1em}
+\author{\'Alex Lid\'on Murcia}
+% End of the common preamble. Macros of this paper go below.
 
-\title{Erd\H{o}s Problem \#835: the cases $k=10$ and $k=12$}
-\author{Álex Lidón Murcia}
-\date{27 November 2026}
+\title[Erd\H{o}s Problem \#835: $k=10$ and $k=12$]{Erd\H{o}s Problem \#835: the cases $k=10$ and $k=12$}
+\date{First version: 27 November 2026. This version: 26 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Erd\H{o}s asked whether there is some $k>2$ for which the $k$-subsets of
+Erd\H{o}s asked whether, for some $k>2$, the $k$-subsets of
 $\{1,\dots,2k\}$ can be colored with $k+1$ colors so that every
-$(k+1)$-subset sees all $k+1$ colors; equivalently, whether
-$\chi(J(2k,k))=k+1$. Elementary arguments leave only $k\ge 10$ with $k+1$ prime. We
-observe that every color class of such a coloring is a Steiner system
-$S(k-1,k,2k)$, so that taking derived designs produces a Steiner system
-$S(4,5,k+5)$. Since neither $S(4,5,15)$ nor $S(4,5,17)$ exists, $k=10$ and
-$k=12$ are impossible. Both cases were already excluded by J{\o}rgensen's
-upper bounds for the independence numbers of Johnson graphs; the proof here is
-independent of those bounds. The reduction has been checked in Lean~4.
+$(k+1)$-subset sees all the colors. Earlier results leave only the $k\ge10$ with
+$k+1$ prime. We give a short proof that $k=10$ and $k=12$ are impossible.
+In such a coloring every color class is a Steiner system $S(k-1,k,2k)$.
+Fixing points one at a time then produces a Steiner system $S(4,5,k+5)$,
+and neither $S(4,5,15)$ nor $S(4,5,17)$ exists. Both cases were already
+excluded by J{\o}rgensen's bounds for independent sets in Johnson graphs; the
+proof here does not use those bounds. The reduction is checked in Lean~4.
 \end{abstract}
 
 \maketitle
 
-\section{The problem}
+\section{Introduction}
 
-For $k\ge1$ say that $k$ has \emph{property $P(k)$} if there is a map
-$c$ from the $k$-subsets of $[2k]=\{1,\dots,2k\}$ to a set of $k+1$ colors
-such that, for every $(k+1)$-subset $A\subseteq[2k]$, the $k$-subsets of $A$
-receive all $k+1$ colors. Erd\H{o}s asked whether $P(k)$ holds for some
-$k>2$ (Problem \#835 on erdosproblems.com). Two $k$-subsets lie in a common
-$(k+1)$-set exactly when they meet in $k-1$ points, so $P(k)$ says precisely
-that the Johnson graph $J(2k,k)$ has chromatic number $k+1$, its clique
+Write $[2k]=\{1,\dots,2k\}$. For $k\ge1$ let $P(k)$ be the following property:
+the $k$-subsets of $[2k]$ can be colored with $k+1$ colors so that, for every
+$(k+1)$-subset $A$ of $[2k]$, the $k$-subsets of $A$ receive all $k+1$ colors.
+Erd\H{o}s asked whether $P(k)$ holds for some $k>2$. This is Problem~\#835 on
+erdosproblems.com.
+
+There is an equivalent formulation with graphs. The Johnson graph $J(2k,k)$
+has the $k$-subsets of $[2k]$ as vertices, and two of them are adjacent when
+they share $k-1$ points, that is, when both lie in a common $(k+1)$-set. So
+$P(k)$ says that $J(2k,k)$ has chromatic number $k+1$, which is also its clique
 number.
 
-It is known that $P(k)$ fails for $3\le k\le 9$, for every odd $k$, and, by a
-result of Ma and Tang~\cite{MT}, whenever $k+1$ is composite. These results leave
-$k\ge 10$ with $k+1$ prime. The first two of these cases, $k=10$ and $k=12$, were
-excluded by J{\o}rgensen \cite[Proposition~4.5 and Example~4.6]{J}, who proved
-$\alpha(J(20,10))\le16652$ and $\alpha(J(24,12))\le207078$: a coloring as above
-would give independent sets of sizes $\binom{20}{10}/11=16796$ and
-$\binom{24}{12}/13=208012$. We give a different proof.
-
 \begin{theorem}\label{thm:main}
-$P(10)$ and $P(12)$ are false. Equivalently, $\chi(J(20,10))\ge 12$ and
-$\chi(J(24,12))\ge 14$.
+$P(10)$ and $P(12)$ are false. Equivalently,
+\[
+\chi(J(20,10))\ge 12\qquad\text{and}\qquad \chi(J(24,12))\ge 14.
+\]
 \end{theorem}
 
-\begin{sloppypar}
-The same argument was found independently in pull request \#8338 to the
-\texttt{formal-conjectures} repository (November 2026).
-\end{sloppypar}
+The proof has two steps. Each color class turns out to be a Steiner system, a
+very regular family of sets. Fixing some of the points then gives a smaller
+Steiner system, and for $k=10$ and $k=12$ that smaller system is known not to
+exist. The question remains open for $k=16$, and Section~\ref{sec:limits}
+explains why this argument does not reach it.
 
-A Steiner system $S(t,K,v)$ is a family of $K$-subsets (blocks) of a
-$v$-set such that every $t$-subset lies in exactly one block.
+\subsection*{Prior work}
+It was known that $P(k)$ fails for $3\le k\le 9$, for every odd $k$, and, by a
+result of Ma and Tang~\cite{MT}, whenever $k+1$ is composite. This leaves the
+$k\ge10$ with $k+1$ prime, and $k=10$ and $k=12$ are the first two. J{\o}rgensen
+\cite[Proposition~4.5 and Example~4.6]{J} excluded both, by proving
+$\alpha(J(20,10))\le16652$ and $\alpha(J(24,12))\le207078$, whereas $P(10)$ and
+$P(12)$ would give independent sets of sizes $\binom{20}{10}/11=16796$ and
+$\binom{24}{12}/13=208012$. Theorem~\ref{thm:main} is therefore not new; what we
+offer is a different proof. The same argument was found independently, one day
+before the first version of this paper, in pull request \#8338 to the
+\texttt{formal-conjectures} repository (26 November 2026).
 
 \section{Color classes are Steiner systems}
 
+A \emph{Steiner system} $S(t,K,v)$ is a family of $K$-subsets of a $v$-set,
+called \emph{blocks}, such that every $t$-subset lies in exactly one block.
+
 \begin{lemma}\label{lem:adjacent}
-Assume $P(k)$, witnessed by $c$. If $S\ne T$ are $k$-subsets with
+Let $c$ be a coloring with property $P(k)$. If $S$ and $T$ are $k$-subsets with
 $|S\cup T|=k+1$, then $c(S)\ne c(T)$.
 \end{lemma}
 
 \begin{proof}
-The set $A=S\cup T$ has exactly $k+1$ subsets of size $k$, and by $P(k)$
-they receive all $k+1$ colors. Hence $c$ is injective on them, and in
-particular $c(S)\ne c(T)$.
+The set $S\cup T$ has exactly $k+1$ subsets of size $k$, and together they
+receive all $k+1$ colors. So no color is repeated among them. Both $S$ and $T$
+are among these subsets, and they are different.
 \end{proof}
 
 \begin{proposition}\label{prop:steiner}
-Assume $P(k)$, witnessed by $c$. For every color $i$ the class
-$\mathcal C_i=\{S : c(S)=i\}$ is a Steiner system $S(k-1,k,2k)$.
+Let $c$ be a coloring with property $P(k)$. Then each color class is a Steiner
+system $S(k-1,k,2k)$.
 \end{proposition}
 
 \begin{proof}
-Let $U$ be a $(k-1)$-subset of $[2k]$. The $k$-sets containing $U$ are the
-sets $U\cup\{y\}$ with $y\notin U$, and there are $k+1$ of them. Any two of
-them have union of size $k+1$, so by Lemma~\ref{lem:adjacent} their colors
-are pairwise distinct. Thus these $k+1$ sets carry $k+1$ distinct colors,
-which must be all of them, each exactly once. In particular exactly one
-member of $\mathcal C_i$ contains $U$.
+Let $U$ be a $(k-1)$-subset of $[2k]$. We must show that each color appears
+exactly once among the $k$-sets containing $U$. These are the $k+1$ sets
+$U\cup\{y\}$ with $y\notin U$. Any two of them have a union of size $k+1$, so
+they have different colors by Lemma~\ref{lem:adjacent}. There are $k+1$ sets
+and $k+1$ colors, so each color appears exactly once.
 \end{proof}
 
-Conversely, a partition of the $k$-subsets of $[2k]$ into $k+1$ Steiner
-systems $S(k-1,k,2k)$ (a \emph{large set}) gives a coloring with property
-$P(k)$, by the same argument read backwards. So $P(k)$ is equivalent to the
-existence of a large set of $S(k-1,k,2k)$.
+The converse also holds. If the $k$-subsets of $[2k]$ are partitioned into
+$k+1$ Steiner systems $S(k-1,k,2k)$, color each set by the system it belongs
+to. Two $k$-subsets of the same $(k+1)$-set share $k-1$ points, so they lie in
+different systems, and the $k+1$ subsets receive all the colors. Such a
+partition is called a \emph{large set} of Steiner systems. So $P(k)$ holds if
+and only if there is a large set of $S(k-1,k,2k)$.
 
-\section{Derived designs}
+\section{Fixing points}
 
 \begin{lemma}\label{lem:derived}
 If an $S(t+1,K+1,v+1)$ exists, then so does an $S(t,K,v)$.
 \end{lemma}
 
 \begin{proof}
-Fix a point $x$ and keep the blocks through $x$, with $x$ removed. A
-$t$-set $T$ avoiding $x$ lies in such a derived block $B\setminus\{x\}$ if
-and only if $T\cup\{x\}\subseteq B$, and $T\cup\{x\}$ lies in exactly one
-block.
+Fix a point $x$. Keep the blocks that contain $x$, and remove $x$ from each.
+Let $T$ be a $t$-set that does not contain $x$. Then $T$ lies in the new block
+$B\setminus\{x\}$ exactly when $T\cup\{x\}$ lies in $B$, and $T\cup\{x\}$ lies
+in exactly one block.
 \end{proof}
 
 \begin{corollary}\label{cor:chain}
@@ -114,71 +131,71 @@ $S(t,t+1,k+1+t)$ exists.
 \end{corollary}
 
 \begin{proof}
-Start from the system $S(k-1,k,2k)$ given by
-Proposition~\ref{prop:steiner} and apply Lemma~\ref{lem:derived}
-$k-1-t$ times.
+Start from the $S(k-1,k,2k)$ given by Proposition~\ref{prop:steiner} and apply
+Lemma~\ref{lem:derived} $k-1-t$ times.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Take $t=4$ in Corollary~\ref{cor:chain}. Property $P(10)$ would give an
-$S(4,5,15)$ and $P(12)$ an $S(4,5,17)$. Neither exists. The nonexistence of
-$S(4,5,15)$ is due to Mendelsohn and Hung~\cite{MH}, and that of
-$S(4,5,17)$ to \"Osterg\aa rd and Pottonen~\cite{OP}.
+Take $t=4$ in Corollary~\ref{cor:chain}. Then $P(10)$ would give an
+$S(4,5,15)$, which does not exist by Mendelsohn and Hung~\cite{MH}, and $P(12)$
+would give an $S(4,5,17)$, which does not exist by \"Osterg\aa rd and
+Pottonen~\cite{OP}.
 \end{proof}
 
-\section{Remarks}
+\section{Limits of the method and two remarks}\label{sec:limits}
+
+For $k=16$ the same argument would need the nonexistence of an $S(4,5,21)$. For
+$k=18$ the systems $S(4,5,23)$ and $S(5,6,24)$ do exist, so one would have to
+rule out an $S(6,7,25)$. As far as we know, both questions are open. In the
+other direction, a solution would be remarkable: by Corollary~\ref{cor:chain}
+with $t=6$, property $P(k)$ for any $k\ge7$ would give an $S(6,7,k+7)$, and no
+nontrivial Steiner system with $t\ge 6$ has been constructed explicitly.
 
 \begin{remark}
-The divisibility conditions for an $S(k-1,k,2k)$ read
-$\binom{k+j}{j}\big/(k+1)\in\mathbb Z$ for $1\le j\le k$, and these hold if
-and only if $k+1$ is prime. Together with Proposition~\ref{prop:steiner}
-this gives another proof that $P(k)$ fails when $k+1$ is composite.
+Proposition~\ref{prop:steiner} also shows that $P(k)$ fails when $k+1$ is
+composite. The divisibility conditions for an $S(k-1,k,2k)$ say that
+$\binom{k+j}{j}/(k+1)$ is an integer for $1\le j\le k$, and this holds if and
+only if $k+1$ is prime.
 \end{remark}
 
 \begin{remark}
-Deriving a large set gives a large set again. For $k=4$, deriving once
-produces a large set of Steiner triple systems of order $7$, which does not
-exist; this is another proof that $P(4)$ fails.
-\end{remark}
-
-\begin{remark}
-The method stops at $k=16$, which would need an $S(4,5,21)$, and at $k=18$,
-where $S(4,5,23)$ and $S(5,6,24)$ both exist and one would need to rule out
-an $S(6,7,25)$. As far as we know, these existence questions are open. More
-generally, Corollary~\ref{cor:chain} with $t=6$ shows that $P(k)$ for any
-$k\ge7$ would give a Steiner system $S(6,7,k+7)$, and no nontrivial Steiner
-system with $t\ge 6$ has been constructed explicitly.
+Fixing a point in every system of a large set gives a large set again. For
+$k=4$, doing this once gives a large set of Steiner triple systems on $7$
+points. None exists, so this is another proof that $P(4)$ fails.
 \end{remark}
 
 \section{Formal verification}
 
 Proposition~\ref{prop:steiner}, Lemma~\ref{lem:derived} and
-Corollary~\ref{cor:chain} are formalized in Lean~4 with Mathlib, with no
-\texttt{sorry} and no axioms beyond the standard ones. The definition of
-$P(k)$ is copied verbatim from the \texttt{formal-conjectures} repository.
-The two nonexistence results enter only as explicit hypotheses.
-
-The same argument was found independently, a day earlier, in pull request
-\#8338 of the \texttt{formal-conjectures} repository (26 November 2026).
+Corollary~\ref{cor:chain} are checked in Lean~4 with Mathlib, using only the
+standard axioms. The definition of $P(k)$ is copied verbatim from the
+\texttt{formal-conjectures} repository. The nonexistence of $S(4,5,15)$ and
+$S(4,5,17)$ is not formalized; both facts enter as explicit hypotheses.
 
 \section*{AI disclosure}
-AI tools (Claude, Anthropic) assisted with exploration, proof development,
-Lean formalization, checks and drafting. The author takes
-responsibility for the content.
+Claude (Anthropic) helped explore the problem, develop the proof, write and
+check the Lean code, and draft the text. The author has checked the paper and
+takes responsibility for its content.
 
 \begin{thebibliography}{9}
-\bibitem{J} S.~F.~J{\o}rgensen, \emph{On the clique covering numbers of Johnson
-graphs}, Des. Codes Cryptogr. (2025),
+\raggedright
+\bibitem{J}
+S.~F.~J{\o}rgensen, \emph{On the clique covering numbers of Johnson graphs},
+Des. Codes Cryptogr. (2025).
 \href{https://doi.org/10.1007/s10623-025-01663-3}{doi:10.1007/s10623-025-01663-3};
 \href{https://arxiv.org/abs/2502.15019}{arXiv:2502.15019}.
-\bibitem{MH} N.~S.~Mendelsohn and S.~H.~Y.~Hung, \emph{On the Steiner systems
-$S(3,4,14)$ and $S(4,5,15)$}, Utilitas Math. \textbf{1} (1972), 5--95.
-\bibitem{OP} P.~R.~J.~\"Osterg\aa rd and O.~Pottonen, \emph{There exists no
-Steiner system $S(4,5,17)$}, J. Combin. Theory Ser. A \textbf{115} (2008),
-1570--1573.
-\bibitem{MT} J.~Ma and Q.~Tang,
-\href{https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf}{\emph{A
-note on Erd\H{o}s problem 835}}, preprint, 2025.
+
+\bibitem{MT}
+J.~Ma and Q.~Tang, \emph{A note on Erd\H{o}s problem 835}, preprint, 2025.
+\href{https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf}{Available on GitHub}.
+
+\bibitem{MH}
+N.~S.~Mendelsohn and S.~H.~Y.~Hung, \emph{On the Steiner systems $S(3,4,14)$ and
+$S(4,5,15)$}, Utilitas Math. \textbf{1} (1972), 5--95.
+
+\bibitem{OP}
+P.~R.~J.~\"Osterg\aa rd and O.~Pottonen, \emph{There exists no Steiner system
+$S(4,5,17)$}, J. Combin. Theory Ser. A \textbf{115} (2008), 1570--1573.
 \end{thebibliography}
 
 \end{document}

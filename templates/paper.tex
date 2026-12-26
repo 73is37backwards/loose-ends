@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1em}
+\author{\'Alex Lid\'on Murcia}
+% End of the common preamble. Macros of this paper go below.
+
+\title{What is proved, in one line}
+\date{First version: 1 January 2026. This version: 1 January 2026}
+
+\begin{document}
+
+\begin{abstract}
+The question, the answer and the idea that makes the proof work.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The question, with the definitions needed to read the main theorem.
+
+\begin{theorem}\label{thm:main}
+The main result, with all its hypotheses.
+\end{theorem}
+
+The idea of the proof, and what remains open.
+
+\subsection*{Prior work}
+Who asked the question, what was known, and what is new here.
+
+\section{A title that says what the section does}
+
+The proof.
+
+\section{Formal verification}
+
+What Lean checks, by the name of its theorem, and what it does not.
+
+\section*{AI disclosure}
+Which tool helped, and with what. The author has checked the paper and
+takes responsibility for its content.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Key}
+A.~Author, \emph{Title}, Journal \textbf{1} (2026), 1--10.
+\href{https://doi.org/10.0000/example}{doi:10.0000/example}.
+\end{thebibliography}
+
+\end{document}

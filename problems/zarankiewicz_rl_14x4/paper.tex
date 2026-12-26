@@ -1,84 +1,73 @@
 \documentclass[11pt,a4paper]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amssymb,booktabs}
-\usepackage[expansion=false]{microtype}
-\usepackage[body={145mm,222mm},centering]{geometry}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[margin=28mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The recursive-line Zarankiewicz number at 14 by 4},
-  pdfauthor={Álex Lidón Murcia},pdfsubject={Extremal combinatorics; formal proof}}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{calculation}[theorem]{Finite calculation}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1em}
+\author{\'Alex Lid\'on Murcia}
+% End of the common preamble. Macros of this paper go below.
 \newcommand{\rl}{z_{\mathrm{RL}}}
 \newcommand{\adm}{\mathrm{(RW3^{+})}}
-\newcommand{\PP}{\mathsf P}
-\newcommand{\SSS}{\mathsf S}
-\newcommand{\cP}{\mathcal P}
 \newcommand{\cR}{\mathcal R}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\cF}{\mathcal F}
 \newcommand{\rp}{\rho}
 \newcommand{\blank}{\circ}
 \newcommand{\one}{\bullet}
-\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\src}[1]{\texttt{#1}}
 \newcommand{\mstar}{M_*}
-\setlength{\emergencystretch}{1em}
-\allowdisplaybreaks[2]
-\title[The recursive-line number at $14\times4$]{The recursive-line Zarankiewicz number at $14\times4$}
-\author{\'Alex Lid\'on Murcia}
-\date{13 December 2026}
 \subjclass[2020]{Primary 05C35; Secondary 05C70, 05C85}
 \keywords{Zarankiewicz number, recursive-line admissibility, extremal bipartite graph,
  linear obstruction, Lean formalization}
+
+\title[The recursive-line number at $14\times4$]{The recursive-line Zarankiewicz number at $14\times4$}
+\date{First version: 13 December 2026. This version: 26 December 2026}
+
 \begin{document}
+
 \begin{abstract}
-We prove that the strengthened recursive-line Zarankiewicz number
-$\rl(14,4)$ is $37$, answering Problem~5.1 of Chen and Chen.
-Together with their eventual formula, this shows that its range of
-validity starts at $15$ rows. The new ingredient is the upper bound.
-If a $38$-edge display existed, a dimension count would give a nonzero
-rational matrix whose entries sum to zero. The recursive rules instead
-force its only nonzero entries to be two equal numbers. We verify the
-known lower bound on an explicit display and formalize both bounds
-in Lean~4.
+We prove that the strengthened recursive-line Zarankiewicz number $\rl(14,4)$ is
+$37$. This answers Problem~5.1 of Chen and Chen, who had shown that it is $37$ or
+$38$. Together with their formula for large $m$, it shows that the formula holds
+from $m=15$ on and fails at $m=14$. The new part is the upper bound. From a display
+with $38$ edges we would obtain, by counting dimensions, a nonzero rational matrix
+whose entries add up to zero. But the recursive rules force the nonzero entries of that
+matrix to be two equal numbers, whose sum is not zero. We also check the known
+lower bound on an explicit display. Both bounds are formalized in Lean~4.
 \end{abstract}
+
 \maketitle
 
-\section{The exceptional order}\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
-A maximum $C_4$-free subgraph of a complete bipartite graph may be drawn
-as dots in a rectangular array. In the recursive-line problem of
-L\"ofberg and Qi~\cite{LQ}, one augments the dots by a matching of unused
-cells. A pair may join cells even on the same row or column. Its two cells
-must be identified by specified rules, and different selected edges,
-including the original dots, must be certified orthogonal. These last
-requirements distinguish this problem from counting the cells available
-for the matching.
+Draw a bipartite graph with parts of sizes $m$ and $4$ as a set of dots in an
+$m\times4$ array. The graph contains no $4$-cycle exactly when no rectangle has dots
+at its four corners. The largest number of dots with this property is the classical
+Zarankiewicz number $z(m,4)$.
 
-In the notation of \cite[Definitions 2.1--2.2]{CC}, whose rules we give
-below, the result is as follows.
+In the recursive-line problem of L\"ofberg and Qi~\cite{LQ} one starts with such a
+largest set of dots and adds disjoint pairs of unused cells. The two cells of a pair may
+lie anywhere, even on the same row or column. Each dot and each pair counts as one
+edge. The pairs are not arbitrary: starting from a few basic facts, certain rules must
+be able to \emph{identify} the two cells of each pair and to certify that different
+edges are \emph{orthogonal}. The largest possible number of edges is $\rl(m,4)$.
+Section~\ref{sec:rules} gives the exact rules, which are those of
+\cite[Definitions 2.1--2.2]{CC}.
 
 \begin{theorem}\label{th:main}
-Under the strengthened closure $\adm$, one has
+Under the strengthened closure $\adm$,
 \[
                        \rl(14,4)=37 .
 \]
 \end{theorem}
-
-Chen and Chen established the lower bound and left the interval
-$[37,38]$ in \cite[Table 1 and Problem 5.1]{CC}. They also reported
-excluding the skeleton type $(0,0,0,8)$, where the entries count the
-single-dot rows by column, up to relabeling. The interval is also recorded by Lebedev~\cite[Section 9.1, proof of
-Corollary 9.2]{Leb}, by Ouyang and Qi~\cite[Table 2]{OQ}, and in the
-survey of known four-column values in~\cite[Section 1]{MQO}. The argument below treats all dot skeletons at once
-and does not use that earlier exclusion.
 
 \begin{corollary}\label{cor:threshold}
 The stabilization threshold
@@ -88,80 +77,88 @@ The stabilization threshold
 \]
 is $15$.
 \end{corollary}
+
 \begin{proof}
-The formula holds for all $m\ge15$ by \cite[Theorem 1.1]{CC}.
-At $m=14$ its right hand side is $38$, contrary to equality by
-Theorem~\ref{th:main}. This is precisely the alternative in
-\cite[Section 5.1]{CC}.
+The formula holds for all $m\ge15$ by \cite[Theorem 1.1]{CC}. At $m=14$ it would give
+$38$, which contradicts Theorem~\ref{th:main}.
 \end{proof}
 
-The proof of Theorem~\ref{th:main} is independent of the cited eventual
-formula. We give an explicit verification of the lower bound in
-Section~\ref{sec:witness}. The upper bound in Section~\ref{sec:linear} uses a rank
-obstruction for the entire display, independent of how the
-single-dot positions are distributed.
+A display with $38$ edges would have to use every cell of the array. The idea of the
+upper bound is to attach a rational variable to each cell and to turn each pair into
+linear equations. The rules make these equations cheap: each pair costs at most three
+dimensions, so at least two dimensions of solutions remain. This allows us to choose a
+nonzero solution with sum zero. On the other hand, all the facts together
+force any nonzero solution to have exactly two nonzero entries, equal to each other.
+This is a contradiction. The argument needs no computer search and does not depend on
+how the dots are arranged.
 
-\section{The closure and its rectangle form}\label{sec:rules}
+\subsection*{Prior work}
+Chen and Chen proved $37\le\rl(14,4)\le38$ and asked for the exact value
+\cite[Table 1 and Problem 5.1]{CC}. They also reported that no display with $38$ edges
+exists when the eight rows with a single dot all have it in the same column. We do not use that
+case. The same interval is recorded by Lebedev~\cite[Section 9.1, proof of
+Corollary 9.2]{Leb}, by Ouyang and Qi~\cite[Table 2]{OQ}, and in the survey of known
+four-column values in~\cite[Section 1]{MQO}. The equivalence between
+Corollary~\ref{cor:threshold} and the value at $14$ is in \cite[Section 5.1]{CC}. Only
+that corollary uses their formula for large $m$; our proof of Theorem~\ref{th:main}
+does not.
 
-Write $[m]=\{1,\ldots,m\}$. A \emph{display} on $[m]\times[4]$ has a
-set $E_1$ of dots, called one-edges, and a set $E_2$ of pairwise disjoint
-unordered pairs of distinct non-dot cells, called two-edges.
-We often write $xy$ for $\{x,y\}$. A cell is \emph{occupied} if it is
-a dot or an endpoint of a pair; the other cells are \emph{holes}.
-Each dot is a separate selected edge, even though we use the same symbol
-for every dot. A rectangle always has two distinct rows and two distinct
-columns. The dots are $C_4$-free if no rectangle consists of four dots.
-The maximum number of such dots is denoted by $z(m,4)$. A display
-is called \emph{limited} when $|E_1|=z(m,4)$.
+\section{The rules}\label{sec:rules}
+
+\subsection{Displays}
+Write $[m]=\{1,\ldots,m\}$. A \emph{display} on $[m]\times[4]$ consists of a set $E_1$
+of cells, called \emph{dots}, and a set $E_2$ of disjoint \emph{pairs} of other cells.
+We write $xy$ for the pair $\{x,y\}$. The \emph{edges} of the display are its dots, each
+one a separate edge, and its pairs. A cell is \emph{occupied} if it is a dot or belongs
+to a pair; the other cells are \emph{holes}. A rectangle always has two different rows
+and two different columns. The dots are \emph{$C_4$-free} if no rectangle has four dots,
+and the largest number of $C_4$-free dots is $z(m,4)$. A display is \emph{limited} if
+$|E_1|=z(m,4)$.
+
+\subsection{The closure}
+The rules produce facts of two kinds about occupied cells: $x\sim y$ ($x$ and $y$ are
+identified) and $x\perp y$ ($x$ and $y$ are orthogonal). For two different occupied cells
+$x,y$, the \emph{prescribed fact} is $x\sim y$ if $xy$ is a pair and $x\perp y$ otherwise.
+This is the fact we would like to certify.
 
 \begin{definition}[{\cite[Definitions 4.1, 4.2, 4.5, 4.11]{LQ};
 \cite[Section 2]{CC}}]\label{def:closure}
-Start with equality and no certified orthogonalities on occupied cells.
-Close under equivalence for $\sim$, symmetry for $\perp$, and the rules
-below. The \emph{prescribed fact} for distinct occupied cells $x,y$ is
-$x\sim y$ if $xy\in E_2$ and $x\perp y$ otherwise.
+Start with equality and no orthogonalities. Close under equivalence for $\sim$, symmetry
+for $\perp$, and the following rules.
 \begin{enumerate}
-\item On a common row or column certify the prescribed fact.
+\item If two occupied cells share a row or a column, certify their prescribed fact.
 \item From $x\sim x'$, $y\sim y'$ and $x'\perp y'$ infer $x\perp y$.
-\item For an occupied diagonal of a rectangle certify its prescribed
-fact if the opposite diagonal contains a hole or has its prescribed
-fact certified.
-\item If both diagonals are two-edges, identify the two endpoints of
-each diagonal simultaneously, without identifying the diagonals with
-one another.
+\item Certify the prescribed fact of an occupied diagonal of a rectangle if the opposite
+diagonal contains a hole or has its prescribed fact certified.
+\item If both diagonals of a rectangle are pairs, identify the two cells of each diagonal
+at the same time. The two diagonals are not identified with each other.
 \end{enumerate}
-Only the least closure, i.e.\ finite derivations, is used. Condition
-$\adm$ requires every two-edge to be identified, distinct selected edges
-to be in distinct classes, and some representatives of any two different
-selected edges to be certified orthogonal. Then $\rl(m,4)$ is the maximum
-of $|E_1|+|E_2|$ over displays satisfying $\adm$ with $C_4$-free dots and
-$|E_1|=z(m,4)$.
+Only facts with a finite derivation count. Condition $\adm$ requires that the two cells
+of every pair are identified, that different edges lie in different classes, and that any
+two different edges have representatives certified orthogonal. Then $\rl(m,4)$ is the
+maximum of $|E_1|+|E_2|$ over the limited displays with $C_4$-free dots that satisfy
+$\adm$. We call a display \emph{admissible} if it satisfies $\adm$.
 \end{definition}
 
-The rules apply unchanged to arrays with fewer columns and make sense
-without the density or $C_4$ condition.
-The distinction is useful when testing a subdisplay.
-All identifications of distinct cells join the endpoints of a selected
-pair: this follows inductively since the pairs are disjoint. Orthogonality
-is only ever inferred between different selected edges, so a substitution
-through $\sim$ stays between these same two edges.
-In particular $\adm$ is equivalent to certification of the prescribed
-fact for \emph{every} two distinct occupied cells. Indeed, once a selected
-pair has been identified, rule 2 transfers orthogonality from one
-representative to either one.
+The rules make sense without the conditions on the dots, and also for arrays with fewer
+columns.
 
-Let $\cR$ be the set of rectangles, and let $0$ be a symbol outside
-$\cR$. Write $\rp(x,y)=0$ for a common line (a row or a column), and
-otherwise let $\rp(x,y)$ be the rectangle having $xy$ as a diagonal.
-A rectangle is \emph{grounded} when both its occupied diagonals
-(if any) have their prescribed facts. As a single fact on either
-diagonal suffices by rule 3, we can work with one symbol per rectangle.
-This concerns whether facts are known, not whether the two prescribed
-values are equal.
+Two simple observations will be used often. First, the rules only identify cells of the
+same pair, because pairs are disjoint, and they only certify orthogonality between
+different edges. Second, once the cells of a pair are identified, rule 2 moves
+orthogonality from one of them to the other. So $\adm$ holds if and only if the
+prescribed fact of \emph{every} two different occupied cells is certified.
 
-Put $K_0=\{0\}$ together with all rectangles having a hole and all
-rectangles whose two diagonals are selected pairs. Starting from this
-set iterate
+\subsection{One symbol per rectangle}
+By rule 3, certifying one occupied diagonal of a rectangle certifies the other. We can
+therefore record facts by rectangles. Let $\cR$ be the set of rectangles and let $0$ be an
+extra symbol. For two different cells $x,y$ put $\rp(x,y)=0$ if they share a row or a
+column; otherwise let $\rp(x,y)$ be the rectangle with diagonal $xy$. A rectangle is
+\emph{grounded} when its occupied diagonals, if any, have their prescribed facts
+certified. The two facts need not be of the same kind.
+
+Let $K_0$ contain $0$, all rectangles with a hole, and all rectangles whose two diagonals
+are pairs. Then iterate
 \begin{equation}\label{eq:fixed}
  K_{i+1}=K_i\ \cup\
  \left\{\rp(y,z):
@@ -170,71 +167,67 @@ set iterate
   \rp(x,y)\in K_i,\quad \rp(x,z)\in K_i
  \end{array}\right\},
 \end{equation}
-where both orders of $x,y$ are used for each pair. Write $K_\infty$
-for the stationary set.
+using both orders of $x,y$ for each pair. Let $K_\infty$ be the final set.
 
 \begin{lemma}\label{lem:fixed}
-A display satisfies $\adm$ if and only if $K_\infty=\{0\}\cup\cR$.
-One may also insert newly justified symbols immediately, provided that
-the procedure stops only when no insertion is possible.
+A display satisfies $\adm$ if and only if $K_\infty=\{0\}\cup\cR$. The symbols may also be
+added one at a time, in any order, as long as we stop only when nothing can be added.
 \end{lemma}
+
 \begin{proof}
-Lines, holes and complementary pairs justify $K_0$. In
-\eqref{eq:fixed} the fact for $x,y$ is an identification, while the
-one for $x,z$ is an orthogonality by disjointness. Rule 2 gives the
-orthogonality for $y,z$ and rule 3 supplies the other diagonal if needed.
-Thus every insertion is justified. Conversely, an application of rule 2
-can change two representatives, but is then the composition of two
-single substitutions. Nontrivial equivalences require no longer chains,
-since every class has at most two cells. The other rules are already
-accounted for in $K_0$ or by the use of a single rectangle symbol.
-Induction on a derivation now gives the reverse inclusion. Each insertion
-enlarges a finite set and every stationary set containing $K_0$ contains
-every $K_i$. This also proves the assertion about the order.
+First, every symbol added is justified. Rules 1, 3 and 4 justify $K_0$. In
+\eqref{eq:fixed}, the fact for $x,y$ is an identification, and the fact for $x,z$ is an
+orthogonality because pairs are disjoint. Rule 2 gives the orthogonality of $y$ and $z$,
+and rule 3 gives the other diagonal if it is occupied.
+
+Conversely, consider a derivation with the rules. An application of rule 2 may change both
+cells, but it is then two applications that change one cell each. Longer chains of
+identifications are not needed, since every class has at most two cells. The other rules
+are covered by $K_0$ or by using one symbol for both diagonals. By induction on the
+derivation, every certified fact has its symbol in $K_\infty$.
+
+For the last statement, any set that contains $K_0$ and to which nothing can be added
+contains every $K_i$. Since the set of symbols is finite, every order ends with the same
+set.
 \end{proof}
 
-\section{Skeletons and the lower bound}\label{sec:witness}
+\section{Extremal dots and the lower bound}\label{sec:witness}
 
-The formula goes back to \v{C}ulik~\cite{Culik}; the row classification
-is Chen and Chen's Lemma~4.1~\cite{CC}. We include the counting proof.
+The next formula goes back to \v{C}ulik~\cite{Culik}, and the description of the rows is
+Lemma~4.1 of Chen and Chen~\cite{CC}. We include the short proof.
+
 \begin{lemma}\label{lem:skeleton}
-For $m\ge6$, $z(m,4)=m+6$. Every extremal display of dots has exactly
-six rows with two dots, one for each pair of columns, and the remaining
-rows have one dot each.
+For $m\ge6$, $z(m,4)=m+6$. In every $C_4$-free set of $m+6$ dots there are exactly six rows
+with two dots, one for each pair of columns, and every other row has one dot.
 \end{lemma}
+
 \begin{proof}
-If row $i$ has $d_i$ dots, then $\sum_i\binom{d_i}{2}\le6$ since a
-column pair cannot occur twice. The bound follows on summing
-$d_i\le1+\binom{d_i}{2}$, with equality only at $d_i=1,2$.
-For equality all six column pairs must occur; the stated pattern also
-attains the bound.
+Let row $i$ have $d_i$ dots. No pair of columns can have dots in two common rows, so
+$\sum_i\binom{d_i}{2}\le6$. Now sum the inequality $d_i\le1+\binom{d_i}{2}$, which is an
+equality only for $d_i=1,2$. This gives at most $m+6$ dots. Equality requires that each
+$d_i$ is $1$ or $2$ and that all six pairs of columns occur. The pattern described
+reaches the bound.
 \end{proof}
 
-We call the double-dot rows $\PP$-rows, of types in
-$\cP=\binom{[4]}2$ specified by their dot positions. A single-dot row
-is an $\SSS$-row, specified by one column. At $m=14$ we have six
-$\PP$-rows, eight $\SSS$-rows, twenty dots, and $36$ other cells.
-There are fifteen multisets of four nonnegative counts of $\SSS$-rows
-summing to eight, corresponding to the partitions of eight into at most
-four parts. We will not fix this multiset or an ordering of its counts
-relative to the other rows. The cell bound gives
-\[
+We call a row with two dots a \emph{double row} and a row with one dot a \emph{single row}.
+For $m=14$ there are six double rows, eight single rows, $20$ dots and $36$ other cells.
+Hence
+\begin{equation}\label{eq:cells}
  |E_1|+|E_2|\le 20+36/2=38,
-\]
-with equality only for a display without holes.
+\end{equation}
+with equality only if there are no holes.
 
 \begin{proposition}\label{prop:lower}
-There is a limited $14\times4$ display with $C_4$-free dots and
-$37$ selected edges satisfying $\adm$.
+There is a limited $14\times4$ display with $C_4$-free dots and $37$ edges that satisfies
+$\adm$.
 \end{proposition}
+
 \begin{proof}
-Start with Chen and Chen's $15$-row display~\cite[Figure 2]{CC}.
-Its eighth row contains one dot, a hole, and one endpoint of each of
-pairs $11$ and $12$. Delete the dot and both complete pairs, then omit
-the now empty row. This preserves $\adm$ by their deletion lemma
-\cite[Lemma 2.4]{CC}. The other $20$ dots still form a $C_4$-free set and
-are extremal by Lemma~\ref{lem:skeleton}; the $17$ retained pairs give
-$37$ selected edges in all.
+We start from the display with $15$ rows in \cite[Figure 2]{CC}. Its eighth row contains a
+dot, a hole, and one cell of each of the pairs $11$ and $12$. Delete the dot and both
+pairs, and then the empty row. By the deletion lemma \cite[Lemma 2.4]{CC} the result still
+satisfies $\adm$. The other $20$ dots are $C_4$-free, and there are as many as possible by
+Lemma~\ref{lem:skeleton}. With the $17$ remaining pairs we get $37$ edges:
 \[
 \begin{array}{c|rrrr}
  i&1&2&3&4\\ \hline
@@ -258,220 +251,263 @@ $37$ selected edges in all.
 14&18&19&\one&19
 \end{array}
 \]
-The two panels show one board. Row $8$ was row $9$; labels are unchanged.
-Bullets mark dots, circles mark holes, and repeated numbers mark pairs.
-We can also check the board directly, without invoking the deletion
-lemma. Of the $546=6\binom{14}{2}$ rectangles, each
-hole belongs to $39$ and they share one. The complementary pairs $14,15$
-supply one further seed. Thus $|K_0|-1=78$. The successive values
-of $|K_i|-1$, starting at $i=0$ and using simultaneous updates
-in \eqref{eq:fixed}, are
+The two panels form one array. Bullets are dots, circles are holes, and equal numbers mark
+the two cells of a pair. The labels are those of \cite{CC}; row $8$ here is their row $9$.
+
+The display can also be checked directly with Lemma~\ref{lem:fixed}, without the deletion
+lemma. There are $6\binom{14}{2}=546$ rectangles. Each of the two holes lies in $39$ of
+them, and one rectangle contains both. The pairs $14$ and $15$ are the two diagonals of
+one more rectangle. So $|K_0|-1=39+39-1+1=78$. Updating all symbols at once in
+\eqref{eq:fixed}, the values of $|K_i|-1$ for $i=0,1,\dots$ are
 \[
 \begin{array}{rrrrrrrr}
  78&180&232&304&373&397&453&494\\
  515&527&535&539&543&544&545&546 .
 \end{array}
 \]
-As a check on the intermediate rounds, the newly identified labels
-in rounds $0$ through $6$ are
+All $546$ rectangles are grounded at the end, so the display satisfies $\adm$. For
+reference, the pairs identified for the first time in rounds $0$ to $6$ are
 \[
  \{5,6,10,14,15,16,17,19\},\quad
  \{13\},\quad\{1,18\},\quad\{2,4,7\},\quad
  \varnothing,\quad\{8,9\},\quad\{3\}.
 \]
-For instance, the diagonal from $(11,1)$ to $(12,4)$ is grounded by
-the hole at $(11,4)$. Pair $14$ is already certified, so we may replace
-$(12,4)$ with $(8,3)$. The resulting diagonal is certified orthogonal:
-its cells have different labels. The opposite diagonal joins the cells
-of pair $13$, so rectangle transfer certifies their identification.
-The transfer gives each diagonal its own fact; it does not transfer
-orthogonality to pair $13$. In the last nine rounds no new pair is identified. All
-rectangles are grounded, proving the claim by Lemma~\ref{lem:fixed}.
-The supplement includes both the round calculation and a trace of
-the $546-78=468$ individual insertions.
+
+Here is one step as an example. The diagonal from $(11,1)$ to $(12,4)$ is grounded by the
+hole at $(11,4)$. Pair $14$ is already identified, so we may replace $(12,4)$ by $(8,3)$.
+This certifies that $(11,1)$ and $(8,3)$ are orthogonal. They form a diagonal of a
+rectangle whose other diagonal is pair $13$, so by rule 3 pair $13$ is identified. Each
+diagonal receives its own prescribed fact: rule 3 does not make pair $13$ orthogonal.
+
+The files that accompany the paper contain the computation by rounds and a list of the
+$546-78=468$ individual steps.
 \end{proof}
 
-\section{A linear obstruction on a full display}\label{sec:linear}
+\section{The upper bound}\label{sec:linear}
 
-Suppose a limited, admissible $m\times4$ display with $C_4$-free dots
-and $6\le m<16$ has no holes. Call such a display \emph{full}.
-Its $3m-6$ non-dot cells are paired, so $m$ is even and there are
-$(3m-6)/2$ pairs. Put an auxiliary rational variable at every cell,
-including the dots. The variables are not the labels of the display.
-The recursive rules will force the solutions of certain linear equations
-to be very sparse. The contradiction is that the equations leave at
-least two degrees of freedom, enough to choose a nonzero solution with
-zero total sum, but the only nonzero solutions have two equal entries
-and hence nonzero sum.
+Call a limited, admissible $m\times4$ display with $C_4$-free dots \emph{full} if it has
+no holes. By \eqref{eq:cells}, a $14\times4$ display with $38$ edges would be full. We
+prove more.
 
-\subsection*{Activating the pairs}
-At any stage let $U$ be the set of already activated pairs. The
-current known facts are generated by lines, the pairs of $U$, rectangle
-transfer and substitution along pairs of $U$; in particular each
-activated pair can be used for substitution. If an unactivated pair
-is currently known, activate it. Two unactivated complementary pairs
-can also be activated together. When this procedure stops, every pair
-has been activated. In fact, the current facts are then closed under
-the full rules of Lemma~\ref{lem:fixed}: there are no holes; a
-complementary block is known if one of its pairs is active, and
-otherwise it would give a new double activation; any known pair is
-active by the stopping condition. Admissibility therefore makes all
-facts known. This also proves that the procedure can activate all pairs
-using only the two indicated operations.
+\begin{theorem}\label{th:full}
+There is no full $m\times4$ display with $6\le m<16$.
+\end{theorem}
 
-\subsection*{The invariant}
-Write $F_i(c)$ for the coordinate in column $c$ of row $i$ of a rational
-array $F$. For a pair $x=(i,a)$, $y=(j,b)$, impose the following homogeneous
-conditions when the pair is activated:
+Theorem~\ref{th:main} follows from this, \eqref{eq:cells} and
+Proposition~\ref{prop:lower}. For the rest of the section, except in the final remark, fix a full
+display with $6\le m<16$. By Lemma~\ref{lem:skeleton} it has $m+6$ dots, so its other
+$3m-6$ cells form $(3m-6)/2$ pairs, and $m$ is even. We will reach a contradiction in four steps.
+
+\subsection{Activating the pairs one by one}
+We organize the derivation of all facts so that pairs are \emph{activated} one or two at a
+time. Let $U$ be the set of pairs activated so far. The facts \emph{known} at that stage are
+those obtained from cells on a common line, the pairs in $U$, passing from one diagonal of
+a rectangle to the other, and substitution along the pairs in $U$. We proceed as follows.
+\begin{itemize}
+\item If a pair not in $U$ is known, activate it.
+\item If two pairs not in $U$ are the two diagonals of a rectangle, activate both.
+\end{itemize}
+
+\begin{lemma}\label{lem:activation}
+This procedure activates every pair.
+\end{lemma}
+
+\begin{proof}
+Suppose that it has stopped. We check that the known facts are closed under all the rules
+in Lemma~\ref{lem:fixed}. There are no holes. If two pairs are the diagonals of a rectangle,
+at least one of them is active, since otherwise we could activate both; so that rectangle
+is known. Every known pair is active, since otherwise we could activate it, so
+substitution along it is allowed. The display is admissible, so all facts are known. In
+particular every pair is known, and hence active.
+\end{proof}
+
+\subsection{Linear equations that follow the rules}
+Let $F$ be an $m\times4$ array of rational numbers, with a number in every cell, including
+the dots. Let $F_i(c)$ be the entry in row $i$ and column $c$. When a pair with cells
+$x=(i,a)$ and $y=(j,b)$ is activated, we impose the equations
 \begin{equation}\label{eq:agree}
 \begin{cases}
- F_i(c)=F_j(c)\quad(c\ne a), &a=b,\\
- F_i(c)=F_j(c)=0\quad(c\notin\{a,b\}),\quad F_i(b)=F_j(a), &a\ne b .
+ F_i(c)=F_j(c)\quad(c\ne a), &\text{if } a=b,\\
+ F_i(c)=F_j(c)=0\quad(c\notin\{a,b\}),\quad F_i(b)=F_j(a), &\text{if } a\ne b .
 \end{cases}
 \end{equation}
-Let $W_U$ be the linear space of arrays satisfying these conditions for
-the pairs in $U$. For $a\ne b$ say that the diagonal
-$(i,a),(j,b)$ is \emph{null} for $F$ if
+Let $W_U$ be the space of arrays that satisfy these equations for all pairs in $U$.
+
+The equations are chosen so that every known fact makes a $2\times2$ minor vanish. For
+$a\ne b$, we say that the cells $(i,a)$ and $(j,b)$ are \emph{null} for $F$ if
 \[
  F_i(c)F_j(e)-F_i(e)F_j(c)=0,
  \qquad \{c,e\}=[4]\setminus\{a,b\}.
 \]
-Declare every same-column pair null. A same-row pair is null because
-its two rows in the minor are equal. The two diagonals of a rectangle
-use the same row set and the same column set, so they test the same
-minor up to sign. This is why we use the complementary columns.
+Note that the minor uses the two \emph{other} columns. Two cells in the same column are
+always null, by definition. Two cells in the same row are null because the minor has equal
+rows.
 
-For $F\in W_U$, nullity holds for every currently known diagonal.
-It holds on lines, and is invariant under symmetry and switching
-the two diagonals of any rectangle. Each pair of $U$ is null by
-\eqref{eq:agree}. It remains to check substitution along an active
-pair $x=(i,a),y=(j,b)$ against any cell $z=(t,d)$. If $a=b$, the
-projections of $F_i,F_j$ on the tested complementary columns coincide,
-or both facts are on a line. If $a\ne b$ and $d\in\{a,b\}$, one
-fact has a common column and the other tests the two columns away
-from $a,b$, on which the relevant row of $F$ vanishes. Otherwise let
-$e$ be the fourth column. The two minors with the row $F_t$ reduce,
-up to sign, to $F_i(b)F_t(e)$ and $F_j(a)F_t(e)$, respectively.
-They vanish together by \eqref{eq:agree}. This proves the invariant.
+\begin{lemma}\label{lem:null}
+If $F\in W_U$, then every two cells whose fact is known at stage $U$ are null for $F$.
+\end{lemma}
 
-\subsection*{The dimension count}
-A single currently known pair costs at most three dimensions. For a
-vertical pair this is immediate from the three equations
-in~\eqref{eq:agree}. For a pair on distinct columns $a,b$, write
+\begin{proof}
+We follow the ways in which a fact becomes known.
+
+\emph{Lines and rectangles.} Cells on a common line are null, as we have just seen. The two
+diagonals of a rectangle have the same rows and the same columns, so they give the same
+minor up to sign.
+
+\emph{Active pairs.} If $a=b$ there is nothing to prove. If $a\ne b$, all entries of the
+minor are zero by \eqref{eq:agree}.
+
+\emph{Substitution.} Let $x=(i,a)$, $y=(j,b)$ be an active pair and let $z=(t,d)$ be another
+cell. We must show that $x,z$ are null if and only if $y,z$ are.
+
+Suppose $a=b$. If $d=a$, both are null because the cells share a column. If $d\ne a$, the
+rows $F_i$ and $F_j$ agree in the two columns that are tested, so the two minors are equal.
+
+Suppose $a\ne b$ and $d\in\{a,b\}$. Then one of the two facts is between cells of the same
+column. The other tests the two columns outside $\{a,b\}$, where $F_i$ and $F_j$ are zero.
+So both are null.
+
+Suppose finally that $a\ne b$ and $d\notin\{a,b\}$, and let $e$ be the fourth column. The
+minor for $x,z$ uses columns $b,e$, and the minor for $y,z$ uses columns $a,e$. Since
+$F_i(e)=F_j(e)=0$, they are, up to sign, $F_i(b)F_t(e)$ and $F_j(a)F_t(e)$. These are equal
+because $F_i(b)=F_j(a)$.
+\end{proof}
+
+\subsection{Counting dimensions}
+
+\begin{lemma}\label{lem:cost}
+Activating a known pair lowers the dimension of $W_U$ by at most three. Activating together two pairs
+that are the diagonals of a rectangle lowers it by at most six.
+\end{lemma}
+
+\begin{proof}
+Consider first a known pair $(i,a),(j,b)$. If $a=b$, \eqref{eq:agree} consists of three
+equations. If $a\ne b$, it consists of five, but Lemma~\ref{lem:null} saves two. Let
+$\{c,e\}=[4]\setminus\{a,b\}$ and write
 \[
- (A,B,C,D)=(F_i(c),F_i(e),F_j(c),F_j(e)),
- \qquad\{c,e\}=[4]\setminus\{a,b\}.
+ (A,B,C,D)=(F_i(c),F_i(e),F_j(c),F_j(e)).
 \]
-The invariant gives $AD=BC$ throughout the old space $W_U$. On that
-space impose just the three linear conditions
+The pair is already known, so $AD=BC$ for all $F\in W_U$. On $W_U$ impose only the three
+linear equations
 \[
  A=D,\qquad B=-C,\qquad F_i(b)=F_j(a).
 \]
-On their common kernel, $AD=BC$ becomes $A^2+B^2=0$.
-Over $\mathbb Q$ this gives $A=B=C=D=0$. The kernel is therefore
-contained in the new space. Since three linear forms have a common
-kernel of codimension at most three, the loss is at most three. This argument also covers a horizontal pair ($i=j$).
-For a double activation, the two complementary pairs use the same
-two rows and columns. Their combined constraints are the four
-common zero coordinates off those columns and the two exchange
-equalities; the cost is at most six.
+For the arrays that satisfy them, $AD=BC$ becomes $A^2+B^2=0$. Over $\mathbb Q$ this gives
+$A=B=0$, and then $C=D=0$. So these arrays satisfy all five equations in \eqref{eq:agree}.
+Three linear equations lower the dimension by at most three. The argument also applies
+when $i=j$.
 
-The initial space has dimension $4m$. After all pairs have been
-activated the dimension is at least $4m-3(3m-6)/2=(18-m)/2$.
-Since $m<16$, this integer dimension is at least two.
-We may therefore choose $0\ne F$ satisfying all constraints and
+Now consider two pairs that are the diagonals of a rectangle with rows $i,j$ and columns
+$a,b$. Their equations say that $F_i$ and $F_j$ vanish in the two columns outside
+$\{a,b\}$, which gives four equations, together with one equality for each pair. This is
+six equations in all.
+\end{proof}
+
+The space of all arrays has dimension $4m$. There are $(3m-6)/2$ pairs, and by
+Lemma~\ref{lem:activation} all of them are activated. By Lemma~\ref{lem:cost} the
+dimension at the end is at least
+\begin{equation}\label{eq:dimension}
+ 4m-3\cdot\frac{3m-6}{2}=\frac{18-m}{2}.
+\end{equation}
+Since $m<16$, this is greater than one, so the dimension is at least two. One more linear
+equation leaves a nonzero solution. So there is an array $F\ne0$ that satisfies
+\eqref{eq:agree} for every pair and
 \begin{equation}\label{eq:zerosum}
  \sum_{i,c} F_i(c)=0 .
 \end{equation}
-All diagonals are known in the final display. Taking as endpoints
-the two complementary columns to any chosen $c,e$, the invariant
-shows that every $2\times2$ minor of $F$ vanishes. Hence its rows are
-proportional: there is a fixed $q\in\mathbb Q^4\setminus\{0\}$ and
-there are scalars $u_i$ such that $F_i=u_iq$ for all $i$.
 
-\subsection*{The two-column obstruction}
-Call a column $a$ suitable if $q_a=0$, or if for each $b\ne a$
-some nonzero coordinate of $q$ is outside $\{a,b\}$. There exist
-two distinct suitable columns $a,b$: if $q$ has two zero coordinates,
-use them; otherwise $q$ has at least three nonzero coordinates and
-every column is suitable. Put $X=\{i:u_i\ne0\}$.
+At the end all facts are known, so by Lemma~\ref{lem:null} any two cells are null for $F$.
+Every $2\times2$ minor of $F$ arises in this way: to obtain the minor on columns $c,e$, take
+cells in the other two columns. So all $2\times2$ minors vanish and the rows of $F$ are
+proportional. There are $q\in\mathbb Q^4\setminus\{0\}$ and scalars $u_i$ with
+\[
+ F_i=u_iq\qquad\text{for every row } i.
+\]
+Let $X=\{i:u_i\ne0\}$ be the set of nonzero rows. It is not empty.
 
-For any pair incident to a cell of $X$ in a suitable column, the pair
-is vertical and stays in $X$. To see this, suppose the first endpoint
-is $(i,a)$ and the second is $(j,d)$ with $a\ne d$. The zero
-constraints in~\eqref{eq:agree} force all coordinates of $q$
-outside $\{a,d\}$ to vanish. By suitability this is impossible
-unless $q_a=0$. Because $q\ne0$ and all coordinates outside
-$\{a,d\}$ vanish, this leaves $q_d\ne0$, and the exchange equality
-$u_iq_d=u_jq_a$ is impossible. A vertical pair gives $u_j=u_i$,
-since suitability ensures at least one nonzero coordinate of $q$
-away from its column.
+\subsection{Only one row is nonzero, and it has two equal entries}
+Call a column $a$ \emph{suitable} if $q_a=0$, or if for each $b\ne a$ some nonzero
+coordinate of $q$ lies outside $\{a,b\}$. There are at least two suitable columns. Indeed,
+if $q$ has two zero coordinates, take those columns. Otherwise $q$ has at least three
+nonzero coordinates, and every column is suitable.
 
-Take the double-dot row $r$ with its two dots in $a,b$. If there
-were a row $t\in X\setminus\{r\}$, consider all diagonals of
-rectangles on $r$ and any row in $X\setminus\{r\}$, using only
-columns $a,b$. No such diagonal can become known. None is a line,
-has a hole or is itself a selected pair (one endpoint is always a
-dot). Take the first derivation of a fact on one of these diagonals.
-Reversal and rectangle transfer would need an earlier fact in the same
-set. Substitution cannot move the dot. It can only move the other
-endpoint vertically within $X$, and cannot move it to row $r$ because
-the corresponding cell in row $r$ is a dot, not the endpoint of a pair.
-Thus substitution would also need an earlier fact in the set. There is
-no first derivation, a contradiction to admissibility. Since $F\ne0$,
-$X$ is nonempty, and therefore $X=\{r\}$.
+\begin{lemma}\label{lem:vertical}
+Let $a$ be a suitable column and let $i\in X$. If the cell $(i,a)$ belongs to a pair, the
+other cell of the pair is $(j,a)$ for some $j\in X$.
+\end{lemma}
 
-Row $r$ has two paired cells, in the two columns away from its
-dots. Choose a nonzero coordinate $q_k$, and choose a non-dot column
-$c$ of row $r$ different from $k$. The mate of $(r,c)$ must lie on row $r$:
-for a vertical mate the equality in column $k$ forces its row
-coefficient to be nonzero; for a different column $d$, either
-$k\ne d$ (impossible by the zero constraints) or the exchange
-equality forces a nonzero coefficient at its mate. Therefore the
-two remaining cells in row $r$ are paired together. Their
-exchange equality makes their two coordinates of $F$ equal,
-and the other two row coordinates vanish by~\eqref{eq:agree}.
-Since $F\ne0$, its sum is twice a nonzero rational, contrary
-to~\eqref{eq:zerosum}.
+\begin{proof}
+Let $(j,d)$ be the other cell, and suppose that $d\ne a$. Since $u_i\ne0$, the zeros in
+\eqref{eq:agree} show that all coordinates of $q$ outside $\{a,d\}$ vanish. As $a$ is
+suitable, this forces $q_a=0$. Since $q\ne0$, we get $q_d\ne0$. But \eqref{eq:agree} also
+gives $u_iq_d=u_jq_a=0$, a contradiction. So $d=a$. Since $a$ is suitable, $q$ has a nonzero
+coordinate outside column $a$, and \eqref{eq:agree} in that column gives $u_j=u_i\ne0$.
+\end{proof}
 
-Thus no limited, admissible four-column display with $C_4$-free dots
-can be full for $6\le m<16$. Chen and Chen's sixteen-row
-example~\cite[Figure 2]{CC} shows that $16$ is the smallest row count
-$m\ge6$ for a full admissible display with extremal dots. This is different from the
-stabilization index $15$: the $15$-row display attains its cell bound
-with one hole. In particular the fourteen-row case cannot attain its
-cell bound. Proposition~\ref{prop:lower}
-and the cell count now prove Theorem~\ref{th:main}.
+\begin{lemma}\label{lem:onerow}
+Let $a,b$ be two suitable columns and let $r$ be the double row with dots in columns $a$
+and $b$. Then $X=\{r\}$.
+\end{lemma}
 
-The same argument also gives a structural constraint at the threshold.
-At $m=16$ the vector space has positive dimension without the zero-sum
-normalization. A nonzero vector then forces a horizontal pair on a
-double-dot row. Every full limited admissible display with $C_4$-free
-dots at this order therefore contains such a pair.
+\begin{proof}
+Suppose that $X$ contains a row other than $r$. Let $\mathcal D$ be the set of all couples
+formed by one of the dots $(r,a)$, $(r,b)$ and a cell in the other of these two columns, in
+a row of $X\setminus\{r\}$. We claim that no fact in $\mathcal D$ can be derived. This contradicts admissibility.
 
-The upper bound is analytic; it does not use a matching enumeration
-or a numerical bound for a smaller board. No upper bound for the
-signed or second-order number is claimed.
+The cells of such a couple are not on a common line. They are not a pair, because one of
+them is a dot. There are no holes. So the first derived fact in $\mathcal D$ would come
+from rectangle transfer or from substitution. The opposite diagonal of the rectangle also
+belongs to $\mathcal D$, so transfer needs an earlier fact in $\mathcal D$. Substitution
+cannot move the dot, since a dot is not in a pair. It can only move the other cell, and by
+Lemma~\ref{lem:vertical} that cell moves within its column to another row of $X$. The new
+row is not $r$, because the cell of $r$ in that column is a dot. So substitution also needs
+an earlier fact in $\mathcal D$, and there cannot be a first one.
 
-\newpage
-\section*{Proof artifacts}
-The \href{https://github.com/73is37backwards/loose-ends/tree/c43d51b03df21d549b9245ccd05d7fe7e57928a6/problems/zarankiewicz_rl_14x4}{companion repository snapshot}
-includes the Lean~4~\cite{Lean} formalization, using Mathlib~\cite{Mathlib},
-and the independent replay of the $37$-edge witness. The formal theorem
-\lean{Packed.sixteen_le} excludes full admissible boards with $m+6$ dots
-for $m<16$. Theorems \lean{exact14} and \lean{zarankiewicz14} certify
-attainment and optimality at $14$ rows. The stabilization corollary
-uses Chen and Chen's eventual formula and is not included in that
-formalization. The upper bound does not search for pairings.
+Hence $X\subseteq\{r\}$, and $X$ is not empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:full}]
+Let $r$ be the row of Lemma~\ref{lem:onerow}. It has two cells that are not dots. We show
+that they form a pair. Choose $k$ with $q_k\ne0$ and a cell $(r,c)$ that is not a dot, with
+$c\ne k$. Let $(j,d)$ be the other cell of its pair.
+\begin{itemize}
+\item If $d=c$, then \eqref{eq:agree} in column $k$ gives $u_jq_k=u_rq_k\ne0$. So
+$j\in X$ and $j=r$, which is impossible because the two cells are different.
+\item If $d\ne c$, the zeros in \eqref{eq:agree} show that $d=k$. The remaining equation is
+$u_rq_k=u_jq_c$, so $u_j\ne0$ and again $j=r$.
+\end{itemize}
+So the two cells of row $r$ that are not dots form a pair. By \eqref{eq:agree}, $F$ has
+equal entries in these two cells and zeros in the rest of row $r$. All other rows are zero.
+Since $F\ne0$, the sum of its entries is twice a nonzero number. This contradicts
+\eqref{eq:zerosum}.
+\end{proof}
+
+\begin{remark}
+The bound in Theorem~\ref{th:full} is sharp: Chen and Chen give a full display with $16$
+rows \cite[Figure 2]{CC}. This number is not the threshold $15$ of
+Corollary~\ref{cor:threshold}, because for $m=15$ the number of remaining cells is odd and
+the formula is reached with one hole. For $m=16$ the dimension in \eqref{eq:dimension} is
+still at least one. The argument, without \eqref{eq:zerosum}, then shows that every full
+display with $16$ rows has a double row whose two free cells form a pair.
+\end{remark}
+
+Theorem~\ref{th:main} concerns the strengthened recursive-line number only. We do not claim
+an upper bound for the signed or second-order numbers.
+
+\section{Formal verification}
+
+Both bounds of Theorem~\ref{th:main} are checked in Lean~4~\cite{Lean} with
+Mathlib~\cite{Mathlib}. The theorem \lean{Packed.sixteen_le} says that there is no full
+admissible display with $m+6$ dots for $m<16$. The theorems \lean{exact14} and
+\lean{zarankiewicz14} give the value at $14$ rows. Corollary~\ref{cor:threshold} is not
+formalized, since it uses the formula of Chen and Chen for large $m$. The code and an
+independent check of the display with $37$ edges are in the
+\href{https://github.com/73is37backwards/loose-ends/tree/c43d51b03df21d549b9245ccd05d7fe7e57928a6/problems/zarankiewicz_rl_14x4}{accompanying repository}.
 
 \section*{AI disclosure}
-AI tools (OpenAI models) assisted with exploring this problem, finding the
-rank obstruction, Lean formalization, checks and drafting the
-manuscript. The author takes
-responsibility for the content. The mathematical argument above does
-not rely on the correctness of a model's output or of the exploratory
-exhaustive searches. The source and a fixed toolchain version are
-included for independent verification.
+OpenAI models helped explore the problem, find the linear obstruction behind the upper
+bound, write and check the Lean code, and draft the text. The author has checked the paper
+and takes responsibility for its content.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -485,7 +521,7 @@ K.~\v{C}ulik,
 Ann. Polon. Math. \textbf{3} (1956), 165--168,
 \href{https://doi.org/10.4064/ap-3-1-165-168}{doi:10.4064/ap-3-1-165-168}.
 \bibitem{Lean}
-L.~de Moura and S.~Ullrich,
+L.~de~Moura and S.~Ullrich,
 \emph{The Lean 4 Theorem Prover and Programming Language},
 CADE 28 (2021), 625--635,
 \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
@@ -517,4 +553,3 @@ Zarankiewicz numbers},
 preprint (2026), \href{https://arxiv.org/abs/2610.22875v1}{arXiv:2610.22875v1}.
 \end{thebibliography}
 \end{document}
-
