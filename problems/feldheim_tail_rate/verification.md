@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/feldheim_tail_rate/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -35,10 +37,6 @@ A reviewer who did not develop the argument reconstructed every proof from the m
 - A second reviewer compared every statement with the Lean types and found no defect of correspondence. The reviewer asked for stronger numerical controls, which were added and rechecked.
 - [`scripts/check.py`](scripts/check.py) (numpy; about a second) ends with `All checks passed`. It tests the window inequality on random laws with atoms, compares the integral formula for $R$ with a direct evaluation, and evaluates the construction for $\varphi(z)=\sqrt z\log z$. Three negative controls fail as they should. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all five pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared. Relative and external links were checked. The final diff was inspected: apart from this directory it only adds one import and four lines to `.github/axioms.lean` and one row to `RESULTS.md`; there are no scratch files or build products.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/74) before merging.

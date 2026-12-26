@@ -34,8 +34,8 @@ so the numbers of finite, mixed and fixed pairs are $a$, $p-2a$ and
 $a-1$. If $a=1$, both settings have at least two mixed pairs and no
 pairs of two fixed points. Fix all mixed choices except for omitting the
 fixed endpoint of one pair, whose finite endpoint is $z$. The two
-opposite blocks then have finite parts $\{x,z\}$ and $\{y,z\}$, where
-$\{x,y\}$ is the unique finite pair. Their orbits can agree only if
+opposite blocks then have finite parts $`\{x,z\}`$ and $`\{y,z\}`$, where
+$`\{x,y\}`$ is the unique finite pair. Their orbits can agree only if
 $x+y=2z$. Choosing another mixed pair requires a different midpoint,
 a contradiction.
 
@@ -44,17 +44,17 @@ subset of fixed points. Let $n<p$ be the total number of finite points
 chosen in this slice, and let $\overline z=(z_1+\cdots+z_n)/n$.
 If the orbit multisets are equal, the alternating sum of the
 translation-invariant symmetric power sum
-$$
- P_{n,a}(z)=\sum_{i=1}^{n}(z_i-\overline z)^a
-$$
+```math
+P_{n,a}(z)=\sum_{i=1}^{n}(z_i-\overline z)^a
+```
 over the $2^a$ endpoint choices must be zero in $\mathbb F_p$.
 The only monomial that contributes is the squarefree product of all
 $a$ varied coordinates: others omit a varied coordinate, since
 the degree is $a$. Its coefficient is
-$$
- a!\left((n-a)(-1/n)^a+a(1-1/n)(-1/n)^{a-1}\right)
- =\frac{(-1)^a a!(1-a)}{n^{a-1}}.
-$$
+```math
+a!\left((n-a)(-1/n)^a+a(1-1/n)(-1/n)^{a-1}\right)
+=\frac{(-1)^a a!(1-a)}{n^{a-1}}.
+```
 Indeed, among the $n$ power terms, the $(n-a)$ indices outside
 the varied coordinates use coefficient $-1/n$ on all of them;
 the remaining $a$ indices use $1-1/n$ on their own coordinate.
@@ -81,10 +81,10 @@ exchange of signs:
   the signs of the core blocks. Switching any of the $k-4$ outside
   pairs reverses the sign.
 
-In particular a distance of $49\,152$ in the original order-17 branch
+In particular a distance of $`49\,152`$ in the original order-17 branch
 would require exactly this trade, with 12 outside pairs and the
 8-point core. The classification alone does not exclude the volume
-$49\,152$ in the cyclic problem; the subsequent [exhaustion](cyclic_second_trade_volume.md) does.
+$`49\,152`$ in the cyclic problem; the subsequent [exhaustion](cyclic_second_trade_volume.md) does.
 
 **Proof.** Put $t=k-1$. The unsigned support, represented by
 binary incidence vectors, is a simple $[t]$-unitrade: every subset of up
@@ -101,9 +101,9 @@ $(k-2)$-dimensional direction space $H$.
 Group the $2k$ coordinates by the linear forms $\alpha:H\to\mathbb F_2$
 given by their restrictions to $H$. Let $y+H$ be a coset in the support.
 All its vectors have weight $k$, so
-$$
- 0=\sum_{i=1}^{2k}(-1)^{y_i}(-1)^{\alpha_i(h)}\qquad(h\in H).
-$$
+```math
+0=\sum_{i=1}^{2k}(-1)^{y_i}(-1)^{\alpha_i(h)}\qquad(h\in H).
+```
 Orthogonality of the characters of $H$ implies that within each
 coordinate class there are equal numbers of zeros and ones in $y$.
 Thus every nonempty class has even size, and every size-two class

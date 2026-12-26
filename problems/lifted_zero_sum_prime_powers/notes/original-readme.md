@@ -1,6 +1,6 @@
 # Standalone verification notes
 
-These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current manuscript and script paths are linked from the problem README.
+These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current script paths are linked from the problem README. Archived paper: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lifted_zero_sum_prime_powers/paper.pdf).
 
 # Sharp lifted zero-sum constants for prime-power moduli
 
@@ -10,7 +10,6 @@ Equivalently, w_r(p^e) = 2r(p^eâˆ’1)+1. This settles the prime-power part of Liâ
 
 ## Artifacts
 
-- `paper.tex` and `paper.pdf`: a self-contained, three-page proof.
 - `proof/`: eleven Lean modules in dependency order; `PrimeExact.lean` proves `PrimeLift.sharp_prime_power` as a literal `IsLeast` threshold for integer vectors, actual nonempty indexed subsets, and coordinatewise divisibility. It includes both the forcing upper bound and the sharp lower witness.
 - `lean-verification.log`: fresh, warning-as-error compilation, including axiom reports. No sorry, admit, native_decide, or custom axiom. The main theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
 - `check.py` and `check.log`: 25 sharp lower witnesses, 500 threshold checks, 300 nilpotency checks and 300 maximal-adjustment checks. This is supplementary to the proof, not an exhaustive proof of the theorem.

@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_prime_occupation/paper.pdf).
+
 ## 1. Question and priority: pass
 
 The primary [Astérisque paper (1979), p. 77, eq. (4)](https://www.numdam.org/item/AST_1979__61__73_0.pdf), also available in the [author archive](https://www.renyi.hu/~p_erdos/1979-21.pdf), specifies the strict width-one interval and asks to calculate the count's distribution, noting its square-root scale. The earlier [Erdős paper (1969), p. 179](https://www.renyi.hu/~p_erdos/1969-07.pdf) studies a sign-count arcsine law, and Tenenbaum's 2013 survey discusses the different shrinking-window statements. Searches by title, original statistic, local-time terminology, rank occupation and half-normal law did not identify an earlier solution of this exact question. Priority remains provisional.
@@ -32,12 +34,10 @@ The literal theorem `PrimeOccupation.erdos_prime_occupation_half_normal` proves 
 
 The diagnostic `python3 scripts/check.py` reproduces 4,096 exact rational masks, 16 joint events, five choose-moment equalities and 40 even-convolution identities, and rejects an incorrect interval-rank variant. These are supplementary exact finite checks, not proof of convergence.
 
-## 4. Manuscript and repository: pass
-
-The final paper was compiled twice with Tectonic, all four pages visually inspected, references and source links checked. No unresolved build warnings remain.
+## 4. Repository build: pass
 
 All 28 repository-qualified modules compile on Lean 4.36 with warnings treated as errors, and the headline and supporting declarations use only standard Lean axioms.
 
-## 5. Release: pass
+## 5. Repository-wide audit: pass
 
 Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.

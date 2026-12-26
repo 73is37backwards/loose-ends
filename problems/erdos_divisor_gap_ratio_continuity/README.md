@@ -1,8 +1,7 @@
 # Erdős–Tenenbaum: limiting laws of powered consecutive-divisor ratios
 
 **Source:** [Erdős–Tenenbaum (1983), Theorem 1 and Proposition 1](https://doi.org/10.24033/bsmf.1981); [Erdős (1985), p. 63](https://old.renyi.hu/~p_erdos/1985-33.pdf).  
-**Status:** Continuous limiting law and matching linear upper-end tails for every real power r > 0.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Continuous limiting law and matching linear upper-end tails for every real power r > 0.
 
 ## Statement and result
 
@@ -18,4 +17,4 @@ Erdős–Tenenbaum proved existence for bounded functions of consecutive-divisor
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_divisor_gap_ratio_continuity/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)

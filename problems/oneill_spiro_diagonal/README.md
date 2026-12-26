@@ -1,8 +1,7 @@
 # O’Neill–Spiro Question 1: opposite density gaps for two shared-chord patterns
 
 **Source:** [O’Neill–Spiro, Question 1](https://arxiv.org/html/2109.09931#S4).  
-**Status:** Both proposed asymptotics ruled out; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Both proposed asymptotics ruled out; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The source poses both questions. These bounds separate each pattern from the pro
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oneill_spiro_diagonal/paper.pdf) · [Lean](lean/)

@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_lower/paper.pdf).
+
 ## Scope and priority
 
 [Tenenbaum's 2013 survey](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf), p. 7, equation (15), records the Hall–Tenenbaum bounds and poses question (i), improvement of those bounds. Here the lower bound is improved to $cz$ uniformly for every $0<z<1$. The upper bound and the asymptotic constant remain outside this result.
@@ -30,12 +32,6 @@ All 17 repository-qualified modules compile under Lean 4.36 with warnings treate
 
 Run python3 scripts/check.py. Exact rational diagnostics verify 256 finite prime masks, the likelihood ratio and 109 stopped prefix cells (including exact partition and event-level probabilities), with a negative control for the reversed likelihood ratio. All tests passed. These checks are supplementary, not the proof.
 
-## Manuscript and release gates
+## Repository build
 
-The exact TeX source was compiled twice with Tectonic, all four pages visually inspected and the references and links checked. No unresolved reference or layout warnings.
-
-- Exact question and priority: PASS, with the scope and priority limitation above.
-- Mathematical scrutiny: PASS; two independent full reconstructions.
-- Formal and computational evidence: PASS locally; all proofs checked and diagnostics passed.
-- Manuscript and repository: PASS.
-- Release: pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.

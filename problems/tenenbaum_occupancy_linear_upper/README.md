@@ -1,8 +1,7 @@
 # Tenenbaum: matching linear bounds for dyadic divisor occupancy
 
 **Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Order of magnitude determined: the limiting CDF is bounded above and below by positive constant multiples of z.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Order of magnitude determined: the limiting CDF is bounded above and below by positive constant multiples of z.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ Hall–Tenenbaum established existence and the older bounds in 1988, restated by
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_upper/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)

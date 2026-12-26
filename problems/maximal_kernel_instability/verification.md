@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/maximal_kernel_instability/paper.pdf).
+
 ## 0. Candidate filter — pass
 
 This is not just an isolated counterexample to a universal assertion: it proves that expansion is open and dense in the full class of normalized nonnegative even nonincreasing kernels and gives quantitative balls of failure with a common explicit input. In the 2019 formulation asking which kernels have sharp constant one, it supplies a structural obstruction to contraction rather than a complete classification. The classical centred single-box problem remains open.
@@ -14,7 +16,7 @@ The older [survey, Question 6](https://arxiv.org/abs/1912.04625), asks about fin
 
 ## 2. Mathematical review — pass
 
-Reconstructed all-continuum breakpoint maxima independently, including endpoints, the strict seven-point certificate, and the half-open point convention. Checked the two-scale separation via epsilon thresholds rather than assuming optimizing radii exist; dominated convergence for actual Lebesgue integrals, normalization, shape preservation, L¹ stability, and the finite-tail estimate were separately proved and audited. An independent reviewer reconstructed the open/dense argument, including the pedestal height, signed partition score, strict margin and tail passage, and verified the exponent and constant of the quantitative holes. No human peer review is claimed.
+Reconstructed all-continuum breakpoint maxima independently, including endpoints, the strict seven-point certificate, and the half-open point convention. Checked the two-scale separation via epsilon thresholds rather than assuming optimizing radii exist; dominated convergence for actual Lebesgue integrals, normalization, shape preservation, L¹ stability, and the finite-tail estimate were separately proved and audited. An independent reviewer reconstructed the open/dense argument, including the pedestal height, signed partition score, strict margin and tail passage, and verified the exponent and constant of the quantitative holes.
 
 ## 3. Formal and computational verification — pass
 
@@ -29,10 +31,6 @@ The public audit lists 25 declarations, including the exact integral, dilation, 
 
 Run `python3 -O -W error problems/maximal_kernel_instability/scripts/check.py` from the repository root. Independent rational evaluation of all radius breakpoints gives the L=12 maxima 1, 589/1152, 329/624, 589/1152, 1, and finite tail values 329/481248. The seven-point excess is 49931/6256224; the limiting tail bound gives 35/3744. All 87 widths L=7,7.5,…,50 and pure-box negative controls pass. These computations cross-check, but do not replace, the Lean proof.
 
-## 4. Presentation and repository — pass
+## 4. Clean build — pass
 
-Manuscript aligned with the verified L=12 witness and exact half-open conventions, generic theorem and quadratic-hole statement. PDF generated from final TeX twice, no warnings or overflow, all three pages visually inspected independently. Citations, scope and links checked. No human authorship or novelty beyond bounded screening claimed.
-
-## 5. Release
-
-Local clean build and 25-declaration axiom audit passed. The PR's exact head must pass repository CI before merge.
+The local clean build and 25-declaration axiom audit passed.

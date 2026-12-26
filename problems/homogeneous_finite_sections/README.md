@@ -4,14 +4,12 @@
 
 **Status:** Solved, for integral operators and for finite sums, with the conjectured error terms.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $p>1$, $\frac1p+\frac1q=1$, and let $K\ge0$ be measurable and homogeneous of degree $-1$. Let $M,\delta,\gamma$ be the integrals of $K(1,t)t^{-1/p}(\ln t)^j$ over $(0,\infty)$ for $j=0,1,2$, with $0<M<\infty$ and $\gamma<\infty$. If the third absolute logarithmic moment is also finite and $K(1,t)t^{-1/p}$ satisfies a decay condition, Bolmarcich proved that the norm on an interval of logarithmic length $L$ is $M-cL^{-2}+O(L^{-3})$ with $c$ known up to a factor, and conjectured the value of $c$. We prove, with $L=\ln(b/a)\to\infty$ and without the decay condition:
 
-- **Integral operators.** The norm of $f\mapsto\int_a^bK(\cdot,y)f(y)\,dy$ on $L_p(a,b)$ is $M-\frac{2\pi^2}{pq}\bigl(\gamma-\frac{\delta^2}M\bigr)L^{-2}+o(L^{-2})$. If the third absolute logarithmic moment is finite, the error is $O(L^{-3})$.
-- **Finite sums.** If $K$ is nonincreasing in each variable, the norm of the matrix $(K(i,j))_{i,j\le n}$ on $\ell_p$ has the same second term with $L=\ln n$, for example for Hilbert's matrix $1/(i+j)$. If the third absolute moment is finite, the error is $O(\ln^{-3}n)$.
+- Integral operators. The norm of $f\mapsto\int_a^bK(\cdot,y)f(y)dy$ on $L_p(a,b)$ is $M-\frac{2\pi^2}{pq}\bigl(\gamma-\frac{\delta^2}M\bigr)L^{-2}+o(L^{-2})$. If the third absolute logarithmic moment is finite, the error is $O(L^{-3})$.
+- Finite sums. If $K$ is nonincreasing in each variable, the norm of the matrix $(K(i,j))_{i,j\le n}$ on $\ell_p$ has the same second term with $L=\ln n$, for example for Hilbert's matrix $1/(i+j)$. If the third absolute moment is finite, the error is $O(\ln^{-3}n)$.
 
 ## Prior work
 
@@ -22,7 +20,7 @@ Let $p>1$, $\frac1p+\frac1q=1$, and let $K\ge0$ be measurable and homogeneous of
 
 ## Verification and files
 
-Lean proves the second term for integral operators, uniformly in $a$, and for finite sums, with no external premise. The error bounds $O(L^{-3})$ and $O(\ln^{-3}n)$ and the value for Hilbert's matrix are proved only in the paper.
+Lean proves the second term for integral operators, uniformly in $a$, and for finite sums, with no external premise. The error bounds $O(L^{-3})$ and $O(\ln^{-3}n)$ and the value for Hilbert's matrix are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/homogeneous_finite_sections/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

@@ -1,10 +1,7 @@
 # Two refinements of the Erdős–Mordell inequality
 
-Source: [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf).
-
-Status: both refuted; their two proposed bounds are identically equal.
-
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+**Source:** [Jian Liu (2022), Conjectures 4.1 and 4.3, p. 151](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf).  
+**Status:** Already known; proved again here and checked in Lean. Both refuted: their two proposed bounds are identically equal.
 
 ## Statement and result
 
@@ -12,10 +9,10 @@ Liu proposed two stronger lower bounds for the ratio of the sum of distances fro
 
 ## Prior work
 
-The conjectures strengthen the classical Erdős–Mordell inequality, which remains valid. The counterexample does not address the other conjectures in Liu's paper. No matching refutation was found in the priority searches recorded below.
+The conjectures strengthen the classical Erdős–Mordell inequality, which remains valid. The counterexample does not address the other conjectures in Liu's paper. [He (10 December 2026)](https://worldresearchstate.com/research/papers/WRS-P006786/v/1/), Section 6, had already shown that the two bounds coincide and that they fail at an explicit interior point. This page came later, on 23 December; it adds an explicit family of right triangles and the Lean proof.
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/liu_erdos_mordell/paper.pdf)
 - [Lean proof](lean/main.lean) — a full family of nondegenerate triangles, explicit interior points, distance-to-line formula and both strict inequalities; equivalence of the two bounds.
 - [Independent check](scripts/verify.py) · [Verification record](verification.md).

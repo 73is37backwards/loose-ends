@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_divisor_gap_ratio_continuity/paper.pdf).
+
 ## Scope and priority
 
 - [Erdős–Tenenbaum (1983)](https://doi.org/10.24033/bsmf.1981), Theorem 1, p. 126, establishes existence of a limiting law for bounded functions of consecutive divisor ratios. The discussion on p. 127 establishes continuity at zero for positive powers; Proposition 1, pp. 135–138, supplies the stopped smooth-part approximation.
@@ -30,15 +32,9 @@ All 11 new repository-qualified modules compile under Lean 4.36 with warnings tr
 
 Run `python3 scripts/check.py`. Exact rational checks cover 600 identities, 3,000 prime multiplication monotonicity comparisons and 2,244 absent-prime contractions for integer powers. A separate numerical diagnostic checks 900 positive noninteger-power contractions. An intentionally strengthened false contraction is rejected. All checks passed; these are supplementary diagnostics.
 
-## Manuscript and release gates
+## Repository build
 
-The exact TeX was compiled twice with Tectonic, all five pages visually inspected, references and links checked and no unresolved warnings found.
-
-- Exact question and priority: PASS, with historical ambiguity explicitly recorded.
-- Mathematical challenge and literal crosswalk: PASS, independent reconstruction.
-- Formal and computational evidence: PASS locally; external results precisely identified, no proof holes or custom axioms.
-- Manuscript and repository: PASS.
-- Release: pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
 
 ## Quantitative upper-end tail extension
 
@@ -46,4 +42,4 @@ Section 6 is a corollary of the companion matching linear bounds for dyadic divi
 
 The literal threshold and real-cutoff natural density appear in `GapRatio.powered_ratio_upperTail_linear` (TailMain), with the original stopped approximation, left-closed dyadic lower-tail bound and the published quantitative reciprocal Mertens estimate (MertensRecipQuant), as in the companion matching-tail paper. The four added modules EnvelopeUpper, TailTransfer, TailArithmetic and TailMain implement the comparison, distribution sandwich and reflected arithmetic endpoint. The original paper's other scopes and priority caveats are unchanged.
 
-The analytical argument and literal Lean statement were reconstructed independently; the added finite comparisons were tested on 1,050 divisor lists and positive real-power choices, with a false strengthened upper bound rejected. The complete revised six-page PDF was built twice and visually inspected. All four added qualified modules and their repository dependencies were recompiled under Lean 4.36 with warnings treated as errors. The three audited new declarations use only the standard axioms. Release remains subject to exact-head CI and merge verification.
+The analytical argument and literal Lean statement were reconstructed independently; the added finite comparisons were tested on 1,050 divisor lists and positive real-power choices, with a false strengthened upper bound rejected. All four added qualified modules and their repository dependencies were recompiled under Lean 4.36 with warnings treated as errors. The three audited new declarations use only the standard axioms.

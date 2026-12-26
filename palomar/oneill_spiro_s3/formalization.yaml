@@ -109,7 +109,7 @@ alignment:
       module: "palomar.oneill_spiro_s3.Challenge"
       status: "proved"
       note: "A definition: no S_3, and adding any missing triangle creates one."
-    - source: "Lidón Murcia, Linear saturation for the convex geometric pattern S_3, Theorem 1"
+    - source: "Lidón Murcia, Linear saturation for the convex geometric pattern S_3, Theorem 1.1"
       lean: "ConvexS3.linear_order_of_growth"
       module: "palomar.oneill_spiro_s3.Challenge"
       status: "proved"

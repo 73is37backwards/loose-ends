@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_dyadic_occupancy_continuity/paper.pdf).
+
 ## Scope and priority
 
 - [Erdős and Tenenbaum, 1981](https://doi.org/10.5802/aif.815), p. 19, remark after Theorem 1, suggests a continuous increasing limiting distribution. [Erdős's 1981 survey](https://users.renyi.hu/~p_erdos/1981-13.pdf), p. 72, explicitly asks about the distribution with open dyadic bins. [Tenenbaum, 2013](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf), pp. 6–7, uses the opposite half-open convention and asks to determine all discontinuity points, if any, after equation (15); Theorem 1 resolves the upper endpoint.
@@ -33,16 +35,6 @@ The three types of external inputs are explicit theorem premises: the quantitati
 
 Run `python3 scripts/check.py` from this directory. The supplementary finite test checks exact rational synthetic phase averaging, width scaling, overlap and divisor monotonicity; finite product law and marked antichains; finite cosine expansions; and negative controls. All checks passed: 298 phase identities, 1,192 width comparisons, 894 monotonicity tests, 3,204 overlap tests, 2,310 prime configurations (32 masks and 10 pairs), and 160 finite Fourier-character checks. Antichain bounds and negative controls also passed. These are diagnostics, not the proof.
 
-## Manuscript
+## Repository build
 
-The exact TeX source was compiled twice with Tectonic, with no unresolved reference or overflow warning. All nine rendered pages were visually inspected.
-
-## Release gates
-
-| Gate | Decision |
-| :--- | :--- |
-| Exact question and priority | PASS; original 1981 and 2013 formulations, current accepted external proofs, and final scope checked. |
-| Mathematical challenge | PASS; independent full reconstructions and convention/constant checks described above. |
-| Formal and computational evidence | PASS locally; all 61 qualified modules and 16 headline declarations checked, finite diagnostics and negative controls passed. |
-| Manuscript and repository | PASS; both exact builds, all nine pages, source links, statement crosswalk, and release-only file list checked. |
-| Release | Pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms. |
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms. All 61 qualified modules and 16 headline declarations were checked, and the finite diagnostics and negative controls passed.

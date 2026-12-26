@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_full_support/paper.pdf).
+
 ## Scope and priority
 
 The precise result is full support on [0,1] and strict increase of the distribution function on that entire interval, for the common limiting law of all three dyadic endpoint conventions. The [1981 remark, p. 19](https://doi.org/10.5802/aif.815) says the distribution should be continuous and increasing; its French wording does not explicitly require strict increase. [Tenenbaum (2013), p. 7](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf) asks about discontinuities, answered by the [companion proof](../tenenbaum_dyadic_occupancy_continuity/). The present theorem is a strengthening, not a claim that the exact strict-increase formulation was posed in 1981.
@@ -32,12 +34,6 @@ All 11 new repository-qualified modules compile under Lean 4.36 with warnings tr
 
 Run `python3 scripts/check.py`. Exact rational interval operations check 122,500 product and lower-separation inequalities and 165 two-generator configurations. The numerical diagnostic checks 45 actual two-prime-power instances. A negative control detects loss of the stipulated separation. All tests passed; the tests are supplementary, not the proof.
 
-## Manuscript and release gates
+## Repository build
 
-The exact TeX was compiled twice with Tectonic, all four pages visually inspected, and the links and references checked. No unresolved references or layout warnings.
-
-- Exact question and priority: PASS, with the historical priority limitation recorded above.
-- Mathematical scrutiny: PASS, independent reconstruction and exact statement review.
-- Formal and computational evidence: PASS locally, no proof holes or custom axioms.
-- Manuscript and repository: PASS, exact artifact and links.
-- Release: pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.

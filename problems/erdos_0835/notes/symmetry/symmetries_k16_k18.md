@@ -1,7 +1,7 @@
 # Erdős #835: symmetries at k = 16 and k = 18 (9 December 2026)
 
-Labels: **Proved** (complete proof here or by cited repository results), **Computed** (script, command,
-output), **Speculation**. Scripts are in `scripts/` with the prefix `sym_` (compile `xc` first: `cc -O2 -o xc xc.c`).
+Labels: Proved (complete proof here or by cited repository results), Computed (script, command,
+output), Speculation. Scripts are in `scripts/` with the prefix `sym_` (compile `xc` first: `cc -O2 -o xc xc.c`).
 
 ## 0. Summary
 
@@ -104,7 +104,7 @@ P(12) via S(4,5,17)), and P(36), P(42), P(30), P(60), P(28), P(66) at k = 108, 1
 
 ## 5. Group consequences
 
-**E (k = 16), Proved.** By A, G has odd order, element orders in {1,3,5,7,15,17} (Section 15's list
+E (k = 16), Proved. By A, G has odd order, element orders in {1,3,5,7,15,17} (Section 15's list
 without even orders). If 17 | |G|, G = Z17 (Corollary 6.3(4) with A). Otherwise |G| divides 105
 (Corollary 6.3(3)); order 35 forces Z35 and order 105 forces a normal Sylow 5 or 7 (Sylow counts
 1/21 and 1/15: 84 + 90 > 104) and so a cyclic subgroup of order 35: both need an element of order 35.
@@ -114,7 +114,7 @@ Fix(g), 3-cycles the other three 7-cycles and Fix(g)∖{w0}, and 3-cycles the th
 P(2)-structure of Section 14 on Fix(g) then gives a Latin square L(j, m) = γ_u^j L(0, m−j) that exists
 (s(x) = −x + c). No contradiction found (Speculation: it survives these counts).
 
-**F (k = 18), Computed.** `python3 -B sym_k18_orders.py` (reuses `element_orders` of `k18_symmetry.py`):
+F (k = 18), Computed. `python3 -B sym_k18_orders.py` (reuses `element_orders` of `k18_symmetry.py`):
 ```
 repo element orders: [2, 3, 4, 5, 6, 7, 9, 11, 12, 17, 18, 19, 34, 35, 36]
 without involutions (Theorem C): [3, 5, 7, 9, 11, 17, 19, 35]
@@ -153,22 +153,22 @@ Setting: G ⊇ Z19⋊⟨u⟩, u: x ↦ 7x on O = Z19, u fixes y, y' ∈ F and ha
 `cyclic_star_coloring.md`, G(M_y) has a 16-coloring with col(7t) = π(col(t)), π = (y') + five 3-cycles;
 its π-fixed class T_0 = T_{y y'} is a ×7-invariant completion of (M_y, M_{y'}). (`sym_frob19.py`.)
 
-- **Computed.** Z19 has 93 ×7-invariant starters in 19 classes under Z19^*. For each class, 74–80
+- Computed. Z19 has 93 ×7-invariant starters in 19 classes under Z19^*. For each class, 74–80
   invariant starters N are disjoint from it, 15–35 of them admit a ×7-invariant completion, and the
   numbers of invariant completions T_0 per class are 27,21,29,23,28,24,45,26,30,41,22,18,21,28,29,31,30,
-  30,30: **531 base cases (M_y, T_0)** in all (`python3 sym_frob19.py inv`, each completion re-verified:
+  30,30: 531 base cases (M_y, T_0) in all (`python3 sym_frob19.py inv`, each completion re-verified:
   51 orbits, 153 pairs once, ×7-invariant). So the invariant class alone excludes nothing.
-- **Computed.** With T_0 fixed, the u-quotient exact cover (`sym_frob19.py emit 0 fix`; items: triples,
+- Computed. With T_0 fixed, the u-quotient exact cover (`sym_frob19.py emit 0 fix`; items: triples,
   (orbit, color), ({0,a}, color) primary, ({a,b}, color) secondary; options: u-orbits of
   (triple, color)) has 1920 primary + 2304 secondary items and 3846 options. Knuth's estimator
   (`./xc estimate 20000 s < frob_c0_T0.xc`, s = 1, 2): 7.92·10^16 and 8.01·10^16 nodes, no
   solution sampled. The free instance (T_0 not fixed) has 4290 options.
-- **Speculation (estimate).** The 15 moved colors carry the centralizer Z3≀S5 of π (order 29160), not
+- Speculation (estimate). The 15 moved colors carry the centralizer Z3≀S5 of π (order 29160), not
   broken in the instance; dividing gives ≈3·10^12 nodes per base case, ≈1.5·10^15 for all 531, about
   30–50 CPU-years at 1–1.6·10^6 nodes/s. Not feasible here; for comparison the p = 17 analogue (one
   starter class) needed ~10^11 nodes after the list-based split, and at p = 19 a single completion list
   is estimated at 6·10^12 nodes (`cyclic_star_coloring.md` §5).
-- **Computed (cheapest sub-case).** CaDiCaL 3 on base case (class 0, T_0 #0) with one moved color
+- Computed (cheapest sub-case). CaDiCaL 3 on base case (class 0, T_0 #0) with one moved color
   fixed on one triple (3846 variables, 389,370 clauses, `sym_xc2cnf.py`): UNKNOWN, stopped after about
   25 minutes wall clock (about 5 CPU-minutes at nice 19 on the loaded machine). Undecided.
 

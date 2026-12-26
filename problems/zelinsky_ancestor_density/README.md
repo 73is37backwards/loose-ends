@@ -4,8 +4,6 @@
 
 **Status:** Proved. Lean verifies the new argument from two explicitly stated classical estimates.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 If $T(X)$ counts positive integers $n\le X$ with $\tau(n)\mid n$, and $T_k(X)$ counts those with a given ancestor $k$ in Zelinsky's generation relation, then $T_k(X)/T(X)\to0$ for every fixed $k$. More strongly, the number having any odd ancestor is $O(X(\log X)^{-1/2}(\log\log X)^{-9/8})$.
@@ -16,6 +14,6 @@ Zelinsky described the even-ancestor case as straightforward; we include it for 
 
 ## Verification and files
 
-[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean sources](lean/) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_ancestor_density/paper.pdf) · [Lean sources](lean/) · [Verification](verification.md)
 
 The Lean theorem conjecture35_HR_Spiro assumes only the uniform [Hardy–Ramanujan count](https://ramanujan.sirinudi.org/Volumes/published/ram35.html) (1917, Lemma A) and the eventual lower bound implied by [Spiro's asymptotic](https://doi.org/10.1016/0022-314X(85)90012-5) (1985, Theorem 1). Neither external theorem is formalised here; no descendant-count estimate is assumed.

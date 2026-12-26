@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_rminimal_bases/paper.pdf).
+
 ## Scope and priority
 
 - Original: Melvyn B. Nathanson, *Problems in Additive Number Theory, III: Thematic Seminars at the Centre de Recerca Matemàtica*, [arXiv:0807.2073v1](https://arxiv.org/pdf/0807.2073v1), 14 July 2008, p. 10, Definition 13 and Problem 20. The result is a full affirmative solution for every h ≥ 3, r ≥ 2; the deletion criterion includes infinite subsets and repetitions in representations are allowed.
@@ -38,7 +40,3 @@ python3 scripts/check_independent.py
 The first finite diagnostic follows the paper's explicit radix and protection choices, tests four sequential witness stages for each of five (h, r) pairs, checks repetitions, preserved witnesses, every translated collision with at least one match, disjoint supports, and controls violating tag injectivity or anchor disjointness. It covers up to 178,365 distinct k-sums in its largest fixture.
 
 A separate implementation checks 12 stages for h=3,4 and r=2,3, with all-C, all-B and mixed selections; 162,974 nonzero translated-delta cases and 29,184 deletions. The maximum collision count equals r in every tested stage. Negative controls deliberately remove a retained complement, restore a deletion, and violate the anchor-collision condition; all are detected. Both scripts completed successfully. These bounded tests are supplementary, not the proof.
-
-## Manuscript
-
-The exact TeX source was compiled twice with Tectonic. All six rendered pages were checked, including all equations and references. No unresolved reference or layout warning appeared.

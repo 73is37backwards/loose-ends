@@ -15,13 +15,13 @@ on $O$, and define $B^F_r$ on $F$ similarly. The *finite shadow*
 of layer $r$ is $B^O_r X_r$. For any matrix $W$ put
 $E(W)=\sum_{ab} W_{ab}(W_{ab}-1)$.
 
-**Identity.** For $1\le r\le m$,
+Identity. For $1\le r\le m$,
 
 $$
  E(B^O_r X_r)=\sum_{i=1}^{r-1}(p-2i)E(X_i).
 $$
 
-**Consequence.** If the whole lift has integer weights, requiring
+Consequence. If the whole lift has integer weights, requiring
 $X_m$ and $B^O_m X_m$ to be binary guarantees all weights are binary.
 With cyclic symmetry, only the central layer needs the one-per-orbit
 constraints, provided the whole real incidence lift exists. Existence of
@@ -87,7 +87,7 @@ $$
 For completeness, write
 $a_i=\binom p i\binom{p-2}{i-1}$,
 $b_r=\binom p{r-1}\binom{p-2}{r-1}$.
-Then $E(X_i)=\|Z_i\|^2-a_i(p-1)/p^2$, while
+Then $`E(X_i)=\|Z_i\|^2-a_i(p-1)/p^2`$, while
 
 $$
  E(B^O_r X_r)=\Vert B^O_r Z_r\Vert ^2 -
@@ -204,7 +204,7 @@ an incidence sum that equals 1. In the energy identity all the lower
 terms are now nonpositive rather than nonnegative. It again follows
 that each is zero, so the real lift is genuinely binary. Thus an exact
 alternative uses binary choices in the middle layer and nonnegative
-**continuous** lower weights (or their induced linear inequalities);
+continuous lower weights (or their induced linear inequalities);
 it need not also impose divisibility. This does not allow dropping
 both integrality and nonnegativity.
 

@@ -1,6 +1,8 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_jensen_differences/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
@@ -30,13 +32,9 @@ A reviewer who did not develop the argument compared the paper with the source a
 - No mathematical premise is assumed. The remarks are not formalized.
 - In Lean, functions on $I$ are functions on $\mathbb R$ whose properties are required only on $I$.
 - A reviewer who did not write the Lean code compared the definitions and the theorem with the paper and the source. In a separate file the reviewer derived the negation of the implication for functions defined only on an interval $(c,d)$, with an independent definition of the variation, and checked that rational partitions exist and that `FiniteSecondRatVariation` fails for a discontinuous function. No mismatch was found. The reviewer asked for one more exact docstring; this was done.
-- The module was compiled locally with the pinned Lean 4.36.0 and Mathlib, and the theorem uses only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration (gate 5).
+- The module was compiled locally with the pinned Lean 4.36.0 and Mathlib, and the theorem uses only `propext`, `Classical.choice` and `Quot.sound`. The full build and the global audit are run by continuous integration.
 - [`scripts/check.py`](scripts/check.py) (standard library; under a second) ends with `all checks passed`. It tests the bound of Lemma 4 on random rational lines and partitions and, in exact arithmetic, the constant values $f(x+z_n)$. As a control, the same computation detects the infinite variation of $\lvert x\rvert^{1/2}$ across $0$. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all three pages were inspected. The statements in the abstract, theorem, README, results index and Lean file were compared, and links were checked. Apart from this directory, the change adds one import and one line to `.github/axioms.lean` and one row to `RESULTS.md`.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/84) before merging: the full build (20035 jobs) completed, and the global audit reports only standard axioms for 435 of 435 listed theorems.

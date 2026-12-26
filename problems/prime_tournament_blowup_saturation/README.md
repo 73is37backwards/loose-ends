@@ -1,8 +1,7 @@
 # Oriented saturation of balanced blow-ups of prime tournaments
 
 **Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
-**Status:** Proved for balanced prime bases; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved for balanced prime bases; checked in Lean.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The [general balanced result](../oriented_tournament_blowup_saturation/) later e
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/prime_tournament_blowup_saturation/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

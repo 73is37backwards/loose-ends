@@ -2,7 +2,7 @@
 """Build the site: the experiences, the list and one page per problem.
 
 Usage: python3 site/build.py            (Python 3.12 or later; only the standard library)
-Input: RESULTS.md and the README of each problem; problems.txt, answers.txt, experiences.json, src/ and assets/ here. data.py reads and checks it.
+Input: the README of each problem; problems.txt, answers.txt, results.txt, experiences.json, src/ and assets/ here. data.py reads and checks it.
 Output: every site/*.html, site/p/ and assets/texts.json. They are written at the end, all or none, and pages of problems that no longer exist go.
 """
 import hashlib, html, json, math, re, sys
@@ -21,7 +21,7 @@ def link(url, base):
     if re.match(r"https?:", url): return url
     if url.startswith("#"): return GH + "blob/main/" + base + "/README.md" + url
     path, _, frag = url.partition("#"); p = (ROOT / base / path).resolve()
-    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{'RESULTS.md or answers.txt' if base == '.' else base + '/README.md'}: broken link {url}"); return "#"
+    if not p.is_relative_to(ROOT) or not p.exists(): errors.append(f"{'results.txt or answers.txt' if base == '.' else base + '/README.md'}: broken link {url}"); return "#"
     rel = p.relative_to(ROOT)
     m = re.fullmatch(r"problems/([a-z0-9_]+)", str(rel))
     if m and m[1] in meta: return f"{m[1]}.html"
@@ -85,7 +85,7 @@ NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand
 <nav class="tray" aria-label="Main"><a href="{up}experiences.html"{e}>Experiences</a><a href="{up}problems.html"{p}>Problems</a></nav>
 <div class="tray theme" role="group" aria-label="Colours"><button type="button" data-t="light" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/></svg></button><button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4"/><path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/></svg></button><button type="button" data-t="dark" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 20 20"><path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/></svg></button></div></div></header>
 """
-FOOT = """<footer class="foot"><div class="wrap"><p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible.</p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p></div></footer>
+FOOT = """<footer class="foot"><div class="wrap"><p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p></div></footer>
 """
 def pic(s, up=""):
     return "".join(f'<img class="{t}" src="{up}assets/o/{s}-{t}.avif" width="560" height="526" alt="" loading="lazy" decoding="async">' for t in ("light", "dark"))
@@ -137,7 +137,7 @@ def problem(s):
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
     how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") else ""
-    facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), ("Author of the result", inline(d["author"][:1].upper() + d["author"][1:], base)), ("Source", inline(d["source"], base))]
+    facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)), *([("Author of the result", inline(d["author"], base))] if d["by"] else []), ("Source", inline(d["source"], base))]
     words = " ".join(x for x in re.split(r"(?<=[.!?]) (?=[A-Z])", d["short"]) if "$" not in x) or f"{d['outcome']}. " + (f"A question by {d['who']}" + (f", {d['year']}." if d["year"] else ".") if d["who"] != "-" else "See what is known.")      # a formula cannot go in a description
     page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + words), "../") + f"""<main id="main">
 <div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
@@ -237,4 +237,4 @@ changed = sum(data.write(HERE / k, t) for k, t in OUT.items())
 for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages that this program wrote
     if str(f.relative_to(HERE)) not in OUT and '<meta name="generator" content="site/build.py">' in f.read_text(): f.unlink(); print("gone:", f.relative_to(HERE))
 if WAIT: print(len(WAIT), "not in the site yet:", *WAIT, "(python3 site/add.py brings them in)")
-print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Paper and checks")}, "with a named author:", sum(d["by"] != "AI-generated" for d in meta.values()), "files changed:", changed)
+print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Paper and checks")}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)

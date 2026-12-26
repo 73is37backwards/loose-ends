@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_upper/paper.pdf).
+
 ## Scope and priority
 
 [Tenenbaum (2013), p. 7, equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf) records the estimates $z/\sqrt{\log(2/z)}\ll F(z)\ll z\log(2/z)$ and explicitly asks for improvements. The result here proves $cz\le F(z)\le Cz$ for every $0<z<1$ for positive absolute constants, so the sharp order at zero is linear. It does not assert an asymptotic equivalent or a leading constant. The same limiting CDF is continuous and strictly increasing on [0,1] under all three dyadic endpoint conventions.
@@ -29,12 +31,6 @@ The new upper estimate of the geometric-prime model assumes only the published q
 
 Run python3 scripts/check.py. Exact rational diagnostics verify 256 signed-correlation identities, 192 energy increment comparisons and 16 tilted finite masks; the negative control detects omission of the neutral pattern. All checks passed. These finite checks are supplementary, not the proof.
 
-## Manuscript and release gates
+## Repository build
 
-The exact TeX source was compiled twice with Tectonic, all six pages visually inspected, and references and links checked. No unresolved references or layout warnings.
-
-- Exact question and priority: PASS, with historical scope and bounded-search limitation.
-- Mathematical scrutiny: PASS, independent reconstructions and equation checks.
-- Formal and computational evidence: PASS, exact integrated build and independent diagnostics.
-- Manuscript and repository: PASS.
-- Release: pass. Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.
+Repository-wide build and axiom audit passed on main commit [679ba29](https://github.com/73is37backwards/loose-ends/commit/679ba294a4f650b8e1d6599c70c024109874dbdb), [CI run 51320644930](https://github.com/73is37backwards/loose-ends/actions/runs/51320644930): 455/455 requested declarations used only standard axioms.

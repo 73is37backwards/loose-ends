@@ -1,8 +1,7 @@
 # Rainbow arithmetic progressions in balanced colourings
 
 **Source:** [Jungić–Licht–Mahdian–Nešetřil–Radoičić (2003), Conjecture 5.6](https://doi.org/10.1017/S096354830300587X); repeated in [Jungić–Nešetřil–Radoičić (2005), Conjecture 4](https://math.colgate.edu/~integers/a9int2003/a9int2003.pdf).  
-**Status:** Proved, with the optimal order of growth.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved, with the optimal order of growth.
 
 ## Statement and result
 
@@ -18,4 +17,4 @@ The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^
 
 The new quadratic deduction is formalised in Lean conditional on the two published theorems above. The Fourier conversion and reduced-fraction grouping are formalised, not assumed.
 
-[Elementary paper](paper.pdf) · [Quadratic paper](quadratic.pdf) · [Lean](lean/) · [Verification](verification.md)
+[Elementary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](lean/) · [Verification](verification.md)

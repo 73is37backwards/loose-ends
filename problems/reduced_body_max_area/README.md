@@ -1,10 +1,7 @@
 # The largest area of a planar reduced body
 
-Source: [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).
-
-Status: solved; formalized in Lean.
-
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+**Source:** [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).  
+**Status:** Solved; formalized in Lean.
 
 ## Statement and result
 
@@ -18,12 +15,12 @@ and $M$ is not attained. Explicit reduced bodies with area tending to $M$ conver
 
 ## Prior work
 
-[Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159) proved the bound $\pi/4$ for reduced polygons. It is [Problem 3 in the survey by Lassak and Martini (2011)](https://doi.org/10.1016/j.exmath.2011.01.006). [Kominers (2026)](https://arxiv.org/abs/2606.28612) gave a reduced body of area $0.786215\ldots$; the lower bound here is larger, and the matching upper bound is new as far as the [recorded searches](verification.md) show. Lassak's 1990 structure theory of planar reduced bodies is the starting point; the version that is needed is proved in the paper.
+[Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159) proved the bound $\pi/4$ for reduced polygons. It is [Problem 3 in the survey by Lassak and Martini (2011)](https://doi.org/10.1016/j.exmath.2011.01.006). [Kominers (2026)](https://arxiv.org/abs/2606.28612) gave a reduced body of area $0.786215\ldots$; the lower bound here is larger, and the matching upper bound is new as far as the [recorded searches](verification.md) show. Lassak's 1990 structure theory of planar reduced bodies is the starting point; the version that is needed is proved in the archived paper.
 
 ## Verification and files
 
 - [main.lean](lean/main.lean): the complete theorem in Lean, that is, the strict upper bound for every planar reduced body and the optimality of the constant. No external result is assumed.
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex): the mathematical argument, and a section on the formal proof and its certificates.
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/reduced_body_max_area/paper.pdf): the mathematical argument, and a section on the formal proof and its certificates.
 
 The following programs belong to an independent treatment of the same inequalities; the theorem does not depend on them.
 

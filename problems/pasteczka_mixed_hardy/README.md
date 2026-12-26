@@ -1,10 +1,7 @@
 # The remaining Hardy cases for mixed power means
 
-Source: [Pasteczka (2015), Section 3.1, p. 172](https://doi.org/10.5486/PMD.2015.7112).
-
-Status: exact Hardy-property classification completed; sharp constant on the geometric-inner boundary.
-
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+**Source:** [Pasteczka (2015), Section 3.1, p. 172](https://doi.org/10.5486/PMD.2015.7112).  
+**Status:** Exact Hardy-property classification completed; sharp constant on the geometric-inner boundary.
 
 ## Statement and result
 
@@ -12,10 +9,10 @@ For the Carlson–Meany–Nelson mixed power mean with subset size $k\ge2$, oute
 
 ## Prior work
 
-The Hardy property in the other parameter regions was proved in the 2015 paper. [Pasteczka (2021), Lemmas 6–8](https://doi.org/10.7153/mia-2021-24-60) also imply the existence and boundary optimum for $k=2$, although the paper lists that region as open. The new general result covers $k\ge3$ and gives a unified proof. No exact optimum for general $q<0$ is claimed.
+The Hardy property in the other parameter regions was proved in the 2015 paper. [Pasteczka (2021), Lemmas 6–8](https://doi.org/10.7153/mia-2021-24-60) also imply the existence and boundary optimum for $k=2$, although that paper lists the region as open. The new general result covers $k\ge3$ and gives a unified proof. No exact optimum for general $q<0$ is claimed.
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pasteczka_mixed_hardy/paper.pdf)
 - [Lean proof](lean/) — Maclaurin, Hardy–Landau, the new Hardy region including the minimum endpoint, and the sharp constant for $q=0$. Earlier classification cases are cited.
 - [Independent checks](scripts/verify.py) · [Verification record](verification.md).

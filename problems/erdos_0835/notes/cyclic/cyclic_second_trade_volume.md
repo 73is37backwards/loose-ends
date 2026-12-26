@@ -1,6 +1,6 @@
 # Erdős #835: exclusion of the second trade volume for a fixed 17-cycle
 
-**Result.** Two distinct translation-transversal S(15,16,32) systems for the same order-17 action differ by at least **57,344 blocks per side** (symmetric difference at least 114,688). This result is computer-assisted and independent of binary rank. It applies to base colors in the order-17 case of Erdős #835; it does not decide whether any such system exists.
+Result. Two distinct translation-transversal S(15,16,32) systems for the same order-17 action differ by at least 57,344 blocks per side (symmetric difference at least 114,688). This result is computer-assisted and independent of binary rank. It applies to base colors in the order-17 case of Erdős #835; it does not decide whether any such system exists.
 
 ## Logical chain
 

@@ -1,8 +1,7 @@
 # Sparse minima of first-order graph classes
 
 **Source:** [Calbet–Freschi, Remark 4](https://doi.org/10.37236/13055).  
-**Status:** Proved; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; checked in Lean.
 
 ## Statement and result
 
@@ -10,10 +9,10 @@ For a finite first-order sentence defining a class of finite simple graphs, the 
 
 ## Prior work
 
-The saturation consequence was announced by Calbet–Freschi. The paper proves it from a general first-order minimum theorem.
+The saturation consequence was announced by Calbet–Freschi. The archived paper proves it from a general first-order minimum theorem.
 
 ## Verification and files
 
 The Lean theorem represents a finite graph as a disjoint union of connected graphs. That every finite simple graph has this form is standard and is not formalized as a separate lemma.
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/fo_sparse_graph_minima/paper.pdf) · [Lean](lean/)

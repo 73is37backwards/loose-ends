@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lev_ap_covering/paper.pdf).
+
 ## Statement and source fidelity
 
 - V. F. Lev, *Simultaneous approximations and covering by arithmetic progressions in F_p*, J. Combin. Theory Ser. A 92 (2000), 103–118, [DOI](https://doi.org/10.1006/jcta.1999.3034). The [author's DVI preprint](https://math.haifa.ac.il/seva/Papers/simcov.dvi) was recovered and read directly. Conjecture 1 (preprint p. 3) gives the displayed asymptotic as primes tend to infinity for each fixed $n\ge3$; Theorem 1 on that page gives the upper bound when $p>6^{n-1}/n$; Theorem 3 establishes the case $n=3$. The article defines length as cardinality minus one (span), and states $\ell_2=1$.
@@ -54,9 +56,3 @@ Final repository-qualified modules (all four) compiled with `-DwarningAsError=tr
 - `LevCover.scale_formula`
 - `LevCover.basis_lower`
 - `LevCover.asymptotic`
-
-The three-page PDF compiled from the exact included source using Tectonic 0.17.0, with no warnings. All pages were rendered and visually inspected. SHA-256:
-- `paper.tex`: `13eba25a85565656b1604e14f77abbb98784240b163a1573f87e1d29189f20fa`
-- `paper.pdf`: `0ed7fc787c167a4fcd5ddcb1a67b9590d04fb2717a4c0c5dd44268e3c23137a1`
-
-The two hash values were checked against the exact release copies. No compiled Lean artifacts or draft sources are included.

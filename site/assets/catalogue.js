@@ -10,7 +10,7 @@
     ['decade', 'Period', c => [decade(c)]],
     ['who', 'Posed by', people],
     ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Paper and checks']],
-    ['author', 'Result by', c => [c.dataset.author]],
+    ['author', 'Result by', c => [c.dataset.author].filter(Boolean)],
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
   ];
   const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
@@ -34,7 +34,7 @@
   addEventListener('pointerdown', e => { if (!e.target.closest('.drop')) drops.forEach(d => d.open(false)); });
   for (const [k, title, , fixed] of FACETS) {
     if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
-    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : k === 'author' ? (a, b) => (a === 'AI-generated') - (b === 'AI-generated') || n[b] - n[a] || a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
+    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
       const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); c.translate = false; { const s = el('span', '', v); if (k === 'who') s.translate = false; b.append(s, c); } if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
       b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });

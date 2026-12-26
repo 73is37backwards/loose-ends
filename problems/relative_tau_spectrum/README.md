@@ -1,10 +1,7 @@
 # Prescribed relative divisor counts
 
-Source: [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.org/10.12697/ACUTM.2021.25.07).
-
-Status: exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
-
-Author: none (AI-generated). Maintainer: Álex Lidón Murcia.
+**Source:** [Abel–Lauer–Redi (2021), Open Problems 2 and 3, p. 117](https://doi.org/10.12697/ACUTM.2021.25.07).  
+**Status:** Exact spectrum-membership criterion and constructive parametrisation; explicit cyclotomic-product spectrum.
 
 ## Statement and result
 
@@ -16,6 +13,6 @@ For an arbitrary integer polynomial $Q$ and positive divisor count $T$, decide w
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [TeX](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/relative_tau_spectrum/paper.pdf)
 - [Lean proof](lean/) — exact decision, finite/infinite criterion, parametrisation and cyclotomic rule, without external axioms.
 - [Independent checks](scripts/) · [Verification record](verification.md).

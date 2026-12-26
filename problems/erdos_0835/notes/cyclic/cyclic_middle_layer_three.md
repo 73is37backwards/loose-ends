@@ -5,7 +5,7 @@ at $p=17$. Take any integer central matrix $X_8$ satisfying the centered
 Johnson identity, and its unique rational incidence lift. This note does
 not assume that $X_8$ is Boolean or satisfies cyclic orbit constraints.
 
-**Result.** Layers $X_1,X_2$ are integral. There is a unique
+Result. Layers $X_1,X_2$ are integral. There is a unique
 $v\in\mathbb F_7^{17}$ with $\sum_{x\in O}v_x=0$ such that
 
 $$
@@ -90,9 +90,9 @@ each fixed pair in $A$ occurs in $\binom76=7$ choices of $B$.
 Modulo 7 the constant vanishes and $\binom92=36\equiv1$, giving
 $N(R)\equiv\sum_{x\in R}v_x$.
 
-For each $x\ne0$ choose any two distinct $u,w\notin\{0,x\}$.
+For each $x\ne0$ choose any two distinct $`u,w\notin\{0,x\}`$.
 The 16 tests
-$N(\{x,u,w\})-N(\{0,u,w\})=0\pmod7$
+$`N(\{x,u,w\})-N(\{0,u,w\})=0\pmod7`$
 are equivalent to $v=0$: they impose $v_x=v_0$ and the zero total
 then implies $17v_0=0$ in $\mathbb F_7$.
 

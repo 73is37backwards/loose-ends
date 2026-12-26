@@ -1,4 +1,4 @@
-"""Stress-test the numerical steps of symmetries.tex. No group classification here.
+"""Stress-test the numerical steps of the archived symmetries.tex. No group classification here.
 
 Run with Python 3 and assertions enabled. Expect the four odd rows at k=16,
 one exceptional affine degree (4), n=108 failing integrality, and all checks passed.

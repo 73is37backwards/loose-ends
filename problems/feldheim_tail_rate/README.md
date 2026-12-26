@@ -4,8 +4,6 @@
 
 **Status:** The two proposed constants were refuted, and the existence of smaller ones proved, by [OpenAI Codex and Davis (November 2026)](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/steinerberger-feldheim-tail). The growth rate at arbitrarily large thresholds is determined here for all laws of finite mean. The best constants in the single-threshold bounds remain open.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $X,Y\ge0$ be independent with the same law of unbounded support, and
@@ -14,8 +12,8 @@ $$R(z)=\frac{\mathbb P(X+Y\ge2z,\ \min(X,Y)\le z)}{\mathbb P(X+Y\ge2z,\ \min(X,Y
 
 Feldheim and Feldheim proved $\limsup R(z)=\infty$. Steinerberger asked how fast $R$ must grow, with a linear rate as the first guess. Let $\varphi>0$ be nondecreasing with $\varphi(z)=o(z)$.
 
-- **Finite mean.** Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$. So $R(z)/\sqrt{z\log z}$ is always unbounded, while $R(z)\le\sqrt z(\log z)^\beta$ is possible for every $\beta>1/2$.
-- **A single law, any mean.** If the integral diverges and $\varphi(2z)=O(\varphi(z))$, then $R=O(\varphi)$ if and only if $1/\mathbb P(X\ge z)=O(\varphi)$.
+- Finite mean. Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$. So $R(z)/\sqrt{z\log z}$ is always unbounded, while $R(z)\le\sqrt z(\log z)^\beta$ is possible for every $\beta>1/2$.
+- A single law, any mean. If the integral diverges and $\varphi(2z)=O(\varphi(z))$, then $R=O(\varphi)$ if and only if $1/\mathbb P(X\ge z)=O(\varphi)$.
 
 Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slowly.
 
@@ -26,7 +24,7 @@ Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slo
 
 ## Verification and files
 
-Lean proves both statements for the literal ratio, with no external premise. The examples of rates and the remark on slow growth are proved only in the paper.
+Lean proves both statements for the literal ratio, with no external premise. The examples of rates and the remark on slow growth are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/feldheim_tail_rate/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

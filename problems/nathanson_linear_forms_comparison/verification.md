@@ -31,7 +31,6 @@ The probabilistic proof uses finite probability spaces, not a random search. In 
 
 Search performed on 22 December 2026 using original titles and identifiers, the directed comparative theory, generalized MSTD, comparisons of integer linear form images, finite field and random modular comparison terms; checked indexed web, arXiv, external AI research registries and fork-/PR-inclusive GitHub searches. The sources listed above were inspected for exact scope. No matching general resolution with arbitrary nonzero integer coefficients was located. This is a bounded search rather than a proof that no private or unindexed result exists.
 
-
 ## Final build
 
 All 22 repository-qualified Lean modules were compiled locally against Lean
@@ -52,13 +51,3 @@ lists, nonzero coefficients, no matching permutation nor global negation,
 and strict image-cardinality comparison on a finite set of positive
 integers. The modular endpoint quantifies over every sufficiently large
 prime, not a subsequence.
-
-The four-page PDF was compiled from the exact included source using Tectonic,
-twice after the last source change. No unresolved references or layout
-warnings were reported. All four pages were rendered and visually inspected.
-The source and PDF in the release were byte-compared against the final
-working copies.
-
-SHA-256:
-- `paper.tex`: `6b15fd77a8cd00830e4367bebc0d1a46d6c66580c6be6bcdacb3aef628b2da84`
-- `paper.pdf`: `ee4767c76a58ae0e54bcf5460e84f511002f912be0322230687541faca5cee03`

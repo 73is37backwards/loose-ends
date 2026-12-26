@@ -1,8 +1,7 @@
 # Optimal triangulation extension on the three-dimensional moment curve
 
 **Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).  
-**Status:** Solved for dimension three; written proof and computational checks, with a Lean core.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Solved for dimension three; written proof and computational checks, with a Lean core.
 
 ## Statement and result
 
@@ -14,6 +13,6 @@ Lee–Nevo and Froese–Renken supply the structural basis for the persistent gr
 
 ## Verification and files
 
-Lean checks the ordered-graph core: the allowed graph's property, its greatest persistent subgraph and the row sweep. The geometry, the Froese–Renken correspondence, the reconstruction and the running time are proved only in the paper.
+Lean checks the ordered-graph core: the allowed graph's property, its greatest persistent subgraph and the row sweep. The geometry, the Froese–Renken correspondence, the reconstruction and the running time are proved only in the archived paper.
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/moment_curve_triangulation_extension/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

@@ -1,6 +1,6 @@
 # Erdős #835: structural research notes
 
-**Update, 12 December 2026.** The [follow-up paper](../symmetries.pdf) proves the quadratic bound for a least solution and supersedes the preliminary symmetry tables and group restrictions in Sections 6 and 10–15. In particular every involution in a coloring at even k ≥ 6 is fixed-point-free, and no involution occurs at k = 16 or k = 18. The [verification record](../PROBLEM.md) distinguishes the formal results from the group arguments. The dated notes below preserve the earlier stages.
+Update, 12 December 2026. The [follow-up paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0835/symmetries.pdf) proves the quadratic bound for a least solution and supersedes the preliminary symmetry tables and group restrictions in Sections 6 and 10–15. In particular every involution in a coloring at even k ≥ 6 is fixed-point-free, and no involution occurs at k = 16 or k = 18. The [verification record](../PROBLEM.md) distinguishes the formal results from the group arguments. The dated notes below preserve the earlier stages.
 
 **Status:** Work in progress, 4 December 2026. Written proofs below; only the parts marked by a *Lean* paragraph are formalized in Lean. No further value of k is excluded; no claim of novelty is made. Prepared with ChatGPT assistance.
 
@@ -14,7 +14,9 @@ The second equality follows from the factorial formula for binomial coefficients
 
 Call a real function f on the k-sets balanced if its sum over the k-sets containing any (k-1)-set is zero. It then has zero sum over the k-sets containing any proper subset T of a k-set: sum the equations for all (k-1)-sets containing T and divide by k-|T|. For a fixed k-set A and T contained in A, inclusion-exclusion now gives
 
-$$\sum_{B:\,A\cap B=T}f(B)=\sum_{T\subseteq R\subseteq A}(-1)^{|R|-|T|}\sum_{B\supseteq R}f(B)=(-1)^{k-|T|}f(A).$$
+```math
+\sum_{B:\,A\cap B=T}f(B)=\sum_{T\subseteq R\subseteq A}(-1)^{|R|-|T|}\sum_{B\supseteq R}f(B)=(-1)^{k-|T|}f(A).
+```
 
 Only R=A survives. The first equality follows by expanding the requirement that B avoid each element of A outside T. This identity is used three ways below.
 
@@ -57,7 +59,7 @@ This is a form of a standard minimum-volume bound for Steiner trades. A potentia
 - The main reduction in `paper.tex` is sound. The nonexistence of S(4,5,15) and S(4,5,17) enters the Lean theorems as explicit external hypotheses, not as verified computations. No independent Lean build was performed for these notes.
 - The remark on k=4 in `paper.tex` said two derivations; one is right: S(3,4,8) derives to S(2,3,7), and a second derivation gives S(1,2,6). This does not affect the main theorem. Corrected in `paper.tex` and `paper.pdf` on 6 December 2026.
 - [Problem statement](https://www.erdosproblems.com/835), [forum](https://www.erdosproblems.com/forum/thread/835), [formal-conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean), [Ma–Tang note](https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf).
-- The [literature summary](https://erdosproblems.ai/wiki/problems/set_systems/E0835) records a 31 December 2025 constant-weight-code comment covering k=10,12 and a 21 May 2026 forum comment giving the same derived-design reduction; these predate the 26 November formal-conjectures PR. The same summary records complement symmetry in March and May 2026 and symmetry-based searches in September 2026. The direct forum could not be opened during this check; the dates are secondary-source attributions and should be checked against the original before updating the publication's priority claims.
+- The [forum](https://www.erdosproblems.com/forum/thread/835) has a 31 December 2025 comment covering k=10,12 with constant-weight-code bounds and a 21 May 2026 comment giving the same derived-design reduction. Both predate the 26 November 2026 formal-conjectures PR and our paper, which now says so. Complement symmetry appears there in March and May 2026, and symmetry-based searches in September 2026.
 - A broader prior-work search for the specific symmetry proposition remains incomplete. The present notes should not be advertised as original results until that search is finished.
 
 ## 5. Checks (Sections 1–3)
@@ -118,7 +120,7 @@ Deriving a coloring with P(k) at a (k−r)-set D gives a large set of S(r−1, r
 
 The same derivation at r = 3 needs a cyclic large set of STS(19) with ℤ/17 and 2 fixed points. One exists: `scripts/cyclic_large_set.py` contains a base system found by exact cover (`scripts/dlx.c`) and verifies it. So the first open level of the cyclic case is the cyclic LSQS(20). Our exact-cover solver is too weak there (it does not find even a plain SQS(16) in a minute); the instance (`python3 cyclic_large_set.py emit 3 20 17`, 1425 items and 4845 options) is meant for a SAT solver. The D_17-invariant variant (1425 items, 1973 options, one option per orbit of the involution) also gave no answer in 25 minutes of `dlx.c`. An unsatisfiable answer for the unrestricted cyclic instance would exclude every coloring at k = 16 with a symmetry of order 17; for the reflection-invariant instance it excludes only the corresponding dihedral case. A solution would be an explicit large set of SQS(20).
 
-**SAT attempts (5 December 2026).** An Astra agent, run by the maintainer, encoded both variants as CNF (each triple and each orbit covered exactly once): the D_17-invariant one with 1973 variables and 65442 clauses, the general one with 4845 variables and 194136 clauses. CaDiCaL 3.1.0 and Kissat returned UNKNOWN on both. For the invariant variant it reduced, up to multiplication by units of ℤ/17, the choice of the 57 blocks through the fixed point to 2071 cases and audited the list with CaDiCaL. It also gave two DRAT refutations, checked with `drat-trim`, of strengthened variants: an invariant solution has 2-rank 19, and the stabilizer of the fixed point has order exactly 2. These files are not in the repository. We ran CaDiCaL 1.7.3 on case 0 of the 2071 for 25 minutes: UNKNOWN. Cubing case 0 further on the exactly-one constraint with fewest live options gives 7, 37 and 175 subcubes at depths 1, 2 and 3. None was decided within 20,000 conflicts. Without a structural reduction, deciding the invariant variant this way is beyond a single machine. The 2071 cases are independent, so the computation can be distributed.
+SAT attempts (5 December 2026). An Astra agent, run by the maintainer, encoded both variants as CNF (each triple and each orbit covered exactly once): the D_17-invariant one with 1973 variables and 65442 clauses, the general one with 4845 variables and 194136 clauses. CaDiCaL 3.1.0 and Kissat returned UNKNOWN on both. For the invariant variant it reduced, up to multiplication by units of ℤ/17, the choice of the 57 blocks through the fixed point to 2071 cases and audited the list with CaDiCaL. It also gave two DRAT refutations, checked with `drat-trim`, of strengthened variants: an invariant solution has 2-rank 19, and the stabilizer of the fixed point has order exactly 2. These files are not in the repository. We ran CaDiCaL 1.7.3 on case 0 of the 2071 for 25 minutes: UNKNOWN. Cubing case 0 further on the exactly-one constraint with fewest live options gives 7, 37 and 175 subcubes at depths 1, 2 and 3. None was decided within 20,000 conflicts. Without a structural reduction, deciding the invariant variant this way is beyond a single machine. The 2071 cases are independent, so the computation can be distributed.
 
 **Theorem 7.3 (computer-assisted).** There is no SQS(20) S_0 on ℤ/17 ∪ {∞_0, ∞_1, ∞_2} that meets every ℤ/17-orbit of 4-sets exactly once and is invariant under x ↦ −x, ∞_0 ↦ ∞_0, ∞_1 ↔ ∞_2. Consequently, no coloring with P(16) has a symmetry group containing a dihedral group D_17 (an element of order 17 and an involution inverting it); by Corollary 6.3, a coloring with a symmetry of order 17 has symmetry group exactly ℤ_17.
 
@@ -130,13 +132,13 @@ The same derivation at r = 3 needs a cyclic large set of STS(19) with ℤ/17 and
 Steps 1 and 2 relax the full problem, so every solution passes through them; step 3 is the full problem. The search is exhaustive. Step 2 is the expensive part: 7.5·10⁷ to 1.0·10⁸ search nodes per class (about one minute), with 1 to 18 results (median 7). Step 3 then fails within a few nodes in the cases we inspected.
 
 *Checks.*
-- **Solver.** `xc` reproduces known counts: n-queens for n ≤ 10, which uses secondary items; perfect matchings of K_{2m}; the 30 STS(7) and 840 STS(9) on fixed points.
-- **Positive controls.** One level down, the same pipeline finds the D_17-invariant and the cyclic large sets of STS(19), which exist.
-- **Agreement with Astra's list.** Step 1 gives exactly the same 2071 classes as Astra's independent enumeration.
-- **Independent rerun of all 2071 classes (6 December 2026).** A second implementation that shares no code with `d17_lsqs20.py` and `xc.c` repeated steps 2 and 3 on every class. It starts from Astra's case list and CNF, not from our step 1. Step 2 uses a separate exact-cover solver with incidence lists and counters instead of dancing links. Its controls are n-queens for n ≤ 10, the 30 STS(7) and 840 STS(9), and perfect matchings of K_{2m} for m ≤ 5. Step 3 calls CaDiCaL on Astra's full CNF, with the case and the step-2 choice as assumptions. Each of Astra's 2071 cases maps to a different one of our classes under multiplication by units. For every class the number of step-2 extensions equals the one in `scripts/d17_results.txt`: 15,553 in total, about 1.6·10¹¹ nodes. CaDiCaL completed none of them. This code is not in the repository, because it depends on Astra's files, which are not in the repository either. An earlier version of the same check covered only 55 classes.
-- **Single-run check.** For one class, one exact cover of the whole remaining problem, without the split, has no solution after about 9·10⁷ nodes.
+- Solver. `xc` reproduces known counts: n-queens for n ≤ 10, which uses secondary items; perfect matchings of K_{2m}; the 30 STS(7) and 840 STS(9) on fixed points.
+- Positive controls. One level down, the same pipeline finds the D_17-invariant and the cyclic large sets of STS(19), which exist.
+- Agreement with Astra's list. Step 1 gives exactly the same 2071 classes as Astra's independent enumeration.
+- Independent rerun of all 2071 classes (6 December 2026). A second implementation that shares no code with `d17_lsqs20.py` and `xc.c` repeated steps 2 and 3 on every class. It starts from Astra's case list and CNF, not from our step 1. Step 2 uses a separate exact-cover solver with incidence lists and counters instead of dancing links. Its controls are n-queens for n ≤ 10, the 30 STS(7) and 840 STS(9), and perfect matchings of K_{2m} for m ≤ 5. Step 3 calls CaDiCaL on Astra's full CNF, with the case and the step-2 choice as assumptions. Each of Astra's 2071 cases maps to a different one of our classes under multiplication by units. For every class the number of step-2 extensions equals the one in `scripts/d17_results.txt`: 15,553 in total, about 1.6·10¹¹ nodes. CaDiCaL completed none of them. This code is not in the repository, because it depends on Astra's files, which are not in the repository either. An earlier version of the same check covered only 55 classes.
+- Single-run check. For one class, one exact cover of the whole remaining problem, without the split, has no solution after about 9·10⁷ nodes.
 
-**Smaller orders.** The same search, and independently CaDiCaL, find no cyclic large set of SQS(10) (ℤ/7 + 3 fixed points) or of SQS(14) (ℤ/11 + 3), with or without the reflection. They also find no reflection-invariant cyclic large set of SQS(16) (ℤ/13 + 3); there the search already fails at step 1. The plain cyclic case of order 16 was settled by K. T. Phelps, *Cyclic large sets of Steiner triple systems of order 15*, Math. Comp. 55 (1990), 821–824 (https://www.ams.org/journals/mcom/1990-55-192/S0025-5718-1990-1035942-1): its Section 3 (pp. 823–824) establishes nonexistence of a large set of SQS(16) with an automorphism consisting of three fixed points and a 13-cycle. The search of Theorem 7.3 without the reflection confirms this independently in about 20 minutes: 79,248 choices of the blocks through ∞_0 in 6608 classes under multipliers, 25,979 extensions through ∞_1, no completion (`python3 scripts/d17_lsqs20.py small`). This is the only plain cyclic case where the method is fast enough; for order 20 see Section 9. The smaller orders are also historical controls: Kramer and Mesner, [*Intersections among Steiner systems*](https://doi.org/10.1016/0097-3165(74)90054-5), JCTA 16 (1974), 273–285, proved that at most five SQS(10) can be mutually disjoint (seven would be required). Their 1975 paper, [Utilitas Math. 7, 55–58](https://combinatorialpress.com/um/vol7/), excludes cyclic large sets of SQS(14), as confirmed by Phelps, pp. 822–823. These are calibration, not new results or evidence about larger orders.
+Smaller orders. The same search, and independently CaDiCaL, find no cyclic large set of SQS(10) (ℤ/7 + 3 fixed points) or of SQS(14) (ℤ/11 + 3), with or without the reflection. They also find no reflection-invariant cyclic large set of SQS(16) (ℤ/13 + 3); there the search already fails at step 1. The plain cyclic case of order 16 was settled by K. T. Phelps, *Cyclic large sets of Steiner triple systems of order 15*, Math. Comp. 55 (1990), 821–824 (https://www.ams.org/journals/mcom/1990-55-192/S0025-5718-1990-1035942-1): its Section 3 (pp. 823–824) establishes nonexistence of a large set of SQS(16) with an automorphism consisting of three fixed points and a 13-cycle. The search of Theorem 7.3 without the reflection confirms this independently in about 20 minutes: 79,248 choices of the blocks through ∞_0 in 6608 classes under multipliers, 25,979 extensions through ∞_1, no completion (`python3 scripts/d17_lsqs20.py small`). This is the only plain cyclic case where the method is fast enough; for order 20 see Section 9. The smaller orders are also historical controls: Kramer and Mesner, [*Intersections among Steiner systems*](https://doi.org/10.1016/0097-3165(74)90054-5), JCTA 16 (1974), 273–285, proved that at most five SQS(10) can be mutually disjoint (seven would be required). Their 1975 paper, [Utilitas Math. 7, 55–58](https://combinatorialpress.com/um/vol7/), excludes cyclic large sets of SQS(14), as confirmed by Phelps, pp. 822–823. These are calibration, not new results or evidence about larger orders.
 
 **Status of the run.** The run finished on 6 December 2026. `python3 d17_lsqs20.py summary` reports all 2071 classes. Step 2 produced 15,553 extensions in total and step 3 completed none of them. Step 2 took 178,773,123,125 (about 1.8·10¹¹) search nodes in total, on four workers over about 8.5 hours (5 December 2026, 15:40 to 00:02 UTC). The per-class results are in `scripts/d17_results.txt`: class, number of step-2 extensions, number of completions (always 0), nodes. The independent rerun under *Checks* agrees on all 2071 classes.
 
@@ -161,9 +163,9 @@ The exploratory estimates and negative tests cited elsewhere are in the [histori
 (ii) As in (i), the block through {a, b} is {a, b, 0}. For x ≠ 0, the triangle {0, x, −x} is s-invariant, so its orbit is s-invariant. The chosen block in that orbit is then s-invariant, so it is {0, x, −x} itself. These n blocks contain every pair {0, u} with u ≠ 0, so no other block contains 0.
 
 Let N = {−1, …, −n} ⊂ ℤ/P∖{0}, and call a pair {x, y} of nonzero residues *mixed* if exactly one of x, y lies in N. There are n² mixed pairs, and each lies in exactly one block.
-- **Blocks {0, x, −x}.** Each contains exactly one pair of nonzero residues, {x, −x}, and that pair is mixed. Contribution: n.
-- **Blocks through a or b.** The pairs {x, y} with {a, x, y} ∈ S form a perfect matching M of the nonzero residues. The blocks through b give −M, and negation preserves mixedness. The parity of the number of mixed pairs of M equals the parity of the number of matched points that lie in N. M covers every nonzero residue once, so that number is |N| = n. Contribution: 2·#mixed(M) ≡ 2n (mod 4).
-- **All other blocks.** They are triangles T in ℤ/P∖{0}. Since s has no fixed nonzero residue, they come in pairs T ≠ sT with equal numbers of mixed pairs. A triangle has |T ∩ N|·(3 − |T ∩ N|) ∈ {0, 2} mixed pairs. Contribution: ≡ 0 (mod 4).
+- Blocks {0, x, −x}. Each contains exactly one pair of nonzero residues, {x, −x}, and that pair is mixed. Contribution: n.
+- Blocks through a or b. The pairs {x, y} with {a, x, y} ∈ S form a perfect matching M of the nonzero residues. The blocks through b give −M, and negation preserves mixedness. The parity of the number of mixed pairs of M equals the parity of the number of matched points that lie in N. M covers every nonzero residue once, so that number is |N| = n. Contribution: 2·#mixed(M) ≡ 2n (mod 4).
+- All other blocks. They are triangles T in ℤ/P∖{0}. Since s has no fixed nonzero residue, they come in pairs T ≠ sT with equal numbers of mixed pairs. A triangle has |T ∩ N|·(3 − |T ∩ N|) ∈ {0, 2} mixed pairs. Contribution: ≡ 0 (mod 4).
 
 Hence n² ≡ 3n (mod 4). ∎
 
@@ -184,8 +186,8 @@ So for the candidates k ≡ 2, 4 (mod 8) (k = 18, 28, 36, 42, 52, 58, 60, 66, 82
 This is the necessary condition v ≡ 1, 3, 9, 19 (mod 24) for *reverse* Steiner triple systems (J. Doyen, Discrete Math. 1972; see also A. Rosa, Discrete Math. 1972, and L. Teirlinck, Discrete Math. 1973). The proof is the same count as in Proposition 10.1.
 
 *Proof.* Let ∞ be the fixed point and t = (v−1)/2. For each transposition (x σx), the block through {x, σx} is fixed by σ, so its third point is ∞. Hence the blocks through ∞ are exactly the t blocks {∞, x, σx}. Choose one point of each transposition and call the pairs {x, y} ⊂ W∖{∞} with exactly one chosen point *mixed*. There are t² of them.
-- **Blocks through ∞.** Each contains one such pair, {x, σx}, and it is mixed. Contribution: t.
-- **Other blocks.** They are triangles T with σT ≠ T, each with 0 or 2 mixed pairs, and T and σT have equal counts. Contribution: ≡ 0 (mod 4).
+- Blocks through ∞. Each contains one such pair, {x, σx}, and it is mixed. Contribution: t.
+- Other blocks. They are triangles T with σT ≠ T, each with 0 or 2 mixed pairs, and T and σT have equal counts. Contribution: ≡ 0 (mod 4).
 
 Hence t² ≡ t (mod 4), so t ≡ 0, 1 (mod 4). ∎
 
@@ -265,17 +267,17 @@ Hence Ω = O and P ⊴ G, so G = N_G(P). ∎
 
 In particular there are no elements of order 8, 10, 14, 15, 21, 22, 33, 38 or 57. Corollary 14.2 is what removes 10, 15 and 30: without it and Corollary 12.4 these orders reappear (the script checks this as a negative control). The prime-order table it uses is the one checked in Lean (`Erdos835.prime_types_k18'`); the enumeration of joint cycle types is not.
 
-**The Frobenius case.** Suppose G ⊇ ℤ_19 ⋊ ⟨u⟩ with u of order 3. Write F as five 3-cycles of u and its two fixed points. Derive at the G-invariant 14-set D made of four of the 3-cycles and the two fixed points. Since u fixes one color, the derived large set gives an SQS(22) S_0 on ℤ/19 ∪ C, where C = {∞_0, ∞_1, ∞_2} is the fifth 3-cycle. S_0 meets every ℤ/19-orbit of 4-sets exactly once and is invariant under x ↦ 7x, ∞_0 → ∞_1 → ∞_2 → ∞_0. This is the analogue of Theorem 7.3; one level down, the corresponding LSTS(21) exists (Section 9).
+The Frobenius case. Suppose G ⊇ ℤ_19 ⋊ ⟨u⟩ with u of order 3. Write F as five 3-cycles of u and its two fixed points. Derive at the G-invariant 14-set D made of four of the 3-cycles and the two fixed points. Since u fixes one color, the derived large set gives an SQS(22) S_0 on ℤ/19 ∪ C, where C = {∞_0, ∞_1, ∞_2} is the fifth 3-cycle. S_0 meets every ℤ/19-orbit of 4-sets exactly once and is invariant under x ↦ 7x, ∞_0 → ∞_1 → ∞_2 → ∞_0. This is the analogue of Theorem 7.3; one level down, the corresponding LSTS(21) exists (Section 9).
 
 As an exact cover it has 1925 items (1540 triples and 385 orbits) and 2365 options (u-orbits of 4-sets). Knuth's estimator, on three runs of 20,000 probes, gives 2.08, 2.01 and 2.19·10¹⁸ nodes for the first step (the u-orbits of the blocks through ∞_0) and 3.4·10²¹ nodes for the whole problem. For P = 17 the first step had 5·10⁶ nodes. So the split of Theorem 7.3 does not decide this case.
 
-**Fixed-point-free involutions: a parity identity that gives nothing.** Let σ be a fixed-point-free involution of an SQS(2n), and let I be the number of σ-invariant blocks. Choose one point from each transposition, forming a set N, and count the triples meeting N in an odd number of points. There are n·C(n,2) + C(n,3) of them, and each lies in exactly one block.
+Fixed-point-free involutions: a parity identity that gives nothing. Let σ be a fixed-point-free involution of an SQS(2n), and let I be the number of σ-invariant blocks. Choose one point from each transposition, forming a set N, and count the triples meeting N in an odd number of points. There are n·C(n,2) + C(n,3) of them, and each lies in exactly one block.
 - A block meeting N in j points contains 0, 3, 2, 1, 4 such triples for j = 0, …, 4. Since σ maps N onto its complement, σB meets N in 4 − j points. So the pairs {B, σB} of non-invariant blocks contribute 4 each.
 - The invariant blocks are unions of two transpositions and contribute 2 each.
 
 Hence 2I ≡ n·C(n,2) + C(n,3) (mod 4); the script checks this on SQS(10), SQS(14) and SQS(16). At k = 18, derive at a σ-invariant 14-set: n = 11, so every σ-invariant member of the derived LSQS(22) has an odd number of invariant blocks. The 55 σ-invariant 4-sets lie in the f members of σ-fixed colors, and f = 19 − 2a is odd. So the identity is consistent and excludes nothing.
 
-**What remains at k = 18.** The following are open:
+What remains at k = 18. The following are open:
 - the Frobenius group of order 57;
 - elements of order 11 and 17;
 - color-fixing involutions (by Section 15 every involution is fixed-point-free and fixes all colors);
@@ -287,7 +289,9 @@ Deriving a color class at a point gives an S(k−2, k−1, 2k−1), a perfect co
 
 **Proposition 12.1.** Let m ≥ 3 be odd and h = (m−1)/2. Let S be an S(m−1, m, 2m+1) on Y = {∞} ∪ P_1 ∪ … ∪ P_m, where the P_i are disjoint pairs, and suppose every set {∞} ∪ P_{i_1} ∪ … ∪ P_{i_h} is a block. Then the number of blocks that meet every P_i in exactly one point is
 
-$$r(m)=\frac{2^m-(-1)^h\,(m+1)\binom{m}{h}}{m+2}.$$
+```math
+r(m)=\frac{2^m-(-1)^h\,(m+1)\binom{m}{h}}{m+2}.
+```
 
 If m ≡ 1 (mod 4), this is negative, so no such S exists. In particular, for m ≡ 1 (mod 4) an S(m−1, m, 2m+1) has no automorphism of order 2 with exactly one fixed point.
 
@@ -299,7 +303,9 @@ These conditions determine Φ and Ψ. Compare the coefficients of DF = G at the 
 
 Let q = b² − ac. Then Da = 0 and Dq = 2ab − 2ab = 0, so D(aq^h) = 0 and D(bq^h) = aq^h. Put t = (−1)^h (m+1) C(m,h)/(m+2) and
 
-$$\Phi=\frac{[L^m]_{m-1}}{m+2}+t\,a\,q^h,\qquad \Psi=\frac{[L^m]_{m}}{m+2}-t\,b\,q^h .$$
+```math
+\Phi=\frac{[L^m]_{m-1}}{m+2}+t\,a\,q^h,\qquad \Psi=\frac{[L^m]_{m}}{m+2}-t\,b\,q^h .
+```
 
 Then DΦ = [L^m]_{m−2}, because D[L^m]_{m−1} = (m+2)[L^m]_{m−2}. Also Φ + DΨ = [L^m]_{m−1}, because D[L^m]_m = (m+1)[L^m]_{m−1}. The coefficient of [L^m]_{m−1} at a^{h+1}c^h is m!/((h+1)!h!) = C(m,h), and that of aq^h is (−1)^h. So the coefficient of Φ there is C(m,h)/(m+2) + t(−1)^h = C(m,h). By uniqueness these are the true polynomials. The blocks meeting every pair once are counted by the coefficient of b^m in Ψ, which is 2^m/(m+2) − t = r(m).
 
@@ -310,9 +316,13 @@ For an automorphism σ of order 2 with fixed point ∞ and transpositions P_i, t
 For m ≡ 3 (mod 4) the count r(m) is positive and nothing follows. For m = 3, the Fano plane with the pairs cut out by the lines through a point has r(3) = 4 transversal lines. For m = 5, the unique S(4,5,11) has automorphism group M_11, whose involutions fix 3 points, which agrees with the proposition. For even m the statement is empty: an invariant (m−1)-set then contains ∞ and lies in no invariant block.
 
 *Second proof, by double counting.* For X ⊆ Y∖{∞} let s(X) be the number of points of X whose partner is not in X. Deleting a point of X lowers s by 1 if its partner is outside X and raises s by 1 otherwise. So for any weight w on ℕ,
-$$\sum_{z\in X} w\bigl(s(X\setminus z)\bigr)=s\,w(s-1)+(|X|-s)\,w(s+1),\qquad s=s(X).$$
+```math
+\sum_{z\in X} w\bigl(s(X\setminus z)\bigr)=s\,w(s-1)+(|X|-s)\,w(s+1),\qquad s=s(X).
+```
 Define w₁ on even s ≤ m−1 and w₂ on odd s ≤ m−2 from the top down by
-$$s\,w_1(s-1)+(m-s)\,w_1(s+1)=[s=m]\quad(s\text{ odd}),\qquad s\,w_2(s-1)+(m-1-s)\,w_2(s+1)=w_1(s)\quad(s\text{ even},\ s\ge 2),$$
+```math
+s\,w_1(s-1)+(m-s)\,w_1(s+1)=[s=m]\quad(s\text{ odd}),\qquad s\,w_2(s-1)+(m-1-s)\,w_2(s+1)=w_1(s)\quad(s\text{ even},\ s\ge 2),
+```
 and put c₀ = w₁(0) − (m−1)w₂(1). Let A and B be the sums of w₁(s(U)) over all (m−1)-subsets U of Y∖{∞} and of w₂(s(V)) over all (m−2)-subsets V, and let D be the sum of w₁(s(U)) over the U with U ∪ {∞} a block. Each (m−1)-set U lies in exactly one block: U ∪ {∞}, or a block avoiding ∞. Each (m−2)-set V lies in exactly one block through ∞. An (m−1)-set lies in m+1 of the m-subsets of Y∖{∞}, and an (m−2)-set in m+2 of its (m−1)-subsets. Summing the displayed identity over the blocks avoiding ∞, over the blocks through ∞, over all m-subsets and over all (m−1)-subsets of Y∖{∞} gives
 $$r=A-D,\qquad B=D-c_0N_0,\qquad 2^m=(m+1)A,\qquad (m+2)B=A-c_0N_0,$$
 where r is the number of blocks meeting every pair once and N₀ = C(m, h) is the number of unions of h pairs. All of these are blocks through ∞, by hypothesis. Eliminating A, B and D gives (m+2) r = 2^m − c₀ (m+1) C(m, h). The weights depend only on m. `scripts/pair_weights.py` computes them exactly and finds c₀ = (−1)^h for every odd m ≤ 101. (In general this follows by applying the same linear elimination to the formal solution Φ, Ψ of the first proof.) This recovers r(m). The proof uses only double counting, so it is easy to formalize for a given m.
@@ -332,7 +342,9 @@ Together with Corollaries 10.2 and 10.4, a dihedral group D_{k+1} of symmetries 
 
 **Proposition 12.3.** Let k be even, let S be an S(k−1, k, 2k), and let M be any perfect matching of its 2k points. Let T be the number of blocks that meet every pair of M in one point, and I the number of blocks that are unions of pairs of M. Then
 
-$$T-(-1)^{k/2}\,I=\frac{2^k-(-1)^{k/2}\binom{k}{k/2}}{k+1}.$$
+```math
+T-(-1)^{k/2}\,I=\frac{2^k-(-1)^{k/2}\binom{k}{k/2}}{k+1}.
+```
 
 *Proof.* Use the polynomials of Proposition 12.1 with the k pairs of M and no extra point. The polynomial Φ of S has weight k and satisfies DΦ = [L^k]_{k−1}. As in Proposition 12.1, it is determined by this equation and its coefficient I at s = 0. Since D[L^k]_k = (k+1)[L^k]_{k−1} and Dq = 0, we get Φ = [L^k]_k/(k+1) + u·q^{k/2} for some u. The coefficient at s = 0 gives I = C(k, k/2)/(k+1) + (−1)^{k/2}u. The coefficient of b^k gives T = 2^k/(k+1) + u. Eliminating u gives the identity. ∎
 
@@ -429,9 +441,9 @@ This is the complement symmetry of Section 1, which was already known (Section 4
 
 Among the open candidates below 200, (2) applies to k = 28, 36, 52, 60, 100, 108, 148, 156, 172, 180, 196, and (3) to k = 16, 40, 72, 88, 96, 112, 136, 192.
 
-**k = 16.** The involutions with 16 transpositions disappear from the table of Corollary 6.2: every involution has 15 transpositions and 2 fixed points (and 8 color transpositions and one fixed color). With this, `scripts/k18_symmetry.py` (item 6) finds that the element orders are 1, 2, 3, 5, 7, 14, 15 and 17; the orders 4, 6, 8, 10 and 16 of Corollary 6.3(2) go (they come back if the fixed-point-free involutions are kept, the negative control). With Corollary 6.3(3) and 15.4(3): if 17 does not divide |G|, then |G| divides 2·3·5·7 = 210. The cases ℤ_17 and D_17 of Corollary 6.3(4) are unchanged.
+k = 16. The involutions with 16 transpositions disappear from the table of Corollary 6.2: every involution has 15 transpositions and 2 fixed points (and 8 color transpositions and one fixed color). With this, `scripts/k18_symmetry.py` (item 6) finds that the element orders are 1, 2, 3, 5, 7, 14, 15 and 17; the orders 4, 6, 8, 10 and 16 of Corollary 6.3(2) go (they come back if the fixed-point-free involutions are kept, the negative control). With Corollary 6.3(3) and 15.4(3): if 17 does not divide |G|, then |G| divides 2·3·5·7 = 210. The cases ℤ_17 and D_17 of Corollary 6.3(4) are unchanged.
 
-**k = 18.** Every involution is fixed-point-free and fixes all 19 colors, so the rows with a ≥ 1 color transpositions leave the table of Section 11. The kernel K of φ contains every involution. By Proposition 2 its elements of prime order have order 2 (for q = 3, 3 ∤ 18/3 + 1), so K is a 2-group. By Corollary 11.2 every element of order 2 or 4 is fixed-point-free (eighteen 2-cycles or nine 4-cycles), so every 2-subgroup of G acts semiregularly on the 36 points and has order dividing 36. Hence |K| ≤ 4 and the Sylow 2-subgroups of G have order at most 4. (This last step uses Corollary 11.2, which is computational.) The element orders of Corollary 11.2 do not change.
+k = 18. Every involution is fixed-point-free and fixes all 19 colors, so the rows with a ≥ 1 color transpositions leave the table of Section 11. The kernel K of φ contains every involution. By Proposition 2 its elements of prime order have order 2 (for q = 3, 3 ∤ 18/3 + 1), so K is a 2-group. By Corollary 11.2 every element of order 2 or 4 is fixed-point-free (eighteen 2-cycles or nine 4-cycles), so every 2-subgroup of G acts semiregularly on the 36 points and has order dividing 36. Hence |K| ≤ 4 and the Sylow 2-subgroups of G have order at most 4. (This last step uses Corollary 11.2, which is computational.) The element orders of Corollary 11.2 do not change.
 
 *Lean.* `lean/complement.lean`:
 - `Erdos835.compl_mem_iff` is Lemma 15.1 for families, and `Erdos835.col_compl` its form for colorings.

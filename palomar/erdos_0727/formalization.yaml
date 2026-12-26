@@ -44,9 +44,9 @@ sources:
     author_endorsement: "not-contacted"
   - title: "Infinitely many n with ((n+3)!)^2 | (2n)!"
     authors: []
-    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
+    id: "https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0727/paper.pdf"
     type: "paper"
-    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/erdos_0727/paper.pdf"
+    location: "https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0727/paper.pdf"
     relationship: "formalizes"
     note: >-
       The informal account of both proofs, written alongside this formalization.

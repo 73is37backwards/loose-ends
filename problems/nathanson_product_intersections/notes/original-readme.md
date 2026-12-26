@@ -1,13 +1,12 @@
 # Standalone verification notes
 
-These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current manuscript and script paths are linked from the problem README.
+These notes describe the originally checked standalone package. For the integrated proof, use `lake build` at repository root; the current script paths are linked from the problem README. Archived paper: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_product_intersections/paper.pdf).
 
 # When powers commute with decreasing intersections
 
 An intrinsic necessary-and-sufficient criterion for Nathanson’s Problem 10 (Problem 8 in version 2)
 (arXiv:2604.04781v3), and a cancellative-semigroup exclusion.
 
-- `paper.tex` and `paper.pdf`: mathematical exposition.
 - `lean/`: independently executable formal proofs for Lean 4.36.0, using
   the Lean core only (no Mathlib dependency).
 

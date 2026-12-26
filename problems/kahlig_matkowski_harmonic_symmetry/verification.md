@@ -4,7 +4,9 @@
 
 The key is an elementary logarithmic cancellation. Taking $g(x)=xe^{-x}$ makes $g(t)/t=e^{-t}$, and the particular choice of $f$ makes the whole argument of the inverse the geometric mean of $g(x)$ and $g(y)$. The proof is short, conceptual and gives a counterexample to a published open question, not a numerically isolated case.
 
-## 1. Statement and priority — pass for the stated scope
+## 1. Statement and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: Kravatskiy had published the same example some hours earlier. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 The original paper is Peter Kahlig and Janusz Matkowski, *Generalization of the harmonic weighted mean via Pythagorean invariance identity and application*, Ann. Math. Siles. 34(1) (2020), 104–122, [DOI 10.2478/amsil-2020-0015](https://doi.org/10.2478/amsil-2020-0015). The exact definition is Theorem 1, formula (1), p. 111; the question is Problem 1, p. 118. The proposed example satisfies all four strict monotonicity hypotheses and the additional condition (2) of Theorem 1(ii), and the cancellation also implies (3). It refutes the forward implication of the proposed equivalence. The restricted results in Propositions 3 and 4 concern linear $f$ or power $g$, neither of which holds here.
 
@@ -25,10 +27,6 @@ Pinned Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Clean exac
 
 Run `python scripts/verify.py` (mpmath, 70-digit arithmetic). All 14,520 ordered off-diagonal pairs, 121 diagonal cases and four independently bisected inverse checks passed. Largest product-identity residual $1.36\times10^{-71}$; smallest positive transformed harmonic gap $1.16\times10^{-9}$. The mutant with the ordinary arithmetic generator is rejected. An independent reviewer also evaluated all 14,520 pairs using a separate implementation. Numerical checks supplement the universal proof.
 
-## 4. Manuscript and repository — pass
+## 4. Scope
 
-The final paper states only the exact refutation and the stronger failures, with no claim of global classification of means. All pages of the final PDF visually inspected after two successful TeX runs. The paper and the exact theorem agree. No human authorship claimed.
-
-## 5. Release
-
-All local applicable gates pass. Repository level CI and axiom checks must pass on final PR head before merge.
+The result is only the exact refutation and the stronger failures, with no claim of global classification of means.

@@ -1,5 +1,7 @@
 # Verification record
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pasteczka_mixed_hardy/paper.pdf).
+
 ## 0. Candidate selection — pass
 
 An elementary use of the Maclaurin inequality reduces the entire pending parameter range of the Carlson–Meany–Nelson means to a power mean of order $s/k<1$. This exploits the subset structure rather than analysing isolated cases; the boundary sharp constant follows from a marked-subset double count and the harmonic sequence.
@@ -29,10 +31,6 @@ Pinned Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Clean exac
 
 Run `python scripts/verify.py`: 7,107 exact rational checks, 1,296 finite mean comparisons at 50-digit Decimal arithmetic, 20 asymptotic harmonic tests and four negative controls. All passed, including independent rerun; these finite checks supplement the universal Lean proof.
 
-## 4. Manuscript and repository — pass
+## 4. Attribution and scope — pass
 
-The final TeX was compiled twice and all three pages visually inspected, with no build warnings. The proof explicitly attributes the two-element consequences to the 2021 paper and states the new general region; the exact scope of sharpness is $q=0$. The definitions, fallback, endpoint and bounds agree between the paper, index and Lean. No human authorship claimed.
-
-## 5. Release
-
-The local gates pass for the stated scope. Repository-level CI and global axiom checks must pass on final PR head before merge.
+The proof explicitly attributes the two-element consequences to the 2021 paper and states the new general region; the exact scope of sharpness is $q=0$. The definitions, fallback, endpoint and bounds agree between the paper, index and Lean.

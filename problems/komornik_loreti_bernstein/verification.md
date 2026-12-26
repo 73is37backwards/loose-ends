@@ -1,12 +1,14 @@
 # Verification
 
-Record for the [release gate](../../REVIEW.md). Each gate is marked pass, not applicable or blocked.
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/komornik_loreti_bernstein/paper.pdf).
+
+Record for the [release gate](../../REVIEW.md).
 
 ## 1. Question and priority: pass
 
 | Source statement ([arXiv:1003.1278v1](https://arxiv.org/abs/1003.1278v1)) | Result here |
 | :--- | :--- |
-| Conjecture 2.1: $(\lambda_n)_{n\in\mathbb Z}$ strictly increasing, $\lambda_{n+M}-\lambda_n\ge\pi$, finite real $(a_n)$, $G(x)=\sum a_nH^M(x+\lambda_n)$; then $\int\lvert G'\rvert^2\le M^2\int\lvert G\rvert^2$ | Proved for every $M\ge1$, Theorem 1 |
+| Conjecture 2.1: $`(\lambda_n)_{n\in\mathbb Z}`$ strictly increasing, $`\lambda_{n+M}-\lambda_n\ge\pi`$, finite real $(a_n)$, $G(x)=\sum a_nH^M(x+\lambda_n)$; then $\int\lvert G'\rvert^2\le M^2\int\lvert G\rvert^2$ | Proved for every $M\ge1$, Theorem 1 |
 | Sections 3 and 4: the cases $M=1$ and $M=2$ | Included |
 | Lemma 4.1: reduction to a quadratic form | Used, with proof, as Lemma 6 |
 
@@ -37,10 +39,6 @@ A reviewer who did not develop the argument reconstructed every step: the kernel
 - A reviewer who did not write the Lean code compared the statements with the paper and the source, and compiled proofs that both integrands are integrable and that the hypotheses can be satisfied. The reviewer found no error in the statements, and asked for a separate theorem for real exponents and for determinants of higher order in the script. Both were added, and the build and the script were repeated.
 - [`scripts/check.py`](scripts/check.py) (numpy; a few seconds) ends with `all checks passed`. It tests the sign of the determinants for eight exponents, the positivity of the quadratic form and Lemma 6, and the sharpness of the constant. As controls, negative determinants appear, and the ratio exceeds $M^2$, when one more node is allowed in an interval of length $\pi$. This is supporting evidence, not proof.
 
-## 4. Manuscript and repository: pass
-
-The PDF was built from the final source with Tectonic, without warnings or unresolved references, and all five pages were inspected. The statements in the abstract, theorems, README, results index and Lean files were compared, and links were checked. Apart from this directory, the change adds one import and three lines to `.github/axioms.lean` and one row to `RESULTS.md`.
-
-## 5. Release: pass
+## 4. Continuous integration: pass
 
 Continuous integration, including the build and the global axiom audit, passed on [the pull request](https://github.com/73is37backwards/loose-ends/pull/78) before merging.

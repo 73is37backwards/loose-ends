@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the arithmetic of the proof of the k^(5/2) theorem in paper.tex (Erdős #176).
+"""Check the arithmetic of the proof of the k^(5/2) theorem in the archived paper.tex (Erdős #176).
 
 For each k in [20, KMAX], with s^2 = k/20, D = 2k-1, H = L = ceil(2 k^(5/2)),
 the proof needs

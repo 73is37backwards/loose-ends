@@ -1,8 +1,7 @@
 # Linear oriented saturation for distinct weights on prime tournaments
 
 **Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
-**Status:** Proved for prime bases with distinct weights; Lean plus external substructure results.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved for prime bases with distinct weights; Lean plus external substructure results.
 
 ## Statement and result
 
@@ -10,8 +9,8 @@ Replace the vertices of a prime tournament of order at least three by independen
 
 ## Prior work
 
-The earlier result needed two prime vertex-deletion cards. Classical prime-subtournament theorems supply a structural certificate for the extension; Lean checks the bounds from that certificate.
+Our [directed-triangle page](../oriented_weighted_triangle_saturation/) already covers triangles with all weights at least two. The general case uses the prime-subtournament theorems of Ehrenfeucht–Rozenberg and Belkhechine–Boudabbous ([arXiv:1007.3049](https://arxiv.org/abs/1007.3049)). They are cited, not formalized: Lean checks the bounds from the structure that they provide.
 
 ## Verification and files
 
-[Earlier two-card paper](paper.pdf) · [TeX](paper.tex) · [Earlier Lean proof](lean/main.lean) · [All-prime paper](all-prime-paper.pdf) · [TeX](all-prime-paper.tex) · [Lean theorem](lean/all_prime.lean)
+[Earlier two-card paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_distinct_weight_saturation/paper.pdf) · [Earlier Lean proof](lean/main.lean) · [All-prime paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_distinct_weight_saturation/all-prime-paper.pdf) · [Lean theorem](lean/all_prime.lean)

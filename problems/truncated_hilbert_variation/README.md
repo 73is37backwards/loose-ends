@@ -4,19 +4,17 @@
 
 **Status:** The conjecture is false. The optimal power of the ratio is determined.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $I,J$ be bounded intervals, neither contained in the other, and let $H$ be the Hilbert transform. For $f$ supported on $I$ the authors proved
 
-$$\|Hf\|_{L^2(J)}\ge c_1\exp\Bigl(-c_2\frac{\|f'\|_{L^2(I)}}{\|f\|_{L^2(I)}}\Bigr)\|f\|_{L^2(I)}$$
+$$\lVert Hf\rVert_{L^2(J)}\ge c_1\exp\Bigl(-c_2\frac{\lVert f'\rVert_{L^2(I)}}{\lVert f\rVert_{L^2(I)}}\Bigr)\lVert f\rVert_{L^2(I)}$$
 
-and conjectured that $\|f'\|_{L^2(I)}$ can be replaced by $\|f'\|_{L^1(I)}$. We prove:
+and conjectured that $\lVert f'\rVert_{L^2(I)}$ can be replaced by $\lVert f'\rVert_{L^1(I)}$. We prove:
 
-- **Refutation.** The conjectured inequality fails for every such pair $I,J$, even for $f\in C^1_c(I)$. With $\|f'\|_{L^1(I)}$ the ratio must be squared, so Theorem 2.4 of the source is optimal.
-- **Optimal power.** With $\|f'\|_{L^p(I)}$ the inequality holds with the ratio raised to the power $\frac{2p}{3p-2}$ for $1\le p\le2$ and $1$ for $p\ge2$, and no smaller power is possible.
-- **Reconstruction.** The rate $|\log\delta|^{-1/2}$ for recovering $f$ of bounded variation from $Hf|_J$ with error $\delta$ cannot be improved.
+- Refutation. The conjectured inequality fails for every such pair $I,J$, even for $f\in C^1_c(I)$. With $\lVert f'\rVert_{L^1(I)}$ the ratio must be squared, so Theorem 2.4 of the source is optimal.
+- Optimal power. With $\lVert f'\rVert_{L^p(I)}$ the inequality holds with the ratio raised to the power $\frac{2p}{3p-2}$ for $1\le p\le2$ and $1$ for $p\ge2$, and no smaller power is possible.
+- Reconstruction. The rate $|\log\delta|^{-1/2}$ for recovering $f$ of bounded variation from $Hf|_J$ with error $\delta$ cannot be improved.
 
 The question (2.5) of the source, on lower bounds in terms of the norm of $f$ on $I\cap J$, is not addressed.
 
@@ -27,7 +25,7 @@ The question (2.5) of the source, on lower bounds in terms of the norm of $f$ on
 
 ## Verification and files
 
-Lean proves the refutation, and that no smaller power is possible for $1\le p\le2$, with no external premise. The lower bounds, the case $p>2$ and the consequence for reconstruction are proved only in the paper.
+Lean proves the refutation, and that no smaller power is possible for $1\le p\le2$, with no external premise. The lower bounds, the case $p>2$ and the consequence for reconstruction are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/truncated_hilbert_variation/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

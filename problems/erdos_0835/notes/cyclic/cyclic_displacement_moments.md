@@ -18,9 +18,9 @@ Several extensions of $T$ can use the same variable with different
 offsets. Retain all multiplicities.
 
 The first-moment equation in row $T$ is
-$$
-     \sum_{(B,s)} x_B=\sum_{(B,s)} s.
-$$
+```math
+\sum_{(B,s)} x_B=\sum_{(B,s)} s.
+```
 The second moment gives the additional condition
 $\sum_{(B,s)}(x_B-s)^2=0$ for $p\ge5$; the exact system is the
 all-different constraint, not either of these linear or quadratic
@@ -42,10 +42,10 @@ adding all equations on the immediate subsets of an $m$-set yields
 $(m-t)\sum_{T\subseteq B, |T|=t} f(T)=0$, and $1\le m-t\le t+1<p$.
 Now fix a $t$-set $A$ and place it inside a $(2t+1)$-set $X$; such an $X$
 exists since $p+t\ge2t+1$. The sum
-$$
+```math
 \sum_{R\subseteq A}(-1)^{|R|}
-   \sum_{T\subseteq X\setminus R,\ |T|=t} f(T)
-$$
+\sum_{T\subseteq X\setminus R,\ |T|=t} f(T)
+```
 is zero by the preceding induction. The coefficient of $f(T)$ is zero
 unless $A\subseteq T$, in which case $T=A$ and the coefficient is 1.
 Thus $f(A)=0$. The row relation is trivial.
@@ -58,7 +58,7 @@ points, less than $p$). If $T$ has $r$ finite points, adding a fixed point has
 translation offset zero; adding $y\in\mathbb F_p\setminus T$ has offset
 $y/(r+1)$. Their sum is zero. In these coordinates the choice $x_B=0$
 solves the first moment. It does not generally solve the second moment:
-when $t\ge2$, a row with finite part $\{a,-a\}$, $a\ne0$, has second moment
+when $t\ge2$, a row with finite part $`\{a,-a\}`$, $a\ne0$, has second moment
 $-2a^2/9\ne0$ at the zero solution, since $p\ge5$.
 
 ## Exact checks at p = 17

@@ -4,8 +4,6 @@
 
 **Status:** The conjecture is true for every $M$. The constant is optimal.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
 Let $H(x)=\cos x$ for $|x|\le\pi/2$ and $H(x)=0$ otherwise. Let $M\ge1$ be an integer and $(\lambda_n)$ a strictly increasing sequence with $\lambda_{n+M}-\lambda_n\ge\pi$ for all $n$. The conjecture states that every finite real sum $G(x)=\sum a_nH^M(x+\lambda_n)$ satisfies
@@ -14,9 +12,9 @@ $$\int_{\mathbb R}|G'|^2\le M^2\int_{\mathbb R}|G|^2 .$$
 
 We prove:
 
-- **The conjecture**, for every $M$. The authors proved it for $M=1$ and $M=2$.
-- **Total positivity** (all minors nonnegative). If every open interval of length $\pi$ contains at most $p+2$ points $l_j$, then $\det(\cos_+^\alpha(x_i-l_j))\ge0$ for all increasing $x_i,l_j$ and all orders, for real $\alpha>p$ and for $\alpha=p$. Here $\cos_+^\alpha$ is $\cos^\alpha$ on $(-\pi/2,\pi/2)$ and zero elsewhere.
-- **Optimality.** The constant $M^2$ cannot be improved, for any $M$. If $M$ is replaced by $M+1$ in the gap condition only, no such inequality holds with any constant.
+- The conjecture, for every $M$. The authors proved it for $M=1$ and $M=2$.
+- Total positivity (all minors nonnegative). If every open interval of length $\pi$ contains at most $p+2$ points $l_j$, then $\det(\cos_+^\alpha(x_i-l_j))\ge0$ for all increasing $x_i,l_j$ and all orders, for real $\alpha>p$ and for $\alpha=p$. Here $\cos_+^\alpha$ is $\cos^\alpha$ on $(-\pi/2,\pi/2)$ and zero elsewhere.
+- Optimality. The constant $M^2$ cannot be improved, for any $M$. If $M$ is replaced by $M+1$ in the gap condition only, no such inequality holds with any constant.
 
 ## Prior work
 
@@ -25,7 +23,7 @@ We prove:
 
 ## Verification and files
 
-Lean proves the conjecture as stated, and the total positivity theorem, with no external premise. The two optimality statements are proved only in the paper.
+Lean proves the conjecture as stated, and the total positivity theorem, with no external premise. The two optimality statements are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/komornik_loreti_bernstein/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

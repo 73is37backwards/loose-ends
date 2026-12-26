@@ -1,8 +1,7 @@
 # Exact oriented saturation for weighted transitive blow-ups
 
 **Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/html/2610.18600v1#S3).  
-**Status:** Exact eventual value for all positive weights; checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Exact eventual value for all positive weights; checked in Lean.
 
 ## Statement and result
 
@@ -16,4 +15,4 @@ Claim 3.5 gives the transitive-tournament upper construction. The [earlier balan
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean exact-value theorem](lean/main.lean) · [Independent examples](scripts/check_examples.js)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_transitive_weight_saturation/paper.pdf) · [Lean exact-value theorem](lean/main.lean) · [Independent examples](scripts/check_examples.js)

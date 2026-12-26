@@ -1,5 +1,7 @@
 # Verification
 
+References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_square_gaps/paper.pdf).
+
 ## Question and priority
 
 Zelinsky's [Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf#page=8) concerns the open interval between consecutive squares for every sufficiently large integer. Conjecture 31 is the separate all-integer assertion with inclusive endpoints. The proof here resolves only Conjecture 30. A renewed literature search of the question, refactorable-number terminology, OEIS A033950, published work and public proof registries found no prior explicit complete resolution; this does not establish absolute priority. The manuscript cites the classical context of short-interval power-free values (Nair and the Filaseta–Graham–Trifonov survey); the particular interval lemma used in this proof is proved in full rather than assumed.
@@ -20,6 +22,4 @@ All five proof modules and the entry point compiled in Lean 4.36 with the reposi
 
 Run `python3 scripts/check.py` from this problem directory. The standard-library checker passed 52,581 admissible odd-squarefree short-interval checks up to 200,000, 15,450 exact floor/endpoint scale checks, and 9,961 exponent inequalities for $40\le j\le10000$. It rejects the weaker claim that a nonempty interval must contain an odd squarefree integer, using (8,9]. These tests are supplemental; the universal statement is proved in Lean.
 
-The revised two-page manuscript was built twice from the exact TeX source with Tectonic, references resolved and both pages visually inspected. The previous PDF also matched the text of a fresh build. The human author remains marked as draft under independent author review; that review has not yet been completed.
-
-The [exact PR #89 CI run](https://github.com/73is37backwards/loose-ends/actions/runs/51355582254) passed the full build and the 456/456 standard-axiom audit, including both Zelinsky declarations. The merged files were byte-for-byte identical to the reviewed artifacts.
+The [exact PR #89 CI run](https://github.com/73is37backwards/loose-ends/actions/runs/51355582254) passed the full build and the 456/456 standard-axiom audit, including both Zelinsky declarations.

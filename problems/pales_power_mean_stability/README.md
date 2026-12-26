@@ -4,15 +4,13 @@
 
 **Status:** Solved. The answer is affirmative, with the constant asked for.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
-Let $M_n(x)=\varphi^{-1}\bigl(\frac1n\sum\varphi(x_i)\bigr)$ be a quasi-arithmetic mean on the positive reals, with $\varphi$ continuous and strictly monotone. Let $x*y$ be the tuple of all products $x_iy_j$. If $M(x*y)=M(x)M(y)$ for all tuples, then $M$ is a power mean. Páles asked whether this is stable. It is:
+Let $M_n(x)=\varphi^{-1}\bigl(\frac1n\sum\varphi(x_i)\bigr)$ be a quasi-arithmetic mean on the positive reals, with $\varphi$ continuous and strictly monotone. Let $x\ast y$ be the tuple of all products $x_iy_j$. If $M(x\ast y)=M(x)M(y)$ for all tuples, then $M$ is a power mean. Páles asked whether this is stable. It is:
 
-> If $\varepsilon\le\dfrac{M_{nm}(x*y)}{M_n(x)M_m(y)}\le\dfrac1\varepsilon$ for all $n,m,x,y$, then there is a power mean $H_p$ with $\varepsilon\le\dfrac{H_{p,n}(x)}{M_n(x)}\le\dfrac1\varepsilon$ for all $n,x$.
+> If $\varepsilon\le\dfrac{M_{nm}(x\ast y)}{M_n(x)M_m(y)}\le\dfrac1\varepsilon$ for all $n,m,x,y$, then there is a power mean $H_p$ with $\varepsilon\le\dfrac{H_{p,n}(x)}{M_n(x)}\le\dfrac1\varepsilon$ for all $n,x$.
 
-In additive form: if the certainty equivalent $E(X)=\psi^{-1}(\mathbb E\,\psi(X))$ of a continuous, strictly increasing utility satisfies $|E(X+Y)-E(X)-E(Y)|\le\eta$ for all independent $X,Y$ with finitely many values, then there is a $p$ with $|E(X)-\frac1p\log\mathbb E\,e^{pX}|\le\eta$ for all $X$ (the mean, if $p=0$).
+In additive form: if the certainty equivalent $E(X)=\psi^{-1}(\mathbb E\psi(X))$ of a continuous, strictly increasing utility satisfies $|E(X+Y)-E(X)-E(Y)|\le\eta$ for all independent $X,Y$ with finitely many values, then there is a $p$ with $|E(X)-\frac1p\log\mathbb Ee^{pX}|\le\eta$ for all $X$ (the mean, if $p=0$).
 
 Whether the constant $\varepsilon$ can be improved is not settled here.
 
@@ -24,7 +22,7 @@ Whether the constant $\varepsilon$ can be improved is not settled here.
 
 ## Verification and files
 
-Lean proves both statements above, with no external premise. The remarks at the end of the paper are not formalized.
+Lean proves both statements above, with no external premise. The remarks at the end of the archived paper are not formalized.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_power_mean_stability/paper.pdf)
 - [Lean: additive form](lean/Core.lean) · [Lean: means](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

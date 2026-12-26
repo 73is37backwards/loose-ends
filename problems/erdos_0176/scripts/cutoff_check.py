@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Random check of the cut-off estimates in paper.tex (Erdős #176), exact arithmetic.
+"""Random check of the cut-off estimates in the archived paper.tex (Erdős #176), exact arithmetic.
 
 psi_{r,H} is the distribution function of U_1+...+U_r, U_i uniform on [0, H/r]
 (Irwin-Hall), and omega_{r,H,L} the plateau built from it. The script checks

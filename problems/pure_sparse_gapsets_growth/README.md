@@ -4,11 +4,9 @@
 
 **Status:** Proved, including both tabulated ratio limits; Lean deduction from their stabilization theorem.
 
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
-
 ## Statement and result
 
-The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting genus-$3w$ gapsets with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
+The question asks about the sequence $g_w=|\mathcal G_{2w}(3w)|$, counting gapsets of genus $3w$ with maximum consecutive gap distance exactly $2w$ (OEIS A348619).
 
 For every nonnegative integer $w$,
 
@@ -22,6 +20,6 @@ The proof uses the authors’ stabilization theorem (Theorem 5.1) as an explicit
 
 ## Verification and files
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pure_sparse_gapsets_growth/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md)
 - [Original article](https://doi.org/10.1007/s00233-022-10254-w) · [Preprint](https://arxiv.org/abs/2106.13296v3) · [OEIS A348619](https://oeis.org/A348619)

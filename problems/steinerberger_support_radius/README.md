@@ -1,10 +1,8 @@
 # The sharp constant in Steinerberger's support question
 
-**Source:** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).
+**Source:** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the archived paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).
 
-**Status:** The question was first answered affirmatively by [Schubr (10 December 2026)](https://doi.org/10.5281/zenodo.25077002), with constant $1/(4\sqrt2)$. The optimal constant $1/(\pi\sqrt2)$ is proved here. The order of magnitude in Kozma–Oravecz's Question 2 is determined; an exact formula remains open.
-
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Already known; proved again here and checked in Lean. The optimal constant $1/(\pi\sqrt2)$ and the order of magnitude in Kozma–Oravecz's Question 2 are due to [Reshetnikov (28 November 2026)](https://github.com/VladimirReshetnikov/ProveIt/blob/2f9fb0b144d324c5ff7f4a810eaa76894d7752a7/Analysis/GeneralizedRiemannHypothesis/Article/sections/zfg.tex). An exact formula remains open.
 
 ## Statement and result
 
@@ -18,13 +16,14 @@ By duality this gives cosine polynomials with prescribed frequencies that are po
 
 ## Prior work
 
-- [Schubr (2026)](https://doi.org/10.5281/zenodo.25077002) proves the inverse-square estimate with constant $1/(4\sqrt2)$ and the density bound $r\ge\frac1{2T}\sum_{a<T}\log(T/a)$, both by Jensen's formula, and notes that the constant is not optimized. The sharp constant, the equality case, the dual polynomial statements and the application to squares are the additions here.
+- [Reshetnikov, ProveIt repository (28 November 2026)](https://github.com/VladimirReshetnikov/ProveIt/blob/2f9fb0b144d324c5ff7f4a810eaa76894d7752a7/Analysis/GeneralizedRiemannHypothesis/Article/sections/zfg.tex) proves the sharp inequality with the constant $1/(\pi\sqrt2)$, a better constant for each size of $A$, the equality case (theorems “Sharp support uncertainty” and “Sharp reciprocal moments of zero heights”) and the uniform order for squares. It appeared before Schubr's note and before this page (22 December).
+- [Schubr (2026)](https://doi.org/10.5281/zenodo.25077002) proves the inverse-square estimate with constant $1/(4\sqrt2)$ and the density bound $r\ge\frac1{2T}\sum_{a<T}\log(T/a)$, both by Jensen's formula, and notes that the constant is not optimized.
 - [Kozma–Oravecz (2002/03)](https://arxiv.org/abs/math/0601021) prove the upper bound $\sum_{s\in S}1/(4|s|)$ for zero-free intervals, an exact formula for blocks of consecutive integers, and ask the question about squares.
 - [Steinerberger (2024)](https://arxiv.org/abs/2301.07031) extends the upper bound to other settings.
 
 ## Verification and files
 
-Lean checks the inequality for finite and infinite $A$, the equality case, the circle version with its optimal constant, both existence criteria for positive polynomials, and both bounds for squares, with no external premise. The rephrasing in terms of the supremum of zero-free lengths and the comparison remarks are proved only in the paper.
+Lean checks the inequality for finite and infinite $A$, the equality case, the circle version with its optimal constant, both existence criteria for positive polynomials, and both bounds for squares, with no external premise. The rephrasing in terms of the supremum of zero-free lengths and the comparison remarks are proved only in the archived paper.
 
-- [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+- [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_support_radius/paper.pdf)
 - [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)

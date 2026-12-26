@@ -4,7 +4,9 @@
 
 Two proposed sharpenings are algebraically equivalent. The new family uses ordinary right triangles and the exradius simplification $r_b+r_c=b+1$, so rational bounds on square roots give strict counterexamples for every real height $t\ge7$. This is an elementary structural proof, not a computational counterexample search.
 
-## 1. Statement and priority — pass for the stated scope
+## 1. Statement and priority
+
+**Correction, 26 December 2026.** The search described below missed an earlier result: He (10 December 2026) had already refuted both conjectures. The [problem page](README.md#prior-work) gives the reference and says what is left as new.
 
 Jian Liu, *A geometric inequality in triangles and its applications*, International Journal of Geometry 11(3) (2022), 134–152, [original PDF](https://ijgeometry.com/wp-content/uploads/2022/06/9-134-152.pdf). Conjectures 4.1 and 4.3, equations (4.4) and (4.6), printed p. 151; definitions p. 134 and p. 150. The exact inequalities apply to every interior point of every triangle; no acute-angle restriction. Our explicit family disproves both, after proving their equivalence. No claim is made about Conjectures 4.2, 4.4–4.6 or about the classical Erdős–Mordell inequality.
 
@@ -28,10 +30,6 @@ Pinned Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Clean exac
 
 Run `python scripts/verify.py` (mpmath, 75 digits). Exact rational bounds, barycentric coefficients, and independently evaluated distances pass; original oblique certificate $L=2.00982157924318\ldots<K=2.01196931515569\ldots$ and a boundary mutant rejected. Exact rational checks of both new coefficients and 1,028 right-triangle parameters, including $t=7$ and $t=10^{19}$, all passed. A separate reviewer independently checked 1,018 parameters from $t=8$ to $10^{19}$ and verified the strengthened endpoint algebraically. Computations supplement the universal Lean proof.
 
-## 4. Manuscript and repository — pass
+## 4. Consistency — pass
 
-Final TeX compiled twice, no warnings; both PDF pages visually inspected. The strengthened uniform family is the main result; the initial oblique certificate is retained as a separate formal and numerical control. The original source definitions, exact conjecture scope and final theorem agree. No human authorship claimed.
-
-## 5. Release
-
-Local gates pass for the stated scope. Repository-level CI and global axiom checks must pass on final PR head before merge.
+The strengthened uniform family is the main result; the initial oblique certificate is retained as a separate formal and numerical control. The original source definitions, exact conjecture scope and final theorem agree.

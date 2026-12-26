@@ -1,12 +1,11 @@
 # Double occurrence words of pattern recurrence index two
 
 **Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).  
-**Status:** Proved; index two checked in Lean.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Proved; index two checked in Lean. TrureTuring had proved index two some hours earlier.
 
 ## Statement and result
 
-A double occurrence word contains each symbol twice. Count words up to relabeling by how many repeat or return reductions they need to become empty. The number of size-$n$ words with index two is $7n^3/3-6n^2-7n/3+10$ for $n\ge3$. The paper also treats index three and eventual polynomiality; those parts are not formalized.
+A double occurrence word contains each symbol twice. Count words up to relabeling by how many repeat or return reductions they need to become empty. The number of words of size $n$ with index two is $7n^3/3-6n^2-7n/3+10$ for $n\ge3$. The archived paper also treats index three and eventual polynomiality; those parts are not formalized.
 
 ## Prior work
 
@@ -14,4 +13,4 @@ The source checked $3\le n\le20$ and established optimal maximal reductions (The
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean](lean/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dow_recurrence_index/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

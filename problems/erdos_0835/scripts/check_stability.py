@@ -1,4 +1,4 @@
-"""Checks for stability.tex. Run python3 check_stability.py without -O.
+"""Checks for the archived stability.tex. Run python3 check_stability.py without -O.
 
 Expect 59049 up/down tests, 96 signed perturbations, 6561 median
 tests, and 40 sparse reconstructions. The four-point and tied-median

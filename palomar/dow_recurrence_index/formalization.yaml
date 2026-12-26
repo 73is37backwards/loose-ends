@@ -23,9 +23,9 @@ classification:
 sources:
   - title: "Double occurrence words of pattern recurrence index two"
     authors: []
-    id: "https://github.com/73is37backwards/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
+    id: "https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dow_recurrence_index/paper.pdf"
     type: "paper"
-    location: "https://github.com/73is37backwards/loose-ends/blob/main/problems/dow_recurrence_index/paper.pdf"
+    location: "https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dow_recurrence_index/paper.pdf"
     relationship: "formalizes"
     note: >-
       The informal account of this formalization, written alongside it. It also

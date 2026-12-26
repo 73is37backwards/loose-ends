@@ -1,8 +1,7 @@
 # Erdős #176: discrepancy of k-term progressions
 
 **Source:** [Erdős Problems #176](https://www.erdosproblems.com/176).  
-**Status:** Partial result here; stronger discrepancy-two bounds and a negative proportional-threshold answer have been reported externally.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Partial result here; stronger discrepancy-two bounds and a negative proportional-threshold answer have been reported externally.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The [Davis collection](https://itsdavis.com/solved-conjectures/results/erdos-176
 
 ## Verification and files
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Checks](scripts/) · [Technical notes](NOTES.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_0176/paper.pdf) · [Checks](scripts/) · [Technical notes](NOTES.md)

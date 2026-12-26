@@ -1,8 +1,7 @@
 # Nathanson: intersections of semigroup powers
 
 **Source:** [Nathanson, Problem 10 (v3; Problem 8 in v2)](https://arxiv.org/abs/2604.04781v3).  
-**Status:** Intrinsic characterization; independently obtained, published after TrureTuring.  
-**Author:** none (AI-generated). **Maintainer:** Álex Lidón Murcia
+**Status:** Already known; proved again here and checked in Lean. Intrinsic characterization, published after TrureTuring.
 
 ## Statement and result
 
@@ -14,4 +13,4 @@ The original paper supplies sufficient finite-representation conditions. The pro
 
 ## Verification and files
 
-[Paper](paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_product_intersections/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/)

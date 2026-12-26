@@ -5,9 +5,10 @@
 
 Proofs, counterexamples and partial results on open mathematics problems, checked in Lean 4 where possible.
 
-[Explore the website →](https://73is37backwards.github.io/loose-ends/) · [View all results →](RESULTS.md)
+[Explore the website →](https://73is37backwards.github.io/loose-ends/)\
+[View all results →](RESULTS.md)
 
-The index separates proofs, refutations and partial results. Each problem page states what was established, how it was verified and where to find the proof.
+The table of results lists what is new here; the website also has our independent proofs of results that were already known. Each problem page states what was established, how it was verified and where to find the proof.
 
 ## Verify the results
 
@@ -19,11 +20,15 @@ lake build
 lake env lean .github/axioms.lean
 ```
 
-For paper builds and repository conventions, see [AGENTS.md](AGENTS.md).
+For repository conventions, see [AGENTS.md](AGENTS.md).
 
 ## Reference
 
 - [Palomar entries](palomar/) · [Citation](CITATION.cff) · [License](LICENSE)
 - [Report a correction](https://github.com/73is37backwards/loose-ends/issues)
 
-Each problem page states its authorship. Results marked `Author: none` are AI-generated.
+## Authorship
+
+I curate every result in this repository. I am confident in the ones that carry my name: I helped solve them and checked that they are correct. The others, obtained with AI, I have not yet checked as thoroughly as I would like. Claims of priority may be wrong; if you know of earlier work, please [tell me](https://github.com/73is37backwards/loose-ends/issues).
+
+Álex Lidón Murcia
