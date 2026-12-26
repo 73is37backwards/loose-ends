@@ -25,7 +25,7 @@ where $K_O,K_F$ are the disjointness adjacency matrices. Indeed on a
 harmonic degree $j$ in level $s$ of a $(2s+1)$-set, the adjacency
 eigenvalue is $(-1)^j(s+1-j)$. This follows by counting supersets
 disjoint from the row and using inclusion–exclusion and the vanishing
-lower sums of a degree-$j$ harmonic function. The two eigenvalues
+lower sums of a degree-$`j`$ harmonic function. The two eigenvalues
 cancel if and only if $j=\ell+1$, by equality of the magnitudes;
 the signs then cancel automatically. These are precisely the
 degree pairs allowed by the centered Johnson identity. Centering
@@ -72,7 +72,7 @@ since they have the two distinct common neighbors $(Q,J')$ and $(Q',J)$.
 The propagation graph is the direct product of the two odd graphs.
 Each is connected (a Johnson swap is a length-two walk) and
 nonbipartite (the successive $s$-point intervals with start $is$
-modulo $2s+1$ form a cycle of odd length in $KG(2s+1,s)$).
+modulo $2s+1$ form a cycle of odd length in $`KG(2s+1,s)`$).
 Their direct product is connected: walks in its two factors can be
 given a common length by backtracking and, if necessary, changing
 parity using a detour around an odd cycle. Hence one monochromatic
@@ -89,11 +89,11 @@ $a(Q')-a(Q)$, for $Q'\cap Q=\varnothing$, and the multiset of the
 $m$ vertical differences $b(J')-b(J)$, for $J'\cap J=\varnothing$,
 must partition $\mathbb F_p$ for every $(Q,J)$. Thus each horizontal
 difference set is one constant set $H$ of size $m+1$, independent of $Q$.
-For a primitive complex $p$th root $\zeta$, the nonzero vector
+For a primitive complex $`p`$th root $\zeta$, the nonzero vector
 $Q\mapsto\zeta^{a(Q)}$ is then a $K_O$ eigenvector with eigenvalue
 $\sum_{h\in H}\zeta^h$. This eigenvalue must be an integer by the
-odd-graph spectrum. But for prime $p$, an integer sum of distinct
-$p$th roots must use either all or none of the nonzero exponents:
+odd-graph spectrum. But for prime $`p`$, an integer sum of distinct
+$`p`$th roots must use either all or none of the nonzero exponents:
 subtract the integer and use the minimal polynomial
 $1+z+\cdots+z^{p-1}$. The allowed sizes are $0,1,p-1,p$, none of
 which equals $m+1$ for $p\ge5$. This only excludes a separable ansatz,

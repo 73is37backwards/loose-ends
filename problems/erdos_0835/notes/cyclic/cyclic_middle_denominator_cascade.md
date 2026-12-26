@@ -9,21 +9,21 @@ These are conditional upper bounds, not assertions that fractions always occur. 
 ### Modular slice lemma
 
 Let $z$ be a function on the $h$-sets of an $n$-set, valued in $\mathbb Q/\mathbb Z$, with all $b$-set upper sums zero and all proper lower incidence sums zero. Assume $0\le h\le b$ and $n\ge b+h$. For $0\le t\le h$, let
-$$
- g_t=\gcd\left(\binom{b-t}{h-t},\ \binom{n-u-t}{h-u}\ (t\le u<h)\right).
-$$
+```math
+g_t=\gcd\left(\binom{b-t}{h-t},\ \binom{n-u-t}{h-u}\ (t\le u<h)\right).
+```
 Then $(\prod_{t=0}^h g_t) z=0$. To prove this, choose $t$ maximal such that some alternating $t$-swap difference of $z$ is nonzero. This is the signed sum over the $2^t$ choices of one endpoint in each of $t$ disjoint ordered pairs, filled out by $h-t$ common points outside those pairs. For those fixed ordered pairs the difference is constant as the common points vary: replacing one common point with another produces a $(t+1)$-difference, zero by maximality, and the Johnson graph on the common points is connected. Call this constant $c$. Apply the same swaps to a zero upper sum on a $b$-set. Terms containing neither endpoint of one pair cancel; the terms left have one chosen endpoint per pair, giving $\binom{b-t}{h-t}c=0$. Apply the swaps to a zero lower sum at each $u$-set, $t\le u<h$. Terms containing both endpoints of some pair cancel, hence $\binom{n-u-t}{h-u}c=0$. Thus every $t$-difference has order dividing $g_t$. Multiply by $g_t$ and descend. This also covers $t=0$ (constant functions).
 
 Apply this with $z(H)=X_r[R,H]\bmod1$ for each finite $r$-set $R$, $n=15,b=7,h=r-1$. The upper sums are integers by the direct central inversion equation. All proper lower sums are integral by the lower-layer induction hypothesis: for $u<h$ the upper intertwiner written with divided powers gives
-$$
- X_r (W^F_{u,h})^\mathsf T=(-1)^{h-u}(W^O_{u+1,r})^\mathsf T X_{u+1}
-  +\frac{\binom{15-u}{h-u}-(-1)^{h-u}\binom r{u+1}}{17}J .
-$$
+```math
+X_r (W^F_{u,h})^\mathsf T=(-1)^{h-u}(W^O_{u+1,r})^\mathsf T X_{u+1}
++\frac{\binom{15-u}{h-u}-(-1)^{h-u}\binom r{u+1}}{17}J .
+```
 The offset is an integer by $\binom{15-u}{h-u}\equiv(-1)^{h-u}\binom r{u+1}\pmod{17}$. For $h=0,\ldots,6$, the nonunit $(t,g_t)$ are respectively
-$$
- \varnothing,\quad\varnothing,\quad(0,7),\quad(1,3),\quad(2,5),
- \quad(1,5),(3,2),\quad(1,3),(4,3).
-$$
+```math
+\varnothing,\quad\varnothing,\quad(0,7),\quad(1,3),\quad(2,5),
+\quad(1,5),(3,2),\quad(1,3),(4,3).
+```
 In the last line the product 9 combines with the unconditional bound 210 proved below, giving $\gcd(9,210)=3$. All other entries give exactly the asserted upper bounds without taking any gcd. Independently, for $r=2$ the 7-subset sums of its row give a common fractional part $c$ with $7c=0$, and its fixed down-sum gives $15c=0$, so that row is integral.
 
 ### An unconditional two-sided bound

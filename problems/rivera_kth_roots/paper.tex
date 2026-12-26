@@ -38,7 +38,7 @@ Let $T_k(c)$ be the number of even permutations $\pi\in S_c$ with $\pi^k=1$ minu
 the number of odd ones. Rivera showed that, for even $k$, a permutation with $c$
 fixed points that has $k$th roots has as many even as odd ones exactly when
 $T_k(c)=0$. Rivera also conjectured that $T_k(c)=0$ with $c\ge2$ forces $c(c-1)\mid k$. We
-prove this for every $k\ge1$. If $c(c-1)\nmid k$, some prime $p$ divides
+prove this. If $c(c-1)\nmid k$, some prime $p$ divides
 $c(c-1)$ to a higher power than $k$, and for that prime we compute the exact power
 of $p$ dividing $T_k(c)$. In particular $T_k(c)\ne0$. The proof multiplies the
 exponential generating function of $T_k$ by a series with $p$-integral
@@ -66,7 +66,8 @@ even as odd $k$th roots exactly when $T_k(c)=0$. Rivera also conjectured the fol
 If $k$ is even, $c\ge 2$ and $T_k(c)=0$, then $c(c-1)\mid k$.
 \end{theorem}
 
-We prove this for every $k\ge1$, even or odd. It follows from an exact formula for the
+For odd $k$ there is nothing to prove: every solution of $\pi^k=1$ is then even, so
+$T_k(c)\ge1$. The theorem follows from an exact formula, valid for every $k$, for the
 power of a prime dividing $T_k(c)$. Throughout, $p$ is a prime and $v=v_p$ is the
 $p$-adic valuation on $\Q$, with $v(0)=+\infty$. We also fix the notation
 \[
@@ -83,7 +84,7 @@ In particular $T_k(c)\ne 0$.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:conj} from Theorem~\ref{thm:val}]
-Let $k\ge 1$, $c\ge2$ and $T_k(c)=0$. Suppose that $c(c-1)\nmid k$. Then some prime
+Let $c\ge2$ and $T_k(c)=0$. Suppose that $c(c-1)\nmid k$. Then some prime
 $p$ satisfies $p^{v_p(k)+1}\mid c(c-1)$. Since $c$ and $c-1$ are coprime, this prime
 power divides one of them. So $c\equiv 0$ or $1\pmod{p^{v_p(k)+1}}$, and
 Theorem~\ref{thm:val} gives $T_k(c)\ne 0$, a contradiction.
@@ -100,21 +101,26 @@ is a multiple of $q$. Section~\ref{sec:proof} computes the valuations of those f
 coefficients and transfers the result back to $F$.
 
 \subsection*{Prior work}
-Rivera proved that every prime factor of $c(c-1)$ divides $k$ when $T_k(c)=0$ and
-$c\ge 2$, so that $T_k$ has finitely many zeros, and verified the conjecture for
-$c\le40$. That proof uses the congruence $T_k(c)\equiv T_k(c-p)\pmod p$ for primes
-$p\nmid k$. This corresponds to the case $a=0$ of Theorem~\ref{thm:val}, which says
+Let $k$ be even. Rivera proved that every prime factor of $c(c-1)$ divides $k$ when
+$T_k(c)=0$ and $c\ge 2$, deduced that $T_k$ has finitely many zeros, and verified the
+conjecture for $c\le40$. The proof uses the congruence $T_k(c)\equiv T_k(c-p)\pmod p$
+for odd primes $p\nmid k$ and $c\ge p$. This corresponds to the case $a=0$ of Theorem~\ref{thm:val}, which says
 that $p\nmid T_k(c)$ when $p\nmid k$ and $c\equiv0,1\pmod p$.
 
-Curtis~\cite{Cur} proved Theorem~\ref{thm:conj} for every $k$, independently and on the
-same day, with the valuation in the form $N\sum_{i=1}^{a}(p^i-1)$. Curtis also discusses
-earlier results on the unsigned count of solutions of $x^k=1$ in $S_c$. Both proofs use
-the Artin--Hasse exponential. Curtis's proof relies on Dwork's lemma, while ours proves the
-integrality it needs directly (Section~\ref{sec:int}) and is formalized from the
-definition of $T_k(c)$ (Section~\ref{sec:lean}). Version~2 of Rivera's paper records
+Curtis~\cite{Cur} proved Theorems~\ref{thm:conj} and~\ref{thm:val} independently and
+earlier on the same day, with the valuation in the form $N\sum_{i=1}^{a}(p^i-1)$. Curtis
+uses the Artin--Hasse exponential and Dwork's lemma. We use a finite product instead,
+whose integrality we prove directly (Section~\ref{sec:int}), and our proof is formalized
+from the definition of $T_k(c)$ (Section~\ref{sec:lean}).
+
+One case of Theorem~\ref{thm:val} was known before either proof. When $k=p^a$ with $p$
+odd, $T_k(c)$ is the unsigned number of solutions of $\pi^k=1$, and the formula is the
+rank-one case of~\cite[Theorem~25]{KM}, which goes back to Katsurada, Takegahara and
+Yoshida~\cite{KTY}, as Curtis points out.
+ Version~2 of Rivera's paper records
 both proofs (Theorem~1.4) and acknowledges another one, communicated independently by
-Noah Puckett. TrureTuring~\cite{TT} published a formal proof for positive even $k$ on
-2~December 2026, one day after our proof and Curtis's.
+Noah Puckett. A formal proof for positive even $k$ appeared in the TrureTuring
+repository~\cite{TT} on 2~December 2026, one day after our proof and Curtis's.
 
 \subsection*{Notation}
 A rational number is \emph{$p$-integral} if it lies in
@@ -142,11 +148,11 @@ $F(0)=1$ and $\theta F=G_kF$. Equivalently, for $c\ge 1$,
 \begin{proof}
 We count permutations by cycle type. Describe $\pi\in S_c$ by the multiset $m$ of its
 cycle lengths that are at least $2$. Let $|m|$ be the sum of $m$, $\#m$ its number of
-elements, and $\mu_n(m)$ the multiplicity of $n$ in $m$. Then $\pi$ has sign
+elements, and $r_n(m)$ the multiplicity of $n$ in $m$. Then $\pi$ has sign
 $(-1)^{|m|+\#m}$, and $\pi^k=1$ exactly when every element of $m$ divides $k$. The
 number of permutations in $S_c$ of cycle type $m$ is $c!/z_c(m)$, where
 \[
-  z_c(m)=(c-|m|)!\,\prod_{i\in m} i\,\prod_{n} \mu_n(m)!
+  z_c(m)=(c-|m|)!\,\prod_{i\in m} i\,\prod_{n} r_n(m)!
 \]
 is the order of the centralizer. Therefore
 \[
@@ -157,7 +163,7 @@ where $M_c$ is the set of multisets of divisors $\ge 2$ of $k$ with $|m|\le c$.
 Fix $c\ge 1$. To compute $cF_c$ we split $c$, for each $m\in M_c$, into the points that
 are fixed and those in cycles of each length:
 \[
-  c=(c-|m|)+\sum_{n\ge2} n\,\mu_n(m).
+  c=(c-|m|)+\sum_{n\ge2} n\,r_n(m).
 \]
 
 \emph{Fixed points.} We have
@@ -170,9 +176,9 @@ $\ell=1$.
 
 \emph{Cycles of length $n$.} Let $n\in m$ and let $m'$ be $m$ with one copy of $n$
 removed. Then $|m|=|m'|+n$ and $\#m=\#m'+1$. The product of the parts gains a factor
-$n$, and $\mu_n(m)!=\mu_n(m)\,\mu_n(m')!$. Hence
+$n$, and $r_n(m)!=r_n(m)\,r_n(m')!$. Hence
 \[
-  n\,\mu_n(m)\,\frac{s(m)}{z_c(m)}=(-1)^{n-1}\frac{s(m')}{z_{c-n}(m')} .
+  n\,r_n(m)\,\frac{s(m)}{z_c(m)}=(-1)^{n-1}\frac{s(m')}{z_{c-n}(m')} .
 \]
 For each divisor $n\ge 2$ of $k$ with $n\le c$, the map $m\mapsto m'$ is a bijection from
 $\{m\in M_c:n\in m\}$ onto $M_{c-n}$; its inverse adds a copy of $n$. So this part
@@ -238,7 +244,7 @@ For $N\ge 1$,
 \begin{proof}
 Let $N^*$ be the prime-to-$p$ part of $N$, and fix $d\mid k'$, so that $p\nmid d$. If
 $d\nmid N$, the inner sum is empty. If $N=dM$, the inner sum runs over the divisors of
-$M$ prime to $p$, that is, over the divisors of $M^*$, so it equals $[M^*=1]$. Since
+$M$ prime to $p$, that is, over the divisors of its prime-to-$p$ part $M^*$, so it equals $[M^*=1]$. Since
 $N^*=dM^*$, the inner sum is $[N^*=d]$ in both cases. Summing over $d\mid k'$ gives
 $[N^*\mid k']$, which is $[N\in\Lambda_\infty]$.
 \end{proof}
@@ -269,8 +275,10 @@ $D$, and so do $HA$ and $G_\infty A$.
 Up to degree $D$, the series $A$ is $E(-x)$, where
 $E(y)=\exp\sum_{\ell\in\Lambda_\infty}y^\ell/\ell=\prod_{d\mid k'}\mathrm{AH}(y^d)^{1/d}$
 and $\mathrm{AH}(z)=\exp\sum_{i\ge 0}z^{p^i}/p^i$ is the Artin--Hasse exponential.
-The integrality of $\mathrm{AH}$ is usually deduced from Dwork's lemma~\cite{Kob}. The
-finite product makes that step unnecessary here.
+The integrality of $\mathrm{AH}$ is usually deduced from Dwork's lemma~\cite{Kob}. It
+also follows from the classical product
+$\mathrm{AH}(z)=\prod_{p\nmid n}(1-z^n)^{-\mu(n)/n}$, and
+Proposition~\ref{prop:A} uses a truncation of it.
 \end{remark}
 
 \section{Proof of the valuation formula}\label{sec:proof}
@@ -331,8 +339,11 @@ $v(T_k(c))=v(c!\,F_c)=v(c!)-g(N)$.
 
 \section{Formal verification}\label{sec:lean}
 
-Every result above is checked in Lean~4~\cite{dMU} with Mathlib~\cite{mC}, using only
-the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The
+Theorems~\ref{thm:conj} and~\ref{thm:val}, and every step of their proofs, are checked
+in Lean~4~\cite{dMU} with Mathlib~\cite{mC}, using only the standard axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The closed form
+$N\sum_{i=1}^{a}(p^i-1)$ and the remark on the Artin--Hasse exponential are not
+formalized. The
 code is in the
 \href{https://github.com/73is37backwards/loose-ends/tree/main/problems/rivera_kth_roots/lean}{repository},
 and an earlier version is archived at
@@ -374,9 +385,19 @@ A.~Curtis, \emph{Zeros of the signed count of solutions of $x^k=1$ in symmetric
 groups}, Zenodo, 2026.
 \href{https://doi.org/10.5281/zenodo.24645165}{doi:10.5281/zenodo.24645165}.
 
+\bibitem{KTY}
+H.~Katsurada, Y.~Takegahara and T.~Yoshida, \emph{The number of homomorphisms from a
+finite abelian group to a symmetric group}, Comm. Algebra \textbf{28} (2000), 2271--2290.
+
 \bibitem{Kob}
 N.~Koblitz, \emph{$p$-adic Numbers, $p$-adic Analysis, and Zeta-Functions}, 2nd ed.,
 Graduate Texts in Mathematics \textbf{58}, Springer, 1984.
+
+\bibitem{KM}
+C.~Krattenthaler and T.~W.~M\"uller, \emph{Truncated versions of Dwork's lemma for
+exponentials of power series and $p$-divisibility of arithmetic functions}, Adv. Math.
+\textbf{283} (2015), 489--529.
+\href{https://arxiv.org/abs/1412.7014}{arXiv:1412.7014}.
 
 \bibitem{mC}
 The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the
@@ -397,8 +418,8 @@ The conjecture is stated in
 \href{https://arxiv.org/abs/2611.38356v2}{version~2} records its resolution.
 
 \bibitem{TT}
-TrureTuring, \emph{Prove Rivera Conjecture 1.4 on signed permutation roots}, pull
-request 38224, 2 December 2026.
+ElonSG, \emph{Prove Rivera Conjecture 1.4 on signed permutation roots}, pull
+request 38224 to the TrureTuring repository, 2 December 2026.
 \href{https://github.com/the-omega-institute/trureturing/pull/38224}{Source and formal proof}.
 \end{thebibliography}
 

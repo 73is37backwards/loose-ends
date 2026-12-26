@@ -64,8 +64,8 @@ The family consists of all triangles containing the side \(\{0,1\}\), together
 with two kinds of triangle that contain a side of the polygon: those joining
 it to \(0\), and those made of three consecutive vertices.
 Section~\ref{sec:upper} checks that it is saturated. The lower bound comes
-from one remark, Lemma~\ref{lem:run}: a triangle on three consecutive vertices
-never forms \(S_3\) with another triangle. We do not determine the exact
+from an observation of O'Neill and Spiro, Lemma~\ref{lem:run}: a triangle on
+three consecutive vertices never forms \(S_3\) with another triangle. We do not determine the exact
 minimum, nor the best constant in front of \(n\).
 
 \subsection*{Prior work}
@@ -73,12 +73,14 @@ The pattern \(S_3\) appears in Figure~1 of O'Neill and Spiro~\cite{OS}. They
 proved that \(\sat(n,S_3)\ge(3/2-o(1))n\) (Proposition~4.5 of the preprint) and
 \(\sat(n,S_3)=O(n\log n)\), and conjectured that the logarithm is necessary
 (Conjecture~2 of the preprint). Theorem~\ref{thm:main} refutes that conjecture.
-Their lower bound is stronger than ours for large \(n\); we include the bound
-\(n\) because its proof is short and is part of our formalization.
+The bound \(\sat(n,S_3)\ge n\) is also theirs, with the same argument (proof of
+Theorem~1.2 of the preprint). It is weaker for large \(n\), but we repeat it in
+Section~\ref{sec:runs} because it is short and is part of our formalization.
+What is new here is the family of size \(3n-8\).
 Lin~\cite{Lin} studies a different question, the \emph{largest} size of a
 family without \(S_3\).
 
-\section{Triangles on consecutive vertices}
+\section{Triangles on consecutive vertices}\label{sec:runs}
 
 \begin{lemma}\label{lem:run}
 A triangle on three cyclically consecutive vertices does not form \(S_3\)

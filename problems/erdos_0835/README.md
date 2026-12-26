@@ -10,7 +10,7 @@ Can the $k$-subsets of a $2k$-element set be coloured with $k+1$ colours, for so
 
 ## Prior work
 
-[Jørgensen](https://arxiv.org/abs/2502.15019) already ruled out $k=10,12$ via bounds on Johnson-graph independence numbers. The proof here for those cases is independent and later. [Prior and independent work](notes/prior_work.md) explains the distinction.
+[Jørgensen](https://arxiv.org/abs/2502.15019) already ruled out $k=10,12$ via bounds on Johnson-graph independence numbers, and the argument used in our paper was posted in the [problem's forum](https://www.erdosproblems.com/forum/thread/835) on 21 May 2026. The paper writes that argument out and checks the reduction in Lean. [Prior and independent work](notes/prior_work.md) explains the distinction.
 
 ## Verification and files
 

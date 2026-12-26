@@ -1,6 +1,6 @@
 # Automatic integrality in the eight- and twelve-point controls
 
-These are small **exact** cases of the middle-slice reduction. They do not assert automatic integrality at $k=16$. Assume a binary central matrix $X_m$ satisfying the affine Johnson equation and the finite packing condition $`D_O X_m\in\{0,1\}`$; let $X$ be its unique real signed lift. Fixed-index packing follows as well: at a selected cell all its finite Johnson neighbors are zero, so the Johnson identity forces all its fixed-index neighbors to be zero.
+These are small exact cases of the middle-slice reduction. They do not assert automatic integrality at $k=16$. Assume a binary central matrix $X_m$ satisfying the affine Johnson equation and the finite packing condition $`D_O X_m\in\{0,1\}`$; let $X$ be its unique real signed lift. Fixed-index packing follows as well: at a selected cell all its finite Johnson neighbors are zero, so the Johnson identity forces all its fixed-index neighbors to be zero.
 
 For $k=4$, $m=2$ and the downward relation reads $`X_1(R,\varnothing)=1-(D_O X_2)(R,\{i\})`$ for every fixed index $i$. These numbers are binary. Complement determines the rest.
 

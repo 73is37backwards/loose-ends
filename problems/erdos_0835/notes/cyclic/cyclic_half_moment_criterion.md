@@ -43,14 +43,14 @@ rows are rainbow, as required.
 
 In the original cyclic problem the relation $f(gB)=f(B)+1$ already
 ensures nonconstancy. At $p=17$ this is an exact formulation with the
-first **eight** power equations at each star. In a standalone derived
+first eight power equations at each star. In a standalone derived
 design such as SQS(20), the same list lemma applies, but this
 complement propagation does not: a separate nonconstancy test is
 needed per row unless different prescribed offsets already force it.
 Missing at the linear-equation level are these actual powers of a
 single phase function; a signed solution imposes no such identity.
 
-The number eight is sharp for the **single-row lemma** at $p=17$:
+The number eight is sharp for the single-row lemma at $p=17$:
 the multiset
 `0,0,1,1,2,3,3,4,4,6,6,10,10,11,11,15,15`
 is neither constant nor rainbow and has its first seven power sums

@@ -3,7 +3,7 @@
 For the cyclic SQS(20) exact-cover model, one translation orbit or
 one prescribed triple has 17 admissible blocks before selections. Two
 blocks conflict if they are in the same translation orbit or share a
-triple. This note concerns loss of all options for **one** row; it does not
+triple. This note concerns loss of all options for one row; it does not
 claim that four arbitrary compatible blocks extend jointly.
 
 **Claim.** An outside selected block can block at most four options in
@@ -36,7 +36,7 @@ cannot occur for an outside block, because all blocks containing all
 three fixed points form one orbit.
 
 For sharpness let fixed points be 17, 18, 19. The following five
-compatible blocks together leave no extension of $T=\{16,18,19\}$.
+compatible blocks together leave no extension of $`T=\{16,18,19\}`$.
 The right column lists the excluded extending points.
 
 | Block | Excluded |

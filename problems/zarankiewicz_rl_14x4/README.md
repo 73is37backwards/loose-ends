@@ -1,12 +1,12 @@
 # The recursive-line Zarankiewicz number on a 14-by-4 grid
 
 **Source:** [Chen–Chen, Problem 5.1](https://arxiv.org/html/2609.11093v2#S5.SS1).  
-**Status:** Exact value; both bounds checked in Lean. Not peer reviewed.  
+**Status:** Exact value; both bounds checked in Lean.  
 **Author:** Álex Lidón Murcia
 
 ## Statement and result
 
-Under the strengthened recursive rectangle rule RW3+, the maximum number of selected single cells and disjoint cell pairs on the $14\times4$ grid is 37. Combined with Chen–Chen's Theorem 1.1, the least stabilization threshold for four columns is 15 rows. The Lean exact-value theorem does not depend on that external theorem.
+Under the strengthened recursive rectangle rule RW3+, consider selections of single cells and disjoint cell pairs on the $14\times4$ grid whose single cells contain no rectangle and are as many as possible (20). The maximum number of single cells and pairs together is 37. Combined with Chen–Chen's Theorem 1.1, the least stabilization threshold for four columns is 15 rows. The Lean exact-value theorem does not depend on that external theorem.
 
 ## Prior work
 

@@ -1,4 +1,4 @@
-> **Historical computation.** The current [paper](paper.pdf) replaces the exhaustive upper-bound calculation with an analytic proof. These instructions reproduce the earlier computation; its original manuscript is [archived at the computational commit](https://github.com/userfypp/loose-ends/blob/6c62725c1d745802bf4499cac15d0c2a413355c6/problems/zarankiewicz_rl_14x4/paper.pdf).
+> Historical computation. The current [paper](paper.pdf) replaces the exhaustive upper-bound calculation with an analytic proof. These instructions reproduce the earlier computation; its original manuscript is [archived at the computational commit](https://github.com/73is37backwards/loose-ends/blob/6c62725c1d745802bf4499cac15d0c2a413355c6/problems/zarankiewicz_rl_14x4/paper.pdf).
 
 # Reproducing the 14 × 4 recursive-line calculation
 
@@ -18,13 +18,13 @@ python3 scripts/replay.py reference
 
 The Python driver checks the computational manifest, both archived source digests, exit records and pairs of transcripts. It builds in temporary directories, using `g++` unless `CXX` specifies another compiler. It compares all reported counters, dropping only elapsed times and checkpoint messages. A difference, even one caused by different tie-breaking between equivalent column profiles, warrants inspection. Nothing in that comparison substitutes for rerunning the search.
 
-The commands `python3 scripts/replay.py cross` and `python3 scripts/replay.py all --sanitize` run the auxiliary search alone or the controls and both searches, respectively. The sanitizer option applies only to the small closure-kernel tests, **not** to either full search. The controls are recorded in [data/controls.txt](data/controls.txt), with the interpreter path printed as `python3`.
+The commands `python3 scripts/replay.py cross` and `python3 scripts/replay.py all --sanitize` run the auxiliary search alone or the controls and both searches, respectively. The sanitizer option applies only to the small closure-kernel tests, not to either full search. The controls are recorded in [data/controls.txt](data/controls.txt), with the interpreter path printed as `python3`.
 
 ### Lower bound
 
 - [lower37.json](data/lower37.json) uses 0 for each separate dot, −1 for a hole, and two occurrences of each positive label for a pair. It is the display printed in Proposition 3.2, obtained by deleting the eighth row and both incident pairs from the 15-row example of [Chen and Chen, Figure 2](https://arxiv.org/html/2609.11093v2).
 - [proof37.json](data/proof37.json) gives 468 ordered substitutions. A cell in row *r*, column *c* has address `4*r+c` with both indices starting at zero. In a triple `[x,y,z]`, the selected pair `xy` is already identified and the symbol for `yz` is grounded. This allows the symbol for `xz` to be inserted. The first 78 of 546 rectangles are seeds. [verify37.py](scripts/verify37.py) checks every premise, requires exhaustion of the unknown rectangles, and rejects a truncation, duplicate step and malformed step. The 666 class-pair obligations are implied by this exhaustion, not separately guessed.
-- [layers.py](scripts/layers.py) independently recomputes the simultaneous stages in (1), without reading the substitution trace. It also checks [false38.json](data/false38.json): all 18 pairs are identified, but **16 rectangles remain ungrounded**. This is a negative control, not a higher lower bound.
+- [layers.py](scripts/layers.py) independently recomputes the simultaneous stages in equation (2.1), without reading the substitution trace. It also checks [false38.json](data/false38.json): all 18 pairs are identified, but 16 rectangles remain ungrounded. This is a negative control, not a higher lower bound.
 
 ### Reference upper bound
 
@@ -48,7 +48,7 @@ An exclusion requires exit status zero, empty standard output, no witness or ter
 DONE up to 14 vertical<=18 candidates 396343605 states 30249492 cuts 7879993 endings 75906979 identities 951976 complete 0 oversize 0 t 2277.8
 ```
 
-A missing `DONE`, interruption, resource failure, assertion failure, or any positive diagnostic is **not** an exclusion. `OVERSIZE` denotes a retained terminal component of the kind that the proof must exclude, not necessarily a full solution. `HIT!` prints a successful board and exits with status 42. A zero value of `complete` alone is not sufficient.
+A missing `DONE`, interruption, resource failure, assertion failure, or any positive diagnostic is not an exclusion. `OVERSIZE` denotes a retained terminal component of the kind that the proof must exclude, not necessarily a full solution. `HIT!` prints a successful board and exits with status 42. A zero value of `complete` alone is not sufficient.
 
 - [referee-run.txt](data/referee-run.txt) records the unmodified executable. The [metrics](data/referee-metrics.json) give the compile and run commands, compiler, source digest, exit code, wall time (2,278 s) and peak resident memory (2,285,112 KiB, about 2.18 GiB). Reserve extra memory above that peak.
 - The seven `outside-P` lines give the one-port and two-port counts in Calculation 6.2 of the archived computational manuscript. Of 1,063 total patterns, none uses more than three outside double-dot rows.
@@ -87,7 +87,7 @@ For this cross-check only:
 
 1. Each ungrounded component of the fact graph must touch an available port. Otherwise no future pair can supply a first substitution or complementary seed in that component.
 2. On two columns, suppose a nonempty alternating path of vertical pairs has dots at both unpaired ends. Retain the path and the double-dot row on these columns. This is a complete-edge deletion. Between that row and the path, substitution stays within the path in the same column, and rectangle transfer cannot reach a line or an initial seed. Thus the two ends cannot both be dots.
-3. Deleting all single-dot rows and incident pairs leaves one of the 473 admissible partial matchings on the six double-dot rows. If the completed graph has *K* internal pairs on those six rows, the mixed count is 12 − 2*K*, so the count internal to single-dot rows is 6 + *K*. The catalogue [ppcodes.txt](data/ppcodes.txt) enforces compatibility, and [tails.txt](data/tails.txt) tabulates completions generated via that catalogue. The reference engine uses **neither** file.
+3. Deleting all single-dot rows and incident pairs leaves one of the 473 admissible partial matchings on the six double-dot rows. If the completed graph has *K* internal pairs on those six rows, the mixed count is 12 − 2*K*, so the count internal to single-dot rows is 6 + *K*. The catalogue [ppcodes.txt](data/ppcodes.txt) enforces compatibility, and [tails.txt](data/tails.txt) tabulates completions generated via that catalogue. The reference engine uses neither file.
 4. Deleting *d* fully paired single-dot rows with *r* pairs internal to them leaves 38 − 4*d* + *r* selected edges on a limited board. For *d* from 1 to 8, [Chen and Chen, Table 1](https://arxiv.org/html/2609.11093v2) therefore gives respective caps 1, 2, 3, 5, 6, 7, 9, 10 on *r*. These external values are not needed by the reference engine.
 
 ### What the controls test

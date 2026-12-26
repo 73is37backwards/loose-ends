@@ -1,6 +1,6 @@
 # Coupled quadruple links and safe pins for Erdős #835
 
-**Scope.** These conditions follow from a hypothetical original solution at
+Scope. These conditions follow from a hypothetical original solution at
 $k=16$ with an order-17 point symmetry. They do not follow from the
 existence of an isolated cyclic SQS(20) and do not exhibit one.
 
@@ -9,7 +9,7 @@ points. Normalize one base colour so its block through $F$ is
 $F\cup\lbrace 0\rbrace$. For each $i\in F$ let $M_i$ be the starter of pairs in
 blocks with fixed part $F\setminus\lbrace i\rbrace$. These starters partition the
 edges on $O\setminus\lbrace 0\rbrace$. Let $T_{ij}$ be the finite triple systems
-from Proposition 13.1 of [the research notes](https://github.com/userfypp/loose-ends/blob/1202451693c310c3236b1b22b3e73e2a32ed0048/problems/erdos_0835/research_notes.md#13-symmetries-of-order-k1-and-starters).
+from Proposition 13.1 of [the research notes](https://github.com/73is37backwards/loose-ends/blob/1202451693c310c3236b1b22b3e73e2a32ed0048/problems/erdos_0835/research_notes.md#13-symmetries-of-order-k1-and-starters).
 For $t\in\binom{O}{3}$, put
 
 $$
@@ -33,11 +33,8 @@ $$
    K_{15}\setminus \bigcup_{t\in\binom B3} E_t.
 $$
 
-To prove this fix $P=\lbrace i,j\rbrace\subset F$. The 15-set $(O\setminus
-B)\cup P$ extends to a unique base block. An extension by $x\in B$
-has as its complement the block with finite triple $B\setminus
-\lbrace x\rbrace$ and fixed part $F\setminus P$. An extension by $u\in F\setminus
-P$ has as its complement the block with finite quadruple $B$ and
+To prove this fix $P=\lbrace i,j\rbrace\subset F$. The 15-set $`(O\setminus B)\cup P`$ extends to a unique base block. An extension by $x\in B$
+has as its complement the block with finite triple $`B\setminus \lbrace x\rbrace`$ and fixed part $F\setminus P$. An extension by $`u\in F\setminus P`$ has as its complement the block with finite quadruple $B$ and
 fixed part $F\setminus(P\cup\lbrace u\rbrace)$. Base colours are complement-closed,
 so exactly one of these alternatives occurs. Thus each retained edge
 $P$ occurs in exactly one triangle, and the four removed matchings
@@ -92,7 +89,7 @@ any isolated link satisfies them.
 
 Concretely, on $O\cup\lbrace 17,18,19\rbrace$, require the four blocks
 $\lbrace 0,17,18,19\rbrace$, $B$, $e\cup\lbrace 18,19\rbrace$, $e_a\cup\lbrace 17,19\rbrace$.
-If **both** complete pinned exact cover instances are UNSAT, the
+If both complete pinned exact cover instances are UNSAT, the
 original order-17 case is impossible. A SAT witness in either is
 a real cyclic SQS(20) with those pins, but need not lift. A cutoff
 does not rule anything out. Do not combine these pins with the

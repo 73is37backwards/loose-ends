@@ -5,7 +5,7 @@ public import problems.erdos_0835.lean.transversal
 /-!
 # From local propagation to exponential support
 
-The counting step of Theorem 6 in stability.tex. A marked column traces
+The counting step of Theorem 6 in the archived paper on signed colorings. A marked column traces
 an exceptional block outside a fixed block. The input is the local
 one-step or two-step alternative, proved separately in the paper.
 -/

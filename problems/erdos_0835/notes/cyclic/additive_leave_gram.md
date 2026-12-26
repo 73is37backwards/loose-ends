@@ -9,7 +9,7 @@ If three leave triples share a pair, their labels must be distinct.
 There is no translation assumption in this necessary condition.
 
 Let $M$ have one 0–1 incidence row per such pair, over $\mathbb Q$. If the
-labels exist, put $z_t\in\{1,\omega,\omega^2\}$ at every triple, where
+labels exist, put $`z_t\in\{1,\omega,\omega^2\}`$ at every triple, where
 $\omega$ is a primitive complex cube root of unity. Then $Mz=0$ and
 $|z_t|^2=1$. If $U$ is a rational basis of the kernel, both the real and
 imaginary parts of $z$ are real linear combinations of its columns.

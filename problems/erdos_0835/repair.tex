@@ -90,12 +90,14 @@ graph, and Section~\ref{four} describes the largest maximal packings. No symmetr
 anywhere.
 
 \subsection*{Prior work}
-The first open case of Erd\H{o}s's question is $k=16$
-\cite[Proposition 4.5 and Example 4.6]{J}. If $k+1$ is composite, every partial coloring has
+The first open case of Erd\H{o}s's question is $k=16$. The problem page~\cite{E} records that
+$P(k)$ fails for $3\le k\le8$. J{\o}rgensen \cite[Proposition 4.5 and Example 4.6]{J} excludes
+every $k$ with $k+1$ composite, and also $k=10$ and $k=12$. If $k+1$ is composite, every partial coloring has
 many blanks, because of a local obstruction found in \cite{J,MT}, which we use in
 Section~\ref{sec:repair}. For triple systems, Colbourn, Rosa and Zn\'am~\cite{CRZ} determined
 all sizes of maximal partial systems, completing earlier work of Severn.
-Corollary~\ref{maximal} gives the two largest sizes for blocks of any size $k\ge5$. The bound $2^k$ for the
+Corollary~\ref{maximal} gives the two largest sizes for blocks of any size $k\ge5$,
+whenever a full system exists. The bound $2^k$ for the
 difference of two systems is classical; see \cite{G}, whose results on the possible
 sizes of trades we also use. The matching identity of Section~\ref{sec:full} and an eight-point
 example come from our earlier notes~\cite{notes}.
@@ -224,9 +226,10 @@ Then $K=(B\setminus\{z\})\cup\{y_z\}=P_z$, and we obtain \eqref{flower}.
 \end{proof}
 
 The lower bound can also be proved without Lemma~\ref{minus}, by a direct count. This is the
-version checked in Lean. As in the proof above, take a $k$-set $K$ and a point $x\in K$ such that all faces of $K$
-through $x$ are in $L$ and $F=K\setminus\{x\}$ is not. We claim that every $R\subset F$ with
-$r=k-|R|\ge2$ has $d_L(R)\ge r(r-1)$. For $R=\varnothing$ this gives $b\ge k-1$. We use induction on
+version checked in Lean. Let $k\ge3$, and suppose that $0<b\le k-2$ and that $L$ contains no
+complete boundary. As in the proof above, induction on $k$ gives a $k$-set $K$ and a point
+$x\in K$ such that all faces of $K$ through $x$ are in $L$ and $F=K\setminus\{x\}$ is not. We claim that every $R\subset F$ with
+$r=k-|R|\ge2$ has $d_L(R)\ge r(r-1)$. For $R=\varnothing$ this gives $b\ge k-1$, a contradiction. We use induction on
 $r$. For $r=2$, the face $R\cup\{x\}$ is in $L$, so $d_L(R)>0$, and divisibility gives
 $d_L(R)\ge2$. Let $r>2$. Each face of $L$ through $R$ misses at least one of the $r-1$ points of
 $F\setminus R$, because $F$ is not in $L$. Adding the bounds for the sets $R\cup\{y\}$ with
@@ -466,8 +469,8 @@ different colors, and these are the colors of the two new vertices.
 the $2k-2$ points other than $a,b$. Add the point $b$ as above. Taking complements in the
 $2k-1$ points other than $a$, we obtain a proper coloring of the $k$-subsets of those points,
 since complements preserve adjacency. Now add the point $a$. The result is a proper coloring of
-$J(2k,k)$. In such a coloring, complementary $k$-sets have the same color, as we saw in
-Section~\ref{sec:repair}. A $k$-set that contains $a$ and avoids $b$ therefore has the color of
+$J(2k,k)$. In such a coloring, complementary $k$-sets have the same color, by the
+argument at the end of Step~1 in Section~\ref{sec:repair}, which only uses that $k$ is even. A $k$-set that contains $a$ and avoids $b$ therefore has the color of
 its complement, which is the prescribed one.
 
 \emph{Uniqueness.} In any extension, complementary $k$-sets have the same color. This forces the
@@ -704,7 +707,8 @@ $T_1+T_2\le 2(65{,}536-12{,}870)/17+12{,}870=19{,}066$ for the two color classes
 
 Second, the bound $66{,}368$ for $h/2$ can be raised to $69{,}632$ using the known sizes of simple trades
 \cite[Corollary 26 and Theorem 27]{G}. By the proof of Lemma~\ref{lem:trace}, the difference of two systems is a simple
-$[15]$-trade in the sense of that paper. Its possible volumes strictly between $65{,}536$ and $81{,}920$ have the form
+$[15]$-trade in the sense of that paper. Its volume there is the number of blocks
+on one side, which is $h/2$. The possible volumes strictly between $65{,}536$ and $81{,}920$ have the form
 $65{,}536+2^i$, $81{,}920-2^i$ or $81{,}920-3\cdot2^i$. In the first form $7\le i\le13$, and the
 corollary excludes $7\le i\le11$. In the second $i\le13$, and in the third $i\le12$. None of the
 remaining values lies strictly between $65{,}536$ and $69{,}632$. The earlier bound $57{,}344$ in
@@ -850,7 +854,7 @@ types of trades}, Electron. J. Combin. \textbf{27} (2020), P1.29. Numbering from
 
 \bibitem{J}
 S.~F.~J{\o}rgensen, \emph{On the clique covering numbers of Johnson graphs}, Des. Codes
-Cryptogr. (2025).
+Cryptogr. \textbf{93} (2025), 3689--3705.
 \href{https://doi.org/10.1007/s10623-025-01663-3}{doi:10.1007/s10623-025-01663-3};
 \href{https://arxiv.org/abs/2502.15019}{arXiv:2502.15019}.
 

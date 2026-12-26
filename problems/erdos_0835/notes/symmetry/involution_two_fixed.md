@@ -1,6 +1,6 @@
 # Erdős #835: an involutory symmetry cannot have exactly two fixed points
 
-**Result (proved, no computer).** Let k ≥ 4 be even. No coloring with P(k) has a symmetry (σ, γ)
+Result (proved, no computer). Let k ≥ 4 be even. No coloring with P(k) has a symmetry (σ, γ)
 with σ an involution of the 2k points with exactly two fixed points. Consequently:
 
 1. for every k ≡ 0 (mod 4), k ≥ 8, a coloring with P(k) has no involutory symmetry at all, so its
@@ -20,7 +20,7 @@ transversal has a γ-fixed color (T = 0). Corollary 12.5 only used T ≥ 0, whic
 k ≡ 2 (mod 4) but not for k ≡ 0 (mod 4). The dihedral structure (starters, completions, G(M*))
 is not needed at all.
 
-Labels: **Proved** = full proof below; **Computed** = script, command and output given.
+Labels: Proved = full proof below; Computed = script, command and output given.
 
 ## 1. Notation
 

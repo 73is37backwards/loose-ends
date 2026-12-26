@@ -26,13 +26,14 @@
 \begin{abstract}
 Erd\H{o}s asked whether, for some $k>2$, the $k$-subsets of
 $\{1,\dots,2k\}$ can be colored with $k+1$ colors so that every
-$(k+1)$-subset sees all the colors. Earlier results leave only the $k\ge10$ with
-$k+1$ prime. We give a short proof that $k=10$ and $k=12$ are impossible.
-In such a coloring every color class is a Steiner system $S(k-1,k,2k)$.
+$(k+1)$-subset sees all the colors. The answer is no for $3\le k\le9$ and whenever
+$k+1$ is composite, so $k=10$ and $k=12$ are the next two cases. We write out a short
+proof that they are impossible too. In such a coloring every color class is a Steiner system $S(k-1,k,2k)$.
 Fixing points one at a time then produces a Steiner system $S(4,5,k+5)$,
-and neither $S(4,5,15)$ nor $S(4,5,17)$ exists. Both cases were already
-excluded by J{\o}rgensen's bounds for independent sets in Johnson graphs; the
-proof here does not use those bounds. The reduction is checked in Lean~4.
+and neither $S(4,5,15)$ nor $S(4,5,17)$ exists. Neither the result nor the argument is new: J{\o}rgensen excluded both cases
+with bounds for constant-weight codes, and the argument through Steiner systems was
+posted online in May 2026. What we add is a complete written proof whose reduction
+is checked in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -49,7 +50,9 @@ There is an equivalent formulation with graphs. The Johnson graph $J(2k,k)$
 has the $k$-subsets of $[2k]$ as vertices, and two of them are adjacent when
 they share $k-1$ points, that is, when both lie in a common $(k+1)$-set. So
 $P(k)$ says that $J(2k,k)$ has chromatic number $k+1$, which is also its clique
-number.
+number: in a proper coloring with $k+1$ colors, the $k+1$ subsets of a
+$(k+1)$-set are pairwise adjacent and so receive all the colors, and the converse is
+Lemma~\ref{lem:adjacent}.
 
 \begin{theorem}\label{thm:main}
 $P(10)$ and $P(12)$ are false. Equivalently,
@@ -65,16 +68,19 @@ exist. The question remains open for $k=16$, and Section~\ref{sec:limits}
 explains why this argument does not reach it.
 
 \subsection*{Prior work}
-It was known that $P(k)$ fails for $3\le k\le 9$, for every odd $k$, and, by a
-result of Ma and Tang~\cite{MT}, whenever $k+1$ is composite. This leaves the
-$k\ge10$ with $k+1$ prime, and $k=10$ and $k=12$ are the first two. J{\o}rgensen
-\cite[Proposition~4.5 and Example~4.6]{J} excluded both, by proving
-$\alpha(J(20,10))\le16652$ and $\alpha(J(24,12))\le207078$, whereas $P(10)$ and
-$P(12)$ would give independent sets of sizes $\binom{20}{10}/11=16796$ and
-$\binom{24}{12}/13=208012$. Theorem~\ref{thm:main} is therefore not new; what we
-offer is a different proof. The same argument was found independently, one day
-before the first version of this paper, in pull request \#8338 to the
-\texttt{formal-conjectures} repository (26 November 2026).
+The problem page~\cite{EP} records that $P(k)$ fails for $3\le k\le 8$. It also fails
+whenever $k+1$ is composite, in particular for every odd $k\ge3$. This follows from
+J{\o}rgensen~\cite[Proposition~4.5]{J} and was proved again by Ma and Tang~\cite{MT}.
+What remains are the $k\ge10$ with $k+1$ prime, and $k=10$ and $k=12$ are the first
+two. J{\o}rgensen \cite[Example~4.6]{J} excluded both. Published tables of
+constant-weight codes give $\alpha(J(20,10))\le16652$ and
+$\alpha(J(24,12))\le207078$, whereas $P(10)$ and $P(12)$ would give independent sets
+of sizes $\binom{20}{10}/11=16796$ and $\binom{24}{12}/13=208012$.
+
+The argument given here is not new either. It was posted in the discussion thread of
+the problem page on 21 May 2026, and again in pull request \#8338 to the
+\texttt{formal-conjectures} repository on 26 November 2026, one day before the first
+version of this paper. Our contribution is the written proof and its formalization.
 
 \section{Color classes are Steiner systems}
 
@@ -139,37 +145,46 @@ Lemma~\ref{lem:derived} $k-1-t$ times.
 Take $t=4$ in Corollary~\ref{cor:chain}. Then $P(10)$ would give an
 $S(4,5,15)$, which does not exist by Mendelsohn and Hung~\cite{MH}, and $P(12)$
 would give an $S(4,5,17)$, which does not exist by \"Osterg\aa rd and
-Pottonen~\cite{OP}.
+Pottonen~\cite{OP}. They also note the consequence that there is no
+$S(t,t+1,t+13)$ with $t\ge4$; the case $t=11$ is the $S(11,12,24)$ needed here.
 \end{proof}
 
 \section{Limits of the method and two remarks}\label{sec:limits}
 
-For $k=16$ the same argument would need the nonexistence of an $S(4,5,21)$. For
-$k=18$ the systems $S(4,5,23)$ and $S(5,6,24)$ do exist, so one would have to
-rule out an $S(6,7,25)$. As far as we know, both questions are open. In the
-other direction, a solution would be remarkable: by Corollary~\ref{cor:chain}
-with $t=6$, property $P(k)$ for any $k\ge7$ would give an $S(6,7,k+7)$, and no
-nontrivial Steiner system with $t\ge 6$ has been constructed explicitly.
+For $k=16$ the first system in the chain of Corollary~\ref{cor:chain} whose existence
+is unknown, as far as we know, is $S(4,5,21)$. For $k=18$ the systems $S(4,5,23)$ and
+$S(5,6,24)$ exist~\cite{Den}, and the first unknown one is $S(6,7,25)$. Proving that
+one of these does not exist would exclude the corresponding $k$. In the other
+direction, a solution would be remarkable: by Corollary~\ref{cor:chain} with $t=6$,
+property $P(k)$ for any $k\ge7$ would give an $S(6,7,k+7)$. Keevash~\cite{Kee} proved
+that nontrivial Steiner systems exist for every $t$, but no explicit one is known with
+$t\ge6$.
 
 \begin{remark}
 Proposition~\ref{prop:steiner} also shows that $P(k)$ fails when $k+1$ is
 composite. The divisibility conditions for an $S(k-1,k,2k)$ say that
 $\binom{k+j}{j}/(k+1)$ is an integer for $1\le j\le k$, and this holds if and
-only if $k+1$ is prime.
+only if $k+1$ is prime. Indeed, if $p=k+1$ is prime, then $p$ divides
+$\binom{p-1+j}{j}=p(p+1)\cdots(p+j-1)/j!$ for $1\le j<p$. If $k+1$ is composite,
+take a prime factor $q\le k$ and $j=q$. The quotient is
+$\frac1q\binom{k+q}{q-1}$, and by Lucas' theorem
+$\binom{k+q}{q-1}\equiv\binom{q-1}{q-1}=1\pmod q$, so it is not an integer.
 \end{remark}
 
 \begin{remark}
 Fixing a point in every system of a large set gives a large set again. For
 $k=4$, doing this once gives a large set of Steiner triple systems on $7$
-points. None exists, so this is another proof that $P(4)$ fails.
+points, that is, five pairwise disjoint ones. Cayley~\cite{Cay} showed that at most two
+can be disjoint, so this is another proof that $P(4)$ fails.
 \end{remark}
 
 \section{Formal verification}
 
 Proposition~\ref{prop:steiner}, Lemma~\ref{lem:derived} and
 Corollary~\ref{cor:chain} are checked in Lean~4 with Mathlib, using only the
-standard axioms. The definition of $P(k)$ is copied verbatim from the
-\texttt{formal-conjectures} repository. The nonexistence of $S(4,5,15)$ and
+standard axioms. The definition of $P(k)$ is the one in the
+\texttt{formal-conjectures} repository. The formulation with chromatic numbers and the
+remarks of Section~\ref{sec:limits} are not formalized. The nonexistence of $S(4,5,15)$ and
 $S(4,5,17)$ is not formalized; both facts enter as explicit hypotheses.
 
 \section*{AI disclosure}
@@ -179,11 +194,28 @@ takes responsibility for its content.
 
 \begin{thebibliography}{9}
 \raggedright
+\bibitem{Cay}
+A.~Cayley, \emph{On the triadic arrangements of seven and fifteen things},
+Philos. Mag. (3) \textbf{37} (1850), 50--53.
+
+\bibitem{Den}
+R.~H.~F.~Denniston, \emph{Some new 5-designs}, Bull. London Math. Soc. \textbf{8}
+(1976), 263--267.
+\href{https://doi.org/10.1112/blms/8.3.263}{doi:10.1112/blms/8.3.263}.
+
+\bibitem{EP}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#835}, with discussion thread.
+\href{https://www.erdosproblems.com/835}{erdosproblems.com/835}.
+
 \bibitem{J}
 S.~F.~J{\o}rgensen, \emph{On the clique covering numbers of Johnson graphs},
-Des. Codes Cryptogr. (2025).
+Des. Codes Cryptogr. \textbf{93} (2025), 3689--3705.
 \href{https://doi.org/10.1007/s10623-025-01663-3}{doi:10.1007/s10623-025-01663-3};
 \href{https://arxiv.org/abs/2502.15019}{arXiv:2502.15019}.
+
+\bibitem{Kee}
+P.~Keevash, \emph{The existence of designs}, preprint, 2014.
+\href{https://arxiv.org/abs/1401.3665}{arXiv:1401.3665}.
 
 \bibitem{MT}
 J.~Ma and Q.~Tang, \emph{A note on Erd\H{o}s problem 835}, preprint, 2025.

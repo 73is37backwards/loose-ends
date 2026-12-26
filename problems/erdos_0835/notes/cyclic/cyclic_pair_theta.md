@@ -2,7 +2,7 @@
 
 Let $`V=\binom{\mathbb Z_{17}\sqcup\{\infty_0,\infty_1,\infty_2\}}4`$. Join *distinct* blocks when they share three points or are in the same translation orbit. There are 4,845 vertices. A hypothetical orbit-transversal SQS(20) is exactly an independent set of 285 vertices: such a set meets each of the 285 orbits once, and its $4\cdot285=1140$ different triples exhaust all triples. The graph itself has no assumed design.
 
-**Theorem (exact computer-assisted certificate).** The Schrijver nonnegative theta bound $\vartheta^-$, the usual Lovász theta bound, and the relaxation allowing nonpositive rather than zero entries on edges all have value **285**. A single rational witness also meets all the equations obtained by conditioning each of the 1,425 original exact-cover equations on every candidate block, with strict positivity on every compatible pair. Its covariance is positive definite on the entire 3,488-dimensional subspace allowed by the homogeneous linear constraints. This rules out the indicated global *two-point relaxations* as refutations. It does **not** prove that an independent set of 285 exists; higher-order tests remain open.
+**Theorem (exact computer-assisted certificate).** The Schrijver nonnegative theta bound $\vartheta^-$, the usual Lovász theta bound, and the relaxation allowing nonpositive rather than zero entries on edges all have value 285. A single rational witness also meets all the equations obtained by conditioning each of the 1,425 original exact-cover equations on every candidate block, with strict positivity on every compatible pair. Its covariance is positive definite on the entire 3,488-dimensional subspace allowed by the homogeneous linear constraints. This rules out the indicated global *two-point relaxations* as refutations. It does not prove that an independent set of 285 exists; higher-order tests remain open.
 
 ## Conditional matrix and orthogonal projection
 
@@ -16,15 +16,15 @@ $$
 
 It annihilates each translation clique by telescoping. For a triple meeting $B$ in $s$ points, there are $4-s$ completions meeting it in $s+1$ points and $13+s$ meeting it in $s$. The coefficients satisfy $(4-s)a_{s+1}+(13+s)a_s=0$, so all triple cliques are killed as well. Symmetry follows by reversing the translated intersection. The script additionally checks all 1,425 column sums of $K$ on each representative row, $K^2=485520K$ on every representative row and column, and $\mathrm{tr}K/485520=3488$. The 16 row orbits here use $\mathrm{AGL}(1,17)\times S_3$ and cover all vertices. Thus $P=K/485520$ is an orthogonal projector. For completeness its range is the full joint kernel: the triple inclusion kernel on 4-subsets has dimension $\binom{20}4-\binom{20}3=3705$, and a nontrivial translation has trace $0-1=-1$ on it (zero fixed 4-sets, one fixed triple). Its invariant part has dimension $(3705-16)/17=217$, leaving 3488. Full row rank of the inclusion matrix follows, for example, by the alternating finite-subset inversion in the middle-layer notes; fullness is not needed for feasibility.
 
-Write $Y=(J+KWK)/17$, taking $W$ symmetric, constant on each **unordered** pair orbit, and supported on normalizations and incompatible pairs. Then the homogeneous part of every conditional row equation vanishes automatically. On the fixed positions one needs $(KWK)_{BB}=16$ and $(KWK)_{BC}=-1$ for conflicting $B,C$. There are 20,412 unordered pair orbits, of which 16 are diagonal and 457 conflict. For a fixed orbit $s$ with representative $i,j$, and column orbit $u$, the integer coefficient is $\sum_{(v,w)\in u}K_{iv}K_{jw}$, where the sum runs over the **ordered matrix positions** of that unordered orbit. A chosen 408-column support and 408-row principal minor are nonsingular modulo 1,000,003 after division by their common matrix factor. Rational reconstruction yields an exact $W$ with common denominator of 1,644 decimal digits. The script independently multiplies back into **all 473 original fixed equations** with arbitrary-precision integers. No exact-rank claim about the full system is needed.
+Write $Y=(J+KWK)/17$, taking $W$ symmetric, constant on each unordered pair orbit, and supported on normalizations and incompatible pairs. Then the homogeneous part of every conditional row equation vanishes automatically. On the fixed positions one needs $`(KWK)_{BB}=16`$ and $`(KWK)_{BC}=-1`$ for conflicting $B,C$. There are 20,412 unordered pair orbits, of which 16 are diagonal and 457 conflict. For a fixed orbit $s$ with representative $i,j$, and column orbit $u$, the integer coefficient is $\sum_{(v,w)\in u}K_{iv}K_{jw}$, where the sum runs over the ordered matrix positions of that unordered orbit. A chosen 408-column support and 408-row principal minor are nonsingular modulo 1,000,003 after division by their common matrix factor. Rational reconstruction yields an exact $W$ with common denominator of 1,644 decimal digits. The script independently multiplies back into all 473 original fixed equations with arbitrary-precision integers. No exact-rank claim about the full system is needed.
 
 ## Exact positivity and semidefiniteness
 
 Round the nonzero weights of $W$ to multiples of $2^{-54}$, obtaining $W'$. The checker verifies the exact rounding error against the rational weights. For every one of the 19,939 free pair orbit coordinates, the integer numerator of $1+(KW'K)_{ij}$, at denominator $2^{54}$, lies in
 
-$$
- [16044843728344646,\;26324352763858224].
-$$
+```math
+[16044843728344646,\;26324352763858224].
+```
 
 The absolute numerator error after restoring $W$ is at most $`\|K\|_\infty^2/2=24468985821312`$; the bound follows by independently summing the absolute row entries on each kernel side and using the single-entry error bound. The interval stays strictly inside $(0,17\cdot2^{54})$. Thus $Y$ satisfies $0<Y_{ij}<1$ on every free orbit. All fixed entries were verified exactly, not by interval tests.
 
@@ -37,10 +37,10 @@ $$
 
 There are at most 81 fixed positions per row (even counting positions with weight zero), and $`\|K\|_\infty=6995568`$. Therefore
 
-$$
- \delta=\frac{10^{10}\,6995568^2\,81}{485520^2\,2^{55}}+\frac{4845}{2^{25}}
- \ \ge\ \Vert E-E_g\Vert _\infty .
-$$
+```math
+\delta=\frac{10^{10}\,6995568^2\,81}{485520^2\,2^{55}}+\frac{4845}{2^{25}}
+\ \ge\ \Vert E-E_g\Vert _\infty .
+```
 
 Submultiplicativity gives
 
@@ -64,4 +64,4 @@ $$
 
 No chromatic convention or imported SDP solver is needed for either inequality.
 
-**Reproduction:** run `python scripts/check_pair_theta.py` with NumPy and SciPy installed (do not use Python's `-O` option, which disables assertions). To export the 408 exact coefficients, append `--witness pair_theta_witness.json`. The unmodified checker reproduces its solution deterministically from the incidence rules and minor indices. On success it prints the exact fraction above; feasible is not SAT.
+Reproduction: run `python scripts/check_pair_theta.py` with NumPy and SciPy installed (do not use Python's `-O` option, which disables assertions). To export the 408 exact coefficients, append `--witness pair_theta_witness.json`. The unmodified checker reproduces its solution deterministically from the incidence rules and minor indices. On success it prints the exact fraction above; feasible is not SAT.

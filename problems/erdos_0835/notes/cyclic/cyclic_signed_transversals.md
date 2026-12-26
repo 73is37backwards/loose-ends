@@ -1,13 +1,13 @@
 # A signed translation-transversal solution at every prime parameter
 
-**Result.** Let $p$ be prime and $1\le s<p$. Let $X$ have $p+s-1$ points and $g$ be a $p$-cycle fixing the other $s-1$ points. There is an **integer** weight $x(A)$ on every $s$-subset, possibly negative, with simultaneous exact equalities
+Result. Let $p$ be prime and $1\le s<p$. Let $X$ have $p+s-1$ points and $g$ be a $p$-cycle fixing the other $s-1$ points. There is an integer weight $x(A)$ on every $s$-subset, possibly negative, with simultaneous exact equalities
 
 $$
  \sum_{A\supset R} x(A)=1\quad(|R|=s-1),\qquad
  \sum_{i=0}^{p-1}x(g^i A)=1\quad(|A|=s).
 $$
 
-This is an integer signed base; all of its translates give a signed partition with a signed Steiner class in every colour. In particular these equations have an integer solution for the **original** parameters $p=17,s=16,|X|=32$, as well as all of their fixed-point derivatives. This rules out infeasibility certificates that depend *only* on the consistency of these linear equations over the integers or modulo a modulus. It does **not** rule out an argument using additional equations from the Boolean restriction. Nonnegativity is the entire missing condition: on a block orbit the sum is one, so nonnegative integer entries would have to be one 1 and otherwise zero. No such nonnegative solution is asserted.
+This is an integer signed base; all of its translates give a signed partition with a signed Steiner class in every colour. In particular these equations have an integer solution for the original parameters $p=17,s=16,|X|=32$, as well as all of their fixed-point derivatives. This rules out infeasibility certificates that depend *only* on the consistency of these linear equations over the integers or modulo a modulus. It does not rule out an argument using additional equations from the Boolean restriction. Nonnegativity is the entire missing condition: on a block orbit the sum is one, so nonnegative integer entries would have to be one 1 and otherwise zero. No such nonnegative solution is asserted.
 
 **Proof.** On integer functions on either layer write $g f(A)=f(g^{-1}A)$ and $N=1+g+\cdots+g^{p-1}$. Let $D$ sum incident upper-layer weights over all blocks containing a given lower-layer set, so $Dg=gD$. The constant vector $\mathbf1$ on blocks satisfies $D\mathbf1=p\mathbf1$ and $N\mathbf1=p\mathbf1$.
 
@@ -33,7 +33,7 @@ $$
 
 As $p\nmid s!$, choose integers $a,b$ with $as!+bp=1$. Then $x=ay+b\mathbf1$ satisfies both required equalities over the integers. This proves the theorem.
 
-**Complement symmetry at $p=17,s=16$.** More generally at the even
+Complement symmetry at $p=17,s=16$. More generally at the even
 middle layer $s=p-1$, subtract $1/p$ from every block weight. The
 resulting function has sum zero over extensions of every proper subset,
 by summing the $(s-1)$-set equations. Inclusion–exclusion on the
@@ -41,9 +41,9 @@ subsets of a given $s$-set $B$ now shows that the sum over blocks
 disjoint from $B$ is $(-1)^s(x(B)-1/p)$. The only such block is
 $B^c$. Thus the signed solution already obeys $x(B)=x(B^c)$.
 
-**What the proof does not linearise.** The conclusion concerns weights on blocks, not arbitrary prescribed colours, local Latin squares, products of colour variables, or constraints introduced by choosing one phase per orbit. In particular, row moments of higher degree in a cyclic colour-phase parameter need not follow from a signed solution. Also, the translated classes are permuted by $g$; the theorem does not posit one Steiner class fixed by $g$. Such a fixed genuine class would be impossible already at the invariant row consisting of the $s-1$ fixed points: the $p$ extensions are one orbit and cannot contain exactly one fixed-class block.
+What the proof does not linearise. The conclusion concerns weights on blocks, not arbitrary prescribed colours, local Latin squares, products of colour variables, or constraints introduced by choosing one phase per orbit. In particular, row moments of higher degree in a cyclic colour-phase parameter need not follow from a signed solution. Also, the translated classes are permuted by $g$; the theorem does not posit one Steiner class fixed by $g$. Such a fixed genuine class would be impossible already at the invariant row consisting of the $s-1$ fixed points: the $p$ extensions are one orbit and cannot contain exactly one fixed-class block.
 
-**Reproduction.** Run `python3 scripts/check_signed_transversal.py` (Python standard library). It explicitly constructs weights for eight small or derived instances, verifies every incidence and orbit sum and checks complement invariance at even middle layers. At $p=17,s=4$ it tests all 1,140 triples and all 285 block orbits. The full $s=16$ table is not materialized: the proof applies symbolically without enumerating its 601,080,390 blocks. No Lean formalization or originality claim is made.
+Reproduction. Run `python3 scripts/check_signed_transversal.py` (Python standard library). It explicitly constructs weights for eight small or derived instances, verifies every incidence and orbit sum and checks complement invariance at even middle layers. At $p=17,s=4$ it tests all 1,140 triples and all 285 block orbits. The full $s=16$ table is not materialized: the proof applies symbolically without enumerating its 601,080,390 blocks. No Lean formalization or originality claim is made.
 
 ## Regular actions of groups of coprime order
 
