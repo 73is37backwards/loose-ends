@@ -31,9 +31,9 @@ $k+1$ is composite, so $k=10$ and $k=12$ are the next two cases. We write out a 
 proof that they are impossible too. In such a coloring every color class is a Steiner system $S(k-1,k,2k)$.
 Fixing points one at a time then produces a Steiner system $S(4,5,k+5)$,
 and neither $S(4,5,15)$ nor $S(4,5,17)$ exists. Neither the result nor the argument is new: J{\o}rgensen excluded both cases
-with bounds for constant-weight codes, and the argument through Steiner systems was
-posted online in May 2026. What we add is a complete written proof whose reduction
-is checked in Lean~4.
+with bounds for constant-weight codes, the argument through Steiner systems was
+posted online in May 2026, and Bonfioli published a full proof, also checked in Lean, in July
+2026. We give a self-contained account, with a separate check of the reduction in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -78,9 +78,13 @@ $\alpha(J(24,12))\le207078$, whereas $P(10)$ and $P(12)$ would give independent 
 of sizes $\binom{20}{10}/11=16796$ and $\binom{24}{12}/13=208012$.
 
 The argument given here is not new either. It was posted in the discussion thread of
-the problem page on 21 May 2026, and again in pull request \#8338 to the
-\texttt{formal-conjectures} repository on 26 November 2026, one day before the first
-version of this paper. Our contribution is the written proof and its formalization.
+the problem page on 21 May 2026. Bonfioli \cite[Theorem~1 and Corollary~1]{Bon} published
+it on 18 July 2026 in a more general form, for all Johnson graphs, with a Lean proof that takes
+the nonexistence of the two Steiner systems as axioms. It appeared again in pull request
+\#8338 to the \texttt{formal-conjectures} repository on 26 November 2026, one day before the
+first version of this paper. What we offer is a self-contained account and a separate
+formalization, in which the two
+nonexistence results are explicit hypotheses.
 
 \section{Color classes are Steiner systems}
 
@@ -194,6 +198,12 @@ takes responsibility for its content.
 
 \begin{thebibliography}{9}
 \raggedright
+\bibitem{Bon}
+V.~Bonfioli, \emph{Two new cases of Erd\H{o}s Problem \#835}, in: \emph{Erd\H{o}s Problem
+\#835: two new cases, and the structure of the obstruction to three pairwise disjoint
+Steiner systems $S(m-1,m,2m)$}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.21431725}{doi:10.5281/zenodo.21431725}.
+
 \bibitem{Cay}
 A.~Cayley, \emph{On the triadic arrangements of seven and fifteen things},
 Philos. Mag. (3) \textbf{37} (1850), 50--53.

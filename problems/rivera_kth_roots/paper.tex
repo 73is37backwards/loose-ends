@@ -43,7 +43,9 @@ $c(c-1)$ to a higher power than $k$, and for that prime we compute the exact pow
 of $p$ dividing $T_k(c)$. In particular $T_k(c)\ne0$. The proof multiplies the
 exponential generating function of $T_k$ by a series with $p$-integral
 coefficients that removes almost all its terms. Every step is checked in Lean~4.
-Curtis proved the same formula independently.
+The result is not new: the formula is a special case of a theorem of Krattenthaler and
+M\"uller from 2015, and Curtis proved the conjecture
+independently, some hours before us.
 \end{abstract}
 
 \maketitle
@@ -107,20 +109,31 @@ conjecture for $c\le40$. The proof uses the congruence $T_k(c)\equiv T_k(c-p)\pm
 for odd primes $p\nmid k$ and $c\ge p$. This corresponds to the case $a=0$ of Theorem~\ref{thm:val}, which says
 that $p\nmid T_k(c)$ when $p\nmid k$ and $c\equiv0,1\pmod p$.
 
-Curtis~\cite{Cur} proved Theorems~\ref{thm:conj} and~\ref{thm:val} independently and
-earlier on the same day, with the valuation in the form $N\sum_{i=1}^{a}(p^i-1)$. Curtis
-uses the Artin--Hasse exponential and Dwork's lemma. We use a finite product instead,
-whose integrality we prove directly (Section~\ref{sec:int}), and our proof is formalized
-from the definition of $T_k(c)$ (Section~\ref{sec:lean}).
+Theorem~\ref{thm:val} follows from a general result of Krattenthaler and M\"uller
+\cite[Corollary~4]{KM}, published eleven years before the conjecture. Put
+$s_d=(-1)^{d-1}$ if $d\mid k$ and $s_d=0$ otherwise. Counting permutations by cycle type gives
+\[
+  \sum_{c\ge0}T_k(c)\frac{x^c}{c!}=\exp\Bigl(\sum_{d\ge1}\frac{s_d}{d}x^d\Bigr).
+\]
+Their hypothesis with $l=a+1$ asks that $s_{n/p}-s_n$ be divisible by the power of $p$ in $n$
+whenever $p\mid n$ and $n<q$. This holds: for such $n$ we have $n/p\mid k$ exactly when
+$n\mid k$, and the signs of $s_{n/p}$ and $s_n$ differ only if $p=2$ and $n/2$ is odd, when the
+difference is $0$ or $2$. Moreover $s_{q/p}\not\equiv s_q=0\pmod p$. So the recursion
+\cite[(2.13)]{KM}, started at $T_k(0)=T_k(1)=1$, gives the exact valuation
+$N\sum_{i=1}^{a}(p^i-1)$. For $k=p^a$ with $p$ odd the formula is older: it goes back to
+Katsurada, Takegahara and Yoshida~\cite{KTY}.
 
-One case of Theorem~\ref{thm:val} was known before either proof. When $k=p^a$ with $p$
-odd, $T_k(c)$ is the unsigned number of solutions of $\pi^k=1$, and the formula is the
-rank-one case of~\cite[Theorem~25]{KM}, which goes back to Katsurada, Takegahara and
-Yoshida~\cite{KTY}, as Curtis points out.
- Version~2 of Rivera's paper records
-both proofs (Theorem~1.4) and acknowledges another one, communicated independently by
-Noah Puckett. A formal proof for positive even $k$ appeared in the TrureTuring
-repository~\cite{TT} on 2~December 2026, one day after our proof and Curtis's.
+Curtis~\cite{Cur} proved Theorems~\ref{thm:conj} and~\ref{thm:val} independently, some hours
+before our proof, with the Artin--Hasse exponential and Dwork's lemma. On the same day,
+also before ours, Wang~\cite{Wang} published a Lean proof of the conjecture and pointed out
+that the formula follows from~\cite{KM}. Version~2 of Rivera's paper records Curtis's proof and ours (Theorem~1.4) and
+acknowledges another one, communicated independently by Noah Puckett. A formal proof for
+positive even $k$ appeared in the TrureTuring repository~\cite{TT} on 2~December 2026.
+
+So neither the conjecture nor the formula is proved here for the first time. What we add is
+an independent proof that uses neither Dwork's lemma nor the Artin--Hasse exponential: a
+finite product, whose integrality we prove directly (Section~\ref{sec:int}), takes their
+place. Its formalization starts from the definition of $T_k(c)$ (Section~\ref{sec:lean}).
 
 \subsection*{Notation}
 A rational number is \emph{$p$-integral} if it lies in
@@ -421,6 +434,11 @@ The conjecture is stated in
 ElonSG, \emph{Prove Rivera Conjecture 1.4 on signed permutation roots}, pull
 request 38224 to the TrureTuring repository, 2 December 2026.
 \href{https://github.com/the-omega-institute/trureturing/pull/38224}{Source and formal proof}.
+
+\bibitem{Wang}
+X.~Wang, \emph{A pure Lean~4 formalization of Rivera's conjecture on the parity of $k$th
+roots of permutations}, version~1.0.0, 1 December 2026.
+\href{https://github.com/vexpaer/justsomepaper/tree/4535d9f5b92a65660dd3d20619990f66a45951ef/formalizations/rivera-kth-roots-parity}{Source and formal proof}.
 \end{thebibliography}
 
 \end{document}
