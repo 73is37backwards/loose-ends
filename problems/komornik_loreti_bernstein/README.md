@@ -13,7 +13,7 @@ $$\int_{\mathbb R}|G'|^2\le M^2\int_{\mathbb R}|G|^2 .$$
 We prove:
 
 - The conjecture, for every $M$. The authors proved it for $M=1$ and $M=2$.
-- Total positivity (all minors nonnegative). If every open interval of length $\pi$ contains at most $p+2$ points $l_j$, then $\det(\cos_+^\alpha(x_i-l_j))\ge0$ for all increasing $x_i,l_j$ and all orders, for real $\alpha>p$ and for $\alpha=p$. Here $\cos_+^\alpha$ is $\cos^\alpha$ on $(-\pi/2,\pi/2)$ and zero elsewhere.
+- Total positivity (all minors nonnegative). Let $p$ be a nonnegative integer. If every open interval of length $\pi$ contains at most $p+2$ points $l_j$, then $\det(\cos_+^\alpha(x_i-l_j))\ge0$ for all increasing $x_i,l_j$ and all orders, for real $\alpha>p$ and for $\alpha=p$. Here $\cos_+^\alpha$ is $\cos^\alpha$ on $(-\pi/2,\pi/2)$ and zero elsewhere.
 - Optimality. The constant $M^2$ cannot be improved, for any $M$. If $M$ is replaced by $M+1$ in the gap condition only, no such inequality holds with any constant.
 
 ## Prior work

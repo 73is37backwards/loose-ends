@@ -21,7 +21,7 @@ The irregular solutions are unbounded on every interval and are not explicit on 
 ## Prior work
 
 - Bessenyei and Páles ([Proc. Roy. Soc. Edinburgh Sect. A 140 (2010)](https://doi.org/10.1017/S0308210509001188)) treated the continuous solutions of such inequalities, under conditions on their moments.
-- For irrational weights the conclusion was known to fail, since $t$-Wright convexity does not imply Jensen convexity in general. The source excludes this case. We found no earlier answer for rational weights.
+- For irrational weights the conclusion was known to fail, since $t$-Wright convexity does not imply Jensen convexity in general. The source excludes this case. Our [public proof](https://github.com/73is37backwards/loose-ends/pull/81) was posted on 23 December 2026. A [note by Kravatskiy](https://github.com/alexlegeartis/MathNotSlop/blob/57c0f93793a5b029ea0adff8e445756807186787/results/analysis/szostok-rational-inequality-counterexample/note.tex) posted on 24 December also refutes every odd order; its final paragraph gives the even-order obstruction under the same two-sided convention. These dates compare the two public proofs, not all possible antecedents.
 
 ## Verification and files
 

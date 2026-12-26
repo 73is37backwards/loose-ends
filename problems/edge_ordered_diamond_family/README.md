@@ -9,7 +9,7 @@ The six diamond edge orders with the shared edge first fall into two groups. For
 
 ## Prior work
 
-The scope is limited to the six listed orders. The [companion proof](../edge_ordered_diamond_d0/) treats that order in detail.
+[Bošković and Keszegh](https://arxiv.org/html/2408.00457v2), Corollary 19, gave a lower bound for $D_0,D_1,D_2$. Their Claim 26 proved minimum-insertion saturation is linear for $D_3,D_4,D_5$; its construction gives the upper bound $2n-3$. Here the matching lower bound gives the exact minimum, and every-position insertion is also linear. The sharp asymptotic for $D_1,D_2$ extends the [companion result for $D_0$](../edge_ordered_diamond_d0/).
 
 ## Verification and files
 

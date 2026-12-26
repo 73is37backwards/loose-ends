@@ -9,7 +9,7 @@ Given vertices in moment-curve order and a compatible simplicial complex, the al
 
 ## Prior work
 
-Lee–Nevo and Froese–Renken supply the structural basis for the persistent graph. The algorithm and its optimal bound are the contributions here.
+[Lee–Nevo, §5](https://arxiv.org/html/2511.14176v2#S5) gave an $O(n^5)$ algorithm and a quadratic worst-case lower bound for explicit output. [Froese–Renken](https://arxiv.org/abs/1911.05012) give the persistent-graph characterization. The contribution here is a matching quadratic-time construction.
 
 ## Verification and files
 

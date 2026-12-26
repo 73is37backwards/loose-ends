@@ -9,7 +9,7 @@ For each fixed oriented pattern $F$ with at least one arc, there is a constant $
 
 ## Prior work
 
-[Jacobson–Tennenhouse](https://combinatorialpress.com/jcmcc-articles/volume-080/oriented-graph-saturation/) had shown a strict saving; the new bound quantifies it for every fixed pattern with at least one arc.
+[Jacobson–Tennenhouse](https://combinatorialpress.com/jcmcc-articles/volume-080/oriented-graph-saturation/) had shown a strict saving. After Question 4.1, Bošković and Keszegh suggest a linear saving for patterns where their construction applies. The quadratic saving here holds for every fixed pattern with an arc; its coefficient need not be uniform in the pattern.
 
 ## Verification and files
 

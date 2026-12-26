@@ -9,7 +9,7 @@ For every odd base $b\ge3$ and positive odd constant $c$, the function $S(n)=c+\
 
 ## Prior work
 
-The original authors’ backward-transfer and merging techniques are explicitly credited and extended to the mixed-parity case. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
+[Baker Swart et al.](https://arxiv.org/pdf/1410.0297v2) obtained runs with step two for all odd bases (Theorem 3.2) and consecutive runs for odd $3\le b\le9$ and odd $1\le c\le9$ (Theorem 4.1). The argument here extends their backward-transfer and merging techniques to every odd $b\ge3$ and positive odd $c$. A literature screen located no matching earlier result within this scope; priority is not guaranteed.
 
 ## Verification and files
 

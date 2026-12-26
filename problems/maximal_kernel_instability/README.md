@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-The conjecture asserts that the centred dilation maximal operator associated with every nonnegative, even, radially decreasing probability kernel on the real line diminishes total variation. An explicit mixture of two interval averages refutes it. More strongly, the expanding kernels form an open dense set in the relative L¹ topology: within distance 2η of every kernel, a whole ball of radius η²/10000 admits a common explicit counterexample.
+The conjecture asserts that the centred dilation maximal operator associated with every nonnegative, even, radially decreasing probability kernel on the real line diminishes total variation. An explicit mixture of two interval averages refutes it. More strongly, the expanding kernels form an open dense set in the relative L¹ topology: for every kernel and every $0<\eta\le1$, there is a centre within distance $2\eta$ whose relative ball of radius $\eta^2/10000$ admits a common explicit counterexample.
 
 This neither decides the single-box Hardy–Littlewood conjecture nor the boundedness problem with an unspecified constant.
 

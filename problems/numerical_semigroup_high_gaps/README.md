@@ -9,7 +9,7 @@ If every special gap exceeds half the Frobenius number, the possible lengths of 
 
 ## Prior work
 
-The complementary-pair move is due to [Blanco–Rosales](https://arxiv.org/abs/1105.2147). The proof combines a gap-preserving move and cover exchange; it extends the earlier ordinary-family results. [Dong (20 November 2026)](https://doi.org/10.5281/zenodo.24399110) proved [the conjecture for every numerical semigroup](https://github.com/Horace-Maxwell/ai4math-results/blob/v1.24.0/papers/numerical-semigroup-lengths/note.tex) (Theorem 1), and Lemma 7 and Remark 2 give the upper end of the interval in the class treated here. The result of this page, published on 22 December, is therefore a special case; its Lean proof is separate.
+The complementary-pair move is due to [Blanco–Rosales](https://arxiv.org/abs/1105.2147). The proof combines a gap-preserving move and cover exchange; it extends the earlier ordinary-family results. [Dong (20 November 2026)](https://doi.org/10.5281/zenodo.24399110) proved [the conjecture for every numerical semigroup](https://github.com/Horace-Maxwell/ai4math-results/blob/v1.24.0/papers/numerical-semigroup-lengths/note.tex) (Theorem 1). Lemma 3 bounds the number of components by the number of special gaps; Remark 2, using the normal form of Lemma 7, gives a decomposition with as many components as there are special gaps above half the Frobenius number. Together these give the exact upper endpoint here. Dong explicitly notes that attainment in Remark 2 is not stated in his Lean files. The result of this page, published on 22 December, is therefore a special case; its Lean proof is separate.
 
 ## Verification and files
 

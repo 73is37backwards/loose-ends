@@ -9,7 +9,7 @@ On at least four vertices, a graph avoids the diamond and creates exactly one co
 
 ## Prior work
 
-The authors proved the triangle-free and one-triangle cases and excluded some small triangle counts. The new argument excludes all cases with two or more triangles; it does not classify the strongly regular graphs.
+Li–Xu–Gerbner–Liu classified the zero- and one-triangle cases and ruled out exactly two, three or four triangles. Their order bound excludes some larger cases as well. The argument here rules out every remaining case with at least five triangles; it does not classify strongly regular graphs.
 
 ## Verification and files
 

@@ -4,7 +4,7 @@ These notes describe the originally checked standalone package. For the integrat
 
 # Odd integral means along Fibonacci progressions
 
-The main theorem proves infinitely many odd integral signed means at zero offset, for every positive stride and power with the favorable sign condition. `FibStrideMain.lean` also proves that the family F_(2p), p prime and p = 17 mod 30, has only finitely many failures.
+The main theorem proves integral signed means at infinitely many odd lengths at zero offset, for every positive stride and power with the favorable sign condition. `FibStrideMain.lean` also proves that the family F_(2p), p prime and p = 17 mod 30, has only finitely many failures.
 
 ## Reproduction
 
@@ -49,12 +49,12 @@ Result. For even d ≥ 4, d ≠ 6, and every positive exponent k, there exists a
 
     q^a | sum_{i=1}^{q^a} F_{r+di}^k.
 
-This settles Mandal–Mohan, arXiv:2611.32519v1, Remark 1.6 for all d ≡ 2 (mod 4), d ≥ 10, with arbitrary offsets. It also extends previously proved special powers (1, 2, 3) for d divisible by 4. The proof does not settle odd steps, step 6, or step 2.
+For d ≡ 2 (mod 4), d ≥ 10, this extends the first-power result of [TrureTuring #40982](https://github.com/the-omega-institute/trureturing/issues/40982) to all positive powers, uniformly in the offset. It also extends previously proved special powers (1, 2, 3) for d divisible by 4. The proof does not settle odd steps, step 6, or step 2.
 
 - `EvenStride.lean`, `Lift.lean`, `EvenStrideMain.lean` (called `Main.lean` in the standalone package), `Anti.lean`, `ExtraLift.lean`, `ExtraFib.lean`, `Final.lean`: standalone formal proof. The main declarations are `EvenStrideFinal.uniformOddBase` and `EvenStrideFinal.allEvenStridesExceptTwoAndSix`. The latter states unbounded odd lengths directly.
 - `verify.sh`: compile all modules using Lean 4.36.0 (set `LEAN` to an executable path if needed); no Mathlib or external dependency. The two main declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 - `check.py`: independent finite numerical check by modular recurrence; no external dependency.
 
-The analytic proof uses the near-identity lifting ideas already in Mandal–Mohan Lemmas 2.15–2.16. It identifies an odd divisor of the Lucas number in the formerly open even-step range. TrureTuring's step-five result applies to offset zero and is outside this new range. A literature screen on 22 December 2026 found no matching earlier arbitrary-offset theorem for the new even-step range; this is not a guarantee of absolute priority.
+The analytic proof uses the near-identity lifting ideas already in Mandal–Mohan Lemmas 2.15–2.16. It identifies an odd divisor of the Lucas number in the formerly open even-step range. The [step-five proof](https://github.com/the-omega-institute/trureturing/pull/39626) covers zero offset and the first power. The 22 December search missed [TrureTuring #40982](https://github.com/the-omega-institute/trureturing/issues/40982), which also treats positive-sign first powers for all offsets when d ≡ 2 (mod 4), d ≥ 10. The [follow-up on stride six](https://github.com/the-omega-institute/trureturing/issues/40982#issuecomment-7465164420) gives partial results for first powers at that exceptional stride.
 
 Source: Sagar Mandal and Mohan, *Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure*, [arXiv:2611.32519v1](https://arxiv.org/abs/2611.32519v1) (24 November 2026).

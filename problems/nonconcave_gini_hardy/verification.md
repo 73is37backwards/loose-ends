@@ -2,9 +2,9 @@
 
 References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nonconcave_gini_hardy/paper.pdf).
 
-## 0. Candidate selection — pass
+## 0. Historical selection — independent reconstruction
 
-Determining the exact Hardy constant of nonconcave Gini means is a complete open region in the established Hardy-means programme. The independent proof finds a homogeneous potential that telescopes and gives a full exact formalization. A later scrutiny of the 2022 antecedent identified a direct implicit deduction of the same sharp value, so the contribution is the independent proof and formalization rather than the priority of the formula.
+The 2023 source listed this region as open. Pasteczka's 2022 result implicitly gives the constant, and Wu's 2026 paper gives it explicitly by a telescoping potential. This entry reconstructs the result and formalizes it in Lean; it does not claim a new formula or a new telescoping method.
 
 ## 1. Statement and priority
 

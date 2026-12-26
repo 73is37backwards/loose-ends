@@ -9,7 +9,7 @@ A compatible simplicial complex on ranked moment-curve vertices extends to an ex
 
 ## Prior work
 
-Lee–Nevo establish extension. This result gives an optimal algorithm.
+For both dimensions, [Lee–Nevo, Problem 5.1 and Proposition 5.2](https://arxiv.org/html/2511.14176v2#S5) already gave an $O(n^5)$ greedy algorithm and a worst-case $\Omega(n^2)$ lower bound for explicit output. The new part is the matching quadratic upper bound for vertices given in curve order.
 
 ## Verification and files
 

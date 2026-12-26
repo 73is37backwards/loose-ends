@@ -9,7 +9,7 @@ For the diamond with edge order $ab<ac<ad<bd<bc$, both saturation and semisatura
 
 ## Prior work
 
-The source defines the four variants. This proof sharpens their growth to a first-order asymptotic; the [six-order classification](../edge_ordered_diamond_family/) is separate.
+[Bošković and Keszegh](https://arxiv.org/html/2408.00457v2) obtained the $\Omega(n\sqrt{\log n})$ lower bound and the $O(n\log n/\log\log n)$ upper bound for $D_0$ (Corollaries 19 and 53; Theorems 23 and 54). The contribution here is the matching asymptotic with leading coefficient one for all four functions. This is the $D_0$ case of the [six-order classification](../edge_ordered_diamond_family/), not a second result about the same order.
 
 ## Verification and files
 

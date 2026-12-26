@@ -9,7 +9,7 @@ Among increasing sequences of nonnegative integers in which every $s$ consecutiv
 
 ## Prior work
 
-The survey gives general factor-two estimates and examples of density $2/3$ at $s=4$ and $4/9$ at $s=8$. [Ferudun (29 September 2026)](https://eulersolve.org/papers/aim-combinatorics-0209/) proved the finite characterization, with rationality, a periodic optimum and the value 4/9 for $5\le s\le8$, and also described all the optimal sequences. What this page adds is the Lean proof.
+The survey gives general factor-two estimates and examples of density $2/3$ at $s=4$ and $4/9$ at $s=8$. [Ferudun (29 September 2026)](https://eulersolve.org/papers/aim-combinatorics-0209/) proved the finite characterization, with rationality, a periodic optimum and the values $2/3$ for $s=3,4$ and $4/9$ for $5\le s\le8$. He also described all the optimal sequences. This repository supplies its own Lean verification, not a new extremal theorem.
 
 ## Verification and files
 

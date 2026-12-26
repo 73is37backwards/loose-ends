@@ -9,7 +9,7 @@ For rational circular patterns, robust avoidance is possible exactly when a lega
 
 ## Prior work
 
-Zhou supplies the path-to-colouring direction. The reverse implication and the stated half-gap classification are the contributions here.
+Zhou’s Lemma 4.5 gives the path-to-colouring direction for symmetric relations. The reverse implication and the stated half-gap classification are the contributions here.
 
 ## Verification and files
 

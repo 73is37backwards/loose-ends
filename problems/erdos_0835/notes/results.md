@@ -29,7 +29,7 @@ Checked in Lean. For $k\ge32$, assign integer weights to the vertices with sum o
 Written proof, under study. If k is the least solution above 2, the group of point permutations preserving the color partition has order at most k². The permutations may relabel the colors. For k = 16 the only group orders left by the argument are 1, 3, 5, 7, 15, 17 and 21. These are necessary conditions. No solution is known, and an asymmetric one would satisfy the bound.
 
 1. Complete the matching of an involution by pairing its two fixed points. A transversal meets its image once, impossible for two blocks. Every union of pairs must be a block. The matching identity forbids these counts in a single S(k−1,k,2k) for even k ≥ 4.
-2. In a coloring, every involution acts freely on points and fixes all colors. When 4 divides k the group has odd order. This excludes dihedral symmetry for every candidate, independently of the D₁₇ computation.
+2. In a coloring, every involution acts freely on points and fixes all colors, as in [Yu’s 30 November result](prior_work.md#prior-and-independent-work). When 4 divides k the group has odd order. This excludes dihedral symmetry for every candidate, independently of the D₁₇ computation.
 3. At a least solution an element of prime order p fixes at most p points. The proof of the group bound uses this on normal prime-power subgroups and their point stabilizers. The nonsolvable case uses Feit–Thompson and Gorenstein–Walter.
 4. Separately, at k = 18 a symmetry with twelve triples and seven fixed colors forces P(6). The exclusion uses [Kramer and Mesner (1974)](https://doi.org/10.1016/0097-3165(74)90054-5).
 

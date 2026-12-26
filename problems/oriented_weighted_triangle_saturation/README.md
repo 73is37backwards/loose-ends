@@ -9,7 +9,7 @@ Take three independent classes cyclically joined and add a disjoint directed arc
 
 ## Prior work
 
-The [balanced result](../oriented_tournament_blowup_saturation/) includes equal weights. This classification does not extend to arbitrary bases or to weights of one.
+For patterns with an isolated arc, [Bošković–Keszegh, Lemma 1.5 and Corollary 3.4](https://arxiv.org/html/2610.18600v1#S3.SS1) already gave a bounded/linear dichotomy and a finite test for each fixed input. Here the weight triples are classified by formulas, including the exact eventual constants. The [balanced result](../oriented_tournament_blowup_saturation/) includes equal weights. This classification does not extend to arbitrary bases or to weights of one.
 
 ## Verification and files
 

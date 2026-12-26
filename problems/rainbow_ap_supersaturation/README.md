@@ -11,7 +11,7 @@ The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^
 
 ## Prior work
 
-[Axenovich–Fon-Der-Flaass (2004), Theorem 3](https://doi.org/10.37236/1754) proves that a rainbow progression exists when every colour class has size strictly larger than (m+4)/6 in an interval of length m. The present arguments amplify that existence theorem to multiplicity bounds, using elementary averaging and the [weighted Farey-fraction inequality of Montgomery–Vaughan (1973), equation (2.6)](https://doi.org/10.1112/S0025579300004708), respectively. A literature screen located no earlier proof of the balanced multiplicity conjecture; priority is not guaranteed.
+[Jungić and Radoičić (2003)](https://math.colgate.edu/~integers/d18/d18.pdf) proved that an equinumerous three-coloring has at least one rainbow progression, without a growing lower bound on their number. [Axenovich–Fon-Der-Flaass (2004), Theorem 3](https://doi.org/10.37236/1754) proves that a rainbow progression exists when every colour class has size strictly larger than (m+4)/6 in an interval of length m. The present arguments amplify that existence theorem to multiplicity bounds, using elementary averaging and the [weighted Farey-fraction inequality of Montgomery–Vaughan (1973), equation (2.6)](https://doi.org/10.1112/S0025579300004708), respectively. A literature screen located no earlier proof of the balanced multiplicity conjecture; priority is not guaranteed.
 
 ## Verification and files
 

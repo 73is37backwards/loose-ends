@@ -12,7 +12,7 @@ Record for the [release gate](../../REVIEW.md).
 
 The source does not write "for every solution $f:\mathbb R\to\mathbb R$" in the conclusion, but the sentence before the conjecture asks for the solutions without the continuity assumption, so this is the meaning.
 
-The searches were made on 23 December 2026: the web, arXiv, OpenAlex, public collections of solved problems on GitHub, the later papers of the author on the subject (2024 and 2025, doi 10.1007/s00025-023-02083-2 and 10.1007/s00010-025-01218-w), and the reports of the five later seminars of the same series (2022–2026). The two papers treat continuous solutions of the inequality and do not mention the conjecture. No earlier answer was found. This is not a guarantee of priority.
+The searches were made on 23 December 2026: the web, arXiv, OpenAlex, public collections of solved problems on GitHub, the later papers of the author on the subject (2024 and 2025, doi 10.1007/s00025-023-02083-2 and 10.1007/s00010-025-01218-w), and the reports of the five later seminars of the same series (2022–2026). The two papers treat continuous solutions of the inequality and do not mention the conjecture. No earlier answer was found. A subsequent [proof of both parity conclusions](https://github.com/alexlegeartis/MathNotSlop/blob/57c0f93793a5b029ea0adff8e445756807186787/results/analysis/szostok-rational-inequality-counterexample/note.tex) appeared on 24 December 2026, after [the 23 December PR](https://github.com/73is37backwards/loose-ends/pull/81). This chronology is not a guarantee of priority.
 
 ## 2. Mathematics: pass
 

@@ -18,7 +18,7 @@ This refutes the original prime-modulus question with $\varepsilon=1/2,A=1,B=5$.
 
 ## Prior work
 
-The input uses the classical Thue–Morse exponential-sum savings, credited to Gelfond in the archived paper. The separation of bounded subfunctions is the result here. No earlier matching answer was located in the sources checked.
+The source credits Problem 7.7 to Ernie Croot. The input estimate uses Gelfond's classical Thue–Morse exponential-sum bound. On 22 December 2026, [this proof](https://github.com/73is37backwards/loose-ends/commit/e41638ef47246446537573dbbe25c6112833b16f) was committed at 14:02 UTC and [a second proof](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/fc2798fcda4a6699d6183de24ca9ae295fe6b175/results/number-theory-and-additive/s0246-croot-lev-fourier-subfunction/PROOF.md) at 15:43 UTC. The latter gives a larger separation for sufficiently large primes; ours works for every integer modulus above the stated threshold, with exactly half the mass. These dates compare public commits, not the discovery of the proofs.
 
 ## Verification and files
 

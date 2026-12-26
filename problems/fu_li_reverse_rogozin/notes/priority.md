@@ -1,5 +1,7 @@
 # Heterogeneous scalar reverse Rogozin: priority and scope
 
+**26 December 2026 update.** [This repository's inequality](https://github.com/73is37backwards/loose-ends/pull/134) was public on 25 December. [Kojima's 26 December commit](https://github.com/YK-math/reverse-rogozin/commit/64a9523aeeee885b67c6ae75e809cba25d7e7fe6) supplies proof code for the same scalar inequality, and proves that for at least two summands equality holds exactly for translates of the matched exponentials with a common sign. Its [full Palomar preflight](https://github.com/YK-math/reverse-rogozin/actions/runs/51940221569) passed for that commit. The proof declarations are in `ReverseRogozin/Main.lean`; `Challenge.lean` is the specification. Our theorem gives equality examples, not the converse. These public dates do not settle the dates of private work or establish independence.
+
 References to this result's paper (its sections, lemmas and theorem numbers) are to the archived version: [paper.pdf](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/fu_li_reverse_rogozin/paper.pdf).
 
 25 December 2026. Complete scalar theorem: arbitrary finite independent log-concave inputs, arbitrary positive input peaks, no common-mode-quantile condition. Higher dimensions, other entropy orders, and uniqueness of extremizers are outside scope. No human mathematical review is asserted.
