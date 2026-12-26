@@ -5,7 +5,8 @@
 
 Proofs, counterexamples and partial results on open mathematics problems, checked in Lean 4 where possible.
 
-[Explore the website →](https://73is37backwards.github.io/loose-ends/) · [View all results →](RESULTS.md)
+[Explore the website →](https://73is37backwards.github.io/loose-ends/)
+[View all results →](RESULTS.md)
 
 The index separates proofs, refutations and partial results. Each problem page states what was established, how it was verified and where to find the proof.
 
