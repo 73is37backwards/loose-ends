@@ -11,7 +11,7 @@ erdos_divisor_gap_ratio_continuity | --a:1.4311;--x:-0.7283;--y:-0.3942;--w:1.62
 tenenbaum_dyadic_occupancy_continuity | --a:1.0593;--x:-0.4558;--y:-0.4408;--w:0.9167 | width="1100" height="1053" | 50a73445d1
 tenenbaum_occupancy_full_support | --a:0.984;--x:-0.6458;--y:-0.395;--w:1.5458 | width="1855" height="1031" | 94e4ed2440
 tenenbaum_occupancy_linear_lower | --a:1.2377;--x:-0.705;--y:-0.4617;--w:1.4667 | width="1760" height="1129" | 364bdb8d6f
-tenenbaum_occupancy_linear_upper | --a:1.1098;--x:-0.4967;--y:-0.4417;--w:0.9908 | width="1189" height="1050" | c98a8c1107
+tenenbaum_occupancy_linear_upper | --a:1.1098;--x:-0.4967;--y:-0.4417;--w:0.9908 | width="1189" height="1050" | 0d252da95e
 oller_grau_trailing_zeros | --a:0.8205;--x:-0.4842;--y:-0.3833;--w:1.2325 | width="1479" height="1023" | cf070ab99d
 erdos_0727 | --a:1.3022;--x:-0.5242;--y:-0.3892;--w:1.0508 | width="1261" height="947" | 1ca5dc1694
 palindromic_polynomial_pairs | --a:1.3836;--x:-0.6725;--y:-0.39;--w:1.535 | width="1842" height="1026" | 9dff66c6cf
@@ -78,7 +78,7 @@ pasteczka_mixed_hardy | --a:1.8686;--x:-0.7808;--y:-0.4317;--w:1.6008 | width="1
 pales_power_mean_stability | --a:1.1633;--x:-0.515;--y:-0.3958;--w:1.07 | width="1284" height="968" | 409eb85f43
 kahlig_matkowski_harmonic_symmetry | --a:1.6611;--x:-0.69;--y:-0.3958;--w:1.3717 | width="1646" height="1065" | b675caa19e
 kiss_bisymmetric_reflexivity | --a:1.0726;--x:-0.505;--y:-0.3933;--w:0.9958 | width="1195" height="949" | a3b77fb05f
-pales_jensen_differences | --a:1.292;--x:-0.6142;--y:-0.3942;--w:1.5042 | width="1805" height="997" | f7e158a902
+pales_jensen_differences | --a:1.31;--x:-0.6225;--y:-0.3942;--w:1.5225 | width="1827" height="1004" | 43df6fb1bd
 pales_monotone_stability | --a:1;--x:-0.3908;--y:-0.4033;--w:0.7983 | width="958" height="953" | 53f1d057fc
 szostok_linear_inequalities | --a:1.6716;--x:-0.7483;--y:-0.2792;--w:1.7933 | width="2152" height="885" | 31c700a209
 steinerberger_support_radius | --a:1.9019;--x:-0.6742;--y:-0.3817;--w:1.3142 | width="1577" height="970" | f97f66a490
@@ -91,6 +91,6 @@ eberhard_nonschurian_cameron | --a:2.2281;--x:-0.9308;--y:-0.4458;--w:1.8667 | w
 eberhart_quadrisection_nonagon | --a:1;--x:-0.455;--y:-0.445;--w:0.9075 | width="1089" height="1069" | 0deb3be309
 erdos_0610 | --a:1.2283;--x:-0.5033;--y:-0.4275;--w:1.0267 | width="1232" height="1012" | 0fe6df5a77
 fu_li_reverse_rogozin | --a:1.5035;--x:-0.605;--y:-0.3767;--w:1.2017 | width="1442" height="922" | e165aa81ad
-radnaasumberel_weighted_hull_areas | --a:1.1195;--x:-0.4558;--y:-0.4517;--w:0.9725 | width="1167" height="1040" | 68f88797ec
+radnaasumberel_weighted_hull_areas | --a:1.1195;--x:-0.4558;--y:-0.4517;--w:0.9725 | width="1167" height="1040" | 9aa692e626
 steinerberger_sphere_sequence | --a:1.0067;--x:-0.48;--y:-0.335;--w:1.1567 | width="1388" height="935" | 1376d57d1d
 loose_end | --a:1.172;--x:-0.4625;--y:-0.2658;--w:0.915 | width="1098" height="851" | 7b3c4d0223

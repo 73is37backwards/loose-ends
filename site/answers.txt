@@ -12,14 +12,14 @@ eberhard_nonschurian_cameron | Yes. For every size $k$ from two up, there is one
 eberhart_quadrisection_nonagon | No. One convex polygon with nine sides has infinitely many crosses of two perpendicular lines that do. Seamons had already found a pentagon with more than the conjecture allows.
 edge_ordered_diamond_d0 | On $n$ points, about $n\log n/\log\log n$. The ratio between the true number and this estimate tends to one.
 edge_ordered_diamond_family | They split into two groups of three. One needs about $n\log n/\log\log n$ edges on $n$ points, the other only a number proportional to $n$.
-erdos_0176 | A length of order $k^2$ suffices for imbalance $c\sqrt{k}$ for any fixed $0<c<1$. This does not address thresholds proportional to $k$.
+erdos_0176 | For progressions of $k$ terms, a length of order $k^2$ suffices for imbalance $c\sqrt{k}$ for any fixed $0<c<1$. This does not address thresholds proportional to $k$.
 erdos_0610 | For large $n$, at least a constant times $\sqrt{n\log n/\log\log n}$. This improves two earlier proofs that the number omitted grows faster than $\sqrt n$. The stronger order $\sqrt{n\log n}$ is not proved here.
-erdos_0727 | Yes. This repository formalizes earlier proofs for $k=2,3$; later work reports a solution for every fixed $k$.
+erdos_0727 | Yes for $k=2$ and $k=3$: this repository checks earlier proofs in Lean. Later work announces a solution for every fixed $k$, not checked here.
 erdos_0835 | Still open. These results only restrict what such a colouring could look like. The first undecided case is $k=16$.
 erdos_divisor_gap_ratio_continuity | In a stable way. The average ratio between neighbours follows a limiting distribution without jumps.
 erdos_hall_separable_density | Rare. Their share among the numbers up to $x$ shrinks to zero as $x$ grows.
 erdos_prime_occupation | Typically a number of times comparable to $\sqrt{\log\log n}$. The factor in front varies like the absolute value of a bell-curve variable.
-feldheim_tail_rate | A linear rate is not forced. Among laws with a finite mean, an integral test characterizes which slower upper bounds are attainable.
+feldheim_tail_rate | A linear rate is not forced, as followed from work by OpenAI Codex and Davis. Among laws with a finite mean, an integral test now characterizes which slower upper bounds are attainable.
 fo_sparse_graph_minima | Yes for properties that first-order logic can express, once the graphs are large and as long as the minimum stays below a certain linear cutoff. It then follows a finite, repeating list of exact formulas.
 freiman_local_ap_free | At most $2/3$ for windows of 3 or 4 terms, and $4/9$ for 5 to 8. For every window length the best density can be computed, and a repeating sequence reaches it.
 fu_li_reverse_rogozin | For independent real random variables with log-concave densities, the sum's density peak is at least that of a sum of independent exponentials with the same individual peaks. This does not settle the higher-dimensional question.
@@ -36,7 +36,7 @@ lassak_oriented_square | One with side at least $\sqrt{2-\sqrt3}\approx0.518$ ti
 lev_ap_covering | For each fixed $n\ge3$, the largest span needed for $n$ points is about $2n^{-1/(n-1)}p^{1-1/(n-1)}$ steps as the prime $p$ grows. The three-point case was already known.
 li_xu_gerbner_liu_unique_diamond | Among graphs on at least four points that contain no diamond, only the paw, a triangle with one extra edge, and the strongly regular graphs without triangles where any two unjoined points have exactly two common neighbours.
 lifted_zero_sum_prime_powers | For a prime power $q$ and vectors with $r$ coordinates, exactly $2r(q-1)+1$ vectors. With one fewer it can fail.
-liu_erdos_mordell | No. He showed that the two proposed bounds coincide and fail. Here they fail for a whole family of right triangles.
+liu_erdos_mordell | No. An earlier paper by He showed that the two proposed bounds coincide and fail. Here they fail for a whole family of right triangles.
 mandal_mohan_fibonacci_means | At zero offset, signed means are integers at infinitely many odd lengths, for every positive stride and power with a suitable sign. For any offset the unsigned result holds for every positive power at even strides other than 2 and 6. Some first-power cases were already known.
 mary_partition_residues | If the modulus uses only primes that divide $m$, every remainder returns infinitely often for $m\ge3$, except when $m=6$ and 12 divides the modulus: then those that leave 7 or 11 on division by 12 do not. For $m=2$ some remainders stop appearing.
 maximal_kernel_instability | No. As close as you like to any averaging kernel of this type there is one that fails. The plain moving average remains undecided.
@@ -44,7 +44,7 @@ moment_curve_triangulation_extension | In a time that grows with the square of t
 moment_curve_triangulation_extension_4d | Yes. Given the vertices in curve order, the extension can be written out in quadratic time, matching Lee and Nevo’s output-size lower bound.
 mstd_interior_blocks | As much as you like: the gain per gap has no upper bound. There is also an exact test for whether a given block works.
 nathanson_binary_dense_comparison | The form with the larger sum of absolute coefficients wins with probability tending to one. At equal weights, each wins with probability bounded away from zero; which form wins more often is not determined in general.
-nathanson_incomplete_coefficients | No. For every set size of at least three, an infinite family of incomplete forms reaches the stated minimum, and only on evenly spaced sets.
+nathanson_incomplete_coefficients | No. For every set size of at least three, an infinite family of incomplete forms reaches the smallest size possible for it, and only on evenly spaced sets.
 nathanson_linear_forms_comparison | Yes, in both directions, whenever the forms are genuinely different and have at least three variables.
 nathanson_product_intersections | Exactly in those where every element has, for each number of factors, only finitely many minimal sets of factors.
 nathanson_rminimal_bases | Yes. For every order $h\ge3$ and every $r\ge2$ there is a basis that survives losing any $r-1$ members and fails after losing any $r$.
@@ -66,7 +66,7 @@ pales_power_mean_stability | Yes, for quasi-arithmetic means. One that respects 
 palindromic_polynomial_pairs | No. Ayre had already given an infinite family; 78 and 87542917 give a different starting pair for another family.
 parnas_shraibman_circulant_rank | Only for sizes 4 and 6. From 8 on, every even size has a different matrix with the same ranks.
 pasteczka_mixed_hardy | The previously unresolved cases with at least three entries per subset all satisfy the Hardy inequality. The best constant is determined when the inner mean is geometric; the two-entry cases follow from earlier work.
-prime_tournament_blowup_saturation | With one separate arrow added to the blow-up, a fixed number, known exactly, if the tournament extends by one point in a suitably symmetric way. Otherwise the count grows in proportion to the host.
+prime_tournament_blowup_saturation | With one separate arrow added to a balanced blow-up, a fixed number, known exactly, if the tournament extends by one point in a suitably symmetric way. Otherwise the count grows in proportion to the host.
 pure_sparse_gapsets_growth | By a factor that tends to $1+\sqrt2\approx2.414$ at each step.
 radnaasumberel_weighted_hull_areas | The sharp bound is $\lfloor n/3\rfloor\lfloor(n+1)/3\rfloor\lfloor(n+2)/3\rfloor$. Split the labels as evenly as possible among three vertices of a triangle. Strictly convex polygons can approach the bound. The result here also allows weighted collections of label subsets of any size.
 rainbow_ap_supersaturation | When each colour is used $n$ times, the minimum count lies between two positive constant multiples of $n^2$ for all large $n$. The best leading coefficient is not determined.
@@ -90,6 +90,6 @@ xu_he_lu_cycle_saturation | Liu had already found counterexamples for cycles of 
 zarankiewicz_rl_14x4 | Exactly 37, under the strengthened recursive form of the rule. A mark is a single cell or a pair of cells, and the number of single cells must be as large as possible (20).
 zelinsky_ancestor_density | No. The descendants of any fixed tau number are a vanishing share of all tau numbers.
 zelinsky_anti_tau | Yes, up to every number greater than 3.
-zelinsky_cyclotomic | No. One polynomial has infinitely many solutions and none of the proposed form, and no fixed set of primes is enough for every polynomial of this type.
+zelinsky_cyclotomic | No. One polynomial has infinitely many solutions and none of the proposed form, and no fixed finite set of primes is enough for every polynomial of this type.
 zelinsky_primitive_density | Yes. The share of those that are not tends to zero.
 zelinsky_square_gaps | Yes, once the squares are large enough. The proof gives an explicit, enormous threshold.
