@@ -102,6 +102,7 @@
   /* once, for who has not touched anything: the edge of a wheel is pulled out, and one sees that it can be done */
   const show = { on: false, t: 0, w: wheels[0], i: 0, from: 0, to: 0 };
   function demo(dt) {
+    /* untested: which wheels are there, and how round they are where it begins, is chance */
     if (s || pull || near || roll.held || calm.matches) { show.on = false; return true; } const was = show.t; show.t += dt; const u = swing((show.t - .35) / 1.1); if (!was) { const q = last && last.items.find(q => q.wheel === show.w); if (!q) { show.t = 0; return true; } let best = 1e9; for (let i = 0; i < F.N; i += 4) { const t = (i + .5) * F.STEP + q.a, d = Math.abs(Math.atan2(Math.sin(t + .5), Math.cos(t + .5))); if (d < best) { best = d; show.i = i; } } show.from = F.reach(show.w.B, (show.i + .5) * F.STEP); show.to = show.from > .52 ? .4 : .63; }
     if (u > 0 && u < 1) show.w.r.pull((show.i + .5) * F.STEP, mix(show.from, show.to, u)); if (show.t > 2) show.on = false; return true;
   }
@@ -276,7 +277,7 @@
   /* ---- hands ---- */
   const el = stage.el, spot = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, local = (q, x, y) => { const c = last.cam; return turned([(x - c.x) / c.u - q.x, (c.y - y) / c.u - q.y], -q.a); };
   const within = (V, p) => V.every((a, i) => { const b = V[(i + 1) % V.length]; return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-9; });
-  /* the point on the edge of a wheel that a hand would take */
+  /* the point on the edge of a wheel that a hand would take. untested: a hand that comes before the first drawing, and two wheels that are both within reach */
   const edge = (x, y) => { let best = null; if (!last || !last.wheels && !last.pullable) return null; for (const q of last.items) { if (!q.wheel) continue; const p = local(q, x, y), B = q.B; let d = 1e9, i = 0; for (let j = 0; j < F.N; j += 4) { const m = Math.hypot(B[2 * j] - p[0], B[2 * j + 1] - p[1]); if (m < d) { d = m; i = j; } } d *= last.cam.u; if (d < 30 && (!best || d < best.d)) best = { w: q.wheel, i, d }; } return best; };
   const band = y => last && last.wheels && y > last.cam.y - last.cam.u - BAR - 24, swinging = (x, y) => last && last.hold === 1 && s === goal ? [last.left, last.right].findIndex(q => q && within(q.V || F.corners(q.B), local(q, x, y))) : -1, body = (x, y) => last && last.main && within(last.main.V || F.corners(last.main.B), local(last.main, x, y));
   const held = (x, y) => grip && s < goal && (hold !== null && s === waits(hold)) && Math.hypot(x - grip[0], y - grip[1]) < 44;
@@ -297,8 +298,8 @@
     if (pull || roll.held || spin.held || tug || swung) face('grabbing'); stage.wake();
   });
   el.addEventListener('pointermove', e => {
-    const [x, y] = spot(e), u = last ? last.cam.u : 1; if (!down) { if (e.pointerType === 'mouse' && Flat.moved()) over(x, y); return; }
-    if (swung) { swingTo(x, y); return stage.wake(); }
+    const [x, y] = spot(e); if (!down) { if (e.pointerType === 'mouse' && Flat.moved()) over(x, y); return; }
+    const u = last.cam.u; if (swung) { swingTo(x, y); return stage.wake(); }
     if (knife) { knife.b = [x, y]; if (knife.long || Math.hypot(x - knife.a[0], y - knife.a[1]) > 12) { knife.long = true; stroke(); } else point(x, y); return stage.wake(); }
     if (pull) { const q = last.items.find(i => i.wheel === pull.w); if (q) { const p = local(q, x, y), t = (pull.i + .5) * F.STEP; pull.w.r.pull(t, Math.max(.36, Math.min(.66, p[0] * Math.cos(t) + p[1] * Math.sin(t)))); } }
     else if (roll.held) roll.held.to = roll.held.from + roll.held.way * (x - down.x) / u; else if (spin.held) spin.held.to = spin.held.from - (x - down.x) / u / .56; else if (tug) { tug.x = Math.max(-.9, Math.min(.9, tug.from + (x - down.x) / u / (HANG + .6))); tug.y = Math.max(-1, Math.min(1, (y - down.y) / u / .5)); } stage.wake();
@@ -315,5 +316,6 @@
   for (const i of ['#snip', '#snip2']) $(i).onclick = soon(next); for (const i of ['#whole', '#whole2']) $(i).onclick = soon(whole);
   $('#sharpen').onclick = () => { if (goal !== LAST) return; if (level.from) level.again = true; else level.want = Math.min(30, Math.max(level.want, level.n) + 1); stage.wake(); }; $('#wider').onclick = () => { if (level.from) return; level.from = [level.cut, level.cam]; level.t = 0; level.want = -1; stage.wake(); };
   setTimeout(() => { if (s === 0 && !down && !near && stage.near) { show.on = true; stage.wake(); } }, 2600);
-  window.__spare = { mine, get waiting() { return hold !== null && s === waits(hold); }, get sliding() { return !!slide; }, get last() { return last; }, get work() { return work; }, get hover() { return hover; }, show, tip: () => [L + (W - L) * .43 - Math.min((W - L) * .34, (H - (side ? 120 : 84)) * .4), H / 2], get s() { return s; }, set s(v) { s = goal = v; stage.wake(); }, roll, wheels, spin, beam, sway, level, stage, model, go(v) { goal = v; stage.wake(); } };
+  /* where the tip is on the page. untested: only the tests ask for it */ const tip = () => [L + (W - L) * .43 - Math.min((W - L) * .34, (H - (side ? 120 : 84)) * .4), H / 2];
+  window.__spare = { tip, mine, get waiting() { return hold !== null && s === waits(hold); }, get sliding() { return !!slide; }, get last() { return last; }, get work() { return work; }, get hover() { return hover; }, show, get s() { return s; }, roll, wheels, spin, beam, sway, level, stage, model };
 })();

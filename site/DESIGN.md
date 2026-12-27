@@ -75,7 +75,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - One thing at a time. The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section.
-- Where the first action is to go on reading, nothing says so: the page shows that it goes on. A story with tasks has a button that goes to the next one, because the hand is there already.
+- Where the first action is to go on reading, nothing says so: the page shows that it goes on. No button goes to the next scene: one scrolls.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
@@ -85,10 +85,10 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 
 ## The board and its house
 
-- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button is the next thing to do: first the task, then the way on. The way on is always there, so nobody has to solve anything to see the end.
+- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button does that task, and is no longer filled when it is done. Nobody has to solve anything to see the end: one scrolls on.
 - ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the night, as a circle that changes the words exactly where it passes.
 - ✓ `no-lines` No line lies over the pieces. A pair is shown by its two squares, which rise, and a spark that goes from one to the other; a rectangle by its four corners, which rise, and its outline flies to its window.
-- ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. The board is kept in the browser, and is finished by the page for who goes on without finishing it.
+- ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. No task is found done: the reader starts with an empty board. The page finishes it for who goes on, and takes that back when the scene comes again.
 - ✓ `stage-whole` All of it is on the stage in every scene and at every size of the window, also while the camera turns, and what can be pressed is on the screen.
 - Its sun casts shadows that are drawn with every picture, because everything on this stage moves.
 

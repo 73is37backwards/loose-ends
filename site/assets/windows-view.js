@@ -32,12 +32,13 @@
   const go = (o, to, dt, rate, eps = .0008) => { if (now.settle) { o.x = to; o.v = 0; return false; } return glide(o, to, dt, rate, eps); }, all = (L, to, dt, rate) => { let busy = false; L.forEach((o, i) => { busy = go(o, to[i], dt, rate) || busy; }); return busy; };
   const line = (o, k, to, up, down) => { if (o[k] === to) return false; o[k] = calm.matches || now.settle ? to : to > o[k] ? Math.min(to, o[k] + up) : Math.max(to, o[k] - down); return true; };
   const pairAt = c => half(have[c]) && have[have[c]] === c ? Math.min(c, have[c]) : -1, hidden = c => V.rows.x <= (c >> 2) || V.cols.x <= (c & 3), towards = (dx, dz) => Math.atan2(-dz, dx), looks = c => towards((have[c] >> 2) - (c >> 2), (have[c] & 3) - (c & 3));
-  const windowOf = (x, y, m = 16) => { const w = H[m].of[4 * m * x + y]; return w ? IDS[m][w - 1] : -1; }, dist = (w, c) => Math.hypot((WIN[w].i + WIN[w].j) / 2 - (c >> 2), (WIN[w].j - WIN[w].i) * .8 + 1);
+  const windowOf = (x, y, m = 16) => IDS[m][H[m].of[4 * m * x + y] - 1], dist = (w, c) => Math.hypot((WIN[w].i + WIN[w].j) / 2 - (c >> 2), (WIN[w].j - WIN[w].i) * .8 + 1);
 
   function move(dt) {
     let busy = false; const still = calm.matches || now.settle, cols = Math.round(aim.cols); now.clock += dt;
     for (const k in V) busy = go(V[k], aim[k], dt, k === 'rows' ? aim.rows > V.rows.x ? 2.7 : 4 : 4.2, k === 'far' ? .01 : .0006) || busy; slot.forEach((o, k) => { busy = all(o, PLACES[cols][k], dt, 5) || busy; });
-    const f = frame, [fi, fa, fj, fb] = f.to, flat = fi === fj || fa === fb, high = TOWER * (1 - .5 * small()), i0 = Math.min(fi, fj), i1 = Math.max(fi, fj), a0 = Math.min(fa, fb), a1 = Math.max(fa, fb), tower = (i, a) => !f.on || flat || i < i0 || i > i1 || a < a0 || a > a1 ? 0 : (i === i0 || i === i1) && (a === a0 || a === a1) ? high : STEP, pointed = f.on && f.fly > .6 && !flat ? windowOf(4 * fi + fa, 4 * fj + fb) : -1;
+    /* the rectangle goes from place to place like a wave: a corner that is between two squares lifts both of them a little */
+    const f = frame; busy = all([...f.a, ...f.b], f.to, dt, 15) || busy; const [fi, fa, fj, fb] = f.to, flat = fi === fj || fa === fb, high = TOWER * (1 - .5 * small()), [ri, ra] = f.a.map(o => o.x), [rj, rb] = f.b.map(o => o.x), i0 = Math.min(ri, rj), i1 = Math.max(ri, rj), a0 = Math.min(ra, rb), a1 = Math.max(ra, rb), bump = d => swing(clamp(1 - Math.abs(d))), tower = (i, a) => { if (!f.on || flat) return 0; const r = Math.max(bump(i - i0), bump(i - i1)), s = Math.max(bump(a - a0), bump(a - a1)); return Math.max(high * r * s, STEP * clamp(1 + Math.min(i - i0, i1 - i)) * clamp(1 + Math.min(a - a0, a1 - a))); }, pointed = f.on && f.fly > .6 && !flat ? windowOf(4 * fi + fa, 4 * fj + fb) : -1;
     for (let c = 0; c < N; c++) {
       const same = have[c] === want[c]; let to = Math.max(mark[c], tower(c >> 2, c & 3));
       if (!same) { busy = true; if (still || hidden(c)) { have[c] = want[c]; gold[c] = have[c] === EMPTY ? 1 : 0; fall.x[c] = fall.v[c] = 0; if (half(have[c])) face[c] = looks(c); } else if (hold[c] > 0) hold[c] -= dt; else { to = DOWN; if (lift.x[c] < DOWN + .1) { have[c] = want[c]; fall.x[c] = fall.v[c] = 0; gold[c] = have[c] === EMPTY ? 1 : 0; if (half(have[c])) face[c] = looks(c); } } }
@@ -52,10 +53,10 @@
       if (nap[x] > 0) { nap[x] -= dt; busy = true; if (still || nap[x] <= 0) { nap[x] = 0; awake[x] = will[x]; } }
       const q = pulse[x]; if (q.t < 1.4) { q.t += dt * 1.9; busy = true; if (still || !ok) q.t = 9; else { const [a, b] = q.way > 0 ? [x, y] : [y, x], bump = v => Math.max(0, 1 - Math.abs(v)); glow[a] = bump(q.t / .3); glow[b] = q.t > .7 ? bump((q.t - 1) / .4) : 0; } }
     }
-    for (let w = 0; w < ALL; w++) { if (wait[w] > 0 && !still) { wait[w] -= dt; busy = true; } else if (spring(flap, w, open[w], dt, 210, 22, .004)) busy = true; if (spring(pop, w, w === pointed ? 1 : lean[w], dt, 190, 19, .004)) busy = true; }
+    for (let w = 0; w < ALL; w++) { if (flap.x[w] === open[w] && !flap.v[w] && !(wait[w] > 0) && w !== pointed && !lean[w] && !pop.x[w] && !pop.v[w]) continue; if (wait[w] > 0 && !still) { wait[w] -= dt; busy = true; } else if (spring(flap, w, open[w], dt, 210, 22, .004)) busy = true; if (spring(pop, w, w === pointed ? 1 : lean[w], dt, 190, 19, .004)) busy = true; }
     if (gust.t < 2) { const a = gust.t; gust.t = still ? 9 : a + dt; busy = true; if (!still) { const turn = d => d * GUST >= a && d * GUST < gust.t; for (const w of IDS[14]) if (turn(dist(w, gust.c))) flap.v[w] -= 11; for (let c = 0; c < 56; c++) if (turn(Math.hypot((c >> 2) - (gust.c >> 2), 1))) lift.v[c] += 2.4; } }
-    /* the rectangle goes from place to place, and so does the ring on the wall. The first time the ring has to fly there */
-    busy = all([...f.a, ...f.b], f.to, dt, 15) || busy; busy = line(f, 'show', f.on, dt * 2.8, dt * 5) || busy; busy = line(f, 'fly', f.on && f.lines && !flat ? 1 : 0, f.show > .8 ? dt * 1.7 : 0, dt * 5) || busy; if (f.window >= 0) { const p = pane(f.window), s = 1.5 - .38 * small(), to = [p.x, p.h, p.hx * s + .04, p.hy * s + .04]; if (f.fly < .05) f.ring.forEach((o, i) => { o.x = to[i]; o.v = 0; }); else busy = all(f.ring, to, dt, 13) || busy; }
+    /* the ring on the wall goes with it. The first time it has to fly there */
+    busy = line(f, 'show', f.on, dt * 2.8, dt * 5) || busy; busy = line(f, 'fly', f.on && f.lines && !flat ? 1 : 0, f.show > .8 ? dt * 1.7 : 0, dt * 5) || busy; if (f.window >= 0) { const p = pane(f.window), s = 2.4 - 1.28 * small(), to = [p.x, p.h, p.hx * s + .04, p.hy * s + .04]; if (f.fly < .05) f.ring.forEach((o, i) => { o.x = to[i]; o.v = 0; }); else busy = all(f.ring, to, dt, 13) || busy; }
     if (hand.late > 0) { hand.late -= dt; busy = true; } else busy = line(hand, 'on', hand.want, dt * 5, dt * 7) || busy; if (hand.on > 0 || hand.want) { const p = waits(); if (hand.on <= .02) hand.at.forEach((o, i) => { o.x = p[i] + (i === 1 ? .5 : 0); o.v = 0; }); else busy = all(hand.at, p, dt, 20) || busy; }
     if (rope.from !== null) { if (rope.to) busy = all(rope.at, rope.to, dt, 24) || busy; if (rope.h > 0) { busy = true; rope.v -= 26 * dt; rope.h += rope.v * dt; if (still || rope.h <= 0) { rope.h = 0; knock(rope.from, -rope.v); } } }
     if (air.y.x !== air.to || air.y.v) { busy = true; if (still) { air.y.x = air.to; air.y.v = 0; } else if (air.to <= 0) { air.y.v -= 17 * dt; air.y.x += air.y.v * dt; if (air.y.x <= 0) { air.y.x = air.y.v = 0; now.landed(); } } else glide(air.y, air.to, dt, air.to > 2 ? 9 : 5.5); if (still && !air.to) now.landed(); }
@@ -72,7 +73,9 @@
   const hinge = () => -V.cols.x / 2 - .42, onwall = (x, h, d, f = V.fold.x, z = hinge()) => [x, .04 + h * Math.sin(f) + d * Math.cos(f), z - h * Math.cos(f) + d * Math.sin(f)];
   /* how small the board is: a small house is as wide as its board, stands higher, and its window comes out less */
   const small = () => clamp(3 - V.rows.x), wide = () => 1 + .75 * small(), foot = (rows = V.rows.x) => PLINTH + .34 * clamp(3 - rows), out = () => OUT * (1 - .5 * small());
-  const pane = (w, tall = V.tall.x) => { const { i, j, k } = WIN[w], u = wide(), [x, hx, a, b] = slot[k].map(o => o.x), g = .066, s = .022, inner = tall - 2 * g, lo = g + a * inner + s * Math.min(1, a * 2), hi = g + b * inner - s * Math.min(1, (1 - b) * 2); return { x: X((i + j) / 2) + x * u, h: foot() + (j - i - 1) * tall + (lo + hi) / 2, hx: hx * u, hy: (hi - lo) / 2 }; };
+  /* one of the six places of a window in its brick, and a window */
+  const cell = (k, tall) => { const u = wide(), [x, hx, a, b] = slot[k].map(o => o.x), g = .066, s = .022, inner = tall - 2 * g, lo = g + a * inner + s * Math.min(1, a * 2), hi = g + b * inner - s * Math.min(1, (1 - b) * 2); return { x: x * u, h: foot() + (lo + hi) / 2, hx: hx * u, hy: (hi - lo) / 2 }; };
+  const pane = (w, tall = V.tall.x) => { const { i, j, k } = WIN[w], c = cell(k, tall); return { x: X((i + j) / 2) + c.x, h: c.h + (j - i - 1) * tall, hx: c.hx, hy: c.hy }; };
   const rod = (a, b, r, c) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (l > 1e-4) T.addBox((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, l / 2 + r, r, r, 0, c, c, 0, 0, along(a, b)); };
   /* half of a pair looks at the angle t, and stands a little towards it, so that it lies in the middle of its square; k: how much of the spark it has */
   const piece = (x, y, z, t, c, k = 0, s = 1) => T.addHalf(x + Math.cos(t) * .115 * s, y + .085 * s, z - Math.sin(t) * .115 * s, .37 * s, .085 * s, .032 * s, t, c, GOLD, k);
@@ -82,11 +85,11 @@
   const reach = (a, b) => .4 + .125 * Math.hypot(a[0] - b[0], a[2] - b[2]), top = c => { const p = place(c); p[1] += .17 + fall.x[c]; return p; };
   const pairOf = (a, b, c) => { const t = towards(b[0] - a[0], b[2] - a[2]); piece(a[0], a[1] - .17, a[2], t, c); piece(b[0], b[1] - .17, b[2], t + Math.PI, c); };
   function compose() {
-    T.clear(); const rows = V.rows.x, cols = V.cols.x, f = V.fold.x, q = tip(f - Math.PI / 2), tall = V.tall.x; T.addBox(0, -5, 0, 300, 5, 300, 0, GROUND); T.addBox(0, BASE / 2, 0, rows / 2 + .13, BASE / 2, cols / 2 + .13, .03, INK);
+    T.clear(); const rows = V.rows.x, cols = V.cols.x, f = V.fold.x, q = tip(f - Math.PI / 2), tall = V.tall.x; T.addBox(0, BASE / 2, 0, rows / 2 + .13, BASE / 2, cols / 2 + .13, .03, INK);
     T.layer = 1; T.addBox(...onwall(0, foot() / 2, 0), rows / 2 + .13, foot() / 2, WALL, .02, INK, INK, 0, 0, q);
     for (let d = 1; d < 16; d++) { const k = clamp(rows - d); if (k <= 0) break; T.addBox(...onwall(0, foot() + (d - 1) * tall + tall * k / 2, 0), Math.max(.05, ((rows - 1 - d) / 2 + .6 * k) * wide()), tall * k / 2 + .002, WALL, .012, INK, INK, 0, 0, q); }
     { const s = small(); if (s > 0) for (const [w, a, b] of GABLE) T.addBox(...onwall(0, foot() + tall + (a + b) / 2 * s, 0), w, (b - a) / 2 * s + .002, WALL, .012, INK, INK, 0, 0, q); }
-    T.layer = 2; for (let w = 0; w < ALL; w++) { const k = clamp(rows - WIN[w].j); if (k <= .5 || slot[WIN[w].k][1].x < .012) continue; const p = pane(w), z = pop.x[w], big = k + Math.max(0, z - .7) * 1.6 * (1 - .8 * small()); T.addPane(...onwall(p.x, p.h, WALL + .014 + z * out()), p.hx * big, p.hy * big, .011 + Math.max(0, z) * .02, GOLD, SHUT, tip(f - Math.PI / 2 - (1 - flap.x[w]) * Math.PI)); /* a large window has bars, which turn with it */ if (p.hx > .2) { const r = tip(f - Math.PI / 2 - (1 - flap.x[w]) * Math.PI), o = onwall(p.x, p.h, WALL + .014 + z * out()); const e = .026 + Math.max(0, z) * .02; T.addBox(...o, p.hx * big, .024, e, 0, INK, INK, 0, 0, r); if (p.hx > .4) T.addBox(...o, .024, p.hy * big, e, 0, INK, INK, 0, 0, r); } }
+    T.layer = 2; const C = slot.map((_, k) => cell(k, tall)), sf = Math.sin(f), cf = Math.cos(f), z0 = hinge(), come = out(), grow = 4 * (1 - .92 * small()); for (let w = 0; w < ALL; w++) { const W = WIN[w], k = clamp(rows - W.j), p = C[W.k]; if (k <= .5 || slot[W.k][1].x < .012) continue; const z = pop.x[w], big = k + Math.max(0, z - .7) * grow, px = p.x + (W.i + W.j - rows + 1) / 2, ph = p.h + (W.j - W.i - 1) * tall, d = WALL + .014 + z * come, r = flap.x[w] === 1 ? q : tip(f - Math.PI / 2 - (1 - flap.x[w]) * Math.PI), y = .04 + ph * sf + d * cf, zz = z0 - ph * cf + d * sf; T.addPane(px, y, zz, p.hx * big, p.hy * big, .011 + Math.max(0, z) * .02, GOLD, SHUT, r); /* a large window has bars, which turn with it */ if (p.hx > .2) { const o = [px, y, zz]; const e = .026 + Math.max(0, z) * .02; T.addBox(...o, p.hx * big, .024, e, 0, INK, INK, 0, 0, r); if (p.hx > .4) T.addBox(...o, .024, p.hy * big, e, 0, INK, INK, 0, 0, r); } }
     T.layer = 3; for (let c = 0; c < N; c++) {
       const k = grown(c); if (k <= 0) continue; const [x, y0, z] = place(c), y = y0 - (1 - k) * 1.3, v = have[c], h = (y - BASE) / 2; if (h <= 0) continue; T.addBox(x, y - h, z, SQ, h, SQ, Math.min(.035, h), PAPER, GOLD, gold[c], Theatre.TOP);
       if (v === DOT) T.addDisc(x, y + .1 + fall.x[c], z, .325, .1, .035, RED); else if (half(v)) { const p = pairAt(c); piece(x, y + fall.x[c], z, face[c], p < 0 || awake[p] ? BLUE : SLEEP, glow[c]); }
@@ -101,6 +104,7 @@
       for (let n = 0; n < 4; n++) rod(C[n], C[(n + 1) % 4], mix(.05, .026, e) * clamp(frame.fly * 8), LINE);
     }
     if (cursor.on && !hidden(cursor.c)) { const p = place(cursor.c), u = .5, y = p[1] + .02, C = [[-u, -u], [u, -u], [u, u], [-u, u]].map(([e, g]) => [p[0] + e, y, p[2] + g]); for (let n = 0; n < 4; n++) rod(C[n], C[(n + 1) % 4], .045, BLUE); }
+    /* the floor is the last one: what stands on it hides most of it */ T.addBox(0, -5, 0, 300, 5, 300, 0, GROUND);
   }
   /* the circle covers the whole window, and not only the stage */
   let stage = null, painter = null, dpr = 1, edge = 0; const R = () => { const y = -stage.getBoundingClientRect().top; return Math.max(...[[0, y], [now.W, y], [0, y + innerHeight], [now.W, y + innerHeight]].map(([a, b]) => Math.hypot(moon.x - a, moon.y - b))) + 4; }, radius = () => moon.p >= 1 ? 1e5 : R() * moon.p ** 1.5;
@@ -150,7 +154,7 @@
   const flash = (x, y, late = 0) => { const p = pulse[Math.min(x, y)]; p.t = -late * 1.9; p.way = x < y ? 1 : -1; wake(); };
   const raise = (L, k = RISE) => { mark.fill(0); for (const c of L) mark[c] = k; wake(); };
   /* lines: whether its window belongs to it */
-  const frameAt = (x, y, lines = 1) => { const to = [x >> 2, x & 3, y >> 2, y & 3]; if (!frame.on && frame.show <= 0) [...frame.a, ...frame.b].forEach((o, i) => { o.x = to[i]; o.v = 0; }); frame.on = 1; frame.lines = lines; frame.to = to; const w = windowOf(x, y); if (w >= 0) frame.window = w; wake(); }, unframe = () => { frame.on = 0; wake(); };
+  const frameAt = (x, y, lines = 1) => { const to = [x >> 2, x & 3, y >> 2, y & 3]; /* rows and columns keep their order on the way, so that two corners never cross */ if (frame.on) for (const k of [0, 1]) if ((to[k] - to[k + 2]) * (frame.to[k] - frame.to[k + 2]) < 0) [to[k], to[k + 2]] = [to[k + 2], to[k]]; if (!frame.on && frame.show <= 0) [...frame.a, ...frame.b].forEach((o, i) => { o.x = to[i]; o.v = 0; }); frame.on = 1; frame.lines = lines; frame.to = to; const w = windowOf(x, y); if (w >= 0) frame.window = w; wake(); }, unframe = () => { frame.on = 0; wake(); };
   const corners = w => [4 * WIN[w].i + WIN[w].a, 4 * WIN[w].j + WIN[w].b];
   /* a piece waits in the hand over a square; with -1 there is none. It comes from above, and keeps its place if it is there already */
   function offer(c, kind = hand.kind, late = 0) { if (c < 0) { hand.want = 0; hand.late = 0; return wake(); } if (kind !== hand.kind) hand.on = 0; hand.kind = kind; hand.c = c; hand.want = 1; hand.late = Math.max(hand.late, late); wake(); }
@@ -170,6 +174,7 @@
   }
   function windowAt(x, y) {
     const f = V.fold.x, tall = V.tall.x, rows = Math.round(V.rows.x), n = [0, Math.cos(f), Math.sin(f)], o = onwall(0, 0, WALL), d = lens.ray(x, y), k = Theatre.dot(Theatre.sub(o, lens.eye), n) / Theatre.dot(d, n), p = [0, 1, 2].map(i => lens.eye[i] + d[i] * k), h = ((p[1] - o[1]) * Math.sin(f) - (p[2] - o[2]) * Math.cos(f) - foot()) / tall, m = p[0] + (V.rows.x - 1) / 2, e = Math.floor(h) + 1, i = Math.round(m - e / 2);
+    /* untested: a place of the wall that is far from every window. Today there is none */
     if (h < 0 || e >= rows || i < 0 || i + e >= Math.min(rows, aim.rows)) return -1; let best = -1, near = .12; slot.forEach(([sx, w, a, b], k) => { if (w.x < .02) return; const q = Math.max(Math.abs(m - i - e / 2 - sx.x * wide()) - w.x * wide(), (Math.abs(h - e + 1 - (a.x + b.x) / 2) - (b.x - a.x) / 2) * tall); if (q < near) { near = q; best = k; } }); return best < 0 ? -1 : name(i, i + e, best);
   }
 
@@ -178,7 +183,8 @@
   function tick(t) { raf = 0; const raw = was ? (t - was) / 1000 : 0, dt = Math.min(.05, raw); keepUp(raw); if (dpr !== sharp()) fit(); const more = move(dt) || now.pulling; show(); if (more && near) { was = t; if (!raf) raf = requestAnimationFrame(tick); } }
   /* A machine that cannot keep up for two times forty frames gets fewer pixels. Thirty even frames in a second are a battery that is spared, and no reason */
   function keepUp(raw) { if (!raw || raw > .25) { some = sum = 0; return; } sum += raw; if (++some < 40) return; const a = sum / some; some = sum = 0; slow = a > .0215 && a < .0315 || a > .036 ? slow + 1 : 0; if (slow > 1 && fine > 1.3) { slow = 0; fine -= .4; } }
-  const sharp = () => Math.min(devicePixelRatio, fine);
+  /* more points than about five million are not seen, and cost as much as all the others */
+  const sharp = () => Math.min(devicePixelRatio, fine, Math.max(1.5, Math.sqrt(5.2e6 / (now.W * now.H || 1))));
   function fit() { const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return; now.W = r.width; now.H = r.height; dpr = sharp(); now.side = innerWidth > 860 || innerHeight < 500; stage.width = Math.round(now.W * dpr); stage.height = Math.round(now.H * dpr); if (view) look(); }
   /* ready: called once, when the stage has a size */
   function start(canvas, ready) {

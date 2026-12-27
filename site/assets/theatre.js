@@ -3,7 +3,7 @@
    night comes as a circle that grows on the screen */
 (function (root) {
   'use strict';
-  const SIZE = 16, TOP = 1, TURN = 2, MOST = { box: 420, pane: 760, disc: 160, half: 64 };
+  const SIZE = 16, TOP = 1, TURN = 2, MOST = { box: 420, pane: 760, disc: 160, half: 80 }, CAST = ['box', 'disc', 'half'];
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
   const turn = (q, v) => { const [x, y, z, w] = q, tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]); return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx]; };
@@ -27,14 +27,14 @@
   class Troupe {
     constructor() { this.layer = 0; for (const k in MOST) this[k] = { a: new Float32Array(MOST[k] * SIZE), n: 0 }; }
     clear() { for (const k in MOST) this[k].n = 0; this.layer = 0; }
-    put(L, most, ...v) { if (L.n >= most) return; const o = L.n++ * SIZE, a = L.a; for (let i = 0; i < SIZE; i++) a[o + i] = v[i]; a[o + SIZE - 1] = this.layer; }
+    put(L, most, x, y, z, edge, hx, hy, hz, c, qx, qy, qz, qw, d, k, mode) { if (L.n >= most) return; const o = L.n++ * SIZE, a = L.a; a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = edge; a[o + 4] = hx; a[o + 5] = hy; a[o + 6] = hz; a[o + 7] = c; a[o + 8] = qx; a[o + 9] = qy; a[o + 10] = qz; a[o + 11] = qw; a[o + 12] = d; a[o + 13] = k; a[o + 14] = mode; a[o + 15] = this.layer; }
     /* a box in the colour c. With mode TOP its upper face has the colour d inside a circle that covers all of it when k is 1 */
-    addBox(x, y, z, hx, hy, hz, edge, c, d = c, k = 0, mode = 0, q = ONE) { this.put(this.box, MOST.box, x, y, z, edge, hx, hy, hz, c, q[0], q[1], q[2], q[3], d, k, mode, 0); }
+    addBox(x, y, z, hx, hy, hz, edge, c, d = c, k = 0, mode = 0, q = ONE) { this.put(this.box, MOST.box, x, y, z, edge, hx, hy, hz, c, q[0], q[1], q[2], q[3], d, k, mode); }
     /* a leaf with one colour in front and another behind */
-    addPane(x, y, z, hx, hy, hz, front, behind, q) { this.put(this.pane, MOST.pane, x, y, z, 0, hx, hy, hz, front, q[0], q[1], q[2], q[3], behind, 0, TURN, 0); }
-    addDisc(x, y, z, r, hy, edge, c, d = c, k = 0) { this.put(this.disc, MOST.disc, x, y, z, edge, r, hy, r, c, 0, 0, 0, 1, d, k, 0, 0); }
+    addPane(x, y, z, hx, hy, hz, front, behind, q) { this.put(this.pane, MOST.pane, x, y, z, 0, hx, hy, hz, front, q[0], q[1], q[2], q[3], behind, 0, TURN); }
+    addDisc(x, y, z, r, hy, edge, c, d = c, k = 0) { this.put(this.disc, MOST.disc, x, y, z, edge, r, hy, r, c, 0, 0, 0, 1, d, k, 0); }
     /* half a disc. Its flat side looks at the angle t on the floor */
-    addHalf(x, y, z, r, hy, edge, t, c, d = c, k = 0) { this.put(this.half, MOST.half, x, y, z, edge, r, hy, r, c, 0, Math.sin(t / 2), 0, Math.cos(t / 2), d, k, 0, 0); }
+    addHalf(x, y, z, r, hy, edge, t, c, d = c, k = 0) { this.put(this.half, MOST.half, x, y, z, edge, r, hy, r, c, 0, Math.sin(t / 2), 0, Math.cos(t / 2), d, k, 0); }
   }
   const ONE = [0, 0, 0, 1];
   /* a turn around the long side of the stage, and the one that lays a rod along the line from a to b */
@@ -66,7 +66,10 @@
   /* a face in full sun has its colour exactly as it is written; in the shade it is a darker and slightly colder one */
   const PAINT = n => `${HEAD}precision highp sampler2DShadow;
   in vec3 vN;in vec3 vS;in vec3 vQ;flat in vec4 vK;uniform sampler2DShadow uS;uniform vec3 uSun,uDay[${n}],uNight[${n}],uCool,uDeep;uniform float uOwn[${n}],uSoft;uniform vec4 uMoon;out vec4 o;
-  float sun(){if(any(greaterThan(abs(vS-.5),vec3(.499))))return 1.;float s=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)s+=texture(uS,vec3(vS.xy+(vec2(i,j)-1.5)*uSoft,vS.z));return s/16.;}
+  float tap(float x,float y){return textureLod(uS,vec3(vS.xy+vec2(x,y)*uSoft,vS.z),0.);}
+  /* where the four corners agree there is no edge of a shadow, and nothing else has to be asked. That is nearly everywhere */
+  float sun(){if(any(greaterThan(abs(vS-.5),vec3(.499))))return 1.;float s=tap(-1.5,-1.5)+tap(1.5,-1.5)+tap(-1.5,1.5)+tap(1.5,1.5);if(s<=0.||s>=4.)return s*.25;
+    for(int i=0;i<4;i++)for(int j=0;j<4;j++)if((i!=0&&i!=3)||(j!=0&&j!=3))s+=tap(float(i)-1.5,float(j)-1.5);return s/16.;}
   void main(){vec3 n=normalize(vN);int a=int(vK.x+.5),b=int(vK.y+.5);float k=vK.z;
     if(vK.w>1.5)k=vQ.z>.01?0.:1.;
     else if(vK.w>.5){if(vQ.z<.5)k=0.;else{float r=length(vQ.xy),w=fwidth(r);k=k<=0.?0.:1.-smoothstep(k*1.46-w,k*1.46+w,r);}}
@@ -82,18 +85,24 @@
       const g = this.g, build = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); const u = {}; for (let i = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i--;) { const n = g.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = g.getUniformLocation(p, n); } return { p, u }; };
       this.things = build(THINGS, PAINT(this.n)); this.shade = build(THINGS, `${HEAD}\nvoid main(){}`); this.sky = build(`${HEAD}\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,1.,1.);}`, `${HEAD}\nuniform vec4 uMoon;uniform vec3 uDay,uNight;out vec4 o;void main(){float t=1.-smoothstep(uMoon.z-1.,uMoon.z+1.,length(gl_FragCoord.xy-uMoon.xy));o=vec4(mix(uDay,uNight,uMoon.w<.5?1.-t:t),1.);}`); this.none = g.createVertexArray(); const S = shapes(); this.kinds = {};
       for (const [k, shape] of [['box', 'edged'], ['pane', 'plain'], ['disc', 'round'], ['half', 'cut']]) { const vao = g.createVertexArray(), b = g.createBuffer(), i = g.createBuffer(); g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, S[shape], g.STATIC_DRAW); for (let l = 0; l < 3; l++) { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 36, l * 12); } g.bindBuffer(g.ARRAY_BUFFER, i); g.bufferData(g.ARRAY_BUFFER, MOST[k] * SIZE * 4, g.DYNAMIC_DRAW); for (let l = 0; l < 4; l++) { g.enableVertexAttribArray(3 + l); g.vertexAttribPointer(3 + l, 4, g.FLOAT, false, SIZE * 4, l * 16); g.vertexAttribDivisor(3 + l, 1); } this.kinds[k] = { vao, i, count: S[shape].length / 9 }; } g.bindVertexArray(null);
-      const M = this.size = Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)), t = this.map = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT24, M, M); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_COMPARE_MODE, g.COMPARE_REF_TO_TEXTURE], [g.TEXTURE_COMPARE_FUNC, g.LEQUAL]]) g.texParameteri(g.TEXTURE_2D, k, v);
+      this.cast = null; const M = this.size = Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)), t = this.map = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT24, M, M); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_COMPARE_MODE, g.COMPARE_REF_TO_TEXTURE], [g.TEXTURE_COMPARE_FUNC, g.LEQUAL]]) g.texParameteri(g.TEXTURE_2D, k, v);
       this.frame = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, t, 0); g.drawBuffers([g.NONE]); g.readBuffer(g.NONE); g.bindFramebuffer(g.FRAMEBUFFER, null);
+    }
+    /* whether everything that throws a shadow is where it was. Colours do not count */
+    same(T, r) {
+      const C = this.cast ||= { r: 0, box: { n: -1, a: new Float32Array(MOST.box * SIZE) }, disc: { n: -1, a: new Float32Array(MOST.disc * SIZE) }, half: { n: -1, a: new Float32Array(MOST.half * SIZE) } }; let same = C.r === r; C.r = r;
+      for (const k of CAST) { const a = T[k].a, b = C[k].a, n = T[k].n * SIZE; if (C[k].n !== n) { C[k].n = n; same = false; } for (let i = 0; i < n; i++) if (b[i] !== a[i] && (i & 15) < 12 && (i & 15) !== 7) { same = false; b[i] = a[i]; } } return same;
     }
     show(T, lens, o) {
       const g = this.g; if (this.lost) return; for (const k in this.kinds) if (T[k].n) { g.bindBuffer(g.ARRAY_BUFFER, this.kinds[k].i); g.bufferSubData(g.ARRAY_BUFFER, 0, T[k].a, 0, T[k].n * SIZE); }
       /* the sun sees the whole stage from far away */
       const s = unit(o.sun), r = o.reach, x = unit(cross([0, 1, 0], s)), y = cross(s, x), m = o.middle, L = new Float32Array([x[0] / r, y[0] / r, -s[0] / (2 * r), 0, x[1] / r, y[1] / r, -s[1] / (2 * r), 0, x[2] / r, y[2] / r, -s[2] / (2 * r), 0, -dot(x, m) / r, -dot(y, m) / r, dot(s, m) / (2 * r), 1]);
       const go = (p, k) => { const K = this.kinds[k]; if (T[k].n) { g.useProgram(p.p); g.bindVertexArray(K.vao); g.drawArraysInstanced(g.TRIANGLES, 0, K.count, T[k].n); } }, all = (p, f) => { g.useProgram(p.p); f(p.u); };
-      g.enable(g.DEPTH_TEST); g.enable(g.CULL_FACE); g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.viewport(0, 0, this.size, this.size); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1.5, 3); all(this.shade, u => { g.uniformMatrix4fv(u.uV, false, L); if (u.uL) g.uniformMatrix4fv(u.uL, false, L); }); for (const k of ['box', 'disc', 'half']) go(this.shade, k); g.disable(g.POLYGON_OFFSET_FILL);
-      g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, this.el.width, this.el.height); g.clear(g.DEPTH_BUFFER_BIT); const moon = [o.moon[0] * o.dpr, this.el.height - o.moon[1] * o.dpr, o.moon[2] * o.dpr, o.moon[3]]; g.disable(g.DEPTH_TEST); all(this.sky, u => { g.uniform4fv(u.uMoon, moon); g.uniform3fv(u.uDay, o.day.slice(0, 3)); g.uniform3fv(u.uNight, o.night.slice(0, 3)); }); g.bindVertexArray(this.none); g.drawArrays(g.TRIANGLES, 0, 3); g.enable(g.DEPTH_TEST); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.map);
+      g.enable(g.DEPTH_TEST); g.enable(g.CULL_FACE); if (!this.same(T, r)) { g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.viewport(0, 0, this.size, this.size); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1.5, 3); all(this.shade, u => { g.uniformMatrix4fv(u.uV, false, L); if (u.uL) g.uniformMatrix4fv(u.uL, false, L); }); for (const k of CAST) go(this.shade, k); g.disable(g.POLYGON_OFFSET_FILL); }
+      g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, this.el.width, this.el.height); g.clear(g.DEPTH_BUFFER_BIT); const moon = [o.moon[0] * o.dpr, this.el.height - o.moon[1] * o.dpr, o.moon[2] * o.dpr, o.moon[3]]; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.map);
       all(this.things, u => { g.uniformMatrix4fv(u.uV, false, lens.m); g.uniformMatrix4fv(u.uL, false, L); g.uniform3fv(u.uSun, s); g.uniform3fv(u.uDay, o.day); g.uniform3fv(u.uNight, o.night); g.uniform1fv(u.uOwn, o.own); g.uniform3fv(u.uCool, o.cool); g.uniform3fv(u.uDeep, o.deep); g.uniform1f(u.uOut, r / this.size * 2.4); g.uniform1f(u.uSoft, 1.35 / this.size); g.uniform4fv(u.uMoon, moon); g.uniform1i(u.uS, 0); });
-      for (const k in this.kinds) go(this.things, k); g.bindVertexArray(null);
+      /* what is in front comes first, the floor last, and the sky only where nothing is: no point is painted twice */ for (const k of ['half', 'disc', 'pane', 'box']) go(this.things, k);
+      g.depthFunc(g.LEQUAL); all(this.sky, u => { g.uniform4fv(u.uMoon, moon); g.uniform3fv(u.uDay, o.day.slice(0, 3)); g.uniform3fv(u.uNight, o.night.slice(0, 3)); }); g.bindVertexArray(this.none); g.drawArrays(g.TRIANGLES, 0, 3); g.depthFunc(g.LESS); g.bindVertexArray(null);
     }
   }
 

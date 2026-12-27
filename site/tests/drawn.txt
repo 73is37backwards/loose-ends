@@ -962,144 +962,144 @@ circle, without motion, zoom, the small ones | 3712 orders at the end | 54c488b7
 circle, without motion, zoom, wind | 34 orders at the end | 0ff1eedb
 experiences, dark, open, circle | 84 orders at the end | 5f606da7
 experiences, dark, open, glass | 3 orders at the end | 8cac5763
-experiences, dark, open, page | 0 orders at the end | 87809819
+experiences, dark, open, page | 0 orders at the end | 373af979
 experiences, dark, open, race | 8 orders at the end | edecb29c
 experiences, dark, open, s3 | 73 orders at the end | 1e537f12
 experiences, dark, open, spare | 767 orders at the end | cd494e9d
-experiences, dark, open, windows | 706 orders at the end | 9aef7d0e
+experiences, dark, open, windows | 80 orders at the end | d53e1413
 experiences, dark, room 1, circle | 105 orders at the end | d0a06509
 experiences, dark, room 1, glass | 3 orders at the end | a1f8ec50
-experiences, dark, room 1, page | 0 orders at the end | 87809819
+experiences, dark, room 1, page | 0 orders at the end | 373af979
 experiences, dark, room 1, race | 8 orders at the end | edecb29c
 experiences, dark, room 1, s3 | 73 orders at the end | cb15c130
 experiences, dark, room 1, spare | 767 orders at the end | cd494e9d
-experiences, dark, room 1, windows | 706 orders at the end | 9aef7d0e
+experiences, dark, room 1, windows | 80 orders at the end | d53e1413
 experiences, dark, room 2, circle | 105 orders at the end | 6b2565c4
 experiences, dark, room 2, glass | 3 orders at the end | a1f8ec50
-experiences, dark, room 2, page | 0 orders at the end | 87809819
+experiences, dark, room 2, page | 0 orders at the end | 373af979
 experiences, dark, room 2, race | 807 orders at the end | 30ccc4f2
 experiences, dark, room 2, s3 | 73 orders at the end | cb15c130
 experiences, dark, room 2, spare | 767 orders at the end | cd494e9d
-experiences, dark, room 2, windows | 706 orders at the end | 9aef7d0e
+experiences, dark, room 2, windows | 80 orders at the end | d53e1413
 experiences, dark, room 3, circle | 105 orders at the end | 6b2565c4
 experiences, dark, room 3, glass | 3 orders at the end | a1f8ec50
-experiences, dark, room 3, page | 0 orders at the end | 87809819
+experiences, dark, room 3, page | 0 orders at the end | 373af979
 experiences, dark, room 3, race | 807 orders at the end | fa2025f5
 experiences, dark, room 3, s3 | 73 orders at the end | cb15c130
 experiences, dark, room 3, spare | 767 orders at the end | 53b525fc
-experiences, dark, room 3, windows | 706 orders at the end | 9aef7d0e
+experiences, dark, room 3, windows | 80 orders at the end | d53e1413
 experiences, dark, room 4, circle | 105 orders at the end | 6b2565c4
 experiences, dark, room 4, glass | 3 orders at the end | a1f8ec50
-experiences, dark, room 4, page | 0 orders at the end | 87809819
+experiences, dark, room 4, page | 0 orders at the end | 373af979
 experiences, dark, room 4, race | 807 orders at the end | fa2025f5
 experiences, dark, room 4, s3 | 73 orders at the end | cb15c130
 experiences, dark, room 4, spare | 767 orders at the end | 8ac0cae4
-experiences, dark, room 4, windows | 706 orders at the end | cd74227b
+experiences, dark, room 4, windows | 83 orders at the end | ea552020
 experiences, desktop, open, circle | 84 orders at the end | 1364c32d
 experiences, desktop, open, glass | 3 orders at the end | ef65d566
-experiences, desktop, open, page | 0 orders at the end | 04afb308
+experiences, desktop, open, page | 0 orders at the end | e0dc669a
 experiences, desktop, open, race | 8 orders at the end | 1abb6ab3
 experiences, desktop, open, s3 | 73 orders at the end | ca91b1b7
 experiences, desktop, open, spare | 767 orders at the end | 0b8c01f4
-experiences, desktop, open, windows | 706 orders at the end | 11158a38
+experiences, desktop, open, windows | 80 orders at the end | 65600c88
 experiences, desktop, room 1, circle | 105 orders at the end | 78a7b7b9
 experiences, desktop, room 1, glass | 3 orders at the end | e95e8448
-experiences, desktop, room 1, page | 0 orders at the end | 04afb308
+experiences, desktop, room 1, page | 0 orders at the end | e0dc669a
 experiences, desktop, room 1, race | 8 orders at the end | 1abb6ab3
 experiences, desktop, room 1, s3 | 73 orders at the end | b1fbb5d7
 experiences, desktop, room 1, spare | 767 orders at the end | 0b8c01f4
-experiences, desktop, room 1, windows | 706 orders at the end | 11158a38
+experiences, desktop, room 1, windows | 80 orders at the end | 65600c88
 experiences, desktop, room 2, circle | 105 orders at the end | 40d9e370
 experiences, desktop, room 2, glass | 3 orders at the end | e95e8448
-experiences, desktop, room 2, page | 0 orders at the end | 04afb308
+experiences, desktop, room 2, page | 0 orders at the end | e0dc669a
 experiences, desktop, room 2, race | 1604 orders at the end | bd6dd865
 experiences, desktop, room 2, s3 | 73 orders at the end | b1fbb5d7
 experiences, desktop, room 2, spare | 767 orders at the end | 0b8c01f4
-experiences, desktop, room 2, windows | 706 orders at the end | 11158a38
+experiences, desktop, room 2, windows | 80 orders at the end | 65600c88
 experiences, desktop, room 3, circle | 105 orders at the end | 40d9e370
 experiences, desktop, room 3, glass | 3 orders at the end | e95e8448
-experiences, desktop, room 3, page | 0 orders at the end | 04afb308
+experiences, desktop, room 3, page | 0 orders at the end | e0dc669a
 experiences, desktop, room 3, race | 1604 orders at the end | 4d591715
 experiences, desktop, room 3, s3 | 73 orders at the end | b1fbb5d7
 experiences, desktop, room 3, spare | 767 orders at the end | e3e2b2a3
-experiences, desktop, room 3, windows | 706 orders at the end | 11158a38
+experiences, desktop, room 3, windows | 80 orders at the end | 65600c88
 experiences, desktop, room 4, circle | 105 orders at the end | 40d9e370
 experiences, desktop, room 4, glass | 3 orders at the end | e95e8448
-experiences, desktop, room 4, page | 0 orders at the end | 04afb308
+experiences, desktop, room 4, page | 0 orders at the end | e0dc669a
 experiences, desktop, room 4, race | 1604 orders at the end | 4d591715
 experiences, desktop, room 4, s3 | 73 orders at the end | b1fbb5d7
 experiences, desktop, room 4, spare | 767 orders at the end | c6fe4903
-experiences, desktop, room 4, windows | 706 orders at the end | 0cf49e7e
+experiences, desktop, room 4, windows | 83 orders at the end | 8d3a0938
 experiences, phone, open, circle | 84 orders at the end | cf49fea8
 experiences, phone, open, glass | 3 orders at the end | f2842d56
-experiences, phone, open, page | 0 orders at the end | 29f3d90b
+experiences, phone, open, page | 0 orders at the end | 4175594f
 experiences, phone, open, race | 8 orders at the end | 8191d690
 experiences, phone, open, s3 | 73 orders at the end | 027b3d65
 experiences, phone, open, spare | 767 orders at the end | 291c76cd
-experiences, phone, open, windows | 706 orders at the end | 0d974804
+experiences, phone, open, windows | 80 orders at the end | e031aa90
 experiences, phone, room 1, circle | 105 orders at the end | bc97f640
 experiences, phone, room 1, glass | 3 orders at the end | 61832e81
-experiences, phone, room 1, page | 0 orders at the end | 29f3d90b
+experiences, phone, room 1, page | 0 orders at the end | 4175594f
 experiences, phone, room 1, race | 8 orders at the end | 8191d690
 experiences, phone, room 1, s3 | 73 orders at the end | 1c0a5631
 experiences, phone, room 1, spare | 767 orders at the end | 291c76cd
-experiences, phone, room 1, windows | 706 orders at the end | 0d974804
+experiences, phone, room 1, windows | 80 orders at the end | e031aa90
 experiences, phone, room 2, circle | 105 orders at the end | 09f682e6
 experiences, phone, room 2, glass | 3 orders at the end | 61832e81
-experiences, phone, room 2, page | 0 orders at the end | 29f3d90b
+experiences, phone, room 2, page | 0 orders at the end | 4175594f
 experiences, phone, room 2, race | 807 orders at the end | 94989e74
 experiences, phone, room 2, s3 | 73 orders at the end | 1c0a5631
 experiences, phone, room 2, spare | 767 orders at the end | 291c76cd
-experiences, phone, room 2, windows | 706 orders at the end | 0d974804
+experiences, phone, room 2, windows | 80 orders at the end | e031aa90
 experiences, phone, room 3, circle | 105 orders at the end | 09f682e6
 experiences, phone, room 3, glass | 3 orders at the end | 61832e81
-experiences, phone, room 3, page | 0 orders at the end | 29f3d90b
+experiences, phone, room 3, page | 0 orders at the end | 4175594f
 experiences, phone, room 3, race | 807 orders at the end | 438ef01d
 experiences, phone, room 3, s3 | 73 orders at the end | 1c0a5631
 experiences, phone, room 3, spare | 767 orders at the end | c66a0ef2
-experiences, phone, room 3, windows | 706 orders at the end | 0d974804
+experiences, phone, room 3, windows | 80 orders at the end | e031aa90
 experiences, phone, room 4, circle | 105 orders at the end | 09f682e6
 experiences, phone, room 4, glass | 3 orders at the end | 61832e81
-experiences, phone, room 4, page | 0 orders at the end | 29f3d90b
+experiences, phone, room 4, page | 0 orders at the end | 4175594f
 experiences, phone, room 4, race | 807 orders at the end | 438ef01d
 experiences, phone, room 4, s3 | 73 orders at the end | 1c0a5631
 experiences, phone, room 4, spare | 767 orders at the end | 4e4e22d9
-experiences, phone, room 4, windows | 706 orders at the end | 54dd9b29
+experiences, phone, room 4, windows | 83 orders at the end | 56f048f2
 experiences, without motion, open, circle | 84 orders at the end | 4399ff69
 experiences, without motion, open, glass | 3 orders at the end | 4cdda0b9
-experiences, without motion, open, page | 0 orders at the end | 441d5005
+experiences, without motion, open, page | 0 orders at the end | cf647985
 experiences, without motion, open, race | 8 orders at the end | e3ffa799
 experiences, without motion, open, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, open, spare | 767 orders at the end | 7b195010
-experiences, without motion, open, windows | 706 orders at the end | 74c0b28d
+experiences, without motion, open, windows | 80 orders at the end | 678c6208
 experiences, without motion, room 1, circle | 105 orders at the end | cb5d73e2
 experiences, without motion, room 1, glass | 3 orders at the end | 4cdda0b9
-experiences, without motion, room 1, page | 0 orders at the end | 441d5005
+experiences, without motion, room 1, page | 0 orders at the end | cf647985
 experiences, without motion, room 1, race | 8 orders at the end | e3ffa799
 experiences, without motion, room 1, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 1, spare | 767 orders at the end | 7b195010
-experiences, without motion, room 1, windows | 706 orders at the end | 74c0b28d
+experiences, without motion, room 1, windows | 80 orders at the end | 678c6208
 experiences, without motion, room 2, circle | 105 orders at the end | cb5d73e2
 experiences, without motion, room 2, glass | 3 orders at the end | 4cdda0b9
-experiences, without motion, room 2, page | 0 orders at the end | 441d5005
+experiences, without motion, room 2, page | 0 orders at the end | cf647985
 experiences, without motion, room 2, race | 1604 orders at the end | 168d3190
 experiences, without motion, room 2, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 2, spare | 767 orders at the end | 7b195010
-experiences, without motion, room 2, windows | 706 orders at the end | 74c0b28d
+experiences, without motion, room 2, windows | 80 orders at the end | 678c6208
 experiences, without motion, room 3, circle | 105 orders at the end | cb5d73e2
 experiences, without motion, room 3, glass | 3 orders at the end | 4cdda0b9
-experiences, without motion, room 3, page | 0 orders at the end | 441d5005
+experiences, without motion, room 3, page | 0 orders at the end | cf647985
 experiences, without motion, room 3, race | 1604 orders at the end | 168d3190
 experiences, without motion, room 3, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 3, spare | 767 orders at the end | 04bf91ef
-experiences, without motion, room 3, windows | 706 orders at the end | 74c0b28d
+experiences, without motion, room 3, windows | 80 orders at the end | 678c6208
 experiences, without motion, room 4, circle | 105 orders at the end | cb5d73e2
 experiences, without motion, room 4, glass | 3 orders at the end | 4cdda0b9
-experiences, without motion, room 4, page | 0 orders at the end | 441d5005
+experiences, without motion, room 4, page | 0 orders at the end | cf647985
 experiences, without motion, room 4, race | 1604 orders at the end | 168d3190
 experiences, without motion, room 4, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 4, spare | 767 orders at the end | 04bf91ef
-experiences, without motion, room 4, windows | 706 orders at the end | 74c0b28d
+experiences, without motion, room 4, windows | 80 orders at the end | 678c6208
 race, dark, 300, cells | 772 orders at the end | b921af57
 race, dark, 300, page | 0 orders at the end | 47bba6b0
 race, dark, 300, plot | 72 orders at the end | 2f8b203e
@@ -1461,221 +1461,221 @@ race, without motion, run, plot | 3562 orders at the end | e8345175
 race, without motion, run, spare | 767 orders at the end | 7b195010
 race, without motion, run, sun | 10007 orders at the end | 5354db6f
 spare, dark, a cut, bench | 52 orders at the end | 7953bc3c
-spare, dark, a cut, page | 0 orders at the end | e9a55c5e
-spare, dark, a cut, windows | 706 orders at the end | 9aef7d0e
+spare, dark, a cut, page | 0 orders at the end | af2a2b54
+spare, dark, a cut, windows | 80 orders at the end | d53e1413
 spare, dark, all of it, bench | 306 orders at the end | b538bc01
-spare, dark, all of it, page | 0 orders at the end | 8dc45ed9
-spare, dark, all of it, windows | 706 orders at the end | 9aef7d0e
+spare, dark, all of it, page | 0 orders at the end | cc4e2d9a
+spare, dark, all of it, windows | 80 orders at the end | d53e1413
 spare, dark, by keys, bench | 3754 orders at the end | c4311332
-spare, dark, by keys, page | 0 orders at the end | 214c4352
-spare, dark, by keys, windows | 706 orders at the end | 9aef7d0e
+spare, dark, by keys, page | 0 orders at the end | 871926cf
+spare, dark, by keys, windows | 80 orders at the end | d53e1413
 spare, dark, open, bench | 3756 orders at the end | 7576de8c
-spare, dark, open, page | 0 orders at the end | 3a18caad
-spare, dark, open, windows | 706 orders at the end | 9aef7d0e
+spare, dark, open, page | 0 orders at the end | de7b50d8
+spare, dark, open, windows | 80 orders at the end | d53e1413
 spare, dark, pointed at, bench | 52 orders at the end | 0047d41e
-spare, dark, pointed at, page | 0 orders at the end | e9a55c5e
-spare, dark, pointed at, windows | 706 orders at the end | 9aef7d0e
+spare, dark, pointed at, page | 0 orders at the end | af2a2b54
+spare, dark, pointed at, windows | 80 orders at the end | d53e1413
 spare, dark, scene 1, bench | 51 orders at the end | cdb41c7b
-spare, dark, scene 1, page | 0 orders at the end | d3f0d84a
-spare, dark, scene 1, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 1, page | 0 orders at the end | 7302e8df
+spare, dark, scene 1, windows | 80 orders at the end | d53e1413
 spare, dark, scene 2, bench | 51 orders at the end | 580d44c1
-spare, dark, scene 2, page | 0 orders at the end | 1dd0191a
-spare, dark, scene 2, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 2, page | 0 orders at the end | 3ff08b58
+spare, dark, scene 2, windows | 80 orders at the end | d53e1413
 spare, dark, scene 3, bench | 66 orders at the end | d148cbd3
-spare, dark, scene 3, page | 0 orders at the end | e2cdaad9
-spare, dark, scene 3, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 3, page | 0 orders at the end | b5f27048
+spare, dark, scene 3, windows | 80 orders at the end | d53e1413
 spare, dark, scene 4, bench | 1009 orders at the end | cb824737
-spare, dark, scene 4, page | 0 orders at the end | 91c2eba2
-spare, dark, scene 4, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 4, page | 0 orders at the end | 8e3639fc
+spare, dark, scene 4, windows | 80 orders at the end | d53e1413
 spare, dark, scene 5, bench | 358 orders at the end | 7cb37a8c
-spare, dark, scene 5, page | 0 orders at the end | ec8d8150
-spare, dark, scene 5, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 5, page | 0 orders at the end | 86bfcd9a
+spare, dark, scene 5, windows | 80 orders at the end | d53e1413
 spare, dark, scene 6, bench | 168 orders at the end | 93302f98
-spare, dark, scene 6, page | 0 orders at the end | 941f2cad
-spare, dark, scene 6, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 6, page | 0 orders at the end | ebb2d1d0
+spare, dark, scene 6, windows | 80 orders at the end | d53e1413
 spare, dark, scene 7, bench | 306 orders at the end | 45d74572
-spare, dark, scene 7, page | 0 orders at the end | 75cc089e
-spare, dark, scene 7, windows | 706 orders at the end | 9aef7d0e
+spare, dark, scene 7, page | 0 orders at the end | c5c670e1
+spare, dark, scene 7, windows | 80 orders at the end | d53e1413
 spare, dark, sharper, bench | 128 orders at the end | e9f1fd81
-spare, dark, sharper, page | 0 orders at the end | 01d7ffb3
-spare, dark, sharper, windows | 706 orders at the end | 9aef7d0e
+spare, dark, sharper, page | 0 orders at the end | 9071a5ed
+spare, dark, sharper, windows | 80 orders at the end | d53e1413
 spare, dark, the limit again, bench | 168 orders at the end | 59566ab0
-spare, dark, the limit again, page | 0 orders at the end | cd520a65
-spare, dark, the limit again, windows | 706 orders at the end | 9aef7d0e
+spare, dark, the limit again, page | 0 orders at the end | 652b9f7a
+spare, dark, the limit again, windows | 80 orders at the end | d53e1413
 spare, dark, the square again, bench | 51 orders at the end | 9653b93c
-spare, dark, the square again, page | 0 orders at the end | 8e14d42d
-spare, dark, the square again, windows | 706 orders at the end | 9aef7d0e
+spare, dark, the square again, page | 0 orders at the end | b600c7c4
+spare, dark, the square again, windows | 80 orders at the end | d53e1413
 spare, dark, the wheels again, bench | 3754 orders at the end | 34368706
-spare, dark, the wheels again, page | 0 orders at the end | 214c4352
-spare, dark, the wheels again, windows | 706 orders at the end | 9aef7d0e
+spare, dark, the wheels again, page | 0 orders at the end | 871926cf
+spare, dark, the wheels again, windows | 80 orders at the end | d53e1413
 spare, dark, whole, bench | 168 orders at the end | 82311760
-spare, dark, whole, page | 0 orders at the end | b7ec44ce
-spare, dark, whole, windows | 706 orders at the end | 9aef7d0e
+spare, dark, whole, page | 0 orders at the end | 0eed0153
+spare, dark, whole, windows | 80 orders at the end | d53e1413
 spare, dark, without a corner, bench | 1015 orders at the end | 16eae38c
-spare, dark, without a corner, page | 0 orders at the end | 00328656
-spare, dark, without a corner, windows | 706 orders at the end | 9aef7d0e
+spare, dark, without a corner, page | 0 orders at the end | 92a25e48
+spare, dark, without a corner, windows | 80 orders at the end | d53e1413
 spare, desktop, a cut, bench | 52 orders at the end | db9c2f8f
-spare, desktop, a cut, page | 0 orders at the end | e0a1444f
-spare, desktop, a cut, windows | 706 orders at the end | 11158a38
+spare, desktop, a cut, page | 0 orders at the end | 8ec9ce97
+spare, desktop, a cut, windows | 80 orders at the end | 65600c88
 spare, desktop, all of it, bench | 305 orders at the end | 64960696
-spare, desktop, all of it, page | 0 orders at the end | 161499ae
-spare, desktop, all of it, windows | 706 orders at the end | 11158a38
+spare, desktop, all of it, page | 0 orders at the end | 73299bb5
+spare, desktop, all of it, windows | 80 orders at the end | 65600c88
 spare, desktop, by keys, bench | 3744 orders at the end | 94d82aa5
-spare, desktop, by keys, page | 0 orders at the end | 2bb47b6d
-spare, desktop, by keys, windows | 706 orders at the end | 11158a38
+spare, desktop, by keys, page | 0 orders at the end | 9eff5bd7
+spare, desktop, by keys, windows | 80 orders at the end | 65600c88
 spare, desktop, open, bench | 3744 orders at the end | 37611caf
-spare, desktop, open, page | 0 orders at the end | b7afcbcf
-spare, desktop, open, windows | 706 orders at the end | 11158a38
+spare, desktop, open, page | 0 orders at the end | 0495c76d
+spare, desktop, open, windows | 80 orders at the end | 65600c88
 spare, desktop, pointed at, bench | 52 orders at the end | 9aadc8cf
-spare, desktop, pointed at, page | 0 orders at the end | e0a1444f
-spare, desktop, pointed at, windows | 706 orders at the end | 11158a38
+spare, desktop, pointed at, page | 0 orders at the end | 8ec9ce97
+spare, desktop, pointed at, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 1, bench | 51 orders at the end | 24b72a74
-spare, desktop, scene 1, page | 0 orders at the end | 227a6a53
-spare, desktop, scene 1, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 1, page | 0 orders at the end | 27676738
+spare, desktop, scene 1, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 2, bench | 51 orders at the end | de3deaa0
-spare, desktop, scene 2, page | 0 orders at the end | 2a40310c
-spare, desktop, scene 2, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 2, page | 0 orders at the end | 511659b1
+spare, desktop, scene 2, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 3, bench | 66 orders at the end | 9975dca9
-spare, desktop, scene 3, page | 0 orders at the end | 0f4cb6b9
-spare, desktop, scene 3, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 3, page | 0 orders at the end | 78e791fc
+spare, desktop, scene 3, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 4, bench | 1009 orders at the end | f0de5c47
-spare, desktop, scene 4, page | 0 orders at the end | d72d94e9
-spare, desktop, scene 4, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 4, page | 0 orders at the end | 6c2b8de0
+spare, desktop, scene 4, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 5, bench | 358 orders at the end | 28b981ba
-spare, desktop, scene 5, page | 0 orders at the end | c49b54a3
-spare, desktop, scene 5, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 5, page | 0 orders at the end | ba1da2f8
+spare, desktop, scene 5, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 6, bench | 167 orders at the end | 48877472
-spare, desktop, scene 6, page | 0 orders at the end | 2a9595a6
-spare, desktop, scene 6, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 6, page | 0 orders at the end | 91e7f507
+spare, desktop, scene 6, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 7, bench | 305 orders at the end | 43d6743a
-spare, desktop, scene 7, page | 0 orders at the end | a9d571ab
-spare, desktop, scene 7, windows | 706 orders at the end | 11158a38
+spare, desktop, scene 7, page | 0 orders at the end | 93f8964d
+spare, desktop, scene 7, windows | 80 orders at the end | 65600c88
 spare, desktop, sharper, bench | 128 orders at the end | 3076de4d
-spare, desktop, sharper, page | 0 orders at the end | 43909585
-spare, desktop, sharper, windows | 706 orders at the end | 11158a38
+spare, desktop, sharper, page | 0 orders at the end | 82d15468
+spare, desktop, sharper, windows | 80 orders at the end | 65600c88
 spare, desktop, the limit again, bench | 167 orders at the end | ca1e8724
-spare, desktop, the limit again, page | 0 orders at the end | 5cb5d169
-spare, desktop, the limit again, windows | 706 orders at the end | 11158a38
+spare, desktop, the limit again, page | 0 orders at the end | 8f030b11
+spare, desktop, the limit again, windows | 80 orders at the end | 65600c88
 spare, desktop, the square again, bench | 51 orders at the end | b138215b
-spare, desktop, the square again, page | 0 orders at the end | d93538d5
-spare, desktop, the square again, windows | 706 orders at the end | 11158a38
+spare, desktop, the square again, page | 0 orders at the end | cd98e431
+spare, desktop, the square again, windows | 80 orders at the end | 65600c88
 spare, desktop, the wheels again, bench | 3746 orders at the end | 8279789e
-spare, desktop, the wheels again, page | 0 orders at the end | 2bb47b6d
-spare, desktop, the wheels again, windows | 706 orders at the end | 11158a38
+spare, desktop, the wheels again, page | 0 orders at the end | 9eff5bd7
+spare, desktop, the wheels again, windows | 80 orders at the end | 65600c88
 spare, desktop, whole, bench | 167 orders at the end | 869aa82e
-spare, desktop, whole, page | 0 orders at the end | 65fa146e
-spare, desktop, whole, windows | 706 orders at the end | 11158a38
+spare, desktop, whole, page | 0 orders at the end | d19c9246
+spare, desktop, whole, windows | 80 orders at the end | 65600c88
 spare, desktop, without a corner, bench | 1014 orders at the end | 0a04c9e2
-spare, desktop, without a corner, page | 0 orders at the end | 9b9c8c89
-spare, desktop, without a corner, windows | 706 orders at the end | 11158a38
+spare, desktop, without a corner, page | 0 orders at the end | 3aa69b18
+spare, desktop, without a corner, windows | 80 orders at the end | 65600c88
 spare, phone, a cut, bench | 52 orders at the end | 61192ed6
-spare, phone, a cut, page | 0 orders at the end | b791896c
-spare, phone, a cut, windows | 706 orders at the end | 0d974804
+spare, phone, a cut, page | 0 orders at the end | 34d317a4
+spare, phone, a cut, windows | 80 orders at the end | e031aa90
 spare, phone, all of it, bench | 307 orders at the end | 3ab3283b
-spare, phone, all of it, page | 0 orders at the end | b6ed3d0f
-spare, phone, all of it, windows | 706 orders at the end | 0d974804
+spare, phone, all of it, page | 0 orders at the end | add36427
+spare, phone, all of it, windows | 80 orders at the end | e031aa90
 spare, phone, by keys, bench | 2260 orders at the end | 25b0a241
-spare, phone, by keys, page | 0 orders at the end | 9388d231
-spare, phone, by keys, windows | 706 orders at the end | 0d974804
+spare, phone, by keys, page | 0 orders at the end | 8e1251d3
+spare, phone, by keys, windows | 80 orders at the end | e031aa90
 spare, phone, open, bench | 2260 orders at the end | b10c5b58
-spare, phone, open, page | 0 orders at the end | d58665eb
-spare, phone, open, windows | 706 orders at the end | 0d974804
+spare, phone, open, page | 0 orders at the end | e13185ac
+spare, phone, open, windows | 80 orders at the end | e031aa90
 spare, phone, pointed at, bench | 52 orders at the end | a0dbc4f6
-spare, phone, pointed at, page | 0 orders at the end | b791896c
-spare, phone, pointed at, windows | 706 orders at the end | 0d974804
+spare, phone, pointed at, page | 0 orders at the end | 34d317a4
+spare, phone, pointed at, windows | 80 orders at the end | e031aa90
 spare, phone, scene 1, bench | 51 orders at the end | bab32c82
-spare, phone, scene 1, page | 0 orders at the end | b4b2f427
-spare, phone, scene 1, windows | 706 orders at the end | 0d974804
+spare, phone, scene 1, page | 0 orders at the end | f4372a5b
+spare, phone, scene 1, windows | 80 orders at the end | e031aa90
 spare, phone, scene 2, bench | 51 orders at the end | 43b30fa5
-spare, phone, scene 2, page | 0 orders at the end | e7940e22
-spare, phone, scene 2, windows | 706 orders at the end | 0d974804
+spare, phone, scene 2, page | 0 orders at the end | c01dc150
+spare, phone, scene 2, windows | 80 orders at the end | e031aa90
 spare, phone, scene 3, bench | 66 orders at the end | d7778f86
-spare, phone, scene 3, page | 0 orders at the end | 27035f49
-spare, phone, scene 3, windows | 706 orders at the end | 0d974804
+spare, phone, scene 3, page | 0 orders at the end | e9370db4
+spare, phone, scene 3, windows | 80 orders at the end | e031aa90
 spare, phone, scene 4, bench | 1009 orders at the end | ca3c40b7
-spare, phone, scene 4, page | 0 orders at the end | ce8b3ca8
-spare, phone, scene 4, windows | 706 orders at the end | 0d974804
+spare, phone, scene 4, page | 0 orders at the end | 7e30a718
+spare, phone, scene 4, windows | 80 orders at the end | e031aa90
 spare, phone, scene 5, bench | 358 orders at the end | ed73bdb1
-spare, phone, scene 5, page | 0 orders at the end | bbe90275
-spare, phone, scene 5, windows | 706 orders at the end | 0d974804
+spare, phone, scene 5, page | 0 orders at the end | 925f3386
+spare, phone, scene 5, windows | 80 orders at the end | e031aa90
 spare, phone, scene 6, bench | 169 orders at the end | bf1dc1ab
-spare, phone, scene 6, page | 0 orders at the end | 7e62dc45
-spare, phone, scene 6, windows | 706 orders at the end | 0d974804
+spare, phone, scene 6, page | 0 orders at the end | 90903a48
+spare, phone, scene 6, windows | 80 orders at the end | e031aa90
 spare, phone, scene 7, bench | 307 orders at the end | d495583d
-spare, phone, scene 7, page | 0 orders at the end | 6af514b9
-spare, phone, scene 7, windows | 706 orders at the end | 0d974804
+spare, phone, scene 7, page | 0 orders at the end | 017f472c
+spare, phone, scene 7, windows | 80 orders at the end | e031aa90
 spare, phone, sharper, bench | 128 orders at the end | 65d4d640
-spare, phone, sharper, page | 0 orders at the end | 568f22eb
-spare, phone, sharper, windows | 706 orders at the end | 0d974804
+spare, phone, sharper, page | 0 orders at the end | ae751f37
+spare, phone, sharper, windows | 80 orders at the end | e031aa90
 spare, phone, the limit again, bench | 169 orders at the end | 8a17e8ba
-spare, phone, the limit again, page | 0 orders at the end | c3bb1002
-spare, phone, the limit again, windows | 706 orders at the end | 0d974804
+spare, phone, the limit again, page | 0 orders at the end | 89ce41b9
+spare, phone, the limit again, windows | 80 orders at the end | e031aa90
 spare, phone, the square again, bench | 51 orders at the end | 7f260756
-spare, phone, the square again, page | 0 orders at the end | f1e76c9e
-spare, phone, the square again, windows | 706 orders at the end | 0d974804
+spare, phone, the square again, page | 0 orders at the end | a316c368
+spare, phone, the square again, windows | 80 orders at the end | e031aa90
 spare, phone, the wheels again, bench | 2260 orders at the end | 7673e6f3
-spare, phone, the wheels again, page | 0 orders at the end | 9388d231
-spare, phone, the wheels again, windows | 706 orders at the end | 0d974804
+spare, phone, the wheels again, page | 0 orders at the end | 8e1251d3
+spare, phone, the wheels again, windows | 80 orders at the end | e031aa90
 spare, phone, whole, bench | 169 orders at the end | 08c2a593
-spare, phone, whole, page | 0 orders at the end | 7c6f3856
-spare, phone, whole, windows | 706 orders at the end | 0d974804
+spare, phone, whole, page | 0 orders at the end | 9f725a79
+spare, phone, whole, windows | 80 orders at the end | e031aa90
 spare, phone, without a corner, bench | 1016 orders at the end | da515f83
-spare, phone, without a corner, page | 0 orders at the end | 912c8b29
-spare, phone, without a corner, windows | 706 orders at the end | 0d974804
+spare, phone, without a corner, page | 0 orders at the end | 88fff094
+spare, phone, without a corner, windows | 80 orders at the end | e031aa90
 spare, without motion, a cut, bench | 52 orders at the end | 6f4b3a20
-spare, without motion, a cut, page | 0 orders at the end | c60ca5ae
-spare, without motion, a cut, windows | 706 orders at the end | 74c0b28d
+spare, without motion, a cut, page | 0 orders at the end | 3d4b361f
+spare, without motion, a cut, windows | 80 orders at the end | 678c6208
 spare, without motion, all of it, bench | 305 orders at the end | 1aee5bad
-spare, without motion, all of it, page | 0 orders at the end | 1c57291e
-spare, without motion, all of it, windows | 706 orders at the end | 74c0b28d
+spare, without motion, all of it, page | 0 orders at the end | 0f37a3cb
+spare, without motion, all of it, windows | 80 orders at the end | 678c6208
 spare, without motion, by keys, bench | 3748 orders at the end | 5691773b
-spare, without motion, by keys, page | 0 orders at the end | 028a0ad9
-spare, without motion, by keys, windows | 706 orders at the end | 74c0b28d
+spare, without motion, by keys, page | 0 orders at the end | b6093c80
+spare, without motion, by keys, windows | 80 orders at the end | 678c6208
 spare, without motion, open, bench | 3748 orders at the end | d558e0a1
-spare, without motion, open, page | 0 orders at the end | 0d75ea6f
-spare, without motion, open, windows | 706 orders at the end | 74c0b28d
+spare, without motion, open, page | 0 orders at the end | c08d9f86
+spare, without motion, open, windows | 80 orders at the end | 678c6208
 spare, without motion, pointed at, bench | 52 orders at the end | 6f4b3a20
-spare, without motion, pointed at, page | 0 orders at the end | c60ca5ae
-spare, without motion, pointed at, windows | 706 orders at the end | 74c0b28d
+spare, without motion, pointed at, page | 0 orders at the end | 3d4b361f
+spare, without motion, pointed at, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 1, bench | 51 orders at the end | 34e150b0
-spare, without motion, scene 1, page | 0 orders at the end | 8b75173c
-spare, without motion, scene 1, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 1, page | 0 orders at the end | 9a776499
+spare, without motion, scene 1, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 2, bench | 51 orders at the end | 89d4d1cb
-spare, without motion, scene 2, page | 0 orders at the end | 7ac1d533
-spare, without motion, scene 2, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 2, page | 0 orders at the end | 019cb893
+spare, without motion, scene 2, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 3, bench | 66 orders at the end | 7ffd0359
-spare, without motion, scene 3, page | 0 orders at the end | 92a27c8c
-spare, without motion, scene 3, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 3, page | 0 orders at the end | 61434e6a
+spare, without motion, scene 3, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 4, bench | 1009 orders at the end | 37409cc9
-spare, without motion, scene 4, page | 0 orders at the end | 64bfa627
-spare, without motion, scene 4, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 4, page | 0 orders at the end | 14988b56
+spare, without motion, scene 4, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 5, bench | 358 orders at the end | f5d61a4c
-spare, without motion, scene 5, page | 0 orders at the end | 2c071646
-spare, without motion, scene 5, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 5, page | 0 orders at the end | 0a1d12bf
+spare, without motion, scene 5, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 6, bench | 167 orders at the end | 38a3b2f3
-spare, without motion, scene 6, page | 0 orders at the end | a0093842
-spare, without motion, scene 6, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 6, page | 0 orders at the end | b3cbe6f2
+spare, without motion, scene 6, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 7, bench | 305 orders at the end | 32be2cd4
-spare, without motion, scene 7, page | 0 orders at the end | 4565ecca
-spare, without motion, scene 7, windows | 706 orders at the end | 74c0b28d
+spare, without motion, scene 7, page | 0 orders at the end | c7da9f2c
+spare, without motion, scene 7, windows | 80 orders at the end | 678c6208
 spare, without motion, sharper, bench | 128 orders at the end | 490f0b9b
-spare, without motion, sharper, page | 0 orders at the end | 8578d110
-spare, without motion, sharper, windows | 706 orders at the end | 74c0b28d
+spare, without motion, sharper, page | 0 orders at the end | 68c0b426
+spare, without motion, sharper, windows | 80 orders at the end | 678c6208
 spare, without motion, the limit again, bench | 167 orders at the end | 38a3b2f3
-spare, without motion, the limit again, page | 0 orders at the end | c2f8268e
-spare, without motion, the limit again, windows | 706 orders at the end | 74c0b28d
+spare, without motion, the limit again, page | 0 orders at the end | 70957d05
+spare, without motion, the limit again, windows | 80 orders at the end | 678c6208
 spare, without motion, the square again, bench | 51 orders at the end | 89d4d1cb
-spare, without motion, the square again, page | 0 orders at the end | 95c4688a
-spare, without motion, the square again, windows | 706 orders at the end | 74c0b28d
+spare, without motion, the square again, page | 0 orders at the end | d49cdc12
+spare, without motion, the square again, windows | 80 orders at the end | 678c6208
 spare, without motion, the wheels again, bench | 3748 orders at the end | d558e0a1
-spare, without motion, the wheels again, page | 0 orders at the end | 028a0ad9
-spare, without motion, the wheels again, windows | 706 orders at the end | 74c0b28d
+spare, without motion, the wheels again, page | 0 orders at the end | b6093c80
+spare, without motion, the wheels again, windows | 80 orders at the end | 678c6208
 spare, without motion, whole, bench | 167 orders at the end | 38a3b2f3
-spare, without motion, whole, page | 0 orders at the end | 069103ee
-spare, without motion, whole, windows | 706 orders at the end | 74c0b28d
+spare, without motion, whole, page | 0 orders at the end | 5ca366e3
+spare, without motion, whole, windows | 80 orders at the end | 678c6208
 spare, without motion, without a corner, bench | 1014 orders at the end | 68220066
-spare, without motion, without a corner, page | 0 orders at the end | bd0c34d9
-spare, without motion, without a corner, windows | 706 orders at the end | 74c0b28d
+spare, without motion, without a corner, page | 0 orders at the end | 1c669e9f
+spare, without motion, without a corner, windows | 80 orders at the end | 678c6208
 triangles, dark, a best one, board | 81 orders at the end | c3927dc8
 triangles, dark, a best one, circle | 84 orders at the end | 5f606da7
 triangles, dark, a best one, glass | 3 orders at the end | 6c161baf
@@ -2757,578 +2757,562 @@ triangles, without motion, what still fits, glass | 3 orders at the end | 21ad70
 triangles, without motion, what still fits, page | 0 orders at the end | c745459d
 triangles, without motion, what still fits, stage | 22 orders at the end | e7a779d9
 windows, dark, by keys, glass | 2 orders at the end | e5ba0816
-windows, dark, by keys, page | 0 orders at the end | 07438403
+windows, dark, by keys, page | 0 orders at the end | 63dd0f5e
 windows, dark, by keys, s3 | 73 orders at the end | cb15c130
-windows, dark, by keys, stage | 192460 orders at the end | 6ce6ee72
-windows, dark, fewer pairs, glass | 2 orders at the end | e5ba0816
-windows, dark, fewer pairs, page | 0 orders at the end | 43863fe6
-windows, dark, fewer pairs, s3 | 73 orders at the end | cb15c130
-windows, dark, fewer pairs, stage | 187128 orders at the end | a71d73f7
+windows, dark, by keys, stage | 180380 orders at the end | 4f39acf1
 windows, dark, one window, glass | 2 orders at the end | e5ba0816
-windows, dark, one window, page | 0 orders at the end | 420677d9
+windows, dark, one window, page | 0 orders at the end | f04a1317
 windows, dark, one window, s3 | 73 orders at the end | cb15c130
-windows, dark, one window, stage | 178448 orders at the end | cd375fc6
+windows, dark, one window, stage | 175084 orders at the end | abab734b
 windows, dark, open, glass | 2 orders at the end | e5ba0816
-windows, dark, open, page | 0 orders at the end | 2fb31f6a
+windows, dark, open, page | 0 orders at the end | 35aee903
 windows, dark, open, s3 | 73 orders at the end | cb15c130
-windows, dark, open, stage | 64 orders at the end | a0364d76
+windows, dark, open, stage | 58 orders at the end | 55691466
 windows, dark, out again, glass | 2 orders at the end | e5ba0816
-windows, dark, out again, page | 0 orders at the end | c7a327c2
+windows, dark, out again, page | 0 orders at the end | 417d5552
 windows, dark, out again, s3 | 73 orders at the end | cb15c130
-windows, dark, out again, stage | 9612 orders at the end | 4d1ed907
+windows, dark, out again, stage | 8646 orders at the end | 9407b44b
 windows, dark, scene 1, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 1, done, page | 0 orders at the end | 94bc5463
+windows, dark, scene 1, done, page | 0 orders at the end | 35fc10b4
 windows, dark, scene 1, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 1, done, stage | 17074 orders at the end | 267676e5
+windows, dark, scene 1, done, stage | 16097 orders at the end | fa88ed37
 windows, dark, scene 1, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 1, page | 0 orders at the end | 0d3d853d
+windows, dark, scene 1, page | 0 orders at the end | 363faf34
 windows, dark, scene 1, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 1, stage | 15338 orders at the end | 1e705652
+windows, dark, scene 1, stage | 14366 orders at the end | 8412a49f
 windows, dark, scene 10, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 10, page | 0 orders at the end | 2fb8c029
+windows, dark, scene 10, page | 0 orders at the end | dbf47f63
 windows, dark, scene 10, pointed at, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 10, pointed at, page | 0 orders at the end | fc88db3b
+windows, dark, scene 10, pointed at, page | 0 orders at the end | 847e2071
 windows, dark, scene 10, pointed at, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 10, pointed at, stage | 114185 orders at the end | 6ff16fb9
+windows, dark, scene 10, pointed at, stage | 111385 orders at the end | 3f249bf3
 windows, dark, scene 10, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 10, stage | 105505 orders at the end | f0b9da6c
+windows, dark, scene 10, stage | 102705 orders at the end | a0020e26
 windows, dark, scene 11, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 11, done, page | 0 orders at the end | 8dead900
+windows, dark, scene 11, done, page | 0 orders at the end | 09247259
 windows, dark, scene 11, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 11, done, stage | 131545 orders at the end | a6d1c8e4
+windows, dark, scene 11, done, stage | 128745 orders at the end | a045da2d
 windows, dark, scene 11, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 11, page | 0 orders at the end | 9160be3e
+windows, dark, scene 11, page | 0 orders at the end | 8446e634
 windows, dark, scene 11, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 11, stage | 122865 orders at the end | 63390af0
+windows, dark, scene 11, stage | 120065 orders at the end | f302ea8c
 windows, dark, scene 12, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 12, done, page | 0 orders at the end | 91d969a2
+windows, dark, scene 12, done, page | 0 orders at the end | 223e0fcb
 windows, dark, scene 12, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 12, done, stage | 148905 orders at the end | 2cfc6512
+windows, dark, scene 12, done, stage | 146105 orders at the end | 85b63c1a
 windows, dark, scene 12, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 12, page | 0 orders at the end | 1ad9ab2a
+windows, dark, scene 12, page | 0 orders at the end | fcb9ef8c
 windows, dark, scene 12, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 12, stage | 140225 orders at the end | b114b30d
+windows, dark, scene 12, stage | 137425 orders at the end | b5587435
 windows, dark, scene 13, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 13, page | 0 orders at the end | cf9708a8
+windows, dark, scene 13, page | 0 orders at the end | 9dbd668a
 windows, dark, scene 13, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 13, stage | 157585 orders at the end | 7105dded
+windows, dark, scene 13, stage | 154785 orders at the end | cafb0890
 windows, dark, scene 14, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 14, page | 0 orders at the end | 758f392b
+windows, dark, scene 14, page | 0 orders at the end | 710ae383
 windows, dark, scene 14, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 14, stage | 162142 orders at the end | 928f2fba
+windows, dark, scene 14, stage | 159342 orders at the end | 611378ef
 windows, dark, scene 2, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 2, done, page | 0 orders at the end | 757003f6
+windows, dark, scene 2, done, page | 0 orders at the end | c1c2e5dd
 windows, dark, scene 2, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 2, done, stage | 25601 orders at the end | f1bb1f52
+windows, dark, scene 2, done, stage | 24644 orders at the end | 9679713f
 windows, dark, scene 2, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 2, page | 0 orders at the end | adb4615c
+windows, dark, scene 2, page | 0 orders at the end | 3e354578
 windows, dark, scene 2, pointed at, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 2, pointed at, page | 0 orders at the end | 757003f6
+windows, dark, scene 2, pointed at, page | 0 orders at the end | c1c2e5dd
 windows, dark, scene 2, pointed at, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 2, pointed at, stage | 25601 orders at the end | 6589a8d6
+windows, dark, scene 2, pointed at, stage | 24644 orders at the end | 37cd5e84
 windows, dark, scene 2, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 2, stage | 24101 orders at the end | c94d4fff
+windows, dark, scene 2, stage | 23119 orders at the end | 426b6abf
 windows, dark, scene 3, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 3, done, page | 0 orders at the end | 0cf049f0
+windows, dark, scene 3, done, page | 0 orders at the end | 69eaecac
 windows, dark, scene 3, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 3, done, stage | 31285 orders at the end | 6d2f3c29
+windows, dark, scene 3, done, stage | 30316 orders at the end | 19a3665e
 windows, dark, scene 3, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 3, page | 0 orders at the end | 7e692422
+windows, dark, scene 3, page | 0 orders at the end | 0368f779
 windows, dark, scene 3, pointed at, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 3, pointed at, page | 0 orders at the end | 0cf049f0
+windows, dark, scene 3, pointed at, page | 0 orders at the end | 69eaecac
 windows, dark, scene 3, pointed at, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 3, pointed at, stage | 31285 orders at the end | d326e73c
+windows, dark, scene 3, pointed at, stage | 30316 orders at the end | c32d0fbf
 windows, dark, scene 3, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 3, stage | 29301 orders at the end | eb51871a
+windows, dark, scene 3, stage | 28340 orders at the end | fe793e79
 windows, dark, scene 4, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 4, page | 0 orders at the end | d1ebb2c3
+windows, dark, scene 4, page | 0 orders at the end | 87dea7e1
 windows, dark, scene 4, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 4, stage | 39125 orders at the end | 88780ac7
+windows, dark, scene 4, stage | 37901 orders at the end | 13755534
 windows, dark, scene 5, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 5, done, page | 0 orders at the end | a0972d3c
+windows, dark, scene 5, done, page | 0 orders at the end | 213b6679
 windows, dark, scene 5, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 5, done, stage | 52543 orders at the end | 9d59e459
+windows, dark, scene 5, done, stage | 50709 orders at the end | 18f3531c
 windows, dark, scene 5, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 5, page | 0 orders at the end | f7a89112
+windows, dark, scene 5, page | 0 orders at the end | a8fa1301
 windows, dark, scene 5, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 5, stage | 44613 orders at the end | 6d789b8e
+windows, dark, scene 5, stage | 43389 orders at the end | eac613d5
 windows, dark, scene 6, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 6, done, page | 0 orders at the end | ff0fafdf
+windows, dark, scene 6, done, page | 0 orders at the end | be02bfb4
 windows, dark, scene 6, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 6, done, stage | 62606 orders at the end | 2f3bf75d
+windows, dark, scene 6, done, stage | 60688 orders at the end | 755f081e
 windows, dark, scene 6, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 6, page | 0 orders at the end | 6f232795
+windows, dark, scene 6, page | 0 orders at the end | 56fde984
 windows, dark, scene 6, pointed at, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 6, pointed at, page | 0 orders at the end | ff0fafdf
+windows, dark, scene 6, pointed at, page | 0 orders at the end | be02bfb4
 windows, dark, scene 6, pointed at, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 6, pointed at, stage | 62606 orders at the end | f13103eb
+windows, dark, scene 6, pointed at, stage | 60688 orders at the end | 68b800d7
 windows, dark, scene 6, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 6, stage | 60467 orders at the end | 4e70701a
+windows, dark, scene 6, stage | 58633 orders at the end | 408a4433
 windows, dark, scene 7, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 7, done, page | 0 orders at the end | d46ec241
+windows, dark, scene 7, done, page | 0 orders at the end | 0e3f1696
 windows, dark, scene 7, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 7, done, stage | 79966 orders at the end | 6d53b38c
+windows, dark, scene 7, done, stage | 77736 orders at the end | 6875b128
 windows, dark, scene 7, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 7, page | 0 orders at the end | 7e43d984
+windows, dark, scene 7, page | 0 orders at the end | 6f14c5eb
 windows, dark, scene 7, pointed at, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 7, pointed at, page | 0 orders at the end | 8903fad9
+windows, dark, scene 7, pointed at, page | 0 orders at the end | 87a611b4
 windows, dark, scene 7, pointed at, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 7, pointed at, stage | 82570 orders at the end | 63606b42
+windows, dark, scene 7, pointed at, stage | 80148 orders at the end | b4973b9c
 windows, dark, scene 7, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 7, stage | 71286 orders at the end | 62383bb3
+windows, dark, scene 7, stage | 69362 orders at the end | 4c5c7a8f
 windows, dark, scene 8, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 8, page | 0 orders at the end | de1adabf
+windows, dark, scene 8, page | 0 orders at the end | 8978bc48
 windows, dark, scene 8, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 8, stage | 86476 orders at the end | fa5f56dd
+windows, dark, scene 8, stage | 83988 orders at the end | 3d08a5d6
 windows, dark, scene 9, done, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 9, done, page | 0 orders at the end | 30484b2e
+windows, dark, scene 9, done, page | 0 orders at the end | 3542f1c0
 windows, dark, scene 9, done, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 9, done, stage | 96831 orders at the end | c303a32d
+windows, dark, scene 9, done, stage | 94036 orders at the end | 07a9d5e2
 windows, dark, scene 9, glass | 2 orders at the end | e5ba0816
-windows, dark, scene 9, page | 0 orders at the end | ed0c3f2c
+windows, dark, scene 9, page | 0 orders at the end | a6cab7f3
 windows, dark, scene 9, s3 | 73 orders at the end | cb15c130
-windows, dark, scene 9, stage | 92583 orders at the end | c9e9a58a
+windows, dark, scene 9, stage | 90089 orders at the end | 40f22066
 windows, dark, the cover again, glass | 2 orders at the end | e5ba0816
-windows, dark, the cover again, page | 0 orders at the end | 07438403
+windows, dark, the cover again, page | 0 orders at the end | 87834f1d
 windows, dark, the cover again, s3 | 73 orders at the end | cb15c130
-windows, dark, the cover again, stage | 192429 orders at the end | 79eaad9c
+windows, dark, the cover again, stage | 180349 orders at the end | 8b3a7226
 windows, dark, the last piece, glass | 2 orders at the end | e5ba0816
-windows, dark, the last piece, page | 0 orders at the end | 2a434033
+windows, dark, the last piece, page | 0 orders at the end | d0788d17
 windows, dark, the last piece, s3 | 73 orders at the end | cb15c130
-windows, dark, the last piece, stage | 4745 orders at the end | 76580474
+windows, dark, the last piece, stage | 4289 orders at the end | 4afad5fd
 windows, dark, the light again, glass | 2 orders at the end | e5ba0816
-windows, dark, the light again, page | 0 orders at the end | 3168b769
+windows, dark, the light again, page | 0 orders at the end | 8627a0d4
 windows, dark, the light again, s3 | 73 orders at the end | cb15c130
-windows, dark, the light again, stage | 169768 orders at the end | 5dec1fb5
+windows, dark, the light again, stage | 166962 orders at the end | 55000780
 windows, desktop, by keys, glass | 2 orders at the end | 48892c60
-windows, desktop, by keys, page | 0 orders at the end | 0b6fd1bc
+windows, desktop, by keys, page | 0 orders at the end | bd27fea6
 windows, desktop, by keys, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, by keys, stage | 192460 orders at the end | 50951125
-windows, desktop, fewer pairs, glass | 2 orders at the end | 48892c60
-windows, desktop, fewer pairs, page | 0 orders at the end | 7a715af1
-windows, desktop, fewer pairs, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, fewer pairs, stage | 187128 orders at the end | d09d4c34
+windows, desktop, by keys, stage | 180380 orders at the end | 90adf863
 windows, desktop, one window, glass | 2 orders at the end | 48892c60
-windows, desktop, one window, page | 0 orders at the end | ca1282f2
+windows, desktop, one window, page | 0 orders at the end | 7c9075c7
 windows, desktop, one window, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, one window, stage | 178448 orders at the end | 1d6fb77a
+windows, desktop, one window, stage | 175084 orders at the end | 68a4d895
 windows, desktop, open, glass | 2 orders at the end | 48892c60
-windows, desktop, open, page | 0 orders at the end | b7b57fa9
+windows, desktop, open, page | 0 orders at the end | 1018962b
 windows, desktop, open, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, open, stage | 64 orders at the end | 80cfecb7
+windows, desktop, open, stage | 58 orders at the end | 2989956e
 windows, desktop, out again, glass | 2 orders at the end | 48892c60
-windows, desktop, out again, page | 0 orders at the end | de864227
+windows, desktop, out again, page | 0 orders at the end | 1d89e3f6
 windows, desktop, out again, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, out again, stage | 9612 orders at the end | fa1a3eed
+windows, desktop, out again, stage | 8646 orders at the end | 62fde574
 windows, desktop, scene 1, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 1, done, page | 0 orders at the end | 2ec5f86c
+windows, desktop, scene 1, done, page | 0 orders at the end | c0de7677
 windows, desktop, scene 1, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 1, done, stage | 17074 orders at the end | 4d1c6011
+windows, desktop, scene 1, done, stage | 16097 orders at the end | 7d96728d
 windows, desktop, scene 1, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 1, page | 0 orders at the end | 45ed6bfa
+windows, desktop, scene 1, page | 0 orders at the end | 042a631e
 windows, desktop, scene 1, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 1, stage | 15338 orders at the end | a6b60104
+windows, desktop, scene 1, stage | 14366 orders at the end | d102a76e
 windows, desktop, scene 10, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 10, page | 0 orders at the end | 7ce89a2d
+windows, desktop, scene 10, page | 0 orders at the end | 2a9d610e
 windows, desktop, scene 10, pointed at, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 10, pointed at, page | 0 orders at the end | 39044c86
+windows, desktop, scene 10, pointed at, page | 0 orders at the end | 66193426
 windows, desktop, scene 10, pointed at, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 10, pointed at, stage | 114185 orders at the end | 34fe1109
+windows, desktop, scene 10, pointed at, stage | 111385 orders at the end | 1ff4acbe
 windows, desktop, scene 10, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 10, stage | 105505 orders at the end | bbdc0d8c
+windows, desktop, scene 10, stage | 102705 orders at the end | 67e7328d
 windows, desktop, scene 11, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 11, done, page | 0 orders at the end | a9f8f4ec
+windows, desktop, scene 11, done, page | 0 orders at the end | 370e6554
 windows, desktop, scene 11, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 11, done, stage | 131545 orders at the end | 06ae0df0
+windows, desktop, scene 11, done, stage | 128745 orders at the end | dee59aad
 windows, desktop, scene 11, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 11, page | 0 orders at the end | 2b429df1
+windows, desktop, scene 11, page | 0 orders at the end | 18173420
 windows, desktop, scene 11, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 11, stage | 122865 orders at the end | e0de1c5e
+windows, desktop, scene 11, stage | 120065 orders at the end | 137b22de
 windows, desktop, scene 12, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 12, done, page | 0 orders at the end | 6f4ae640
+windows, desktop, scene 12, done, page | 0 orders at the end | 54eabd6f
 windows, desktop, scene 12, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 12, done, stage | 148905 orders at the end | 40cc2584
+windows, desktop, scene 12, done, stage | 146105 orders at the end | 62e3c27b
 windows, desktop, scene 12, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 12, page | 0 orders at the end | fbc90b74
+windows, desktop, scene 12, page | 0 orders at the end | 3c404a63
 windows, desktop, scene 12, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 12, stage | 140225 orders at the end | 1e061e53
+windows, desktop, scene 12, stage | 137425 orders at the end | e7889f50
 windows, desktop, scene 13, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 13, page | 0 orders at the end | 7d137c34
+windows, desktop, scene 13, page | 0 orders at the end | fdd28a6b
 windows, desktop, scene 13, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 13, stage | 157585 orders at the end | 0f7accdc
+windows, desktop, scene 13, stage | 154785 orders at the end | d821216c
 windows, desktop, scene 14, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 14, page | 0 orders at the end | 1d7abebb
+windows, desktop, scene 14, page | 0 orders at the end | ba99b252
 windows, desktop, scene 14, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 14, stage | 162142 orders at the end | e489600a
+windows, desktop, scene 14, stage | 159342 orders at the end | eeeb6db6
 windows, desktop, scene 2, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 2, done, page | 0 orders at the end | def083dc
+windows, desktop, scene 2, done, page | 0 orders at the end | 34529f23
 windows, desktop, scene 2, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 2, done, stage | 25601 orders at the end | 5b704280
+windows, desktop, scene 2, done, stage | 24644 orders at the end | 8a685a57
 windows, desktop, scene 2, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 2, page | 0 orders at the end | 16a25753
+windows, desktop, scene 2, page | 0 orders at the end | cb5540c8
 windows, desktop, scene 2, pointed at, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 2, pointed at, page | 0 orders at the end | def083dc
+windows, desktop, scene 2, pointed at, page | 0 orders at the end | 34529f23
 windows, desktop, scene 2, pointed at, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 2, pointed at, stage | 25601 orders at the end | 4c7a2514
+windows, desktop, scene 2, pointed at, stage | 24644 orders at the end | 8b159cfd
 windows, desktop, scene 2, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 2, stage | 24101 orders at the end | 1973ffac
+windows, desktop, scene 2, stage | 23119 orders at the end | 8e01453b
 windows, desktop, scene 3, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 3, done, page | 0 orders at the end | 8f9ff3ec
+windows, desktop, scene 3, done, page | 0 orders at the end | cd9f4ad7
 windows, desktop, scene 3, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 3, done, stage | 31285 orders at the end | f0b7aaf3
+windows, desktop, scene 3, done, stage | 30316 orders at the end | 1e4fbb5b
 windows, desktop, scene 3, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 3, page | 0 orders at the end | 2c3011f5
+windows, desktop, scene 3, page | 0 orders at the end | 5e110b78
 windows, desktop, scene 3, pointed at, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 3, pointed at, page | 0 orders at the end | 8f9ff3ec
+windows, desktop, scene 3, pointed at, page | 0 orders at the end | cd9f4ad7
 windows, desktop, scene 3, pointed at, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 3, pointed at, stage | 31285 orders at the end | 18c35fb5
+windows, desktop, scene 3, pointed at, stage | 30316 orders at the end | 62ddcc64
 windows, desktop, scene 3, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 3, stage | 29301 orders at the end | 77a0cb55
+windows, desktop, scene 3, stage | 28340 orders at the end | fbbcdbc9
 windows, desktop, scene 4, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 4, page | 0 orders at the end | b83a1b8b
+windows, desktop, scene 4, page | 0 orders at the end | 37184c32
 windows, desktop, scene 4, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 4, stage | 39125 orders at the end | 7b62d1c1
+windows, desktop, scene 4, stage | 37901 orders at the end | 5106022c
 windows, desktop, scene 5, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 5, done, page | 0 orders at the end | d0014ab5
+windows, desktop, scene 5, done, page | 0 orders at the end | 93877ca0
 windows, desktop, scene 5, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 5, done, stage | 52543 orders at the end | 12e0ab46
+windows, desktop, scene 5, done, stage | 50709 orders at the end | c6cec137
 windows, desktop, scene 5, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 5, page | 0 orders at the end | 49cf6bd1
+windows, desktop, scene 5, page | 0 orders at the end | f98db05c
 windows, desktop, scene 5, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 5, stage | 44613 orders at the end | 12132a75
+windows, desktop, scene 5, stage | 43389 orders at the end | f207f76b
 windows, desktop, scene 6, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 6, done, page | 0 orders at the end | 665893ed
+windows, desktop, scene 6, done, page | 0 orders at the end | 8914ccfa
 windows, desktop, scene 6, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 6, done, stage | 62606 orders at the end | 9221542b
+windows, desktop, scene 6, done, stage | 60688 orders at the end | e246ce97
 windows, desktop, scene 6, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 6, page | 0 orders at the end | 3839365e
+windows, desktop, scene 6, page | 0 orders at the end | e496bc83
 windows, desktop, scene 6, pointed at, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 6, pointed at, page | 0 orders at the end | 665893ed
+windows, desktop, scene 6, pointed at, page | 0 orders at the end | 8914ccfa
 windows, desktop, scene 6, pointed at, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 6, pointed at, stage | 62606 orders at the end | 69e498c5
+windows, desktop, scene 6, pointed at, stage | 60688 orders at the end | b2505f89
 windows, desktop, scene 6, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 6, stage | 60467 orders at the end | e638290e
+windows, desktop, scene 6, stage | 58633 orders at the end | 832d6b0e
 windows, desktop, scene 7, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 7, done, page | 0 orders at the end | 70b93695
+windows, desktop, scene 7, done, page | 0 orders at the end | 2bf0940d
 windows, desktop, scene 7, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 7, done, stage | 79966 orders at the end | b3fed404
+windows, desktop, scene 7, done, stage | 77736 orders at the end | 6cae3375
 windows, desktop, scene 7, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 7, page | 0 orders at the end | 1bf59f7d
+windows, desktop, scene 7, page | 0 orders at the end | 58ce2105
 windows, desktop, scene 7, pointed at, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 7, pointed at, page | 0 orders at the end | ef86c594
+windows, desktop, scene 7, pointed at, page | 0 orders at the end | d92dd911
 windows, desktop, scene 7, pointed at, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 7, pointed at, stage | 82570 orders at the end | 8bc105a7
+windows, desktop, scene 7, pointed at, stage | 80148 orders at the end | 4a2d79aa
 windows, desktop, scene 7, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 7, stage | 71286 orders at the end | 6d05153f
+windows, desktop, scene 7, stage | 69362 orders at the end | 1cb2d253
 windows, desktop, scene 8, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 8, page | 0 orders at the end | 6dbeba10
+windows, desktop, scene 8, page | 0 orders at the end | 2e9ef031
 windows, desktop, scene 8, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 8, stage | 86476 orders at the end | cb81b44e
+windows, desktop, scene 8, stage | 83988 orders at the end | 45a666f3
 windows, desktop, scene 9, done, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 9, done, page | 0 orders at the end | 9667bcde
+windows, desktop, scene 9, done, page | 0 orders at the end | d8a6b8ba
 windows, desktop, scene 9, done, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 9, done, stage | 96831 orders at the end | e622aed7
+windows, desktop, scene 9, done, stage | 94036 orders at the end | 7916cac2
 windows, desktop, scene 9, glass | 2 orders at the end | 48892c60
-windows, desktop, scene 9, page | 0 orders at the end | 864eac03
+windows, desktop, scene 9, page | 0 orders at the end | a06dd818
 windows, desktop, scene 9, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, scene 9, stage | 92583 orders at the end | aa2ba073
+windows, desktop, scene 9, stage | 90089 orders at the end | fd8207db
 windows, desktop, the cover again, glass | 2 orders at the end | 48892c60
-windows, desktop, the cover again, page | 0 orders at the end | 0b6fd1bc
+windows, desktop, the cover again, page | 0 orders at the end | b863faf6
 windows, desktop, the cover again, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, the cover again, stage | 192429 orders at the end | a7cd59ee
+windows, desktop, the cover again, stage | 180349 orders at the end | 12e275c3
 windows, desktop, the last piece, glass | 2 orders at the end | 48892c60
-windows, desktop, the last piece, page | 0 orders at the end | 7e22fab5
+windows, desktop, the last piece, page | 0 orders at the end | aa39da13
 windows, desktop, the last piece, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, the last piece, stage | 4745 orders at the end | 1e893c8e
+windows, desktop, the last piece, stage | 4289 orders at the end | d557cc96
 windows, desktop, the light again, glass | 2 orders at the end | 48892c60
-windows, desktop, the light again, page | 0 orders at the end | e9df5382
+windows, desktop, the light again, page | 0 orders at the end | 4ff1fb42
 windows, desktop, the light again, s3 | 73 orders at the end | b1fbb5d7
-windows, desktop, the light again, stage | 169768 orders at the end | 2f4d8c42
+windows, desktop, the light again, stage | 166962 orders at the end | 0e947a41
 windows, phone, by keys, glass | 2 orders at the end | 226ffae3
-windows, phone, by keys, page | 0 orders at the end | b8031e4c
+windows, phone, by keys, page | 0 orders at the end | 33a3601f
 windows, phone, by keys, s3 | 73 orders at the end | 1c0a5631
-windows, phone, by keys, stage | 192778 orders at the end | 268f1ece
-windows, phone, fewer pairs, glass | 2 orders at the end | 226ffae3
-windows, phone, fewer pairs, page | 0 orders at the end | b834e0b9
-windows, phone, fewer pairs, s3 | 73 orders at the end | 1c0a5631
-windows, phone, fewer pairs, stage | 187446 orders at the end | 83bcdde1
+windows, phone, by keys, stage | 180674 orders at the end | 685373bc
 windows, phone, one window, glass | 2 orders at the end | 226ffae3
-windows, phone, one window, page | 0 orders at the end | 109a895d
+windows, phone, one window, page | 0 orders at the end | c9483576
 windows, phone, one window, s3 | 73 orders at the end | 1c0a5631
-windows, phone, one window, stage | 178766 orders at the end | b6292330
+windows, phone, one window, stage | 175378 orders at the end | 3ca48860
 windows, phone, open, glass | 2 orders at the end | 226ffae3
-windows, phone, open, page | 0 orders at the end | 230062a7
+windows, phone, open, page | 0 orders at the end | b6c90c6f
 windows, phone, open, s3 | 73 orders at the end | 1c0a5631
-windows, phone, open, stage | 64 orders at the end | 67c8a340
+windows, phone, open, stage | 58 orders at the end | 309cc868
 windows, phone, out again, glass | 2 orders at the end | 226ffae3
-windows, phone, out again, page | 0 orders at the end | ec8a0941
+windows, phone, out again, page | 0 orders at the end | f0ae52fd
 windows, phone, out again, s3 | 73 orders at the end | 1c0a5631
-windows, phone, out again, stage | 9612 orders at the end | 970abb6f
+windows, phone, out again, stage | 8646 orders at the end | 6286ac9b
 windows, phone, scene 1, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 1, done, page | 0 orders at the end | 6bb747d4
+windows, phone, scene 1, done, page | 0 orders at the end | 0d7bea96
 windows, phone, scene 1, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 1, done, stage | 17074 orders at the end | bb80a590
+windows, phone, scene 1, done, stage | 16097 orders at the end | 9e09f618
 windows, phone, scene 1, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 1, page | 0 orders at the end | 543247c0
+windows, phone, scene 1, page | 0 orders at the end | 1a4105d7
 windows, phone, scene 1, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 1, stage | 15338 orders at the end | dbdc5677
+windows, phone, scene 1, stage | 14366 orders at the end | f391e744
 windows, phone, scene 10, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 10, page | 0 orders at the end | da8a5801
+windows, phone, scene 10, page | 0 orders at the end | 743ac7ea
 windows, phone, scene 10, pointed at, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 10, pointed at, page | 0 orders at the end | 93e1ba75
+windows, phone, scene 10, pointed at, page | 0 orders at the end | 0ec1a1ec
 windows, phone, scene 10, pointed at, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 10, pointed at, stage | 114410 orders at the end | 4132be31
+windows, phone, scene 10, pointed at, stage | 111586 orders at the end | 91e46640
 windows, phone, scene 10, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 10, stage | 105730 orders at the end | 9497add4
+windows, phone, scene 10, stage | 102906 orders at the end | 09af3106
 windows, phone, scene 11, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 11, done, page | 0 orders at the end | 2148fbc4
+windows, phone, scene 11, done, page | 0 orders at the end | 69cf7165
 windows, phone, scene 11, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 11, done, stage | 131770 orders at the end | 7debadc5
+windows, phone, scene 11, done, stage | 128946 orders at the end | eb02fce8
 windows, phone, scene 11, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 11, page | 0 orders at the end | ec48624c
+windows, phone, scene 11, page | 0 orders at the end | 0f27e217
 windows, phone, scene 11, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 11, stage | 123090 orders at the end | 9e11bc45
+windows, phone, scene 11, stage | 120266 orders at the end | bca8b00d
 windows, phone, scene 12, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 12, done, page | 0 orders at the end | 164fb338
+windows, phone, scene 12, done, page | 0 orders at the end | dbb6ad85
 windows, phone, scene 12, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 12, done, stage | 149130 orders at the end | 94f14e44
+windows, phone, scene 12, done, stage | 146306 orders at the end | 34d7e11f
 windows, phone, scene 12, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 12, page | 0 orders at the end | bb4236a9
+windows, phone, scene 12, page | 0 orders at the end | 819234b9
 windows, phone, scene 12, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 12, stage | 140450 orders at the end | 20f6d9ed
+windows, phone, scene 12, stage | 137626 orders at the end | b02eba38
 windows, phone, scene 13, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 13, page | 0 orders at the end | 6604a4fd
+windows, phone, scene 13, page | 0 orders at the end | 774190d8
 windows, phone, scene 13, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 13, stage | 157810 orders at the end | 08c69689
+windows, phone, scene 13, stage | 154986 orders at the end | 1cc644c4
 windows, phone, scene 14, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 14, page | 0 orders at the end | e1b73393
+windows, phone, scene 14, page | 0 orders at the end | 38162b1b
 windows, phone, scene 14, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 14, stage | 162460 orders at the end | 2c8c7eb9
+windows, phone, scene 14, stage | 159636 orders at the end | 068edac0
 windows, phone, scene 2, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 2, done, page | 0 orders at the end | e87c4a66
+windows, phone, scene 2, done, page | 0 orders at the end | a57b9706
 windows, phone, scene 2, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 2, done, stage | 25601 orders at the end | ec7bbc6b
+windows, phone, scene 2, done, stage | 24644 orders at the end | 390d2fc6
 windows, phone, scene 2, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 2, page | 0 orders at the end | ea5dbb41
+windows, phone, scene 2, page | 0 orders at the end | 6c60b881
 windows, phone, scene 2, pointed at, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 2, pointed at, page | 0 orders at the end | e87c4a66
+windows, phone, scene 2, pointed at, page | 0 orders at the end | a57b9706
 windows, phone, scene 2, pointed at, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 2, pointed at, stage | 25601 orders at the end | a4086dab
+windows, phone, scene 2, pointed at, stage | 24644 orders at the end | e4ec8d3c
 windows, phone, scene 2, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 2, stage | 24101 orders at the end | cd2f36a6
+windows, phone, scene 2, stage | 23119 orders at the end | 29132925
 windows, phone, scene 3, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 3, done, page | 0 orders at the end | cfc7fe9f
+windows, phone, scene 3, done, page | 0 orders at the end | 9aa57127
 windows, phone, scene 3, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 3, done, stage | 31510 orders at the end | 72b027ba
+windows, phone, scene 3, done, stage | 30517 orders at the end | 56be5c08
 windows, phone, scene 3, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 3, page | 0 orders at the end | 2a343972
+windows, phone, scene 3, page | 0 orders at the end | 21fad90e
 windows, phone, scene 3, pointed at, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 3, pointed at, page | 0 orders at the end | cfc7fe9f
+windows, phone, scene 3, pointed at, page | 0 orders at the end | 9aa57127
 windows, phone, scene 3, pointed at, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 3, pointed at, stage | 31510 orders at the end | 76f4cabc
+windows, phone, scene 3, pointed at, stage | 30517 orders at the end | ac138e7a
 windows, phone, scene 3, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 3, stage | 29526 orders at the end | 5d28e259
+windows, phone, scene 3, stage | 28541 orders at the end | f4055a5c
 windows, phone, scene 4, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 4, page | 0 orders at the end | 4669c4e2
+windows, phone, scene 4, page | 0 orders at the end | d87edc36
 windows, phone, scene 4, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 4, stage | 39350 orders at the end | c3c2eb96
+windows, phone, scene 4, stage | 38102 orders at the end | 1e9edc91
 windows, phone, scene 5, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 5, done, page | 0 orders at the end | cf95c9bb
+windows, phone, scene 5, done, page | 0 orders at the end | 30ed4f64
 windows, phone, scene 5, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 5, done, stage | 52768 orders at the end | 37b9e4dd
+windows, phone, scene 5, done, stage | 50910 orders at the end | 5aed1de8
 windows, phone, scene 5, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 5, page | 0 orders at the end | c6e81ae5
+windows, phone, scene 5, page | 0 orders at the end | fed99168
 windows, phone, scene 5, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 5, stage | 44838 orders at the end | 365f7369
+windows, phone, scene 5, stage | 43590 orders at the end | 96e64318
 windows, phone, scene 6, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 6, done, page | 0 orders at the end | 30adeaa9
+windows, phone, scene 6, done, page | 0 orders at the end | fbd3421c
 windows, phone, scene 6, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 6, done, stage | 62831 orders at the end | 1529ebb2
+windows, phone, scene 6, done, stage | 60889 orders at the end | 547d1ca9
 windows, phone, scene 6, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 6, page | 0 orders at the end | e1d0de59
+windows, phone, scene 6, page | 0 orders at the end | 4232abe6
 windows, phone, scene 6, pointed at, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 6, pointed at, page | 0 orders at the end | 30adeaa9
+windows, phone, scene 6, pointed at, page | 0 orders at the end | fbd3421c
 windows, phone, scene 6, pointed at, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 6, pointed at, stage | 62831 orders at the end | 9ead512b
+windows, phone, scene 6, pointed at, stage | 60889 orders at the end | 536563f1
 windows, phone, scene 6, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 6, stage | 60692 orders at the end | 10b4fd3c
+windows, phone, scene 6, stage | 58834 orders at the end | d31bc7ae
 windows, phone, scene 7, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 7, done, page | 0 orders at the end | 88a66aab
+windows, phone, scene 7, done, page | 0 orders at the end | 4d74e58a
 windows, phone, scene 7, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 7, done, stage | 80191 orders at the end | 65de901a
+windows, phone, scene 7, done, stage | 77937 orders at the end | 79d695c8
 windows, phone, scene 7, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 7, page | 0 orders at the end | ae13fc0f
+windows, phone, scene 7, page | 0 orders at the end | 181673b3
 windows, phone, scene 7, pointed at, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 7, pointed at, page | 0 orders at the end | 96124fe5
+windows, phone, scene 7, pointed at, page | 0 orders at the end | ccb338ee
 windows, phone, scene 7, pointed at, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 7, pointed at, stage | 82795 orders at the end | b7396489
+windows, phone, scene 7, pointed at, stage | 80349 orders at the end | 6c2dd373
 windows, phone, scene 7, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 7, stage | 71511 orders at the end | 583c01e6
+windows, phone, scene 7, stage | 69563 orders at the end | 51b7d422
 windows, phone, scene 8, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 8, page | 0 orders at the end | e9b02b2a
+windows, phone, scene 8, page | 0 orders at the end | 27bbbd00
 windows, phone, scene 8, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 8, stage | 86701 orders at the end | 630da4d3
+windows, phone, scene 8, stage | 84189 orders at the end | a6d1d356
 windows, phone, scene 9, done, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 9, done, page | 0 orders at the end | af477dce
+windows, phone, scene 9, done, page | 0 orders at the end | 52213ebd
 windows, phone, scene 9, done, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 9, done, stage | 97056 orders at the end | d7b092b0
+windows, phone, scene 9, done, stage | 94237 orders at the end | 7dcc16ca
 windows, phone, scene 9, glass | 2 orders at the end | 226ffae3
-windows, phone, scene 9, page | 0 orders at the end | 3e99e319
+windows, phone, scene 9, page | 0 orders at the end | ca7b8ea6
 windows, phone, scene 9, s3 | 73 orders at the end | 1c0a5631
-windows, phone, scene 9, stage | 92808 orders at the end | 66cd50f7
+windows, phone, scene 9, stage | 90290 orders at the end | e8253bb3
 windows, phone, the cover again, glass | 2 orders at the end | 226ffae3
-windows, phone, the cover again, page | 0 orders at the end | b8031e4c
+windows, phone, the cover again, page | 0 orders at the end | 9fc67299
 windows, phone, the cover again, s3 | 73 orders at the end | 1c0a5631
-windows, phone, the cover again, stage | 192747 orders at the end | d714eca1
+windows, phone, the cover again, stage | 180643 orders at the end | f7d5c377
 windows, phone, the last piece, glass | 2 orders at the end | 226ffae3
-windows, phone, the last piece, page | 0 orders at the end | 236e3306
+windows, phone, the last piece, page | 0 orders at the end | b171dde2
 windows, phone, the last piece, s3 | 73 orders at the end | 1c0a5631
-windows, phone, the last piece, stage | 4745 orders at the end | bf9293e9
+windows, phone, the last piece, stage | 4289 orders at the end | 2c3cbd72
 windows, phone, the light again, glass | 2 orders at the end | 226ffae3
-windows, phone, the light again, page | 0 orders at the end | 6abb44e6
+windows, phone, the light again, page | 0 orders at the end | 610e868f
 windows, phone, the light again, s3 | 73 orders at the end | 1c0a5631
-windows, phone, the light again, stage | 170086 orders at the end | 22831309
+windows, phone, the light again, stage | 167256 orders at the end | c1a4edeb
 windows, without motion, by keys, glass | 2 orders at the end | 93ab7674
-windows, without motion, by keys, page | 0 orders at the end | 936f98b6
+windows, without motion, by keys, page | 0 orders at the end | 297c7376
 windows, without motion, by keys, s3 | 73 orders at the end | 45a0a317
-windows, without motion, by keys, stage | 86757 orders at the end | 6134cb0b
-windows, without motion, fewer pairs, glass | 2 orders at the end | 93ab7674
-windows, without motion, fewer pairs, page | 0 orders at the end | 936f98b6
-windows, without motion, fewer pairs, s3 | 73 orders at the end | 45a0a317
-windows, without motion, fewer pairs, stage | 86478 orders at the end | 41be7b54
+windows, without motion, by keys, stage | 63499 orders at the end | 605898f9
 windows, without motion, one window, glass | 2 orders at the end | 93ab7674
-windows, without motion, one window, page | 0 orders at the end | 3eca69e2
+windows, without motion, one window, page | 0 orders at the end | 02c8cf91
 windows, without motion, one window, s3 | 73 orders at the end | 45a0a317
-windows, without motion, one window, stage | 77798 orders at the end | cf92998d
+windows, without motion, one window, stage | 63212 orders at the end | 67c84dd3
 windows, without motion, open, glass | 2 orders at the end | 93ab7674
-windows, without motion, open, page | 0 orders at the end | d646d56e
+windows, without motion, open, page | 0 orders at the end | 6b770668
 windows, without motion, open, s3 | 73 orders at the end | 45a0a317
-windows, without motion, open, stage | 64 orders at the end | 493b17b5
+windows, without motion, open, stage | 58 orders at the end | 7d1d2f76
 windows, without motion, out again, glass | 2 orders at the end | 93ab7674
-windows, without motion, out again, page | 0 orders at the end | 405c66bc
+windows, without motion, out again, page | 0 orders at the end | ee1b5538
 windows, without motion, out again, s3 | 73 orders at the end | 45a0a317
-windows, without motion, out again, stage | 312 orders at the end | d409a1d1
+windows, without motion, out again, stage | 270 orders at the end | 34f7b7c1
 windows, without motion, scene 1, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 1, done, page | 0 orders at the end | 1701513a
+windows, without motion, scene 1, done, page | 0 orders at the end | f3a41192
 windows, without motion, scene 1, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 1, done, stage | 2539 orders at the end | b4ccd95a
+windows, without motion, scene 1, done, stage | 2142 orders at the end | dffd0a66
 windows, without motion, scene 1, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 1, page | 0 orders at the end | d976a24f
+windows, without motion, scene 1, page | 0 orders at the end | acd6a7ad
 windows, without motion, scene 1, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 1, stage | 1643 orders at the end | ac876759
+windows, without motion, scene 1, stage | 1396 orders at the end | 8a94ba17
 windows, without motion, scene 10, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 10, page | 0 orders at the end | 104861c2
+windows, without motion, scene 10, page | 0 orders at the end | af8320ff
 windows, without motion, scene 10, pointed at, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 10, pointed at, page | 0 orders at the end | 104861c2
+windows, without motion, scene 10, pointed at, page | 0 orders at the end | af8320ff
 windows, without motion, scene 10, pointed at, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 10, pointed at, stage | 25532 orders at the end | 3a102cf9
+windows, without motion, scene 10, pointed at, stage | 20978 orders at the end | 89f6b6ce
 windows, without motion, scene 10, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 10, stage | 25532 orders at the end | ccc92cbc
+windows, without motion, scene 10, stage | 20978 orders at the end | 684c43a8
 windows, without motion, scene 11, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 11, done, page | 0 orders at the end | f6ece06f
+windows, without motion, scene 11, done, page | 0 orders at the end | 60e6e9b1
 windows, without motion, scene 11, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 11, done, stage | 42892 orders at the end | 51ba41e0
+windows, without motion, scene 11, done, stage | 34996 orders at the end | de7379b9
 windows, without motion, scene 11, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 11, page | 0 orders at the end | 104861c2
+windows, without motion, scene 11, page | 0 orders at the end | af8320ff
 windows, without motion, scene 11, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 11, stage | 34212 orders at the end | b0be0dcd
+windows, without motion, scene 11, stage | 27984 orders at the end | c37ca124
 windows, without motion, scene 12, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 12, done, page | 0 orders at the end | ee722fe5
+windows, without motion, scene 12, done, page | 0 orders at the end | 02e9a209
 windows, without motion, scene 12, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 12, done, stage | 60252 orders at the end | 6984cfcb
+windows, without motion, scene 12, done, stage | 49014 orders at the end | b98211f3
 windows, without motion, scene 12, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 12, page | 0 orders at the end | 29e00427
+windows, without motion, scene 12, page | 0 orders at the end | 58638ddf
 windows, without motion, scene 12, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 12, stage | 51572 orders at the end | 20fa3255
+windows, without motion, scene 12, stage | 42002 orders at the end | 879fafce
 windows, without motion, scene 13, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 13, page | 0 orders at the end | 7079c441
+windows, without motion, scene 13, page | 0 orders at the end | 85fd8be2
 windows, without motion, scene 13, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 13, stage | 68932 orders at the end | af6ea7db
+windows, without motion, scene 13, stage | 56020 orders at the end | d5b9c94f
 windows, without motion, scene 14, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 14, page | 0 orders at the end | 7079c441
+windows, without motion, scene 14, page | 0 orders at the end | 85fd8be2
 windows, without motion, scene 14, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 14, stage | 69056 orders at the end | 8ac53cc4
+windows, without motion, scene 14, stage | 56132 orders at the end | e02b1c6a
 windows, without motion, scene 2, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 2, done, page | 0 orders at the end | bdc953cd
+windows, without motion, scene 2, done, page | 0 orders at the end | bfc269d8
 windows, without motion, scene 2, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 2, done, stage | 2639 orders at the end | 7783bfcc
+windows, without motion, scene 2, done, stage | 2234 orders at the end | ec27d351
 windows, without motion, scene 2, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 2, page | 0 orders at the end | e3132071
+windows, without motion, scene 2, page | 0 orders at the end | f53fc93b
 windows, without motion, scene 2, pointed at, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 2, pointed at, page | 0 orders at the end | bdc953cd
+windows, without motion, scene 2, pointed at, page | 0 orders at the end | bfc269d8
 windows, without motion, scene 2, pointed at, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 2, pointed at, stage | 2639 orders at the end | 405fc4ca
+windows, without motion, scene 2, pointed at, stage | 2234 orders at the end | f55c4083
 windows, without motion, scene 2, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 2, stage | 2589 orders at the end | df89eba9
+windows, without motion, scene 2, stage | 2188 orders at the end | 0f9e1456
 windows, without motion, scene 3, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 3, done, page | 0 orders at the end | b446577c
+windows, without motion, scene 3, done, page | 0 orders at the end | 719067a4
 windows, without motion, scene 3, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 3, done, stage | 2745 orders at the end | 7911f32c
+windows, without motion, scene 3, done, stage | 2331 orders at the end | 9b6fab56
 windows, without motion, scene 3, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 3, page | 0 orders at the end | 82b1f47e
+windows, without motion, scene 3, page | 0 orders at the end | 9c8e8dee
 windows, without motion, scene 3, pointed at, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 3, pointed at, page | 0 orders at the end | b446577c
+windows, without motion, scene 3, pointed at, page | 0 orders at the end | 719067a4
 windows, without motion, scene 3, pointed at, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 3, pointed at, stage | 2745 orders at the end | 3ed3c228
+windows, without motion, scene 3, pointed at, stage | 2331 orders at the end | be9bba92
 windows, without motion, scene 3, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 3, stage | 2689 orders at the end | 1e04f5a0
+windows, without motion, scene 3, stage | 2280 orders at the end | 007ea798
 windows, without motion, scene 4, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 4, page | 0 orders at the end | 479b9d8b
+windows, without motion, scene 4, page | 0 orders at the end | 46341c6e
 windows, without motion, scene 4, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 4, stage | 2801 orders at the end | 4ca16686
+windows, without motion, scene 4, stage | 2382 orders at the end | 13c039a1
 windows, without motion, scene 5, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 5, done, page | 0 orders at the end | fe569541
+windows, without motion, scene 5, done, page | 0 orders at the end | 6d5d1cdf
 windows, without motion, scene 5, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 5, done, stage | 11207 orders at the end | 435697a6
+windows, without motion, scene 5, done, stage | 9317 orders at the end | 2b4e71a6
 windows, without motion, scene 5, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 5, page | 0 orders at the end | 479b9d8b
+windows, without motion, scene 5, page | 0 orders at the end | 46341c6e
 windows, without motion, scene 5, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 5, stage | 4285 orders at the end | cebd6871
+windows, without motion, scene 5, stage | 3611 orders at the end | bdee825a
 windows, without motion, scene 6, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 6, done, page | 0 orders at the end | 466256b0
+windows, without motion, scene 6, done, page | 0 orders at the end | d3eff4ae
 windows, without motion, scene 6, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 6, done, stage | 11325 orders at the end | 756d8488
+windows, without motion, scene 6, done, stage | 9424 orders at the end | 2ba7aaa3
 windows, without motion, scene 6, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 6, page | 0 orders at the end | 3cc1bcab
+windows, without motion, scene 6, page | 0 orders at the end | b65b765f
 windows, without motion, scene 6, pointed at, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 6, pointed at, page | 0 orders at the end | 466256b0
+windows, without motion, scene 6, pointed at, page | 0 orders at the end | d3eff4ae
 windows, without motion, scene 6, pointed at, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 6, pointed at, stage | 11325 orders at the end | d9725398
+windows, without motion, scene 6, pointed at, stage | 9424 orders at the end | e7bc3408
 windows, without motion, scene 6, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 6, stage | 11263 orders at the end | 90c96fde
+windows, without motion, scene 6, stage | 9368 orders at the end | 79c88bb4
 windows, without motion, scene 7, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 7, done, page | 0 orders at the end | f9a22396
+windows, without motion, scene 7, done, page | 0 orders at the end | ac5a8606
 windows, without motion, scene 7, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 7, done, stage | 20067 orders at the end | cf8046ad
+windows, without motion, scene 7, done, stage | 16504 orders at the end | 3963f605
 windows, without motion, scene 7, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 7, page | 0 orders at the end | d9064bea
+windows, without motion, scene 7, page | 0 orders at the end | 7218b4b8
 windows, without motion, scene 7, pointed at, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 7, pointed at, page | 0 orders at the end | 9de21de0
+windows, without motion, scene 7, pointed at, page | 0 orders at the end | 394f1f6a
 windows, without motion, scene 7, pointed at, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 7, pointed at, stage | 22702 orders at the end | d8dffa26
+windows, without motion, scene 7, pointed at, stage | 18635 orders at the end | 18d2ae83
 windows, without motion, scene 7, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 7, stage | 11387 orders at the end | c519667c
+windows, without motion, scene 7, stage | 9480 orders at the end | d665b0c6
 windows, without motion, scene 8, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 8, page | 0 orders at the end | 91456280
+windows, without motion, scene 8, page | 0 orders at the end | 2845ec9c
 windows, without motion, scene 8, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 8, stage | 22826 orders at the end | 13581be6
+windows, without motion, scene 8, stage | 18741 orders at the end | 4ac156f5
 windows, without motion, scene 9, done, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 9, done, page | 0 orders at the end | 222b50d7
+windows, without motion, scene 9, done, page | 0 orders at the end | 0379bc9e
 windows, without motion, scene 9, done, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 9, done, stage | 25470 orders at the end | 7c317db4
+windows, without motion, scene 9, done, stage | 20922 orders at the end | 18e83b56
 windows, without motion, scene 9, glass | 2 orders at the end | 93ab7674
-windows, without motion, scene 9, page | 0 orders at the end | d97ef3d8
+windows, without motion, scene 9, page | 0 orders at the end | ea72e344
 windows, without motion, scene 9, s3 | 73 orders at the end | 45a0a317
-windows, without motion, scene 9, stage | 22950 orders at the end | 9dda3cc5
+windows, without motion, scene 9, stage | 18847 orders at the end | 07a3ff98
 windows, without motion, the cover again, glass | 2 orders at the end | 93ab7674
-windows, without motion, the cover again, page | 0 orders at the end | 936f98b6
+windows, without motion, the cover again, page | 0 orders at the end | 297c7376
 windows, without motion, the cover again, s3 | 73 orders at the end | 45a0a317
-windows, without motion, the cover again, stage | 86726 orders at the end | 289fe385
+windows, without motion, the cover again, stage | 63468 orders at the end | 39473501
 windows, without motion, the last piece, glass | 2 orders at the end | 93ab7674
-windows, without motion, the last piece, page | 0 orders at the end | e21088f8
+windows, without motion, the last piece, page | 0 orders at the end | 0bf63570
 windows, without motion, the last piece, s3 | 73 orders at the end | 45a0a317
-windows, without motion, the last piece, stage | 188 orders at the end | 8e174b04
+windows, without motion, the last piece, stage | 164 orders at the end | 1b4b4fca
 windows, without motion, the light again, glass | 2 orders at the end | 93ab7674
-windows, without motion, the light again, page | 0 orders at the end | 7079c441
+windows, without motion, the light again, page | 0 orders at the end | 85fd8be2
 windows, without motion, the light again, s3 | 73 orders at the end | 45a0a317
-windows, without motion, the light again, stage | 69118 orders at the end | 9d6c8bd4
+windows, without motion, the light again, stage | 56188 orders at the end | 749f783e
