@@ -13,9 +13,9 @@ precision highp float;precision highp int;precision highp usampler2D;
   const HEIGHT = HEAD + `uniform uvec2 at,right,up;uniform int cap;out uint T;
 void main(){uvec2 p=uvec2(gl_FragCoord.xy),q=at+right*p.x+up*p.y,s=uvec2(0);for(int t=1;t<cap;t++){s+=q;if(((s.x^s.y)|(s.x^(0u-s.x-s.y)))<0x80000000u){T=uint(t);return;}}T=uint(cap);}`;
   /* then its colour, with the light from the upper left: a step throws a shadow, and has a bright side */
-  const LIGHT = HEAD + `uniform usampler2D land;uniform int fine,r;uniform vec3 stop[${STOPS}],side[3];out vec4 o;
+  const LIGHT = HEAD + `uniform usampler2D land;uniform int fine,r,rim;uniform vec3 stop[${STOPS}],side[3];out vec4 o;
 float at(ivec2 p,float t){ivec2 z=textureSize(land,0);return p.x<0||p.y<0||p.x>=z.x||p.y>=z.y?t:float(texelFetch(land,p,0).r);}
-void main(){ivec2 p=ivec2(gl_FragCoord.xy)*fine;vec3 sum=vec3(0);int e=r*fine;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy)*fine+rim;vec3 sum=vec3(0);int e=r*fine;
 for(int j=0;j<fine;j++)for(int i=0;i<fine;i++){ivec2 q=p+ivec2(i,j);float t=at(q,1.),a=at(q+ivec2(-e,e),t),b=at(q+3*ivec2(-e,e),t),c=at(q+ivec2(e,-e),t),u=min(${(STOPS - 1.001).toFixed(3)},log2(t)*${STEP}),k=1.;int n=int(u);
 if(a>t)k*=.7;else if(b>t)k*=.86;if(a<t)k*=1.16;if(c<t)k*=.9;sum+=clamp(mix(stop[n],stop[n+1],u-float(n))*k+(k>1.?14./255.:0.),0.,1.);}
 vec3 f=vec3(gl_FragCoord.xy,1);float d=min(dot(side[0],f),min(dot(side[1],f),dot(side[2],f)));o=vec4(sum/float(fine*fine),1)*clamp(d+.5,0.,1.);}`;
@@ -24,21 +24,22 @@ vec3 f=vec3(gl_FragCoord.xy,1);float d=min(dot(side[0],f),min(dot(side[1],f),dot
     constructor(el, lost) {
       const c = this.c = document.createElement('canvas'), g = this.g = c.getContext('webgl2', { antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true }); if (!g || Flat.slow(g)) throw 0;
       const make = (src, names) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, CORNERS], [g.FRAGMENT_SHADER, src]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw 0; const u = { p }; for (const n of names) u[n] = g.getUniformLocation(p, n); return u; };
-      this.height = make(HEIGHT, ['at', 'right', 'up', 'cap']); this.light = make(LIGHT, ['land', 'fine', 'r', 'stop', 'side']); this.fine = 2; this.tried = false; this.W = this.H = 0;
+      this.height = make(HEIGHT, ['at', 'right', 'up', 'cap']); this.light = make(LIGHT, ['land', 'fine', 'r', 'rim', 'stop', 'side']); this.fine = 2; this.tried = false; this.W = this.H = 0;
       this.t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, this.t); for (const k of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, k, g.NEAREST); this.f = g.createFramebuffer(); g.disable(g.DITHER);
       c.className = 'glass'; c.setAttribute('aria-hidden', 'true'); el.before(c); el.classList.add('onglass'); c.addEventListener('webglcontextlost', () => { c.remove(); el.classList.remove('onglass'); lost(); });
     }
-    size(W, H) { const { c, g, fine } = this; c.width = this.W = W; c.height = this.H = H; g.texImage2D(g.TEXTURE_2D, 0, g.R16UI, W * fine, H * fine, 0, g.RED_INTEGER, g.UNSIGNED_SHORT, null); g.bindFramebuffer(g.FRAMEBUFFER, this.f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, this.t, 0); }
+    /* the heights go on a little beyond the window, so that the light on a step reaches its edge */
+    size(W, H) { const { c, g, fine, r } = this, rim = this.rim = 3 * r * fine; c.width = this.W = W; c.height = this.H = H; g.texImage2D(g.TEXTURE_2D, 0, g.R16UI, W * fine + 2 * rim, H * fine + 2 * rim, 0, g.RED_INTEGER, g.UNSIGNED_SHORT, null); g.bindFramebuffer(g.FRAMEBUFFER, this.f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, this.t, 0); }
     paint(v, stops) {
-      const { g, height: A, light: B } = this, W = Math.round(v.w * v.d), H = Math.round(v.h * v.d); if (W !== this.W || H !== this.H) this.size(W, H);
+      const { g, height: A, light: B } = this, W = Math.round(v.w * v.d), H = Math.round(v.h * v.d), r = Math.max(1, Math.round(v.d * 1.4)); if (W !== this.W || H !== this.H || r !== this.r) { this.r = r; this.size(W, H); }
       /* four samples for every point of the screen, where the card has the strength for it. It is asked once */
       if (!this.tried) { this.tried = true; const one = new Uint8Array(4), ask = () => { const t = performance.now(); this.draw(v, stops, W, H, A, B); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, one); return performance.now() - t; }; ask(); if (Math.min(ask(), ask()) > 5) { this.fine = 1; this.size(W, H); } }
       this.draw(v, stops, W, H, A, B);
     }
     draw(v, stops, W, H, A, B) {
-      const { g, fine } = this, u = x => Math.round((x - Math.floor(x)) * 4294967296) >>> 0, s = v.s * v.d * fine, a = v.y / RISE + (.5 - H * fine / 2) / s / RISE, x = v.x + (.5 - W * fine / 2) / s, da = 1 / s / RISE;
-      g.useProgram(A.p); g.bindFramebuffer(g.FRAMEBUFFER, this.f); g.viewport(0, 0, W * fine, H * fine); g.uniform2ui(A.at, u(a), u(1 - a / 2 - x)); g.uniform2ui(A.right, 0, u(-1 / s)); g.uniform2ui(A.up, u(da), u(-da / 2)); g.uniform1i(A.cap, cap(v)); g.drawArrays(g.TRIANGLES, 0, 3);
-      g.useProgram(B.p); g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); g.uniform1i(B.fine, fine); g.uniform1i(B.r, Math.max(1, Math.round(v.d * 1.4))); g.uniform3fv(B.stop, stops.flat().map(q => q / 255));
+      const { g, fine, r, rim } = this, w = W * fine + 2 * rim, h = H * fine + 2 * rim, u = x => Math.round((x - Math.floor(x)) * 4294967296) >>> 0, s = v.s * v.d * fine, a = v.y / RISE + (.5 - h / 2) / s / RISE, x = v.x + (.5 - w / 2) / s, da = 1 / s / RISE;
+      g.useProgram(A.p); g.bindFramebuffer(g.FRAMEBUFFER, this.f); g.viewport(0, 0, w, h); g.uniform2ui(A.at, u(a), u(1 - a / 2 - x)); g.uniform2ui(A.right, 0, u(-1 / s)); g.uniform2ui(A.up, u(da), u(-da / 2)); g.uniform1i(A.cap, cap(v)); g.drawArrays(g.TRIANGLES, 0, 3);
+      g.useProgram(B.p); g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); g.uniform1i(B.fine, fine); g.uniform1i(B.r, r); g.uniform1i(B.rim, rim); g.uniform3fv(B.stop, stops.flat().map(q => q / 255));
       /* the distance to each side of the triangle, in points of the screen from the lower left corner */
       const z = v.s * v.d, X = (.5 - v.x) * z + W / 2, Y = (0 - v.y) * z + H / 2, i = v.inset * v.d; g.uniform3fv(B.side, [0, 1, -Y - i, RISE, -.5, -(X - z / 2) * RISE + Y / 2 - i, -RISE, -.5, (X + z / 2) * RISE + Y / 2 - i]); g.drawArrays(g.TRIANGLES, 0, 3);
     }

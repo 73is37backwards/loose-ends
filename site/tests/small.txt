@@ -10,7 +10,7 @@ a=-1
 a - -b
     <math><mrow translate="no"><mi>a</mi><mo>−</mo><mo form="prefix">−</mo><mi>b</mi></mrow></math>
 x^{-1}
-    <math><mrow translate="no"><msup><mi>x</mi><mrow><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></mrow></msup></mrow></math>
+    <math><mrow translate="no"><msup><mi>x</mi><mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></mrow></msup></mrow></math>
 n!
     <math><mrow translate="no"><mi>n</mi><mo>!</mo></mrow></math>
 3.14x
@@ -48,15 +48,15 @@ a,b;c
 a*b
     <math><mrow translate="no"><mi>a</mi><mo>∗</mo><mi>b</mi></mrow></math>
 \sum_{i=1}^n i
-    <math><mrow translate="no"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>i</mi></mrow></math>
+    <math><mrow translate="no"><munderover><mo lspace="0" rspace="0">∑</mo><mrow><mi>i</mi><mo lspace="0" rspace="0">=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mspace width=".17em"/><mi>i</mi></mrow></math>
 \sum_i
-    <math><mrow translate="no"><munder><mo>∑</mo><mi>i</mi></munder></mrow></math>
+    <math><mrow translate="no"><munder><mo lspace="0" rspace="0">∑</mo><mi>i</mi></munder></mrow></math>
 \prod^n
-    <math><mrow translate="no"><mover><mo>∏</mo><mi>n</mi></mover></mrow></math>
+    <math><mrow translate="no"><mover><mo lspace="0" rspace="0">∏</mo><mi>n</mi></mover></mrow></math>
 \int_0^1 f
-    <math><mrow translate="no"><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi></mrow></math>
+    <math><mrow translate="no"><msubsup><mo lspace="0" rspace="0">∫</mo><mn>0</mn><mn>1</mn></msubsup><mspace width=".17em"/><mi>f</mi></mrow></math>
 \bigcup_{i} A_i
-    <math><mrow translate="no"><munder><mo>⋃</mo><mrow><mi>i</mi></mrow></munder><msub><mi>A</mi><mi>i</mi></msub></mrow></math>
+    <math><mrow translate="no"><munder><mo lspace="0" rspace="0">⋃</mo><mrow><mi>i</mi></mrow></munder><mspace width=".17em"/><msub><mi>A</mi><mi>i</mi></msub></mrow></math>
 \max_{x} f
     <math><mrow translate="no"><munder><mi>max</mi><mrow><mi>x</mi></mrow></munder><mspace width=".17em"/><mi>f</mi></mrow></math>
 \limsup_n a_n
@@ -82,7 +82,7 @@ n \mod 2
 \frac12
     <math><mrow translate="no"><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>
 \frac{a+b}{c}
-    <math><mrow translate="no"><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
+    <math><mrow translate="no"><mfrac><mrow><mi>a</mi><mo lspace="0" rspace="0">+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
 \dfrac{1}{\sqrt{2}}
     <math><mrow translate="no"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></mrow></math>
 \binom{n}{k}
@@ -92,9 +92,9 @@ n \mod 2
 \sqrt x
     <math><mrow translate="no"><msqrt><mi>x</mi></msqrt></mrow></math>
 \widehat{f}
-    <math><mrow translate="no"><mover accent="true"><mrow><mi>f</mi></mrow><mo stretchy="true">^</mo></mover></mrow></math>
+    <math><mrow translate="no"><mover accent="true" class="f"><mrow><mi>f</mi></mrow><mo>ˆ</mo></mover></mrow></math>
 \hat f
-    <math><mrow translate="no"><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover></mrow></math>
+    <math><mrow translate="no"><mover accent="true" class="f"><mi>f</mi><mo>ˆ</mo></mover></mrow></math>
 \overline{ab}
     <math><mrow translate="no"><mover accent="true"><mrow><mi>a</mi><mi>b</mi></mrow><mo>¯</mo></mover></mrow></math>
 \bar z
@@ -118,17 +118,17 @@ a\pmod{n}
 \left(\frac ab\right)
     <math><mrow translate="no"><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow></mrow></math>
 \left. x \right|
-    <math><mrow translate="no"><mrow><mi>x</mi><mo>|</mo></mrow></mrow></math>
+    <math><mrow translate="no"><mrow><mi>x</mi><mo class="big" stretchy="false">|</mo></mrow></mrow></math>
 \left\{ x \right\}
-    <math><mrow translate="no"><mrow><mo>{</mo><mi>x</mi><mo>}</mo></mrow></mrow></math>
+    <math><mrow translate="no"><mrow><mo class="big" stretchy="false">{</mo><mi>x</mi><mo class="big" stretchy="false">}</mo></mrow></mrow></math>
 \bigl(a+b\bigr)^2
-    <math><mrow translate="no"><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+    <math><mrow translate="no"><msup><mrow><mo class="big" stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo class="big" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math>
 \Bigl[ x \Bigr]
-    <math><mrow translate="no"><mrow><mo>[</mo><mi>x</mi><mo>]</mo></mrow></mrow></math>
+    <math><mrow translate="no"><mrow><mo class="big" stretchy="false">[</mo><mi>x</mi><mo class="big" stretchy="false">]</mo></mrow></mrow></math>
 \big| x \big|
     <math><mrow translate="no"><mo>|</mo><mi>x</mi><mo>|</mo></mrow></math>
 \bigl\lfloor x \bigr\rfloor
-    <math><mrow translate="no"><mrow><mo>⌊</mo><mi>x</mi><mo>⌋</mo></mrow></mrow></math>
+    <math><mrow translate="no"><mrow><mo class="big" stretchy="false">⌊</mo><mi>x</mi><mo class="big" stretchy="false">⌋</mo></mrow></mrow></math>
 \begin{cases} a & b \\ c & d \end{cases}
     <math><mrow translate="no"><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></mrow></mrow></math>
 \begin{matrix} 1 & 2 \\ 3 & 4 \\ \end{matrix}
@@ -156,13 +156,13 @@ a < b > c
 n^{\log n}
     <math><mrow translate="no"><msup><mi>n</mi><mrow><mrow><mi>log</mi><mspace width=".17em"/><mi>n</mi></mrow></mrow></msup></mrow></math>
 \sum_{n \le x} \tau(n) \sim x\log x
-    <math><mrow translate="no"><munder><mo>∑</mo><mrow><mi>n</mi><mo>≤</mo><mi>x</mi></mrow></munder><mi>τ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>∼</mo><mi>x</mi><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
+    <math><mrow translate="no"><munder><mo lspace="0" rspace="0">∑</mo><mrow><mi>n</mi><mo lspace="0" rspace="0">≤</mo><mi>x</mi></mrow></munder><mspace width=".17em"/><mi>τ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>∼</mo><mi>x</mi><mspace width=".17em"/><mi>log</mi><mspace width=".17em"/><mi>x</mi></mrow></math>
 10^{6}
     <math><mrow translate="no"><msup><mn>10</mn><mrow><mrow><mn>6</mn></mrow></mrow></msup></mrow></math>
 -
     <math><mrow translate="no"><mo form="prefix">−</mo></mrow></math>
 \lim_{x \to 0} -x
-    <math><mrow translate="no"><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mspace width=".17em"/><mo form="prefix">−</mo><mi>x</mi></mrow></math>
+    <math><mrow translate="no"><munder><mi>lim</mi><mrow><mi>x</mi><mo lspace="0" rspace="0">→</mo><mn>0</mn></mrow></munder><mspace width=".17em"/><mo form="prefix">−</mo><mi>x</mi></mrow></math>
 \exp x, y
     <math><mrow translate="no"><mi>exp</mi><mspace width=".17em"/><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow></math>
 |\log x|
@@ -172,9 +172,9 @@ a \cdot \log x
 =_a^b
     <math><mrow translate="no"><msubsup><mo>=</mo><mi>a</mi><mi>b</mi></msubsup></mrow></math>
 \hat f_1^2
-    <math><mrow translate="no"><msubsup><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><mover accent="true" class="f"><mi>f</mi><mo>ˆ</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \widehat{f}_1^2
-    <math><mrow translate="no"><msubsup><mover accent="true"><mrow><mi>f</mi></mrow><mo stretchy="true">^</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><mover accent="true" class="f"><mrow><mi>f</mi></mrow><mo>ˆ</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \bar z_1^2
     <math><mrow translate="no"><msubsup><mover accent="true"><mi>z</mi><mo>¯</mo></mover><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \pmod{n}_1^2
@@ -204,15 +204,15 @@ a \cdot \log x
 \text{a}_1^2
     <math><mrow translate="no"><msubsup><mi mathvariant="normal">a</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \left(x\right)_1^2
-    <math><mrow translate="no"><msubsup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><mrow><mo class="big" stretchy="false">(</mo><mi>x</mi><mo class="big" stretchy="false">)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \bigl(x\bigr)_1^2
-    <math><mrow translate="no"><msubsup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><mrow><mo class="big" stretchy="false">(</mo><mi>x</mi><mo class="big" stretchy="false">)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \begin{cases}a\end{cases}_1^2
     <math><mrow translate="no"><msubsup><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd></mtr></mtable></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \le_1^2
     <math><mrow translate="no"><msubsup><mo>≤</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \int_1^2
-    <math><mrow translate="no"><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><mo lspace="0" rspace="0">∫</mo><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \min_1^2
     <math><mrow translate="no"><munderover><mi>min</mi><mn>1</mn><mn>2</mn></munderover></mrow></math>
 \inf_1
@@ -240,7 +240,7 @@ x_12^34
 \frac345
     <math><mrow translate="no"><mfrac><mn>3</mn><mn>4</mn></mfrac><mn>5</mn></mrow></math>
 in a line of its own
-    <math display="block"><mrow translate="no"><mi>x</mi></mrow></math>
+    <span class="eq"><math displaystyle="true"><mrow translate="no"><mi>x</mi></mrow></math></span>
 \foo
     stops: ValueError unknown TeX command \foo in '\\foo'
 {a
@@ -1397,10 +1397,10 @@ tour.html 644
 <math>
 <mrow translate="no">
 <munderover>
-<mo>∑</mo>
+<mo lspace="0" rspace="0">∑</mo>
 <mrow>
 <mi>k</mi>
-<mo>=</mo>
+<mo lspace="0" rspace="0">=</mo>
 <mn>1</mn>
 </mrow>
 <mrow>
@@ -1409,16 +1409,18 @@ tour.html 644
 </mrow>
 </mrow>
 </munderover>
+<mspace width=".17em"/>
 <msub>
 <mi>a</mi>
 <mi>k</mi>
 </msub>
 <mo>≤</mo>
 <msubsup>
-<mo>∫</mo>
+<mo lspace="0" rspace="0">∫</mo>
 <mn>0</mn>
 <mn>1</mn>
 </msubsup>
+<mspace width=".17em"/>
 <mi>f</mi>
 <mo stretchy="false">(</mo>
 <mi>x</mi>
@@ -1431,10 +1433,10 @@ tour.html 644
 <math>
 <mrow translate="no">
 <munderover>
-<mo>∑</mo>
+<mo lspace="0" rspace="0">∑</mo>
 <mrow>
 <mi>k</mi>
-<mo>=</mo>
+<mo lspace="0" rspace="0">=</mo>
 <mn>1</mn>
 </mrow>
 <mrow>
@@ -1443,16 +1445,18 @@ tour.html 644
 </mrow>
 </mrow>
 </munderover>
+<mspace width=".17em"/>
 <msub>
 <mi>a</mi>
 <mi>k</mi>
 </msub>
 <mo>≤</mo>
 <msubsup>
-<mo>∫</mo>
+<mo lspace="0" rspace="0">∫</mo>
 <mn>0</mn>
 <mn>1</mn>
 </msubsup>
+<mspace width=".17em"/>
 <mi>f</mi>
 <mo stretchy="false">(</mo>
 <mi>x</mi>
@@ -1486,7 +1490,8 @@ tour.html 644
 A "second" line, it's with <span>
 <code>code &lt; $5</code>
 </span> and a * star,<br>broken here,<br>and there.</p>
-<math display="block">
+<span class="eq">
+<math displaystyle="true">
 <mrow translate="no">
 <mfrac>
 <mrow>
@@ -1500,6 +1505,7 @@ A "second" line, it's with <span>
 <mi>c</mi>
 </mrow>
 </math>
+</span>
 <h3>A <em>small</em> heading</h3>
 <div class="scroll">
 <table>
@@ -1596,11 +1602,6 @@ theorem x : 1 &lt; 2</code>
 <div>
 <dt>Field</dt>
 <dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved, <em>fully</em>
-</dd>
 </div>
 <div>
 <dt>Author of the result</dt>
@@ -1824,10 +1825,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Number theory</dd>
 </div>
 <div>
-<dt>Status</dt>
-<dd>Refuted</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Turán, 1952</dd>
 </div>
@@ -2036,10 +2033,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Number theory</dd>
 </div>
 <div>
-<dt>Status</dt>
-<dd>Partial</dd>
-</div>
-<div>
 <dt>Author of the result</dt>
 <dd>A. Person (the first half)</dd>
 </div>
@@ -2234,10 +2227,6 @@ theorem x : 1 &lt; 2</code>
 <div>
 <dt>Field</dt>
 <dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved</dd>
 </div>
 <div>
 <dt>Source</dt>
@@ -2453,10 +2442,6 @@ theorem x : 1 &lt; 2</code>
 <div>
 <dt>Field</dt>
 <dd>Probability</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved</dd>
 </div>
 <div>
 <dt>Source</dt>
@@ -2844,10 +2829,6 @@ theorem x : 1 &lt; 2</code>
 <dd>Geometry</dd>
 </div>
 <div>
-<dt>Status</dt>
-<dd>Refuted</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Moser, 1948</dd>
 </div>
@@ -3040,10 +3021,6 @@ written by hand
 <dd>Analysis</dd>
 </div>
 <div>
-<dt>Status</dt>
-<dd>Proved</dd>
-</div>
-<div>
 <dt>Source</dt>
 <dd>Zelinsky, 1976</dd>
 </div>
@@ -3230,10 +3207,6 @@ written by hand
 <div>
 <dt>Field</dt>
 <dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved</dd>
 </div>
 <div>
 <dt>Source</dt>

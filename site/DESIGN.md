@@ -13,7 +13,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `control-line` A control is a word on a line. The line is 3px of ink. Pointing at the control turns it over: a line rises and fills the word, a filled button drains into its line. What is chosen stays filled.
 - The search reads the whole text of every problem, forgives slips of the pen, and puts the best match first. ✓ `search-reason` A card that is there for something it does not show says what, in the place of its year and names, and the words that were found are marked.
 - ✓ `one-order` Any drawing with many see-through shapes goes to the graphics card in one order. Safari paints them too slowly one by one.
-- ✓ `map-lens` On the map of shapes, the lens beside the mark is always whole and never lies on a red point: it turns around the mark to a free place.
+- ✓ `map-lens` On the map of shapes, the lens goes with the mark as if both were one piece. It turns around the mark only where it would be cut or, once the hand rests, where it hides a red point; so at rest it is always whole and never lies on a red point.
 - ✓ `map-border` Nothing is painted outside the border of the map, and two red points never touch.
 - ✓ `map-name` The name of the edge lies whole on the strip it names, away from the lens, and goes with the map.
 - ✓ `map-pace` A view that travels is in the same place after the same time, on a screen of 60 or of 120 frames a second.
@@ -40,17 +40,24 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - A chart keeps a margin wide enough for its marker, and every line has its name at its end. ✓ `chart-names` The marker of a chart never covers a name: the names make way for it. No name covers another. Dotted lines are made of round points at equal distances along the curve.
 - ✓ `label-gap` A number beside a point keeps the same gap when the point grows.
 - ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all”, which is a word in a line of text.
+- ✓ `formula-place` The text of a problem is one column of 45rem: the answer in large letters, the exact statement in grey, then the sections. A formula on its own line starts 24px in, on the left, never in the middle, and is never cut on a computer. Nothing is said twice on a page.
+- ✓ `menu-whole` On a computer a menu shows all it has, without a scroll bar of its own; if the window is low, the page scrolls.
 - ✓ `icon-centre` A picture inside a button is in its middle, at rest and when the button is pointed at.
 
 ## Motion
 
-- Things travel; they do not appear. A triangle opens from one of its corners and closes into it. A line grows from the point it starts at. A point slides along the circle.
+- Things travel; they do not appear. A triangle is woven by a thread: its loose end leaves one corner, goes round the second and runs to the third, and it goes back the same way (`Flat.thread`). A line grows from the point it starts at. A point slides along the circle.
 - ✓ `no-wait` Nothing waits. A control answers in the next frame. No timers before something is shown.
 - ✓ `story-scroll` The scroll chooses the scene of a story, forwards and backwards, and the drawing goes there in one movement. It never starts and turns back: near the border between two scenes small touches change nothing.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
-- ✓ `rest` At rest nothing is drawn, except the circle that turns.
+- ✓ `rest` At rest nothing is drawn, except the circle and the flower of numbers, which never stop turning. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
+- ✓ `explain` What is explained when the pointer rests on it waits for .075s, so that on the way across a drawing nothing starts.
+- ✓ `still-mouse` Only a mouse that moves points at something. The page that scrolls under it does not, and while a drawing changes it answers to nothing: what is pointed at is shown when every part has its place and its colour, and comes back before the next change.
+- ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
+- ✓ `no-jumps` What a hand moves goes without jumps: a red point draws the mark little by little, the map stops slowly at the end of the land, and keeps its speed when the hand lets go.
+- ✓ `hand-note` A note by hand shows once what a drawing answers to, only to who has a pointer. It writes itself, points, and is gone in eight seconds, or as soon as the drawing is touched. It never covers a word. Who starts the race before has it when the race is over.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 
 ## Words
@@ -63,7 +70,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - One thing at a time. The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section.
-- Where the first action is to go on reading, it is not a button: a quiet line of text with the thin arrow of the note, pointing down.
+- Where the first action is to go on reading, nothing says so: the page shows that it goes on.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
