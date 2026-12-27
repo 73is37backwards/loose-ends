@@ -60,7 +60,7 @@
     const strip = arc(y[0] - Math.cos(r + g) / 2, y[1] - Math.sin(r + g) / 2, .5, r + g, r + g + s, 2), web = [...Array.from({ length: 13 }, (_, i) => { const t = r * (i / 6 - 1), c = Math.cos(t), z = Math.sin(t); return [-tip * c, -tip * z, (1 - tip) * c, (1 - tip) * z]; }), ...strip.map((p, i) => [...p, strip[2 - i][0], -strip[2 - i][1]])];
     const V = [...up.slice(1, -1), [-tip, 0], ...up.slice(1, -1).reverse().map(p => [p[0], -p[1]]), [1 - tip, 0]], bow = (R, w, n) => R * R * (w - n * Math.sin(w / n));
     /* the area is that of the corners and of the thin slices between them and the arcs */
-    return { V, web, tip, r, area: area(V) + bow(1 - tip, r, 90) + bow(.5, s, 6) + bow(tip, r, 24) };
+    return { V, web, tip, r, high: Math.max(...V.map(p => p[1])), area: area(V) + bow(1 - tip, r, 90) + bow(.5, s, 6) + bow(tip, r, 24) };
   };
   /* A shape of the same width 1 all around is given by how much rounder it is on one side than on the opposite one: a number from -1 to 1 for each direction
      of half a turn, whose sum closes the outline. A hand that pulls changes it, and what is left is again such a shape */

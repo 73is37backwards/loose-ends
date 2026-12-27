@@ -4,12 +4,12 @@
   const RAD = Math.PI / 180, UP = Math.PI / 2, DOWN = -UP, win = (e, a, b) => swing((e - a) / (b - a)), turned = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
   /* One movement goes through the whole page: s says where it is, from scene 0 to scene 7. Whatever is drawn follows from s, so it runs forwards and backwards
      and can turn round at any moment. On top of that comes what the hand does */
-  const TIME = [1.7, .8, 2.7, 4, 3.6, 2.2, 1.7], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
+  const TIME = [2.6, .8, 2.7, 4.2, 5, 2.6, 1.9], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
   /* Twice a thread waits for a hand to swing it: where in the movement it waits, where its swing ends, and by how many degrees it goes. Who does nothing sees it go by itself */
   const SWING = { 2: [.3, .7, 90], 4: [.44, .74, 60] }, PATIENCE = 5200; let hold = null, timer = 0, swung = null;
 
   /* ---- shapes. A square and its quarter have their corner at the origin; what hangs on the right side has its hook there and lies along the x axis ---- */
-  const SQ = F.moved(F.SQUARE, -.5, -.5), SQT = F.table(SQ), QU = F.moved(F.QUARTER, -.5, -.5), PLATE = F.moved(F.SQUARE, 0, -.5), DISC = F.moved(F.DISC, 0, -.5), DT = F.table(DISC), HT = F.table(F.HEXAGON), LT = F.table(F.LIMIT), NEAR = F.close(54, 2.4), NT = F.table(NEAR.V);
+  const SQ = F.moved(F.SQUARE, -.5, -.5), SQT = F.table(SQ), QU = F.moved(F.QUARTER, -.5, -.5), PLATE = F.moved(F.SQUARE, 0, -.5), DISC = F.moved(F.DISC, 0, -.5), DT = F.table(DISC), LT = F.table(F.LIMIT);
   const BASE = { 2: [SQ, SQT], 3: [F.FINE.quarter, F.table(F.QUARTER)], 6: [F.FINE.limit, LT] };
   const HELD = { quarter: F.threads(F.table(F.QUARTER)), disc: F.threads(DT), limit: F.threads(LT) };
 
@@ -34,29 +34,41 @@
   const level = { cut: 0, cam: 0, n: 0, want: 0, t: 0, from: null, again: false };
 
   /* ---- where things stand ---- */
-  let W = 0, H = 0, L = 0, side = true, cams = [], BAR = 12;
+  let W = 0, H = 0, L = 0, side = true, cams = [], BAR = 12, FLOOR = 1, FALL = 7;
   function plan(w, h) {
     W = w; H = h; side = innerWidth > 860 || innerHeight < 500; const top = side ? 88 : 72, low = side ? 32 : 12, col = $('[data-s=thick]>div').getBoundingClientRect(), box = $('.bench').getBoundingClientRect(); L = side ? col.right - box.left + 48 : 0; const A = W - L, tall = H - top - low; BAR = Math.max(9, Math.min(16, Math.min(W, H) * .016));
     const q = $('[data-s=wheels]>div'), r = q.getBoundingClientRect(), end = side ? r.bottom - q.parentElement.getBoundingClientRect().top + (H < 500 ? 14 : 48) : top + 28, base = H - low - BAR, U = Math.max(56, Math.min(base - end - BAR, W / (side ? 3.1 : 2.1))), mid = top + tall / 2;
     const cam = (u, x, y0, y1, yc = mid) => ({ u, x, y: yc + (y0 + y1) / 2 * u }), stand = cam(Math.min((tall - 2 * BAR) / 1.6, A / 2.36), L + A * .42, 0, 1.55), hang = cam(Math.min(tall / 2.02, A / 3.5), L + A * .5, -.16, 1.86), one = cam(Math.min((tall - 2 * BAR) / 1.28, A / 1.6), L + A * .47, 0, 1.1);
     cams = [{ u: U, x: W / 2, y: side ? base : (end + base + U + BAR) / 2 }, stand, stand, stand, hang, hang, one, one];
+    /* how far below the table the picture ends: what leaves goes at least as far, and what falls is there in time */ FLOOR = Math.max(...cams.slice(1).map(c => (H - c.y) / c.u)) + .2; FALL = Math.max(7, 3.2 * (FLOOR + 1.2));
   }
   const CAM = [[0, .55], [0, 1], [0, 1], [.05, .5], [0, 1], [.1, .65], [0, .5]];
   const camera = (k, e) => { const a = cams[k], b = cams[k + 1], q = win(e, ...CAM[k]); return { u: Math.exp(mix(Math.log(a.u), Math.log(b.u), q)), x: mix(a.x, b.x, q), y: mix(a.y, b.y, q) }; };
 
   /* ---- the picture at the moment s ---- */
-  const YB = 1.62, HANG = .3, ARM = .93, FALL = 7;
+  const YB = 1.62, HANG = .3, ARM = .93;
+  /* a square that rolls on its corners and has the distance d still to go to the right: how far it is turned */
+  const tumble = d => { const k = Math.floor(d); return k * UP + Math.acos(Math.max(-1, Math.min(1, (.5 - (d - k)) * Math.SQRT2))) - UP / 2; };
+  /* where a hook was when its shape came off: what falls does not follow the beam any more */
+  const off = [null, null], loosed = (i, h, t) => { if (t <= 0 || !off[i]) { off[i] = [h.x, h.y, h.s]; return h; } const k = Math.min(1, t / .12), o = off[i]; return { ...h, x: mix(h.x, o[0], k), y: mix(h.y, o[1], k), s: mix(h.s, o[2], k) }; };
   const fallen = (V, t, spin = 1, x = 0) => { if (t <= 0 || !V.length) return { V }; const c = F.middle(V), a = spin * t * 1.5, y = -FALL * t * t / 2; return { V: V.map(p => { const q = turned([p[0] - c[0], p[1] - c[1]], a); return [q[0] + c[0] + x * t, q[1] + c[1]]; }), y }; };
+  const X0 = (c, x) => c.x + c.u * x;
   function model(dt) {
     const k = Math.min(LAST - 1, Math.floor(s)), e = s - k, cam = camera(k, e), O = { cam, items: [], lines: [], pins: [], notes: [], table: { y: 0, l: L, r: W + 60, off: 0 }, board: { y: 1, l: -.86, r: 1.12, a: 0, off: 0 }, post: 1, hold: 0 }, item = (V, x, y, a, c = 'blue', more) => { const q = { V, x, y, a, c, ...more }; O.items.push(q); return q; };
     const now = (e, a) => (e - a) * TIME[k];
     /* threads grow from their first end. T: threads as x y x y, from: which end stays */
     const weave = (T, q, grow = 1) => { if (grow > 0) O.lines.push({ T, on: q, grow }); };
     if (k === 0) {
-      const out = win(e, 0, .62), far = W / cam.u / 2 + 1.2, main = wheels[0], flat = (Math.floor(-roll.x / (Math.PI / 2)) - 1) * Math.PI / 2, base = -roll.x;
-      for (const w of wheels) { if (!w.slot && e) continue; const a = base + w.turn - (w.slot ? Math.sign(w.slot) * out * far * 2 : 0), x = w.slot * GAP + w.r.ahead(DOWN - a) * -1 + (w.slot ? Math.sign(w.slot) * out * far : 0); if (Math.abs(x) * cam.u - cam.u > W / 2) { w.x = 1e9; continue; } w.x = x; w.a = a; const q = item(null, x, .5 + (F.reach(w.B, DOWN - a) - .5), a, 'blue', { B: w.B, wheel: w }); weave(F.threads(w.B, 20), q); }
-      if (e) { const a = mix(base + main.turn, flat, win(e, .05, 1)), B = F.mix(main.B, SQT, win(e, .3, .72)), q = item(null, 0, F.reach(B, DOWN - a), a, 'blue', { B }); if (e < .4) weave(F.threads(main.B, 20), q, 1 - win(e, 0, .3)); O.board.y = F.width(B, DOWN - a); }
-      O.table.l = mix(-60, L, win(e, 0, .4)); O.board.lpx = mix(-60, cams[1].x - .86 * cams[1].u, win(e, 0, .5)); O.board.rpx = mix(W + 60, cams[1].x + 1.12 * cams[1].u, win(e, .1, .6)); O.table.off = -roll.x / 2; O.board.off = roll.x / 2; O.post = win(e, .55, 1); O.wheels = !e; O.span = 1 - win(e, 0, .14);
+      /* everything rolls off to the right, and the last in the row is a square: it lifts the board at each of its corners. The table and the board end where the square has passed */
+      const first = cams[0], n = Math.ceil((W / first.u / 2 + .75) / GAP), way = Math.ceil(n * GAP), q = win(e, 0, .8), go = q * ((W - cams[1].x) / cams[1].u + 1 + (n - 1) * GAP), base = -roll.x; let end = null;
+      for (const w of wheels) { if (e && w.slot <= -n) continue; const a = base + w.turn - go * 2, x = w.slot * GAP + go - w.r.ahead(DOWN - a), y = F.reach(w.B, DOWN - a); if (!end || x > end.x) end = { x, y, a, B: w.B }; if (Math.abs(X0(cam, x) - W / 2) - cam.u > W / 2) { w.x = 1e9; continue; } w.x = x; w.a = a; weave(F.threads(w.B, 20), item(null, x, y, a, 'blue', { B: w.B, wheel: w })); }
+      if (e) {
+        const x = -way * (1 - q), a = tumble(way * (1 - q)), y = F.reach(SQT, DOWN - a); item(SQ, x, y, a); /* its width is shown from its last turn on */ O.wide = x > -1 ? F.width(SQT, DOWN - a) : 1;
+        /* the board lies on the square and on the last of the wheels, far out on the right */
+        let z = 0; for (let i = 0; i < 5; i++) z = Math.asin((F.reach(SQT, UP + z - a) - F.reach(end.B, UP + z - end.a) + (y - end.y) * Math.cos(z)) / (x - end.x)); O.board.a = z; O.board.y = (F.reach(SQT, UP + z - a) - x * Math.sin(z) + y * Math.cos(z)) / Math.cos(z);
+        const l = X0(cam, x - .86), d = L - l; O.board.lpx = Math.max(-60, l); O.table.l = Math.max(-60, L - (d + Math.hypot(d, 60)) / 2 * (1 - win(e, .6, 1)));
+      } else { O.table.l = O.board.lpx = -60; }
+      O.board.rpx = mix(W + 60, X0(cam, 1.12), win(e, .74, .96)); O.table.off = (go - roll.x) / 2; O.board.off = (go + roll.x) / 2; O.post = win(e, .78, 1); O.wheels = !e;
     }
     if (k === 1) {
       const a = spin.a, B = work && e > .7 ? F.mix(work.B, SQT, win(1 - e, 0, .3)) : SQT; O.main = item(null, 0, F.reach(B, DOWN - a), a, 'blue', { B }); O.board.y = F.width(B, DOWN - a); O.table.off = a * .56;
@@ -67,29 +79,33 @@
       if (tip) { const a = (90 - q) * RAD; O.lines.push({ T: HELD.quarter.filter(t => { const g = Math.atan2(t[1], t[0]); return g > a; }), on: O.main, grow: 1, dx: -.5, dy: -.5 }); if (e < .98) { O.knife = { on: O.main, a: pin, b: [pin[0] + Math.cos(a) * tip, pin[1] + Math.sin(a) * tip], grip: q < 90 ? tip : 0 }; O.pins.push([O.main, pin]); } }
     }
     if (k === 3) {
-      const up = win(e, .1, .46), g = win(e, 0, .1), y = mix(1, YB, up); O.post = 1 - win(e, 0, .1); O.board = { y, l: mix(-.86, -ARM, up), r: mix(1.12, ARM, up), a: 0, off: 0 }; O.table.y = -2 * win(e, .16, .5); O.wire = win(e, .1, .4); O.hold = win(e, .4, .52);
-      const hl = hook(0, y, O.hold, -ARM), hr = hook(1, y, O.hold, ARM), a = mix(0, -135 * RAD, win(e, .1, .5)) + hl.s, X = mix(-.5, hl.x, up), Y = mix(0, hl.y, up), left = O.left = item(F.QUARTER, X, Y, a); weave(HELD.quarter, left); if (!e) O.main = left; O.strings = [[mix(-.86, hl.ex, up), mix(1, hl.ey, up), X, Y, g]];
-      const deep = 2.6 * (1 - win(e, .16, .5)), x = hr.x, yy = hr.y - deep, q = win(e, .52, .76) * 180, c = slice(PLATE, [.5, 0], .5, q > 90 ? [[0, UP], [UP, q * RAD], [Math.PI, 1.5 * Math.PI], [1.5 * Math.PI, (q + 180) * RAD]] : [[0, q * RAD], [Math.PI, Math.PI + q * RAD]], [0, TAU]);
-      const right = O.right = q >= 180 ? hung(item, x, yy, DOWN + hr.s) : item(c.keep, x, yy, DOWN + hr.s); if (e > .16) O.strings.push([hr.ex, hr.ey, x, yy, 1]); let gold = 0; const t1 = .64, done = [q >= 90 ? now(e, t1) : 0, q >= 180 ? now(e, .76) : 0];
-      c.loose.forEach((V, i) => { const second = q > 90 && i % 2 === 1, t = done[second ? 1 : 0]; if (!t) gold += F.area(V); const w = V.map(p => turned(p, DOWN + hr.s)), f = fallen(w, t, i < c.loose.length / 2 ? 1 : -1, i < c.loose.length / 2 ? -.25 : .25); if (t < .95) item(f.V, x, yy + (f.y || 0), 0, 'sun'); });
+      /* a thread comes down and takes the board. The quarter is pulled up by its corner, and turns so that it touches neither the board nor the table */
+      const up = win(e, .1, .44), g = win(e, .02, .1), y = mix(1, YB, up), r = mix(1.12, ARM, up); O.post = 1 - win(e, 0, .1); O.board = { y, l: mix(-.86, -ARM, up), r, a: 0, off: 0 }; O.table.y = -FLOOR * win(e, .14, .34); O.wire = win(e, 0, .1); O.hold = win(e, .42, .52);
+      const hl = hook(0, y, O.hold, -ARM), hr = hook(1, y, O.hold, ARM), X = mix(-.5, hl.x, up), Y = hl.y * up * up, a = -135 * RAD * up ** 3.2 + hl.s, left = O.left = item(F.QUARTER, X, Y, a); weave(HELD.quarter, left); if (!e) O.main = left; O.strings = [[mix(-.86, hl.ex, up), hl.ey, X, Y, g]];
+      const deep = (1.4 + FLOOR) * (1 - win(e, .3, .5)), x = hr.x + r - ARM, yy = hr.y - deep, q = win(e, .52, .76) * 180, c = slice(PLATE, [.5, 0], .5, q > 90 ? [[0, UP], [UP, q * RAD], [Math.PI, 1.5 * Math.PI], [1.5 * Math.PI, (q + 180) * RAD]] : [[0, q * RAD], [Math.PI, Math.PI + q * RAD]], [0, TAU]);
+      const right = O.right = q >= 180 ? hung(item, x, yy, DOWN + hr.s) : item(c.keep, x, yy, DOWN + hr.s); if (e > .3) O.strings.push([hr.ex + r - ARM, hr.ey, x, yy, 1]); let gold = 0; const t1 = .64, done = [q >= 90 ? now(e, t1) : 0, q >= 180 ? now(e, .76) : 0];
+      c.loose.forEach((V, i) => { const second = q > 90 && i % 2 === 1, t = done[second ? 1 : 0]; if (!t) gold += F.area(V); if (V.length < 3) return; const w = V.map(p => turned(p, DOWN + hr.s)), side = Math.sign(F.middle(w)[0]), f = fallen(w, t, -side, side * 1.1); if (t < .95) item(f.V, x, yy + (f.y || 0), 0, 'sun'); });
       const grow = win(e, .46, .52); if (grow) { const m = [.5, 0], z = q * RAD, T = HELD.disc.filter(t => { const b = ((Math.atan2(t[1], t[0] - .5) % Math.PI) + Math.PI) % Math.PI; return b <= z; }); if (q < 180) weave(T, right); else weave(F.threads(mine.B, 20), right); if (q < 180 || e < .99 && !far(mine)) { if (q >= 180) m[0] = 0; O.knife = { on: right, a: [m[0] - Math.cos(z) * .5 * grow, -Math.sin(z) * .5 * grow], b: [m[0] + Math.cos(z) * .5 * grow, Math.sin(z) * .5 * grow] }; O.pins.push([right, m]); } }
       O.load = [Math.PI / 4, q >= 180 ? weigh() : F.area(c.keep) + gold]; if (e > .4) O.notes = [[left, O.load[0], win(e, .42, .52)], [right, O.load[1], win(e, .42, .52)]];
     }
     if (k === 4) {
-      O.post = 0; O.table.y = -9; O.wire = 1; O.hold = 1; O.board = { y: YB, l: -ARM, r: ARM, a: 0, off: 0 }; const hl = hook(0, YB, 1, -ARM), hr = hook(1, YB, 1, ARM), left = O.left = item(F.QUARTER, hl.x, hl.y, -135 * RAD + hl.s); weave(HELD.quarter, left); O.strings = [[hl.ex, hl.ey, hl.x, hl.y, 1], [hr.ex, hr.ey, hr.x, hr.y, 1]];
-      const m = win(e, .06, .34), q = win(e, .44, .74) * 60, a = DOWN + hr.s; let right, load;
-      if (q <= 0) { if (m) { const p = top(), B = F.mix(mine.B.map((v, i) => v - p[i % 2]), HT, m); right = item(null, hr.x, hr.y, a, 'blue', { B }); load = F.area(F.corners(B)); } else { right = hung(item, hr.x, hr.y, a); load = weigh(); } if (!m) weave(F.threads(mine.B, 20), right, 1 - win(e, 0, .06)); O.pullable = !e; }
-      else { const c = slice(F.HEXAGON, [0, 0], 1, [[-30 * RAD, (q - 30) * RAD]], [-60 * RAD, 60 * RAD, 1]), t = q < 60 ? 0 : now(e, .74); right = item(q < 60 ? c.keep : F.LIMIT, hr.x, hr.y, a); const f = fallen(c.loose[0].map(p => turned(p, a)), t, .6); if (e < 1) item(f.V, hr.x, hr.y + (f.y || 0), 0, 'sun'); load = q < 60 ? F.area(F.HEXAGON) : F.BEST; weave(HELD.limit.filter(t => Math.atan2(t[0] > t[2] ? t[1] : t[3], Math.max(t[0], t[2])) <= (q - 29.7) * RAD), right); }
-      O.right = right; const tip = win(e, .34, .44), z = (q - 30) * RAD; if (tip && e < .99) { O.knife = { on: right, a: [0, 0], b: [Math.cos(z) * tip, Math.sin(z) * tip], grip: q < 60 ? tip : 0 }; O.pins.push([right, [0, 0]]); } O.load = [Math.PI / 4, load]; O.notes = [[left, O.load[0], 1], [right, load, 1]];
+      O.post = 0; O.table.y = -9; O.wire = 1; O.hold = 1; O.board = { y: YB, l: -ARM, r: ARM, a: 0, off: 0 }; const hl = hook(0, YB, 1, -ARM), hr = hook(1, YB, 1, ARM), left = O.left = item(F.QUARTER, hl.x, hl.y, -135 * RAD + hl.s); weave(HELD.quarter, left);
+      /* the round shape comes off, and the thread goes down and brings up a hexagon */
+      const free = now(e, .02), deep = (1.7 + FLOOR) * (e < .2 ? win(e, .08, .2) : 1 - win(e, .2, .34)), q = win(e, .44, .74) * 60, a = DOWN + hr.s, y = hr.y - deep; let right, load, seen = 1; O.strings = [[hl.ex, hl.ey, hl.x, hl.y, 1], [hr.ex, hr.ey, hr.x, y, 1]]; O.pullable = !e;
+      if (e < .2) { const h = loosed(1, hr, free), z = Math.max(0, free); right = hung(item, h.x, h.y, DOWN + h.s); right.y -= FALL * z * z / 2; right.a -= z * .8; weave(F.threads(mine.B, 20), right); load = free > 0 ? 0 : weigh(); seen = 1 - win(e, 0, .02); if (free > .95) O.items.pop(); }
+      else if (q <= 0) { right = item(F.HEXAGON, hr.x, y, a); seen = win(e, .3, .36); load = F.area(F.HEXAGON) * win(e, .2, .34); }
+      else { const c = slice(F.HEXAGON, [0, 0], 1, [[-30 * RAD, (q - 30) * RAD]], [-60 * RAD, 60 * RAD, 1]), t = q < 60 ? 0 : now(e, .74); right = item(q < 60 ? c.keep : F.LIMIT, hr.x, hr.y, a); /* the number is away while the piece falls past it */ const past = now(e, .74); seen = 1 - win(past, -.14, 0) + win(past, .42, .6); const f = fallen(c.loose[0].map(p => turned(p, a)), t, .6); if (e < 1) item(f.V, hr.x, hr.y + (f.y || 0), 0, 'sun'); load = q < 60 ? F.area(F.HEXAGON) : F.BEST; weave(HELD.limit.filter(t => Math.atan2(t[0] > t[2] ? t[1] : t[3], Math.max(t[0], t[2])) <= (q - 29.7) * RAD), right); }
+      O.right = right; const tip = win(e, .34, .44), z = (q - 30) * RAD; if (tip && e < .99) { O.knife = { on: right, a: [0, 0], b: [Math.cos(z) * tip, Math.sin(z) * tip], grip: q < 60 ? tip : 0 }; O.pins.push([right, [0, 0]]); } O.load = [Math.PI / 4, load]; O.notes = [[left, O.load[0], 1], [right, e < .2 ? weigh() : e < .74 ? F.area(F.HEXAGON) : F.BEST, seen]];
     }
     if (k === 5) {
-      const down = win(e, .1, .62), y = mix(YB, 1, down); O.hold = 1 - win(e, 0, .3); O.post = 0; O.table.y = -2 * (1 - win(e, .14, .56)); O.board = { y, l: mix(-ARM, -.62, down), r: mix(ARM, .72, down), a: 0, off: 0 }; O.wire = 1 - win(e, .1, .4); const hl = hook(0, y, O.hold, -ARM), hr = hook(1, y, O.hold, ARM), t = now(e, .03);
-      if (t < 1) { const p = [hl.x, hl.y], a = -135 * RAD + hl.s, z = Math.max(0, t), m = F.middle(F.QUARTER), c0 = turned(m, a), c1 = turned(m, a + .75 * z); O.left = item(F.QUARTER, p[0] + c0[0] - c1[0], p[1] + c0[1] - c1[1] - FALL * z * z / 2, a + .75 * z); weave(HELD.quarter, O.left); O.strings = [[hl.ex, hl.ey, p[0], p[1], 1 - win(e, .02, .16)]]; } else O.strings = [];
-      const B = work && e > .85 ? F.mix(work.B, LT, win(1 - e, 0, .15)) : null, X = mix(hr.x, -.5, down), Y = mix(hr.y, .5, down), right = O.main = item(B ? null : F.LIMIT, X, Y, mix(DOWN + hr.s, 0, win(e, .1, .6)), 'blue', { B }); weave(HELD.limit, right); O.strings.push([mix(hr.ex, -.5, down), mix(hr.ey, 1, down), X, Y, 1 - win(e, .3, .5)]); O.gold = win(e, .7, 1); O.load = t > 0 ? [0, .1] : [Math.PI / 4, F.BEST]; const z = 1 - win(e, 0, .12); if (z) O.notes = t < 1 ? [[O.left, Math.PI / 4, z], [right, F.BEST, z]] : [];
+      const down = win(e, .1, .64), y = mix(YB, 1, down); O.hold = 1 - win(e, 0, .3); O.post = 0; O.board = { y, l: mix(-ARM, -.62, down), r: mix(ARM, .72, down), a: 0, off: 0 }; /* the board hangs until it lies on the shape */ O.wire = 1 - win(e, .66, .82); const hl = hook(0, y, O.hold, -ARM), hr = hook(1, y, O.hold, ARM), t = now(e, .03), hq = loosed(0, hl, t);
+      if (t < 1) { const p = [hq.x, hq.y], a = -135 * RAD + hq.s, z = Math.max(0, t), m = F.middle(F.QUARTER), c0 = turned(m, a), c1 = turned(m, a + .75 * z); O.left = item(F.QUARTER, p[0] + c0[0] - c1[0], p[1] + c0[1] - c1[1] - FALL * z * z / 2, a + .75 * z); weave(HELD.quarter, O.left); O.strings = [[hl.ex, hl.ey, hl.x, hl.y, 1 - win(e, .04, .2)]]; } else O.strings = [];
+      const B = work && e > .85 ? F.mix(work.B, LT, win(1 - e, 0, .15)) : null, X = mix(hr.x, -.5, down), Y = mix(hr.y, .5, down), turn = mix(DOWN + hr.s, 0, win(e, .1, .6)), right = O.main = item(B ? null : F.LIMIT, X, Y, turn, 'blue', { B }), at = mix(hr.ex, -.5, down); /* the table comes up under the shape */ O.table.y = Y - F.reach(LT, DOWN - turn) - FLOOR * (1 - win(e, .2, .64)); weave(HELD.limit, right); O.strings.push([at, y + at * Math.tan(beam.a * O.hold), X, Y, 1 - win(e, .64, .76)]); O.gold = win(e, .7, 1); O.load = t > 0 ? [0, .1] : [Math.PI / 4, F.BEST]; const z = 1 - win(e, 0, .12); if (z) O.notes = t < 1 ? [[O.left, Math.PI / 4, z], [right, F.BEST, z]] : [];
     }
     if (k === 6) {
-      const h = win(e, .1, .62), z = level.cut, C = z > 0 ? F.close(60 - 6 * 10 ** -z, 2.4 * 10 ** -z) : NEAR, V = h >= 1 ? C.V : null, B = V ? null : F.mix(work ? work.B : LT, NT, h); O.post = 0; O.board = { y: V ? 2 * Math.max(...C.V.map(p => p[1])) : F.width(B, DOWN), l: -.62, r: .72, a: 0, off: 0 };
-      const y = V ? O.board.y / 2 : F.reach(B, DOWN); O.main = item(V, -.5, y, 0, 'blue', { B, tip: V ? C : null }); if (e < .12) weave(HELD.limit, O.main, 1 - win(e, 0, .1)); if (e > .6) weave(C.web, O.main, win(e, .62, .95)); O.gold = 1 - win(e, 0, .12); O.near = C; O.deep = e >= 1 ? level.cam : 0; O.tip = h;
+      /* the flat sides tilt by a hair, and the threads go with them: at every moment this is one of the shapes with nothing to spare */
+      const h = win(e, .14, .8), z = level.cut, d = z > 0 ? 10 ** -z : Math.max(1e-6, h), C = F.close(60 - 6 * d, 2.4 * d), B = work && e < .14 ? F.mix(work.B, LT, win(e, 0, .13)) : null; O.post = 0; O.board = { y: B ? 1 : 2 * C.high, l: -.62, r: .72, a: 0, off: 0 };
+      O.main = item(e ? C.V : F.LIMIT, -.5, O.board.y / 2, 0, 'blue', { B, tip: C }); if (B) O.main.V = null; weave(C.web.slice(0, 13), O.main); weave(C.web.slice(13), O.main, win(e, .2, .5)); O.gold = 1 - win(e, 0, .14); O.near = C; O.deep = e >= 1 ? level.cam : 0; O.tip = +(e > 0);
     }
     return O;
   }
@@ -143,8 +159,6 @@
   }
   function paint(g, w, h, t, dt) {
     if (w !== W || h !== H || !cams.length) plan(w, h); let busy = step(dt); let O = model(dt); if (move(dt, O)) busy = true; const c = O.cam; O = model(0); if (cuts(O, dt)) busy = true; if (wish && scene() && !slip && !mend) { const f = wish; wish = null; f(); busy = true; } if (s === LAST && goal === LAST && sharpen(dt)) busy = true; const X = x => c.x + c.u * x, Y = y => c.y - c.u * y, line = Math.max(1, Math.min(2, c.u * .0042));
-    /* words that come up quickly find their column empty: the drawing begins where they end */
-    const wall = side && s < 1 && s > 0 ? L * clamp((h - second.getBoundingClientRect().top + stage.el.getBoundingClientRect().top) / 90) : 0; if (wall) { O.table.l = Math.max(O.table.l, wall); O.board.lpx = Math.max(O.board.lpx ?? -60, wall); }
     last = O; if (s > 6) digits(); if (O.deep > 0) { zoom(g, O); return busy; }
     const path = q => { const C = Math.cos(q.a), S = Math.sin(q.a), x = X(q.x), y = Y(q.y), u = c.u; g.beginPath(); if (q.V) q.V.forEach((p, i) => { const px = x + u * (p[0] * C - p[1] * S), py = y - u * (p[0] * S + p[1] * C); i ? g.lineTo(px, py) : g.moveTo(px, py); }); else for (let i = 0, lx = 1e9, ly = 0; i < F.N; i++) { const a = q.B[2 * i], b = q.B[2 * i + 1]; if (Math.abs(a - lx) + Math.abs(b - ly) < 1e-7) continue; lx = a; ly = b; const px = x + u * (a * C - b * S), py = y - u * (a * S + b * C); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }, at = (q, p) => { const r = turned(p, q.a); return [X(q.x + r[0]), Y(q.y + r[1])]; };
     /* the post with its marks, behind everything */
@@ -152,18 +166,19 @@
     bar(g, O.table.l, O.table.r, Y(O.table.y) + BAR / 2, 0, O.table.off * c.u + c.x, c.u);
     if (O.strings) { g.strokeStyle = P.ink; g.lineWidth = line * 1.2; g.beginPath(); for (const [x0, y0, x1, y1, k] of O.strings) { g.moveTo(X(x0), Y(y0)); g.lineTo(X(mix(x0, x1, k)), Y(mix(y0, y1, k))); } g.stroke(); }
     if (O.wire > 0) { g.strokeStyle = P.ink; g.lineWidth = line * 1.2; const y = Y(O.board.y) - BAR; g.beginPath(); g.moveTo(X(0), -4); g.lineTo(X(0), mix(-4, y, O.wire)); g.stroke(); }
-    if (O.tip > 0) sliver(g, O.near, p => at(O.main, p), O.tip);
-    if (wall) { g.save(); g.beginPath(); g.rect(wall, 0, w, h); g.clip(); } const order = O.items.filter(q => q.c === 'blue').concat(O.items.filter(q => q.c !== 'blue')); for (const q of order) { g.fillStyle = P[q.c]; path(q); g.fill(); }
+    if (O.tip > 0) sliver(g, O.near, p => at(O.main, p));
+    const order = O.items.filter(q => q.c === 'blue').concat(O.items.filter(q => q.c !== 'blue')); for (const q of order) { g.fillStyle = P[q.c]; path(q); g.fill(); }
     if (O.gold * glow > 0) loose(g, O, at);
     for (const { T, on, grow, dx = 0, dy = 0 } of O.lines) { g.strokeStyle = tint('blue', 'paper', .62); g.lineWidth = line; g.beginPath(); for (const t of T) { const a = at(on, [t[0] + dx, t[1] + dy]), b = at(on, [t[2] + dx, t[3] + dy]); g.moveTo(a[0], a[1]); g.lineTo(mix(a[0], b[0], grow), mix(a[1], b[1], grow)); } g.stroke(); }
     /* the thread that joins the table and the board: it is as long as the wheel is wide, all the time */
-    if (O.span > 0) for (const q of O.items) { const a = DOWN - q.a, i = Math.floor(((a % TAU + TAU) % TAU) / F.STEP), j = (i + F.N / 2) % F.N, A = at(q, [q.B[2 * i], q.B[2 * i + 1]]), B = at(q, [q.B[2 * j], q.B[2 * j + 1]]); g.strokeStyle = P.sun; g.lineWidth = line * 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(mix(A[0], B[0], O.span), mix(A[1], B[1], O.span)); g.stroke(); g.lineCap = 'butt'; }
-    if (wall) g.restore(); desk(g, O, at, c); grip = null;
-    if (O.knife) { const a = at(O.knife.on, O.knife.a), b = at(O.knife.on, O.knife.b); g.strokeStyle = P.ink; g.lineWidth = line * 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.lineCap = 'butt'; if (O.knife.grip) { grip = b; const z = O.knife.grip * (hold !== null || swung ? 1 : .55) * (swung ? 1.2 : 1); Flat.dot(g, b, 12 * z, P.paper); Flat.dot(g, b, 9 * z, P.ink); } } for (const [q, p] of O.pins) { const a = at(q, p); Flat.dot(g, a, Math.max(4, c.u * .016), P.ink); }
-    { const b = O.board, y = Y(b.y) - BAR / 2, l = b.lpx ?? X(b.l), r = b.rpx ?? X(b.r); bar(g, l, r, y, O.hold ? -beam.a * O.hold : 0, b.off * c.u + c.x, c.u, X(0)); }
+    if (s < 1) for (const q of O.items) { if (!q.wheel) continue; const a = DOWN - q.a, i = Math.floor(((a % TAU + TAU) % TAU) / F.STEP), j = (i + F.N / 2) % F.N, A = at(q, [q.B[2 * i], q.B[2 * i + 1]]), B = at(q, [q.B[2 * j], q.B[2 * j + 1]]); g.strokeStyle = P.sun; g.lineWidth = line * 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); g.lineCap = 'butt'; }
+    desk(g, O, at, c); grip = null; let knob = 0;
+    if (O.knife) { const a = at(O.knife.on, O.knife.a), b = at(O.knife.on, O.knife.b); g.strokeStyle = P.ink; g.lineWidth = line * 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.lineCap = 'butt'; if (O.knife.grip) { grip = b; knob = O.knife.grip * (hold !== null || swung ? 1 : .55) * (swung ? 1.2 : 1); } } for (const [q, p] of O.pins) { const a = at(q, p); Flat.dot(g, a, Math.max(4, c.u * .016), P.ink); }
+    { const b = O.board, y = Y(b.y) - BAR / 2, l = b.lpx ?? X(b.l), r = b.rpx ?? X(b.r); bar(g, l, r, y, O.hold ? -beam.a * O.hold : -b.a, b.off * c.u + c.x, c.u, X(0)); }
+    /* what a hand holds is in front of everything */ if (knob) { Flat.dot(g, grip, 12 * knob, P.paper); Flat.dot(g, grip, 9 * knob, P.ink); }
     if (pull || near || show.on && show.t) { const q = pull || near || show, w = q.w, z = q === show ? swing(show.t / .3) * (1 - swing((show.t - 1.65) / .3)) : 1; if (w.x < 1e8 && (O.wheels || O.pullable)) { const it = O.items.find(i => i.wheel === w), p = it && at(it, [w.B[2 * q.i], w.B[2 * q.i + 1]]); if (p) { Flat.dot(g, p, (pull ? 11 : 9) * z, P.paper); Flat.dot(g, p, (pull ? 8 : 6) * z, P.ink); } } }
     /* the weight hangs under its shape */
-    for (const [q, v, k] of O.notes) { const C = Math.cos(q.a), S = Math.sin(q.a), z = Math.max(18, c.u * .1); let y = 1e9; if (q.V) for (const p of q.V) y = Math.min(y, p[0] * S + p[1] * C); else y = -F.reach(q.B, DOWN - q.a); g.globalAlpha = k; g.fillStyle = P.ink; label(g, v.toFixed(4), X(q === O.left ? -ARM : ARM), Y(q.y + y) + z * 1.15, z, 700); g.globalAlpha = 1; }
+    for (const [q, v, k] of O.notes) { if (k <= 0) continue; const C = Math.cos(q.a), S = Math.sin(q.a), z = Math.max(18, c.u * .1); let y = 1e9; if (q.V) for (const p of q.V) y = Math.min(y, p[0] * S + p[1] * C); else y = -F.reach(q.B, DOWN - q.a); g.globalAlpha = k; g.fillStyle = P.ink; label(g, v.toFixed(4), X(q === O.left ? -ARM : ARM), Y(q.y + y) + z * 1.15, z, 700); g.globalAlpha = 1; }
     tell(O); return busy;
   }
   const second = $('[data-s=thick]>div');
@@ -231,7 +246,7 @@
     const skip = Math.max(0, Math.floor(level.cam) - LAST_REAL), cut = level.cut - skip, z = level.cam - skip, C = F.close(60 - 6 * 10 ** -cut, 2.4 * 10 ** -cut), A = W - L, tall = H - (side ? 120 : 84), R = Math.min(A * .34, tall * .4), q = O.main, c = O.cam, a = Math.floor(z), f = z - a, sc = n => n ? Math.log(R / tipOf(n)) : Math.log(c.u), k = Math.exp(mix(sc(a), sc(a + 1), f)), m = Math.min(1, z), m3 = m, X0 = mix(c.x + c.u * q.x, L + A * .43, m3), Y0 = mix(c.y - c.u * q.y, (side ? 88 : 72) + tall / 2, m3);
     const far = 60, lo = [-(X0 - (side ? L - 24 : 0)) / k, -(H - Y0 + far) / k], hi = [(W - X0 + far) / k, (Y0 + far) / k]; let V = C.V; for (const [p, n] of [[hi, [1, 0]], [hi, [0, 1]], [lo, [0, -1]]]) V = F.cut(V, p, n).keep;
     const px = p => [X0 + p[0] * k, Y0 - p[1] * k], line = Math.max(1, Math.min(2, c.u * .0042)), half = O.board.y / 2, y1 = Y0 - half * k - BAR / 2, y2 = Y0 + half * k + BAR / 2;
-    bar(g, L, W + 60, y2, 0, 0, k); sliver(g, C, px, 1); g.fillStyle = P.blue; g.beginPath(); V.forEach((p, i) => { const w = px(p); i ? g.lineTo(...w) : g.moveTo(...w); }); g.closePath(); g.fill();
+    bar(g, L, W + 60, y2, 0, 0, k); sliver(g, C, px); g.fillStyle = P.blue; g.beginPath(); V.forEach((p, i) => { const w = px(p); i ? g.lineTo(...w) : g.moveTo(...w); }); g.closePath(); g.fill();
     g.strokeStyle = tint('blue', 'paper', .62); g.lineWidth = line; g.beginPath(); for (const t of C.web) { const b = [t[0], t[1]], e = [t[2], t[3]], d = Math.hypot(e[0] - b[0], e[1] - b[1]), w = Math.min(1, 6000 / k / d); if (Math.abs(b[0]) * k > 9000 || Math.abs(b[1]) * k > 9000) continue; g.moveTo(...px(b)); g.lineTo(...px([mix(b[0], e[0], w), mix(b[1], e[1], w)])); } g.stroke();
     /* the ruler on both sides of the tip: a mark at every distance 1, 2, 5 times a power of ten */
     const ex = Math.cos(C.r), dir = [Math.sin(C.r), Math.cos(C.r)], nor = [-Math.cos(C.r), Math.sin(C.r)], b0 = [-C.tip * ex, C.tip * Math.sin(C.r)]; g.strokeStyle = g.fillStyle = P.ink; g.lineWidth = 2; g.globalAlpha = m; g.beginPath(); const marks = [];
@@ -239,8 +254,8 @@
     for (const [x, y, j, o] of marks) if (y > 70 && x > L) { g.globalAlpha = m * o; const t = j ? '0.' + '0'.repeat(Math.min(j - 1, 11)) + '1' : '1'; g.font = '600 15px Schibsted, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(t, x, y); } g.globalAlpha = 1; g.textAlign = 'left';
     bar(g, c.x - .62 * k, c.x + .72 * k, y1, 0, 0, k);
   }
-  /* the sharp tip, in gold behind the shape: one sees of it what the blunt one has lost. k: how far the limit has become this shape */
-  function sliver(g, C, px, k) { const x = -C.tip / Math.cos(C.r) * k, d = C.tip * Math.tan(C.r) + .02 * C.tip, a = Math.PI / 2 - C.r, y = d * Math.sin(a); g.fillStyle = P.sun; g.beginPath(); [[x, 0], [x + d * Math.cos(a), y], [x + d * Math.cos(a), -y]].forEach((p, i) => { const w = px(p); i ? g.lineTo(...w) : g.moveTo(...w); }); g.closePath(); g.fill(); }
+  /* the sharp tip, in gold behind the shape: one sees of it what the blunt one has lost */
+  function sliver(g, C, px) { const x = -C.tip / Math.cos(C.r), d = C.tip * Math.tan(C.r) + .02 * C.tip, a = Math.PI / 2 - C.r, y = d * Math.sin(a); g.fillStyle = P.sun; g.beginPath(); [[x, 0], [x + d * Math.cos(a), y], [x + d * Math.cos(a), -y]].forEach((p, i) => { const w = px(p); i ? g.lineTo(...w) : g.moveTo(...w); }); g.closePath(); g.fill(); }
   /* one press: the tip gets sharper, then the picture larger */
   const ONE = [.8, .62, 1.95];
   function sharpen(dt) {
@@ -255,23 +270,29 @@
     /* a long number is shown by its first and its last digits */
     const few = innerWidth <= 860, cut = d > (few ? 8 : 12) ? d - (few ? 5 : 8) : 0, f = x => cut ? '812…' + x.slice(cut) : x, same = cut ? Math.max(0, i - cut) + 4 : i, x = f(a); $('#got').textContent = x.slice(0, same); $('#got2').textContent = x.slice(same); $('#most').textContent = f(b); $('#wider').hidden = !level.n; const z = level.n; if (z !== told) { told = z; words($('#times'), z ? 'The tip is magnified {0} times. It looks the same as before.' : '', (10n ** BigInt(z)).toLocaleString('en-US')); $('#sharpen').disabled = z >= 30; }
   }
-  function tell(O) { const w = $('[data-width]'); if (s > .3 && s < 2) { const v = O.board.y.toFixed(2); if (w.textContent !== v) w.textContent = v; } }
+  function tell(O) { const w = $('[data-width]'); if (s > .3 && s < 2) { const v = (O.wide || O.board.y).toFixed(2); if (w.textContent !== v) w.textContent = v; } }
 
   /* ---- the scroll says which scene ---- */
   const back = y => .5 - Math.sin(Math.asin(1 - 2 * clamp(y)) / 3), waits = k => k + SWING[k][0];
   /* the thread is let go: it ends its swing alone */
   const release1 = () => { clearTimeout(timer); timer = 0; hold = null; stage.wake(); };
+  /* The first scene is left while no words are in sight: from A on, where the title is above the wheels, to B, where the next words come up. Who scrolls down faster than
+     the wheels roll takes them along, so that the column is empty for the words; who scrolls up fast finds the wheels at their place when the title comes */
+  const CLEAR = .62; let A = 0, Z = 1; const gates = () => { const at = e => e.getBoundingClientRect(), y = steps[0].getBoundingClientRect().top; Z = at(second).top - y - H * 1.12; A = Math.min(Z - H * .3, Math.max(H * .08, at(steps[0].firstElementChild).bottom - y - cams[1].y + 1.5 * cams[1].u)); }, gone = () => clamp((scrollY - tops[0] - A) / (Z - A));
   function step(dt) {
+    const was = s, busy = go(dt); if (!side || calm.matches || s >= 1 || !s && !goal || !tops.length) return busy; const k = gone() * (goal ? CLEAR : 1); if (goal ? s < k : s > k) s = follow(s, k, dt, 20); return busy || s !== was;
+  }
+  function go(dt) {
     if (swung) return false; if (hold !== null) { if (goal !== hold + 1) release1(); else { const to = waits(hold); if (calm.matches) s = to; if (s === to) { pace = 0; if (!timer) timer = setTimeout(release1, calm.matches ? 60 : PATIENCE); return false; } const was = s; pace = follow(pace, Math.sign(to - s) * (s > to ? 3 : 1), dt, 14); s += pace * dt / TIME[hold]; if ((to - was) * (to - s) <= 0) { s = to; pace = 0; } falls = []; hover = null; return true; } }
     if (work && Math.abs(s - work.k) >= 1) work = null; if (s === goal) { pace = 0; return false; } falls = []; slip = mend = null; if (!BASE[goal]) wish = null; if (level.from || level.cam || level.cut) { if (!level.from) { level.from = [level.cut, level.cam]; level.t = 0; } sharpen(dt); return true; } hover = null; const k = Math.min(LAST - 1, goal > s ? Math.floor(s) : Math.ceil(s) - 1), to = Math.sign(goal - s) * (1 + .9 * Math.max(0, Math.abs(goal - s) - 1)); if (calm.matches) { s = goal; return true; }
     pace = follow(pace, to, dt, 14); const was = s; s += pace * dt / TIME[Math.max(0, k)]; if ((goal - was) * (goal - s) <= 0) { s = goal; pace = 0; } if (Math.floor(was) !== Math.floor(s) || s === goal) crossed(was); return true;
   }
   function crossed() { if (s < 1.01) spin.a = spin.v = 0; }
   const NAMES = ['A board that lies on wheels that are not round. The arrow keys push it', 'A square between a table and a board. The arrow keys roll it', 'A square between a table and a board, to be cut', 'A quarter of a circle, woven with threads of length 1', 'A balance: a quarter of a circle and a circle, both 0.7854. The circle can be pulled out of shape', 'A balance: the quarter of a circle, 0.7854, and what a thread leaves of a hexagon, 0.8123', 'What the thread left of the hexagon, with two gold corners', 'A shape with a blunt tip, woven with threads of length 1'];
-  const steps = $$('.step'), GO = [.14, .6, .6, .6, .6, .6, .6], BACK = [.06, .4, .4, .4, .4, .4, .4]; let tops = [];
-  const measure = () => { tops = steps.map(e => e.getBoundingClientRect().top + scrollY); look(); };
+  const steps = $$('.step'); let tops = [], seen = 0, up = false;
+  const measure = () => { tops = steps.map(e => e.getBoundingClientRect().top + scrollY); if (cams.length) gates(); look(); };
   let arriving = true; const settled = () => { arriving = false; }; for (const k of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(k, settled, { passive: true, once: true }); addEventListener('load', () => setTimeout(settled, 250), { once: true });
-  function look() { const y = scrollY; let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++; const f = i < tops.length - 1 ? clamp((y - tops[i]) / (tops[i + 1] - tops[i])) : 0, at = i + f, was = goal; while (goal < LAST && at > goal + (side ? GO[goal] : .6)) goal++; while (goal > 0 && at < goal - 1 + (side ? BACK[goal - 1] : .4)) goal--; if (goal === was) return; stage.el.setAttribute('aria-label', NAMES[goal]); clearTimeout(timer); timer = 0; hold = swung = knife = null; if (arriving) { s = goal; settle = true; } else if (Math.abs(goal - s) > 1.3) leap(); else if (goal > s && SWING[goal - 1] && s <= waits(goal - 1)) hold = goal - 1; stage.wake(); }
+  function look() { const y = scrollY; if (y !== seen) up = y < seen; seen = y; let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++; const f = i < tops.length - 1 ? clamp((y - tops[i]) / (tops[i + 1] - tops[i])) : 0, at = i + f, was = goal; while (goal < LAST && (side && !goal ? !up && y - tops[0] > A || at > 1 : at > goal + .6)) goal++; while (goal > 0 && (side && goal === 1 ? up && y - tops[0] < Z || y - tops[0] <= A : at < goal - .6)) goal--; if (goal === was) return; stage.el.setAttribute('aria-label', NAMES[goal]); clearTimeout(timer); timer = 0; hold = swung = knife = null; if (arriving) { s = goal; settle = true; } else if (Math.abs(goal - s) > 1.3) leap(); else if (goal > s && SWING[goal - 1] && s <= waits(goal - 1)) hold = goal - 1; stage.wake(); }
   const stage = new Flat($('#bench'), draw, () => { plan(stage.w, stage.h); }); addEventListener('scroll', look, { passive: true }); new ResizeObserver(() => { if (stage.w) plan(stage.w, stage.h); measure(); stage.wake(); }).observe($('.steps')); addEventListener('resize', measure);
 
   /* ---- hands ---- */
@@ -317,5 +338,5 @@
   $('#sharpen').onclick = () => { if (goal !== LAST) return; if (level.from) level.again = true; else level.want = Math.min(30, Math.max(level.want, level.n) + 1); stage.wake(); }; $('#wider').onclick = () => { if (level.from) return; level.from = [level.cut, level.cam]; level.t = 0; level.want = -1; stage.wake(); };
   setTimeout(() => { if (s === 0 && !down && !near && stage.near) { show.on = true; stage.wake(); } }, 2600);
   /* where the tip is on the page. untested: only the tests ask for it */ const tip = () => [L + (W - L) * .43 - Math.min((W - L) * .34, (H - (side ? 120 : 84)) * .4), H / 2];
-  window.__spare = { tip, mine, get waiting() { return hold !== null && s === waits(hold); }, get sliding() { return !!slide; }, get last() { return last; }, get work() { return work; }, get hover() { return hover; }, show, get s() { return s; }, roll, wheels, spin, beam, sway, level, stage, model };
+  digits(); window.__spare = { tip, mine, get waiting() { return hold !== null && s === waits(hold); }, get sliding() { return !!slide; }, get last() { return last; }, get work() { return work; }, get hover() { return hover; }, show, get s() { return s; }, roll, wheels, spin, beam, sway, level, stage, model };
 })();
