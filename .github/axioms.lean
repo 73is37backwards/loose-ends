@@ -1,5 +1,6 @@
 module
 
+import problems.balanced_beta_designs.lean.main
 import problems.oriented_prime_near_uniform_saturation.lean.bounded
 import problems.oriented_transitive_weight_saturation.lean.main
 import problems.zarankiewicz_rl_14x4.lean.main
@@ -873,3 +874,11 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms SphereSequence.steinerberger15
 
 #print axioms SphereSequence.quasi_uniform_prefixes
+
+#print axioms BalancedBeta.r2_no_balanced
+#print axioms BalancedBeta.beta_nonexistence_three
+#print axioms BalancedBeta.beta_nonexistence_four
+#print axioms BalancedBeta.beta_nonexistence
+#print axioms BalancedBeta.bannai_noda_problem_three
+#print axioms BalancedBeta.odd_graph_odd_radius_nonexistence
+#print axioms BalancedBeta.godsil_odd_graph_no_nontrivial_perfect
