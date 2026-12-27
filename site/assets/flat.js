@@ -14,14 +14,18 @@
   const follow = (x, to, dt, rate = 12, eps = .002) => calm.matches || Math.abs(to - x) < eps ? to : x + (to - x) * (1 - Math.exp(-dt * rate));
   const spring = (o, to, dt, k = 520, c = 30) => { if (calm.matches) { o.x = to; o.v = 0; return false; } for (let i = 0; i < 2; i++) { o.v += ((to - o.x) * k - o.v * c) * dt / 2; o.x += o.v * dt / 2; } if (Math.abs(to - o.x) + Math.abs(o.v) * .05 > .004) return true; o.x = to; o.v = 0; return false; };
 
+  /* the window has gone to a screen with finer or coarser pixels: the size in the page is the same, so no observer says so. What moves sees it at its next step */
+  const sharp = () => Math.min(devicePixelRatio, 2), pixels = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { all.forEach(f => f.wake()); pixels(); }, { once: true }); pixels();
+
   class Flat {
     constructor(el, draw, sized) {
       this.el = el; this.g = el.getContext('2d'); this.draw = draw; this.raf = 0; this.near = false; this.w = 0; all.push(this);
-      new ResizeObserver(([e]) => { const { width: w, height: h } = e.contentRect, d = Math.min(devicePixelRatio, 2); if (!w || !h) return; this.w = w; this.h = h; this.d = d; el.width = Math.round(w * d); el.height = Math.round(h * d); this.paint(performance.now(), 0); if (sized) sized(); this.wake(); }).observe(el);
+      this.fit = (w, h) => { const d = sharp(); if (!w || !h) return; this.w = w; this.h = h; this.d = d; el.width = Math.round(w * d); el.height = Math.round(h * d); this.paint(performance.now(), 0); if (sized) sized(); this.wake(); };
+      new ResizeObserver(([e]) => this.fit(e.contentRect.width, e.contentRect.height)).observe(el);
       new IntersectionObserver(L => { this.near = L[L.length - 1].isIntersecting; if (this.near) this.wake(); }).observe(el);
     }
     wake() { if (!this.raf && this.near && this.w) { this.last = 0; this.raf = requestAnimationFrame(t => this.step(t)); } }
-    step(t) { this.raf = 0; const dt = this.last ? Math.min(.05, (t - this.last) / 1000) : 0; if (this.paint(t, dt) && this.near) { this.last = t; this.raf = requestAnimationFrame(t => this.step(t)); } }
+    step(t) { this.raf = 0; if (this.d !== sharp()) return this.fit(this.w, this.h); const dt = this.last ? Math.min(.05, (t - this.last) / 1000) : 0; if (this.paint(t, dt) && this.near) { this.last = t; this.raf = requestAnimationFrame(t => this.step(t)); } }
     paint(t, dt) { const { g, d } = this; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, this.w, this.h); return this.draw(g, this.w, this.h, t, dt); }
   }
   /* position a (0..1, clockwise from the top) on a circle of radius r around the middle */
@@ -34,7 +38,9 @@
     t = String(t); size = Math.round(size * 2) / 2; g.font = `${weight} ${size}px Schibsted, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; let c = INK.get(t);
     if (c === undefined) { const m = g.measureText(t); c = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 / size; if (document.fonts.check('650 16px Schibsted')) INK.set(t, c); } g.fillText(t, x - c * size, y + .3516 * size);
   };
-  root.Flat = Object.assign(Flat, { P, rgb, label, TAU, clamp, ease, out, mix, on, dot, line, poly, blend, follow, spring });
+  /* a machine without a graphics card pretends to have one: then the 2D canvas is faster */
+  const slow = g => /swiftshader|llvmpipe|software|basic render/i.test(g.getParameter((g.getExtension('WEBGL_debug_renderer_info') || {}).UNMASKED_RENDERER_WEBGL || g.RENDERER));
+  root.Flat = Object.assign(Flat, { slow, P, rgb, label, TAU, clamp, ease, out, mix, on, dot, line, poly, blend, follow, spring });
 
   /* A ring painted in two colours. set() repaints only the tiles that change, in a wave from `from`. */
   class Ring {

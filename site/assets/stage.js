@@ -17,7 +17,7 @@
   class Glass {
     static on(el) { try { return new Glass(el); } catch { return null; } }
     constructor(el) {
-      const c = this.c = document.createElement('canvas'), g = this.g = c.getContext('webgl2', { antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true }); if (!g || /swiftshader|llvmpipe|software|basic render/i.test(g.getParameter((g.getExtension('WEBGL_debug_renderer_info') || {}).UNMASKED_RENDERER_WEBGL || g.RENDERER))) throw 0;
+      const c = this.c = document.createElement('canvas'), g = this.g = c.getContext('webgl2', { antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true }); if (!g || Flat.slow(g)) throw 0;
       const p = this.p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, `#version 300 es
 in vec4 ab;in vec3 cw;in vec4 f;in vec4 s;uniform vec2 size;out vec2 P;flat out vec2 A,B,C;flat out vec3 X,Y,Z;flat out vec4 F,S;flat out float W;
 vec2 n(vec2 u){return vec2(u.y,-u.x);}

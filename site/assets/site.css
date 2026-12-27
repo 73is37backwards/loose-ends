@@ -205,7 +205,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px 24p
 @media(max-width:860px){.step h1{font-size:clamp(2.3rem,11vw,4.4rem)}.step p{font-size:1.06rem;max-width:none}.game{grid-template-columns:1fr;gap:var(--s3)}}
 @media(max-width:860px) and (min-height:500px){.stick .disc{top:72px;right:50%;transform:translateX(50%)}
   /* on a phone the drawing stays above and the text goes away under it, never over it. A phone on its side has room beside the drawing, not under it */
-  .story{--disc:min(84vw,36svh);--top:calc(var(--disc) + 88px);background:var(--t,var(--analysis));transition:background var(--move)}.stick{z-index:1;height:var(--top)}.steps{margin-top:calc(-1*var(--top))}.step{align-items:flex-end;padding-bottom:20px}.step>div,.step:first-child>div{width:100%;gap:12px;min-height:calc(64svh - 108px);align-content:start}}
+  .story{--disc:min(84vw,36svh);--top:calc(var(--disc) + 88px);background:var(--t,var(--analysis));transition:background var(--move)}.stick{z-index:1;height:var(--top)}.steps{margin-top:calc(-1*var(--top))}.step{align-items:flex-end;padding-block:var(--top) 20px}.step>div,.step:first-child>div{width:100%;gap:12px;min-height:calc(64svh - 108px);align-content:start}}
 @media(max-width:560px){.chart{font-size:16px}.mins{font-size:14px}.mins td,.mins th{padding:12px 0 12px 4px}.mins th{font-size:13px}.mins th:first-child{width:88px}.read b{font-size:2rem}}
 @media(max-width:760px){
   :root{--pad:20px;--s5:56px}body{font-size:1.06rem}.nav .wrap{height:64px;gap:8px}.nav .tray>a{font-size:.94rem;padding:0 8px}.brand{font-size:1.1rem}.theme button:not([aria-pressed=true]),.theme .thumb{display:none}.theme.tray>button[aria-pressed=true]{color:var(--ink)}

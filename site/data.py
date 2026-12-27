@@ -13,7 +13,7 @@ SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a RE
 PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
 HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
 LIMIT = {"question": 110, "answer": 300}      # a card has room for four lines, an answer is a few sentences
-LIBS = ("s3-core", "s3-minima", "circle-core", "race-core", "stage", "seeds")      # in the order in which they have to run
+LIBS = ("s3-core", "s3-minima", "circle-core", "terrain", "race-core", "stage", "seeds")      # in the order in which they have to run
 SLUG = r"[a-z0-9_]+"; DRAFT = "# draft, to be written in plain words:"; FILES = {"problems.txt": 5, "answers.txt": 2, "heroes.txt": 4}
 
 class Bad(Exception):

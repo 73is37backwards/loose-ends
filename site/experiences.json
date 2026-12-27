@@ -13,7 +13,7 @@
     "text": "Use two colours, any way you like. One triangle always catches you.",
     "title": "Loose Ends: paint this circle",
     "desc": "Paint a circle in two colours, any way you like. One triangle always finds three corners of the same colour.",
-    "script": "circle", "needs": ["circle-core"], "room_needs": ["circle-core"]
+    "script": "circle", "needs": ["circle-core", "terrain"], "room_needs": ["circle-core"]
   },
   {
     "page": "race", "problem": "zelinsky_anti_tau", "room": "race", "kind": "A conjecture", "tint": "algebra",

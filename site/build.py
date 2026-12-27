@@ -128,10 +128,9 @@ def card(d, up=""):
 def problem(s):
     d = meta[s]; base = f"problems/{s}"; files = []
     if s in PLAY: files.append(f'<a class="btn" href="../{PLAY[s]["page"]}.html">Play with it</a>')
-    if d["paper"]: files.append(f'<a class="btn{" line" if files else ""}" href="{GH}blob/main/{base}/{d["paper"]}">Read the paper</a>')
+    if d["paper"]: files.append(f'<a class="btn line" href="{GH}blob/main/{base}/{d["paper"]}">Read the paper</a>')
     if d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean proof</a>')
     files.append(f'<a class="btn line" href="{GH}tree/main/{base}">All files</a>')
-    if not any('class="btn"' in x for x in files): files[0] = files[0].replace("btn line", "btn")
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
     near = (near + [x for x in order if x != s and x not in near])[:4]
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""

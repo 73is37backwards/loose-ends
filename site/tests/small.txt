@@ -1324,7 +1324,7 @@ tour.html 644
 </mrow>
 </math> of a_b &amp; more</p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">Read the paper</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">Read the paper</a>
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha/lean">Lean proof</a>
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha">All files</a>
 </div>
@@ -1970,7 +1970,7 @@ theorem x : 1 &lt; 2</code>
 <h1>Is delta true?</h1>
 <p class="formal">Delta</p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/delta">All files</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/delta">All files</a>
 </div>
 </div>
 <figure>
@@ -2187,7 +2187,7 @@ theorem x : 1 &lt; 2</code>
 <h1>Is epsilon true?</h1>
 <p class="formal">Epsilon</p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/epsilon">All files</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/epsilon">All files</a>
 </div>
 </div>
 <figure>
@@ -2390,7 +2390,7 @@ theorem x : 1 &lt; 2</code>
 </math>
 </p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/eta_0007">All files</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/eta_0007">All files</a>
 </div>
 </div>
 <figure>
@@ -2603,7 +2603,7 @@ theorem x : 1 &lt; 2</code>
 <h1>Gamma, an earlier step</h1>
 <p class="formal">Gamma, an earlier step</p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/gamma">All files</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/gamma">All files</a>
 </div>
 </div>
 <figure>
@@ -3188,7 +3188,7 @@ written by hand
 <h1>Is zeta true?</h1>
 <p class="formal">Zeta</p>
 <div class="row">
-<a class="btn" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/zeta">All files</a>
+<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/zeta">All files</a>
 </div>
 </div>
 <figure>

@@ -13,12 +13,17 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `control-line` A control is a word on a line. The line is 3px of ink. Pointing at the control turns it over: a line rises and fills the word, a filled button drains into its line. What is chosen stays filled.
 - The search reads the whole text of every problem, forgives slips of the pen, and puts the best match first. ✓ `search-reason` A card that is there for something it does not show says what, in the place of its year and names, and the words that were found are marked.
 - ✓ `one-order` Any drawing with many see-through shapes goes to the graphics card in one order. Safari paints them too slowly one by one.
+- ✓ `map-lens` On the map of shapes, the lens beside the mark is always whole and never lies on a red point: it turns around the mark to a free place.
+- ✓ `map-border` Nothing is painted outside the border of the map, and two red points never touch.
+- ✓ `map-name` The name of the edge lies whole on the strip it names, away from the lens, and goes with the map.
+- ✓ `map-pace` A view that travels is in the same place after the same time, on a screen of 60 or of 120 frames a second.
 - ✓ `aim` What grows under the pointer is what a click takes. The zone that answers and the zone that acts are one, and much larger than the drawing of the point.
 - ✓ `word-still` The word of a control never moves. Pointing uses ink and background only, never another colour.
 - ✓ `mark-still` The mark of a selector moves only when somebody chooses. When a page opens it is already in its place.
 - In a tray the line rises to 8px under the word that is pointed at; only the chosen word is filled.
 - ✓ `top-bar` Everything in the top bar is 40px tall and stands on one line: the name, the sections and the theme. The section that is open is filled, like any chosen word.
-- One filled button per group: the step we suggest. The rest are lines.
+- One filled button per group at most: the step we suggest inside the site.
+- ✓ `files-line` A paper, a proof and the files are always lines, on every page. On the page of a problem only “Play with it” is filled.
 
 ## Colour
 
