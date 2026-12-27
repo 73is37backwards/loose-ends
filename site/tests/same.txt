@@ -33,3 +33,45 @@ grow = sel ? calm.matches ? ⟦1→2⟧ | what is drawn is never more than whole
 (year(b) ?? ⟦9999→10000⟧) | the same
 antialias: ⟦false→true⟧ | the shader smooths every edge by itself: it would only cost more
 (year(a) ?? 9999)⟦-→+⟧(year(b) ?? 9999) | the cards are already by year in the page, and a sort keeps the order of those that tie
+this.up = new Int16Array(W + ⟦1→2⟧) | the house: one place more, that nobody reads
+new Int16Array(H.windows + ⟦1→2⟧) | the same
+Array(⟦64→65⟧) | the same: nothing leads to a set 64 of twos
+up.length⟦-→+⟧1; i >= 0; i--) up[i] = i | an array of numbers takes no more than it holds
+let p = ⟦0→1⟧; for (let i = up.length | the first pair of the list is then empty: it joins the lit windows with themselves
+i >= ⟦0→1⟧; i--) up[i] = i | heap 0 is always its own root
+for (let i = ⟦0→1⟧; i < up.length; i++) up[i] = i | the same
+for (let k = ⟦0→1⟧; k < p; k++) { const x = X[k] | two pairs that cross find each other, so one of the two is enough
+for (let x = ⟦0→1⟧; x < n; x++) { const y = who[x], w = y | the same
+⟦if (→if (!⟧who[z] !== EMPTY) { const r = this.find | the windows of a lamp are lit already: they are joined once more
+wake[k] = ⟦1→2⟧ | awake is any number but 0
+const p = this.spread(who); for (let k = ⟦0→1⟧ | a pair that sleeps has a dark window, and the next loop finds it
+if (when[w] < ⟦0→1⟧) from[w - 1] = { lamp: c } | another lamp of the same window is as good
+if (b && when[b] < ⟦0→1⟧ | a window that is lit from the start knows already where its light is from
+else if (who[c]⟦>→<=⟧c) pairs++ | each pair is counted at its other square
+best[0] = ⟦0→1⟧ | every way to choose the rows counts one more
+if (v⟦+→-⟧luck[k] > next[s]) | which of two ways that are as good
+chance() / ⟦99→100⟧) | the same
+luck = [...TWO, ⟦0→1⟧] | the same: one luck for each of the seven choices, whatever is in the list
+for (let j = i⟦+→-⟧1; j < E.length | a square that is a pair with itself is a dot too many, and is refused
+Math.floor(chance()⟦*→/⟧5)) | how many pairs go at a time is a matter of pace
+Math.floor(chance() * ⟦5→6⟧)) | the same
+.slice(0, ⟦2→3⟧ + Math.floor(chance() * 5)) | the same
+= v < ⟦0→1⟧ ? v : to(v) | the first square of every board of the list is a dot
+put([4 * i + c, ⟦1→2⟧]) | an equation can be multiplied by any number
+put([4 * j + c, ⟦1→2⟧]) | the same
+⟦if (→if (!⟧i !== j) put([4 * j + c, 1]) | the same equation twice
+tie(v, stage) { for (let k = 0; k < ⟦2→3⟧ | the second time is against rounding, and a third one changes nothing
+tie(v, stage) { for (let k = ⟦0→1⟧ | the same: these numbers are small enough for one
+a = order(⟦4→5⟧, L.map(c => c & 3) | one column more, at the end, where nothing is
+let job = ⟦0→1⟧; root.onmessage | any number to begin with
+mine), t = ⟦0→1⟧, drop = 0 | a thousandth of a second
+? 500 : 2600)) { t = ⟦0→1⟧; if (!drop) | the same
+? 500 : ⟦2600→2601⟧) | the same
+? ⟦500→501⟧ : 2600) | the same
+S.run(⟦24→25⟧) | the same
+setTimeout(go, ⟦0→1⟧) | the same
+drop = 0, reach = ⟦0→1⟧ | a board with twenty dots has more than one piece
+if (++drop > ⟦40→41⟧) return | after so many tries the last ones are all from the dots alone
+Math.ceil(drop / ⟦2→3⟧) | how soon the pairs of the reader go is a matter of pace
+Math.random).slice(⟦0→1⟧, Math.max(0 | the same
+.slice(0, Math.max(⟦0→1⟧, mine.length | the same

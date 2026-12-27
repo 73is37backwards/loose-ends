@@ -630,7 +630,8 @@ tour.html 644
 <p class="tag proved">
 <a href="p/theta.html">A race by Zelinsky, Kim and Sós, 1976. Proved</a>
 </p>
-<p>So <math>
+<p>So <span class="nb">
+<math>
 <mrow translate="no">
 <msup>
 <mi>x</mi>
@@ -639,7 +640,7 @@ tour.html 644
 <mo>≤</mo>
 <mn>3</mn>
 </mrow>
-</math>, by <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/main.lean#L4">main_result</a>.</p>
+</math>,</span> by <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/main.lean#L4">main_result</a>.</p>
 <svg viewBox="0 0 100 100" aria-hidden="true">
 <circle class="p" cx="50" cy="50" r="50"/>
 <path class="b" d="M50.0 10.0L78.3 21.7L78.3 78.3Z"/>

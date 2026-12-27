@@ -114,6 +114,24 @@ done('1:2:5, 1:2:9 and 2:3:7 can be dodged exactly on their own polygon');
   done('the shapes on the board weigh what the page and the paper say, and only the square, the hexagon and the limit have something to spare');
 }
 
+/* the board and its house: every number that the page says, and the boards of the two papers */
+{
+  const H = require(at('assets/windows-core.js')), { EMPTY, DOT, count, read, PAPER, SIXTEEN } = H, h = new H.House(14), g = new H.House(16), eq = assert.deepStrictEqual; eq([h.windows, g.windows, ...new Set(h.corner.map(L => L.length))], [546, 720, 39]);
+  /* the board with 37 pieces is the one that the proof of the lower bound uses */
+  const data = JSON.parse(fs.readFileSync(at('../problems/zarankiewicz_rl_14x4/data/lower37.json'))).flat(), mate = data.map((v, x) => v < 0 ? EMPTY : v === 0 ? DOT : data.findIndex((w, y) => w === v && y !== x)); eq(PAPER, mate); eq([count(PAPER), h.lit(PAPER), h.all(PAPER)], [{ dots: 20, pairs: 17, lamps: 2, pieces: 37 }, 546, true]);
+  /* one more pair on the two lamps, and most of the house is dark */
+  const [a, b] = PAPER.flatMap((v, x) => v === EMPTY ? [x] : []), full = [...PAPER]; full[a] = b; full[b] = a; eq([count(full).pieces, 546 - h.lit(full)], [38, 396]); eq(h.partners([...PAPER], a), []);
+  /* the board of Chen and Chen: no lamp, and every window lit */
+  eq([count(SIXTEEN), g.lit(SIXTEEN), g.all(SIXTEEN)], [{ dots: 22, pairs: 21, lamps: 0, pieces: 43 }, 720, true]); const M = new H.Moves(g, SIXTEEN); let awake = 0; for (const s of M.stages) { awake += s.pairs.length; eq(s.left, 64 - 3 * awake); } eq([awake, M.asleep.length], [21, 0]);
+  /* what still moves there: two squares of one row, which are a pair, up and down together */
+  const F = M.allow(Float64Array.from({ length: 64 }, (_, c) => Math.sin(c * c + 1)), () => 1), live = [...F.keys()].filter(c => Math.abs(F[c]) > 1e-9); eq([live.length, SIXTEEN[live[0]], live[0] >> 2], [2, live[1], live[1] >> 2]); assert(Math.abs(F[live[0]] - F[live[1]]) < 1e-9);
+  /* twenty dots at most: every way to fill a row, with every set of twos that are used up */
+  let best = new Map([[0, 0]]); for (let i = 0; i < 14; i++) { const next = new Map(); for (const [s, v] of best) for (let r = 0; r < 16; r++) { let t = s, ok = true, n = 0; for (let c = 0; c < 4; c++) n += r >> c & 1; H.TWO.forEach(([p, q], k) => { if (r >> p & r >> q & 1) { if (t >> k & 1) ok = false; t |= 1 << k; } }); if (ok && !(next.get(t) >= v + n)) next.set(t, v + n); } best = next; } eq(Math.max(...best.values()), 20);
+  /* a complete board for every way to spread the eight single dots over the columns */
+  const parts = (n, k, top) => k === 1 ? n <= top ? [[n]] : [] : Array.from({ length: Math.min(n, top) + 1 }, (_, x) => x).flatMap(x => parts(n - x, k - 1, x).map(p => [x, ...p])); eq(Object.keys(H.BOARDS).sort(), parts(8, 4, 8).map(p => p.join('')).sort()); for (const [k, s] of Object.entries(H.BOARDS)) { const w = read([...s.replace(/ /g, '')].join(' ')); eq([count(w).pieces, count(w).lamps, h.all(w)], [37, 2, true], k); eq([0, 1, 2, 3].map(c => { let n = 0; for (let i = 6; i < 14; i++) n += w[4 * i + c] === DOT; return n; }).join(''), k); }
+  done('the house: 37 pieces with every window lit, 396 dark with one more, 720 lit without a lamp, and a complete board for each of the 15 kinds of dots');
+}
+
 /* the race: colours and scores from the definitions, the two halves of the proof, and the table of the paper */
 {
   const R = require(at('assets/race-core.js')); let a = 0, t = 0;

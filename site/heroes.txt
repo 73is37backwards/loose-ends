@@ -65,7 +65,7 @@ erdos_0176 | --a:1;--x:-0.4758;--y:-0.4675;--w:0.9775 | width="1173" height="110
 erdos_0835 | --a:0.8733;--x:-0.4158;--y:-0.3483;--w:1.2058 | width="1447" height="1006" | f059e32a9d
 rainbow_ap_supersaturation | --a:2.9998;--x:-1.2392;--y:-0.3908;--w:2.5108 | width="3013" height="949" | 252a6b3505
 parnas_shraibman_circulant_rank | --a:0.9416;--x:-0.5075;--y:-0.3933;--w:1.3533 | width="1624" height="996" | 26c845e15a
-zarankiewicz_rl_14x4 | --a:1.7836;--x:-0.7275;--y:-0.3867;--w:1.5408 | width="1849" height="945" | e5539ef3f4
+zarankiewicz_rl_14x4 | --a:1.014;--x:-0.4158;--y:-0.3358;--w:0.8325 | width="999" height="890" | 725252be9e
 lassak_oriented_square | --a:1.1547;--x:-0.4817;--y:-0.4275;--w:1.045 | width="1254" height="1063" | 852d6915a2
 liu_erdos_mordell | --a:1.2739;--x:-0.5233;--y:-0.46;--w:1.1483 | width="1378" height="1074" | 32126345e8
 moment_curve_triangulation_extension | --a:1.5966;--x:-0.6233;--y:-0.3917;--w:1.6217 | width="1946" height="960" | 5e08a578cf

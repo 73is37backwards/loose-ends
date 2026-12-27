@@ -52,7 +52,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
-- ✓ `rest` At rest nothing is drawn, except the circle, the flower of numbers and the wheels under the board, which never stop turning. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
+- ✓ `rest` At rest nothing is drawn, except the circle, the flower of numbers and the wheels under the board, which never stop turning, and the squares that go up and down in three scenes of the house. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
 - ✓ `explain` What is explained when the pointer rests on it waits for .075s, so that on the way across a drawing nothing starts.
 - ✓ `still-mouse` Only a mouse that moves points at something. The page that scrolls under it does not, and while a drawing changes it answers to nothing: what is pointed at is shown when every part has its place and its colour, and comes back before the next change.
 - ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
@@ -62,7 +62,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `past-scenes` Who goes past several scenes sees the last one come in at once, together with the page. Nothing of the others is played, so movements never pile up.
 - ✓ `to-spare` On that page gold is what can be cut off and red what cannot. Both are calculated from the shape that is there, never written down, and exactly: a thin piece along a side takes very little, but it takes something.
 - ✓ `same-tip` The tip that is ten times sharper is shown ten times larger, and is the same picture. Only the numbers beside it change.
-- ✓ `early-button` A button that is pressed while a drawing is on its way does its work when the drawing is there.
+- ✓ `early-button` A button that is pressed while a drawing is on its way does its work when the drawing is there. Pressed in a scene that is not the one on the stage, it brings its own scene first. What a hand begins in one scene ends with it, and what is on its way out cannot be pressed.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 
 ## Words
@@ -75,13 +75,22 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - One thing at a time. The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section.
-- Where the first action is to go on reading, nothing says so: the page shows that it goes on.
+- Where the first action is to go on reading, nothing says so: the page shows that it goes on. A story with tasks has a button that goes to the next one, because the hand is there already.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
 - While the site is a beta, the word stands under its name, small and pale.
 - ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
 - ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
+
+## The board and its house
+
+- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button is the next thing to do: first the task, then the way on. The way on is always there, so nobody has to solve anything to see the end.
+- ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the night, as a circle that changes the words exactly where it passes.
+- ✓ `no-lines` No line lies over the pieces. A pair is shown by its two squares, which rise, and a spark that goes from one to the other; a rectangle by its four corners, which rise, and its outline flies to its window.
+- ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. The board is kept in the browser, and is finished by the page for who goes on without finishing it.
+- ✓ `stage-whole` All of it is on the stage in every scene and at every size of the window, also while the camera turns, and what can be pressed is on the screen.
+- Its sun casts shadows that are drawn with every picture, because everything on this stage moves.
 
 ## Objects in space
 

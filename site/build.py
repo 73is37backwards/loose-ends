@@ -213,9 +213,11 @@ def lean(at, path, name):
     f = ROOT / path; L = [i for i, l in enumerate(f.read_text().splitlines(), 1) if re.match(rf"(?:\w+ )*(?:theorem|lemma) {re.escape(name)}\b", l)] if f.exists() else []
     if len(L) != 1: errors.append(f"{at}: {path} states {name} {len(L)} times"); return name
     return f'<a href="{GH}blob/main/{path}#L{L[0]}">{name}</a>'
+TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.6l3.4 3.4 6.8-7.6"/></svg>'
 def page_of(i, e):
-    at = f"src/{e['page']}.html"; after = ROOMS[(i + 1) % len(ROOMS)]; t = (HERE / at).read_text(); t = re.sub(r"\$([^$]+)\$", lambda m: mathml(m[1]), t)
-    FILL = {"pair": lambda *v: pair(*map(int, v)), "divs": lambda k, c: divs(int(k), c), "lean": lambda p, x: lean(at, p, x), "tag": lambda: f'<p class="tag {kind(e)}"><a href="p/{e["problem"]}.html">{tag(e, True)}</a></p>', "next": lambda: room(after)}
+    at = f"src/{e['page']}.html"; after = ROOMS[(i + 1) % len(ROOMS)]; t = (HERE / at).read_text(); t = re.sub(r"\$\$([^$]+)\$\$", lambda m: mathml(m[1], True), t); t = re.sub(r"\$([^$]+)\$([.,;:)]?)", lambda m: f'<span class="nb">{mathml(m[1])}{m[2]}</span>' if m[2] else mathml(m[1]), t)
+    FILL = {"pair": lambda *v: pair(*map(int, v)), "divs": lambda k, c: divs(int(k), c), "lean": lambda p, x: lean(at, p, x), "tag": lambda: f'<p class="tag {kind(e)}"><a href="p/{e["problem"]}.html">{tag(e, True)}</a></p>', "next": lambda: room(after),
+            "part": lambda n, *name: f'<p class="part"><span role="img" aria-label="Part {int(n)} of 5">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(5)) + f'</span>{" ".join(name)}</p>', "task": lambda *text: f'<p class="task">{TICK}<span>{" ".join(text)}</span></p>'}
     def fill(m):
         k, *v = m[1].split()
         try: return FILL[k](*v)

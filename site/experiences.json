@@ -30,5 +30,13 @@
     "title": "Loose Ends: nothing to spare",
     "desc": "Shapes that get thinner wherever they are cut, and why there is no largest one.",
     "script": "spare", "needs": ["spare-core"], "room_needs": ["spare-core"]
+  },
+  {
+    "page": "windows", "problem": "zarankiewicz_rl_14x4", "room": "windows", "kind": "A question", "tint": "combinatorics",
+    "name": "Room for one more",
+    "text": "37 pieces, two free squares and a house full of light. Why does the last piece not fit?",
+    "title": "Loose Ends: room for one more",
+    "desc": "Fill a board of 14 rows piece by piece without turning off a single window, and see why 37 is the most that fits.",
+    "script": "windows", "needs": ["windows-core", "theatre", "windows-view"], "room_needs": ["windows-core"]
   }
 ]
