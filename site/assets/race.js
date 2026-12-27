@@ -34,7 +34,7 @@
     const ink = (d, at, seed) => {
       probe.setAttribute('d', d); const L = probe.getTotalLength(), n = Math.max(3, Math.ceil(L / 3.2)), Q = [], W = []; for (let i = 0; i <= n; i++) { const q = probe.getPointAtLength(L * i / n); Q.push(at(q.x + 1.5 * Math.sin(q.y * .045 + seed * 2.1), q.y + 1.7 * Math.sin(q.x * .06 + seed * 1.3))); }
       for (let i = 0; i <= n; i++) { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(n, i + 1)], s = L * i / n; W.push(10.5 * (.66 + .42 * Math.abs(Math.sin(Math.atan2(b[1] - a[1], b[0] - a[0]) + .5))) * (L < 8 ? 1.15 : Math.min(1, .62 + s / 16) * Math.min(1, .42 + (L - s) / 26))); }
-      return { L, P: Q.map((q, i) => { const N = W.slice(Math.max(0, i - 2), i + 3); return [...q, N.reduce((a, b) => a + b) / N.length]; }) };
+      return Q.map((q, i) => { const N = W.slice(Math.max(0, i - 2), i + 3); return [...q, N.reduce((a, b) => a + b) / N.length]; });
     };
     /* the part of a stroke from u to v */
     const trace = (P, u, v) => {
@@ -44,7 +44,7 @@
     const BOX = [-20, -50, 780, 280], TIP = [711, 52]; let el = null, L = [], end = 0, next = 0, read = 0, state = '';
     function build() {
       el = document.createElementNS(NS, 'svg'); el.setAttribute('class', 'scrawl'); el.setAttribute('viewBox', BOX.join(' ')); el.setAttribute('aria-hidden', 'true'); L = []; let k = 0, t = 0;
-      const add = (d, at, seed, pause) => { const s = ink(d, at, seed), p = s.p = document.createElementNS(NS, 'path'); el.append(p); s.t = t += pause; s.ms = 40 + s.L * .42; t += s.ms; s.u = s.v = 0; L.push(s); };
+      const add = (d, at, seed, pause) => { /* its points are found when its turn comes: all of them at once would hold up a frame */ const s = { get P() { const P = ink(d, at, seed); Object.defineProperty(this, 'P', { value: P }); return P; } }, p = s.p = document.createElementNS(NS, 'path'); el.append(p); probe.setAttribute('d', d); s.t = t += pause; s.ms = 40 + probe.getTotalLength() * .42; t += s.ms; s.u = s.v = 0; L.push(s); };
       for (const [s, X, Y] of [['Point at', 34, 0], ['a number!', 0, 104]]) { let x = X, gap = 90; for (const c of s) { if (c === ' ') { x += 30; gap = 80; continue; } k++; const [w, ...D] = G[c], r = .045 * Math.sin(k * 2.4), z = 1 + .06 * Math.sin(k * 1.7), y = Y + 100 + 3.4 * Math.sin(k * 1.9 + 1) - x * .075, C = Math.cos(r), N = Math.sin(r), x0 = x + w / 2; for (const d of D) { add(d, (a, b) => { const u = (a - w / 2) * z, v = (b - 100) * z; return [x0 + u * C - v * N, y + u * N + v * C]; }, k * 1.37, gap); gap = 22; } x += w * z + 7; } }
       const same = (a, b) => [a, b]; add('M462 150C520 196 640 190 706 62', same, 3, 160); add('M664 84C684 78 700 68 711 52C714 76 722 96 736 110', same, 5, 60); seed.el.parentElement.append(el); return t;
     }
