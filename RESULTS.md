@@ -8,6 +8,7 @@ New results of this repository, as far as we know. Each link opens the statement
 
 | | Problem | | Problem |
 | :---: | :--- | :---: | :--- |
+| ✅ | [Bannai–Noda / Godsil, balanced beta designs and odd graphs](problems/balanced_beta_designs) | | |
 | ✅ | [Fu–Li, reverse Rogozin inequality](problems/fu_li_reverse_rogozin) | ✅ | [Radnaasumberel, weighted hull areas](problems/radnaasumberel_weighted_hull_areas) |
 | ✅ | [Steinerberger, spherical sequences](problems/steinerberger_sphere_sequence) | ✅ | [Eberhard, Cameron sandwiches](problems/eberhard_nonschurian_cameron) |
 | ✅ | [Lassak, reduced bodies](problems/reduced_body_max_area) | ✅ | [Carneiro et al., stable maximal functions](problems/stable_maximal_variation) |
