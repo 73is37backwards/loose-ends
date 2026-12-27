@@ -83,8 +83,11 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `picture-first` A problem page opens with a picture of its object. The 3D code is loaded only when somebody reaches for it, its first frame is the same as the picture, and it goes away again on a machine that cannot draw it with ease.
 - ✓ `same-light` The light on an object does not depend on the place on the screen or on whether it moves. No noise, no cheaper light in motion: both flicker.
 - The shadow on the floor is computed once and lies on the floor. It is soft, and softer the higher the thing that casts it.
-- Pieces do not go through each other, unless the object is made that way.
-- Problems that are flat are seen from above and hardly turn.
+- ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.
+- An object has two readings: turned, it says something else. What is a stair from the side is a table from above. The caption says where to look.
+- What would lie one on top of the other gets a floor, a side or a page of its own, or is woven: over, under, over. See-through pieces are no way out.
+- The first view is at an angle, never flat from above, and shows the idea without turning.
+- Two or three colours, each with a meaning. What the caption claims is checked by the code of the object, which stops if it is not so.
 
 ## Colour of the drawings
 

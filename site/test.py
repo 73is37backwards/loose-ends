@@ -19,7 +19,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 HERE = Path(__file__).resolve().parent; T = HERE / "tests"; LOOKS = T / "looks"; PY = sys.executable; MAC = sys.platform == "darwin"; LIMIT = 900
 def node(name, *a): return ["node", str(T / name), *a]
 def py(name, *a): return [PY, str(T / name), *a]
-QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
+QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
 CHROME = {"design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
           "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py"), "published": py("published.py")}
 STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}

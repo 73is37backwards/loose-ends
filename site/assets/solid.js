@@ -147,7 +147,7 @@
     }
     frame(asp) {
       const key = asp.toFixed(2); if (this.fit[key]) return this.fit[key];
-      const c = this.cam, tan = Math.tan(c.fov / 2), f = [Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), Math.cos(c.yaw) * Math.cos(c.pitch)]; let t = this.mid, d = this.rad / tan * 1.2, x = norm(cross([0, 1, 0], f)), y = cross(f, x); if (c.pitch > 1.56) { x = [Math.cos(c.yaw), 0, -Math.sin(c.yaw)]; y = cross(f, x); }
+      const c = this.cam, tan = Math.tan(c.fov / 2), f = [Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), Math.cos(c.yaw) * Math.cos(c.pitch)]; const x = norm(cross([0, 1, 0], f)), y = cross(f, x); let t = this.mid, d = this.rad / tan * 1.2;
       for (let k = 0; k < 6; k++) { const e = add(t, mul(f, d)); let a = 9, b = -9, g = 9, h = -9; for (const p of this.pts) { const v = sub(p, e), z = -dot(v, f), X = dot(v, x) / z / tan, Y = dot(v, y) / z / tan; a = Math.min(a, X); b = Math.max(b, X); g = Math.min(g, Y); h = Math.max(h, Y); } const s = Math.max((b - a) / 2 / Math.min(asp, 9), (h - g) / 2) * c.pad; t = add(t, add(mul(x, (a + b) / 2 * d * tan), mul(y, (g + h) / 2 * d * tan))); d *= s; }
       const e = add(t, mul(f, d)); let X = 0, Y = 0; for (const p of this.pts) { const v = sub(p, e), z = -dot(v, f) * tan; X = Math.max(X, Math.abs(dot(v, x) / z)); Y = Math.max(Y, Math.abs(dot(v, y) / z)); }
       return this.fit[key] = { t, d, X, Y };
@@ -286,7 +286,7 @@
       this.slow = busy ? Math.max(0, (this.slow || 0) + (raw > .0215 && raw < .25 ? 1 : -1)) : 0; if (this.slow > 10) { this.slow = 0; if (this.taps > 1) this.taps = 1; else if (this.o.dpr > 1.3) this.o.dpr = 1.25; else if (this.o.map > 512) this.o.map = 512; }
       this.still(false, true); if (busy) this.wake();
     }
-    aim(x, y) { const flat = this.scene.cam.pitch > 1.5 ? .2 : 1; this.ty = x * this.o.sway * flat; this.tp = y * this.o.lift; this.wake(); }
+    aim(x, y) { this.ty = x * this.o.sway; this.tp = y * this.o.lift; this.wake(); }
     rest() { this.ty = this.tp = 0; this.wake(); }
   }
   root.Solid = { Scene, View, paint, start, tube, lathe, band, sheet, wall, plate, mesh, axis, rot, toDir, isDark, calm, PAL, TAU, v: { add, sub, mul, dot, cross, len, norm }, /* false without a graphics card: there every frame would be drawn by the processor */ get ok() { return start(true); }, sync() { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } };
