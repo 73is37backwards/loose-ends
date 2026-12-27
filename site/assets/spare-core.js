@@ -19,9 +19,12 @@
   /* how far it reaches in the direction t, exactly: a side may begin between two of the 720 */
   const reach = (B, t) => { const x = Math.cos(t), y = Math.sin(t), i = Math.floor(((t % TAU + TAU) % TAU) / STEP) + N; let h = -1e9; for (let j = i - 1; j <= i + 1; j++) { const k = 2 * (j % N); h = Math.max(h, B[k] * x + B[k + 1] * y); } return h; };
   const width = (B, t) => reach(B, t) + reach(B, t + Math.PI);
-  /* the least width, and the direction in which it is measured: it is always square to a side */
+  /* the least width, and the direction in which it is measured: it is always square to a side. The corner that is farthest from a side goes round with the sides */
   const thin = V => {
-    let best = 1e9, dir = 0; for (let i = 0, n = V.length; i < n; i++) { const a = V[i], b = V[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]); /* too short to have a direction */ if (L < 1e-6) continue; let w = 0; for (const c of V) { const d = cross(a, b, c); if (d > w) w = d; } if (w / L < best) { best = w / L; dir = Math.atan2(a[0] - b[0], b[1] - a[1]); } } return { w: best, dir };
+    const n = V.length; let best = 1e9, dir = 0, j = 1; for (let i = 0; i < n; i++) {
+      const a = V[i], b = V[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]); /* too short to have a direction */ if (L < 1e-6) continue; if (j === i) j = (i + 1) % n;
+      let w = cross(a, b, V[j]); for (let m = 0; m < n; m++) { const k = (j + 1) % n, d = cross(a, b, V[k]); if (d < w - 1e-13) break; j = k; if (d > w) w = d; } if (w / L < best) { best = w / L; dir = Math.atan2(a[0] - b[0], b[1] - a[1]); }
+    } return { w: best, dir };
   };
   /* a straight cut: what is left of the shape, and what falls. n: the direction square to the cut, towards what falls */
   const cut = (V, p, n) => {
@@ -41,6 +44,11 @@
   const SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]], QUARTER = [[0, 0], ...arc(0, 0, 1, 0, Math.PI / 2, 180)], DISC = arc(.5, .5, .5, 0, TAU, N).slice(1);
   /* a hexagon of width 1 with a corner at the origin, and what a thread of length 1 leaves of it when it swings around that corner */
   const HEXAGON = [[0, 0], [k3 / 2, -.5], [1.5 * k3, -.5], [2 * k3, 0], [1.5 * k3, .5], [k3 / 2, .5]], LIMIT = [[0, 0], [k3 / 2, -.5], ...arc(0, 0, 1, -30 * D, 30 * D, 120), [k3 / 2, .5]];
+
+  /* A cut is to spare only if the shape stays exactly as thick as it was: a thin piece along a side takes very little, but it takes something. The arcs that are
+     cut have so many corners that what they miss of the round ones is less than any piece that can be cut */
+  const FINE = { quarter: [[0, 0], ...arc(0, 0, 1, 0, Math.PI / 2, 1440)], limit: [[0, 0], [k3 / 2, -.5], ...arc(0, 0, 1, -30 * D, 30 * D, 960), [k3 / 2, .5]] }, LEAST = 6e-4;
+  const judge = (V, c) => { const t = thin(c.keep); return { ...c, thin: t, good: t.w >= thin(V).w - 1e-9 }; };
 
   /* The shapes with nothing to spare that come close to the limit (paper, section 4). In two gaps of g degrees, on both sides of a strip of s degrees, the
      width is more than 1; everywhere else it is 1. The origin is where the threads of the long arc cross, so that the tip is exact however small it is */
@@ -91,6 +99,6 @@
   const mix = (A, B, k, O = new Float64Array(2 * N)) => { for (let i = 0; i < 2 * N; i++) O[i] = A[i] + (B[i] - A[i]) * k; return O; };
   const moved = (V, x, y) => V.map(p => [p[0] + x, p[1] + y]);
 
-  const api = { N, STEP, TAU, BEST, C, S, corners, table, area, middle, reach, width, thin, cut, meant, arc, SQUARE, QUARTER, DISC, HEXAGON, LIMIT, close, Round, threads, mix, moved };
+  const api = { N, STEP, TAU, BEST, C, S, corners, table, area, middle, reach, width, thin, cut, meant, arc, SQUARE, QUARTER, DISC, HEXAGON, LIMIT, FINE, LEAST, judge, close, Round, threads, mix, moved };
   if (typeof module === 'object') module.exports = api; else root.Forms = api;
 })(this);

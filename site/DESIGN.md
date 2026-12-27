@@ -58,8 +58,9 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
 - ✓ `no-jumps` What a hand moves goes without jumps: a red point draws the mark little by little, the map stops slowly at the end of the land, and keeps its speed when the hand lets go.
 - ✓ `hand-note` A note by hand shows once what a drawing answers to, only to who has a pointer. It writes itself, points, and is gone in eight seconds, or as soon as the drawing is touched. It never covers a word. Who starts the race before has it when the race is over.
-- ✓ `one-movement` The page about the board is one movement through eight scenes: every picture follows from one number, so it runs both ways and can turn round at any moment, and where a scene ends the next one begins with the same picture. No object is replaced by another: the board becomes the jaw of a gauge, then a balance, then a board again.
-- ✓ `to-spare` On that page gold is what can be cut off and red what cannot. Both are calculated from the shape that is there, never written down.
+- ✓ `one-movement` The page about the board is one movement through eight scenes: every picture follows from one number, so it runs both ways and can turn round at any moment, and where a scene ends the next one begins with the same picture. No object is replaced by another: the board becomes the jaw of a gauge, then a balance, then a board again. Twice it waits for a hand that swings the thread, and goes on alone if none comes.
+- ✓ `past-scenes` Who goes past several scenes sees the last one come in at once, together with the page. Nothing of the others is played, so movements never pile up.
+- ✓ `to-spare` On that page gold is what can be cut off and red what cannot. Both are calculated from the shape that is there, never written down, and exactly: a thin piece along a side takes very little, but it takes something.
 - ✓ `same-tip` The tip that is ten times sharper is shown ten times larger, and is the same picture. Only the numbers beside it change.
 - ✓ `early-button` A button that is pressed while a drawing is on its way does its work when the drawing is there.
 - ✓ `calm` With reduced motion, everything is at its place at once.
