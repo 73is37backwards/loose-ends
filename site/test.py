@@ -48,7 +48,8 @@ def asked(tests, hands, again=False, cover=None):
         name, cmd = item; place = MEM.place(name) / "cover"; also = [HERE / f for f in whole()] if name.startswith(("scale", "mutants", "published")) else []
         if not again and MEM.same(name, name_of(cmd), also) and (cover is None or place.is_dir()): UNCHANGED.append(name); return True
         MEM.forget(name); log = set(); t = time.time(); env = {"SITE_URL": serve.start(log=log)}
-        if cover is not None: shutil.rmtree(place, ignore_errors=True); place.mkdir(parents=True); env["COVER"] = str(place)
+        shutil.rmtree(place, ignore_errors=True)      # what an earlier version ran says nothing about this one
+        if cover is not None: place.mkdir(parents=True); env["COVER"] = str(place)
         ok = run(name, cmd, env)
         if ok: MEM.keep(name, name_of(cmd), log, t, also)
         return ok

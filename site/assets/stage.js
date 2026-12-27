@@ -5,8 +5,6 @@
   const { P, TAU, clamp, ease, out, mix, on, dot, line, poly, blend, follow, spring } = Flat, calm = Shell.calm, PART = ['blue', 'sun', 'red'];
   /* the short way round from a to b; the share of e that belongs to item i of n, one after the other */
   const turn = (a, b) => ((b - a) % 1 + 1.5) % 1 - .5, win = (e, i, n, s = .7) => ease(e * (1 + s) - s * i / Math.max(1, n - 1));
-  /* a triangle opens from the corner that faces its longest arc: the other two corners run along the rim */
-  const open = (t, pos, u) => { const a = t.map(pos); if (u >= 1) return a; const g = [a[1] - a[0], a[2] - a[1], 1 - a[2] + a[0]], b = a[[2, 0, 1][g.indexOf(Math.max(...g))]]; return a.map(x => b + turn(b, x) * u); };
   const { thread, swing } = Flat, spot = a => on(0, 0, a, 1);
   /* the 3n-8 family for any real n: the newest point slides out of point 1, and its triangles open with it. Gold, then blue rays, then red. */
   const fans = new Map(), base = n => { if (!fans.has(n)) fans.set(n, S3.fan(n).sort((a, b) => [1, 0, 2][a.part] - [1, 0, 2][b.part])); return fans.get(n); };
@@ -126,5 +124,5 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
     place() { const n = this.b.length; if (!n || !this.s.xy(0)) return; const d = Math.max(26, Math.min(this.most, this.s.el.clientWidth * 2.4 / n)); this.b.forEach((b, i) => { const p = this.s.xy(i / n); b.style.width = b.style.height = d + 'px'; b.style.transform = `translate(${p[0] - d / 2}px,${p[1] - d / 2}px)`; }); }
     mark(sel) { this.b.forEach((b, i) => b.setAttribute('aria-pressed', sel.includes(i))); }
   }
-  root.Stage = Object.assign(Stage, { turn, win, open, fan, thread, swing, spot }); root.Pins = Pins;
+  root.Stage = Object.assign(Stage, { turn, win, fan, thread, swing, spot }); root.Pins = Pins;
 })(window);

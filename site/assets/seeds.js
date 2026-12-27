@@ -32,7 +32,7 @@
       if (this.wave) { this.wave += dt * 1.1; if (this.wave > 1.3) this.wave = 0; else busy = true; } const front = this.wave * Math.sqrt(m), broad = Math.sqrt(m) * .12, beat = i => { const d = (ROOT[i] - front) / broad; return d > -2.5 && d < 2.5 ? 1 + .5 * Math.exp(-d * d) : 1; };
       const size = i => { const s = i <= this.full ? 1 : Flat.swing(this.age[i]); return r * (this.wave ? s * beat(i) : s); };
       if (this.old && (this.old.grow -= dt / .3) <= 0) this.old = null; if (this.old) busy = true;
-      const lit = i => sel && sel % i === 0, put = (i, a) => Seeds.seed(g, [px(i), py(i)], size(i), i, a, a, 0, Math.min(1, r - 8));
+      const put = (i, a) => Seeds.seed(g, [px(i), py(i)], size(i), i, a, a, 0, Math.min(1, r - 8));
       if (big) for (let i = 1; i <= top; i++) { const to = on && on % i ? .18 : 1, a = this.lum[i] = follow(this.lum[i], to, dt, 9, .01); if (a !== to) busy = true; put(i, a); }
       else {   /* a crowd: one path for each colour */
         const paint = (k, a, only) => { g.globalAlpha = a; g.fillStyle = k === 1 ? P.sun : k === 2 ? P.blue : P.ink; g.beginPath(); for (const i of LIST[k]) { if (i > top) break; if (only && only % i) continue; const x = px(i), y = py(i), s = size(i); if (s < 2.6) g.rect(x - s * .88, y - s * .88, s * 1.76, s * 1.76); else { g.moveTo(x + s, y); g.arc(x, y, s, 0, TAU); } } g.fill(); };

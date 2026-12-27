@@ -16,13 +16,15 @@
   ];
   const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
   const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => rank(a) - rank(b) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
+  /* the bar stays at the top of the window, and what hangs from it with it. A menu longer than the window could then never be read to its end: while it is open, both move with the page */
+  const loose = p => { const s = $('.bar').style; s.position = s.top = ''; if (!p || getComputedStyle(p).overflowY !== 'visible') return; const top = $('.bar').getBoundingClientRect().top; if (p.getBoundingClientRect().top + p.offsetHeight <= innerHeight || getComputedStyle($('.bar')).position !== 'sticky') return; s.position = 'relative'; s.top = top - $('.bar').getBoundingClientRect().top + 'px'; };
   let hits = null; const state = { q: '', sort: 'old', own: false }, vals = new Map(cards.map(c => [c, Object.fromEntries(FACETS.map(f => [f[0], f[2](c)]))])), opts = [], drops = [];
   for (const [k] of FACETS) state[k] = new Set();
 
   /* ---- menus ---- */
   function drop(label, cls) {
     const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d'); p.setAttribute('role', 'menu'); p.setAttribute('aria-label', label); d.append(p);
-    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
+    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); loose(v && p.classList.contains('wide') ? p : null); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
     /* a menu that is still opening cannot take the focus: try again in the next frame, not after a guessed time */
     const enter = k => { const x = p.querySelector('.opt'); x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
     b.onclick = e => o.open(!p.classList.contains('open'), e.detail === 0);

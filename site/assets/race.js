@@ -4,13 +4,13 @@
 
   /* ---- 1. the numbers in a spiral. n is where the race is, m what is shown: everything draws in as the crowd grows ---- */
   const FIRST = 40;
-  let n = FIRST, m = calm.matches ? FIRST : 1, run = null, sel = 0, dim = 0, grow = 0, last = 0, keys = false;
+  let n = FIRST, m = calm.matches ? FIRST : 1, run = null, sel = 0, dim = 0, grow = 0, last = 0, keys = false, aimed = 0, rest = null;
   /* a run starts gently and ends gently. soft: the part of it, at each end, in which its pace changes */
   const gait = (u, s) => u < s ? u * u / (2 * s * (1 - s)) : u > 1 - s ? 1 - (1 - u) ** 2 / (2 * s * (1 - s)) : (u - s / 2) / (1 - s);
   const seed = new Seeds($('#sun'), {
     spin: true, model(t, dt) {
       let busy = false;
-      if (run) { const was = Math.log(m); run.u = clamp(run.u + dt * 1000 / run.ms); m = Math.exp(run.a + (run.b - run.a) * gait(run.u, run.soft)); if (dt) run.pace = (Math.log(m) - was) / dt; n = Math.round(m); if (run.u >= 1) { m = n; if (!run.quiet) seed.ripple(); halt(); } else busy = true; tell(); }
+      if (run) { const was = Math.log(m); run.u = clamp(run.u + dt * 1000 / run.ms); m = Math.exp(run.a + (run.b - run.a) * gait(run.u, run.soft)); if (dt) run.pace = (Math.log(m) - was) / dt; n = Math.round(m); if (run.u >= 1) { m = n; if (!run.quiet) seed.ripple(); halt(); if (rest) aim(near(rest)); } else busy = true; tell(); }
       else { const l = follow(Math.log(m), Math.log(n), dt, 11, .0004); m = l === Math.log(n) ? n : Math.exp(l); busy = m !== n; }
       if (sel) last = sel; dim = follow(dim, sel ? 1 : 0, dt, 9, .01); grow = sel ? calm.matches ? 1 : Math.min(1, grow + dt / .42) : follow(grow, 0, dt, 9, .01); if (dim !== (sel ? 1 : 0) || (sel ? grow < 1 : grow > 0)) busy = true;
       return { m, sel: last, on: sel, dim, grow: Flat.swing(grow), keys, busy };
@@ -79,10 +79,11 @@
   far.oninput = () => { const v = +far.value; note.leave(false); sliding = true; if (run) halt(); note.ask(1200); sel = 0; keys = false; n = at(v); tell(); sliding = false; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); seed.wake(); };
   const el = seed.el, near = e => { const r = el.getBoundingClientRect(); return seed.hit(e.clientX - r.left, e.clientY - r.top, m); };
   /* a number is explained when the pointer has rested on it for a moment: on the way to another one, nothing starts */
-  let aimed = 0, settle = 0, leave = 0; const forget = () => { clearTimeout(settle); clearTimeout(leave); settle = leave = 0; };
+  let settle = 0, leave = 0; const forget = () => { clearTimeout(settle); clearTimeout(leave); settle = leave = 0; };
   function aim(i) { if (i === aimed) return; aimed = i; clearTimeout(settle); settle = 0; if (i === sel) return forget(); if (i) settle = setTimeout(() => { forget(); pick(i); }, 75); if (sel && !leave) leave = setTimeout(() => { leave = 0; pick(0); }, 150); }
-  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !run && Flat.moved()) { keys = false; aim(near(e)); } });
-  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !keys) aim(0); });
+  /* while the numbers run none is explained; the one under a mouse that came to rest meanwhile is, when they stop */
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !Flat.moved()) return; rest = e; if (!run) { keys = false; aim(near(e)); } });
+  el.addEventListener('pointerleave', e => { rest = null; if (e.pointerType === 'mouse' && !keys) aim(0); });
   el.addEventListener('click', e => { keys = false; forget(); const i = near(e); aimed = i; pick(i === sel && e.pointerType !== 'mouse' ? 0 : i); });
   el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 10, ArrowLeft: -1, ArrowDown: -10 }[e.key]; if (e.key === 'Escape') return pick(0); if (!d) return; e.preventDefault(); keys = true; pick(Math.max(1, Math.min(n, (sel || (d > 0 ? 0 : n + 1)) + d))); });
   el.addEventListener('blur', () => { keys = false; pick(0); });
