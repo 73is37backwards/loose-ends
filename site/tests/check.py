@@ -94,7 +94,7 @@ kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = S
 def weigh(name, is_, most):
     if is_ > most: errors.append(f'{name} weighs {is_:.1f} KB, and the limit is {most:.1f} KB')
 weigh('site.css', kb(A / 'site.css'), 12); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
-for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 68 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
+for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 71 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
         f = A / f'o/{s}-{t}.avif'

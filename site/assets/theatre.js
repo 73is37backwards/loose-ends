@@ -1,9 +1,9 @@
 /* A small theatre made of paper: boxes, windows, discs and half discs in flat colours under one sun. Every frame says what is on the stage; two painters can show it,
-   one on the graphics card, with shadows, and a plain one for machines without a card. Every colour has two values, one for the day and one for the night, and the
-   night comes as a circle that grows on the screen */
+   one on the graphics card, with shadows, and a plain one for machines without a card. Every colour has two values, one for the day and one for the night.
+   Between them there is a dusk: the sun goes down, everything lies in the shade for a moment, and the moon comes up on the other side */
 (function (root) {
   'use strict';
-  const SIZE = 16, TOP = 1, TURN = 2, MOST = { box: 420, pane: 760, disc: 160, half: 80 }, CAST = ['box', 'disc', 'half'];
+  const SIZE = 16, TOP = 1, TURN = 2, MOST = { box: 420, pane: 2200, disc: 160, half: 160 }, CAST = ['box', 'disc', 'half'];
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
   const turn = (q, v) => { const [x, y, z, w] = q, tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]); return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx]; };
@@ -28,7 +28,7 @@
     constructor() { this.layer = 0; for (const k in MOST) this[k] = { a: new Float32Array(MOST[k] * SIZE), n: 0 }; }
     clear() { for (const k in MOST) this[k].n = 0; this.layer = 0; }
     put(L, most, x, y, z, edge, hx, hy, hz, c, qx, qy, qz, qw, d, k, mode) { if (L.n >= most) return; const o = L.n++ * SIZE, a = L.a; a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = edge; a[o + 4] = hx; a[o + 5] = hy; a[o + 6] = hz; a[o + 7] = c; a[o + 8] = qx; a[o + 9] = qy; a[o + 10] = qz; a[o + 11] = qw; a[o + 12] = d; a[o + 13] = k; a[o + 14] = mode; a[o + 15] = this.layer; }
-    /* a box in the colour c. With mode TOP its upper face has the colour d inside a circle that covers all of it when k is 1 */
+    /* a box in the colour c. With mode TOP its upper face has the colour d inside a circle that covers all of it when k is 1. Its edge keeps the colour c, so that one square stands out from another behind it */
     addBox(x, y, z, hx, hy, hz, edge, c, d = c, k = 0, mode = 0, q = ONE) { this.put(this.box, MOST.box, x, y, z, edge, hx, hy, hz, c, q[0], q[1], q[2], q[3], d, k, mode); }
     /* a leaf with one colour in front and another behind */
     addPane(x, y, z, hx, hy, hz, front, behind, q) { this.put(this.pane, MOST.pane, x, y, z, 0, hx, hy, hz, front, q[0], q[1], q[2], q[3], behind, 0, TURN); }
@@ -65,16 +65,16 @@
     vec4 s=uL*vec4(p+n*uOut*(1.6-max(dot(n,uSun),0.)),1.);vS=s.xyz*.5+.5;gl_Position=uV*vec4(p,1.);}`;
   /* a face in full sun has its colour exactly as it is written; in the shade it is a darker and slightly colder one */
   const PAINT = n => `${HEAD}precision highp sampler2DShadow;
-  in vec3 vN;in vec3 vS;in vec3 vQ;flat in vec4 vK;uniform sampler2DShadow uS;uniform vec3 uSun,uDay[${n}],uNight[${n}],uCool,uDeep;uniform float uOwn[${n}],uSoft;uniform vec4 uMoon;out vec4 o;
-  float tap(float x,float y){return textureLod(uS,vec3(vS.xy+vec2(x,y)*uSoft,vS.z),0.);}
+  in vec3 vN;in vec3 vS;in vec3 vQ;flat in vec4 vK;uniform sampler2DShadow uS;uniform vec3 uSun,uDay[${n}],uNight[${n}],uCool,uDeep;uniform float uOwn[${n}],uSoft,uBeam,uLate;out vec4 o;
+  float tap(float x,float y){return textureLod(uS,vec3(vS.xy+vec2(x,y)*uSoft,min(vS.z,.999)),0.);}
   /* where the four corners agree there is no edge of a shadow, and nothing else has to be asked. That is nearly everywhere */
-  float sun(){if(any(greaterThan(abs(vS-.5),vec3(.499))))return 1.;float s=tap(-1.5,-1.5)+tap(1.5,-1.5)+tap(-1.5,1.5)+tap(1.5,1.5);if(s<=0.||s>=4.)return s*.25;
+  float sun(){if(any(greaterThan(abs(vS.xy-.5),vec2(.499))))return 1.;float s=tap(-1.5,-1.5)+tap(1.5,-1.5)+tap(-1.5,1.5)+tap(1.5,1.5);if(s<=0.||s>=4.)return s*.25;
     for(int i=0;i<4;i++)for(int j=0;j<4;j++)if((i!=0&&i!=3)||(j!=0&&j!=3))s+=tap(float(i)-1.5,float(j)-1.5);return s/16.;}
   void main(){vec3 n=normalize(vN);int a=int(vK.x+.5),b=int(vK.y+.5);float k=vK.z;
     if(vK.w>1.5)k=vQ.z>.01?0.:1.;
-    else if(vK.w>.5){if(vQ.z<.5)k=0.;else{float r=length(vQ.xy),w=fwidth(r);k=k<=0.?0.:1.-smoothstep(k*1.46-w,k*1.46+w,r);}}
-    float d=dot(n,uSun)/uSun.y,l=.3*(.5+.5*n.y)+.7*(d>0.?min(d,1.)*sun():0.),m=length(gl_FragCoord.xy-uMoon.xy),t=1.-smoothstep(uMoon.z-1.,uMoon.z+1.,m);if(uMoon.w<.5)t=1.-t;
-    float own=mix(uOwn[a],uOwn[b],k);vec3 day=mix(uDay[a],uDay[b],k)*mix(uCool,vec3(1),max(l,own*.94)),dark=mix(uNight[a],uNight[b],k)*mix(uDeep,vec3(1),max(l,own));o=vec4(mix(day,dark,t),1.);}`;
+    else if(vK.w>.5){if(vQ.z<.9)k=0.;else{float r=length(vQ.xy),w=fwidth(r);k=k<=0.?0.:1.-smoothstep(k*1.46-w,k*1.46+w,r);float e=max(abs(vQ.x),abs(vQ.y)),v=fwidth(e);k*=1.-smoothstep(.845-v,.845+v,e);}}
+    float d=dot(n,uSun)/uSun.y,l=.3*(.5+.5*n.y)+.7*uBeam*(d>0.&&uBeam>0.?min(d,1.)*sun():0.);
+    float own=mix(uOwn[a],uOwn[b],k);vec3 day=mix(uDay[a],uDay[b],k)*mix(uCool,vec3(1),max(l,own*.94)),dark=mix(uNight[a],uNight[b],k)*mix(uDeep,vec3(1),max(l,own));o=vec4(mix(day,dark,uLate),1.);}`;
 
   /* ---- the painter on the graphics card ---- */
   class Card {
@@ -83,14 +83,14 @@
     }
     make() {
       const g = this.g, build = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); const u = {}; for (let i = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i--;) { const n = g.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = g.getUniformLocation(p, n); } return { p, u }; };
-      this.things = build(THINGS, PAINT(this.n)); this.shade = build(THINGS, `${HEAD}\nvoid main(){}`); this.sky = build(`${HEAD}\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,1.,1.);}`, `${HEAD}\nuniform vec4 uMoon;uniform vec3 uDay,uNight;out vec4 o;void main(){float t=1.-smoothstep(uMoon.z-1.,uMoon.z+1.,length(gl_FragCoord.xy-uMoon.xy));o=vec4(mix(uDay,uNight,uMoon.w<.5?1.-t:t),1.);}`); this.none = g.createVertexArray(); const S = shapes(); this.kinds = {};
+      this.things = build(THINGS, PAINT(this.n)); this.shade = build(THINGS, `${HEAD}\nvoid main(){}`); this.sky = build(`${HEAD}\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,1.,1.);}`, `${HEAD}\nuniform vec3 uDay;out vec4 o;void main(){o=vec4(uDay,1.);}`); this.none = g.createVertexArray(); const S = shapes(); this.kinds = {};
       for (const [k, shape] of [['box', 'edged'], ['pane', 'plain'], ['disc', 'round'], ['half', 'cut']]) { const vao = g.createVertexArray(), b = g.createBuffer(), i = g.createBuffer(); g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, S[shape], g.STATIC_DRAW); for (let l = 0; l < 3; l++) { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 36, l * 12); } g.bindBuffer(g.ARRAY_BUFFER, i); g.bufferData(g.ARRAY_BUFFER, MOST[k] * SIZE * 4, g.DYNAMIC_DRAW); for (let l = 0; l < 4; l++) { g.enableVertexAttribArray(3 + l); g.vertexAttribPointer(3 + l, 4, g.FLOAT, false, SIZE * 4, l * 16); g.vertexAttribDivisor(3 + l, 1); } this.kinds[k] = { vao, i, count: S[shape].length / 9 }; } g.bindVertexArray(null);
       this.cast = null; const M = this.size = Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)), t = this.map = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT24, M, M); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_COMPARE_MODE, g.COMPARE_REF_TO_TEXTURE], [g.TEXTURE_COMPARE_FUNC, g.LEQUAL]]) g.texParameteri(g.TEXTURE_2D, k, v);
       this.frame = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, t, 0); g.drawBuffers([g.NONE]); g.readBuffer(g.NONE); g.bindFramebuffer(g.FRAMEBUFFER, null);
     }
     /* whether everything that throws a shadow is where it was. Colours do not count */
-    same(T, r) {
-      const C = this.cast ||= { r: 0, box: { n: -1, a: new Float32Array(MOST.box * SIZE) }, disc: { n: -1, a: new Float32Array(MOST.disc * SIZE) }, half: { n: -1, a: new Float32Array(MOST.half * SIZE) } }; let same = C.r === r; C.r = r;
+    same(T, key) {
+      const C = this.cast ||= { key: '', box: { n: -1, a: new Float32Array(MOST.box * SIZE) }, disc: { n: -1, a: new Float32Array(MOST.disc * SIZE) }, half: { n: -1, a: new Float32Array(MOST.half * SIZE) } }; let same = C.key === key; C.key = key;
       for (const k of CAST) { const a = T[k].a, b = C[k].a, n = T[k].n * SIZE; if (C[k].n !== n) { C[k].n = n; same = false; } for (let i = 0; i < n; i++) if (b[i] !== a[i] && (i & 15) < 12 && (i & 15) !== 7) { same = false; b[i] = a[i]; } } return same;
     }
     show(T, lens, o) {
@@ -98,11 +98,11 @@
       /* the sun sees the whole stage from far away */
       const s = unit(o.sun), r = o.reach, x = unit(cross([0, 1, 0], s)), y = cross(s, x), m = o.middle, L = new Float32Array([x[0] / r, y[0] / r, -s[0] / (2 * r), 0, x[1] / r, y[1] / r, -s[1] / (2 * r), 0, x[2] / r, y[2] / r, -s[2] / (2 * r), 0, -dot(x, m) / r, -dot(y, m) / r, dot(s, m) / (2 * r), 1]);
       const go = (p, k) => { const K = this.kinds[k]; if (T[k].n) { g.useProgram(p.p); g.bindVertexArray(K.vao); g.drawArraysInstanced(g.TRIANGLES, 0, K.count, T[k].n); } }, all = (p, f) => { g.useProgram(p.p); f(p.u); };
-      g.enable(g.DEPTH_TEST); g.enable(g.CULL_FACE); if (!this.same(T, r)) { g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.viewport(0, 0, this.size, this.size); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1.5, 3); all(this.shade, u => { g.uniformMatrix4fv(u.uV, false, L); if (u.uL) g.uniformMatrix4fv(u.uL, false, L); }); for (const k of CAST) go(this.shade, k); g.disable(g.POLYGON_OFFSET_FILL); }
-      g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, this.el.width, this.el.height); g.clear(g.DEPTH_BUFFER_BIT); const moon = [o.moon[0] * o.dpr, this.el.height - o.moon[1] * o.dpr, o.moon[2] * o.dpr, o.moon[3]]; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.map);
-      all(this.things, u => { g.uniformMatrix4fv(u.uV, false, lens.m); g.uniformMatrix4fv(u.uL, false, L); g.uniform3fv(u.uSun, s); g.uniform3fv(u.uDay, o.day); g.uniform3fv(u.uNight, o.night); g.uniform1fv(u.uOwn, o.own); g.uniform3fv(u.uCool, o.cool); g.uniform3fv(u.uDeep, o.deep); g.uniform1f(u.uOut, r / this.size * 2.4); g.uniform1f(u.uSoft, 1.35 / this.size); g.uniform4fv(u.uMoon, moon); g.uniform1i(u.uS, 0); });
+      g.enable(g.DEPTH_TEST); g.enable(g.CULL_FACE); if (!this.same(T, [r, ...s].join())) { g.bindFramebuffer(g.FRAMEBUFFER, this.frame); g.viewport(0, 0, this.size, this.size); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1.5, 3); all(this.shade, u => { g.uniformMatrix4fv(u.uV, false, L); if (u.uL) g.uniformMatrix4fv(u.uL, false, L); }); for (const k of CAST) go(this.shade, k); g.disable(g.POLYGON_OFFSET_FILL); }
+      g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, this.el.width, this.el.height); g.clear(g.DEPTH_BUFFER_BIT); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.map);
+      all(this.things, u => { g.uniformMatrix4fv(u.uV, false, lens.m); g.uniformMatrix4fv(u.uL, false, L); g.uniform3fv(u.uSun, s); g.uniform3fv(u.uDay, o.day); g.uniform3fv(u.uNight, o.night); g.uniform1fv(u.uOwn, o.own); g.uniform3fv(u.uCool, o.cool); g.uniform3fv(u.uDeep, o.deep); g.uniform1f(u.uOut, r / this.size * 2.4); g.uniform1f(u.uSoft, 1.35 / this.size); g.uniform1f(u.uBeam, o.beam); g.uniform1f(u.uLate, o.late); g.uniform1i(u.uS, 0); });
       /* what is in front comes first, the floor last, and the sky only where nothing is: no point is painted twice */ for (const k of ['half', 'disc', 'pane', 'box']) go(this.things, k);
-      g.depthFunc(g.LEQUAL); all(this.sky, u => { g.uniform4fv(u.uMoon, moon); g.uniform3fv(u.uDay, o.day.slice(0, 3)); g.uniform3fv(u.uNight, o.night.slice(0, 3)); }); g.bindVertexArray(this.none); g.drawArrays(g.TRIANGLES, 0, 3); g.depthFunc(g.LESS); g.bindVertexArray(null);
+      g.depthFunc(g.LEQUAL); all(this.sky, u => { g.uniform3fv(u.uDay, o.sky); }); g.bindVertexArray(this.none); g.drawArrays(g.TRIANGLES, 0, 3); g.depthFunc(g.LESS); g.bindVertexArray(null);
     }
   }
 
@@ -110,20 +110,20 @@
   class Plain {
     constructor(canvas) { this.g = canvas.getContext('2d'); this.el = canvas; }
     show(T, lens, o) {
-      const { g, el } = this, sun = unit(o.sun), css = c => `rgb(${c.map(v => Math.round(v * 255)).join()})`, R = Math.hypot(el.width, el.height) / o.dpr, full = o.moon[2] >= R * 1.5, some = o.moon[2] > 0 && !full, inside = o.moon[3] > .5; g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
-      const colour = (night, c, d, k, l) => { const L = night ? o.night : o.day, own = Math.max(l, o.own[c] * (night ? 1 : .94)), m = night ? o.deep : o.cool; return css([0, 1, 2].map(i => (L[c * 3 + i] + (L[d * 3 + i] - L[c * 3 + i]) * k) * (m[i] + (1 - m[i]) * own))); }, lit = n => { const d = dot(n, sun) / sun[1]; return .3 * (.5 + .5 * n[1]) + .7 * Math.max(0, Math.min(1, d)); };
+      const { g, el } = this, sun = unit(o.sun), css = c => `rgb(${c.map(v => Math.round(v * 255)).join()})`, night = o.late; g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+      const shade = (L, m, own, c, d, k) => [0, 1, 2].map(i => (L[c * 3 + i] + (L[d * 3 + i] - L[c * 3 + i]) * k) * (m[i] + (1 - m[i]) * own)), colour = (c, d, k, l) => { const a = shade(o.day, o.cool, Math.max(l, o.own[c] * .94), c, d, k), b = shade(o.night, o.deep, Math.max(l, o.own[c]), c, d, k); return css(a.map((v, i) => v + (b[i] - v) * night)); }, lit = n => { const d = dot(n, sun) / sun[1]; return .3 * (.5 + .5 * n[1]) + .7 * o.beam * Math.max(0, Math.min(1, d)); };
       const poly = L => { g.beginPath(); for (const p of L) g.lineTo(p[0], p[1]); g.closePath(); g.fill(); };
-      const FACE = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]], paint = night => {
-        const base = night ? o.night : o.day; g.fillStyle = css([base[0], base[1], base[2]]); g.fillRect(0, 0, el.width / o.dpr, el.height / o.dpr);
+      const FACE = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]], paint = () => {
+        g.fillStyle = css(o.sky); g.fillRect(0, 0, el.width / o.dpr, el.height / o.dpr);
         const L = []; for (const k of ['box', 'pane', 'disc', 'half']) for (let i = 0; i < T[k].n; i++) { const a = T[k].a, j = i * SIZE; if (k === 'box' && a[j + 4] > 40) continue; const p = [a[j], a[j + 1], a[j + 2]]; L.push([k, j, a[j + SIZE - 1] * 1e3 + dot(sub(p, lens.eye), lens.back) + (k === 'disc' || k === 'half' ? .5 : 0)]); } L.sort((a, b) => a[2] - b[2]);
         for (const [k, j] of L) {
           const a = T[k].a, p = [a[j], a[j + 1], a[j + 2]], h = [a[j + 4], a[j + 5], a[j + 6]], c = a[j + 7], q = [a[j + 8], a[j + 9], a[j + 10], a[j + 11]], d = a[j + 12], m = a[j + 13], mode = a[j + 14];
-          if (k === 'disc') { const s = lens.see(p), r = h[0] * lens.s / s[2], e = Math.abs(lens.back[1]), b = lens.see([p[0], p[1] - h[1], p[2]]), t = lens.see([p[0], p[1] + h[1], p[2]]); g.fillStyle = colour(night, c, d, m, .62); g.beginPath(); g.ellipse(b[0], b[1], r, r * e, 0, 0, Math.PI); g.ellipse(t[0], t[1], r, r * e, 0, Math.PI, 0); g.fill(); g.fillStyle = colour(night, c, d, m, 1); g.beginPath(); g.ellipse(t[0], t[1], r, r * e, 0, 0, Math.PI * 2); g.fill(); continue; }
-          if (k === 'half') { const at = (u, y) => { const w = u > 12 ? -1 : u; return lens.see(add(p, turn(q, [w < 0 ? 0 : -Math.sin(w / 12 * Math.PI) * h[0], y * h[1], w < 0 ? h[0] : Math.cos(w / 12 * Math.PI) * h[0]]))); }; for (let u = 0; u < 13; u++) { const n = turn(q, u > 11 ? [1, 0, 0] : [-Math.sin((u + .5) / 12 * Math.PI), 0, Math.cos((u + .5) / 12 * Math.PI)]); if (dot(n, sub(lens.eye, p)) <= 0) continue; g.fillStyle = colour(night, c, d, m, lit(n)); poly([at(u, -1), at(u + 1, -1), at(u + 1, 1), at(u, 1)]); } g.fillStyle = colour(night, c, d, m, 1); poly(Array.from({ length: 13 }, (_, u) => at(u, 1))); continue; }
-          for (const [x, s] of FACE) { const v = [0, 0, 0]; v[x] = s; const n = turn(q, v), f = add(p, turn(q, [v[0] * h[0], v[1] * h[1], v[2] * h[2]])); if (dot(n, sub(lens.eye, f)) <= 0) continue; const i = (x + 1) % 3, u = (x + 2) % 3, C = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([A, B]) => { const w = [0, 0, 0]; w[x] = s * h[x]; w[i] = A * h[i]; w[u] = B * h[u]; return lens.see(add(p, turn(q, w))); }); const l = lit(n), other = mode === TURN && x === 2 && s < 0; g.fillStyle = colour(night, other ? d : c, d, mode ? 0 : m, l); poly(C); if (mode === TOP && x === 1 && s > 0 && m > 0) { g.fillStyle = colour(night, d, d, 0, l); if (m >= 1) poly(C); else { const t = lens.see(f), r = m * 1.46 * h[0] * lens.s / t[2]; g.save(); g.beginPath(); for (const w of C) g.lineTo(w[0], w[1]); g.closePath(); g.clip(); g.beginPath(); g.ellipse(t[0], t[1], r, r * Math.abs(lens.back[1]), 0, 0, Math.PI * 2); g.fill(); g.restore(); } } }
+          if (k === 'disc') { const s = lens.see(p), r = h[0] * lens.s / s[2], e = Math.abs(lens.back[1]), b = lens.see([p[0], p[1] - h[1], p[2]]), t = lens.see([p[0], p[1] + h[1], p[2]]); g.fillStyle = colour(c, d, m, .62); g.beginPath(); g.ellipse(b[0], b[1], r, r * e, 0, 0, Math.PI); g.ellipse(t[0], t[1], r, r * e, 0, Math.PI, 0); g.fill(); g.fillStyle = colour(c, d, m, 1); g.beginPath(); g.ellipse(t[0], t[1], r, r * e, 0, 0, Math.PI * 2); g.fill(); continue; }
+          if (k === 'half') { const at = (u, y) => { const w = u > 12 ? -1 : u; return lens.see(add(p, turn(q, [w < 0 ? 0 : -Math.sin(w / 12 * Math.PI) * h[0], y * h[1], w < 0 ? h[0] : Math.cos(w / 12 * Math.PI) * h[0]]))); }; for (let u = 0; u < 13; u++) { const n = turn(q, u > 11 ? [1, 0, 0] : [-Math.sin((u + .5) / 12 * Math.PI), 0, Math.cos((u + .5) / 12 * Math.PI)]); if (dot(n, sub(lens.eye, p)) <= 0) continue; g.fillStyle = colour(c, d, m, lit(n)); poly([at(u, -1), at(u + 1, -1), at(u + 1, 1), at(u, 1)]); } g.fillStyle = colour(c, d, m, 1); poly(Array.from({ length: 13 }, (_, u) => at(u, 1))); continue; }
+          for (const [x, s] of FACE) { const v = [0, 0, 0]; v[x] = s; const n = turn(q, v), f = add(p, turn(q, [v[0] * h[0], v[1] * h[1], v[2] * h[2]])); if (dot(n, sub(lens.eye, f)) <= 0) continue; const i = (x + 1) % 3, u = (x + 2) % 3, C = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([A, B]) => { const w = [0, 0, 0]; w[x] = s * h[x]; w[i] = A * h[i]; w[u] = B * h[u]; return lens.see(add(p, turn(q, w))); }); const l = lit(n), other = mode === TURN && x === 2 && s < 0; g.fillStyle = colour(other ? d : c, d, mode ? 0 : m, l); poly(C); if (mode === TOP && x === 1 && s > 0 && m > 0) { g.fillStyle = colour(d, d, 0, l); if (m >= 1) poly(C); else { const t = lens.see(f), r = m * 1.46 * h[0] * lens.s / t[2]; g.save(); g.beginPath(); for (const w of C) g.lineTo(w[0], w[1]); g.closePath(); g.clip(); g.beginPath(); g.ellipse(t[0], t[1], r, r * Math.abs(lens.back[1]), 0, 0, Math.PI * 2); g.fill(); g.restore(); } } }
         }
       };
-      if (!some) return paint(full === inside); paint(!inside); g.save(); g.beginPath(); g.arc(o.moon[0], o.moon[1], o.moon[2], 0, Math.PI * 2); g.clip(); paint(inside); g.restore();
+      paint();
     }
   }
   const open = (canvas, colours) => { try { return new Card(canvas, colours); } catch { /* a canvas that has been asked for a card cannot be used in another way */ const c = canvas.cloneNode(false); canvas.replaceWith(c); return new Plain(c); } };

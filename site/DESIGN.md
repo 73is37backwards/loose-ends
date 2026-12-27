@@ -86,10 +86,11 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 ## The board and its house
 
 - ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button does that task, and is no longer filled when it is done. Nobody has to solve anything to see the end: one scrolls on.
-- ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the night, as a circle that changes the words exactly where it passes.
+- ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the dusk: the sun goes down, the shadows grow until everything lies in the shade, and the moon comes up on the other side. The words change colour once, in the middle of it. No shape ever wipes over the page.
 - ✓ `no-lines` No line lies over the pieces. A pair is shown by its two squares, which rise, and a spark that goes from one to the other; a rectangle by its four corners, which rise, and its outline flies to its window.
 - ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. No task is found done: the reader starts with an empty board. The page finishes it for who goes on, and takes that back when the scene comes again.
 - ✓ `stage-whole` All of it is on the stage in every scene and at every size of the window, also while the camera turns, and what can be pressed is on the screen.
+- ✓ `stage-parts` Between two scenes nothing is stretched into something else. The house is a telescope: its floors go into each other and come out again. A board goes down through the ground, and the next one comes up. A small house is a part of the large one: its squares and its windows are lifted out of their real places, stay in the air while the rest goes, and are put down on the other board.
 - Its sun casts shadows that are drawn with every picture, because everything on this stage moves.
 
 ## Objects in space
