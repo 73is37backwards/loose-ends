@@ -11,11 +11,11 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 ```
 
 - Read [DESIGN.md](DESIGN.md) before changing how anything looks or moves.
-- Written by hand: `src/` (text of the three experiences), `assets/`, and `problems.txt` (field, year and plain question of each problem) `answers.txt` (the plain answer) and `results.txt` (the exact result, how it was checked, the earlier results that it extends and where it comes from: new, beyond earlier answers, proved again or a check).
+- Written by hand: `src/` (text of the four experiences), `assets/`, and `problems.txt` (field, year and plain question of each problem) `answers.txt` (the plain answer) and `results.txt` (the exact result, how it was checked, the earlier results that it extends and where it comes from: new, beyond earlier answers, proved again or a check).
 - Generated from those and the problem pages: every `.html` file here and in `p/`. Do not edit them.
 - `assets/objects.js` holds one object per problem, with its caption. `assets/solid.js` draws them with WebGL on the problem pages. Everything opens with pictures of them, made by `node site/draw.mjs` and kept in `assets/o/`; `heroes.txt` says where each large one goes. The 3D code is loaded only when somebody turns an object.
 - `assets/find.js` is the search of the list. It reads `assets/texts.json`, the plain text of every README, which `build.py` writes.
-- `assets/flat.js` draws everything flat: the three experiences and the dots above the list.
+- `assets/flat.js` draws everything flat: the four experiences and the dots above the list.
 - `tests/minima_sat.py` reproduces the table of minima on the page of the triangles. It needs CaDiCaL or Kissat.
 - The font is Schibsted Grotesk, cut down to the characters in use; its licence is `assets/font/OFL.txt`.
 

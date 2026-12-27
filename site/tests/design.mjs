@@ -88,6 +88,13 @@ for (const [w, h] of [[390, 844], [360, 740], [430, 932]]) job('chart-names', as
   for (let v = 400; v <= 1000; v += 12) { await t.js(`(()=>{const e=document.querySelector('#at');e.value=${v};e.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(420); const c = await t.js('__race.chart()'); if (c.names.length !== 4) { say(w, 'the chart has', c.names.length, 'names'); break; } if (c.seen < .01) away++; else near++;
     for (const [x, y, n] of c.names) { if (c.seen > 0 && x < c.at + 11 && x + n > c.at - 11) say(w, 'the marker covers a name of the chart at', v, x.toFixed(), n.toFixed(), c.at.toFixed()); for (const q of c.names) if (q[1] !== y && Math.abs(q[1] - y) < 12.5) say(w, 'two names of the chart are on each other at', v, y.toFixed(1), q[1].toFixed(1)); } }
   if (away < 5 || near < 5) say(w, 'the names make way', away, 'times and stay', near, 'times'); await t.close(); });
+/* the board is one movement: where a scene ends the next begins with the same picture. And a tip that is ten times sharper and ten times larger looks the same. rule: one-movement, same-tip */
+job('one-movement, same-tip', async () => {
+  const t = await tab({ w: 1200, h: 800, scale: 1 }); await t.go('spare.html', 700); await t.js(`window.__pic=s=>{const S=__spare,f=S.stage;S.beam.a=S.beam.v=0;S.sway.forEach(q=>{q.a=q.v=0});S.s=s;f.paint(performance.now(),0);cancelAnimationFrame(f.raf);f.raf=0;return f.g.getImageData(0,0,f.el.width,f.el.height)},window.__apart=(a,b,top=0,left=0)=>{let n=0;for(let y=top;y<a.height;y++)for(let x=left;x<a.width;x++){const i=4*(y*a.width+x);if(Math.abs(a.data[i]*a.data[i+3]-b.data[i]*b.data[i+3])+Math.abs(a.data[i+1]*a.data[i+3]-b.data[i+1]*b.data[i+3])+Math.abs(a.data[i+2]*a.data[i+3]-b.data[i+2]*b.data[i+3])>40000)n++}return n}`);
+  for (let k = 1; k < 8; k++) { const n = await t.js(`__apart(__pic(${k}-.0004),__pic(${k}))`); if (n > 60) say(`where scene ${k} begins, ${n} points jump`); }
+  const n = await t.js(`(()=>{const S=__spare,at=n=>{S.level.n=S.level.cut=S.level.cam=S.level.want=n;return __pic(7)},a=at(3),L=[];for(const m of [4,6,7,12,30])L.push(__apart(a,at(m),110,Math.round(S.tip()[0])-20));return L})()`); if (n.some(x => x > 400)) say('the tip does not look the same when it is sharper:', n);
+});
+
 /* motion. rule: story-scroll, no-wait, rest, label-gap */
 const frames = n => `await new Promise(r=>{let n=0;const f=()=>++n<${n}?requestAnimationFrame(f):r();f()});`;
 /* the longest part, so it is in three pieces that run at the same time, and starts first */

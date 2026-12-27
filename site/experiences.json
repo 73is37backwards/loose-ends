@@ -22,5 +22,13 @@
     "title": "Loose Ends: a race between numbers",
     "desc": "Blue numbers against gold ones. Zelinsky predicted in 2002 that after 3 blue is always ahead.",
     "script": "race", "needs": ["race-core", "stage", "seeds"], "room_needs": ["race-core", "stage", "seeds"]
+  },
+  {
+    "page": "spare", "problem": "reduced_body_max_area", "room": "spare", "kind": "A question", "tint": "geometry",
+    "name": "Nothing to spare",
+    "text": "A board stays level on wheels that are not round. How large can such a shape be?",
+    "title": "Loose Ends: nothing to spare",
+    "desc": "Shapes that get thinner wherever they are cut, and why there is no largest one.",
+    "script": "spare", "needs": ["spare-core"], "room_needs": ["spare-core"]
   }
 ]

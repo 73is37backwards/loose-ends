@@ -1,7 +1,7 @@
 /* node site/tests/core.js : the mathematics and the search once more, written here in the slowest and plainest way, and compared with the code of the pages
    on small cases. check.js asks whether the results are right; this asks whether every line does what it says. mutants.py proves that it does. */
 const path = require('path'), assert = require('assert'), at = p => path.join(__dirname, '../assets', p), eq = assert.deepStrictEqual, done = s => console.log('ok ', s);
-const S3 = require(at('s3-core.js')), MIN = require(at('s3-minima.js')), C = require(at('circle-core.js')), R = require(at('race-core.js')), F = require(at('find.js'));
+const S3 = require(at('s3-core.js')), MIN = require(at('s3-minima.js')), C = require(at('circle-core.js')), R = require(at('race-core.js')), F = require(at('find.js')), W = require(at('spare-core.js'));
 let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[rnd(L.length)];
 
 /* ---- triangles ---- */
@@ -30,6 +30,26 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   /* the edge of the map: the nearest shape that is allowed, against all the shapes of a fine grid */
   for (const e of [.05, .1]) for (let i = -8; i <= 24; i += 2) for (let j = -8; j <= 24; j += 3) { const p = [i / 16, j / 16, 1 - i / 16 - j / 16], far = q => Math.hypot(...q.map((v, k) => v - p[k])), [a, b] = C.within(p[0], p[1], e), q = [a, b, 1 - a - b]; if (q.some(v => v < e - 1e-9)) eq(q, 'not allowed', 'within'); let best = 9; for (let x = 0; x <= 60; x++) for (let y = 0; x + y <= 60; y++) best = Math.min(best, far([x, y, 60 - x - y].map(v => e + v / 60 * (1 - 3 * e)))); if (far(q) > best + 1e-9) eq(q, 'nearer to ' + p, 'within'); if (Math.min(...p) >= e && far(q) > 1e-9) eq(q, p, 'within'); }
   done('circle: traps, windings, stripes and the paintings that dodge');
+}
+
+/* ---- the board: shapes, their widths and the cuts ---- */
+{
+  const TAU = 2 * Math.PI, dot = (p, t) => p[0] * Math.cos(t) + p[1] * Math.sin(t), far = (V, t) => Math.max(...V.map(p => dot(p, t))), wide = (V, t) => far(V, t) + far(V, t + Math.PI), near = (a, b, e, s) => assert(Math.abs(a - b) <= e, `${s}: ${a} is not ${b}`), some = (n, r = 1) => Array.from({ length: n }, (_, i) => (i + (rnd(1000) / 1000 - .5) * .7) / n * TAU).map(t => [r * Math.cos(t) + 3, r * Math.sin(t) - 2]);
+  /* the area by thin strips, and the least width by trying every direction of a fine circle */
+  const strips = V => { let s = 0; const lo = Math.min(...V.map(p => p[1])), hi = Math.max(...V.map(p => p[1])), M = 4000; for (let k = 0; k < M; k++) { const y = lo + (k + .5) * (hi - lo) / M; let a = 1e9, b = -1e9; V.forEach((p, i) => { const q = V[(i + 1) % V.length]; if (p[1] < y !== q[1] < y) { const x = p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]); a = Math.min(a, x); b = Math.max(b, x); } }); if (b > a) s += (b - a) * (hi - lo) / M; } return s; };
+  const least = V => { let m = 9; for (let k = 0; k < 7200; k++) m = Math.min(m, wide(V, k / 14400 * TAU)); return m; };
+  for (const n of [3, 4, 5, 8, 13, 40]) {
+    const V = some(n), B = W.table(V), c = W.middle(V), th = W.thin(V); near(W.area(V), strips(V), 2e-3, 'area'); near(th.w, least(V), 2e-3, 'least width'); near(wide(V, th.dir), th.w, 1e-9, 'the direction of the least width');
+    for (let k = 0; k < 40; k++) { const t = rnd(6283) / 1000; near(W.reach(B, t), far(V, t), 1e-4, 'reach'); near(W.width(B, t), wide(V, t), 2e-4, 'width'); } for (let i = 0; i < W.N; i += 7) near(B[2 * i] * W.C[i] + B[2 * i + 1] * W.S[i], far(V, (i + .5) * W.STEP), 1e-9, 'the farthest point');
+    if (n < 9) eq(W.corners(B).length, n); near(W.area(W.corners(B)), W.area(V), 1e-3, 'there and back'); assert(V.every((p, i) => { const q = V[(i + 1) % n]; return (q[0] - p[0]) * (c[1] - p[1]) - (q[1] - p[1]) * (c[0] - p[0]) > 0; }), 'the middle is outside');
+    /* a cut loses nothing, and what a hand means takes less than any other line through the same point */
+    for (let k = 0; k < 6; k++) { const v = V[rnd(n)], z = .1 + rnd(50) / 100, p = [v[0] + (c[0] - v[0]) * z, v[1] + (c[1] - v[1]) * z], m = W.meant(V, p); let best = 9; for (let j = 0; j < 720; j++) { const t = j / 720 * TAU, q = W.cut(V, p, [Math.cos(t), Math.sin(t)]); near(W.area(q.keep) + W.area(q.fall), W.area(V), 1e-9, 'cut'); best = Math.min(best, W.area(q.fall)); } if (m) { near(m.s, best, 2e-3, 'the least cut'); near(m.s, W.area(m.fall), 1e-9, 'its area'); assert(m.fall.every(q => (q[0] - p[0]) * m.n[0] + (q[1] - p[1]) * m.n[1] > -1e-9), 'the wrong side falls'); } }
+  }
+  /* a shape as wide one way as any other stays so whatever a hand does to it, and goes where it is pulled */
+  let pulls = 0; for (const f of [undefined, t => Math.sign(Math.cos(3 * t)), t => .7 * Math.cos(3 * t + 1) - .6 * Math.cos(7 * t)]) { const R = new W.Round(f); for (let k = 0; k < 30; k++) { for (let i = 0; i < W.N; i += 5) near(W.width(R.B, (i + .5) * W.STEP), 1, 1e-4, 'the board is not level'); const V = W.corners(R.B); near(W.thin(V).w, 1, 2e-3, 'thickness of a wheel'); assert(R.v.every(x => Math.abs(x) <= 1), 'it is not convex'); const t = rnd(6283) / 1000, h = .44 + rnd(13) / 100; R.pull(t, h); const got = W.reach(R.B, t); if (Math.abs(got - h) < .012) pulls++; assert(got > .33 && got < .67, 'pulled too far: ' + got); } near(R.ahead(1), R.ahead(1 + TAU), 1e-9, 'a whole turn'); }
+  assert(pulls > 80, 'a wheel does not follow the hand: ' + pulls); const T = W.threads(W.table(W.LIMIT)); assert(T.length > 5 && T.every(t => Math.abs(Math.hypot(t[0] - t[2], t[1] - t[3]) - 1) < 1e-3), 'a thread is not 1 long'); eq(W.threads(W.table(W.SQUARE)).length, 0);
+  { const A = W.table(W.SQUARE), B = W.table(W.HEXAGON), M = W.mix(A, B, .25); for (const i of [0, 501, 1439]) near(M[i], A[i] * .75 + B[i] * .25, 1e-12, 'between two shapes'); } eq(W.moved([[1, 2]], 3, -1), [[4, 1]]);
+  done('the board: areas, widths, cuts and wheels agree with the plain way, and pulled wheels keep the board level');
 }
 
 /* ---- race ---- */

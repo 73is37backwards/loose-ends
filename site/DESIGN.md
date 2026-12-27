@@ -52,12 +52,16 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
-- ✓ `rest` At rest nothing is drawn, except the circle and the flower of numbers, which never stop turning. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
+- ✓ `rest` At rest nothing is drawn, except the circle, the flower of numbers and the wheels under the board, which never stop turning. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
 - ✓ `explain` What is explained when the pointer rests on it waits for .075s, so that on the way across a drawing nothing starts.
 - ✓ `still-mouse` Only a mouse that moves points at something. The page that scrolls under it does not, and while a drawing changes it answers to nothing: what is pointed at is shown when every part has its place and its colour, and comes back before the next change.
 - ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
 - ✓ `no-jumps` What a hand moves goes without jumps: a red point draws the mark little by little, the map stops slowly at the end of the land, and keeps its speed when the hand lets go.
 - ✓ `hand-note` A note by hand shows once what a drawing answers to, only to who has a pointer. It writes itself, points, and is gone in eight seconds, or as soon as the drawing is touched. It never covers a word. Who starts the race before has it when the race is over.
+- ✓ `one-movement` The page about the board is one movement through eight scenes: every picture follows from one number, so it runs both ways and can turn round at any moment, and where a scene ends the next one begins with the same picture. No object is replaced by another: the board becomes the jaw of a gauge, then a balance, then a board again.
+- ✓ `to-spare` On that page gold is what can be cut off and red what cannot. Both are calculated from the shape that is there, never written down.
+- ✓ `same-tip` The tip that is ten times sharper is shown ten times larger, and is the same picture. Only the numbers beside it change.
+- ✓ `early-button` A button that is pressed while a drawing is on its way does its work when the drawing is there.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 
 ## Words

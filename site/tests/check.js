@@ -97,6 +97,19 @@ done('1:2:5, 1:2:9 and 2:3:7 can be dodged exactly on their own polygon');
   assert.deepStrictEqual(bad.map(String).sort(), want); done(`${tested} shapes on a grid of 840: only the four special ones and the diameters resist`);
 }
 
+/* the shapes on the board: the weights that the page and the paper give, and which of them have something to spare */
+{
+  const F = require(at('assets/spare-core.js')), near = (a, b, e, s) => assert(Math.abs(a - b) < e, `${s}: ${a}, not ${b}`), thick = (V, e, s) => near(F.thin(V).w, 1, e, s);
+  near(F.BEST, (Math.PI + Math.sqrt(3)) / 6, 1e-15, 'the limit'); near(F.area(F.LIMIT), F.BEST, 1e-5, 'the hexagon cut by the thread'); near(F.area(F.HEXAGON), Math.sqrt(3) / 2, 1e-12, 'the hexagon'); near(F.area(F.QUARTER), Math.PI / 4, 2e-5, 'the quarter'); near(F.area(F.DISC), Math.PI / 4, 2e-5, 'the circle'); near(F.close(55, 2).area, .80052, 2e-5, 'the example of the paper');
+  for (const [n, V] of [['square', F.SQUARE], ['quarter', F.QUARTER], ['circle', F.DISC], ['hexagon', F.HEXAGON], ['limit', F.LIMIT]]) thick(V, 2e-5, n); { const R = new F.Round(t => Math.sign(Math.cos(3 * t))); near(F.area(F.corners(R.B)), (Math.PI - Math.sqrt(3)) / 2, 2e-3, 'the triangle of three arcs'); }
+  /* sharpened, a tip ten times smaller each time: the weight grows and stays below the limit, and every corner is held by a thread */
+  let was = 0; for (let n = 0; n < 7; n++) { const C = F.close(60 - 6 * 10 ** -n, 2.4 * 10 ** -n); thick(C.V, 2e-4, 'sharpened ' + n); assert(C.area > was && C.area < F.BEST, 'the weight does not grow towards the limit'); if (n) near((F.BEST - was) / (F.BEST - C.area), 10, 1.8, 'ten times nearer'); was = C.area; for (const t of C.web) near(Math.hypot(t[0] - t[2], t[1] - t[3]), 1, 1e-9, 'a thread'); }
+  /* what is said about cutting: the quarter, the circle and the shapes of the last scene have nothing to spare; the square and the limit have */
+  const spare = (V, p) => { const m = F.meant(V, p); return m && m.s > 3e-4 && F.thin(m.keep).w >= 1 - 2e-4; }, all = V => { const c = F.middle(V); let n = 0; for (let i = 0; i < V.length; i += 3) for (const z of [.05, .1, .2]) if (spare(V, [V[i][0] + (c[0] - V[i][0]) * z, V[i][1] + (c[1] - V[i][1]) * z])) n++; return n; };
+  assert.deepStrictEqual([F.QUARTER, F.DISC, F.close(54, 2.4).V].map(all), [0, 0, 0]); assert(all(F.SQUARE) && all(F.LIMIT), 'nothing to spare where the page says there is');
+  done('the shapes on the board weigh what the page and the paper say, and only the square, the hexagon and the limit have something to spare');
+}
+
 /* the race: colours and scores from the definitions, the two halves of the proof, and the table of the paper */
 {
   const R = require(at('assets/race-core.js')); let a = 0, t = 0;
