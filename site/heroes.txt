@@ -93,4 +93,5 @@ erdos_0610 | --a:1.2308;--x:-0.5008;--y:-0.4292;--w:1.0267 | width="1232" height
 fu_li_reverse_rogozin | --a:1.5035;--x:-0.605;--y:-0.3767;--w:1.2017 | width="1442" height="922" | e4ea20a0e2
 radnaasumberel_weighted_hull_areas | --a:1.079;--x:-0.4642;--y:-0.3883;--w:1.1367 | width="1364" height="1003" | 590deec9f4
 steinerberger_sphere_sequence | --a:1.0067;--x:-0.48;--y:-0.335;--w:1.1567 | width="1388" height="935" | 0f406ff3b1
+balanced_beta_designs | --a:0.9619;--x:-0.3517;--y:-0.4508;--w:0.83 | width="996" height="992" | c35dbad706
 loose_end | --a:1.172;--x:-0.4625;--y:-0.2658;--w:0.915 | width="1098" height="851" | a32004b7a4

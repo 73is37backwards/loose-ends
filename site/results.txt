@@ -6,6 +6,7 @@
 
 | Problem | Result | Verification | Extends | Origin |
 | :--- | :--- | :--- | :--- | :--- |
+| [Bannai–Noda (2016), Problem 3 / Godsil (1995), §9](problems/balanced_beta_designs) | Excludes nontrivial balanced beta designs for every radius parameter at least two; excludes the remaining odd radii of perfect codes in odd graphs. The even-radius conclusion follows from Etzion–Zhang–Zhong; radius one remains open in general | Lean for all new steps; explicit published Laurent and Axler estimates | - | part |
 | [Fu–Li: full scalar reverse Rogozin (2026)](problems/fu_li_reverse_rogozin) | Sharp comparison with individually matched exponential sums for every finite nonempty independent log-concave scalar list; arbitrary different peaks and asymmetries, no attained-mode requirement; multidimensional question remains open | Lean | - | new |
 | [Radnaasumberel: subtriangle area sum (2024)](problems/radnaasumberel_weighted_hull_areas) | Exact weighted mixed-subset hull areas and simultaneous all-k convex-order domination; the unweighted triangle case was [announced earlier](https://doi.org/10.5281/zenodo.25269082) without a public proof | Lean | - | part |
 | [Steinerberger §15: one optimal spherical sequence (2026)](problems/steinerberger_sphere_sequence) | Explicit injective sequence on $S^2$ with optimal distance-energy deficit $O_\alpha(N^{1-\alpha/2})$ for every prefix simultaneously for all $0<\alpha<2$; same sequence also has optimal-order separation and covering radius for every prefix; not the greedy conjecture | Lean | - | new |

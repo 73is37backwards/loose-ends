@@ -1,5 +1,6 @@
 # slug | field | year of the source ("-" if not recorded) | posed by | the question in plain words
 augmented_happy_functions | Number theory | 2014 | Baker Swart and others | Can arbitrarily long runs of consecutive numbers all end up in the same cycle?
+balanced_beta_designs | Combinatorics | 2016 | Bannai, Noda; Godsil | Can nontrivial balanced beta designs exist, or can an odd graph have a perfect code of radius at least two?
 boskovic_keszegh_oriented_saturation | Graph theory | 2026 | Bošković, Keszegh | Can a graph saturated for an oriented pattern omit a positive fraction of all pairs?
 bras_amoros_even_gap_growth | Algebra | 2016 | Bernardini, Torres | Do these numerical semigroups multiply at the rate of the golden ratio squared?
 croot_fourier_restriction | Number theory | 2007 | Croot; recorded by Croot, Lev | If two functions have nearly the same frequencies, do pieces of them match too?

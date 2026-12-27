@@ -304,6 +304,11 @@
     for (let n = 0; n < 384; n++) { const k = Math.floor(n / 6), t = Math.tan(Math.PI / 3 * (turned(k, 0) - .5)), u = Math.SQRT2 * t / Math.sqrt(1 - t * t), b = 2 * turned(k, 1) - 1, v = b * Math.sqrt(1 + u * u) / Math.sqrt(2 + u * u - b * b), d = Math.hypot(1, u, v), [x, y, z] = [1 / d, u / d, v / d], p = [[x, y, z], [-x, y, z], [y, x, z], [y, -x, z], [y, z, x], [y, z, -x]][n % 6], r = n < 24 ? .046 : n < 96 ? .036 : .026; o.push(ball(p[0] * R, R + p[1] * R, p[2] * R, r, n < 24 ? 'red' : n < 96 ? 'sun' : 'blue', .2 + .7 * n / 384)); } return o;
   }, { yaw: .5, pitch: .35 });
 
+  def('balanced_beta_designs', 'Seven stars for the 35 triples out of seven points, each there once. Gold: the lines of the smallest projective plane. Blue: the four triples that share no point with a line. This is a perfect code of radius 1. From radius 2 on there are only trivial ones.', () => {
+    const T = range(0, 128).filter(m => [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + (m >> i & 1), 0) === 3), L = range(0, 7).map(i => [0, 1, 3].reduce((m, d) => m | 1 << (i + d) % 7, 0)), near = L.map(l => T.filter(t => !(t & l))); if (T.length !== 35 || new Set([...L, ...near.flat()]).size !== 35 || near.some(n => n.length !== 4)) throw Error('perfect code');
+    return near.flatMap((n, i) => { const t = i / 6 * TAU, d = i < 6 ? .84 : 0, m = [Math.sin(t) * d, .42, Math.cos(t) * d]; return [ball(...m, .125, 'sun', i / 9), ...n.flatMap((_, j) => { const a = t + j * TAU / 4 + TAU / 8, u = [Math.sin(a), j % 2 ? .95 : -.95, Math.cos(a)], at = r => V.add(m, V.mul(u, r)); return [rod(at(.12), at(.19), .02, 'bone', i / 9), ball(...at(.27), .088, 'blue', .2 + i / 9)]; })]; });
+  }, { from: 'above', yaw: .4, pitch: .5, pad: 1.24 });
+
   /* for a problem that has no object of its own yet */
   def('loose_end', 'A thread with two loose ends. This problem does not have an object of its own yet.', () => { const P = range(0, 121).map(i => { const t = .5 + i / 120 * (TAU - 1), k = .3; return [(Math.sin(t) + 2 * Math.sin(2 * t)) * k, .36 - Math.sin(3 * t) * .22, (Math.cos(t) - 2 * Math.cos(2 * t)) * k]; }); return [wire(P, .085, 'red'), ball(...P[0], .13, 'ink'), ball(...P[120], .13, 'ink')]; }, { yaw: .3, pitch: .8 });
 
