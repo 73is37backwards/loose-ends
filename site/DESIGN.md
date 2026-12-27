@@ -86,7 +86,8 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.
 - An object has two readings: turned, it says something else. What is a stair from the side is a table from above. The caption says where to look.
 - What would lie one on top of the other gets a floor, a side or a page of its own, or is woven: over, under, over. See-through pieces are no way out.
-- The first view is at an angle, never flat from above, and shows the idea without turning.
+- Where the problem has a plain figure, the object hides it: `from: 'above'` or `'front'` makes the picture that flat figure, seen from far away, and `yaw` and `pitch` are the pose in which it opens under the pointer. Only when what comes out says something about the problem. The others rest at an angle and show the idea without turning.
+- ✓ `opens` A flat object opens when somebody reaches for it and lies flat again when they leave. It takes about a second, without a jump, and nobody who asked for less movement sees it open by itself.
 - Two or three colours, each with a meaning. What the caption claims is checked by the code of the object, which stops if it is not so.
 
 ## Colour of the drawings
