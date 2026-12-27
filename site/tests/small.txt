@@ -241,6 +241,12 @@ x_12^34
     <math><mrow translate="no"><mfrac><mn>3</mn><mn>4</mn></mfrac><mn>5</mn></mrow></math>
 in a line of its own
     <span class="eq"><math displaystyle="true"><mrow translate="no"><mi>x</mi></mrow></math></span>
+\frac{a+b}{c}^{\frac{c-d}{e}}, in a line of its own
+    <span class="eq"><math displaystyle="true"><mrow translate="no"><msup><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mrow><mrow><mfrac><mrow><mi>c</mi><mo lspace="0" rspace="0">−</mo><mi>d</mi></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></mrow></msup></mrow></math></span>
+p + q, in a line of its own
+    <span class="eq"><math displaystyle="true"><mrow translate="no"><mi>p</mi><mo>+</mo><mi>q</mi></mrow></math></span>
+p_1, in a line of its own
+    <span class="eq"><math displaystyle="true"><mrow translate="no"><msub><mi>p</mi><mn>1</mn></msub></mrow></math></span>
 \foo
     stops: ValueError unknown TeX command \foo in '\\foo'
 {a
@@ -790,7 +796,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=d7f26d">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=34bc96">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1217,6 +1223,46 @@ tour.html 644
 <h1>Iota</h1>
 <p class="tag refuted">
 <a href="p/iota.html">A question by Moser and Moser, 1948. Refuted</a>
+</p>
+<p class="part">
+<span role="img" aria-label="Part 2 of 5">
+<i class="on">
+</i>
+<i class="on">
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>The rule</p>
+<p>By <math>
+<mrow translate="no">
+<mi>y</mi>
+</mrow>
+</math> and <span class="nb">
+<math>
+<mrow translate="no">
+<mi>z</mi>
+</mrow>
+</math>.</span>
+</p>
+<p>
+<span class="eq">
+<math displaystyle="true">
+<mrow translate="no">
+<mfrac>
+<mrow>
+<mi>a</mi>
+</mrow>
+<mrow>
+<mi>b</mi>
+</mrow>
+</mfrac>
+</mrow>
+</math>
+</span>
 </p>
 <a class="room link" href="third.html" style="--t:var(--number)">
 <canvas class="paper disc" data-room="one" aria-hidden="true">
@@ -2437,7 +2483,9 @@ theorem x : 1 &lt; 2</code>
 <section>
 <h2>What has been checked</h2>
 <p class="how">Paper; Lean checks one step</p>
-<p>Paper.</p>
+<ul>
+<li>a paper, which was read from its first line to its last one, and one step in Lean</li>
+</ul>
 </section>
 </div>
 <aside>
@@ -3013,8 +3061,7 @@ written by hand
 
 <section>
 <h2>What has been checked</h2>
-<p class="how">Lean for the main part, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">a file</a> for the rest</p>
-<p>Lean.</p>
+<p>Lean checks the whole result, from the definitions to the last line of the proof.</p>
 </section>
 </div>
 <aside>
@@ -3384,7 +3431,7 @@ written by hand
   "source": "Zelinsky, 1976 proved",
   "level": "Partly in Lean",
   "st": "Yes.",
-  "ver": "Lean."
+  "ver": "Lean checks the whole result, from the definitions to the last line of the proof."
  },
  "epsilon": {
   "q": "Is epsilon true?",
@@ -3413,7 +3460,7 @@ written by hand
   "source": "a book, 2001 proved",
   "level": "Paper and checks",
   "st": "a b c d",
-  "ver": "Paper."
+  "ver": "a paper, which was read from its first line to its last one, and one step in Lean"
  },
  "gamma": {
   "q": "Gamma, an earlier step",

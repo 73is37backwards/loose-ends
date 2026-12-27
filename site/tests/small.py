@@ -55,8 +55,8 @@ End, with 2*3*4 and [a [nested] name](lean/main.lean#L3), [the paper](paper.pdf)
  "delta": page("Delta", "Erdős 1900", "Partial", "A. Person (the first half)", "For $n=2$ only.", "Mixed."),
  "epsilon": page("Epsilon", "a talk, 2020", "proved", NONE, "Yes.", "Paper."),
  "zeta": page("Zeta", "Erdős and Turán, 1961", "Already known; proved again here", NONE, "Yes, triangles.", "Lean."),
- "eta_0007": page("Eta of k-term sums $a-b$", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "Paper."),
- "theta": page("Theta", "Zelinsky, 1976", "proved", NONE, "Yes.", "Lean."),
+ "eta_0007": page("Eta of k-term sums $a-b$", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "- a paper, which was read from its first line to its last one, and one step in Lean"),
+ "theta": page("Theta", "Zelinsky, 1976", "proved", NONE, "Yes.", "Lean checks the whole result, from the definitions to the last line of the proof."),
  "iota": page("Iota", "Moser, 1948", "refuted", NONE, "No triangles.", "Lean."),
 }
 RESULTS = """# Results
@@ -111,7 +111,7 @@ iota | Is it not?
 ROOMS = [dict(page="play", problem="theta", room="one", kind="A race", tint="analysis", name="Gold & blue", text="Press a number.", title="Theta <1>", desc="A \"game\".", script="play", needs=["race-core"], room_needs=["seeds"]),
          dict(page="tour", problem="iota", room="two", kind="A question", tint="geometry", name="Points", text="Turn it.", title="Iota", desc="A tour.", script="tour", needs=["stage"], room_needs=["circle-core", "stage"]),
          dict(page="third", problem="beta", room="one", kind="A fall", tint="number", name="Down", text="Drop it.", title="Beta", desc="A fall.", script="third", needs=["seeds"], room_needs=["race-core"])]
-SRC = {"play": '<main id="main"><h1>Theta</h1>{{tag}}<p>So $x^2 \\le 3$, by {{lean problems/theta/lean/main.lean main_result}}.</p>{{pair 0 1 3 2 4 7}}{{divs 12 gold}}{{divs 7 blue}}{{next}}\n', "tour": '<main id="main"><h1>Iota</h1>{{tag}}{{next}}\n', "third": '<main id="main"><h1>Beta</h1>{{next}}\n'}
+SRC = {"play": '<main id="main"><h1>Theta</h1>{{tag}}<p>So $x^2 \\le 3$, by {{lean problems/theta/lean/main.lean main_result}}.</p>{{pair 0 1 3 2 4 7}}{{divs 12 gold}}{{divs 7 blue}}{{next}}\n', "tour": '<main id="main"><h1>Iota</h1>{{tag}}{{part 2 The rule}}<p>By $y$ and $z$.</p><p>$$\\frac{a}{b}$$</p>{{next}}\n', "third": '<main id="main"><h1>Beta</h1>{{next}}\n'}
 OBJECTS = """  def('loose_end', 'A knot.', () => 1);
   def('alpha', 'It\\'s 1 : 2 : 4.', () => {
     return 2;
@@ -145,6 +145,7 @@ def formulas():
     sys.path.insert(0, str(SITE)); from tex import mathml; out = []
     for t in re.split(r" ¦ |\n", TEX): out.append(f"{t}\n    {mathml(t)}")
     out.append(f"in a line of its own\n    {mathml(' x ', True)}")
+    for t in (r"\frac{a+b}{c}^{\frac{c-d}{e}}", "p + q", "p_1"): out.append(f"{t}, in a line of its own\n    {mathml(t, True)}")
     for t in (r"\foo", "{a", r"\frac{a}", "a}", r"\mathbb{q}", "x^", r"\begin{cases} a"):
         try: out.append(f"{t}\n    WRONG {mathml(t)}")
         except Exception as x: out.append(f"{t}\n    stops: {type(x).__name__} {x}")

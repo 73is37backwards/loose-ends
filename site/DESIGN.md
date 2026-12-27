@@ -28,6 +28,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 ## Colour
 
 - The seven field tints are backgrounds. Blue, gold and red are for the drawings; green means “fits” or “proved”.
+- ✓ `full-row` The rows of filters begin and end exactly with the search field above them.
 - ✓ `contrast` Text has a contrast of 4.5 or more in both themes.
 
 ## Space

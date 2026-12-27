@@ -1460,208 +1460,208 @@ race, without motion, run, page | 0 orders at the end | e40dfcf1
 race, without motion, run, plot | 3562 orders at the end | e8345175
 race, without motion, run, spare | 767 orders at the end | 7b195010
 race, without motion, run, sun | 10007 orders at the end | 5354db6f
-spare, dark, a cut, bench | 52 orders at the end | 7953bc3c
+spare, dark, a cut, bench | 52 orders at the end | 8e47ec8a
 spare, dark, a cut, page | 0 orders at the end | af2a2b54
 spare, dark, a cut, windows | 80 orders at the end | d53e1413
-spare, dark, all of it, bench | 306 orders at the end | b538bc01
+spare, dark, all of it, bench | 308 orders at the end | 3757d766
 spare, dark, all of it, page | 0 orders at the end | cc4e2d9a
 spare, dark, all of it, windows | 80 orders at the end | d53e1413
 spare, dark, by keys, bench | 3754 orders at the end | c4311332
 spare, dark, by keys, page | 0 orders at the end | 871926cf
 spare, dark, by keys, windows | 80 orders at the end | d53e1413
 spare, dark, open, bench | 3756 orders at the end | 7576de8c
-spare, dark, open, page | 0 orders at the end | de7b50d8
+spare, dark, open, page | 0 orders at the end | 08cda6bb
 spare, dark, open, windows | 80 orders at the end | d53e1413
 spare, dark, pointed at, bench | 52 orders at the end | 0047d41e
 spare, dark, pointed at, page | 0 orders at the end | af2a2b54
 spare, dark, pointed at, windows | 80 orders at the end | d53e1413
-spare, dark, scene 1, bench | 51 orders at the end | cdb41c7b
-spare, dark, scene 1, page | 0 orders at the end | 7302e8df
+spare, dark, scene 1, bench | 51 orders at the end | 1ea0a057
+spare, dark, scene 1, page | 0 orders at the end | 75a366bd
 spare, dark, scene 1, windows | 80 orders at the end | d53e1413
 spare, dark, scene 2, bench | 51 orders at the end | 580d44c1
-spare, dark, scene 2, page | 0 orders at the end | 3ff08b58
+spare, dark, scene 2, page | 0 orders at the end | f2c7c076
 spare, dark, scene 2, windows | 80 orders at the end | d53e1413
-spare, dark, scene 3, bench | 66 orders at the end | d148cbd3
-spare, dark, scene 3, page | 0 orders at the end | b5f27048
+spare, dark, scene 3, bench | 66 orders at the end | c55a40a2
+spare, dark, scene 3, page | 0 orders at the end | 147b3de9
 spare, dark, scene 3, windows | 80 orders at the end | d53e1413
-spare, dark, scene 4, bench | 1009 orders at the end | cb824737
-spare, dark, scene 4, page | 0 orders at the end | 8e3639fc
+spare, dark, scene 4, bench | 1009 orders at the end | d1e277ed
+spare, dark, scene 4, page | 0 orders at the end | 8e145eba
 spare, dark, scene 4, windows | 80 orders at the end | d53e1413
-spare, dark, scene 5, bench | 358 orders at the end | 7cb37a8c
-spare, dark, scene 5, page | 0 orders at the end | 86bfcd9a
+spare, dark, scene 5, bench | 358 orders at the end | e61d2dcd
+spare, dark, scene 5, page | 0 orders at the end | 95df2cd8
 spare, dark, scene 5, windows | 80 orders at the end | d53e1413
-spare, dark, scene 6, bench | 168 orders at the end | 93302f98
-spare, dark, scene 6, page | 0 orders at the end | ebb2d1d0
+spare, dark, scene 6, bench | 186 orders at the end | 6cccf119
+spare, dark, scene 6, page | 0 orders at the end | fae09052
 spare, dark, scene 6, windows | 80 orders at the end | d53e1413
-spare, dark, scene 7, bench | 306 orders at the end | 45d74572
-spare, dark, scene 7, page | 0 orders at the end | c5c670e1
+spare, dark, scene 7, bench | 308 orders at the end | a0265221
+spare, dark, scene 7, page | 0 orders at the end | 226fba63
 spare, dark, scene 7, windows | 80 orders at the end | d53e1413
-spare, dark, sharper, bench | 128 orders at the end | e9f1fd81
+spare, dark, sharper, bench | 128 orders at the end | cda5bef6
 spare, dark, sharper, page | 0 orders at the end | 9071a5ed
 spare, dark, sharper, windows | 80 orders at the end | d53e1413
-spare, dark, the limit again, bench | 168 orders at the end | 59566ab0
+spare, dark, the limit again, bench | 186 orders at the end | 77ef4bd7
 spare, dark, the limit again, page | 0 orders at the end | 652b9f7a
 spare, dark, the limit again, windows | 80 orders at the end | d53e1413
-spare, dark, the square again, bench | 51 orders at the end | 9653b93c
+spare, dark, the square again, bench | 51 orders at the end | f85af594
 spare, dark, the square again, page | 0 orders at the end | b600c7c4
 spare, dark, the square again, windows | 80 orders at the end | d53e1413
-spare, dark, the wheels again, bench | 3754 orders at the end | 34368706
+spare, dark, the wheels again, bench | 3754 orders at the end | 3df6d1a7
 spare, dark, the wheels again, page | 0 orders at the end | 871926cf
 spare, dark, the wheels again, windows | 80 orders at the end | d53e1413
-spare, dark, whole, bench | 168 orders at the end | 82311760
+spare, dark, whole, bench | 186 orders at the end | 335f3510
 spare, dark, whole, page | 0 orders at the end | 0eed0153
 spare, dark, whole, windows | 80 orders at the end | d53e1413
-spare, dark, without a corner, bench | 1015 orders at the end | 16eae38c
+spare, dark, without a corner, bench | 1015 orders at the end | d9050178
 spare, dark, without a corner, page | 0 orders at the end | 92a25e48
 spare, dark, without a corner, windows | 80 orders at the end | d53e1413
-spare, desktop, a cut, bench | 52 orders at the end | db9c2f8f
+spare, desktop, a cut, bench | 52 orders at the end | 125ded90
 spare, desktop, a cut, page | 0 orders at the end | 8ec9ce97
 spare, desktop, a cut, windows | 80 orders at the end | 65600c88
-spare, desktop, all of it, bench | 305 orders at the end | 64960696
+spare, desktop, all of it, bench | 307 orders at the end | 1087eb9c
 spare, desktop, all of it, page | 0 orders at the end | 73299bb5
 spare, desktop, all of it, windows | 80 orders at the end | 65600c88
 spare, desktop, by keys, bench | 3744 orders at the end | 94d82aa5
 spare, desktop, by keys, page | 0 orders at the end | 9eff5bd7
 spare, desktop, by keys, windows | 80 orders at the end | 65600c88
 spare, desktop, open, bench | 3744 orders at the end | 37611caf
-spare, desktop, open, page | 0 orders at the end | 0495c76d
+spare, desktop, open, page | 0 orders at the end | 11ded271
 spare, desktop, open, windows | 80 orders at the end | 65600c88
 spare, desktop, pointed at, bench | 52 orders at the end | 9aadc8cf
 spare, desktop, pointed at, page | 0 orders at the end | 8ec9ce97
 spare, desktop, pointed at, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 1, bench | 51 orders at the end | 24b72a74
-spare, desktop, scene 1, page | 0 orders at the end | 27676738
+spare, desktop, scene 1, bench | 51 orders at the end | b05579a4
+spare, desktop, scene 1, page | 0 orders at the end | ee567910
 spare, desktop, scene 1, windows | 80 orders at the end | 65600c88
 spare, desktop, scene 2, bench | 51 orders at the end | de3deaa0
-spare, desktop, scene 2, page | 0 orders at the end | 511659b1
+spare, desktop, scene 2, page | 0 orders at the end | 3a72277d
 spare, desktop, scene 2, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 3, bench | 66 orders at the end | 9975dca9
-spare, desktop, scene 3, page | 0 orders at the end | 78e791fc
+spare, desktop, scene 3, bench | 66 orders at the end | 03928196
+spare, desktop, scene 3, page | 0 orders at the end | f5bf362b
 spare, desktop, scene 3, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 4, bench | 1009 orders at the end | f0de5c47
-spare, desktop, scene 4, page | 0 orders at the end | 6c2b8de0
+spare, desktop, scene 4, bench | 1009 orders at the end | 7402fb3e
+spare, desktop, scene 4, page | 0 orders at the end | 122413b7
 spare, desktop, scene 4, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 5, bench | 358 orders at the end | 28b981ba
-spare, desktop, scene 5, page | 0 orders at the end | ba1da2f8
+spare, desktop, scene 5, bench | 358 orders at the end | 294d8bd2
+spare, desktop, scene 5, page | 0 orders at the end | 23b859dc
 spare, desktop, scene 5, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 6, bench | 167 orders at the end | 48877472
-spare, desktop, scene 6, page | 0 orders at the end | 91e7f507
+spare, desktop, scene 6, bench | 185 orders at the end | 90fdc681
+spare, desktop, scene 6, page | 0 orders at the end | 082439ac
 spare, desktop, scene 6, windows | 80 orders at the end | 65600c88
-spare, desktop, scene 7, bench | 305 orders at the end | 43d6743a
-spare, desktop, scene 7, page | 0 orders at the end | 93f8964d
+spare, desktop, scene 7, bench | 307 orders at the end | 6cf2bdad
+spare, desktop, scene 7, page | 0 orders at the end | f1c435c9
 spare, desktop, scene 7, windows | 80 orders at the end | 65600c88
-spare, desktop, sharper, bench | 128 orders at the end | 3076de4d
+spare, desktop, sharper, bench | 128 orders at the end | 682e9af1
 spare, desktop, sharper, page | 0 orders at the end | 82d15468
 spare, desktop, sharper, windows | 80 orders at the end | 65600c88
-spare, desktop, the limit again, bench | 167 orders at the end | ca1e8724
+spare, desktop, the limit again, bench | 185 orders at the end | 40c8c373
 spare, desktop, the limit again, page | 0 orders at the end | 8f030b11
 spare, desktop, the limit again, windows | 80 orders at the end | 65600c88
-spare, desktop, the square again, bench | 51 orders at the end | b138215b
+spare, desktop, the square again, bench | 51 orders at the end | 0afd41b8
 spare, desktop, the square again, page | 0 orders at the end | cd98e431
 spare, desktop, the square again, windows | 80 orders at the end | 65600c88
-spare, desktop, the wheels again, bench | 3746 orders at the end | 8279789e
+spare, desktop, the wheels again, bench | 3746 orders at the end | 7533f234
 spare, desktop, the wheels again, page | 0 orders at the end | 9eff5bd7
 spare, desktop, the wheels again, windows | 80 orders at the end | 65600c88
-spare, desktop, whole, bench | 167 orders at the end | 869aa82e
+spare, desktop, whole, bench | 185 orders at the end | d34496d2
 spare, desktop, whole, page | 0 orders at the end | d19c9246
 spare, desktop, whole, windows | 80 orders at the end | 65600c88
-spare, desktop, without a corner, bench | 1014 orders at the end | 0a04c9e2
+spare, desktop, without a corner, bench | 1014 orders at the end | a33d8bc1
 spare, desktop, without a corner, page | 0 orders at the end | 3aa69b18
 spare, desktop, without a corner, windows | 80 orders at the end | 65600c88
 spare, phone, a cut, bench | 52 orders at the end | 61192ed6
 spare, phone, a cut, page | 0 orders at the end | 34d317a4
 spare, phone, a cut, windows | 80 orders at the end | e031aa90
-spare, phone, all of it, bench | 307 orders at the end | 3ab3283b
+spare, phone, all of it, bench | 309 orders at the end | f9f2d545
 spare, phone, all of it, page | 0 orders at the end | add36427
 spare, phone, all of it, windows | 80 orders at the end | e031aa90
 spare, phone, by keys, bench | 2260 orders at the end | 25b0a241
 spare, phone, by keys, page | 0 orders at the end | 8e1251d3
 spare, phone, by keys, windows | 80 orders at the end | e031aa90
 spare, phone, open, bench | 2260 orders at the end | b10c5b58
-spare, phone, open, page | 0 orders at the end | e13185ac
+spare, phone, open, page | 0 orders at the end | 78670868
 spare, phone, open, windows | 80 orders at the end | e031aa90
 spare, phone, pointed at, bench | 52 orders at the end | a0dbc4f6
 spare, phone, pointed at, page | 0 orders at the end | 34d317a4
 spare, phone, pointed at, windows | 80 orders at the end | e031aa90
-spare, phone, scene 1, bench | 51 orders at the end | bab32c82
-spare, phone, scene 1, page | 0 orders at the end | f4372a5b
+spare, phone, scene 1, bench | 51 orders at the end | c6c53dd6
+spare, phone, scene 1, page | 0 orders at the end | 4751f3d7
 spare, phone, scene 1, windows | 80 orders at the end | e031aa90
 spare, phone, scene 2, bench | 51 orders at the end | 43b30fa5
-spare, phone, scene 2, page | 0 orders at the end | c01dc150
+spare, phone, scene 2, page | 0 orders at the end | 4e22c902
 spare, phone, scene 2, windows | 80 orders at the end | e031aa90
-spare, phone, scene 3, bench | 66 orders at the end | d7778f86
-spare, phone, scene 3, page | 0 orders at the end | e9370db4
+spare, phone, scene 3, bench | 66 orders at the end | 38c4ae0f
+spare, phone, scene 3, page | 0 orders at the end | 6be6a2c9
 spare, phone, scene 3, windows | 80 orders at the end | e031aa90
-spare, phone, scene 4, bench | 1009 orders at the end | ca3c40b7
-spare, phone, scene 4, page | 0 orders at the end | 7e30a718
+spare, phone, scene 4, bench | 1009 orders at the end | 20f08000
+spare, phone, scene 4, page | 0 orders at the end | 63cfc562
 spare, phone, scene 4, windows | 80 orders at the end | e031aa90
-spare, phone, scene 5, bench | 358 orders at the end | ed73bdb1
-spare, phone, scene 5, page | 0 orders at the end | 925f3386
+spare, phone, scene 5, bench | 358 orders at the end | 9a09bffa
+spare, phone, scene 5, page | 0 orders at the end | a31c5cfc
 spare, phone, scene 5, windows | 80 orders at the end | e031aa90
-spare, phone, scene 6, bench | 169 orders at the end | bf1dc1ab
-spare, phone, scene 6, page | 0 orders at the end | 90903a48
+spare, phone, scene 6, bench | 187 orders at the end | eae31c45
+spare, phone, scene 6, page | 0 orders at the end | c61d26fd
 spare, phone, scene 6, windows | 80 orders at the end | e031aa90
-spare, phone, scene 7, bench | 307 orders at the end | d495583d
-spare, phone, scene 7, page | 0 orders at the end | 017f472c
+spare, phone, scene 7, bench | 309 orders at the end | 71807f3b
+spare, phone, scene 7, page | 0 orders at the end | 5469582e
 spare, phone, scene 7, windows | 80 orders at the end | e031aa90
-spare, phone, sharper, bench | 128 orders at the end | 65d4d640
+spare, phone, sharper, bench | 128 orders at the end | 119c849e
 spare, phone, sharper, page | 0 orders at the end | ae751f37
 spare, phone, sharper, windows | 80 orders at the end | e031aa90
-spare, phone, the limit again, bench | 169 orders at the end | 8a17e8ba
+spare, phone, the limit again, bench | 187 orders at the end | e24bf534
 spare, phone, the limit again, page | 0 orders at the end | 89ce41b9
 spare, phone, the limit again, windows | 80 orders at the end | e031aa90
-spare, phone, the square again, bench | 51 orders at the end | 7f260756
+spare, phone, the square again, bench | 51 orders at the end | 04a6219d
 spare, phone, the square again, page | 0 orders at the end | a316c368
 spare, phone, the square again, windows | 80 orders at the end | e031aa90
-spare, phone, the wheels again, bench | 2260 orders at the end | 7673e6f3
+spare, phone, the wheels again, bench | 2260 orders at the end | bf5003d4
 spare, phone, the wheels again, page | 0 orders at the end | 8e1251d3
 spare, phone, the wheels again, windows | 80 orders at the end | e031aa90
-spare, phone, whole, bench | 169 orders at the end | 08c2a593
+spare, phone, whole, bench | 187 orders at the end | c1ad9ebc
 spare, phone, whole, page | 0 orders at the end | 9f725a79
 spare, phone, whole, windows | 80 orders at the end | e031aa90
-spare, phone, without a corner, bench | 1016 orders at the end | da515f83
+spare, phone, without a corner, bench | 1016 orders at the end | 50cf13b1
 spare, phone, without a corner, page | 0 orders at the end | 88fff094
 spare, phone, without a corner, windows | 80 orders at the end | e031aa90
 spare, without motion, a cut, bench | 52 orders at the end | 6f4b3a20
 spare, without motion, a cut, page | 0 orders at the end | 3d4b361f
 spare, without motion, a cut, windows | 80 orders at the end | 678c6208
-spare, without motion, all of it, bench | 305 orders at the end | 1aee5bad
+spare, without motion, all of it, bench | 307 orders at the end | 23e7e91c
 spare, without motion, all of it, page | 0 orders at the end | 0f37a3cb
 spare, without motion, all of it, windows | 80 orders at the end | 678c6208
 spare, without motion, by keys, bench | 3748 orders at the end | 5691773b
 spare, without motion, by keys, page | 0 orders at the end | b6093c80
 spare, without motion, by keys, windows | 80 orders at the end | 678c6208
 spare, without motion, open, bench | 3748 orders at the end | d558e0a1
-spare, without motion, open, page | 0 orders at the end | c08d9f86
+spare, without motion, open, page | 0 orders at the end | 080d3982
 spare, without motion, open, windows | 80 orders at the end | 678c6208
 spare, without motion, pointed at, bench | 52 orders at the end | 6f4b3a20
 spare, without motion, pointed at, page | 0 orders at the end | 3d4b361f
 spare, without motion, pointed at, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 1, bench | 51 orders at the end | 34e150b0
-spare, without motion, scene 1, page | 0 orders at the end | 9a776499
+spare, without motion, scene 1, page | 0 orders at the end | 9895d029
 spare, without motion, scene 1, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 2, bench | 51 orders at the end | 89d4d1cb
-spare, without motion, scene 2, page | 0 orders at the end | 019cb893
+spare, without motion, scene 2, page | 0 orders at the end | eb2832df
 spare, without motion, scene 2, windows | 80 orders at the end | 678c6208
-spare, without motion, scene 3, bench | 66 orders at the end | 7ffd0359
-spare, without motion, scene 3, page | 0 orders at the end | 61434e6a
+spare, without motion, scene 3, bench | 66 orders at the end | 3571bfc2
+spare, without motion, scene 3, page | 0 orders at the end | 02b4d3e1
 spare, without motion, scene 3, windows | 80 orders at the end | 678c6208
 spare, without motion, scene 4, bench | 1009 orders at the end | 37409cc9
-spare, without motion, scene 4, page | 0 orders at the end | 14988b56
+spare, without motion, scene 4, page | 0 orders at the end | 800ab547
 spare, without motion, scene 4, windows | 80 orders at the end | 678c6208
-spare, without motion, scene 5, bench | 358 orders at the end | f5d61a4c
-spare, without motion, scene 5, page | 0 orders at the end | 0a1d12bf
+spare, without motion, scene 5, bench | 358 orders at the end | f05d5bc3
+spare, without motion, scene 5, page | 0 orders at the end | a97226ea
 spare, without motion, scene 5, windows | 80 orders at the end | 678c6208
-spare, without motion, scene 6, bench | 167 orders at the end | 38a3b2f3
-spare, without motion, scene 6, page | 0 orders at the end | b3cbe6f2
+spare, without motion, scene 6, bench | 185 orders at the end | 6774b304
+spare, without motion, scene 6, page | 0 orders at the end | d6a579d1
 spare, without motion, scene 6, windows | 80 orders at the end | 678c6208
-spare, without motion, scene 7, bench | 305 orders at the end | 32be2cd4
+spare, without motion, scene 7, bench | 307 orders at the end | 3f0f486a
 spare, without motion, scene 7, page | 0 orders at the end | c7da9f2c
 spare, without motion, scene 7, windows | 80 orders at the end | 678c6208
-spare, without motion, sharper, bench | 128 orders at the end | 490f0b9b
+spare, without motion, sharper, bench | 128 orders at the end | bbbb2ff0
 spare, without motion, sharper, page | 0 orders at the end | 68c0b426
 spare, without motion, sharper, windows | 80 orders at the end | 678c6208
-spare, without motion, the limit again, bench | 167 orders at the end | 38a3b2f3
+spare, without motion, the limit again, bench | 185 orders at the end | 6774b304
 spare, without motion, the limit again, page | 0 orders at the end | 70957d05
 spare, without motion, the limit again, windows | 80 orders at the end | 678c6208
 spare, without motion, the square again, bench | 51 orders at the end | 89d4d1cb
@@ -1670,10 +1670,10 @@ spare, without motion, the square again, windows | 80 orders at the end | 678c62
 spare, without motion, the wheels again, bench | 3748 orders at the end | d558e0a1
 spare, without motion, the wheels again, page | 0 orders at the end | b6093c80
 spare, without motion, the wheels again, windows | 80 orders at the end | 678c6208
-spare, without motion, whole, bench | 167 orders at the end | 38a3b2f3
+spare, without motion, whole, bench | 185 orders at the end | 6774b304
 spare, without motion, whole, page | 0 orders at the end | 5ca366e3
 spare, without motion, whole, windows | 80 orders at the end | 678c6208
-spare, without motion, without a corner, bench | 1014 orders at the end | 68220066
+spare, without motion, without a corner, bench | 1014 orders at the end | 0ef87a97
 spare, without motion, without a corner, page | 0 orders at the end | 1c669e9f
 spare, without motion, without a corner, windows | 80 orders at the end | 678c6208
 triangles, dark, a best one, board | 81 orders at the end | c3927dc8

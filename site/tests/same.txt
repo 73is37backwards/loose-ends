@@ -75,3 +75,72 @@ if (++drop > ⟦40→41⟧) return | after so many tries the last ones are all f
 Math.ceil(drop / ⟦2→3⟧) | how soon the pairs of the reader go is a matter of pace
 Math.random).slice(⟦0→1⟧, Math.max(0 | the same
 .slice(0, Math.max(⟦0→1⟧, mine.length | the same
+arc(0, 0, 1, 0, Math.PI / 2, ⟦180→181⟧) | the quarter that hangs on the balance is drawn with one corner more: its weight is written from its formula
+push([x, y]); } while (V.length > ⟦1→2⟧ && Math.abs(V[0][0] - | the comparison goes over the same points: the first one is there again at the end
+{ let s = 0; for (let k = 3; k < ⟦90→91⟧; k += 2) s += Math.co | how fast a wheel follows the hand
+i < HALF; i++) if (all || v[i] < ⟦1→2⟧ && v[i] > -1) { const | how fast it closes: that it closes is checked
+...arc(0, 0, 1, -30 * D, 30 * D, ⟦960→961⟧), [k3 / 2, .5]] }, LE | how many corners the arc is cut with
+as < 0 !== now < 0 && Math.abs(was⟦-→+⟧now) < .7) { let a = i | the search takes one step more or less, or looks at one more place where nothing is less
+n(r + g) - Math.sin(r + g + s)) / ⟦2→3⟧], up = [...arc(0, 0, | the strip lies symmetrically about the middle, where both sines are the same; and with how many corners it is drawn
+let j = 1; j < n; j++) if (V[j][0]⟦*→/⟧C[0] + V[j][1] * S[0] | any corner from which the way goes up will do as the first one
+2, fc = f(c); if (fc < 0 === fa < ⟦0→1⟧) { a = c; fa = fc; } | the search takes one step more or less, or looks at one more place where nothing is less
+i * STEP) / (1 - k * k); G[i] = s⟦*→/⟧2 / HALF; } | how fast a wheel follows the hand
+in(1, v[i])); for (let m = 0; m < ⟦24→25⟧; m++) { | how many turns it may take: it stops when both are true
+let a = 0, b = 0, cc = ⟦0→1⟧, cs = 0, ss = 0; for | how fast it closes: that it closes is checked
+new Float64Array(N + 1); let s = ⟦0→1⟧, m = 0; for (let i = | the mean is taken off in any case; or the list has room to spare
+= 0, b = 0, cc = 0, cs = 0, ss = ⟦0→1⟧; for (let i = 0; i < | how fast it closes: that it closes is checked
+const G = new Float64Array(HALF * ⟦2→3⟧); /* what one directi | how fast a wheel follows the hand
+B => { const V = []; for (let i = ⟦0→1⟧; i < N; i++) { const | the comparison goes over the same points: the first one is there again at the end
+0] > V[k][0] * C[0] + V[k][1] * S[⟦0→1⟧]) k = j; | any corner from which the way goes up will do as the first one
++ V[j][1] * S[0] > V[k][0] * C[0]⟦+→-⟧V[k][1] * S[0]) k = j; | any corner from which the way goes up will do as the first one
+) * ey - (a[1] - p[1]) * ex) / d; ⟦if (→if (!⟧k >= 0 && k < r) r = k | the point is inside, so no side lies behind it
+all.length > 2 && c.keep.length > ⟦2→3⟧ && (!best || s < best | the search takes one step more or less, or looks at one more place where nothing is less
+= this.w || new Float64Array(N + ⟦1→2⟧); let s = 0, m = 0; f | the mean is taken off in any case; or the list has room to spare
+n(.05, miss)) * 190; for (let j = ⟦0→1⟧; j < HALF; j++) v[j] | how fast a wheel follows the hand
+= 1; j < n; j++) if (V[j][0] * C[⟦0→1⟧] + V[j][1] * S[0] > V | any corner from which the way goes up will do as the first one
+...arc(0, 0, 1, -30 * D, 30 * D, ⟦120→121⟧), [k3 / 2, .5]]; | how many corners the arc is drawn with
+gth; let best = 1e9, dir = 0, j = ⟦1→2⟧; for (let i = 0; i < | where the search for the least begins
+= V.length; let best = 1e9, dir = ⟦0→1⟧, j = 1; for (let i = | where the search for the least begins
+= cross(a, b, V[j]); for (let m = ⟦0→1⟧; m < n; m++) { const | where two corners are as far, either will do; and one step less than all of them is enough
+r + g) / 2, .5, r + g, r + g + s, ⟦6→7⟧), ...arc(0, 0, tip, a | the strip lies symmetrically about the middle, where both sines are the same; and with how many corners it is drawn
+v[i] * C[i]; b += v[i] * S[i]; } ⟦if (→if (!⟧m && Math.abs(a) + Mat | how fast it closes: that it closes is checked
+f (V[j][0] * C[0] + V[j][1] * S[0]⟦>→<=⟧V[k][0] * C[0] + V[k][ | any corner from which the way goes up will do as the first one
+Array(2 * N), v = this.v; let x = ⟦0→1⟧, y = 0, mx = 0, my = | the outline is moved to its middle in any case; or the list has room to spare
+EP - .5) + N; for (let m = 0; m < ⟦6→7⟧; m++) { const i = at | how fast a wheel follows the hand
+0] + V[j][1] * S[0] > V[k][0] * C[⟦0→1⟧] + V[k][1] * S[0]) k | any corner from which the way goes up will do as the first one
+(2 * N)) => { for (let i = 0; i < ⟦2→3⟧ * N; i++) O[i] = A[i] | the list has room to spare, and what is over is not kept
+1e9; for (let j = i - 1; j <= i + ⟦1→2⟧; j++) { const k = 2 * | one direction more on a side is looked at, and it is never the farthest
+const B = new Float64Array(⟦2→3⟧ * N), n = V.length; l | any corner from which the way goes up will do as the first one
+) - Math.cos(r + g + s)) / 2, x[1]⟦+→-⟧(Math.sin(r + g) - Mat | the strip lies symmetrically about the middle, where both sines are the same; and with how many corners it is drawn
+s * cs, all = d < 1e-3, p = all ? ⟦2→3⟧ * a / HALF : (a * ss | how fast it closes: that it closes is checked
+go on over the end */ let from = ⟦0→1⟧; while (from < HALF & | the first direction is looked at once more at the end of the turn
+i = 0; i < N; i++) { for (let m = ⟦0→1⟧; m < n; m++) { const | one step less than all the corners is already enough
+= (A, B, k, O = new Float64Array(⟦2→3⟧ * N)) => { for (let i | the list has room to spare, and what is over is not kept
+, ...arc(0, 0, 1, 0, Math.PI / 2, ⟦1440→1441⟧)], limit: [[0, 0], [k | how many corners the arc is cut with
+let a = 0, b = 0, cc = 0, cs = ⟦0→1⟧, ss = 0; for (let i = | how fast it closes: that it closes is checked
+= 0; for (let k = 3; k < 90; k += ⟦2→3⟧) s += Math.cos(k * i | how fast a wheel follows the hand
+i < HALF; i++) if (all || v[i] < 1⟦&&→||⟧v[i] > -1) { const x = | how fast it closes: that it closes is checked
+for (let i = ⟦0→1⟧; i < HALF; i++) if (a | how fast it closes: that it closes is checked
+is.B = this.B || new Float64Array(⟦2→3⟧ * N), v = this.v; let | the outline is moved to its middle in any case; or the list has room to spare
+by no whole turn */ for (let i = ⟦0→1⟧; i < N; i++) { const | the outline begins at the origin, so its first reach is nothing
+for (let i = ⟦0→1⟧; i < HALF; i++) if (v | how fast it closes: that it closes is checked
+let best = null; const M = ⟦72→73⟧, f = i => { const t = | in how many directions the search begins
+* C[0] + V[j][1] * S[0] > V[k][0]⟦*→/⟧C[0] + V[k][1] * S[0]) | any corner from which the way goes up will do as the first one
+for (let i = 0; i⟦<→>=⟧HALF; i++) if (v[i] < | how fast it closes: that it closes is checked
+1; j < n; j++) if (V[j][0] * C[0]⟦+→-⟧V[j][1] * S[0] > V[k][ | any corner from which the way goes up will do as the first one
+i, fa = was; for (let k = 0; k < ⟦22→23⟧; k++) { const c = (a | the search takes one step more or less, or looks at one more place where nothing is less
+bs(was - now) < .7) { let a = i - ⟦1→2⟧, b = i, fa = was; for | the search takes one step more or less, or looks at one more place where nothing is less
+, q = all ? 2 * b / HALF : (b * cc⟦-→+⟧a * cs) / d; | how fast it closes: that it closes is checked
+1, b = i, fa = was; for (let k = ⟦0→1⟧; k < 22; k++) { const | the search takes one step more or less, or looks at one more place where nothing is less
+Math.min(1, v[i])); for (let m = ⟦0→1⟧; m < 24; m++) { | how many turns it may take: it stops when both are true
+(B, t) => reach(B, t) + reach(B, t⟦+→-⟧Math.PI); | half a turn forwards or back is the same direction
+N; let h = -1e9; for (let j = i - ⟦1→2⟧; j <= i + 1; j++) { c | one direction more on a side is looked at, and it is never the farthest
+nst d = cc * ss - cs * cs, all = d⟦<→>=⟧1e-3, p = all ? 2 * a | how fast it closes: that it closes is checked
+, d = cross(a, b, V[k]); if (d < w⟦-→+⟧1e-13) break; j = k; i | where two corners are as far, either will do; and one step less than all of them is enough
+(a * ss - b * cs) / d, q = all ? ⟦2→3⟧ * b / HALF : (b * cc | how fast it closes: that it closes is checked
+* N), v = this.v; let x = 0, y = ⟦0→1⟧, mx = 0, my = 0; for | the outline is moved to its middle in any case; or the list has room to spare
+, p = all ? 2 * a / HALF : (a * ss⟦-→+⟧b * cs) / d, q = all ? | how fast it closes: that it closes is checked
+from the third on */ for (let i = ⟦0→1⟧; i < N; i++) { let s | how fast a wheel follows the hand
+1) { cc += C[i] * C[i]; cs += C[i]⟦*→/⟧S[i]; ss += S[i] * S[i | how fast it closes: that it closes is checked
+len(b) > ⟦60→61⟧ | from which length on a sentence says enough is a choice
+__init__(s, t, block=⟦False→True⟧) | whoever reads a formula always says whether it has a line of its own

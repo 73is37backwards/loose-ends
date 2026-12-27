@@ -22,7 +22,7 @@
   /* the least width, and the direction in which it is measured: it is always square to a side. The corner that is farthest from a side goes round with the sides */
   const thin = V => {
     const n = V.length; let best = 1e9, dir = 0, j = 1; for (let i = 0; i < n; i++) {
-      const a = V[i], b = V[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]); /* too short to have a direction */ if (L < 1e-6) continue; if (j === i) j = (i + 1) % n;
+      const a = V[i], b = V[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]); /* too short to have a direction */ if (L < 1e-6) continue;
       let w = cross(a, b, V[j]); for (let m = 0; m < n; m++) { const k = (j + 1) % n, d = cross(a, b, V[k]); if (d < w - 1e-13) break; j = k; if (d > w) w = d; } if (w / L < best) { best = w / L; dir = Math.atan2(a[0] - b[0], b[1] - a[1]); }
     } return { w: best, dir };
   };
