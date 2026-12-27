@@ -789,7 +789,7 @@ tour.html 644
 </canvas>
 </div>
 </section>
-<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=a90044">
+<section id="all" aria-label="All problems" data-texts="assets/texts.json?v=d7f26d">
 <div class="bar wrap">
 <div class="find">
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -876,6 +876,16 @@ tour.html 644
 </svg>
 </button>
 </div>
+<div class="drop origin">
+<button type="button" aria-expanded="false" aria-haspopup="menu">
+<span>Origin</span>
+<span class="n" translate="no" aria-hidden="true">
+</span>
+<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</button>
+</div>
 </div>
 <div class="drop right">
 <button type="button" aria-expanded="false" aria-haspopup="menu">
@@ -895,7 +905,7 @@ tour.html 644
 </div>
 <div class="results wrap" id="results">
 <div class="cards" id="cards">
-<a class="card" href="p/delta.html" style="--t:var(--number)" data-s="delta" data-outcome="Partial" data-field="Number theory" data-year="1900" data-level="Fully in Lean" data-author="A. Person" data-who="Erdős" data-words="is delta true? delta erdős number theory only  ">
+<a class="card" href="p/delta.html" style="--t:var(--number)" data-s="delta" data-outcome="Partial" data-field="Number theory" data-year="1900" data-level="Fully in Lean" data-origin="New here" data-author="A. Person" data-who="Erdős" data-words="is delta true? delta erdős number theory only  ">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -906,7 +916,7 @@ tour.html 644
 <span class="by" translate="no">1900, Erdős</span>
 </span>
 </a>
-<a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Fully in Lean" data-author="" data-who="Moser, Moser" data-words="is iota true? iota moser, moser geometry false" data-play>
+<a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Fully in Lean" data-origin="New here" data-author="" data-who="Moser, Moser" data-words="is iota true? iota moser, moser geometry false" data-play>
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -918,7 +928,7 @@ tour.html 644
 <span class="by" translate="no">1948, Moser, Moser</span>
 </span>
 </a>
-<a class="card" href="p/alpha.html" style="--t:var(--number)" data-s="alpha" data-outcome="Proved" data-field="Number theory" data-year="1950" data-level="Fully in Lean" data-author="Zoë O’Neill" data-who="Erdős, Turán; after Gauss" data-words="is the sum of a-b &amp; c &lt; d always small? sums $a_n^2$ of a_b &amp; more erdős, turán; after gauss number theory the sum   is at most  .">
+<a class="card" href="p/alpha.html" style="--t:var(--number)" data-s="alpha" data-outcome="Proved" data-field="Number theory" data-year="1950" data-level="Fully in Lean" data-origin="Goes beyond earlier answers" data-author="Zoë O’Neill" data-who="Erdős, Turán; after Gauss" data-words="is the sum of a-b &amp; c &lt; d always small? sums $a_n^2$ of a_b &amp; more erdős, turán; after gauss number theory the sum   is at most  .">
 <span class="pic">
 <img class="light" src="assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -929,7 +939,7 @@ tour.html 644
 <span class="by" translate="no">1950, Erdős, Turán</span>
 </span>
 </a>
-<a class="card" href="p/beta.html" style="--t:var(--number)" data-s="beta" data-outcome="Refuted" data-field="Number theory" data-year="1952" data-level="Paper and checks" data-author="" data-who="Turán" data-words="is beta true? beta of $\binom{n}{2}$ turán number theory false at  " data-play>
+<a class="card" href="p/beta.html" style="--t:var(--number)" data-s="beta" data-outcome="Refuted" data-field="Number theory" data-year="1952" data-level="Paper and checks" data-origin="New here" data-author="" data-who="Turán" data-words="is beta true? beta of $\binom{n}{2}$ turán number theory false at  " data-play>
 <span class="pic">
 <img class="light" src="assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -941,7 +951,7 @@ tour.html 644
 <span class="by" translate="no">1952, Turán</span>
 </span>
 </a>
-<a class="card" href="p/zeta.html" style="--t:var(--number)" data-s="zeta" data-outcome="Proved" data-field="Number theory" data-year="1961" data-level="Fully in Lean" data-author="" data-who="Erdős, Turán; after Gauss" data-words="is zeta true? zeta erdős, turán; after gauss number theory yes.">
+<a class="card" href="p/zeta.html" style="--t:var(--number)" data-s="zeta" data-outcome="Proved" data-field="Number theory" data-year="1961" data-level="Fully in Lean" data-origin="Own proof, not the first" data-author="" data-who="Erdős, Turán; after Gauss" data-words="is zeta true? zeta erdős, turán; after gauss number theory yes.">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -952,7 +962,7 @@ tour.html 644
 <span class="by" translate="no">1961, Erdős, Turán</span>
 </span>
 </a>
-<a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Partly in Lean" data-author="" data-who="Zelinsky, Kim, Sós; after Ito" data-words="is theta true? theta zelinsky, kim, sós; after ito analysis always" data-play>
+<a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Partly in Lean" data-origin="New here" data-author="" data-who="Zelinsky, Kim, Sós; after Ito" data-words="is theta true? theta zelinsky, kim, sós; after ito analysis always" data-play>
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -964,7 +974,7 @@ tour.html 644
 <span class="by" translate="no">1976, Zelinsky, Kim, Sós</span>
 </span>
 </a>
-<a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-author="" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
+<a class="card" href="p/epsilon.html" style="--t:var(--number)" data-s="epsilon" data-outcome="Proved" data-field="Number theory" data-year="2020" data-level="Paper and checks" data-origin="New here" data-author="" data-who="A, B, C" data-words="is epsilon true? epsilon a, b, c number theory   is small">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -975,7 +985,7 @@ tour.html 644
 <span class="by" translate="no">2020, A, B, C</span>
 </span>
 </a>
-<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-author="" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
+<a class="card" href="p/eta_0007.html" style="--t:var(--probability)" data-s="eta_0007" data-outcome="Proved" data-field="Probability" data-year="" data-level="Paper and checks" data-origin="New here" data-author="" data-who="Kolmogorov" data-words="is eta true? eta of k-term sums $a-b$ kolmogorov probability with  | a bar">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -986,7 +996,7 @@ tour.html 644
 <span class="by" translate="no">Kolmogorov</span>
 </span>
 </a>
-<a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-author="" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
+<a class="card" href="p/gamma.html" style="--t:var(--number)" data-s="gamma" data-outcome="Proved" data-field="Number theory" data-year="" data-level="Fully in Lean" data-origin="New here" data-author="" data-who="" data-words="gamma, an earlier step gamma, an earlier step - number theory ">
 <span class="pic">
 <img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
 <img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
@@ -3355,7 +3365,7 @@ written by hand
   "outcome": "Proved, solved, true",
   "answer": "Yes.",
   "result": "Yes.",
-  "source": "Erdős and Turán, 1961 proved",
+  "source": "Erdős and Turán, 1961 Already known; proved again here",
   "level": "Fully in Lean",
   "st": "Yes, triangles.",
   "ver": "Lean."
@@ -3627,8 +3637,22 @@ results.txt: no line for iota
 results.txt: no line for beta
 2 mistakes: nothing was written
 
-=== wrong: five columns
-(1) results.txt:24: 5 columns, and there must be 4
+=== wrong: an origin
+(1) results.txt:7: the origin is 'old'; it can be new, part, again, check
+results.txt: no line for alpha
+results.txt: no line for gamma
+3 mistakes: nothing was written
+
+=== wrong: an origin that its README denies
+(1) results.txt: alpha: the origin 'again' does not agree with its README. “Already known” there is again or check here
+1 mistake: nothing was written
+
+=== wrong: an origin that its README does not know
+(1) results.txt: zeta: the origin 'new' does not agree with its README. “Already known” there is again or check here
+1 mistake: nothing was written
+
+=== wrong: six columns
+(1) results.txt:24: 6 columns, and there must be 5
 results.txt: no line for delta
 2 mistakes: nothing was written
 

@@ -54,7 +54,7 @@ End, with 2*3*4 and [a [nested] name](lean/main.lean#L3), [the paper](paper.pdf)
  "gamma": page("Gamma, an earlier step", "nobody knows", "partial", NONE, "Half of it.", "By hand."),
  "delta": page("Delta", "Erdős 1900", "Partial", "A. Person (the first half)", "For $n=2$ only.", "Mixed."),
  "epsilon": page("Epsilon", "a talk, 2020", "proved", NONE, "Yes.", "Paper."),
- "zeta": page("Zeta", "Erdős and Turán, 1961", "proved", NONE, "Yes, triangles.", "Lean."),
+ "zeta": page("Zeta", "Erdős and Turán, 1961", "Already known; proved again here", NONE, "Yes, triangles.", "Lean."),
  "eta_0007": page("Eta of k-term sums $a-b$", "a book, 2001", "proved", NONE, "| a | b |\n| - | - |\n| c | d |", "Paper."),
  "theta": page("Theta", "Zelinsky, 1976", "proved", NONE, "Yes.", "Lean."),
  "iota": page("Iota", "Moser, 1948", "refuted", NONE, "No triangles.", "Lean."),
@@ -63,26 +63,26 @@ RESULTS = """# Results
 
 ## Proofs
 
-| Problem | Result | Check | Notes |
-| :--- | :--- | :--- | :--- |
-| [Alpha](problems/alpha/) | The sum $a|b$ is at most $n^2$. | Lean | extends [gamma](problems/gamma) |
-| [Epsilon](problems/epsilon/) | $x$ is small | Paper + checks | - |
-| [Zeta](problems/zeta) | Yes. | Lean | - |
-| [Eta](problems/eta_0007/) | With \\| a bar | Paper; Lean checks one step | - |
-| [Theta](problems/theta/) | Always | Lean for the main part, [a file](RESULTS.md) for the rest | - |
+| Problem | Result | Check | Notes | Origin |
+| :--- | :--- | :--- | :--- | :--- |
+| [Alpha](problems/alpha/) | The sum $a|b$ is at most $n^2$. | Lean | extends [gamma](problems/gamma) | part |
+| [Epsilon](problems/epsilon/) | $x$ is small | Paper + checks | - | new |
+| [Zeta](problems/zeta) | Yes. | Lean | - | again |
+| [Eta](problems/eta_0007/) | With \\| a bar | Paper; Lean checks one step | - | new |
+| [Theta](problems/theta/) | Always | Lean for the main part, [a file](RESULTS.md) for the rest | - | new |
 
 ## Refutations
 
-| Problem | Result | Check | Notes |
-| :--- | :--- | :--- | :--- |
-| [Beta](problems/beta/) | False at $n = 5$ | Paper + checks | - |
-| [Iota](problems/iota/) | False | Lean | - |
+| Problem | Result | Check | Notes | Origin |
+| :--- | :--- | :--- | :--- | :--- |
+| [Beta](problems/beta/) | False at $n = 5$ | Paper + checks | - | new |
+| [Iota](problems/iota/) | False | Lean | - | new |
 
 ## Partial results and specific cases
 
-| Problem | Result | Check | Notes |
-| :--- | :--- | :--- | :--- |
-| [Delta](problems/delta/) | Only $n=2$ | Lean | - |
+| Problem | Result | Check | Notes | Origin |
+| :--- | :--- | :--- | :--- | :--- |
+| [Delta](problems/delta/) | Only $n=2$ | Lean | - | new |
 """
 PROBLEMS = """# slug | field | year | who | question
 alpha | Number theory | 1950 | Erdős, Turán; after Gauss | Is the sum of a-b & c < d always small?
@@ -152,10 +152,10 @@ def formulas():
 
 NEW = page("Kappa and the constant $c_1$ of a graph with many edges in every one of its very long and winding cycles of odd length, once more", "Someone, arXiv https://arxiv.org/abs/1904.01234 (posted late)", "proved", NONE, "A sum of primes and of divisors of a number.", "Lean."); LAMBDA = page("Lambda", "old [notes](https://example.org/1812/x)", "partial", NONE, "The measure of a function of two variables.", "Paper.")
 MU = page("M" + "any words " * 10 + "sixteen o six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
-MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - |\n| [Mu](problems/beta_two) | So | Lean | - |\n| [Epsilon]")]
+MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - | new |\n| [Mu](problems/beta_two) | So | Lean | - | new |\n| [Epsilon]")]
 OWN = [("site/assets/objects.js", "", "".join(f"  def('{s}', 'Own.', () => 1);\n" for s in README if s not in ("alpha", "beta"))), *((f"site/assets/o/{s}-{t}.avif", "", s + t) for s in README if s not in ("alpha", "beta") for t in ("light", "dark", "light-big", "dark-big"))]
 T, W = "site/problems.txt", "site/answers.txt"; E = "site/experiences.json"
-KAPPA = ("problems/kappa/README.md", "", NEW); LINE = ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | So | Lean | - |\n| [Epsilon]")
+KAPPA = ("problems/kappa/README.md", "", NEW); LINE = ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | So | Lean | - | new |\n| [Epsilon]")
 WRONG = {
  "one that waits, without a line": [KAPPA], "one that waits, with an author like none": [("problems/kappa/README.md", "", NEW.replace("## Statement", "**Author:** none (AI)\n\n## Statement")), LINE], "one that waits, with a broken link": [("problems/kappa/README.md", "", NEW + "\n[A](x.py)\n"), LINE], "one that waits, with a broken formula": [("problems/kappa/README.md", "", NEW + "\n$\\foo$\n"), LINE], "one that waits, with a broken line": [KAPPA, (LINE[0], LINE[1], LINE[2].replace("So", "[So](gone.md)"))],
  "a problem that loses its lines": [("site/problems.txt", "beta | Number theory | 1952 | Turán | Is beta true?\n", ""), ("site/answers.txt", "beta | No: it fails at 5.\n", "")],
@@ -163,7 +163,7 @@ WRONG = {
  "no answer": [(W, "beta | No: it fails at 5.\n", "")], "no question": [(T, "beta | Number theory | 1952 | Turán | Is beta true?\n", "")], "a field": [(T, "| Probability |", "| Chance |")], "a year": [(T, "| 1952 |", "| 1499 |")], "a year to come": [(T, "| 1952 |", "| 2100 |")], "no question mark": [(T, "Is beta true?", "Beta is true.")], "no full stop": [(W, "fails at 5.", "fails at 5")],
  "a long question": [(T, "Is beta true?", "x" * 110 + "?")], "a question that just fits": [(T, "Is beta true?", "x" * 109 + "?")], "a long answer": [(W, "No: it fails at 5.", "x" * 300 + ".")], "an answer that just fits": [(W, "No: it fails at 5.", "x" * 299 + ".")], "a long draft": [(W, "This is an earlier step", "x" * 400)], "a long draft of a question": [(T, "Gamma, an", "x" * 111)],
  "a formula in a question": [(T, "Is beta true?", "Is $b$ true?")], "a name in bold": [(T, "| Turán |", "| **Turán** |")], "nobody posed it": [(T, "| Turán |", "| - |")],
- "a heading": [("site/results.txt", "## Refutations", "## Disproofs")], "no link in a line": [("site/results.txt", "[Beta](problems/beta/)", "Beta, problems/beta")], "five columns": [("site/results.txt", "| Only $n=2$ |", "| Only | $n=2$ |")], "two lines": [("site/results.txt", "[Iota](problems/iota/)", "[Iota](problems/beta/)")], "a line of nothing": [("site/results.txt", "problems/gamma)", "problems/gone)")],
+ "a heading": [("site/results.txt", "## Refutations", "## Disproofs")], "no link in a line": [("site/results.txt", "[Beta](problems/beta/)", "Beta, problems/beta")], "an origin": [("site/results.txt", "| part |", "| old |")], "an origin that its README denies": [("site/results.txt", "| part |", "| again |")], "an origin that its README does not know": [("site/results.txt", "| again |", "| new |")], "six columns": [("site/results.txt", "| Only $n=2$ |", "| Only | $n=2$ |")], "two lines": [("site/results.txt", "[Iota](problems/iota/)", "[Iota](problems/beta/)")], "a line of nothing": [("site/results.txt", "problems/gamma)", "problems/gone)")],
  "no title": [("problems/beta/README.md", "# Beta", "Beta")], "no source": [("problems/beta/README.md", "**Source:** Turán, 1952\n\n", "")], "a section": [("problems/beta/README.md", "## Verification and files", "## Checks")], "two sections": [("problems/beta/README.md", "## Verification and files", "## Statement and result\n\nx\n\n## Verification")], "open code": [("problems/beta/README.md", "A program.", "```\nA program.")], "an author who is nobody": [("problems/beta/README.md", "## Statement", "**Author:** None\n\n## Statement")], "an author without a name": [("problems/beta/README.md", "## Statement", "**Author:** (AI)\n\n## Statement")], "an empty author": [("problems/beta/README.md", "## Statement", "**Author:**\n\n## Statement")],
  "two objects": [("site/assets/objects.js", "def('beta'", "def('alpha'")], "an object of nothing": [("site/assets/objects.js", "def('beta'", "def('nothing'")], "no common object": [("site/assets/objects.js", "  def('loose_end', 'A knot.', () => 1);\n", "")], "an old picture": [("site/assets/objects.js", "=> 3", "=> 4")], "every picture is old": [("site/assets/solid.js", "solid", "solid2")], "a lost picture": [("site/assets/o/beta-dark.avif", "", None), ("site/assets/o/beta-light-big.avif", "", None)], "no picture": [("site/heroes.txt", "beta |", "zeta |")],
  "an experience without a name": [(E, '"name": "Points"', '"name": ""')], "of nothing": [(E, '"problem": "iota"', '"problem": "nothing"')], "of a problem without a year": [(T, "iota | Geometry | 1948", "iota | Geometry | -")], "two of one problem": [(E, '"problem": "iota"', '"problem": "theta"')], "a taken name": [(E, '"page": "tour"', '"page": "play"')], "the name of the list": [(E, '"page": "tour"', '"page": "problems"')], "a colour": [(E, '"tint": "geometry"', '"tint": "green"')], "a drawing": [(E, '"room": "two"', '"room": "three"')], "a script": [(E, '["stage"]', '["stages"]')], "a script of the next": [(E, '["seeds"]', '["race"]')], "no script": [("site/assets/tour.js", "", None)], "no page": [("site/src/tour.html", "", None)], "two are enough": [(E, json.dumps(ROOMS), json.dumps(ROOMS[:2]))], "a single one": [(E, json.dumps(ROOMS), json.dumps(ROOMS[:1]))],
@@ -178,7 +178,7 @@ def everything():
         b = (Path(d) / "b").resolve(); make(b, MORE); out["add.py says"] = run(b, "add.py"); L = lambda f, t: "\n".join(x for x in difflib.unified_diff(FILES[f].splitlines(), t.splitlines(), lineterm="", n=1)); out["what add.py writes"] = L(T, (b / T).read_text()) + "\n" + L(W, (b / W).read_text()); out["build.py after add.py"] = run(b, "build.py"); out["add.py again"] = run(b, "add.py")
         DEF = "  def('{}', 'New.', () => 1);\n"; O = "site/assets/objects.js"
         for i, (k, change) in enumerate({"add.py draws what is new, old or lost": [(O, "", DEF.format("delta")), (O, "=> 3", "=> 4"), ("site/assets/o/alpha-dark.avif", "", None)], "add.py draws nothing": [], "add.py stops when the drawing fails": [(O, "", DEF.format("zeta"))]}.items()): x = (Path(d) / f"d{i}").resolve(); make(x, change); out[k] = run(x, "add.py")
-        w = (Path(d) / "wait").resolve(); make(w, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "A program.", "[Kappa](../kappa/)"), ("site/results.txt", "extends [gamma](problems/gamma) |\n", "- |\n| [Kappa](problems/kappa/) | So | Lean | extends [gamma](problems/gamma) |\n")]); out["a new problem waits"] = "\n".join([run(w, "build.py"), *(m[0] for s in ("beta", "gamma") for m in re.finditer(r"[^<>]*<a href=\"[^\"]*kappa[^\"]*\">[^<]*</a>", (w / f"site/p/{s}.html").read_text())), f"in the list: {'kappa' in (w / 'site/problems.html').read_text()}, a page: {(w / 'site/p/kappa.html').exists()}"])
+        w = (Path(d) / "wait").resolve(); make(w, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "A program.", "[Kappa](../kappa/)"), ("site/results.txt", "extends [gamma](problems/gamma) | part |\n", "- | part |\n| [Kappa](problems/kappa/) | So | Lean | extends [gamma](problems/gamma) | new |\n")]); out["a new problem waits"] = "\n".join([run(w, "build.py"), *(m[0] for s in ("beta", "gamma") for m in re.finditer(r"[^<>]*<a href=\"[^\"]*kappa[^\"]*\">[^<]*</a>", (w / f"site/p/{s}.html").read_text())), f"in the list: {'kappa' in (w / 'site/problems.html').read_text()}, a page: {(w / 'site/p/kappa.html').exists()}"])
         o = (Path(d) / "o").resolve(); make(o, OWN); out["every problem has its object"] = run(o, "build.py") + "\n" + re.search(r"<h1>.*", (o / "site/problems.html").read_text())[0]
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")
         for i, (k, change) in enumerate(WRONG.items()): x = (Path(d) / f"w{i}").resolve(); make(x, change); r = run(x, "build.py"); out["wrong: " + k] = r + ("\nIT WROTE" if r[1] != "0" and (x / "site/index.html").exists() else "")

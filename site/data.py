@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; ASSETS = HERE / "assets"
 FIELDS = {"Number theory": "number", "Combinatorics": "combinatorics", "Graph theory": "graph", "Analysis": "analysis", "Algebra": "algebra", "Geometry": "geometry", "Probability": "probability"}
 OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of results.txt
+ORIGINS = {"new": "New here", "part": "Goes beyond earlier answers", "again": "Own proof, not the first", "check": "Check of an earlier proof"}      # the last column of results.txt
 SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a README. One with another name would not be on the site
 PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
 HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
@@ -64,10 +65,11 @@ def results(errors):
         if not l.startswith("|") or "problems/" not in l: continue
         c = cells(l); m = re.match(rf"\[.*?\]\(problems/({SLUG})/?\)", c[0]) if c else None
         if not m: errors.append(f"{at}: the line does not start with a link to problems/<folder>"); continue
-        if len(c) != 4: errors.append(f"{at}: {len(c)} columns, and there must be 4"); continue
+        if len(c) != 5: errors.append(f"{at}: {len(c)} columns, and there must be 5"); continue
+        if c[4] not in ORIGINS: errors.append(f"{at}: the origin is {c[4]!r}; it can be {', '.join(ORIGINS)}"); continue
         if not group: continue
         if m[1] in own: errors.append(f"{at}: {m[1]} already has a line"); continue
-        own[m[1]] = dict(outcome=group, result=c[1], check=c[2])
+        own[m[1]] = dict(outcome=group, result=c[1], check=c[2], origin=c[4])
         for s in re.findall(rf"problems/({SLUG})", l):
             if s != m[1]: later.setdefault(s, (m[1], group))
     return own, later
@@ -151,9 +153,12 @@ def load():
             if re.search(r"[$\\`]|\*\*|\]\(", x): errors.append(f"{f}: {s}: plain words only, without TeX or Markdown: {x!r}")
         d = meta[s] = dict(slug=s, field=field, year=int(year) if year.isdigit() else None, who=who, q=q, short=A[s][0], obj=s if s in G else COMMON, **readme(s, errors))
         if who == "-" and s not in D: errors.append(f"{at}: who posed it?")
-        if s in own: d.update(own[s])
+        if s in own:
+            d.update(own[s])
+            if d["status"].startswith("Already known") != (d["origin"] in ("again", "check")): errors.append(f"results.txt: {s}: the origin {d['origin']!r} does not agree with its README. “Already known” there is again or check here")
         elif s in later: d["later"], d["outcome"] = later[s]
         else: errors.append(f"results.txt: no line for {s}"); continue
+        d["origin"] = ORIGINS[d.get("origin", "new")]
         k = d.get("check") or own.get(d["later"], {}).get("check", ""); d["level"] = "Fully in Lean" if k == "Lean" else "Partly in Lean" if "Lean" in k and not k.startswith("Paper") else "Paper and checks"
         f = ROOT / "problems" / s; d["paper"] = next((x.name for x in (f / "paper.pdf", *sorted(f.glob("*paper*.pdf"))) if x.exists()), None); d["lean"] = (f / "lean").is_dir()
     E = experiences(meta, errors)

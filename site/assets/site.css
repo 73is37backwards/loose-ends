@@ -91,7 +91,7 @@ math{font-size:1.06em}math.p{margin-left:-.06em}mo.big{font-size:1.16em;position
 .panel-d{position:absolute;top:100%;left:0;z-index:30;background:var(--raise);border-bottom:3px solid var(--ink);padding:8px;min-width:240px;box-shadow:var(--float);visibility:hidden;max-height:min(560px,100vh - 176px);overflow-y:auto;overscroll-behavior:contain;clip-path:inset(0 0 100%);transition:clip-path var(--fast) var(--ease),visibility 0s var(--fast)}
 .drop.right .panel-d{left:auto;right:0}
 /* where one line is not enough the filters have a line of their own, and on a phone they open under a button */
-@media(max-width:1320px){.tools{gap:12px 8px}.tog,.drop>button{padding:0 8px}}@media(max-width:1240px){#drops{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px 8px}}
+@media(max-width:1416px){.tools{gap:12px 8px}.tog,.drop>button{padding:0 8px}}@media(max-width:1352px){.tools .tray button,.tog,.drop>button{padding:0 8px;gap:4px;font-size:.94rem}}@media(max-width:1240px){#drops{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px 8px}}
 .panel-d.open{visibility:visible;clip-path:inset(0 -60px -80px);transition:clip-path var(--move) var(--ease),visibility 0s}
 .tools{position:relative}.drop.who{position:static}.panel-d.wide{--k:7;--r:var(--r7);left:0;right:0;padding:12px}@media(min-width:761px){.panel-d.wide{max-height:none;overflow:visible}}.panel-d.wide.open,.panel-d.wide{display:grid;grid-auto-flow:column;grid-template:repeat(var(--r),auto)/repeat(var(--k),minmax(0,1fr));column-gap:4px}
 /* fields carry their colour as a bead */

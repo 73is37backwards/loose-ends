@@ -11,6 +11,7 @@
     ['who', 'Posed by', people],
     ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Paper and checks']],
     ['author', 'Result by', c => [c.dataset.author].filter(Boolean)],
+    ['origin', 'Origin', c => [c.dataset.origin], ['New here', 'Goes beyond earlier answers', 'Own proof, not the first', 'Check of an earlier proof']],
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
   ];
   const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
@@ -47,7 +48,7 @@
   { const w = Object.values(SORT).map(s => { sorter.t.textContent = s[0]; return sorter.t.offsetWidth; }); sorter.t.style.minWidth = Math.max(...w) + 'px'; }
 
   /* a menu starts under its button, but never leaves the page */
-  const fit = () => { const end = document.documentElement.clientWidth - 16, L = drops.filter(o => o.p.offsetParent === o.d); for (const o of L) o.p.style.marginLeft = ''; const by = L.map(o => end - o.d.getBoundingClientRect().left - o.p.offsetLeft - o.p.offsetWidth); L.forEach((o, i) => { if (by[i] < 0) o.p.style.marginLeft = by[i] + 'px'; }); };
+  const fit = () => { const end = Math.min(document.documentElement.clientWidth - 16, $('.tools').getBoundingClientRect().right), L = drops.filter(o => o.p.offsetParent === o.d); for (const o of L) o.p.style.marginLeft = ''; const by = L.map(o => end - o.d.getBoundingClientRect().left - o.p.offsetLeft - o.p.offsetWidth); L.forEach((o, i) => { if (by[i] < 0) o.p.style.marginLeft = by[i] + 'px'; }); };
   new ResizeObserver(fit).observe($('.tools')); document.fonts.ready.then(fit);
 
   /* ---- the tray of beads: one per problem, up when it matches ---- */
