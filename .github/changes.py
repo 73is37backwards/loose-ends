@@ -17,10 +17,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages", "manifest", "plan"); ALL = {k: True for k in CHECKS}
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
-LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)"
+LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)|site/(trees\.py|threads\.txt)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
-BUTTONS = r"problems/[^/]+/([^/]*paper[^/]*\.pdf|lean/.*)"
-PAGES = r"RESULTS\.md|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
+BUTTONS = r"problems/[^/]+/[^/]*paper[^/]*\.pdf"
+PAGES = r"RESULTS\.md|\.github/axioms\.lean|problems/[^/]+/lean/.*\.lean|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 
 def quoted(root=ROOT):
@@ -33,7 +33,7 @@ def needed(files, quoted=frozenset()):
     some = lambda pattern: any(re.fullmatch(pattern, f) for _, f in files)
     if some(EVERYTHING): return dict(ALL)
     site = some(SITE)
-    # a file that is gone can leave a broken link in a page, and a new paper or proof gives it a button
+    # a file that is gone can leave a broken link in a page, and a new paper gives it a button. The page of a proof shows its code
     pages = some(PAGES) or any(f in quoted or k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
     return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
 

@@ -23,7 +23,7 @@ def broken(out):
     L = []
     for f in [*out.glob("*.html"), *(out / "p").glob("*.html")]:
         t = f.read_text(); root = re.sub(r"https?://[^/]+", "", HOME)
-        for m in {x for y in re.findall(r'(?:href|src|content|data-code|data-texts)="([^"]*)"', t) for x in y.split()}:
+        for m in {x for y in re.findall(r'(?:href|src|content|data-code|data-texts|data-tree)="([^"]*)"', t) for x in y.split()}:
             if m.startswith(HOME): to = out / m[len(HOME):]
             elif m.startswith(root): to = out / m[len(root):]
             elif re.match(r"[\w./-]+\.(html|js|css|avif|json|svg|png|woff2)\b", m) and "/" + m not in t.replace('"' + m, ""): to = f.parent / m

@@ -9,8 +9,8 @@ SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"      # a compiled file is taken for good if the new text is as long and of the same second: the mistake would not be tried
 PARTS = {
     "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js", "spare-core.js", "windows-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
-    "data": (["data.py", "tex.py", "build.py", "add.py"], [PY + ["build.py"], PY + ["tests/check.py"], PY + ["tests/small.py"]], 7, 90),
-    "pages": (["catalogue.js", "circle.js", "terrain.js", "home.js", "race.js", "spare.js", "windows.js", "windows-view.js", "theatre.js", "flat.js", "stage.js", "shell.js", "seeds.js"], [NODE + ["tests/drawn.mjs"], NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
+    "data": (["data.py", "tex.py", "build.py", "add.py", "trees.py"], [PY + ["build.py"], PY + ["tests/check.py"], PY + ["tests/small.py"]], 7, 90),
+    "pages": (["catalogue.js", "circle.js", "proof.js", "tree.js", "climb.js", "hang.js", "terrain.js", "home.js", "race.js", "spare.js", "windows.js", "windows-view.js", "theatre.js", "flat.js", "stage.js", "shell.js", "seeds.js"], [NODE + ["tests/drawn.mjs"], NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
     "objects": (["solid.js"], [NODE + ["tests/objects.mjs"]], 1, 200),
 }
 """changes that make no difference: part of the line, the change, why"""
@@ -59,7 +59,7 @@ def main(part, many, seed):
         def one(m):
             site = free.pop(); name, at, old, new, line, near = m
             try:
-                f = site / place(name); f.write_text(T[name][:at] + new + T[name][at + len(old):]); x = run(site, ([] if name.endswith(".py") or part == "core" else [PY + ["build.py"]]) + tests, limit); f.write_text(T[name])
+                f = site / place(name); f.write_text(T[name][:at] + new + T[name][at + len(old):]); x = run(site, ([] if name.endswith(".py") or part == "core" else [PY + ["build.py"]]) + (tests[::-1] if name == "trees.py" else tests), limit); f.write_text(T[name])      # a mistake in trees.py has every proof read again: the small repository is asked first
                 if part == "data": subprocess.run(PY + ["build.py"], cwd=site, capture_output=True)
                 if not x and not any(a in m[5] for a, *_ in SAME): print(f"  PROBLEM {m[0]}:{m[4]}: nobody notices {m[5]}", flush=True)
                 return m, x

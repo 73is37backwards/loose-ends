@@ -11,7 +11,7 @@ on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else
 class Plan(unittest.TestCase):
     def test_each_kind(self):
         for files, want in {
-            ("problems/b/lean/main.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
+            ("problems/b/lean/main.lean",): {"lean", "pages"}, ("site/trees.py",): {"lean", "site"}, ("site/threads.txt",): {"lean", "site"}, (".github/trees.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean", "pages"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
             ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
@@ -57,10 +57,10 @@ class Git(unittest.TestCase):
     def test_a_pull_request_is_compared_with_main_as_it_is_now(self):
         self.git("checkout", "-qb", "mine"); self.put("notes.md", "mine"); self.commit(); self.git("checkout", "-q", "main"); self.put("site/assets/a.css", "main moved"); self.commit()
         self.git("checkout", "-q", "--detach"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), set())
-        self.git("checkout", "-q", "mine"); self.put("problems/b/lean/x.lean", "mine"); self.commit(); self.git("checkout", "-q", "--detach", "main"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), {"lean"})
+        self.git("checkout", "-q", "mine"); self.put("problems/b/lean/x.lean", "mine"); self.commit(); self.git("checkout", "-q", "--detach", "main"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), {"lean", "pages"})
 
     def test_a_push_of_several_commits(self):
-        self.put("problems/b/lean/x.lean", "new"); self.commit(); self.put("notes.md", "new"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean"})
+        self.put("problems/b/lean/x.lean", "new"); self.commit(); self.put("notes.md", "new"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
 
     def test_a_new_name_is_seen_from_both_sides(self):
         self.git("mv", "problems/b/lean/x.lean", "problems/b/x.txt"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})

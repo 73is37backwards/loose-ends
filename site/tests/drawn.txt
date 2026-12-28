@@ -1100,6 +1100,174 @@ experiences, without motion, room 4, race | 1604 orders at the end | 168d3190
 experiences, without motion, room 4, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 4, spare | 767 orders at the end | 04bf91ef
 experiences, without motion, room 4, windows | 80 orders at the end | 678c6208
+p/erdos_0835-proof, dark, a piece, mobile | 166 orders at the end | 70382116
+p/erdos_0835-proof, dark, a piece, page | 0 orders at the end | 6fb608a4
+p/erdos_0835-proof, dark, a piece, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, down, mobile | 661 orders at the end | 1461545d
+p/erdos_0835-proof, dark, down, page | 0 orders at the end | 76db50e5
+p/erdos_0835-proof, dark, down, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, far away, mobile | 501 orders at the end | bd3af179
+p/erdos_0835-proof, dark, far away, page | 0 orders at the end | d99cbf36
+p/erdos_0835-proof, dark, far away, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, higher, mobile | 164 orders at the end | 8226b172
+p/erdos_0835-proof, dark, higher, page | 0 orders at the end | a9619aab
+p/erdos_0835-proof, dark, higher, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, open, mobile | 89 orders at the end | 7c64487b
+p/erdos_0835-proof, dark, open, page | 0 orders at the end | 76db50e5
+p/erdos_0835-proof, dark, open, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, pointed at, mobile | 501 orders at the end | 2926696d
+p/erdos_0835-proof, dark, pointed at, page | 0 orders at the end | d99cbf36
+p/erdos_0835-proof, dark, pointed at, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, the result, mobile | 661 orders at the end | d19b1961
+p/erdos_0835-proof, dark, the result, page | 0 orders at the end | 76db50e5
+p/erdos_0835-proof, dark, the result, whole | 2203 orders at the end | 67c1f129
+p/erdos_0835-proof, dark, the whole proof, mobile | 501 orders at the end | 2926696d
+p/erdos_0835-proof, dark, the whole proof, page | 0 orders at the end | d99cbf36
+p/erdos_0835-proof, dark, the whole proof, whole | 2203 orders at the end | 1896780f
+p/erdos_0835-proof, desktop, a piece, mobile | 169 orders at the end | 7b7adba4
+p/erdos_0835-proof, desktop, a piece, page | 0 orders at the end | 0cb36d37
+p/erdos_0835-proof, desktop, a piece, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, down, mobile | 783 orders at the end | bf862170
+p/erdos_0835-proof, desktop, down, page | 0 orders at the end | 17f33f81
+p/erdos_0835-proof, desktop, down, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, far away, mobile | 623 orders at the end | a085fdbf
+p/erdos_0835-proof, desktop, far away, page | 0 orders at the end | 26d9dc30
+p/erdos_0835-proof, desktop, far away, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, higher, mobile | 164 orders at the end | b438bceb
+p/erdos_0835-proof, desktop, higher, page | 0 orders at the end | c65ce817
+p/erdos_0835-proof, desktop, higher, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, open, mobile | 89 orders at the end | 62bc5e5c
+p/erdos_0835-proof, desktop, open, page | 0 orders at the end | 17f33f81
+p/erdos_0835-proof, desktop, open, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, pointed at, mobile | 623 orders at the end | a1b4d5f1
+p/erdos_0835-proof, desktop, pointed at, page | 0 orders at the end | 26d9dc30
+p/erdos_0835-proof, desktop, pointed at, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, the result, mobile | 783 orders at the end | c4e9a314
+p/erdos_0835-proof, desktop, the result, page | 0 orders at the end | 17f33f81
+p/erdos_0835-proof, desktop, the result, whole | 2203 orders at the end | 92270495
+p/erdos_0835-proof, desktop, the whole proof, mobile | 623 orders at the end | a1b4d5f1
+p/erdos_0835-proof, desktop, the whole proof, page | 0 orders at the end | 26d9dc30
+p/erdos_0835-proof, desktop, the whole proof, whole | 2203 orders at the end | fe58e7dc
+p/erdos_0835-proof, phone, a piece, mobile | 162 orders at the end | 9111954f
+p/erdos_0835-proof, phone, a piece, page | 0 orders at the end | 57dd8713
+p/erdos_0835-proof, phone, a piece, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, down, mobile | 366 orders at the end | b4406590
+p/erdos_0835-proof, phone, down, page | 0 orders at the end | f2b7b280
+p/erdos_0835-proof, phone, down, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, far away, mobile | 429 orders at the end | 9f8794ab
+p/erdos_0835-proof, phone, far away, page | 0 orders at the end | 2a2e39e8
+p/erdos_0835-proof, phone, far away, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, higher, mobile | 161 orders at the end | 5d002df7
+p/erdos_0835-proof, phone, higher, page | 0 orders at the end | 4a759371
+p/erdos_0835-proof, phone, higher, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, open, mobile | 87 orders at the end | 5999d5ef
+p/erdos_0835-proof, phone, open, page | 0 orders at the end | f2b7b280
+p/erdos_0835-proof, phone, open, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, pointed at, mobile | 429 orders at the end | 6328b174
+p/erdos_0835-proof, phone, pointed at, page | 0 orders at the end | 2a2e39e8
+p/erdos_0835-proof, phone, pointed at, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, the result, mobile | 366 orders at the end | 1a3e6be1
+p/erdos_0835-proof, phone, the result, page | 0 orders at the end | f2b7b280
+p/erdos_0835-proof, phone, the result, whole | 2203 orders at the end | c4997b68
+p/erdos_0835-proof, phone, the whole proof, mobile | 429 orders at the end | 6328b174
+p/erdos_0835-proof, phone, the whole proof, page | 0 orders at the end | 2a2e39e8
+p/erdos_0835-proof, phone, the whole proof, whole | 2203 orders at the end | ebd0c34b
+p/erdos_0835-proof, without motion, a piece, mobile | 169 orders at the end | 57832b1d
+p/erdos_0835-proof, without motion, a piece, page | 0 orders at the end | 0c98a349
+p/erdos_0835-proof, without motion, a piece, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, down, mobile | 703 orders at the end | 48958302
+p/erdos_0835-proof, without motion, down, page | 0 orders at the end | 04745326
+p/erdos_0835-proof, without motion, down, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, far away, mobile | 546 orders at the end | d5a6abe9
+p/erdos_0835-proof, without motion, far away, page | 0 orders at the end | 33193ca5
+p/erdos_0835-proof, without motion, far away, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, higher, mobile | 164 orders at the end | 793565e9
+p/erdos_0835-proof, without motion, higher, page | 0 orders at the end | 3bda8b50
+p/erdos_0835-proof, without motion, higher, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, open, mobile | 89 orders at the end | 1930f8df
+p/erdos_0835-proof, without motion, open, page | 0 orders at the end | 04745326
+p/erdos_0835-proof, without motion, open, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, pointed at, mobile | 546 orders at the end | d5a6abe9
+p/erdos_0835-proof, without motion, pointed at, page | 0 orders at the end | 33193ca5
+p/erdos_0835-proof, without motion, pointed at, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, the result, mobile | 703 orders at the end | 48958302
+p/erdos_0835-proof, without motion, the result, page | 0 orders at the end | 04745326
+p/erdos_0835-proof, without motion, the result, whole | 2203 orders at the end | 9bac9a30
+p/erdos_0835-proof, without motion, the whole proof, mobile | 546 orders at the end | d5a6abe9
+p/erdos_0835-proof, without motion, the whole proof, page | 0 orders at the end | 33193ca5
+p/erdos_0835-proof, without motion, the whole proof, whole | 2203 orders at the end | 6a7e95cb
+p/zelinsky_anti_tau-proof, dark, a piece, mobile | 173 orders at the end | ae1491a8
+p/zelinsky_anti_tau-proof, dark, a piece, page | 0 orders at the end | 6ecc3f56
+p/zelinsky_anti_tau-proof, dark, cut, mobile | 223 orders at the end | 29163242
+p/zelinsky_anti_tau-proof, dark, cut, page | 0 orders at the end | 56bd0136
+p/zelinsky_anti_tau-proof, dark, open again, mobile | 120 orders at the end | 72eed88e
+p/zelinsky_anti_tau-proof, dark, open again, page | 0 orders at the end | 6ecc3f56
+p/zelinsky_anti_tau-proof, dark, open, mobile | 120 orders at the end | 1f28f953
+p/zelinsky_anti_tau-proof, dark, open, page | 0 orders at the end | eb9c1554
+p/zelinsky_anti_tau-proof, dark, scene 1, mobile | 145 orders at the end | 891379e8
+p/zelinsky_anti_tau-proof, dark, scene 1, page | 0 orders at the end | eb9c1554
+p/zelinsky_anti_tau-proof, dark, scene 2, mobile | 176 orders at the end | 43917d28
+p/zelinsky_anti_tau-proof, dark, scene 2, page | 0 orders at the end | eb9c1554
+p/zelinsky_anti_tau-proof, dark, scene 3, mobile | 173 orders at the end | 94fbb103
+p/zelinsky_anti_tau-proof, dark, scene 3, page | 0 orders at the end | eb9c1554
+p/zelinsky_anti_tau-proof, dark, scene 4, mobile | 173 orders at the end | 67a3d242
+p/zelinsky_anti_tau-proof, dark, scene 4, page | 0 orders at the end | eb9c1554
+p/zelinsky_anti_tau-proof, dark, tied, mobile | 173 orders at the end | a3c0d635
+p/zelinsky_anti_tau-proof, dark, tied, page | 0 orders at the end | 47f7fc00
+p/zelinsky_anti_tau-proof, desktop, a piece, mobile | 173 orders at the end | 80750eca
+p/zelinsky_anti_tau-proof, desktop, a piece, page | 0 orders at the end | 98e85ede
+p/zelinsky_anti_tau-proof, desktop, cut, mobile | 223 orders at the end | a958c184
+p/zelinsky_anti_tau-proof, desktop, cut, page | 0 orders at the end | 3dc8cb03
+p/zelinsky_anti_tau-proof, desktop, open again, mobile | 120 orders at the end | a8f44311
+p/zelinsky_anti_tau-proof, desktop, open again, page | 0 orders at the end | 98e85ede
+p/zelinsky_anti_tau-proof, desktop, open, mobile | 120 orders at the end | 08d11b98
+p/zelinsky_anti_tau-proof, desktop, open, page | 0 orders at the end | 880d62e7
+p/zelinsky_anti_tau-proof, desktop, scene 1, mobile | 145 orders at the end | 3fcfae5f
+p/zelinsky_anti_tau-proof, desktop, scene 1, page | 0 orders at the end | 880d62e7
+p/zelinsky_anti_tau-proof, desktop, scene 2, mobile | 176 orders at the end | f7c83032
+p/zelinsky_anti_tau-proof, desktop, scene 2, page | 0 orders at the end | 880d62e7
+p/zelinsky_anti_tau-proof, desktop, scene 3, mobile | 173 orders at the end | 74b3f6df
+p/zelinsky_anti_tau-proof, desktop, scene 3, page | 0 orders at the end | 880d62e7
+p/zelinsky_anti_tau-proof, desktop, scene 4, mobile | 173 orders at the end | 23dfa8c3
+p/zelinsky_anti_tau-proof, desktop, scene 4, page | 0 orders at the end | 880d62e7
+p/zelinsky_anti_tau-proof, desktop, tied, mobile | 173 orders at the end | dd481882
+p/zelinsky_anti_tau-proof, desktop, tied, page | 0 orders at the end | ac285157
+p/zelinsky_anti_tau-proof, phone, a piece, mobile | 170 orders at the end | f8795d9d
+p/zelinsky_anti_tau-proof, phone, a piece, page | 0 orders at the end | 6f217d66
+p/zelinsky_anti_tau-proof, phone, cut, mobile | 220 orders at the end | ed1f4628
+p/zelinsky_anti_tau-proof, phone, cut, page | 0 orders at the end | 3526b988
+p/zelinsky_anti_tau-proof, phone, open again, mobile | 117 orders at the end | b7bc114f
+p/zelinsky_anti_tau-proof, phone, open again, page | 0 orders at the end | 6f217d66
+p/zelinsky_anti_tau-proof, phone, open, mobile | 117 orders at the end | 9908020d
+p/zelinsky_anti_tau-proof, phone, open, page | 0 orders at the end | a4666893
+p/zelinsky_anti_tau-proof, phone, scene 1, mobile | 145 orders at the end | 4fdb5daf
+p/zelinsky_anti_tau-proof, phone, scene 1, page | 0 orders at the end | a4666893
+p/zelinsky_anti_tau-proof, phone, scene 2, mobile | 173 orders at the end | 6de6988b
+p/zelinsky_anti_tau-proof, phone, scene 2, page | 0 orders at the end | a4666893
+p/zelinsky_anti_tau-proof, phone, scene 3, mobile | 170 orders at the end | 6bb32d79
+p/zelinsky_anti_tau-proof, phone, scene 3, page | 0 orders at the end | a4666893
+p/zelinsky_anti_tau-proof, phone, scene 4, mobile | 170 orders at the end | a71b6e06
+p/zelinsky_anti_tau-proof, phone, scene 4, page | 0 orders at the end | a4666893
+p/zelinsky_anti_tau-proof, phone, tied, mobile | 170 orders at the end | 869288fc
+p/zelinsky_anti_tau-proof, phone, tied, page | 0 orders at the end | 99d33312
+p/zelinsky_anti_tau-proof, without motion, a piece, mobile | 173 orders at the end | 86cd25a9
+p/zelinsky_anti_tau-proof, without motion, a piece, page | 0 orders at the end | 232ed7fe
+p/zelinsky_anti_tau-proof, without motion, cut, mobile | 283 orders at the end | 28f2c60c
+p/zelinsky_anti_tau-proof, without motion, cut, page | 0 orders at the end | 4d26b40b
+p/zelinsky_anti_tau-proof, without motion, open again, mobile | 120 orders at the end | 9a9d0be9
+p/zelinsky_anti_tau-proof, without motion, open again, page | 0 orders at the end | 232ed7fe
+p/zelinsky_anti_tau-proof, without motion, open, mobile | 120 orders at the end | 9a9d0be9
+p/zelinsky_anti_tau-proof, without motion, open, page | 0 orders at the end | abd05dcc
+p/zelinsky_anti_tau-proof, without motion, scene 1, mobile | 145 orders at the end | fd811241
+p/zelinsky_anti_tau-proof, without motion, scene 1, page | 0 orders at the end | abd05dcc
+p/zelinsky_anti_tau-proof, without motion, scene 2, mobile | 176 orders at the end | 61add232
+p/zelinsky_anti_tau-proof, without motion, scene 2, page | 0 orders at the end | abd05dcc
+p/zelinsky_anti_tau-proof, without motion, scene 3, mobile | 173 orders at the end | 86cd25a9
+p/zelinsky_anti_tau-proof, without motion, scene 3, page | 0 orders at the end | abd05dcc
+p/zelinsky_anti_tau-proof, without motion, scene 4, mobile | 173 orders at the end | 86cd25a9
+p/zelinsky_anti_tau-proof, without motion, scene 4, page | 0 orders at the end | abd05dcc
+p/zelinsky_anti_tau-proof, without motion, tied, mobile | 173 orders at the end | 86cd25a9
+p/zelinsky_anti_tau-proof, without motion, tied, page | 0 orders at the end | 41c58d03
 race, dark, 300, cells | 772 orders at the end | b921af57
 race, dark, 300, page | 0 orders at the end | 47bba6b0
 race, dark, 300, plot | 72 orders at the end | 2f8b203e

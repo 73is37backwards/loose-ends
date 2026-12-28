@@ -3,10 +3,10 @@
 
 Usage: python3 site/build.py            (Python 3.12 or later; only the standard library)
 Input: the README of each problem; problems.txt, answers.txt, results.txt, experiences.json, src/ and assets/ here. data.py reads and checks it.
-Output: every site/*.html, site/p/ and assets/texts.json. They are written at the end, all or none, and pages of problems that no longer exist go.
+Output: every site/*.html, site/p/, assets/texts.json and assets/t/, the proofs in Lean, which trees.py reads. They are written at the end, all or none, and pages of problems that no longer exist go.
 """
 import hashlib, html, json, math, re, sys
-import data
+import data, trees
 from tex import mathml
 
 HERE, ROOT, FIELDS = data.HERE, data.ROOT, data.FIELDS; GH = "https://github.com/73is37backwards/loose-ends/"
@@ -85,7 +85,7 @@ NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand
 <nav class="tray" aria-label="Main"><a href="{up}experiences.html"{e}>Experiences</a><a href="{up}problems.html"{p}>Problems</a></nav>
 <div class="tray theme" role="group" aria-label="Colours"><button type="button" data-t="light" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/></svg></button><button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4"/><path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/></svg></button><button type="button" data-t="dark" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 20 20"><path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/></svg></button></div></div></header>
 """
-FOOT = """<footer class="foot"><div class="wrap"><p>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. Álex Lidón Murcia curates every result and is confident in the ones that carry that name. The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p></div></footer>
+FOOT = """<footer class="foot"><div class="wrap"><p class="three"><span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span><span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span><span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span></p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p></div></footer>
 """
 def pic(s, up=""):
     return "".join(f'<img class="{t}" src="{up}assets/o/{s}-{t}.avif" width="560" height="526" alt="" loading="lazy" decoding="async">' for t in ("light", "dark"))
@@ -101,8 +101,8 @@ STAMP = {}
 def shared(name, page):
     """what other places show of a page when somebody shares its link: its title, its first words and a picture (share.mjs makes them).
     The question of a problem says more than its formal title. Whoever reads the page without scripts, as they do, finds the front door too"""
-    title = re.search(r"<h1[^>]*>(.*?)</h1>", page)[1] if name.startswith("p/") else re.search(r"<title>(.*?)(?: · Loose Ends)?</title>", page)[1]
-    desc = re.search(r'<meta name="description" content="([^"]*)"', page)[1]; desc = desc[len(title):].strip() if desc.startswith(title) else desc; here = HOME + ("" if name == "index.html" else name); picture = HOME + "share/" + ("experiences" if name in ("index.html", "404.html") else name[:-5]) + ".jpg"
+    title = re.search(r"<h1[^>]*>(.*?)</h1>", page)[1] if name.startswith("p/") and not name.endswith("-proof.html") else re.search(r"<title>(.*?)(?: · Loose Ends)?</title>", page)[1]
+    desc = re.search(r'<meta name="description" content="([^"]*)"', page)[1]; desc = desc[len(title):].strip() if desc.startswith(title) else desc; here = HOME + ("" if name == "index.html" else name); picture = HOME + "share/" + ("experiences" if name in ("index.html", "404.html") else name[:-5].removesuffix("-proof")) + ".jpg"
     if name == "404.html": return '<meta name="robots" content="noindex">'
     PUBLIC.append(here)
     return f'<link rel="canonical" href="{here}"><meta property="og:site_name" content="Loose Ends"><meta property="og:type" content="{"article" if name.startswith("p/") else "website"}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{here}"><meta property="og:image" content="{picture}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
@@ -132,7 +132,8 @@ def problem(s):
     d = meta[s]; base = f"problems/{s}"; files = []
     if s in PLAY: files.append(f'<a class="btn" href="../{PLAY[s]["page"]}.html">Play with it</a>')
     if d["paper"]: files.append(f'<a class="btn line" href="{GH}blob/main/{base}/{d["paper"]}">Read the paper</a>')
-    if d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean proof</a>')
+    if s in TREES: files.append(f'<a class="btn line" href="{s}-proof.html">See the proof</a>')
+    elif d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean proof</a>')
     files.append(f'<a class="btn line" href="{GH}tree/main/{base}">All files</a>')
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
     near = (near + [x for x in order if x != s and x not in near])[:4]
@@ -152,8 +153,26 @@ def problem(s):
 <div class="wrap more"><h2>{"More in " + d["field"].lower() if d["field"] != "Probability" else "More problems"}</h2><div class="cards">{"".join(card(meta[x], "../") for x in near)}</div></div></main>
 """ + FOOT + "</body></html>\n"
     write(f"p/{s}.html", page)
+TREES = {}
+def proof(s):
+    """the page that shows what a proof in Lean hangs from. Reading the code takes a while, so what was read stays until the code changes"""
+    d = meta[s]; T = READ[s]
+    if not T: return
+    TREES[s] = T; OUT[f"assets/t/{s}.json"] = T["text"]; n, files = T["n"], T["files"]; told = f"{n} theorems in {files} files" if files > 1 else f"{n} theorems" if n > 1 else "One theorem"
+    bar = lambda page: page.replace('class="nav"', f'class="nav over solid" {tint(d)}')      # the threads come out from under it
+    own = HERE / f"src/{s}-proof.html"
+    if own.exists():      # a proof with a story of its own
+        story = own.read_text().replace("{{at}}", GH + "blob/main/").replace("{{code}}", f"{GH}tree/main/problems/{s}/lean"); d = {**d, "field": next((k for k, v in FIELDS.items() if f"--t:var(--{v})" in story), d["field"])}
+        return write(f"p/{s}-proof.html", bar(head("What holds it up? · Loose Ends", esc(f"{d['q']} {told} in Lean, as a mobile: pull the result, and see what it hangs from."), "../", extra=("race-core", "proof", "hang"), base=FLAT)) + story + FOOT + "</body></html>\n")
+    write(f"p/{s}-proof.html", bar(head(esc("The proof: " + d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(f"What holds up the answer to: {d['q']} {told}, each hanging from the ones that it uses, read from the Lean code."), "../", extra=("proof", "tree", "climb"), base=FLAT)) + f"""<main id="main"><section class="story climb" {tint(d)} id="proof" data-tree="../assets/t/{s}.json" data-at="{GH}blob/main/" data-colour="{ {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[d["outcome"]]}"{" data-loose" if d["outcome"] == "Partial" else ""}>
+<div class="stick"><canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrows go from piece to piece"></canvas></div>
+<div class="steps"><div class="step"><div><p class="tag {d["outcome"].lower()}"><a href="{s}.html">{d["outcome"]}</a></p><h1>What holds it up?</h1><p>{esc(d["q"])}</p><p class="soft">{told}, read from the Lean code. Each hangs from the ones that it uses{", and what is still open hangs loose" if d["outcome"] == "Partial" else ""}.</p><p>Take the result and pull.</p></div></div>
+<div class="step"><div id="piece" aria-live="polite"></div></div></div></section><template id="answer"><p class="doc">{inline(d["short"], ".")}</p></template>
+<section class="sec"><div class="wrap"><div class="head"><h2>The whole proof</h2><p>Every theorem once. The gold ones hold several others, and the ones in black or white hang straight from Mathlib. Press one to go to it.</p></div><canvas id="whole" aria-hidden="true"></canvas><p class="soft" id="named"></p><div class="row"><a class="btn line" href="{GH}tree/main/problems/{s}/lean">The code on GitHub</a><a class="btn line" href="{s}.html">Back to the problem</a></div></div></section></main>
+""" + FOOT + "</body></html>\n")
+READ = trees.all_kept(order)
 for s in order:
-    try: problem(s)
+    try: proof(s); problem(s)
     except Exception as x: errors.append(f"problems/{s}: {type(x).__name__}: {x}")
 WAIT = data.waiting(); LINES = data.results([])[0] if WAIT else {}
 for s in WAIT:      # no page yet, but its README must be one that can be read: better to know now than on the day it comes in

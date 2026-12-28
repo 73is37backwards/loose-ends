@@ -118,9 +118,151 @@ OBJECTS = """  def('loose_end', 'A knot.', () => 1);
   }, TOP);
   def('beta', 'Two "boxes" & more', () => 3);
 """
+"""Lean code with all that trees.py has to understand: names, sections, variables, comments, texts, what a name of a hypothesis hides, and a private theorem"""
+PROOF = {".github/axioms.lean": "import problems.iota.lean.main\n#print axioms Iota.main\n#print axioms Iota.other\n#print axioms Iota.step\n#print axioms Theta.end\n#print axioms Nobody.knows\n",
+ "site/threads.txt": "# written by hand\niota Iota.other: Iota.hidden\n", "problems/iota/lean/only.lean": "/- /- a comment inside -/ theorem ghost -/ def Iota.Only : Prop := True\ntheorem Iota.Only.yes : True := trivial\n",
+ "Mathlib/Order.lean": "theorem Iota.not_here : True := trivial\n",
+ "problems/iota/lean/forms.lean": """public import problems.iota.lean.base
+import problems.iota.lean.only
+theorem same : 1 = 1 := rfl
+namespace Iota
+structure Same (a b : ℕ) : Prop where
+  eq : a = b
+namespace Same
+theorem trans {a b c : ℕ} (h : Same a b) (k : Same b c) : Same a c := ⟨h.eq.trans k.eq⟩
+theorem symm {a b : ℕ} (h : Same a b) : Same b a := ⟨h.eq.symm⟩
+theorem one : True := trivial
+end Same
+namespace Far.Away
+theorem near : True := trivial
+theorem same : True := trivial
+end Far.Away
+namespace Off
+theorem lone : True := trivial
+end Off
+theorem _root_.Up.high : True := trivial
+/-- it gives something of a type of here -/
+theorem refl (a : ℕ) : Same a a := ⟨rfl⟩
+theorem gives (a b : ℕ) (h : Same a b) : Same b a := h.symm.trans (Same.symm h) |>.symm.symm
+theorem chain (a b : ℕ) (h : Same a b) : Same a a := (h).trans h.symm
+theorem inner (a b : ℕ) : Same a a := ((refl (max (a) (b)))).symm.trans (refl a)
+theorem inner_two (a b : ℕ) : Same a a := by exact (refl ((a) + (b))).trans (refl a)
+theorem quotes : True := by
+  have s := "same \\" near" ; have r := "" ; exact Same.one
+theorem lets : (let a := 1; let b := 2; a < b) ∧ let c := 1; have d := 2; c < d := by exact ⟨by decide, by decide⟩
+theorem cases_on : ℕ → True
+  | 0 => Same.one
+  | _ + 1 => trivial
+open Far.Away Off in
+theorem opened : True ∧ True := ⟨near, lone⟩
+theorem rooted : 1 = 1 := _root_.same
+theorem high_up : True := Up.high
+theorem twin : Same 1 1 := refl 1
+theorem hollow : True := by
+  have : Same 1 1 := refl 1
+  trivial
+theorem after_name : Same 1 1 := twin.symm
+theorem after_hollow : True := hollow.symm
+theorem apart (x : ℕ) : True := (refl x) x.symm
+def L : ℕ := 1
+def K : ℕ := 2
+theorem taken (K : ℕ) (h : (K : ℕ) = K) [Inhabited ℕ] {n : ℕ} : ∃ L : ℕ, L = L := ⟨L, rfl⟩
+theorem cast_of : (K + L : ℕ) = (L : ℕ) + K := by
+  have L (n : ℕ) (K : ℕ) : K = K := rfl
+  exact L 0 K
+theorem opened_up : ∀ K : ℕ, K = K := by
+  obtain ⟨L, h⟩ : ∃ n, n = K := ⟨K, rfl⟩
+  intro K a; exact (fun (L : ℕ) => K) L
+open Off in theorem in_a_line : True := lone
+/-- its attribute is in a line of its own -/
+@[simp]
+theorem marked : True := Only.yes
+theorem forms_all : True := by
+  have := taken; have := cast_of; have := opened_up; have := after_name; have := after_hollow; have := apart; have := in_a_line; have := marked
+  have := gives; have := chain; have := inner; have := inner_two; have := quotes; have := lets; have := cases_on; have := opened; have := rooted; have := high_up; have : Only := trivial
+  trivial
+@[simp]
+
+theorem alone : True := trivial
+set_option maxHeartbeats 1 in
+
+theorem last_one : True := trivial
+end Iota
+""",
+ "site/src/theta-proof.html": '<main id="main" style="--t:var(--logic)"><h1>Theta</h1><p data-at="{{at}}"><a href="{{code}}">Code</a></p></main>\n',
+ "problems/theta/lean/one.lean": "import problems.iota.lean.only\nnamespace Theta\ntheorem «end» : 1 = 1 := rfl\ntheorem end : 1 = 1 := by\n  have := Iota.Only.yes\n  simp\nend Theta\n",
+ "problems/iota/lean/base.lean": """module
+public import Mathlib
+@[expose] public section
+/-! ## not a declaration: theorem lie : 1 -/
+namespace Iota
+universe u
+/-- A `box` with -- signs /- and more -/ in it. -/
+@[simp, reducible] def Box (n : ℕ) : Prop := 0 < n
+structure Pair (n : ℕ) where
+  left : ℕ
+  /-- its other half -/
+  right : left < n
+inductive Two | a | b
+/-- the first step -/
+@[simp]
+theorem step {n : ℕ} (h : Box n) : n ≠ 0 := by
+  have s := "theorem inside a text -- step"
+  exact Nat.ne_of_gt h
+theorem Box.pos {n : ℕ} (h : Box n) : 0 < n := h
+instance (n : ℕ) : Decidable (Box n) := inferInstanceAs (Decidable (0 < n))
+theorem hidden : True := trivial
+namespace Pair
+theorem right_pos {n : ℕ} (p : Pair n) : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) p.right
+end Pair
+end Iota
+""",
+ "problems/iota/lean/main.lean": """module
+public import problems.iota.lean.base
+public import problems.iota.lean.forms
+import problems.iota.lean.gone
+import Mathlib.Order
+public section
+open Iota in
+theorem Iota.early : True := hidden
+namespace Iota
+section Many
+variable {n : ℕ} (hn : Box n)
+variable {m : ℕ}
+
+/-- not part of the variable -/
+private lemma helper (p : Pair n) : 0 < n := p.right_pos
+include hn in
+theorem uses_n : n ≠ 0 ∧ 0 < n := ⟨step hn, hn.pos⟩
+/- theorem ghost : step -/
+theorem below (step : m = m) : m = m := step
+end Many
+def good : Box 3 := by
+  exact (uses_n (n := 3) (by decide)).2
+/-- The main result. -/
+theorem main (p : Pair 3) : Box 3 ∧ 3 ≠ 0 :=
+  ⟨good, Iota.step (helper p)⟩
+theorem other : True := by
+  -- main is not used here
+  exact forms_all
+end Iota
+"""}
+ROWS = """t\tIota.step\tproblems.iota.lean.base\tIota.Box
+t\tIota.Box.pos\tproblems.iota.lean.base\tIota.Box
+t\tIota.hidden\tproblems.iota.lean.base\t
+t\tIota.other\tproblems.iota.lean.main\tIota.hidden Iota.other._proof_1
+d\tIota.other._proof_1\tproblems.iota.lean.main\tIota.step
+t\tIota.main\tproblems.iota.lean.main\tIota.good
+d\tIota.good\tproblems.iota.lean.main\tIota.uses_n Iota.hidden
+t\t_private.problems.iota.lean.main.0.Iota.helper\tproblems.iota.lean.main\tIota.Pair.right_pos
+"""
+def trees(top):
+    """what Lean says against what is read: a thread that is not there, some that are missing, and then all of them written down"""
+    say = lambda *a: (lambda p: f"({p.returncode}) {p.stdout}{p.stderr[-300:]}")(subprocess.run([PY, "-B", "trees.py", "../rows.txt", *a], cwd=top / "site", capture_output=True, text=True)); (top / "rows.txt").write_text(ROWS)
+    return "\n".join([say(), say("write"), (top / "site/threads.txt").read_text(), say()])
 FILES = {"RESULTS.md": "# Results\n", "site/results.txt": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
-         **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
-         "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", "icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
+         **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, **PROOF, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
+         "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", "icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb hang".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
          "site/draw.mjs": "console.log('it draws', ...process.argv.slice(2), /^http:.*site.$/.test(process.env.SITE_URL));process.exit(process.argv.includes('zeta')?1:0)", "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
 def heroes(js):
     """the stamp of an object is the start of the SHA-1 of solid.js, of objects.js without its objects, and of the object. An object goes on until the next one"""
@@ -132,7 +274,7 @@ def make(top, change=()):
         if b is None: F.pop(f); continue
         assert a == "" or F.get(f, "").count(a) >= 1, (f, a); F[f] = F[f].replace(a, b, 1) if a else F.get(f, "") + b
     for f, t in F.items(): p = top / f; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t)
-    for f in ("build.py", "data.py", "tex.py", "add.py", "serve.py"): shutil.copy(SITE / f, top / "site" / f)
+    for f in ("build.py", "data.py", "tex.py", "add.py", "serve.py", "trees.py"): shutil.copy(SITE / f, top / "site" / f)
 def run(top, what): p = subprocess.run([PY, "-B", what], cwd=top / "site", capture_output=True, text=True); e = p.stderr.strip().split("\n")[-1] if "Traceback" in p.stderr else p.stderr[-300:]; return f"({p.returncode}) " + (p.stdout + e).replace(str(top), "").strip()      # of a traceback only the message: the rest changes with the version of Python
 
 TEX = r"""a+b ¦ -a+b ¦ (-1) ¦ a=-1 ¦ a - -b ¦ x^{-1} ¦ n! ¦ 3.14x ¦ a_1^2 ¦ a_{ij} ¦ x'^2 ¦ f' ¦ f'' ¦ f'(x) ¦ x^{a}{}^{b} ¦ \alpha\Gamma\lambda ¦ \infty -1 ¦ x\in A ¦ \{x\mid y\} ¦ \|x\| ¦ |x| ¦ a/b ¦ a,b;c ¦ a*b
@@ -175,6 +317,9 @@ def everything():
     with tempfile.TemporaryDirectory(prefix="loose-ends-small-") as d:
         top = (Path(d) / "a").resolve(); make(top); out["build.py says"] = run(top, "build.py"); assert (top / "site/assets/texts.json").exists(), out["build.py says"]; S = top / "site"; out["again"] = run(top, "build.py"); out["files"] = "\n".join(sorted(str(f.relative_to(S)) + (" %o" % (f.stat().st_mode & 0o777)) for f in S.rglob("*") if f.suffix in (".html", ".json", ".part") or f.name[0] == "."))
         for f in [*sorted(S.glob("*.html")), *sorted((S / "p").glob("*.html"))]: out[str(f.relative_to(S))] = f.read_text().replace("><", ">\n<")
+        tidy = lambda t: "\n".join(f"{i} {d['k']} {d['n']}, line {d['l']} of file {d['f']}, hangs from {d['u']}; says {d['c'][:d['s']]!r}" + (f"; after {d['v']}" if d["v"] else "") + (f"; {d['d']!r}" if d["d"] else "") + "".join(f"; {d['c'][x:x + n]} -> {j}" for x, n, j in d["x"]) for i, d in enumerate(t["all"])) + f"\nthe result: {t['heads']}, in {t['files']}"
+        texts = ["--a", "x -- a\nb", "/-/- x -/ y -/z", "/-/-x-/-/z", '"a""b"x', '"\\\\"y"z"', '"a\\"b"c', '"a\nb" c', 'a "-- b" c -- "d', "/- a\nb"]; out["without comments"] = "\n".join(f"{t!r} -> {x!r}" for t, x in zip(texts, json.loads(subprocess.run([sys.executable, "-c", "import sys, json; import trees; print(json.dumps([trees.bare(t) for t in json.loads(sys.argv[1])]))", json.dumps(texts)], cwd=S, capture_output=True, text=True, check=True).stdout)))
+        out["the trees"] = "\n".join(f"{f.name}\n{tidy(json.loads(f.read_text()))}" for f in sorted((S / "assets/t").glob("[a-z]*.json"))); f = top / "problems/theta/lean/one.lean"; f.write_text(f.read_text().replace("  simp", "  exact later") + "theorem Theta.later : True := trivial\n"); run(top, "build.py"); out["a proof that changes"] = tidy(json.loads((S / "assets/t/theta.json").read_text())); f.write_text(PROOF["problems/theta/lean/one.lean"]); out["trees.py says"] = trees(top)
         out["texts.json"] = json.dumps(json.loads((S / "assets/texts.json").read_text()), ensure_ascii=False, indent=1)
         b = (Path(d) / "b").resolve(); make(b, MORE); out["add.py says"] = run(b, "add.py"); L = lambda f, t: "\n".join(x for x in difflib.unified_diff(FILES[f].splitlines(), t.splitlines(), lineterm="", n=1)); out["what add.py writes"] = L(T, (b / T).read_text()) + "\n" + L(W, (b / W).read_text()); out["build.py after add.py"] = run(b, "build.py"); out["add.py again"] = run(b, "add.py")
         DEF = "  def('{}', 'New.', () => 1);\n"; O = "site/assets/objects.js"

@@ -40,7 +40,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `ink-centre` A number in a circle is in the middle by its ink, not by the box of its letters. Every canvas uses `Flat.label` for that.
 - A chart keeps a margin wide enough for its marker, and every line has its name at its end. ✓ `chart-names` The marker of a chart never covers a name: the names make way for it. No name covers another. Dotted lines are made of round points at equal distances along the curve.
 - ✓ `label-gap` A number beside a point keeps the same gap when the point grows.
-- ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all”, which is a word in a line of text.
+- ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all” and the names in a piece of code, which are words in a line of text.
 - ✓ `formula-place` The text of a problem is one column of 45rem: the answer in large letters, the exact statement in grey, then the sections. A formula on its own line starts 24px in, on the left, never in the middle, and is never cut on a computer. Nothing is said twice on a page.
 - ✓ `menu-whole` On a computer a menu shows all it has, without a scroll bar of its own; if the window is low, the page scrolls.
 - ✓ `icon-centre` A picture inside a button is in its middle, at rest and when the button is pointed at.
@@ -95,6 +95,19 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `stage-whole` All of it is on the stage in every scene and at every size of the window, also while the camera turns, and what can be pressed is on the screen.
 - ✓ `stage-parts` Between two scenes nothing is stretched into something else. The house is a telescope: its floors go into each other and come out again. A board goes down through the ground, and the next one comes up. A small house is a part of the large one: its squares and its windows are lifted out of their real places, stay in the air while the rest goes, and are put down on the other board.
 - Its sun casts shadows that are drawn with every picture, because everything on this stage moves.
+
+## The proofs
+
+A proof is shown as a mobile: every theorem hangs by a thread from the ones that it uses, and the smallest hang from Mathlib. `trees.py` reads it from the Lean code.
+
+- ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
+- ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
+- ✓ `gentle-pull` The result follows the hand at once, and the view goes after it slowly: it neither starts nor stops with a jerk, also when the hand lets go halfway.
+- ✓ `whole-tree` Where the whole mobile is shown, the nails and the result are on the screen with room around them. Where a part of it is shown, the edge falls between two rows and never on a piece.
+- ✓ `always-there` The number, the sentence and the button of the scene of the cut are there from the beginning. What happens changes what they say; nothing appears or goes.
+- A name in the code leads to what it names. The statement comes first; its proof opens when somebody asks.
+- Gold holds several others, blue holds one, and ink hangs straight from Mathlib. The result has the colour of its outcome.
+- Only titles are bold.
 
 ## Objects in space
 

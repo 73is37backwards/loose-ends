@@ -1,0 +1,40 @@
+<main id="main">
+<section class="story hang" style="--t:var(--algebra)" id="proof" data-tree="../assets/t/zelinsky_anti_tau.json" data-at="{{at}}">
+  <div class="stick"><canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile: every piece hangs by a thread from the pieces that hold it. The arrows go from piece to piece"></canvas></div>
+  <div class="steps">
+    <div class="step"><div>
+      <p class="tag proved"><a href="zelinsky_anti_tau.html">A conjecture by Zelinsky, 2002. Proved</a></p>
+      <h1>What holds it up?</h1>
+      <p>From 4 on there are always more <mark class="blue">blue</mark> numbers than <mark class="sun">gold</mark> ones. A proof is what that sentence hangs from.</p>
+      <p>Take it and pull.</p>
+    </div></div>
+    <div class="step"><div>
+      <h2>Three facts</h2>
+      <ul class="facts">
+        <li data-p="ref_upper"><i class="sun"></i><span>Gold has little room.<small>At most a quarter of the numbers, and a few more.</small></span></li>
+        <li data-p="anti_lower"><i class="blue"></i><span>Blue has plenty.<small>At least three in eight, less a few.</small></span></li>
+        <li data-p="finite_comparison"><i class="sq"></i><span>The start is counted.<small>Up to 441 those few still matter, so both are counted.</small></span></li>
+      </ul>
+    </div></div>
+    <div class="step"><div>
+      <h2>Each hangs from smaller ones</h2>
+      <p>Press a piece to read what it claims, and try it with any number.</p>
+      <label class="upto"><span class="sr">The number to try</span><input type="range" id="with" min="4" max="1000" value="441" autocomplete="off"></label>
+      <div class="claim"><h3 id="says"></h3><p id="tried" role="status"></p><div class="says" id="lean"></div></div>
+    </div></div>
+    <div class="step"><div>
+      <h2>At the top, three nails</h2>
+      <p>The smallest pieces hang from Mathlib, the library of mathematics written for Lean. The whole proof uses three axioms, and no more.</p>
+      <dl class="nails" translate="no"><dt>propext</dt><dd translate="yes">Two statements that imply each other are the same.</dd><dt>Classical.choice</dt><dd translate="yes">From what is not empty, one thing can be taken.</dd><dt>Quot.sound</dt><dd translate="yes">What is declared alike becomes equal.</dd></dl>
+    </div></div>
+    <div class="step"><div>
+      <h2>Cut a thread</h2>
+      <p>Any of them. Every piece needs all its threads.</p>
+      <div class="left"><b id="hang" translate="no">15</b><span>of 15 theorems still hang</span></div>
+      <p id="fell" role="status">All of it holds: blue is ahead from 4 on.</p>
+      <div class="row"><button class="btn line" type="button" id="tie" disabled>Tie it again</button></div>
+    </div></div>
+  </div>
+</section>
+<section class="sec"><div class="wrap"><div class="head"><h2>Read all of it</h2><p>The 15 theorems and the 7 definitions are in six short files. AI tools developed the proof and the code, and the maintainer is still studying the result.</p></div><div class="row"><a class="btn line" href="{{code}}">The code on GitHub</a><a class="btn line" href="zelinsky_anti_tau.html">Back to the problem</a></div></div></section>
+</main>

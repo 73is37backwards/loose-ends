@@ -144,3 +144,14 @@ from the third on */ for (let i = ⟦0→1⟧; i < N; i++) { let s | how fast a 
 1) { cc += C[i] * C[i]; cs += C[i]⟦*→/⟧S[i]; ss += S[i] * S[i | how fast it closes: that it closes is checked
 len(b) > ⟦60→61⟧ | from which length on a sentence says enough is a choice
 __init__(s, t, block=⟦False→True⟧) | whoever reads a formula always says whether it has a line of its own
+j = n if j < ⟦0→1⟧ else j | the end of a line is always after its two dashes, never at 0
+t.count("\n", ⟦0→1⟧, at) | no file starts with an empty line
+, ⟦0→1⟧)      # h.trans may | the number of parts is only read when the name was found
+(now := stamp(s))⟦and→or⟧ | which processor reads a tree, not what it reads
+and ⟦not→⟧fresh(s, now) | the same
+len(new) > ⟦7→8⟧ | the same
+len(new)⟦>→<=⟧7 | the same
+n = min(⟦6→7⟧ | the same
+os.cpu_count() or ⟦1→2⟧ | the same
+os.cpu_count()⟦or→and⟧1 | the same
+for s in argv[⟦1→2⟧:]: kept(s) | the one left out is read a moment later
