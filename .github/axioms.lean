@@ -1,5 +1,7 @@
 module
 
+import problems.lamaison_sun_zhou_tight_cycles.lean.main
+
 import problems.balanced_beta_designs.lean.main
 import problems.oriented_prime_near_uniform_saturation.lean.bounded
 import problems.oriented_transitive_weight_saturation.lean.main
@@ -882,3 +884,10 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms BalancedBeta.bannai_noda_problem_three
 #print axioms BalancedBeta.odd_graph_odd_radius_nonexistence
 #print axioms BalancedBeta.godsil_odd_graph_no_nontrivial_perfect
+
+#print axioms LSZTightCycles.GeneralCycle.fs_all_minimal_palette_bound
+#print axioms LSZTightCycles.GeneralCycle.fs_full_uniform_turan_density
+#print axioms LSZTightCycles.GeneralCycle.fs_coprime_minimal_palette_bound
+#print axioms LSZTightCycles.GeneralCycle.fs_coprime_uniform_turan_density
+#print axioms LSZTightCycles.GeneralCycle.fs_prime_uniform_turan_density
+#print axioms LSZTightCycles.GeneralCycle.fs_quadratic_uniform_turan_density

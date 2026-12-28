@@ -33,6 +33,7 @@ kahlig_matkowski_harmonic_symmetry | No. Kravatskiy gave an explicit pair of smo
 kimberling_moses_complementary | Exactly one pair, with a formula for every term, whenever the two multipliers in the rule share a factor of at least two.
 kiss_bisymmetric_reflexivity | Yes on a closed and bounded interval, if it leaves two points fixed. On every other interval there are counterexamples.
 komornik_loreti_bernstein | Take bumps of the form $\cos^M$, with at most $M$ of them starting in any stretch shorter than $\pi$. The $L^2$ norm of the slope is at most $M$ times the $L^2$ norm of the sum, and that constant cannot be improved.
+lamaison_sun_zhou_tight_cycles | For every sufficiently large edge size $k$, the exact uniform density is $(k-1)^{k-1}/k^k$ at all allowed lengths. For $k\ge1321$ this also holds for coprime lengths or nondivisible lengths at least $k^2$. The full conjecture remains open.
 lassak_oriented_square | One with side at least $\sqrt{2-\sqrt3}\approx0.518$ times the width of the shape. No larger factor works for every shape.
 lev_ap_covering | For each fixed $n\ge3$, the largest span needed for $n$ points is about $2n^{-1/(n-1)}p^{1-1/(n-1)}$ steps as the prime $p$ grows. The three-point case was already known.
 li_xu_gerbner_liu_unique_diamond | Among graphs on at least four points that contain no diamond, only the paw, a triangle with one extra edge, and the strongly regular graphs without triangles where any two unjoined points have exactly two common neighbours.
