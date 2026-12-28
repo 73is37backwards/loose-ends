@@ -67,6 +67,7 @@
 
 | Problem | Result | Verification | Extends | Origin |
 | :--- | :--- | :--- | :--- | :--- |
+| [Avkhadiev, Problem 8 (2026)](problems/avkhadiev_hardy_problem8) | The universal bound $c_p(2,\Omega)\le((n-2)/p)^p$ is false in dimension three: a single connected domain has $c_p(2,\Omega)\ge[1/(p(1-2^{-24}))]^p>p^{-p}$ for every $p\ge2^{640}$. In all dimensions $n\ge4$ the bound holds for every $1\le p<\infty$; earlier work covered $p\le(n+1)/2$ | Lean | - | part |
 | [Eberhart: odd-polygon quadrisections (2016)](problems/eberhart_quadrisection_nonagon) | An integer convex nonagon with exactly nine exposed vertices admits a continuum of perpendicular equal-area quadrisections, refuting finiteness for convex odd-gons; independent strengthening of [Seamons's earlier pentagon refutation](https://doi.org/10.5281/zenodo.23462455) (20 October 2026) of the $2n+1$ upper bound | Lean | - | part |
 | [Carneiro–Weigt, Conjecture 1.1 (2026)](problems/maximal_kernel_instability) | Variation contraction fails on an open dense set of normalized radial kernels; for every kernel and $0<\eta\le1$, a centre within $2\eta$ has a relative ball of radius $\eta^2/10000$ with a common explicit counterexample | Lean | - | part |
 | [Liu, Conjectures 4.1 and 4.3 (2022)](problems/liu_erdos_mordell) | Already known: He (10 December 2026) proved the two bounds equivalent and gave a strict counterexample. Here they fail on an explicit right-triangle family for every real height $t\ge7$ | Lean | - | again |

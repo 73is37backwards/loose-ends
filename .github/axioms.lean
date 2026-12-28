@@ -122,6 +122,8 @@ import problems.radnaasumberel_weighted_hull_areas.lean.main
 import problems.erdos_0610.lean.main
 import problems.steinerberger_sphere_sequence.lean.main
 
+import problems.avkhadiev_hardy_problem8.lean.main
+
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
 #print axioms Erdos727.densityClaim
@@ -891,3 +893,7 @@ import problems.steinerberger_sphere_sequence.lean.main
 #print axioms LSZTightCycles.GeneralCycle.fs_coprime_uniform_turan_density
 #print axioms LSZTightCycles.GeneralCycle.fs_prime_uniform_turan_density
 #print axioms LSZTightCycles.GeneralCycle.fs_quadratic_uniform_turan_density
+
+#print axioms AvkhadievHardyProblem8.problem8_universal_false
+#print axioms AvkhadievHardyProblem8.problem8_dimensions_ge_four
+#print axioms AvkhadievHardyProblem8.problem8_effective_counterexample
