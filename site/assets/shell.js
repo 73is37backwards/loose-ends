@@ -16,8 +16,8 @@
 
   /* ---- trays ---- */
   function slide(t, live = true) {
-    const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return; if (live && t.seen) t.classList.add('live'); else t.classList.remove('live');
-    k.style.width = b.offsetWidth + 'px'; k.style.transform = `translate(${b.offsetLeft}px)`; t.classList.add('set');
+    const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return;
+    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */ const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`; /* on its way there already */ if (k.style.width === w && k.style.transform === x) return; t.classList.toggle('live', !!(live && t.seen)); k.style.width = w; k.style.transform = x; t.classList.add('set');
   }
   /* the mark moves only once the page has been seen; before that it is put in its place */
   const trayed = new ResizeObserver(L => L.forEach(e => { slide(e.target, false); e.target.seen = true; }));
@@ -51,21 +51,23 @@
         for (const x of code) await load(x); if (!Solid.ok) throw 0; const c = document.createElement('canvas'), css = getComputedStyle(box); box.append(c);
         const w = new Solid.View(c, OBJ[box.dataset.o].make, { dpr: 1.6, map: 1024, wide: true, sway: .35, lift: .14, zoom: .86, pan: () => -css.getPropertyValue('--pan') }); for (let i = 0; i < 4; i++) { w.still(false, true); await frame(); }
         const cost = () => { w.still(false, true); Solid.sync(); const t = performance.now(); w.still(false, true); Solid.sync(); return performance.now() - t; }; if (cost() > 14) { w.taps = 1; w.o.dpr = 1.25; if (cost() > 24) throw 0; }
-        v = w; state = 2; box.classList.add('live'); if (aim) v.aim(...aim); if (turned) { v.ty = turned; v.held = true; v.wake(); }
+        v = w; state = 2; box.classList.add('live'); if (at) look(); if (turned) { v.grasp(); v.ty += turned; if (p) { p[2] = v.ty - turned; p[3] = v.tp; } }
         let was = 0; new ResizeObserver(() => { if (was) v.still(false); was = 1; }).observe(c);
       } catch { state = -1; box.classList.add('fixed'); const c = box.querySelector('canvas'); if (c) c.remove(); }
     };
     /* turn it by dragging; it stays where it is left and swings a little on release */
-    let p = null, aim = null, turned = 0, seen = null; const lim = x => Math.max(.04 - v.scene.cam.pitch, Math.min(1.5 - v.scene.cam.pitch, x));
+    let p = null, at = null, turned = 0, seen = null; const lim = x => Math.max(.04 - v.scene.cam.pitch, Math.min(1.5 - v.scene.cam.pitch, x));
+    /* it looks at the pointer, wherever it is in the box. One that lies flat opens only for a pointer on the figure, not for one that passes over the words */
+    const look = () => { const r = box.getBoundingClientRect(), y = (at[1] - r.top) / r.height * 2 - 1; if (!v.scene.open) return v.aim(1 - (at[0] - r.left) / r.width * 2, y); const reach = Math.min(r.width / 2, r.height * .7), x = (at[0] - r.left - r.width * (1 + +getComputedStyle(box).getPropertyValue('--pan')) / 2) / reach; Math.abs(x) < 1 ? v.aim(-x, y) : v.rest(); };
     box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; bring(); p = [e.clientX, e.clientY, v ? v.ty : 0, v ? v.tp : 0, e.clientX, 0]; box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', e => {
-      if (p) { const y = p[2] - (e.clientX - p[0]) * .009; p[5] = e.clientX - p[4]; p[4] = e.clientX; if (!v) turned = y; else { v.ty = y; v.tp = e.pointerType === 'touch' ? p[3] : lim(p[3] + (e.clientY - p[1]) * .006); v.held = true; v.wake(); } return; }
-      if (e.pointerType !== 'mouse') return; const r = box.getBoundingClientRect(); aim = [-((e.clientX - r.left) / r.width * 2 - 1), (e.clientY - r.top) / r.height * 2 - 1];
+      if (p) { const y = p[2] - (e.clientX - p[0]) * .009; p[5] = e.clientX - p[4]; p[4] = e.clientX; if (!v) turned = y; else { if (!v.held) { v.grasp(); p[2] = v.ty; p[3] = v.tp; p[0] = e.clientX; p[1] = e.clientY; return; } v.ty = y; v.tp = e.pointerType === 'touch' ? p[3] : lim(p[3] + (e.clientY - p[1]) * .006); v.wake(); } return; }
+      if (e.pointerType !== 'mouse') return; at = [e.clientX, e.clientY];
       /* a page that scrolls under a still pointer does not count */
-      if (!state) { if (!seen) seen = [e.clientX, e.clientY]; else if (Math.hypot(e.clientX - seen[0], e.clientY - seen[1]) > 12) bring(); } else if (v && !v.held) v.aim(...aim);
+      if (!state) { if (!seen) seen = [e.clientX, e.clientY]; else if (Math.hypot(e.clientX - seen[0], e.clientY - seen[1]) > 12) bring(); } else if (v && !v.held) look();
     });
-    for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, () => { if (p && v) v.ty -= p[5] * .03; p = null; });
-    box.addEventListener('pointerleave', () => { seen = aim = null; if (v && !v.held) v.rest(); });
+    for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, e => { if (p && v) { if (t === 'pointerup' && e.pointerType === 'touch' && !v.held) v.grasp(); else v.ty -= p[5] * .03; } p = null; });
+    box.addEventListener('pointerleave', () => { seen = at = null; if (v && !v.held) v.rest(); });
     addEventListener('load', () => setTimeout(() => { for (const href of code) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'script', href })); }, 1200));
   }
   /* a page that comes back must say in its fields what it shows. Safari returns every field with autocomplete="off" to the value in

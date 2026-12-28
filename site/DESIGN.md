@@ -13,16 +13,23 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `control-line` A control is a word on a line. The line is 3px of ink. Pointing at the control turns it over: a line rises and fills the word, a filled button drains into its line. What is chosen stays filled.
 - The search reads the whole text of every problem, forgives slips of the pen, and puts the best match first. ✓ `search-reason` A card that is there for something it does not show says what, in the place of its year and names, and the words that were found are marked.
 - ✓ `one-order` Any drawing with many see-through shapes goes to the graphics card in one order. Safari paints them too slowly one by one.
+- ✓ `map-lens` On the map of shapes, the lens goes with the mark as if both were one piece. It turns around the mark only where it would be cut or, once the hand rests, where it hides a red point; so at rest it is always whole and never lies on a red point.
+- ✓ `map-border` Nothing is painted outside the border of the map, and two red points never touch.
+- ✓ `map-name` The name of the edge lies whole on the strip it names, away from the lens, and goes with the map.
+- ✓ `map-pace` A view that travels is in the same place after the same time, on a screen of 60 or of 120 frames a second.
 - ✓ `aim` What grows under the pointer is what a click takes. The zone that answers and the zone that acts are one, and much larger than the drawing of the point.
 - ✓ `word-still` The word of a control never moves. Pointing uses ink and background only, never another colour.
 - ✓ `mark-still` The mark of a selector moves only when somebody chooses. When a page opens it is already in its place.
-- In a tray the line rises to 8px under the word that is pointed at; only the chosen word is filled.
+- ✓ `mark-fits` The mark of a selector covers the chosen word exactly, to the fraction of a pixel, also under the pointer.
+- In a tray the line rises to 8px under a word that is pointed at and not chosen; only the chosen word is filled.
 - ✓ `top-bar` Everything in the top bar is 40px tall and stands on one line: the name, the sections and the theme. The section that is open is filled, like any chosen word.
-- One filled button per group: the step we suggest. The rest are lines.
+- One filled button per group at most: the step we suggest inside the site.
+- ✓ `files-line` A paper, a proof and the files are always lines, on every page. On the page of a problem only “Play with it” is filled.
 
 ## Colour
 
 - The seven field tints are backgrounds. Blue, gold and red are for the drawings; green means “fits” or “proved”.
+- ✓ `full-row` The rows of filters begin and end exactly with the search field above them.
 - ✓ `contrast` Text has a contrast of 4.5 or more in both themes.
 
 ## Space
@@ -34,31 +41,45 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `ink-centre` A number in a circle is in the middle by its ink, not by the box of its letters. Every canvas uses `Flat.label` for that.
 - A chart keeps a margin wide enough for its marker, and every line has its name at its end. ✓ `chart-names` The marker of a chart never covers a name: the names make way for it. No name covers another. Dotted lines are made of round points at equal distances along the curve.
 - ✓ `label-gap` A number beside a point keeps the same gap when the point grows.
-- ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all”, which is a word in a line of text.
+- ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all” and the names in a piece of code, which are words in a line of text.
+- ✓ `formula-place` The text of a problem is one column of 45rem: the answer in large letters, the exact statement in grey, then the sections. A formula on its own line starts 24px in, on the left, never in the middle, and is never cut on a computer. Nothing is said twice on a page.
+- ✓ `menu-whole` On a computer a menu shows all it has, without a scroll bar of its own; if the window is low, the page scrolls.
 - ✓ `icon-centre` A picture inside a button is in its middle, at rest and when the button is pointed at.
 
 ## Motion
 
-- Things travel; they do not appear. A triangle opens from one of its corners and closes into it. A line grows from the point it starts at. A point slides along the circle.
+- Things travel; they do not appear. A triangle is woven by a thread: its loose end leaves one corner, goes round the second and runs to the third, and it goes back the same way (`Flat.thread`). A line grows from the point it starts at. A point slides along the circle.
 - ✓ `no-wait` Nothing waits. A control answers in the next frame. No timers before something is shown.
 - ✓ `story-scroll` The scroll chooses the scene of a story, forwards and backwards, and the drawing goes there in one movement. It never starts and turns back: near the border between two scenes small touches change nothing.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
-- ✓ `rest` At rest nothing is drawn, except the circle that turns.
+- ✓ `rest` At rest nothing is drawn, except the circle, the flower of numbers and the wheels under the board, which never stop turning, and the squares that go up and down in three scenes of the house. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
+- ✓ `explain` What is explained when the pointer rests on it waits for .075s, so that on the way across a drawing nothing starts.
+- ✓ `still-mouse` Only a mouse that moves points at something. The page that scrolls under it does not, and while a drawing changes it answers to nothing: what is pointed at is shown when every part has its place and its colour, and comes back before the next change.
+- ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
+- ✓ `no-jumps` What a hand moves goes without jumps: a red point draws the mark little by little, the map stops slowly at the end of the land, and keeps its speed when the hand lets go.
+- ✓ `hand-note` A note by hand shows once what a drawing answers to, only to who has a pointer. It writes itself, points, and is gone in eight seconds, or as soon as the drawing is touched. It never covers a word. Who starts the race before has it when the race is over.
+- ✓ `one-movement` The page about the board is one movement through eight scenes: every picture follows from one number, so it runs both ways and can turn round at any moment, and where a scene ends the next one begins with the same picture. No object is replaced by another: the board becomes the jaw of a gauge, then a balance, then a board again. No shape is stretched into another either: a new one rolls in, is cut out or is pulled up by its thread. Twice it waits for a hand that swings the thread, and goes on alone if none comes.
+- ✓ `past-scenes` Who goes past several scenes sees the last one come in at once, together with the page. Nothing of the others is played, so movements never pile up.
+- ✓ `solid` On that page nothing goes through the board or the table, nothing hangs without a thread, and what a hand holds is drawn in front of everything.
+- ✓ `wheels-room` The first two scenes of that page change where no words are in sight. Who scrolls faster than the wheels roll takes them along, down and up, so that the drawing is never on the words.
+- ✓ `to-spare` On that page gold is what can be cut off and red what cannot. Both are calculated from the shape that is there, never written down, and exactly: a thin piece along a side takes very little, but it takes something.
+- ✓ `same-tip` The tip that is ten times sharper is shown ten times larger, and is the same picture. Only the numbers beside it change.
+- ✓ `early-button` A button that is pressed while a drawing is on its way does its work when the drawing is there. Pressed in a scene that is not the one on the stage, it brings its own scene first. What a hand begins in one scene ends with it, and what is on its way out cannot be pressed.
 - ✓ `calm` With reduced motion, everything is at its place at once.
 
 ## Words
 
 - The first screen says which problem it is, who asked it and what happened to it.
-- The front door, `index.html`, opens an experience at random, never the same twice in a row. Each experience has an address of its own.
-- The name of the site does the same, and never opens the one already open. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
+- The front door, `index.html`, is one screen that says what the site is, with a way to the experiences and one to the problems. It keeps a stage for an opening of its own. Each experience has an address of its own.
+- The name of the site opens an experience at random, never the one already open or the last one. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
 - ✓ `over` No words lie over a drawing, and nothing lies over the bar. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
 - A drawing says what it is. A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - One thing at a time. The first screen of an experience has its source, its name, one short paragraph, one drawing and one main action. Definitions, sliders and tables wait in their own section.
-- Where the first action is to go on reading, it is not a button: a quiet line of text with the thin arrow of the note, pointing down.
+- Where the first action is to go on reading, nothing says so: the page shows that it goes on. No button goes to the next scene: one scrolls.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
@@ -66,13 +87,47 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
 - ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
 
+## The board and its house
+
+- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button does that task, and is no longer filled when it is done. Nobody has to solve anything to see the end: one scrolls on.
+- ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the dusk: the sun goes down, the shadows grow until everything lies in the shade, and the moon comes up on the other side. The words change colour once, in the middle of it. No shape ever wipes over the page.
+- ✓ `no-lines` No line lies over the pieces. A pair is shown by its two squares, which rise, and a spark that goes from one to the other; a rectangle by its four corners, which rise, and its outline flies to its window.
+- ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. No task is found done: the reader starts with an empty board. The page finishes it for who goes on, and takes that back when the scene comes again.
+- ✓ `stage-whole` All of it is on the stage in every scene and at every size of the window, also while the camera turns, and what can be pressed is on the screen.
+- ✓ `stage-parts` Between two scenes nothing is stretched into something else. The house is a telescope: its floors go into each other and come out again. A board goes down through the ground, and the next one comes up. A small house is a part of the large one: its squares and its windows are lifted out of their real places, stay in the air while the rest goes, and are put down on the other board.
+- Its sun casts shadows that are drawn with every picture, because everything on this stage moves.
+
+## The proofs
+
+A proof is shown as a mobile: every theorem hangs by a thread from the ones that it uses, and the smallest hang from Mathlib. `trees.py` reads it from the Lean code.
+
+- ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
+- ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
+- ✓ `whole-tree` Where the whole proof is shown, its nails, every piece and the result are on the screen at every size of the window, with room around them, and no piece lies on another.
+- ✓ `tied` The threads are tied to the bar. A hand can pull a piece aside, and the threads lean, but their ends stay where they are.
+- ✓ `find-it` Every piece can be found by its name or by a word of its comment, with the key / from anywhere. What is found stays lit in the picture of the whole proof.
+- A row of a list says what the piece claims: its comment, or else what Lean has after its name. A ring in place of a dot is a definition.
+- ✓ `one-screen` The page of a proof is one screen that does not scroll, at the full width of the window, and nothing on it lies over anything else. It opens at the result. It says the question, the name of the piece and where it is, and no more: the room is for the code and the mobile.
+- ✓ `next-back` Next goes through every theorem once, up along a thread as far as Mathlib and then along the next one. Back goes to where the reader was. Both are always there, also as the arrow keys, and cannot be pressed at the ends.
+- ✓ `one-strip` What one reads lies on a strip. A list comes from the side where its word is, another file from below or from above, and what was there goes out at the same pace, together with the mark. Nothing jumps or lies over anything else, and a faster hand takes the strip from where it is. The mobile and the whole proof change in the same way.
+- ✓ `beside-it` The mobile has the whole Lean file of the chosen piece beside it, scrolled to that piece. The two are one map: what is pointed at in one is marked in the other, and every name in the code leads to what it names. The way back to the result is always at the same place, under the mobile.
+- What belongs together says so. In the file, an arrow up marks what holds the piece and one down what hangs from it. In the mobile, a dotted thread joins the places where the same theorem hangs.
+- ✓ `stays-put` What opens or closes leaves the reader where they were: long texts scroll in a box of their own, and the button that was pressed stays under the hand.
+- ✓ `quiet-threads` The picture of the whole proof takes the place of the mobile, beside the same file and at the same piece. Its threads are faint. Only those from the piece that is pointed at up to Mathlib light up, and never to full white.
+- Gold holds several others, blue holds one, and ink hangs straight from Mathlib. The result has the colour of its outcome.
+- Only titles are bold.
+
 ## Objects in space
 
 - ✓ `picture-first` A problem page opens with a picture of its object. The 3D code is loaded only when somebody reaches for it, its first frame is the same as the picture, and it goes away again on a machine that cannot draw it with ease.
 - ✓ `same-light` The light on an object does not depend on the place on the screen or on whether it moves. No noise, no cheaper light in motion: both flicker.
 - The shadow on the floor is computed once and lies on the floor. It is soft, and softer the higher the thing that casts it.
-- Pieces do not go through each other, unless the object is made that way.
-- Problems that are flat are seen from above and hardly turn.
+- ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.
+- An object has two readings: turned, it says something else. What is a stair from the side is a table from above. The caption says where to look.
+- What would lie one on top of the other gets a floor, a side or a page of its own, or is woven: over, under, over. See-through pieces are no way out.
+- Where the problem has a plain figure, the object hides it: `from: 'above'` or `'front'` makes the picture that flat figure, seen from far away, and `yaw` and `pitch` are the pose in which it opens under the pointer. Only when what comes out says something about the problem. The others rest at an angle and show the idea without turning.
+- ✓ `opens` A flat object opens when somebody reaches for it and lies flat again when they leave. It takes about a second, without a jump, and nobody who asked for less movement sees it open by itself.
+- Two or three colours, each with a meaning. What the caption claims is checked by the code of the object, which stops if it is not so.
 
 ## Colour of the drawings
 

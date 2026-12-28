@@ -33,7 +33,7 @@ VIEWS = {"light": (1440, 850, False), "dark": (1440, 850, True), "phone": (390, 
 if set(PARTS) - {*VIEWS, "back", "smooth"}: P.kill(); sys.exit(__doc__)
 for w, h, dark in (VIEWS[p] for p in PARTS if p in VIEWS):
     tell(do="size", w=w, h=h, dark=dark)
-    for p in (*PLAYS, "experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html", "404.html"):
+    for p in (*PLAYS, "experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html", "p/zelinsky_anti_tau-proof.html", "p/erdos_0835-proof.html", "404.html"):
         os.environ.get("TALK") and print(f"{time.time() - T0:.1f}", w, dark, p, flush=True); go(p); n = 0
         while n < 24 and not js(f"scrollTo({{top:{n}*innerHeight*.9,behavior:'instant'}});await new Promise(r=>setTimeout(r,350));return scrollY+innerHeight>=document.documentElement.scrollHeight-2"): sound(f"{p} at {w}{' dark' if dark else ''}:"); n += 1
         sound(f"{p} at {w}{' dark' if dark else ''}:")
@@ -50,14 +50,15 @@ if "back" in PARTS:
     for p, f, v, shown in (("race.html", "#far", "700", "#upto"), ("race.html", "#at", "930", "#at"), ("triangles.html", "#n", "60", "#rn")):
         go(p); js(SET % (f, v)); look = f"return [document.querySelector('{f}').value,document.querySelector('{shown}').textContent]"; a = js(look); go("problems.html"); tell(do="back", wait=1.5); b = js(look)
         if a != b or a[0] != v: say(p, f, "does not survive going back:", a, b)
-    # Safari refuses too many changes of the address in a short time: typing fast must neither fail nor leave an old one
-    go("problems.html"); js("const q=document.querySelector('#q');for(let i=0;i<160;i++){q.value='graph'.slice(0,1+i%5);q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,8))}q.value='golden';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,2600))")
+    # Safari refuses too many changes of the address in a short time: typing fast must neither fail nor leave an old one.
+    # Messages and not timers: with the screen locked macOS lets a chain of timers run once or twice in a second
+    go("problems.html"); js("const q=document.querySelector('#q'),c=new MessageChannel();for(let i=0;i<160;i++){q.value='graph'.slice(0,1+i%5);q.dispatchEvent(new Event('input',{bubbles:true}));for(const e=performance.now()+8;performance.now()<e;)await new Promise(r=>{c.port1.onmessage=r;c.port2.postMessage(0)})}q.value='golden';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,2600))")
     if js("return location.search") != "?q=golden": say("after typing fast the address is", js("return location.search"))
     sound("after typing fast:")
 if "smooth" in PARTS:
     tell(do="size", w=1440, h=850)
     ROLL = """const D=[],H=document.documentElement.scrollHeight-innerHeight;let p=performance.now(),t0=p;await new Promise(r=>{(function f(){const n=performance.now();D.push(n-p);p=n;const s=(n-t0)/1000,u=s%2;scrollTo({top:H*(u<1?u:2-u),behavior:'instant'});s<4?requestAnimationFrame(f):r()})()});D.splice(0,2);return [D.reduce((a,b)=>a+b)/D.length,Math.max(...D),D.filter(x=>x>25).length,D.length]"""
-    for p in (*PLAYS, "experiences.html", "problems.html", "p/hardy_finite_interval.html"):
+    for p in (*PLAYS, "experiences.html", "problems.html", "p/hardy_finite_interval.html", "p/zelinsky_anti_tau-proof.html", "p/balanced_beta_designs-proof.html"):
         best = None      # the machine itself stops now and then; a page that is slow is slow every time
         for _ in range(3):
             go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: (x[0] > 18, x[2]))

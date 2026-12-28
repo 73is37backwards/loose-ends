@@ -97,6 +97,44 @@ done('1:2:5, 1:2:9 and 2:3:7 can be dodged exactly on their own polygon');
   assert.deepStrictEqual(bad.map(String).sort(), want); done(`${tested} shapes on a grid of 840: only the four special ones and the diameters resist`);
 }
 
+/* the shapes on the board: the weights that the page and the paper give, and which of them have something to spare */
+{
+  const F = require(at('assets/spare-core.js')), near = (a, b, e, s) => assert(Math.abs(a - b) < e, `${s}: ${a}, not ${b}`), thick = (V, e, s) => near(F.thin(V).w, 1, e, s);
+  near(F.BEST, (Math.PI + Math.sqrt(3)) / 6, 1e-15, 'the limit'); near(F.area(F.LIMIT), F.BEST, 1e-5, 'the hexagon cut by the thread'); near(F.area(F.HEXAGON), Math.sqrt(3) / 2, 1e-12, 'the hexagon'); near(F.area(F.QUARTER), Math.PI / 4, 2e-5, 'the quarter'); near(F.area(F.DISC), Math.PI / 4, 2e-5, 'the circle'); near(F.close(55, 2).area, .80052, 2e-5, 'the example of the paper');
+  for (const [n, V] of [['square', F.SQUARE], ['quarter', F.QUARTER], ['circle', F.DISC], ['hexagon', F.HEXAGON], ['limit', F.LIMIT]]) thick(V, 2e-5, n); { const R = new F.Round(t => Math.sign(Math.cos(3 * t))); near(F.area(F.corners(R.B)), (Math.PI - Math.sqrt(3)) / 2, 2e-3, 'the triangle of three arcs'); }
+  /* sharpened, a tip ten times smaller each time: the weight grows and stays below the limit, and every corner is held by a thread */
+  let was = 0; for (let n = 0; n < 7; n++) { const C = F.close(60 - 6 * 10 ** -n, 2.4 * 10 ** -n); thick(C.V, 2e-4, 'sharpened ' + n); assert(C.area > was && C.area < F.BEST, 'the weight does not grow towards the limit'); if (n) near((F.BEST - was) / (F.BEST - C.area), 10, 1.8, 'ten times nearer'); was = C.area; for (const t of C.web) near(Math.hypot(t[0] - t[2], t[1] - t[3]), 1, 1e-9, 'a thread'); }
+  /* what is said about cutting: the quarter, the circle and the shapes of the last scene have nothing to spare; the square and the limit have */
+  /* a grid of places, close to the sides too, where a cut would take only a thin piece */
+  const slow = V => { let best = 1e9; for (let i = 0; i < V.length; i++) { const a = V[i], b = V[(i + 1) % V.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) continue; let w = 0; for (const c of V) w = Math.max(w, (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])); best = Math.min(best, w / L); } return best; };
+  let tried = 0; const inside = (V, p) => V.every((a, i) => { const b = V[(i + 1) % V.length]; return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0; }), cuts = (V, n = 40) => { const X = V.map(p => p[0]), Y = V.map(p => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y), L = [], at = k => { const u = k / n; return u < .1 ? u * u * 10 : u > .9 ? 1 - (1 - u) ** 2 * 10 : u; }; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const p = [a + (b - a) * at(i + .5), c + (d - c) * at(j + .5)]; if (!inside(V, p)) continue; const m = F.meant(V, p); if (!m || m.s <= F.LEAST) continue; const q = F.judge(V, m); if (++tried % 23 === 0) near(q.thin.w, slow(q.keep), 1e-12, 'the least width, found going round'); L.push({ ...q, p }); } return L; };
+  /* the weight is exact: each edge of the drawing that lies on an arc misses a slice, whose size follows from the length of the edge */
+  for (const [g, s] of [[55, 2], [59, .4]]) { const q = F.close(g, s), n = q.V.length, z = s * Math.PI / 180, slice = (R, w) => R * R / 2 * (w - Math.sin(w)); let x = F.area(q.V) + 12 * slice(.5, z / 6); q.V.forEach((a, i) => { const b = q.V[(i + 1) % n]; for (const R of [q.tip, 1 - q.tip]) if (Math.abs(Math.hypot(...a) - R) < 1e-12 && Math.abs(Math.hypot(...b) - R) < 1e-12) x += slice(R, 2 * Math.asin(Math.hypot(a[0] - b[0], a[1] - b[1]) / 2 / R)); }); near(q.area, x, 1e-13, 'the weight with its slices'); }
+  assert.strictEqual(F.DISC.length, F.N, 'the circle has a corner for each direction'); assert.strictEqual(new Set(F.threads(F.table(F.DISC)).map(t => t[4] % (F.N / 2))).size, 36); assert.strictEqual(F.threads(F.table(F.DISC)).length, 36, 'a thread of the circle is drawn twice');
+  const good = V => cuts(V).filter(q => q.good); assert.deepStrictEqual([good(F.FINE.quarter).length, good(F.DISC).length], [0, 0]); assert(good(F.SQUARE).length > 200, 'nothing to spare in the square');
+  /* what falls off the limit holds no thread: neither the point where all of them are pinned nor a point of the round side */
+  const L = good(F.FINE.limit); assert(L.length > 50, 'nothing to spare in the limit'); for (const q of L) assert(q.fall.every(p => Math.hypot(...p) > 1e-9 && (Math.hypot(...p) < 1 - 1e-9 || Math.abs(p[1]) > .5 - 1e-9)), 'the limit lets go of a point that holds a thread');
+  done('the shapes on the board weigh what the page and the paper say, and only the square, the hexagon and the limit have something to spare');
+}
+
+/* the board and its house: every number that the page says, and the boards of the two papers */
+{
+  const H = require(at('assets/windows-core.js')), { EMPTY, DOT, count, read, PAPER, SIXTEEN } = H, h = new H.House(14), g = new H.House(16), eq = assert.deepStrictEqual; eq([h.windows, g.windows, ...new Set(h.corner.map(L => L.length))], [546, 720, 39]);
+  /* the board with 37 pieces is the one that the proof of the lower bound uses */
+  const data = JSON.parse(fs.readFileSync(at('../problems/zarankiewicz_rl_14x4/data/lower37.json'))).flat(), mate = data.map((v, x) => v < 0 ? EMPTY : v === 0 ? DOT : data.findIndex((w, y) => w === v && y !== x)); eq(PAPER, mate); eq([count(PAPER), h.lit(PAPER), h.all(PAPER)], [{ dots: 20, pairs: 17, lamps: 2, pieces: 37 }, 546, true]);
+  /* one more pair on the two lamps, and most of the house is dark */
+  const [a, b] = PAPER.flatMap((v, x) => v === EMPTY ? [x] : []), full = [...PAPER]; full[a] = b; full[b] = a; eq([count(full).pieces, 546 - h.lit(full)], [38, 396]); eq(h.partners([...PAPER], a), []);
+  /* the board of Chen and Chen: no lamp, and every window lit */
+  eq([count(SIXTEEN), g.lit(SIXTEEN), g.all(SIXTEEN)], [{ dots: 22, pairs: 21, lamps: 0, pieces: 43 }, 720, true]); const M = new H.Moves(g, SIXTEEN); let awake = 0; for (const s of M.stages) { awake += s.pairs.length; eq(s.left, 64 - 3 * awake); } eq([awake, M.asleep.length], [21, 0]);
+  /* what still moves there: two squares of one row, which are a pair, up and down together */
+  const F = M.allow(Float64Array.from({ length: 64 }, (_, c) => Math.sin(c * c + 1)), () => 1), live = [...F.keys()].filter(c => Math.abs(F[c]) > 1e-9); eq([live.length, SIXTEEN[live[0]], live[0] >> 2], [2, live[1], live[1] >> 2]); assert(Math.abs(F[live[0]] - F[live[1]]) < 1e-9);
+  /* twenty dots at most: every way to fill a row, with every set of twos that are used up */
+  let best = new Map([[0, 0]]); for (let i = 0; i < 14; i++) { const next = new Map(); for (const [s, v] of best) for (let r = 0; r < 16; r++) { let t = s, ok = true, n = 0; for (let c = 0; c < 4; c++) n += r >> c & 1; H.TWO.forEach(([p, q], k) => { if (r >> p & r >> q & 1) { if (t >> k & 1) ok = false; t |= 1 << k; } }); if (ok && !(next.get(t) >= v + n)) next.set(t, v + n); } best = next; } eq(Math.max(...best.values()), 20);
+  /* a complete board for every way to spread the eight single dots over the columns */
+  const parts = (n, k, top) => k === 1 ? n <= top ? [[n]] : [] : Array.from({ length: Math.min(n, top) + 1 }, (_, x) => x).flatMap(x => parts(n - x, k - 1, x).map(p => [x, ...p])); eq(Object.keys(H.BOARDS).sort(), parts(8, 4, 8).map(p => p.join('')).sort()); for (const [k, s] of Object.entries(H.BOARDS)) { const w = read([...s.replace(/ /g, '')].join(' ')); eq([count(w).pieces, count(w).lamps, h.all(w)], [37, 2, true], k); eq([0, 1, 2, 3].map(c => { let n = 0; for (let i = 6; i < 14; i++) n += w[4 * i + c] === DOT; return n; }).join(''), k); }
+  done('the house: 37 pieces with every window lit, 396 dark with one more, 720 lit without a lamp, and a complete board for each of the 15 kinds of dots');
+}
+
 /* the race: colours and scores from the definitions, the two halves of the proof, and the table of the paper */
 {
   const R = require(at('assets/race-core.js')); let a = 0, t = 0;

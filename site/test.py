@@ -19,7 +19,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 HERE = Path(__file__).resolve().parent; T = HERE / "tests"; LOOKS = T / "looks"; PY = sys.executable; MAC = sys.platform == "darwin"; LIMIT = 900
 def node(name, *a): return ["node", str(T / name), *a]
 def py(name, *a): return [PY, str(T / name), *a]
-QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
+QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
 CHROME = {"design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
           "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py"), "published": py("published.py")}
 STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}
@@ -48,7 +48,8 @@ def asked(tests, hands, again=False, cover=None):
         name, cmd = item; place = MEM.place(name) / "cover"; also = [HERE / f for f in whole()] if name.startswith(("scale", "mutants", "published")) else []
         if not again and MEM.same(name, name_of(cmd), also) and (cover is None or place.is_dir()): UNCHANGED.append(name); return True
         MEM.forget(name); log = set(); t = time.time(); env = {"SITE_URL": serve.start(log=log)}
-        if cover is not None: shutil.rmtree(place, ignore_errors=True); place.mkdir(parents=True); env["COVER"] = str(place)
+        shutil.rmtree(place, ignore_errors=True)      # what an earlier version ran says nothing about this one
+        if cover is not None: place.mkdir(parents=True); env["COVER"] = str(place)
         ok = run(name, cmd, env)
         if ok: MEM.keep(name, name_of(cmd), log, t, also)
         return ok

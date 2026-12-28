@@ -1,12 +1,12 @@
 """python3 site/tests/check.py : checks the data, and the links, ids, formulas, scripts, pictures and weight of the built pages."""
-import gzip, re, subprocess, sys
+import gzip, json, re, subprocess, sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; sys.path.insert(0, str(SITE))
-import data
+import data, trees
 GH = re.compile(r'https://github\.com/73is37backwards/loose-ends/(?:blob|tree)/main/([^#?]*)(?:#L(\d+))?')
 VOID = set('area base br col embed hr img input link meta source track wbr'.split())
 
@@ -69,6 +69,7 @@ for f, p in pages.items():
 
 # files that nobody asks for. Those that git ignores do not go out
 used = {place(f, l) for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
+used |= {place(f, l.split('?')[0]) for f in pages for l in re.findall(r'data-tree="([^"]+)"', f.read_text())}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
 used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
 kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
@@ -79,13 +80,31 @@ objects = list(G); slugs = set(meta)
 for p in objects:
     for t in ('light', 'dark', 'light-big', 'dark-big'):
         if not (SITE / f'assets/o/{p}-{t}.avif').exists(): errors.append(f'no picture: {p}-{t}')
-if {f.stem for f in files if f.parent.name == 'p'} != slugs: errors.append('pages and problems differ')
+proofs = {f.stem.removesuffix('-proof') for f in files if f.stem.endswith('-proof')}
+if {f.stem for f in files if f.parent.name == 'p' and not f.stem.endswith('-proof')} != slugs or proofs - slugs: errors.append('pages and problems differ')
+for s in sorted(slugs):      # rule: threads. What a page draws is a proof that ends: everything hangs from Mathlib, nothing from itself, and every name leads to where it says
+    f = SITE / f'assets/t/{s}.json'; to = f'href="{s}-proof.html"' in (SITE / f'p/{s}.html').read_text()
+    if to != (s in proofs) or s in proofs and not f.exists(): errors.append(f'{s}: the problem and the page of its proof do not lead to each other'); continue
+    if s not in proofs: continue
+    T = json.loads(f.read_text()); D = T['all']; say = lambda m: errors.append(f'the proof of {s}: {m}'); done = set(); text = [(REPO / x).read_text() for x in T['files']]; code = [x.splitlines() for x in text]
+    if any(not (SITE / 'assets/t' / trees.leaf(x)).exists() or (SITE / 'assets/t' / trees.leaf(x)).read_text() != y for x, y in zip(T['files'], text)): say('the text of a file is missing, or old')
+    left = [i for i, d in enumerate(D) if d['k'] == 'theorem']; count['theorems drawn'] += len(left)
+    while left and (now := [i for i in left if done.issuperset(D[i]['u'])]): done.update(now); left = [i for i in left if i not in done]
+    if left: say(f'{D[left[0]]["n"]} hangs from itself')
+    seen = set(T['heads']); todo = list(seen)
+    while todo: new = set(D[todo.pop()]['u']) - seen; seen |= new; todo += new
+    if seen != {i for i, d in enumerate(D) if d['k'] == 'theorem'}: say('some theorems hold nothing')
+    for d in D:
+        if d['n'].split('.')[-1] not in ' '.join(code[d['f']][d['l'] - 1:d['l'] + 3]): say(f'{d["n"]} is not on line {d["l"]} of its file')
+        if text[d['f']][d['o']:d['o'] + len(d['c'])] != d['c']: say(f'{d["n"]} is not where it says in its file')
+        for x, n, i in d['x']:
+            if not D[i]['n'].split('.')[-1] == d['c'][x:x + n].split('.')[-1]: say(f'in {d["n"]}, {d["c"][x:x + n]!r} leads to {D[i]["n"]}')
 if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
 
 for f in files:      # rule: scripts-last
-    s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)      # index.html only sends the visitor to an experience
-    if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
-    for x in re.findall(r'(?:src|href|data-code|data-texts)="([^"]*assets/[^"]*)"', s):
+    s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)
+    if (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>' if '</footer>' in s else '</main>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
+    for x in re.findall(r'(?:src|href|data-code|data-texts|data-tree)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
             if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith('.woff2'): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
 
@@ -93,8 +112,9 @@ for f in files:      # rule: scripts-last
 kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)
 def weigh(name, is_, most):
     if is_ > most: errors.append(f'{name} weighs {is_:.1f} KB, and the limit is {most:.1f} KB')
-weigh('site.css', kb(A / 'site.css'), 12); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
-for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 48)
+weigh('site.css', kb(A / 'site.css'), 13); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
+for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 71 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
+for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 320)
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
         f = A / f'o/{s}-{t}.avif'
@@ -109,6 +129,9 @@ for s, n in listed.items():
 for icon, s in short:
     if s in every and icon != {'Proved': '✅', 'Refuted': '❌', 'Partial': '🟡'}[every[s]['outcome']]: errors.append(f'RESULTS.md: {s} has {icon}, and results.txt says {every[s]["outcome"]}')
 
+for f in files:      # rule: files-line. What is filled leads on inside the site; a paper, a proof and the files are lines
+    for c, to, word in re.findall(r'<a class="(btn[^"]*)" href="([^"]*)"[^>]*>([^<]*)', f.read_text()):
+        if c == 'btn' and (to.startswith('http') and not to.startswith(data.HOME) or f.parent.name == 'p' and word != 'Play with it'): errors.append(f'{f.relative_to(SITE)}: the button {word!r} is filled')
 # every rule of the contract that is marked as checked has a test that says so
 tests = ''.join(f.read_text() for f in (SITE / 'tests').glob('*') if f.suffix in ('.py', '.mjs', '.js')); design = (SITE / 'DESIGN.md').read_text()
 rules = re.findall(r'✓ `([a-z0-9-]+)`', design); named = {x for m in re.findall(r'\brule: ([a-z0-9-]+(?:, [a-z0-9-]+)*)', tests) for x in m.split(', ')} - {'name'}
