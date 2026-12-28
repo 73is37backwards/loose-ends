@@ -17,6 +17,6 @@ Lev proved the upper bound. The new lower bound combines a sharp lattice for the
 
 ## Verification and files
 
-Lean checks the new lower-bound deduction and literal two-sided asymptotic, with both published theorems as explicit premises.
+Lean checks the new lower-bound deduction and literal two-sided asymptotic, with Lev (2000), Theorem 1 and the basis-form consequence of [Simhi (2024), Theorem 5](https://arxiv.org/abs/2409.14375v1) as explicit premises. The latter follows by equidistribution in the precise quotient type and positivity of an open basis neighborhood of the scaled critical lattice; this bridge is not formalized.
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lev_ap_covering/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Script](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/lev_ap_covering/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/lev_ap_covering/verification.md) · [Script](scripts/check.py)

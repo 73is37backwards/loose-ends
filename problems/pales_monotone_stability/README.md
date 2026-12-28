@@ -24,4 +24,4 @@ We prove, for every real inner product space of dimension at least two:
 Lean proves the statements in the two bullets above, with no external premise.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_monotone_stability/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/pales_monotone_stability/verification.md) · [Numerical checks](scripts/check.py)

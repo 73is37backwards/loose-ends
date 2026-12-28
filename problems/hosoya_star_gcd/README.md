@@ -15,4 +15,4 @@ The length-two and length-three cases appear in the source. [Fl贸rez鈥揌iguita鈥
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/hosoya_star_gcd/paper.pdf) 路 [Lean](lean/) 路 [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/hosoya_star_gcd/paper.pdf) 路 [Lean](lean/) 路 [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/hosoya_star_gcd/verification.md)

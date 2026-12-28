@@ -16,6 +16,8 @@ Erdős and Hall established a lower bound proportional to $x/\log\log x$. [Cambi
 
 ## Verification and files
 
+The explicit premises are [Maier–Tenenbaum (2009), Theorem 1.4](https://doi.org/10.1017/S0305004109002631) and the weighted sum, reciprocal sum and product estimates of [Mertens (1874)](https://doi.org/10.1515/crll.1874.78.46).
+
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_hall_separable_density/paper.pdf)
 - [Lean](lean/) verifies the deduction from the explicitly stated published analytic inputs; those external analytic theorems are not re-proved in Lean.
-- [Verification record](verification.md) · [Independent checks](scripts/check.py)
+- [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/erdos_hall_separable_density/verification.md) · [Independent checks](scripts/check.py)

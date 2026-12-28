@@ -8,10 +8,10 @@
 | :--- | :--- |
 | [README.md](README.md) | Project landing page; link to the index rather than duplicating it. |
 | [RESULTS.md](RESULTS.md) | Results that are new here: two per row, each with its name and an icon for proved, refuted or partial. |
-| [site/results.txt](site/results.txt) | Complete index of the problem folders, read by the website. |
+| [site/results.txt](site/results.txt) | Complete index of the problem folders (a row per result group, including links to companion developments), read by the website. |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
 | `paper.tex`, `paper.pdf` | Paper of a signed result; see [PAPERS.md](PAPERS.md). |
-| `lean/`, `scripts/`, `data/`, `notes/` | Formal proofs, reproducible checks, data and detailed notes. Create only the directories needed. |
+| `lean/`, `scripts/`, `data/`, `notes/` | Formal proofs and indispensable reproduction scripts or certificates. Keep unsigned results compact: README and Lean, plus necessary verification inputs. |
 | [palomar/](palomar/) | Registry submissions; follow the [Palomar instructions](palomar/README.md). |
 
 Keep this file static: no triage, dates, session logs, or problem-specific findings. Put durable research detail in the problem's notes; keep unfinished investigations off the public main branch unless the maintainer explicitly requests otherwise.
@@ -30,7 +30,7 @@ Prefer a single screen of text; move longer material to linked detail pages grou
 
 The general note is in [README.md](README.md#authorship); do not repeat it on each page. Add an `Author: <name>` line after `Status` only when the maintainer says that this person helped solve the result and has checked it. Otherwise leave the line out.
 
-Only signed results have a paper. Follow [PAPERS.md](PAPERS.md), and never push or upload a paper before its author has read it and said yes.
+Only signed, personally reviewed results have a paper. For unsigned results, keep a concise README and Lean, plus only the scripts or certificates needed to reproduce a check. Keep extended drafts and review evidence private or in the PR record; label any claims not formalized. Follow [PAPERS.md](PAPERS.md), and never push or upload a paper before its author has read it and said yes.
 
 ## Verification and release
 
@@ -49,7 +49,7 @@ lake build problems.<slug>.lean.main
 lake env lean .github/axioms.lean
 ```
 
-Run Lean commands from the repository root. Read the actual toolchain pin in [lean-toolchain](lean-toolchain). [The CI workflow](.github/workflows/ci.yml) checks only what a change touches: [.github/changes.py](.github/changes.py) decides between the Lean build, the [website](site/README.md) and the reproduction manifest, and `build`, the required check, passes when all that was needed did. A new kind of file that some check reads goes there, with a case in its test. If the cache or a check is unavailable, state what did not run.
+Run Lean commands from the repository root. Read the actual toolchain pin in [lean-toolchain](lean-toolchain). [The CI workflow](.github/workflows/ci.yml) checks only what a change touches: [.github/changes.py](.github/changes.py) decides between the Lean build, the [website](site/README.md) and the reproduction manifests, and `build`, the required check, passes when all that was needed did. A new kind of file that some check reads goes there, with a case in its test. If the cache or a check is unavailable, state what did not run.
 
 ## Git
 

@@ -14,6 +14,6 @@ Zelinsky described the even-ancestor case as straightforward; we include it for 
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_ancestor_density/paper.pdf) · [Lean sources](lean/) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_ancestor_density/paper.pdf) · [Lean sources](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/zelinsky_ancestor_density/verification.md)
 
 The Lean theorem conjecture35_HR_Spiro assumes only the uniform [Hardy–Ramanujan count](https://ramanujan.sirinudi.org/Volumes/published/ram35.html) (1917, Lemma A) and the eventual lower bound implied by [Spiro's asymptotic](https://doi.org/10.1016/0022-314X(85)90012-5) (1985, Theorem 1). Neither external theorem is formalised here; no descendant-count estimate is assumed.

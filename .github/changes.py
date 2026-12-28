@@ -7,7 +7,7 @@ changes.py gate              reads the results of the jobs from NEEDS: every job
 lean      something that Lean compiles, or the way it is compiled
 site      the website itself: all its tests
 pages     only what the website reads from the problems: it is built and read again, and the folder for the public is made
-manifest  the files that a manifest of sums protects
+manifest  the research SHA-256 manifests (check all when a problem changes)
 plan      this very file and the workflow that uses it: then everything is checked too
 
 When it is not known what changed, everything is checked.
@@ -20,6 +20,7 @@ EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
 LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)|site/(trees\.py|threads\.txt)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
 BUTTONS = r"problems/[^/]+/[^/]*paper[^/]*\.pdf"
+MANIFEST = r"problems/[^/]+/.*|\.github/(check_manifests|test_manifests)\.py"
 PAGES = r"RESULTS\.md|\.github/axioms\.lean|problems/[^/]+/lean/.*\.lean|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 
@@ -35,7 +36,7 @@ def needed(files, quoted=frozenset()):
     site = some(SITE)
     # a file that is gone can leave a broken link in a page, and a new paper gives it a button. The page of a proof shows its code
     pages = some(PAGES) or any(f in quoted or k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
-    return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(r"problems/zarankiewicz_rl_14x4/.*"), "plan": False}
+    return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(MANIFEST), "plan": False}
 
 
 def changed(base, head="HEAD", cwd=ROOT):
@@ -51,7 +52,7 @@ def base_of(event, before):
 
 def plan(event, before, cwd=ROOT):
     base = base_of(event, before)
-    if event == "schedule": return {**{k: False for k in CHECKS}, "lean": True}, "the weekly compilation from scratch"
+    if event == "schedule": return {**{k: False for k in CHECKS}, "lean": True, "manifest": True}, "the weekly compilation from scratch and manifest audit"
     if not base or not base.strip("0"): return dict(ALL), "asked for by hand, or without a commit to compare with"
     try: files = changed(base, cwd=cwd)
     except subprocess.CalledProcessError as e: return dict(ALL), "git cannot compare: " + e.stderr.strip()

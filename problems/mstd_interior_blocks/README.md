@@ -15,4 +15,4 @@ Growth under block repetition goes back to [Spohn (1971)](https://doi.org/10.415
 
 Lean checks the identities, the examples, the existence of the affine formulas, the criterion, and the eventual slopes as explicit cell counts. Computability of the intercepts is proved in the archived paper and implemented in Python.
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mstd_interior_blocks/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mstd_interior_blocks/paper.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/mstd_interior_blocks/notes) · [Checks](scripts/)

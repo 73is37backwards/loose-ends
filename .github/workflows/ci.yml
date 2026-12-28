@@ -45,10 +45,11 @@ jobs:
         if: steps.plan.outputs.plan == 'true'
         run: python3 .github/test_changes.py
 
-      - name: Zarankiewicz reproduction manifest
+      - name: Research reproduction manifests
         if: steps.plan.outputs.manifest == 'true'
-        working-directory: problems/zarankiewicz_rl_14x4
-        run: sha256sum --strict -c MANIFEST.sha256
+        run: |
+          python3 .github/test_manifests.py
+          python3 .github/check_manifests.py
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.plan.outputs.pages == 'true'

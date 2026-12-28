@@ -15,4 +15,4 @@ The original paper proves restricted symmetry results for linear $f$ or power $g
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/kahlig_matkowski_harmonic_symmetry/paper.pdf)
 - [Lean proof](lean/main.lean) — all hypotheses, symmetry, strict mean property, and three classical inequalities.
-- [Independent checks](scripts/verify.py) · [Verification record](verification.md).
+- [Independent checks](scripts/verify.py) · [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/kahlig_matkowski_harmonic_symmetry/verification.md).

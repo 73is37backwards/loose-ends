@@ -12,10 +12,10 @@ $$R(z)=\frac{\mathbb P(X+Y\ge2z,\ \min(X,Y)\le z)}{\mathbb P(X+Y\ge2z,\ \min(X,Y
 
 Feldheim and Feldheim proved $\limsup R(z)=\infty$. Steinerberger asked how fast $R$ must grow, with a linear rate as the first guess. Let $\varphi>0$ be nondecreasing with $\varphi(z)=o(z)$.
 
-- Finite mean. Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$. So $R(z)/\sqrt{z\log z}$ is always unbounded, while $R(z)\le\sqrt z(\log z)^\beta$ is possible for every $\beta>1/2$.
+- Finite mean. Some law of finite mean has $R=O(\varphi)$ if and only if $\int_1^\infty\varphi(z)^{-2}dz<\infty$.
 - A single law, any mean. If the integral diverges and $\varphi(2z)=O(\varphi(z))$, then $R=O(\varphi)$ if and only if $1/\mathbb P(X\ge z)=O(\varphi)$.
 
-Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slowly.
+Atoms are allowed.
 
 ## Prior work
 
@@ -27,4 +27,4 @@ Atoms are allowed. Without a condition on the mean, $R$ can grow arbitrarily slo
 Lean proves both statements for the literal ratio, with no external premise. The examples of rates and the remark on slow growth are proved only in the archived paper.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/feldheim_tail_rate/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/feldheim_tail_rate/verification.md) · [Numerical checks](scripts/check.py)

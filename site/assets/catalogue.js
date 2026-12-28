@@ -9,7 +9,7 @@
     ['field', 'Field', c => [c.dataset.field]],
     ['decade', 'Period', c => [decade(c)]],
     ['who', 'Posed by', people],
-    ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Paper and checks']],
+    ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Written proof and checks']],
     ['author', 'Result by', c => [c.dataset.author].filter(Boolean)],
     ['origin', 'Origin', c => [c.dataset.origin], ['New here', 'Goes beyond earlier answers', 'Own proof, not the first', 'Check of an earlier proof']],
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]

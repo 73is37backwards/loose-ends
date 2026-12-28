@@ -58,4 +58,4 @@ No directory or index is authoritative for novelty. Distinguish a source that po
 
 ## Evidence required
 
-In the problem's `verification.md` or PR body, record the search date, original source/version, exact query aliases, source groups checked, relevant matches or lack of matches, inaccessible sources, and the closest prior result with its exact scope and date. Repeat for the final result, including all new corollaries and extensions. An unresolved serious overlap or missing applicable source check blocks a novelty claim. A query returning no result is not a guarantee of priority.
+In the PR body, record the search date, original source/version, exact query aliases, source groups checked, relevant matches or lack of matches, inaccessible sources, and the closest prior result with its exact scope and date. Repeat for the final result, including all new corollaries and extensions. An unresolved serious overlap or missing applicable source check blocks a novelty claim. A query returning no result is not a guarantee of priority.

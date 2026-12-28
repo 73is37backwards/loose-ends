@@ -15,4 +15,4 @@ Demirov–Trifonov already proved maximality of $V_2,V_3$ (Theorem 5) and noted 
 
 Lean checks the residue classification (`maxGD_iff_maximal_residues`) and that the explicit lifts are maximal GD sets containing $V_k$ or $W_k$ (`V_construction`, `W_construction`). That some maximal extension exists is immediate from Zorn's lemma; the explicit description is the result. The algorithm for finding the subgroup is proved in the archived paper and tested by a script.
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/demirov_trifonov_gd_sets/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/demirov_trifonov_gd_sets/paper.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/demirov_trifonov_gd_sets/notes) · [Checks](scripts/)

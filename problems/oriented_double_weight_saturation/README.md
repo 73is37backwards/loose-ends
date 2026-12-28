@@ -13,4 +13,6 @@ Bošković–Keszegh (Claim 3.8) already give bounded saturation when $u=1$ on c
 
 ## Verification and files
 
+The exact carousel cost and parent criterion are formalized; parent identification and the converse use the published critical-tournament classification of [Schmerl–Trotter](https://trotter.math.gatech.edu/papers/83.pdf) in a written argument.
+
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_double_weight_saturation/paper.pdf) · [Lean](lean/) · [Checks](scripts/)

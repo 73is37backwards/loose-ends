@@ -49,8 +49,9 @@ sources:
     location: "https://arxiv.org/abs/2612.00880"
     relationship: "background"
     note: >-
-      States the conjecture (Conjecture 6.1) and verifies it computationally for
-      sizes 3 through 20. Section 2 gives the definitions of DOWs, size,
+      States Conjecture 6.1 and reports exhaustive agreement for sizes 3
+      through 9. Section 4.1 describes random sampling at larger sizes.
+      Section 2 gives the definitions of DOWs, size,
       reductions and the pattern recurrence index; Section 4.1 defines leximin
       DOWs. One of the authors has been sent the written proof and has not
       yet replied.

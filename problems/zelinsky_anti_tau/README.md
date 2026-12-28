@@ -13,4 +13,4 @@ Zelinsky proved the inequality for all sufficiently large integers (Theorem 58).
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_anti_tau/paper.pdf) · [Lean](lean/) · [Independent finite check](scripts/check.py) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_anti_tau/paper.pdf) · [Lean](lean/) · [Independent finite check](scripts/check.py) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/zelinsky_anti_tau/verification.md)

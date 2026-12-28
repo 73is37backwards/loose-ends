@@ -13,6 +13,8 @@ The endpoints are the Poisson and heat maximal operators, proved by [Carneiro–
 
 ## Verification and files
 
+The Lean inequality assumes a family of actual continuous nonnegative unit-mass integrable kernels with the specified Fourier symbol for all positive times. Existence of this family is the classical stable-law theorem ([Nolan, Definition 1.6 and Theorem 1.9](https://edspace.american.edu/jpnolan/wp-content/uploads/sites/1720/2020/09/Chap1.pdf)); it is not formalized here.
+
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/stable_maximal_variation/paper.pdf).
 - [Lean](lean/main.lean): actual Fourier symbol, convolution, unrestricted supremum and Mathlib variation; all new exponents. The continuous stable probability density is specified by its literal standard Fourier characterization; existence of these classical laws and the already established endpoint inequalities are cited.
-- [Independent checks](scripts) · [Verification and priority record](verification.md).
+- [Independent checks](scripts) · [Archived verification and priority record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/stable_maximal_variation/verification.md).

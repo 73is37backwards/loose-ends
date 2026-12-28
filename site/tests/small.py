@@ -295,7 +295,7 @@ def formulas():
 
 NEW = page("Kappa and the constant $c_1$ of a graph with many edges in every one of its very long and winding cycles of odd length, once more", "Someone, arXiv https://arxiv.org/abs/1904.01234 (posted late)", "proved", NONE, "A sum of primes and of divisors of a number.", "Lean."); LAMBDA = page("Lambda", "old [notes](https://example.org/1812/x)", "partial", NONE, "The measure of a function of two variables.", "Paper.")
 MU = page("M" + "any words " * 10 + "sixteen o six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
-MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | - | new |\n| [Mu](problems/beta_two) | So | Lean | - | new |\n| [Epsilon]")]
+MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | [Lambda](problems/lambda) | new |\n| [Mu](problems/beta_two) | So | Lean | - | new |\n| [Epsilon]")]
 OWN = [("site/assets/objects.js", "", "".join(f"  def('{s}', 'Own.', () => 1);\n" for s in README if s not in ("alpha", "beta"))), *((f"site/assets/o/{s}-{t}.avif", "", s + t) for s in README if s not in ("alpha", "beta") for t in ("light", "dark", "light-big", "dark-big"))]
 T, W = "site/problems.txt", "site/answers.txt"; E = "site/experiences.json"
 KAPPA = ("problems/kappa/README.md", "", NEW); LINE = ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | So | Lean | - | new |\n| [Epsilon]")
@@ -329,7 +329,33 @@ def everything():
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")
         for i, (k, change) in enumerate(WRONG.items()): x = (Path(d) / f"w{i}").resolve(); make(x, change); r = run(x, "build.py"); out["wrong: " + k] = r + ("\nIT WROTE" if r[1] != "0" and (x / "site/index.html").exists() else "")
     return "".join(f"=== {k}\n{v.rstrip()}\n\n" for k, v in out.items())
+def companion_links():
+    """Only Extends links assign a companion; its own result takes precedence."""
+    sys.path.insert(0, str(SITE))
+    import data
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d)
+        rows = ("## Proofs\n"
+                "| [Alpha](problems/alpha) | mentions [Beta](problems/beta) | Lean | - | new |\n"
+                "| [Gamma](problems/gamma) | Proof | Lean | [Beta](problems/beta/) | new |\n")
+        f = path / "results.txt"
+        with patch.object(data, "HERE", path):
+            f.write_text(rows)
+            errors = []
+            own, later = data.results(errors)
+            assert not errors and later == {"beta": ("gamma", "Proved")}, (errors, later)
+            f.write_text(rows + "| [Delta](problems/delta) | Proof | Lean | [Beta](problems/beta) | new |\n")
+            errors = []
+            data.results(errors)
+            assert len(errors) == 1 and "companion beta has two result groups" in errors[0], errors
+            f.write_text(f.read_text() + "| [Beta](problems/beta) | Proof | Lean | - | new |\n")
+            errors = []
+            own, later = data.results(errors)
+            assert not errors and "beta" in own, errors
+
 if __name__ == "__main__":
+    companion_links()
     got = everything()
     if sys.argv[1:] == ["accept"]: WANT.write_text(got); print("written:", WANT); sys.exit()
     L = [x[:260] for x in difflib.unified_diff((WANT.read_text() if WANT.exists() else "").splitlines(), got.splitlines(), "small.txt", "now", lineterm="", n=0)]

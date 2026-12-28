@@ -15,4 +15,4 @@ For every odd base $b\ge3$ and positive odd constant $c$, the function $S(n)=c+\
 
 Lean checks both statements from the `Nat.digits` definition: `Happy.swart_beck_conjecture` for consecutive runs and `Happy.finite_cycle_good` for finite sets, using only `propext`, `Classical.choice` and `Quot.sound`. The scripts are finite checks only.
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/augmented_happy_functions/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/augmented_happy_functions/paper.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/augmented_happy_functions/notes) · [Checks](scripts/)

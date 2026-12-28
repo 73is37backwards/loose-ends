@@ -13,7 +13,7 @@ The converse is false. There is a function $f:\mathbb R\to[-\frac12,\frac12]$ su
 - for all $a,d$ the function $r\mapsto f(a+rd)$, $r\in\mathbb Q$, extends to a real analytic function on $\mathbb R$, so the second-order rational variation of $f$ is finite on every $[a,b]$;
 - on no nonempty open interval is $f$ a difference of two Jensen convex functions.
 
-For continuous $f$ the converse holds and follows from the theorem of Riesz.
+For continuous $f$ the converse follows from the classical theorem of Riesz; this is not a new claim.
 
 ## Prior work
 
@@ -26,4 +26,4 @@ For continuous $f$ the converse holds and follows from the theorem of Riesz.
 Lean proves the two bullets above, with no external premise. The remark on continuous functions is not formalized.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_jensen_differences/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/pales_jensen_differences/verification.md) · [Checks](scripts/check.py)

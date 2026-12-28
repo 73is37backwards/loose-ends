@@ -26,4 +26,4 @@ By duality this gives cosine polynomials with prescribed frequencies that are po
 Lean checks the inequality for finite and infinite $A$, the equality case, the circle version with its optimal constant, both existence criteria for positive polynomials, and both bounds for squares, with no external premise. The rephrasing in terms of the supremum of zero-free lengths and the comparison remarks are proved only in the archived paper.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_support_radius/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/steinerberger_support_radius/verification.md) · [Numerical checks](scripts/check.py)

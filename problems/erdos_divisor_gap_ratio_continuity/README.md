@@ -17,4 +17,6 @@ Erdős–Tenenbaum proved existence for bounded functions of consecutive-divisor
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_divisor_gap_ratio_continuity/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+Lean proves the new continuity deduction from the published Erdős–Tenenbaum stopped smooth-part approximation and Hall–Tenenbaum small-ratio bound (1988, §4.6, left-closed bins). The linear upper-end bound also uses the quantitative reciprocal Mertens estimate.
+
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_divisor_gap_ratio_continuity/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/erdos_divisor_gap_ratio_continuity/verification.md) · [Checks](scripts/)

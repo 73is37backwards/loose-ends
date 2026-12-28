@@ -15,4 +15,4 @@ The conjectures strengthen the classical Erdős–Mordell inequality, which rema
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/liu_erdos_mordell/paper.pdf)
 - [Lean proof](lean/main.lean) — a full family of nondegenerate triangles, explicit interior points, distance-to-line formula and both strict inequalities; equivalence of the two bounds.
-- [Independent check](scripts/verify.py) · [Verification record](verification.md).
+- [Independent check](scripts/verify.py) · [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/liu_erdos_mordell/verification.md).

@@ -25,4 +25,4 @@ Questions 6.1 and 6.2 of the source, which ask for a description of all such ope
 Lean proves the answers to the three questions and the stated properties of both examples, with no external premise. It does not include Aczél's theorem, by which the operations in the compact case are quasi-arithmetic means.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/kiss_bisymmetric_reflexivity/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Exact checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/kiss_bisymmetric_reflexivity/verification.md) · [Exact checks](scripts/check.py)

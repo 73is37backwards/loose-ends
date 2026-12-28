@@ -33,7 +33,7 @@ ivan_jaffe_fork_isolate | Exactly $n+2$ sets, for every ground set of $n\ge2$ el
 kahlig_matkowski_harmonic_symmetry | No. Kravatskiy gave an explicit pair of smooth functions yielding a different symmetric mean. The example is verified here in Lean.
 kimberling_moses_complementary | Exactly one pair, with a formula for every term, whenever the two multipliers in the rule share a factor of at least two.
 kiss_bisymmetric_reflexivity | Yes on a closed and bounded interval, if it leaves two points fixed. On every other interval there are counterexamples.
-komornik_loreti_bernstein | Take bumps of the form $\cos^M$, with at most $M$ of them starting in any stretch shorter than $\pi$. The $L^2$ norm of the slope is at most $M$ times the $L^2$ norm of the sum, and that constant cannot be improved.
+komornik_loreti_bernstein | Take bumps of the form $\cos^M$, with at most $M$ of them starting in any stretch shorter than $\pi$. The $L^2$ norm of the slope is at most $M$ times the $L^2$ norm of the sum.
 lamaison_sun_zhou_tight_cycles | Not among the lengths that the edge size $k$ does not divide, once $k$ is large enough: it is exactly $(k-1)^{k-1}/k^k$ for all of them from $k+2$ on. From $k\ge1321$ on this is already so for lengths that share no factor with $k$, and for those of at least $k^2$. Smaller edge sizes remain open.
 lassak_oriented_square | One with side at least $\sqrt{2-\sqrt3}\approx0.518$ times the width of the shape. No larger factor works for every shape.
 lev_ap_covering | For each fixed $n\ge3$, the largest span needed for $n$ points is about $2n^{-1/(n-1)}p^{1-1/(n-1)}$ steps as the prime $p$ grows. The three-point case was already known.
@@ -59,7 +59,7 @@ oneill_spiro_matching | The family that was conjectured, and no other up to rota
 oneill_spiro_s3 | For $n\ge4$ points, at most $3n-8$ triangles suffice. The order is linear, not the conjectured $n\log n$; the exact minimum is unknown.
 oriented_distinct_weight_saturation | For tournaments of at least three points that cannot be decomposed, with one separate arrow added to the blow-up, the number of arrows needed always grows in proportion to the number of points.
 oriented_double_weight_saturation | With parts of at least two points and one separate arrow added, only the carousels keep the count bounded among the tournaments that cannot be decomposed. Their exact minimum is known for large hosts.
-oriented_prime_near_uniform_saturation | For a prime tournament plus a separate arc, with unequal parts and largest under twice the smallest, the count is bounded exactly if one part is smaller, the others equal, and the tournament vertex-transitive.
+oriented_prime_near_uniform_saturation | For a prime tournament on at least three vertices plus a separate arc, with unequal parts and largest under twice the smallest, the count is bounded exactly if one part is smaller, the others equal, and the tournament vertex-transitive.
 oriented_tournament_blowup_saturation | With one separate arrow added to the blow-up, either a fixed number, which is known exactly, or an amount that grows in proportion to the host. A test on the tournament decides which.
 oriented_transitive_weight_saturation | With at least two parts and one separate arrow added to the pattern, exactly $\binom{r+1}{2}$ arrows, where $r$ is the total size of the parts, as soon as the host has enough points.
 oriented_weighted_triangle_saturation | With one separate arrow added and at least two points in each part, only three kinds, up to rotation: $(s,s,u)$ with $u\le s-2$, $(s,s,s-1)$ and $(2u,u,u)$. For all other sizes the count grows without limit.
@@ -87,7 +87,7 @@ tenenbaum_dyadic_occupancy_continuity | Yes. The number of doublings that contai
 tenenbaum_occupancy_full_support | Yes. Each such interval has positive limiting probability, however short it is.
 tenenbaum_occupancy_linear_lower | The share of numbers whose ratio of occupied doublings to divisors is at most $z$ is at least a constant times $z$.
 tenenbaum_occupancy_linear_upper | The share of numbers whose ratio of occupied doublings to divisors is at most $z$ is at most a constant times $z$. The lower bound has the same order.
-truncated_hilbert_variation | Less than conjectured, if only the total variation of the signal is controlled. The proposed bound fails, and the best possible exponent is given.
+truncated_hilbert_variation | Less than conjectured, if only the total variation of the signal is controlled. The proposed bound fails, and Lean proves an obstruction to smaller powers for $1\le p\le2$.
 txgraffiti_0003 | No. Butz already had counterexamples in every positive degree divisible by three. This repository verifies that family in Lean.
 xu_he_lu_cycle_saturation | Liu had already found counterexamples for cycles of lengths 8 and 10. The proposed formula fails throughout its range; when both sides have size at least $4\ell$, the excess above $m+n$ has order $\log\ell$.
 zarankiewicz_rl_14x4 | Exactly 37, under the strengthened recursive form of the rule. A mark is a single cell or a pair of cells, and the number of single cells must be as large as possible (20).

@@ -13,4 +13,6 @@ The proof credits the known Moon–Moser extremal graph for the two-block core. 
 
 ## Verification and files
 
+The written construction uses the published maximal non-Hamiltonicity and hypohamiltonicity of odd flower snarks ([Clark–Entringer](https://doi.org/10.1007/BF02023582), [Fiorini/Goedgebeur–Zamfirescu](https://arxiv.org/abs/1608.07164)). From this folder, run `python3 scripts/verify.py`, `python3 scripts/verify_linear.py` and `python3 scripts/verify_ring.py 431` for finite checks, not a proof of the general theorem.
+
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/xu_he_lu_cycle_saturation/paper.pdf) · [Checks](scripts/) · [Ring paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/xu_he_lu_cycle_saturation/ring.pdf)

@@ -28,4 +28,4 @@ The irregular solutions are unbounded on every interval and are not explicit on 
 Lean proves the three bullets above, with no external premise. There, $k$-convexity of a continuous function means $\Delta_h^{k+1}f\ge0$ for $h\ge0$, and for $k=1$ it is shown to agree with Mathlib's `ConvexOn`.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/szostok_linear_inequalities/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/szostok_linear_inequalities/verification.md) · [Numerical checks](scripts/check.py)

@@ -13,4 +13,6 @@ Our [directed-triangle page](../oriented_weighted_triangle_saturation/) already 
 
 ## Verification and files
 
+The written classification bridge for the explicit Lean certificate uses the two-vertex extension theorem and even-order deletion result in [Belkhechine–Boudabbous, Proposition 2 and Corollary 1](https://arxiv.org/pdf/1007.3049); those inputs are not formalized.
+
 [Earlier two-card paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_distinct_weight_saturation/paper.pdf) · [Earlier Lean proof](lean/main.lean) · [All-prime paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oriented_distinct_weight_saturation/all-prime-paper.pdf) · [Lean theorem](lean/all_prime.lean)

@@ -13,7 +13,7 @@ $$\int_a^b\Bigl(\frac1x\int_a^xf\Bigr)^p dx\le d(a,b)\int_a^bf^p dx,\qquad f\ge0
 Bolmarcich proved that $q^p-d(a,b)$ has order $\ln^{-2}(b/a)$ for long intervals and conjectured the coefficient. Gadjev, for $1<p<2$, asked for the expansion $q^p\bigl(1-A(p)\ln^{-2}(b/a)+o(\ln^{-2}(b/a))\bigr)$ with an explicit $A(p)$. We prove, for all $p>1$:
 
 - Exact formula. $d(a,b)=1/\mu$, where $\mu>q^{-p}$ is the unique solution of $\int_0^\infty\frac{ds}{\mu-(p-1)s+(p-1)s^q}=\ln\frac ba$. Equality with a finite right side holds exactly for the nonnegative multiples of one explicit function, up to equality almost everywhere.
-- Asymptotics. $\ln^2(b/a)\bigl(q^p-d(a,b)\bigr)\to2\pi^2q^{p+1}$ as $b/a\to\infty$, that is, $A(p)=2\pi^2q$. The archived paper also gives the next term.
+- Asymptotics. $\ln^2(b/a)\bigl(q^p-d(a,b)\bigr)\to2\pi^2q^{p+1}$ as $b/a\to\infty$, that is, $A(p)=2\pi^2q$.
 
 Both hold with a power weight $x^\theta$ on both sides, the first for all real $\theta$ and the second for $\theta<p-1$ with the corresponding constants.
 
@@ -29,4 +29,4 @@ Both hold with a power weight $x^\theta$ on both sides, the first for all real $
 Lean proves the exact formula, existence and uniqueness of $\mu$, that equality with a finite right side holds, among measurable $f\ge0$, exactly for the nonnegative multiples, almost everywhere, of one positive function, and the limit, for all weights as above and with no external premise. The explicit form of the extremal function is used inside the Lean proof but is not part of the final statement. The next term of the expansion and the short-interval asymptotics are proved only in the archived paper.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/hardy_finite_interval/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/hardy_finite_interval/verification.md) · [Numerical checks](scripts/check.py)

@@ -15,4 +15,4 @@ Eberhard's Theorem 1.6 gave a binary example ($k=1$); his §4 reported that no n
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/eberhard_nonschurian_cameron/paper.pdf) · [Lean](lean/main.lean) · [Independent finite check](scripts/check_smallest.js) · [Review and reproducibility](verification.md). Lean checks the two theorems using actual tuples of $k$-sets and actual intermediate-vertex counts; the finite test is supplementary.
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/eberhard_nonschurian_cameron/paper.pdf) · [Lean](lean/main.lean) · [Independent finite check](scripts/check_smallest.js) · [Archived review and reproducibility](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/eberhard_nonschurian_cameron/verification.md). Lean checks the two theorems using actual tuples of $k$-sets and actual intermediate-vertex counts; the finite test is supplementary.
