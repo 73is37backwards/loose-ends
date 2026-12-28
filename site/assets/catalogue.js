@@ -24,7 +24,7 @@
   /* ---- menus ---- */
   function drop(label, cls) {
     const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d'); p.setAttribute('role', 'menu'); p.setAttribute('aria-label', label); d.append(p);
-    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); loose(v && p.classList.contains('wide') ? p : null); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
+    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); /* the focus leaves a menu when the next one is already open: closing it again must not touch the bar */ else if (!p.classList.contains('open')) return; b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); loose(v && p.classList.contains('wide') ? p : null); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
     /* a menu that is still opening cannot take the focus: try again in the next frame, not after a guessed time */
     const enter = k => { const x = p.querySelector('.opt'); x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
     b.onclick = e => o.open(!p.classList.contains('open'), e.detail === 0);
