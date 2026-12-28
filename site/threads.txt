@@ -13,6 +13,50 @@ croot_fourier_restriction CrootRestriction.cis_nat: CrootRestriction.cis_zero
 croot_fourier_restriction CrootRestriction.norm_geom_le: CrootRestriction.norm_cis
 croot_fourier_restriction CrootRestriction.norm_geom_mul_chord: CrootRestriction.norm_cis
 croot_fourier_restriction CrootRestriction.orthogonality: CrootRestriction.cis_zero
+dow_recurrence_index DOW.Adj.not_symm: DOW.adj_nil
+dow_recurrence_index DOW.Adj.unique_right: DOW.adj_nil
+dow_recurrence_index DOW.IsDOW.blocks_unique: DOW.getElem_blocks_nil
+dow_recurrence_index DOW.IsDOW.expand: -DOW.IsDOW.filter
+dow_recurrence_index DOW.IsDOW.flag: DOW.two_le_count
+dow_recurrence_index DOW.IsDOW.mem_occ_iff: DOW.getElem_blocks_nil DOW.length_blocks
+dow_recurrence_index DOW.IsDOW.pos_eq: DOW.two_le_count
+dow_recurrence_index DOW.adj_append: DOW.adj_nil
+dow_recurrence_index DOW.adj_flatten: DOW.adj_nil
+dow_recurrence_index DOW.adj_map_iff: DOW.Adj.mem_left DOW.Adj.mem_right
+dow_recurrence_index DOW.adj_occ: DOW.bdryB_iff
+dow_recurrence_index DOW.adj_range_map: DOW.adj_nil
+dow_recurrence_index DOW.adj_singleton: DOW.adj_nil
+dow_recurrence_index DOW.anyN_iff: DOW.anyP_iff
+dow_recurrence_index DOW.bdryB_map: DOW.anyP_iff
+dow_recurrence_index DOW.bdryB_of_olink: DOW.Adj.mem_left DOW.Adj.mem_right DOW.anyP_iff DOW.getElem_blocks_nil
+dow_recurrence_index DOW.blocks_append: -DOW.blocks_cons
+dow_recurrence_index DOW.blocks_congr: -DOW.blocks_cons
+dow_recurrence_index DOW.blocks_congr_fun: -DOW.blocks_cons
+dow_recurrence_index DOW.blocks_map: -DOW.blocks_cons
+dow_recurrence_index DOW.canonize_keys: DOW.length_blocks
+dow_recurrence_index DOW.exists_of_mem: DOW.IsCanon.canonize_eq DOW.IsDOW.map_injOn
+dow_recurrence_index DOW.expand_trivial: -DOW.blocks_cons
+dow_recurrence_index DOW.filter_blocks: -DOW.blocks_cons
+dow_recurrence_index DOW.getElem_blocks: -DOW.blocks_cons DOW.length_blocks
+dow_recurrence_index DOW.getElem_blocks_nil: DOW.length_blocks
+dow_recurrence_index DOW.headOf_blocks: DOW.length_blocks
+dow_recurrence_index DOW.inner_iff_adj: DOW.Adj.mem_left DOW.Adj.mem_right
+dow_recurrence_index DOW.label_eq_of_olink: DOW.Adj.mem_left DOW.Adj.mem_right DOW.getElem_blocks_nil
+dow_recurrence_index DOW.label_mem_of_mem_blocks: -DOW.blocks_cons
+dow_recurrence_index DOW.lastOf_blocks: DOW.length_blocks
+dow_recurrence_index DOW.length_le_eight: DOW.Adj.infix DOW.anyP_iff
+dow_recurrence_index DOW.occ_merge_N: -DOW.blocks_cons
+dow_recurrence_index DOW.occ_merge_P: -DOW.blocks_cons
+dow_recurrence_index DOW.occ_split: -DOW.blocks_cons
+dow_recurrence_index DOW.partner_inj: DOW.Adj.not_symm
+dow_recurrence_index DOW.pattern_label: DOW.Adj.infix
+dow_recurrence_index DOW.pi2_iff: DOW.SC.filter
+dow_recurrence_index DOW.reducesIn_map: DOW.Reduces.subset DOW.reducesIn_zero
+dow_recurrence_index DOW.reduces_expand_filter: -DOW.blocks_cons
+dow_recurrence_index DOW.sc_iff_norm: DOW.Adm.pos DOW.IsDOW.eq_pair DOW.SC.map DOW.SC.ne_nil DOW.SC.of_map
+dow_recurrence_index DOW.skeleton_unique: DOW.adj_iff_getElem DOW.length_blocks
+dow_recurrence_index DOW.wlink_map: DOW.adj_iff_getElem
+dow_recurrence_index DOW.wordOf_mem: DOW.IsCanon.toFinset DOW.IsDOW.expand DOW.IsDOW.length_eq
 eberhard_nonschurian_cameron Cameron.Blocks.cameron_four_block_coherent: Cameron.Blocks.Move.place_rev Cameron.Blocks.Move.valid_rev
 eberhard_nonschurian_cameron Cameron.Blocks.evenMove_splitStrong: Cameron.Blocks.Move.place_rev Cameron.Blocks.Move.valid_rev
 eberhard_nonschurian_cameron Cameron.Blocks.even_shift_realized: Cameron.Blocks.Move.place_rev Cameron.Blocks.Move.valid_rev
