@@ -154,6 +154,13 @@ def problem(s):
 """ + FOOT + "</body></html>\n"
     write(f"p/{s}.html", page)
 TREES = {}
+def first(s, T):
+    """what the page of a proof says when it opens, as tell() in climb.js writes it: nothing moves when the proof arrives"""
+    D = json.loads(T["text"]); A, H = D["all"], D["heads"]; many = len(H) > 1; p = A[H[0]]; up = len(H) if many else len(p["u"]); down = 0 if many else sum(H[0] in q["u"] for q in A); n = sum(q["k"] == "theorem" for q in A)
+    name = "The result" if many else re.sub(r"(?<=[._])(?=.)", "<wbr>", esc(p["n"].split(".")[-1])); path = D["files"][0 if many else p["f"]]; file = re.sub(r"^problems/(\w+)/lean/", lambda m: "" if m[1] == s else m[1] + "/", path)
+    where = f'<a href="{GH}tree/main/problems/{s}/lean">On GitHub</a>' if many else f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'; off = " disabled"
+    tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
+    return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, tray, f"{0 if many else 1} of {n}", off if n + many == 1 else ""
 def proof(s):
     """the page that shows what a proof in Lean hangs from. Reading the code takes a while, so what was read stays until the code changes"""
     d = meta[s]; T = READ[s]
@@ -162,13 +169,14 @@ def proof(s):
     for f in json.loads(T["text"])["files"]: OUT["assets/t/" + trees.leaf(f)] = (ROOT / f).read_text()      # the files that the page shows beside the mobile
     dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[d["outcome"]]
     # one screen that does not scroll: no foot, and the bar at the top takes its own place
+    title, where, tray, spot, last = first(s, T)
     page = head(esc("The proof: " + d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(f"What holds up the answer to: {d['q']} {told}, each hanging from the ones that it uses, read from the Lean code."), "../", extra=("proof", "tree", "climb"), base=FLAT).replace('<html lang="en">', '<html lang="en" class="app">').replace('class="nav"', f'class="nav solid" {tint(d)}')
     write(f"p/{s}-proof.html", page + f"""<main id="main" {tint(d)}><div class="climb" id="proof" data-tree="../assets/t/{s}.json" data-at="{GH}blob/main/" data-code="{GH}tree/main/problems/{s}/lean" data-colour="{dot}"{" data-loose" if d["outcome"] == "Partial" else ""}>
 <section id="piece" aria-label="The Lean code"><div class="of"><p class="tag {d["outcome"].lower()}"><a href="{s}.html">{d["outcome"]}</a></p><h1><a href="{s}.html">{esc(d["q"])}</a></h1></div>
-<div class="about" aria-live="polite"><h2>The proof</h2></div><p class="place"><a href="{GH}tree/main/problems/{s}/lean">On GitHub</a></p><div class="tray" role="group" aria-label="What to read"><button type="button" aria-pressed="true">Its file</button><button type="button" aria-pressed="false">Hangs from</button><button type="button" aria-pressed="false">Holds</button><button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button></div><div class="pane" tabindex="0" role="region" aria-label="What is read"></div></section>
+<div class="about" aria-live="polite">{title}</div><p class="place">{where}</p><div class="tray" role="group" aria-label="What to read">{tray}<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button></div><div class="pane" tabindex="0" role="region" aria-label="What is read"></div></section>
 <div class="sight"><canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrow up goes to what holds a piece, the arrow down to what hangs from it, and Home to the result"></canvas><canvas id="whole" aria-hidden="true" hidden></canvas></div>
-<div class="hold"><div class="tray" role="group" aria-label="How much of the proof"><button type="button" aria-pressed="true">Piece by piece</button><button type="button" aria-pressed="false">The whole proof</button></div><p id="spot"></p>
-<div class="steer"><button class="btn line" type="button" id="home" disabled><i class="{dot}"></i>Back to the result</button><button class="btn line" type="button" id="back" disabled>Back</button><button class="btn line" type="button" id="next">Next</button></div></div>
+<div class="hold"><div class="tray" role="group" aria-label="How much of the proof"><button type="button" aria-pressed="true">Piece by piece</button><button type="button" aria-pressed="false">The whole proof</button></div><p id="spot">{spot}</p>
+<div class="steer"><button class="btn line" type="button" id="home" disabled><i class="{dot}"></i>Back to the result</button><button class="btn line" type="button" id="back" disabled>Back</button><button class="btn line" type="button" id="next"{last}>Next</button></div></div>
 </div></main>
 </body></html>
 """)

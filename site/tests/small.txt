@@ -2953,15 +2953,15 @@ theorem x : 1 &lt; 2</code>
 </h1>
 </div>
 <div class="about" aria-live="polite">
-<h2>The proof</h2>
+<h2>The result</h2>
 </div>
 <p class="place">
 <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean">On GitHub</a>
 </p>
 <div class="tray" role="group" aria-label="What to read">
-<button type="button" aria-pressed="true">Its file</button>
-<button type="button" aria-pressed="false">Hangs from</button>
-<button type="button" aria-pressed="false">Holds</button>
+<button type="button" aria-pressed="false" disabled>Its file</button>
+<button type="button" aria-pressed="true">Hangs from 2</button>
+<button type="button" aria-pressed="false" disabled>Holds 0</button>
 <button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
@@ -2978,8 +2978,7 @@ theorem x : 1 &lt; 2</code>
 <button type="button" aria-pressed="true">Piece by piece</button>
 <button type="button" aria-pressed="false">The whole proof</button>
 </div>
-<p id="spot">
-</p>
+<p id="spot">0 of 38</p>
 <div class="steer">
 <button class="btn line" type="button" id="home" disabled>
 <i class="red">
@@ -3281,15 +3280,15 @@ written by hand
 </h1>
 </div>
 <div class="about" aria-live="polite">
-<h2>The proof</h2>
+<h2 translate="no">end</h2>
 </div>
 <p class="place">
-<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean">On GitHub</a>
+<a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/one.lean#L4">one.lean, line 4</a>
 </p>
 <div class="tray" role="group" aria-label="What to read">
 <button type="button" aria-pressed="true">Its file</button>
-<button type="button" aria-pressed="false">Hangs from</button>
-<button type="button" aria-pressed="false">Holds</button>
+<button type="button" aria-pressed="false">Hangs from 1</button>
+<button type="button" aria-pressed="false" disabled>Holds 0</button>
 <button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
@@ -3306,8 +3305,7 @@ written by hand
 <button type="button" aria-pressed="true">Piece by piece</button>
 <button type="button" aria-pressed="false">The whole proof</button>
 </div>
-<p id="spot">
-</p>
+<p id="spot">1 of 2</p>
 <div class="steer">
 <button class="btn line" type="button" id="home" disabled>
 <i class="leaf">
