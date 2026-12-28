@@ -94,6 +94,7 @@
 
 | Problem | Result | Verification | Extends |
 | :--- | :--- | :--- | :--- |
+| [Lamaison–Sun–Zhou, Problem 7.1 (2026)](problems/lamaison_sun_zhou_tight_cycles) | Exact $(k-2)$-uniform Turán density $(k-1)^{k-1}/k^k$ for every $k\ge2^{61440}$ and every $\ell\ge k+2$ with $k\nmid\ell$; also for $k\ge1321$ if $\gcd(k,\ell)=1$ or $\ell\ge k^2$ (nondivisible); full range remains open | Lean for the finite palette bound and transfer; published density characterization, lower bound and homomorphism closure explicit | - |
 | [Erdős #610 (1992)](problems/erdos_0610) | Every $n$-vertex graph has clique-transversal number at most $n-\frac1{256}\sqrt{n\log n/\log\log n}$ for $n\geq 2^{65536}$; it improves the savings in two earlier proofs of the first assertion, by Kravatskiy and Yanitski; stronger requested order not proved here | Lean | - |
 | [Erdős #176](problems/erdos_0176) | For fixed $0<c<1$, the Gram argument gives $N(k,c\sqrt{k})=O_c(k^2)$. The [Davis result](https://itsdavis.com/solved-conjectures/results/erdos-176-proportional/paired-scales/) treats a different, proportional threshold; [Perez-Valseca](https://github.com/alejandroperezvalseca/erdos-176) credits the Gram argument and later reported the sharper $N(k,2)\le k^2$ | Written proofs + checks | - |
 | [Erdős #727](problems/erdos_0727) | Already known; formalization of the September candidate proofs for $k=2,3$ and their explicit family bounds | Checked partial; later claim for all $k$ announced | - |
