@@ -1,6 +1,6 @@
 # Asymmetric Balog–Szemerédi problem
 
-**Source:** [Croot–Lev (2007), Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16), contributed by Terence Tao.  
+**Source:** [Croot–Lev (2007), Problem 4.9](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=16), contributed by Terence Tao.\
 **Status:** Refuted.
 
 ## Statement and result

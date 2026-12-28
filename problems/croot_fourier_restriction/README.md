@@ -1,7 +1,6 @@
 # Croot's Fourier restriction problem
 
-**Source:** [Croot–Lev (2007), Problem 7.7, p. 24 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).
-
+**Source:** [Croot–Lev (2007), Problem 7.7, p. 24 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).\
 **Status:** Refuted, even for indicators.
 
 ## Statement and result

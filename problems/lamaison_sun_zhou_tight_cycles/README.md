@@ -1,7 +1,6 @@
 # Uniform Turán densities of tight cycles for sufficiently large uniformity
 
-**Source:** Ander Lamaison, Guowei Sun and Wenling Zhou, *Uniform Turán densities of tight cycles in hypergraphs* (2026), §7, Problem 7.1 ([arXiv:2612.14943v1](https://arxiv.org/abs/2612.14943v1)).
-
+**Source:** Ander Lamaison, Guowei Sun and Wenling Zhou, *Uniform Turán densities of tight cycles in hypergraphs* (2026), §7, Problem 7.1 ([arXiv:2612.14943v1](https://arxiv.org/abs/2612.14943v1)).\
 **Status:** Partial solution: proved for every sufficiently large uniformity and all admissible cycle lengths. Lean checks the new finite palette theorem and the transfer using explicit published density premises.
 
 ## Statement and result

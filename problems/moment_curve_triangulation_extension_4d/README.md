@@ -1,7 +1,7 @@
 # Optimal triangulation extension in dimensions three and four
 
-**Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).  
-**Status:** Solved in dimensions three and four; written proof and computational checks, with a Lean core.
+**Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).\
+**Status:** Proved in dimensions three and four; written proof and computational checks, with a Lean core.
 
 ## Statement and result
 

@@ -1,7 +1,6 @@
 # Zelinsky (2002), Conjecture 35: descendant densities
 
-**Source:** J. Zelinsky, [Tau Numbers: A Partial Proof of a Conjecture and Other Results](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf), Journal of Integer Sequences 5 (2002), Article 02.2.8, p. 10.
-
+**Source:** J. Zelinsky, [Tau Numbers: A Partial Proof of a Conjecture and Other Results](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf), Journal of Integer Sequences 5 (2002), Article 02.2.8, p. 10.\
 **Status:** Proved. Lean verifies the new argument from two explicitly stated classical estimates.
 
 ## Statement and result

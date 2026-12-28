@@ -1,7 +1,7 @@
 # Exact oriented saturation for weighted transitive blow-ups
 
-**Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/html/2610.18600v1#S3).  
-**Status:** Exact eventual value for all positive weights; checked in Lean.
+**Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/html/2610.18600v1#S3).\
+**Status:** Proved. Exact eventual value for all positive weights; checked in Lean.
 
 ## Statement and result
 

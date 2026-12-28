@@ -1,7 +1,7 @@
 # The remaining Hardy cases for mixed power means
 
-**Source:** [Pasteczka (2015), Section 3.1, p. 172](https://doi.org/10.5486/PMD.2015.7112).  
-**Status:** Exact Hardy-property classification completed; sharp constant on the geometric-inner boundary.
+**Source:** [Pasteczka (2015), Section 3.1, p. 172](https://doi.org/10.5486/PMD.2015.7112).\
+**Status:** Proved. Exact Hardy-property classification completed; sharp constant on the geometric-inner boundary.
 
 ## Statement and result
 

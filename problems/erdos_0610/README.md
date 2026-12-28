@@ -1,7 +1,7 @@
 # Erdős #610: clique transversals
 
-**Source:** P. Erdős, T. Gallai and Zs. Tuza, [Covering the cliques of a graph with vertices](https://doi.org/10.1016/0012-365X(92)90681-5), Discrete Mathematics 108 (1992), 279–289, p. 280; [Erdős Problems #610](https://www.erdosproblems.com/610).  
-**Status:** Stronger bound than the two earlier proofs of the first assertion of #610, by Kravatskiy and Yanitski. The stronger requested order remains unresolved by this proof.
+**Source:** P. Erdős, T. Gallai and Zs. Tuza, [Covering the cliques of a graph with vertices](https://doi.org/10.1016/0012-365X(92)90681-5), Discrete Mathematics 108 (1992), 279–289, p. 280; [Erdős Problems #610](https://www.erdosproblems.com/610).\
+**Status:** Partial. Stronger bound than the two earlier proofs of the first assertion of #610, by Kravatskiy and Yanitski. The stronger requested order remains unresolved by this proof.
 
 ## Statement and result
 

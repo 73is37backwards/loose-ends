@@ -7,7 +7,7 @@ changes.py gate              reads the results of the jobs from NEEDS: every job
 lean      something that Lean compiles, or the way it is compiled
 site      the website itself: all its tests
 pages     only what the website reads from the problems: it is built and read again, and the folder for the public is made
-manifest  the research SHA-256 manifests (check all when a problem changes)
+manifest  the research SHA-256 manifests and problem README contract
 plan      this very file and the workflow that uses it: then everything is checked too
 
 When it is not known what changed, everything is checked.
@@ -20,7 +20,7 @@ EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
 LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)|site/(trees\.py|threads\.txt)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
 BUTTONS = r"problems/[^/]+/[^/]*paper[^/]*\.pdf"
-MANIFEST = r"problems/[^/]+/.*|\.github/(check_manifests|test_manifests)\.py"
+MANIFEST = r"problems/[^/]+/.*|\.github/(check_manifests|test_manifests|check_readmes|test_readmes)\.py|templates/problem-readme\.md|site/(data\.py|results\.txt)"
 PAGES = r"RESULTS\.md|\.github/axioms\.lean|problems/[^/]+/lean/.*\.lean|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 

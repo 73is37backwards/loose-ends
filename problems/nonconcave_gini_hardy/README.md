@@ -1,6 +1,6 @@
 # The exact Hardy constant of nonconcave Gini means
 
-**Source:** [Páles–Pasteczka (2023), Section 2.2, p. 198](https://doi.org/10.7153/mia-2023-26-15); [2021 preprint, p. 4](https://arxiv.org/abs/2112.01976).  
+**Source:** [Páles–Pasteczka (2023), Section 2.2, p. 198](https://doi.org/10.7153/mia-2023-26-15); [2021 preprint, p. 4](https://arxiv.org/abs/2112.01976).\
 **Status:** Already known; proved again here and checked in Lean, for every pair of negative parameters, including equal ones.
 
 ## Statement and result

@@ -1,7 +1,6 @@
 # Nontrivial balanced beta designs and perfect codes in odd graphs
 
-**Source:** Bannai–Noda, *Some Bounds for the Number of Blocks III* (2016), §6, Problem 3 ([arXiv:1404.3821v2](https://arxiv.org/abs/1404.3821)); Godsil, *Problems in Algebraic Combinatorics* (1995), §9, p. 13 ([DOI 10.37236/1224](https://doi.org/10.37236/1224)).
-
+**Source:** Bannai–Noda, *Some Bounds for the Number of Blocks III* (2016), §6, Problem 3 ([arXiv:1404.3821v2](https://arxiv.org/abs/1404.3821)); Godsil, *Problems in Algebraic Combinatorics* (1995), §9, p. 13 ([DOI 10.37236/1224](https://doi.org/10.37236/1224)).\
 **Status:** Proved for the nontrivial balanced case. Lean checks all new steps with explicit published analytic premises.
 
 ## Statement and result

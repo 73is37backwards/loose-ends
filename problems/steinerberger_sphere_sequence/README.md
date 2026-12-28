@@ -1,7 +1,7 @@
 # Steinerberger §15: one optimal sequence on the sphere
 
-**Source:** Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).  
-**Status:** Unconditional explicit solution of the all-prefix construction question, simultaneously for every distance power $0<\alpha<2$, and the same sequence has optimal-order separation and covering radius at every prefix. The separate greedy-sequence question is not asserted.
+**Source:** Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).\
+**Status:** Proved; one explicit all-prefix sequence for all $0<\alpha<2$, with optimal-order separation and covering radius. The separate greedy question remains outside the result.
 
 ## Statement and result
 

@@ -1,6 +1,6 @@
 # Nathanson: intersections of semigroup powers
 
-**Source:** [Nathanson, Problem 10 (v3; Problem 8 in v2)](https://arxiv.org/abs/2604.04781v3).  
+**Source:** [Nathanson, Problem 10 (v3; Problem 8 in v2)](https://arxiv.org/abs/2604.04781v3).\
 **Status:** Already known; proved again here and checked in Lean. Intrinsic characterization, published after TrureTuring.
 
 ## Statement and result

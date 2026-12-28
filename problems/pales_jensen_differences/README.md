@@ -1,8 +1,7 @@
 # Páles' problem on differences of Jensen convex functions
 
-**Source:** Zs. Páles, *Problem 2*, in: Report of Meeting, The Thirteenth Katowice–Debrecen Winter Seminar, [Ann. Math. Sil. 27 (2013)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14008), pp. 120–121.
-
-**Status:** Solved. The answer is negative on every nonempty open interval, even for bounded functions.
+**Source:** Zs. Páles, *Problem 2*, in: Report of Meeting, The Thirteenth Katowice–Debrecen Winter Seminar, [Ann. Math. Sil. 27 (2013)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14008), pp. 120–121.\
+**Status:** Refuted on every nonempty open interval, even for bounded functions.
 
 ## Statement and result
 

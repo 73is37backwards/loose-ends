@@ -1,6 +1,6 @@
 # Stable maximal operators and total variation
 
-**Source:** Carneiro, Finder and Sousa, [*On the variation of maximal operators of convolution type II*](https://arxiv.org/abs/1512.02715v1) (2015; published 2018), §1.2, p. 741.  
+**Source:** Carneiro, Finder and Sousa, [*On the variation of maximal operators of convolution type II*](https://arxiv.org/abs/1512.02715v1) (2015; published 2018), §1.2, p. 741.\
 **Status:** Proved (the one-dimensional total variation question).
 
 ## Statement and result

@@ -1,8 +1,7 @@
 # The Komornik–Loreti conjecture
 
-**Source:** V. Komornik, P. Loreti, *A Bernstein type inequality*, [arXiv:1003.1278](https://arxiv.org/abs/1003.1278) (2010), Conjecture 2.1.
-
-**Status:** The conjecture is true for every $M$; checked in Lean.
+**Source:** V. Komornik, P. Loreti, *A Bernstein type inequality*, [arXiv:1003.1278](https://arxiv.org/abs/1003.1278) (2010), Conjecture 2.1.\
+**Status:** Proved for every $M$; checked in Lean.
 
 ## Statement and result
 

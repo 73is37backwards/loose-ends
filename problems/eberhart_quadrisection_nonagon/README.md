@@ -1,7 +1,7 @@
 # Eberhart's odd-polygon quadrisection conjecture
 
-**Source:** C. Eberhart, [Revisiting the quadrisection problem of Jacob Bernoulli](https://arxiv.org/abs/1611.06658), Conjecture 1, §6 (2016; Forum Geometricorum 18 (2018), 7–16). The global conjecture was repeated in [A model for the space of convex quadrilaterals](https://arxiv.org/abs/2609.26961), §5 (September 2026).  
-**Status:** Unconditional counterexample refuting finiteness (and hence the $2n+1$ upper bound) for convex odd-gons; independent strengthening of [Seamons's earlier pentagon refutation](https://doi.org/10.5281/zenodo.23462455) (20 October 2026). The assertion concerning polygons sufficiently close to regular is not resolved here.
+**Source:** C. Eberhart, [Revisiting the quadrisection problem of Jacob Bernoulli](https://arxiv.org/abs/1611.06658), Conjecture 1, §6 (2016; Forum Geometricorum 18 (2018), 7–16). The global conjecture was repeated in [A model for the space of convex quadrilaterals](https://arxiv.org/abs/2609.26961), §5 (September 2026).\
+**Status:** Refuted; even finiteness fails for a convex odd-gon. The separate near-regular assertion remains open.
 
 ## Statement and result
 

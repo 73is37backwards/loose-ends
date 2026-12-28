@@ -1,7 +1,7 @@
 # Fu–Li: full scalar reverse Rogozin inequality
 
-**Source:** Zhen Fu and Jiange Li, [A reverse entropy power inequality for i.i.d. log-concave random variables](https://arxiv.org/abs/2510.09206v4), Theorem 1.2 and Remark 1.3 (2026 revision).  
-**Status:** Unconditional sharp solution of the arbitrary independent scalar summand question; the multidimensional extension is not claimed.
+**Source:** Zhen Fu and Jiange Li, [A reverse entropy power inequality for i.i.d. log-concave random variables](https://arxiv.org/abs/2510.09206v4), Theorem 1.2 and Remark 1.3 (2026 revision).\
+**Status:** Proved. Unconditional sharp solution of the arbitrary independent scalar summand question; the multidimensional extension is not claimed.
 
 ## Statement and result
 

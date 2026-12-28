@@ -1,6 +1,6 @@
 # Oriented saturation with one doubled tournament class
 
-**Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
+**Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).\
 **Status:** Proved for the stated weights and prime bases; Lean plus external classification.
 
 ## Statement and result

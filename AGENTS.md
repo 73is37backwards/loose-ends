@@ -7,6 +7,8 @@
 | Path | Purpose |
 | :--- | :--- |
 | [README.md](README.md) | Project landing page; link to the index rather than duplicating it. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Practical contribution guide for humans and agents. |
+| [templates/problem-readme.md](templates/problem-readme.md) | Required problem-page structure. |
 | [RESULTS.md](RESULTS.md) | Results that are new here: two per row, each with its name and an icon for proved, refuted or partial. |
 | [site/results.txt](site/results.txt) | Complete index of the problem folders (a row per result group, including links to companion developments), read by the website. |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
@@ -18,13 +20,13 @@ Keep this file static: no triage, dates, session logs, or problem-specific findi
 
 ## Problem pages
 
-Use a title, a `Source` line and a `Status` line, followed by the sections below. When the main result had been proved before, the status starts with “Already known” and the problem stays out of `RESULTS.md`; the website keeps it.
+Use [the problem README template](templates/problem-readme.md): a title, a compact source/status preamble and exactly the three sections below, in order. Separate metadata lines with Markdown hard breaks. Begin Status with `Proved`, `Refuted`, `Partial` or `Already known`, matching the index classification; qualify the exact scope briefly. When the main result had been proved before, use “Already known” and keep the problem out of `RESULTS.md`; the website keeps it.
 
 1. Statement and result: the question, what the result settles, important hypotheses and what remains open.
 2. Prior work: the closest published or independent work and the difference from the result here. Link primary sources.
 3. Verification and files: label exactly what Lean, an analytic proof, or a program checks. Link to artefacts rather than copying signatures, full proof sketches, command transcripts or inventories.
 
-Prefer a single screen of text; move longer material to linked detail pages grouped by topic. Do not remove citations, historical attribution, or disclosures required by a publication venue.
+Prefer about 150–250 words, not a hard limit. Avoid repeating the result or references between sections, but never omit a hypothesis, exception, precise source, prior credit, formal premise or verification limitation merely to shorten a page. For unsigned results, link existing archived evidence or the PR rather than adding long notes. Do not remove citations, historical attribution, or disclosures required by a publication venue. The structure is checked by `python3 .github/check_readmes.py`.
 
 ## Authorship and papers
 

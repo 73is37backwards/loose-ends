@@ -1,6 +1,6 @@
 # Squares of prescribed orientation in convex bodies
 
-**Source:** [Marek Lassak (2017), p. 23](https://doi.org/10.4064/cm6856-7-2016).  
+**Source:** [Marek Lassak (2017), p. 23](https://doi.org/10.4064/cm6856-7-2016).\
 **Status:** Proved, with the sharp constant.
 
 ## Statement and result

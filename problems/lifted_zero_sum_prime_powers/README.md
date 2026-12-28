@@ -1,6 +1,6 @@
 # Sharp lifted zero-sum constants at prime powers
 
-**Source:** [Li–Ling–Sun–Zhu, Question 3.1](https://arxiv.org/abs/2610.19965v1).  
+**Source:** [Li–Ling–Sun–Zhu, Question 3.1](https://arxiv.org/abs/2610.19965v1).\
 **Status:** Partial; all ranks and prime powers proved.
 
 ## Statement and result

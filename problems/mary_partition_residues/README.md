@@ -1,7 +1,7 @@
 # Residue classification of integer-base partitions
 
-**Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).  
-**Status:** Complete classification for prime-supported moduli. Earlier work answered Żmija’s Problem 7.2 and refuted the first question of Zindulka’s Problem 2.
+**Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).\
+**Status:** Proved. Complete classification for prime-supported moduli. Earlier work answered Żmija’s Problem 7.2 and refuted the first question of Zindulka’s Problem 2.
 
 ## Statement and result
 

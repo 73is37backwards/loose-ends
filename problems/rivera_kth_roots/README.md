@@ -1,7 +1,7 @@
 # Rivera's conjecture on kth roots of permutations
 
-**Source:** [Rivera, Conjecture 1.4](https://arxiv.org/abs/2611.38356v1).  
-**Status:** Already known; independent proof for positive $k$, checked in Lean.  
+**Source:** [Rivera, Conjecture 1.4](https://arxiv.org/abs/2611.38356v1).\
+**Status:** Already known; independent proof for positive $k$, checked in Lean.\
 **Author:** Álex Lidón Murcia
 
 ## Statement and result

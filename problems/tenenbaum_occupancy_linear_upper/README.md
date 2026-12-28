@@ -1,7 +1,7 @@
 # Tenenbaum: matching linear bounds for dyadic divisor occupancy
 
-**Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Order of magnitude determined: the limiting CDF is bounded above and below by positive constant multiples of z.
+**Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).\
+**Status:** Proved. Order of magnitude determined: the limiting CDF is bounded above and below by positive constant multiples of z.
 
 ## Statement and result
 

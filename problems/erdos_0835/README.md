@@ -1,7 +1,7 @@
 # Erdős #835
 
-**Source:** [Erdős Problems #835](https://www.erdosproblems.com/835).  
-**Status:** Partial results. The first open case identified in the research record is $k=16$.  
+**Source:** [Erdős Problems #835](https://www.erdosproblems.com/835).\
+**Status:** Partial results. The first open case identified in the research record is $k=16$.\
 **Author:** Álex Lidón Murcia (the two papers linked below)
 
 ## Statement and result

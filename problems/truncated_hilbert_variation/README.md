@@ -1,8 +1,7 @@
 # Total variation and the truncated Hilbert transform
 
-**Source:** R. Alaifari, L. B. Pierce, S. Steinerberger, *Lower bounds for the truncated Hilbert transform*, Rev. Mat. Iberoam. 32 (2016), 23–56 ([arXiv:1311.6845](https://arxiv.org/abs/1311.6845)), inequality (2.1).
-
-**Status:** The conjecture is false; the obstruction to smaller powers for $1\le p\le2$ is checked in Lean.
+**Source:** R. Alaifari, L. B. Pierce, S. Steinerberger, *Lower bounds for the truncated Hilbert transform*, Rev. Mat. Iberoam. 32 (2016), 23–56 ([arXiv:1311.6845](https://arxiv.org/abs/1311.6845)), inequality (2.1).\
+**Status:** Refuted; the obstruction to smaller powers for $1\le p\le2$ is checked in Lean.
 
 ## Statement and result
 

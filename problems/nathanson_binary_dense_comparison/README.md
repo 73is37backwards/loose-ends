@@ -1,7 +1,7 @@
 # Almost-all comparisons of binary forms
 
-**Source:** [Nathanson (2006), Problem 7](https://arxiv.org/abs/math/0604340v2).  
-**Status:** Complete classification for the almost-all interpretation under uniform subset sampling.
+**Source:** [Nathanson (2006), Problem 7](https://arxiv.org/abs/math/0604340v2).\
+**Status:** Partial. Complete classification for the almost-all interpretation under uniform subset sampling.
 
 ## Statement and result
 

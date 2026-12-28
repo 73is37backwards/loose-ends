@@ -1,6 +1,6 @@
 # Maximal GD extensions of progressions
 
-**Source:** [Demirov–Trifonov, Problem 7](https://arxiv.org/abs/2607.09937v1).  
+**Source:** [Demirov–Trifonov, Problem 7](https://arxiv.org/abs/2607.09937v1).\
 **Status:** Already known; proved again here and checked in Lean, for the arithmetic and geometric families. The perfect powers remain open.
 
 ## Statement and result

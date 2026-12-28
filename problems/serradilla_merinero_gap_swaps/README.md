@@ -1,6 +1,6 @@
 # Large-gap swap orbits and obstructions
 
-**Source:** [Serradilla-Merinero, Question 8.2](https://arxiv.org/abs/2612.26281v1).  
+**Source:** [Serradilla-Merinero, Question 8.2](https://arxiv.org/abs/2612.26281v1).\
 **Status:** Already known for $k\ge4$, the range of the question; proved again here and checked in Lean, also for $k=3$.
 
 ## Statement and result

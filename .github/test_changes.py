@@ -13,7 +13,7 @@ class Plan(unittest.TestCase):
         for files, want in {
             ("problems/b/lean/main.lean",): {"lean", "pages"}, ("site/trees.py",): {"lean", "site"}, ("site/threads.txt",): {"lean", "site"}, (".github/trees.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean", "pages"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
-            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
+            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site", "manifest"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
             ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("A problems/b/paper.pdf",): {"pages"}, ("A problems/b/lean/main.lean",): {"lean", "pages"}, ("A problems/b/paper.tex",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
             ("problems/zarankiewicz_rl_14x4/data/x.txt",): {"manifest"}, ("problems/zarankiewicz_rl_14x4/README.md",): {"manifest", "pages"},
@@ -29,6 +29,10 @@ class Plan(unittest.TestCase):
         self.assertEqual(on("problems/b/SHA256SUMS"), {"manifest"})
         self.assertEqual(on(".github/check_manifests.py"), {"manifest"})
         self.assertEqual(on(".github/test_manifests.py"), {"manifest"})
+        self.assertEqual(on(".github/check_readmes.py"), {"manifest"})
+        self.assertEqual(on(".github/test_readmes.py"), {"manifest"})
+        self.assertEqual(on("templates/problem-readme.md"), {"manifest"})
+        self.assertEqual(on("site/data.py"), {"site", "manifest"})
         self.assertNotIn("manifest", on("README.md"))
 
     def test_every_lean_file_of_the_repository(self):

@@ -1,7 +1,7 @@
 # Relative divisor counts: cyclotomic products and Muttika's hypotheses
 
-**Source:** [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.  
-**Status:** Both 2023 hypotheses refuted; complete classification of finite cyclotomic products, and general finite-support obstruction.
+**Source:** [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.\
+**Status:** Refuted; both 2023 hypotheses. Complete classification of finite cyclotomic products and a general finite-support obstruction.
 
 ## Statement and result
 

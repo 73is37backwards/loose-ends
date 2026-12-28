@@ -20,7 +20,7 @@ lake build
 lake env lean .github/axioms.lean
 ```
 
-For repository conventions, see [AGENTS.md](AGENTS.md).
+For contributors, see [CONTRIBUTING.md](CONTRIBUTING.md); repository conventions are in [AGENTS.md](AGENTS.md).
 
 ## Reference
 

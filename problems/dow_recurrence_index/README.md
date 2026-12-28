@@ -1,7 +1,7 @@
 # Double occurrence words of fixed pattern recurrence index
 
-**Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).  
-**Status:** Eventual polynomiality for each fixed positive index and an explicit index-three count. The index-two cubic, checked here in Lean, was proved earlier by TrureTuring.
+**Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).\
+**Status:** Proved by written argument: eventual polynomiality and the explicit index-three count. Lean checks the previously proved index-two cubic.
 
 ## Statement and result
 

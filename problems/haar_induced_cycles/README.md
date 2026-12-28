@@ -1,6 +1,6 @@
 # Induced cycles in cubic abelian Haar graphs
 
-**Source:** [Henning–Joos–Löwenstein–Sasse, Conjecture 1](https://arxiv.org/abs/1406.0606).  
+**Source:** [Henning–Joos–Löwenstein–Sasse, Conjecture 1](https://arxiv.org/abs/1406.0606).\
 **Status:** Partial result; written proof and reproducible checks, with the arithmetic in Lean.
 
 ## Statement and result

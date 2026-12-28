@@ -1,7 +1,7 @@
 # The largest area of a planar reduced body
 
-**Source:** [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).  
-**Status:** Solved; formalized in Lean.
+**Source:** [Scott Duke Kominers (2026), Section 7](https://arxiv.org/abs/2606.28612), after a [conjecture of Marek Lassak (2005)](https://doi.org/10.5486/PMD.2005.3159).\
+**Status:** Proved; formalized in Lean.
 
 ## Statement and result
 

@@ -1,7 +1,7 @@
 # Weighted convex-hull areas and Radnaasumberel's Conjecture 1
 
-**Source:** G. Radnaasumberel, [On some extremal problems in discrete geometry and applications of extremal graphs](https://doi.org/10.5564/jimdt.v6i1.3761), 27 December 2024, Conjecture 1, p. 15.  
-**Status:** Exact weighted mixed-subset and simultaneous all-k convex-order theorem. This gives an independent public proof of Conjecture 1, whose resolution was previously announced by [Ryan O’Keeffe](https://doi.org/10.5281/zenodo.25269082) (16 December 2026; proof and Lean source not disclosed). Strict convex supremum established when the convex function is continuous at both endpoints.
+**Source:** G. Radnaasumberel, [On some extremal problems in discrete geometry and applications of extremal graphs](https://doi.org/10.5564/jimdt.v6i1.3761), 27 December 2024, Conjecture 1, p. 15.\
+**Status:** Proved. Exact weighted mixed-subset and simultaneous all-k convex-order theorem. This gives an independent public proof of Conjecture 1, whose resolution was previously announced by [Ryan O’Keeffe](https://doi.org/10.5281/zenodo.25269082) (16 December 2026; proof and Lean source not disclosed). Strict convex supremum established when the convex function is continuous at both endpoints.
 
 ## Statement and result
 

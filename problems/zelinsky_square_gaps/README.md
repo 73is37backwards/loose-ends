@@ -1,6 +1,6 @@
 # Zelinsky: tau numbers between consecutive squares
 
-**Source:** [J. Zelinsky, Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).  
+**Source:** [J. Zelinsky, Conjecture 30 (2002), p. 8](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).\
 **Status:** Proved; under study by the maintainer.
 
 ## Statement and result

@@ -1,6 +1,6 @@
 # Freiman: local progression-free density
 
-**Source:** [Croot–Lev (2007), §3.5, p. 12 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf).  
+**Source:** [Croot–Lev (2007), §3.5, p. 12 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf).\
 **Status:** Already known; proved again here and checked in Lean. Exact finite characterization for every local window length; exact values for lengths 3–8.
 
 ## Statement and result

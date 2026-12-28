@@ -1,6 +1,6 @@
 # Sparse minima of first-order graph classes
 
-**Source:** [Calbet–Freschi, Remark 4](https://doi.org/10.37236/13055).  
+**Source:** [Calbet–Freschi, Remark 4](https://doi.org/10.37236/13055).\
 **Status:** Proved; the connected-component model is checked in Lean.
 
 ## Statement and result

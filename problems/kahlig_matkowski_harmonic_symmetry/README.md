@@ -1,6 +1,6 @@
 # Symmetry of the generalized harmonic mean
 
-**Source:** [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/amsil-2020-0015).  
+**Source:** [Kahlig–Matkowski (2020), Problem 1, p. 118](https://doi.org/10.2478/amsil-2020-0015).\
 **Status:** Already known; proved again here and checked in Lean. Refuted: an explicit symmetric strict mean satisfies the original hypotheses but differs from the classical means.
 
 ## Statement and result

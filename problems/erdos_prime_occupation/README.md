@@ -1,7 +1,7 @@
 # Erdős: prime-factor occupation law
 
-**Source:** [Erdős (1979), equation (4), p. 77](https://www.numdam.org/item/AST_1979__61__73_0.pdf).  
-**Status:** Exact limiting distribution established. Lean derives it from three published estimates: Rosser–Schoenfeld on reciprocal primes, Auld–Neammanee on local probabilities and Ford’s Kubilius approximation; see the [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/erdos_prime_occupation/verification.md).
+**Source:** [Erdős (1979), equation (4), p. 77](https://www.numdam.org/item/AST_1979__61__73_0.pdf).\
+**Status:** Proved; the exact limiting distribution, using three explicit published estimates.
 
 ## Statement and result
 

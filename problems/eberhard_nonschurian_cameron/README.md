@@ -1,7 +1,7 @@
 # Primitive Cameron sandwiches in all higher Johnson ranks
 
-**Source:** Sean Eberhard, [*Hamming sandwiches*](https://doi.org/10.1007/s00493-023-00004-z), §4 (2022 preprint; 2023 journal article).  
-**Status:** All-parameter construction; sharp transfer threshold. Not the Sandwich Conjecture.
+**Source:** Sean Eberhard, [*Hamming sandwiches*](https://doi.org/10.1007/s00493-023-00004-z), §4 (2022 preprint; 2023 journal article).\
+**Status:** Proved. All-parameter construction; sharp transfer threshold. Not the Sandwich Conjecture.
 
 ## Statement and result
 

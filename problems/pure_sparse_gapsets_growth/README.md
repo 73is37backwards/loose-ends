@@ -1,8 +1,7 @@
 # Growth of pure sparse gapsets
 
-**Source:** [Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3](https://doi.org/10.1007/s00233-022-10254-w).
-
-**Status:** Asymptotic formula and both tabulated ratio limits proved; Lean deduction from the published stabilization theorem.
+**Source:** [Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3](https://doi.org/10.1007/s00233-022-10254-w).\
+**Status:** Proved. Asymptotic formula and both tabulated ratio limits proved; Lean deduction from the published stabilization theorem.
 
 ## Statement and result
 

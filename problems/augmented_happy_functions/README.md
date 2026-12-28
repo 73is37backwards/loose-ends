@@ -1,6 +1,6 @@
 # Augmented generalized happy functions
 
-**Source:** [Baker Swart et al., Conjecture 3.3 (2017; preprint C2.3 in 2014)](https://arxiv.org/abs/1410.0297v2).  
+**Source:** [Baker Swart et al., Conjecture 3.3 (2017; preprint C2.3 in 2014)](https://arxiv.org/abs/1410.0297v2).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

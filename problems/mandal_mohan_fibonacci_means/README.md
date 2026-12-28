@@ -1,6 +1,6 @@
 # Integral means along Fibonacci progressions
 
-**Source:** [Mandal–Mohan, Remark 1.6](https://arxiv.org/abs/2611.32519v1).  
+**Source:** [Mandal–Mohan, Remark 1.6](https://arxiv.org/abs/2611.32519v1).\
 **Status:** Partial; two infinite families proved.
 
 ## Statement and result

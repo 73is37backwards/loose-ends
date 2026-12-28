@@ -45,9 +45,11 @@ jobs:
         if: steps.plan.outputs.plan == 'true'
         run: python3 .github/test_changes.py
 
-      - name: Research reproduction manifests
+      - name: Research records and reproduction manifests
         if: steps.plan.outputs.manifest == 'true'
         run: |
+          python3 .github/test_readmes.py
+          python3 .github/check_readmes.py
           python3 .github/test_manifests.py
           python3 .github/check_manifests.py
 

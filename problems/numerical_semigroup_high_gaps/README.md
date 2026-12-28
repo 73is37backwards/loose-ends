@@ -1,6 +1,6 @@
 # Irreducible decomposition lengths with high special gaps
 
-**Source:** [García-Sánchez–O’Neill, Conjecture 1.1](https://arxiv.org/abs/2602.00404v1); [original 2024 question](https://arxiv.org/abs/2410.13729).  
+**Source:** [García-Sánchez–O’Neill, Conjecture 1.1](https://arxiv.org/abs/2602.00404v1); [original 2024 question](https://arxiv.org/abs/2410.13729).\
 **Status:** Already known; proved again here and checked in Lean, for one class of semigroups. The full conjecture has been proved by Dong (20 November 2026).
 
 ## Statement and result

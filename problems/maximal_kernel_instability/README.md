@@ -1,6 +1,6 @@
 # Carneiro–Weigt: variation contraction for maximal convolution
 
-**Source:** [E. Carneiro and J. Weigt, Conjecture 1.1 (2026)](https://arxiv.org/html/2610.18544v1).  
+**Source:** [E. Carneiro and J. Weigt, Conjecture 1.1 (2026)](https://arxiv.org/html/2610.18544v1).\
 **Status:** Refuted.
 
 ## Statement and result

@@ -1,7 +1,7 @@
 # Tenenbaum: linear lower bound for dyadic divisor occupancy
 
-**Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Improved lower bound; the matching upper bound is established in the [follow-up](../tenenbaum_occupancy_linear_upper/).
+**Source:** [Tenenbaum (2013), p. 7, question (i) after equation (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).\
+**Status:** Proved. Improved lower bound; the matching upper bound is established in the [follow-up](../tenenbaum_occupancy_linear_upper/).
 
 ## Statement and result
 

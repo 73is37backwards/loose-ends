@@ -1,6 +1,6 @@
 # TxGraffiti Conjecture 3
 
-**Source:** [Caro–Davila–Pepper, Conjecture 1 (2019), p. 10](https://arxiv.org/abs/1909.09093v1); restated as [Davila–Brimkov–Pepper, Conjecture 3 (2025)](https://arxiv.org/abs/2507.17780).  
+**Source:** [Caro–Davila–Pepper, Conjecture 1 (2019), p. 10](https://arxiv.org/abs/1909.09093v1); restated as [Davila–Brimkov–Pepper, Conjecture 3 (2025)](https://arxiv.org/abs/2507.17780).\
 **Status:** Already known; independent later verification in Lean of an earlier counterexample family.
 
 ## Statement and result

@@ -1,7 +1,7 @@
 # Complementary equations with two advanced subscripts
 
-**Source:** [Kimberling–Moses, 2021, Section 3, Conjecture 6](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=8).  
-**Status:** General two-multiplier theorem; independently recovers an earlier resolution of Conjecture 6.
+**Source:** [Kimberling–Moses, 2021, Section 3, Conjecture 6](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=8).\
+**Status:** Proved. General two-multiplier theorem; independently recovers an earlier resolution of Conjecture 6.
 
 ## Statement and result
 

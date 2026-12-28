@@ -1,8 +1,7 @@
 # Erdős–Hall: density of separable integers
 
-**Source:** Erdős and Hall, [*On some unconventional problems on the divisors of integers*](https://www.renyi.hu/~p_erdos/1978-26.pdf), 1978, pp. 481–482.
-
-**Status:** Proof of the density-zero assertion.
+**Source:** Erdős and Hall, [*On some unconventional problems on the divisors of integers*](https://www.renyi.hu/~p_erdos/1978-26.pdf), 1978, pp. 481–482.\
+**Status:** Proved; the density-zero assertion.
 
 ## Statement and result
 

@@ -1,6 +1,6 @@
 # Erdős #176: discrepancy of k-term progressions
 
-**Source:** [Erdős Problems #176](https://www.erdosproblems.com/176).  
+**Source:** [Erdős Problems #176](https://www.erdosproblems.com/176).\
 **Status:** Partial result here; stronger discrepancy-two bounds and a negative proportional-threshold answer have been reported externally.
 
 ## Statement and result
