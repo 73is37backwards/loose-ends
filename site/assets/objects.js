@@ -311,6 +311,12 @@
     return near.flatMap((n, i) => { const t = i / 6 * TAU, d = i < 6 ? .84 : 0, m = [Math.sin(t) * d, .42, Math.cos(t) * d]; return [ball(...m, .125, 'sun', i / 9), ...n.flatMap((_, j) => { const a = t + j * TAU / 4 + TAU / 8, u = [Math.sin(a), j % 2 ? .95 : -.95, Math.cos(a)], at = r => V.add(m, V.mul(u, r)); return [rod(at(.12), at(.19), .02, 'bone', i / 9), ball(...at(.27), .088, 'blue', .2 + i / 9)]; })]; });
   }, { from: 'above', yaw: .4, pitch: .5, pad: 1.24 });
 
+  def('lamaison_sun_zhou_tight_cycles', 'A tight cycle on seven points. Each floor is one edge: five points in a row. The next floor starts one point later, at the gold ball. From above, the seven edges are one plain ring.', () => {
+    const N = 7, K = 5, R = .86, B = .1, up = .206, o = [], /* the lower floors a little wider: seen from above they hide under the top one */ far = i => R * (1 + .0042 * (N - 1 - i)), at = (j, i) => [Math.sin(j / N * TAU) * far(i), B + i * up, -Math.cos(j / N * TAU) * far(i)], gap = 2 * Math.asin(B / 2 / R) * .96;
+    for (let i = 0; i < N; i++) for (let d = 0; d < K; d++) { const j = (i + d) % N; o.push(ball(...at(j, i), B, d ? 'blue' : 'sun', i / N)); if (d < K - 1) o.push(wire(range(0, 13).map(s => { const a = j / N * TAU + gap + (TAU / N - 2 * gap) * s / 12; return [Math.sin(a) * far(i), B + i * up, -Math.cos(a) * far(i)]; }), .024, 'bone', i / N)); }
+    return o;
+  }, { from: 'above', yaw: .45, pitch: .42 });
+
   /* for a problem that has no object of its own yet */
   def('loose_end', 'A thread with two loose ends. This problem does not have an object of its own yet.', () => { const P = range(0, 121).map(i => { const t = .5 + i / 120 * (TAU - 1), k = .3; return [(Math.sin(t) + 2 * Math.sin(2 * t)) * k, .36 - Math.sin(3 * t) * .22, (Math.cos(t) - 2 * Math.cos(2 * t)) * k]; }); return [wire(P, .085, 'red'), ball(...P[0], .13, 'ink'), ball(...P[120], .13, 'ink')]; }, { yaw: .3, pitch: .8 });
 

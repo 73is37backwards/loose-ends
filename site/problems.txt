@@ -33,6 +33,7 @@ kahlig_matkowski_harmonic_symmetry | Analysis | 2020 | Kahlig, Matkowski | Is th
 kimberling_moses_complementary | Number theory | 2021 | Kimberling, Moses | Which two sequences share out all the whole numbers and obey one shared rule?
 kiss_bisymmetric_reflexivity | Analysis | 2026 | Kiss | Must an operation that averages like a mean be continuous?
 komornik_loreti_bernstein | Analysis | 2010 | Komornik, Loreti | How steep can a sum of well-separated cosine bumps be?
+lamaison_sun_zhou_tight_cycles | Combinatorics | 2026 | Lamaison, Sun, Zhou | Does the uniform density needed to force a tight cycle depend on its length?
 lassak_oriented_square | Geometry | 2017 | Lassak | How large a square of prescribed orientation fits in every convex body of minimum width one?
 lev_ap_covering | Number theory | 2000 | Lev | How well can evenly spaced steps cover a few points on a clock with p hours?
 li_xu_gerbner_liu_unique_diamond | Graph theory | 2025 | Li, Xu, Gerbner, Liu | In which graphs does every new edge create exactly one diamond?
