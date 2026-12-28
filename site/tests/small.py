@@ -1,9 +1,10 @@
 """python3 site/tests/small.py [accept] : a repository of nine invented problems, made so that every line of data.py, tex.py, build.py and add.py has work to do.
 What comes out must be, letter by letter, what small.txt says. After a change that is meant, run it with `accept` and read what changed in small.txt with
 git diff: that is the review. The end of small.txt are wrong data, each with what the person who wrote it is told."""
-import difflib, hashlib, json, re, shutil, subprocess, sys, tempfile
+import difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent; WANT = SITE / "tests" / "small.txt"; PY = sys.executable
+os.environ.pop("GITHUB_ACTIONS", None)      # there a warning is written in another way
 
 def page(title, source, status, author, st, ver, prior=None): return f"# {title}\n\n**Source:** {source}\n\n**Status:** {status}\n\n" + (f"**Author:** {author}\n\n" if author else "") + f"## Statement and result\n\n{st}\n\n" + (f"## Prior work\n\n{prior}\n\n" if prior else "") + f"## Verification and files\n\n{ver}\n"
 NONE = ""      # most pages carry no Author line
