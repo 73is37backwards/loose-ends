@@ -1100,102 +1100,102 @@ experiences, without motion, room 4, race | 1604 orders at the end | 168d3190
 experiences, without motion, room 4, s3 | 73 orders at the end | 45a0a317
 experiences, without motion, room 4, spare | 767 orders at the end | 04bf91ef
 experiences, without motion, room 4, windows | 80 orders at the end | 678c6208
-p/erdos_0835-proof, dark, a piece, mobile | 164 orders at the end | fb623297
-p/erdos_0835-proof, dark, a piece, page | 0 orders at the end | 7bb52539
+p/erdos_0835-proof, dark, a piece, mobile | 164 orders at the end | a5a21d49
+p/erdos_0835-proof, dark, a piece, page | 0 orders at the end | bedce41f
 p/erdos_0835-proof, dark, a piece, whole | 0 orders at the end | 5cd32a9b
-p/erdos_0835-proof, dark, down, mobile | 491 orders at the end | 67914f3a
-p/erdos_0835-proof, dark, down, page | 0 orders at the end | 4a50ba62
-p/erdos_0835-proof, dark, down, whole | 2201 orders at the end | e1fc3945
-p/erdos_0835-proof, dark, far away, mobile | 465 orders at the end | e76cb7a4
-p/erdos_0835-proof, dark, far away, page | 0 orders at the end | 2a9de344
+p/erdos_0835-proof, dark, down, mobile | 513 orders at the end | a5a1bc32
+p/erdos_0835-proof, dark, down, page | 0 orders at the end | 63814bd6
+p/erdos_0835-proof, dark, down, whole | 2222 orders at the end | 24c61096
+p/erdos_0835-proof, dark, far away, mobile | 487 orders at the end | 19b44efe
+p/erdos_0835-proof, dark, far away, page | 0 orders at the end | c067b1ce
 p/erdos_0835-proof, dark, far away, whole | 0 orders at the end | 5cd32a9b
-p/erdos_0835-proof, dark, higher, mobile | 164 orders at the end | 063f8b24
-p/erdos_0835-proof, dark, higher, page | 0 orders at the end | 59281f03
+p/erdos_0835-proof, dark, higher, mobile | 164 orders at the end | adb7ec6d
+p/erdos_0835-proof, dark, higher, page | 0 orders at the end | b36db2d0
 p/erdos_0835-proof, dark, higher, whole | 0 orders at the end | 5cd32a9b
-p/erdos_0835-proof, dark, next, mobile | 491 orders at the end | 67914f3a
-p/erdos_0835-proof, dark, next, page | 0 orders at the end | 086882d1
-p/erdos_0835-proof, dark, next, whole | 2201 orders at the end | 07e34ffa
-p/erdos_0835-proof, dark, open, mobile | 509 orders at the end | e2dd2c28
-p/erdos_0835-proof, dark, open, page | 0 orders at the end | 3cb9b7ec
+p/erdos_0835-proof, dark, next, mobile | 513 orders at the end | a5a1bc32
+p/erdos_0835-proof, dark, next, page | 0 orders at the end | acebabb2
+p/erdos_0835-proof, dark, next, whole | 2222 orders at the end | 8986ad9c
+p/erdos_0835-proof, dark, open, mobile | 534 orders at the end | d39a97d8
+p/erdos_0835-proof, dark, open, page | 0 orders at the end | d0277500
 p/erdos_0835-proof, dark, open, whole | 0 orders at the end | 5cd32a9b
-p/erdos_0835-proof, dark, pointed at, mobile | 494 orders at the end | 576ff5e0
-p/erdos_0835-proof, dark, pointed at, page | 0 orders at the end | 2a9de344
+p/erdos_0835-proof, dark, pointed at, mobile | 516 orders at the end | 125c7069
+p/erdos_0835-proof, dark, pointed at, page | 0 orders at the end | c067b1ce
 p/erdos_0835-proof, dark, pointed at, whole | 0 orders at the end | 5cd32a9b
-p/erdos_0835-proof, dark, the whole proof, mobile | 491 orders at the end | 67914f3a
-p/erdos_0835-proof, dark, the whole proof, page | 0 orders at the end | 1bfbc732
-p/erdos_0835-proof, dark, the whole proof, whole | 2201 orders at the end | acee9d6b
-p/erdos_0835-proof, desktop, a piece, mobile | 166 orders at the end | 20ebdf50
-p/erdos_0835-proof, desktop, a piece, page | 0 orders at the end | 3cec8f8f
+p/erdos_0835-proof, dark, the whole proof, mobile | 513 orders at the end | a5a1bc32
+p/erdos_0835-proof, dark, the whole proof, page | 0 orders at the end | bfd176f0
+p/erdos_0835-proof, dark, the whole proof, whole | 2222 orders at the end | 690795da
+p/erdos_0835-proof, desktop, a piece, mobile | 166 orders at the end | f57d50a4
+p/erdos_0835-proof, desktop, a piece, page | 0 orders at the end | 5d2793af
 p/erdos_0835-proof, desktop, a piece, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, desktop, down, mobile | 532 orders at the end | a7f1c8ee
-p/erdos_0835-proof, desktop, down, page | 0 orders at the end | 1ea0a132
-p/erdos_0835-proof, desktop, down, whole | 2201 orders at the end | 60e17bb9
-p/erdos_0835-proof, desktop, far away, mobile | 506 orders at the end | 5f7d7b9c
-p/erdos_0835-proof, desktop, far away, page | 0 orders at the end | 6283105f
+p/erdos_0835-proof, desktop, down, page | 0 orders at the end | 8d2596e6
+p/erdos_0835-proof, desktop, down, whole | 2222 orders at the end | 6f818aea
+p/erdos_0835-proof, desktop, far away, mobile | 506 orders at the end | e8e4b569
+p/erdos_0835-proof, desktop, far away, page | 0 orders at the end | 119fe62e
 p/erdos_0835-proof, desktop, far away, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, desktop, higher, mobile | 164 orders at the end | 449cdeb1
-p/erdos_0835-proof, desktop, higher, page | 0 orders at the end | 531589c1
+p/erdos_0835-proof, desktop, higher, page | 0 orders at the end | 19485f4a
 p/erdos_0835-proof, desktop, higher, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, desktop, next, mobile | 532 orders at the end | a7f1c8ee
-p/erdos_0835-proof, desktop, next, page | 0 orders at the end | 8a75c7c8
-p/erdos_0835-proof, desktop, next, whole | 2201 orders at the end | 1652866f
+p/erdos_0835-proof, desktop, next, page | 0 orders at the end | c1a0db0e
+p/erdos_0835-proof, desktop, next, whole | 2222 orders at the end | 29e4dbcb
 p/erdos_0835-proof, desktop, open, mobile | 670 orders at the end | da2eaaff
-p/erdos_0835-proof, desktop, open, page | 0 orders at the end | bae73cc8
+p/erdos_0835-proof, desktop, open, page | 0 orders at the end | 6b3382d1
 p/erdos_0835-proof, desktop, open, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, desktop, pointed at, mobile | 535 orders at the end | 8b17c782
-p/erdos_0835-proof, desktop, pointed at, page | 0 orders at the end | 6283105f
+p/erdos_0835-proof, desktop, pointed at, page | 0 orders at the end | 119fe62e
 p/erdos_0835-proof, desktop, pointed at, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, desktop, the whole proof, mobile | 532 orders at the end | a7f1c8ee
-p/erdos_0835-proof, desktop, the whole proof, page | 0 orders at the end | 6f3cc9e4
-p/erdos_0835-proof, desktop, the whole proof, whole | 2201 orders at the end | a7d8e6e7
-p/erdos_0835-proof, phone, a piece, mobile | 159 orders at the end | 92bcb148
-p/erdos_0835-proof, phone, a piece, page | 0 orders at the end | 7b6668de
+p/erdos_0835-proof, desktop, the whole proof, page | 0 orders at the end | ae0e429b
+p/erdos_0835-proof, desktop, the whole proof, whole | 2222 orders at the end | 1e5255b3
+p/erdos_0835-proof, phone, a piece, mobile | 159 orders at the end | d6371b75
+p/erdos_0835-proof, phone, a piece, page | 0 orders at the end | 005addda
 p/erdos_0835-proof, phone, a piece, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, phone, down, mobile | 432 orders at the end | eaab7e58
-p/erdos_0835-proof, phone, down, page | 0 orders at the end | e637732c
-p/erdos_0835-proof, phone, down, whole | 2201 orders at the end | 6d3e6431
-p/erdos_0835-proof, phone, far away, mobile | 406 orders at the end | 4d1a39b2
-p/erdos_0835-proof, phone, far away, page | 0 orders at the end | 630f7cd8
+p/erdos_0835-proof, phone, down, page | 0 orders at the end | 1f79130d
+p/erdos_0835-proof, phone, down, whole | 2201 orders at the end | 6ea06116
+p/erdos_0835-proof, phone, far away, mobile | 406 orders at the end | f2ca154b
+p/erdos_0835-proof, phone, far away, page | 0 orders at the end | 79517fb5
 p/erdos_0835-proof, phone, far away, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, phone, higher, mobile | 161 orders at the end | c2bd380e
-p/erdos_0835-proof, phone, higher, page | 0 orders at the end | 67ce54cc
+p/erdos_0835-proof, phone, higher, page | 0 orders at the end | ce04d481
 p/erdos_0835-proof, phone, higher, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, phone, next, mobile | 432 orders at the end | eaab7e58
-p/erdos_0835-proof, phone, next, page | 0 orders at the end | 26282306
-p/erdos_0835-proof, phone, next, whole | 2201 orders at the end | 0813bfc7
+p/erdos_0835-proof, phone, next, page | 0 orders at the end | 90947e55
+p/erdos_0835-proof, phone, next, whole | 2201 orders at the end | 73151633
 p/erdos_0835-proof, phone, open, mobile | 294 orders at the end | 5ac554cb
-p/erdos_0835-proof, phone, open, page | 0 orders at the end | 3c6b771a
+p/erdos_0835-proof, phone, open, page | 0 orders at the end | f644ddd1
 p/erdos_0835-proof, phone, open, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, phone, pointed at, mobile | 435 orders at the end | d0aa0492
-p/erdos_0835-proof, phone, pointed at, page | 0 orders at the end | 630f7cd8
+p/erdos_0835-proof, phone, pointed at, page | 0 orders at the end | 79517fb5
 p/erdos_0835-proof, phone, pointed at, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, phone, the whole proof, mobile | 432 orders at the end | eaab7e58
-p/erdos_0835-proof, phone, the whole proof, page | 0 orders at the end | 44edd3d3
-p/erdos_0835-proof, phone, the whole proof, whole | 2201 orders at the end | 0d5a8871
+p/erdos_0835-proof, phone, the whole proof, page | 0 orders at the end | 38c797f7
+p/erdos_0835-proof, phone, the whole proof, whole | 2201 orders at the end | 8149ec57
 p/erdos_0835-proof, without motion, a piece, mobile | 166 orders at the end | 759ab26d
-p/erdos_0835-proof, without motion, a piece, page | 0 orders at the end | 2a95871c
+p/erdos_0835-proof, without motion, a piece, page | 0 orders at the end | 8c272971
 p/erdos_0835-proof, without motion, a piece, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, without motion, down, mobile | 490 orders at the end | 805aa167
-p/erdos_0835-proof, without motion, down, page | 0 orders at the end | 800d3b53
-p/erdos_0835-proof, without motion, down, whole | 2201 orders at the end | b8cd9497
+p/erdos_0835-proof, without motion, down, page | 0 orders at the end | 28de3d6f
+p/erdos_0835-proof, without motion, down, whole | 2222 orders at the end | 4b31d6ba
 p/erdos_0835-proof, without motion, far away, mobile | 490 orders at the end | 805aa167
-p/erdos_0835-proof, without motion, far away, page | 0 orders at the end | 7228c320
+p/erdos_0835-proof, without motion, far away, page | 0 orders at the end | 618f1b1c
 p/erdos_0835-proof, without motion, far away, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, without motion, higher, mobile | 164 orders at the end | 0c40fca5
-p/erdos_0835-proof, without motion, higher, page | 0 orders at the end | 6878537a
+p/erdos_0835-proof, without motion, higher, page | 0 orders at the end | 115e0f5f
 p/erdos_0835-proof, without motion, higher, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, without motion, next, mobile | 490 orders at the end | 805aa167
-p/erdos_0835-proof, without motion, next, page | 0 orders at the end | 9577ca61
-p/erdos_0835-proof, without motion, next, whole | 2201 orders at the end | 540d85dd
+p/erdos_0835-proof, without motion, next, page | 0 orders at the end | a9f70789
+p/erdos_0835-proof, without motion, next, whole | 2222 orders at the end | e0b2050f
 p/erdos_0835-proof, without motion, open, mobile | 591 orders at the end | 134ceb7b
-p/erdos_0835-proof, without motion, open, page | 0 orders at the end | 3a0ea47d
+p/erdos_0835-proof, without motion, open, page | 0 orders at the end | cb2c919b
 p/erdos_0835-proof, without motion, open, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, without motion, pointed at, mobile | 519 orders at the end | 84c5a0c3
-p/erdos_0835-proof, without motion, pointed at, page | 0 orders at the end | 7228c320
+p/erdos_0835-proof, without motion, pointed at, page | 0 orders at the end | 618f1b1c
 p/erdos_0835-proof, without motion, pointed at, whole | 0 orders at the end | 5cd32a9b
 p/erdos_0835-proof, without motion, the whole proof, mobile | 490 orders at the end | 805aa167
-p/erdos_0835-proof, without motion, the whole proof, page | 0 orders at the end | 8c755cf4
-p/erdos_0835-proof, without motion, the whole proof, whole | 2201 orders at the end | ebb26f39
+p/erdos_0835-proof, without motion, the whole proof, page | 0 orders at the end | f5b12bd7
+p/erdos_0835-proof, without motion, the whole proof, whole | 2222 orders at the end | 77d05151
 race, dark, 300, cells | 772 orders at the end | b921af57
 race, dark, 300, page | 0 orders at the end | f8f3049c
 race, dark, 300, plot | 72 orders at the end | 2f8b203e

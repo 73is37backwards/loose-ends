@@ -2962,6 +2962,7 @@ theorem x : 1 &lt; 2</code>
 <button type="button" aria-pressed="true">Its file</button>
 <button type="button" aria-pressed="false">Hangs from</button>
 <button type="button" aria-pressed="false">Holds</button>
+<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
 </div>
@@ -3289,6 +3290,7 @@ written by hand
 <button type="button" aria-pressed="true">Its file</button>
 <button type="button" aria-pressed="false">Hangs from</button>
 <button type="button" aria-pressed="false">Holds</button>
+<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
 </div>
