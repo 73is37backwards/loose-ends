@@ -35,12 +35,12 @@
     const row = x => { let a = 0, b = starts.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (starts[m] <= x) a = m; else b = m - 1; } return a; }, words = n => t.slice(starts[n], (starts[n + 1] ?? t.length + 1) - 1), N = marks.slice(), P = [];
     for (const [i, o] of at) { const p = D.all[i], own = p.c.match(/\b(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|opaque|axiom)\s+([^\s:({[]+)/), from = own && own.index + own[0].length - own[1].length; if (own) marks.push([o + from, o + from + own[1].length, 'own', i]); for (const [x, n, to] of p.x) if (!own || x >= from + own[1].length) marks.push([o + x, o + x + n, D.all[to].k === 'theorem' ? '' : 'def', to]);
       const last = P.length ? P.at(-1).b : -1, main = row(o); let a = main; while (a - 1 > last) { const w = words(a - 1), c = N.find(c => c[0] < starts[a] && c[1] > starts[a - 1]); if (c && t.startsWith('/--', c[0]) && row(c[0]) > last) a = row(c[0]); else if (/^\s*@\[|\bin\s*$/.test(w)) a--; else break; } P.push({ i, a, b: row(o + p.c.length - 1), main }); }
-    marks.sort((a, b) => a[0] - b[0]); let k = 0, q = 0, box = make('div', 'decl');
+    marks.sort((a, b) => a[0] - b[0]); let k = 0, q = 0, box = make('div');
     for (let n = 0; n < starts.length; n++) {
       const p = P[q], w = words(n), l = make('span', 'cl'), end = starts[n] + w.length; let x = starts[n]; if (p && n === p.a) { if (box.firstChild) el.append(box); box = make('div', 'decl'); parts.set(p.i, box); } l.dataset.n = line + n;
       if (p && n === p.main && D.all[p.i].k === 'theorem') { const d = make('i', 'bead ' + colour(p.i)); d.dataset.to = p.i; l.append(d); }
       while (k < marks.length && marks[k][0] < end) { const [a, b, kind, to] = marks[k]; if (a > x) l.append(t.slice(x, a)); const z = Math.min(b, end), from = Math.max(a, x); let e; if (kind === 0) e = make('span', 'soft', t.slice(from, z)); else { e = make('button', ('nm ' + kind).trim(), t.slice(from, z)); e.type = 'button'; e.dataset.to = to; } l.append(e); x = z; if (b > end) break; k++; }
-      l.append(t.slice(x, end) + '\n'); box.append(l); if (p && n === p.b) { el.append(box); box = make('div', 'decl'); q++; }
+      l.append(t.slice(x, end) + '\n'); box.append(l); if (p && n === p.b) { el.append(box); box = make('div'); q++; }
     }
     if (box.firstChild) el.append(box); return { el, parts };
   }

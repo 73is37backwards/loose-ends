@@ -20,7 +20,8 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `aim` What grows under the pointer is what a click takes. The zone that answers and the zone that acts are one, and much larger than the drawing of the point.
 - ✓ `word-still` The word of a control never moves. Pointing uses ink and background only, never another colour.
 - ✓ `mark-still` The mark of a selector moves only when somebody chooses. When a page opens it is already in its place.
-- In a tray the line rises to 8px under the word that is pointed at; only the chosen word is filled.
+- ✓ `mark-fits` The mark of a selector covers the chosen word exactly, to the fraction of a pixel, also under the pointer.
+- In a tray the line rises to 8px under a word that is pointed at and not chosen; only the chosen word is filled.
 - ✓ `top-bar` Everything in the top bar is 40px tall and stands on one line: the name, the sections and the theme. The section that is open is filled, like any chosen word.
 - One filled button per group at most: the step we suggest inside the site.
 - ✓ `files-line` A paper, a proof and the files are always lines, on every page. On the page of a problem only “Play with it” is filled.
@@ -102,13 +103,15 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 
 - ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
 - ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
-- ✓ `gentle-pull` The result follows the hand at once, and the view goes after it slowly: it neither starts nor stops with a jerk, also when the hand lets go halfway.
+- ✓ `gentle-pull` Where a story asks for a pull, the result follows the hand at once, and the view goes after it slowly: it neither starts nor stops with a jerk, also when the hand lets go halfway.
 - ✓ `whole-tree` Where the whole mobile is shown, the nails and the result are on the screen with room around them. Where a part of it is shown, the edge falls between two rows and never on a piece.
 - ✓ `always-there` The number, the sentence and the button of the scene of the cut are there from the beginning. What happens changes what they say; nothing appears or goes.
+- ✓ `one-screen` The page of a proof is one screen that does not scroll, at the full width of the window, and nothing on it lies over anything else. It opens at the result. It says the question, the name of the piece and where it is, and no more: the room is for the code and the mobile.
+- ✓ `next-back` Next goes through every theorem once, up along a thread as far as Mathlib and then along the next one. Back goes to where the reader was. Both are always there, also as the arrow keys, and cannot be pressed at the ends.
 - ✓ `beside-it` The mobile has the whole Lean file of the chosen piece beside it, scrolled to that piece. The two are one map: what is pointed at in one is marked in the other, and every name in the code leads to what it names. The way back to the result is always at the same place, under the mobile.
 - What belongs together says so. In the file, an arrow up marks what holds the piece and one down what hangs from it. In the mobile, a dotted thread joins the places where the same theorem hangs.
 - ✓ `stays-put` What opens or closes leaves the reader where they were: long texts scroll in a box of their own, and the button that was pressed stays under the hand.
-- ✓ `quiet-threads` In the picture of the whole proof the threads are faint. Only those from the piece that is pointed at up to Mathlib light up, and never to full white.
+- ✓ `quiet-threads` The picture of the whole proof takes the place of the mobile, beside the same file and at the same piece. Its threads are faint. Only those from the piece that is pointed at up to Mathlib light up, and never to full white.
 - Gold holds several others, blue holds one, and ink hangs straight from Mathlib. The result has the colour of its outcome.
 - Only titles are bold.
 

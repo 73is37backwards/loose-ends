@@ -2828,7 +2828,7 @@ theorem x : 1 &lt; 2</code>
 
 === p/iota-proof.html
 <!doctype html>
-<html lang="en">
+<html lang="en" class="app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2861,7 +2861,7 @@ theorem x : 1 &lt; 2</code>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav over solid" style="--t:var(--geometry)">
+<header class="nav solid" style="--t:var(--geometry)">
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice" translate="no">Loose Ends</a>
@@ -2896,79 +2896,54 @@ theorem x : 1 &lt; 2</code>
 </div>
 </div>
 </header>
-<main id="main">
-<section class="story climb" style="--t:var(--geometry)" id="proof" data-tree="../assets/t/iota.json?v=e4b3ce" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-colour="red">
-<div class="stick">
-<canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrows go from piece to piece, and Home to the result">
-</canvas>
-<div class="hold" inert>
-<p id="spot">
-</p>
-<button class="btn line" type="button" id="home" disabled>
-<i class="red">
-</i>Back to the result</button>
-<button class="btn line" type="button" id="under" disabled>One down</button>
-</div>
-</div>
-<div class="steps">
-<div class="step">
-<div>
+<main id="main" style="--t:var(--geometry)">
+<div class="climb" id="proof" data-tree="../assets/t/iota.json?v=e4b3ce" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean" data-colour="red">
+<section id="piece" aria-label="The Lean code">
+<div class="of">
 <p class="tag refuted">
 <a href="iota.html">Refuted</a>
 </p>
-<h1>What holds it up?</h1>
-<p>Is iota true?</p>
-<p class="soft">38 theorems in 4 files, read from the Lean code. Each hangs from the ones that it uses.</p>
-<p>Take the result and pull.</p>
+<h1>
+<a href="iota.html">Is iota true?</a>
+</h1>
 </div>
-</div>
-<div class="step">
-<div id="piece">
 <div class="about" aria-live="polite">
+<h2>The proof</h2>
 </div>
+<p class="place">
+<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean">On GitHub</a>
+</p>
 <div class="tray" role="group" aria-label="What to read">
 <button type="button" aria-pressed="true">Its file</button>
 <button type="button" aria-pressed="false">Hangs from</button>
 <button type="button" aria-pressed="false">Holds</button>
 </div>
-<div class="pane" tabindex="0" role="region" aria-label="The Lean code">
-</div>
-</div>
-</div>
+<div class="pane" tabindex="0" role="region" aria-label="What is read">
 </div>
 </section>
-<template id="answer">
-<p class="doc">Is it not?</p>
-</template>
-<section class="sec">
-<div class="wrap">
-<div class="head">
-<h2>The whole proof</h2>
-<p>Every theorem once. The gold ones hold several others, and the ones in black or white hang straight from Mathlib. Point at one to see all that holds it up, and press it to go there.</p>
-</div>
-<canvas id="whole" aria-hidden="true">
+<div class="sight">
+<canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrow up goes to what holds a piece, the arrow down to what hangs from it, and Home to the result">
 </canvas>
-<p class="soft" id="named">
+<canvas id="whole" aria-hidden="true" hidden>
+</canvas>
+</div>
+<div class="hold">
+<div class="tray" role="group" aria-label="How much of the proof">
+<button type="button" aria-pressed="true">Piece by piece</button>
+<button type="button" aria-pressed="false">The whole proof</button>
+</div>
+<p id="spot">
 </p>
-<div class="row">
-<a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean">The code on GitHub</a>
-<a class="btn line" href="iota.html">Back to the problem</a>
+<div class="steer">
+<button class="btn line" type="button" id="home" disabled>
+<i class="red">
+</i>Back to the result</button>
+<button class="btn line" type="button" id="back" disabled>Back</button>
+<button class="btn line" type="button" id="next">Next</button>
 </div>
 </div>
-</section>
+</div>
 </main>
-<footer class="foot">
-<div class="wrap">
-<p class="three">
-<span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span>
-<span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span>
-<span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span>
-</p>
-<p>
-<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
-</p>
-</div>
-</footer>
 <script src="../assets/shell.js?v=89edc2">
 </script>
 <script src="../assets/flat.js?v=860199">

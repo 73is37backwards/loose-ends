@@ -17,7 +17,7 @@
   /* ---- trays ---- */
   function slide(t, live = true) {
     const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return; if (live && t.seen) t.classList.add('live'); else t.classList.remove('live');
-    k.style.width = b.offsetWidth + 'px'; k.style.transform = `translate(${b.offsetLeft}px)`; t.classList.add('set');
+    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */ const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(); k.style.width = B.width + 'px'; k.style.transform = `translate(${B.left - T.left}px)`; t.classList.add('set');
   }
   /* the mark moves only once the page has been seen; before that it is put in its place */
   const trayed = new ResizeObserver(L => L.forEach(e => { slide(e.target, false); e.target.seen = true; }));

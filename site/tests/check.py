@@ -103,7 +103,7 @@ if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', '
 
 for f in files:      # rule: scripts-last
     s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)      # index.html only sends the visitor to an experience
-    if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
+    if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>' if '</footer>' in s else '</main>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
     for x in re.findall(r'(?:src|href|data-code|data-texts|data-tree)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
             if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith('.woff2'): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
