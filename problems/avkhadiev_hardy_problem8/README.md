@@ -1,8 +1,7 @@
 # Avkhadiev: weighted Hardy inequality, Problem 8
 
-**Source:** F. G. Avkhadiev, [Hardy–Rellich Type Inequalities with Sharp Constants](https://shelly.kpfu.ru/e-ksu/docs/F_527803482/K_2_Avkhasiev.pdf#page=308), equation (7.13), Problem 8, p. 308 (2026); see also his [2021 survey](https://doi.org/10.1007/s13324-021-00568-3).
-
-**Status:** Universal bound refuted; proved for all exponents in dimensions at least four. Both new conclusions are checked in Lean without extra axioms.
+**Source:** F. G. Avkhadiev, [Hardy–Rellich Type Inequalities with Sharp Constants](https://shelly.kpfu.ru/e-ksu/docs/F_527803482/K_2_Avkhasiev.pdf#page=308), equation (7.13), Problem 8, p. 308 (2026); see also his [2021 survey](https://doi.org/10.1007/s13324-021-00568-3).\
+**Status:** Refuted in dimension three for $p\ge 2^{640}$; proved for all exponents in dimensions at least four. Both conclusions are checked in Lean without extra axioms.
 
 ## Statement and result
 
