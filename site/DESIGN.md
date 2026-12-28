@@ -105,7 +105,10 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 - ✓ `gentle-pull` The result follows the hand at once, and the view goes after it slowly: it neither starts nor stops with a jerk, also when the hand lets go halfway.
 - ✓ `whole-tree` Where the whole mobile is shown, the nails and the result are on the screen with room around them. Where a part of it is shown, the edge falls between two rows and never on a piece.
 - ✓ `always-there` The number, the sentence and the button of the scene of the cut are there from the beginning. What happens changes what they say; nothing appears or goes.
-- A name in the code leads to what it names. The statement comes first; its proof opens when somebody asks.
+- ✓ `beside-it` The mobile has the whole Lean file of the chosen piece beside it, scrolled to that piece. The two are one map: what is pointed at in one is marked in the other, and every name in the code leads to what it names. The way back to the result is always at the same place, under the mobile.
+- What belongs together says so. In the file, an arrow up marks what holds the piece and one down what hangs from it. In the mobile, a dotted thread joins the places where the same theorem hangs.
+- ✓ `stays-put` What opens or closes leaves the reader where they were: long texts scroll in a box of their own, and the button that was pressed stays under the hand.
+- ✓ `quiet-threads` In the picture of the whole proof the threads are faint. Only those from the piece that is pointed at up to Mathlib light up, and never to full white.
 - Gold holds several others, blue holds one, and ink hangs straight from Mathlib. The result has the colour of its outcome.
 - Only titles are bold.
 

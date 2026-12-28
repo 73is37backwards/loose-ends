@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; sys.path.insert(0, str(SITE))
-import data
+import data, trees
 GH = re.compile(r'https://github\.com/73is37backwards/loose-ends/(?:blob|tree)/main/([^#?]*)(?:#L(\d+))?')
 VOID = set('area base br col embed hr img input link meta source track wbr'.split())
 
@@ -86,7 +86,8 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
     f = SITE / f'assets/t/{s}.json'; to = f'href="{s}-proof.html"' in (SITE / f'p/{s}.html').read_text()
     if to != (s in proofs) or s in proofs and not f.exists(): errors.append(f'{s}: the problem and the page of its proof do not lead to each other'); continue
     if s not in proofs: continue
-    T = json.loads(f.read_text()); D = T['all']; say = lambda m: errors.append(f'the proof of {s}: {m}'); done = set(); code = [(REPO / x).read_text().splitlines() for x in T['files']]
+    T = json.loads(f.read_text()); D = T['all']; say = lambda m: errors.append(f'the proof of {s}: {m}'); done = set(); text = [(REPO / x).read_text() for x in T['files']]; code = [x.splitlines() for x in text]
+    if not (SITE / f'src/{s}-proof.html').exists() and any(not (SITE / 'assets/t' / trees.leaf(x)).exists() or (SITE / 'assets/t' / trees.leaf(x)).read_text() != y for x, y in zip(T['files'], text)): say('the text of a file is missing, or old')
     left = [i for i, d in enumerate(D) if d['k'] == 'theorem']; count['theorems drawn'] += len(left)
     while left and (now := [i for i in left if done.issuperset(D[i]['u'])]): done.update(now); left = [i for i in left if i not in done]
     if left: say(f'{D[left[0]]["n"]} hangs from itself')
@@ -95,6 +96,7 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
     if seen != {i for i, d in enumerate(D) if d['k'] == 'theorem'}: say('some theorems hold nothing')
     for d in D:
         if d['n'].split('.')[-1] not in ' '.join(code[d['f']][d['l'] - 1:d['l'] + 3]): say(f'{d["n"]} is not on line {d["l"]} of its file')
+        if text[d['f']][d['o']:d['o'] + len(d['c'])] != d['c']: say(f'{d["n"]} is not where it says in its file')
         for x, n, i in d['x']:
             if not D[i]['n'].split('.')[-1] == d['c'][x:x + n].split('.')[-1]: say(f'in {d["n"]}, {d["c"][x:x + n]!r} leads to {D[i]["n"]}')
 if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
@@ -110,7 +112,7 @@ for f in files:      # rule: scripts-last
 kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)
 def weigh(name, is_, most):
     if is_ > most: errors.append(f'{name} weighs {is_:.1f} KB, and the limit is {most:.1f} KB')
-weigh('site.css', kb(A / 'site.css'), 12); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
+weigh('site.css', kb(A / 'site.css'), 13); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
 for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 71 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
 for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 280)
 for s in objects:

@@ -15,6 +15,7 @@ def files():
     """the pages that build.py has just written, and every part that they, the style sheet and the 3D code name"""
     pages = [HERE / "sitemap.xml", *sorted(HERE.glob("*.html")), *sorted((HERE / "p").glob("*.html"))]; parts = {"texts.json", "font/OFL.txt"}
     for f in pages: parts |= {m for m in re.findall(r'assets/([\w./-]+\.\w+)', f.read_text())}
+    parts |= {f"t/{f.name}" for f in (HERE / "assets/t").glob("*.txt")}      # the files of code, which a page asks for one by one
     parts |= {m for m in re.findall(r'url\(["\']?([^)"\']+)', (HERE / "assets/site.css").read_text()) if not m.startswith(("data:", "#"))}
     return [*pages, *(HERE / "assets" / p for p in sorted(parts))]
 

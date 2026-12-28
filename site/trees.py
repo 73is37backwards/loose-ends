@@ -187,7 +187,7 @@ def heads(slug, code):
 
 
 def tree(slug):
-    """a proof as the page needs it: its pieces from the result up, each with its code and with the places of the names that lead to another piece or definition"""
+    """a proof as the page needs it: its pieces from the result up, each with its code and with the places of the names that lead to another piece or definition. Places are counted in letters, from the start of the piece; "o" is where it starts in its file"""
     code = Code(slug); H = heads(slug, code)
     if not H: return None
     at = {}; L = []; todo = list(H)
@@ -198,11 +198,16 @@ def tree(slug):
     for d in L:
         a, s, z = d["at"]; b = d["bare"][a:z]; z = a + len(b.rstrip()); links = {(x, y, at[n["name"]]) for x, y, n in code.names(d) if n["name"] in at}
         vars_ = [d["text"][x:y].strip() for x, y in d["vars"] if set(re.findall(ID, d["bare"][x:y].split(":")[0])) & set(re.findall(ID, d["bare"][a:s]))]
-        out.append({"n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[x["name"]] for x in code.holders(d)] if d["kind"] == "theorem" else []})
-    return {"heads": [at[h["name"]] for h in H], "files": F, "all": out}
+        out.append({"n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "o": a, "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[x["name"]] for x in code.holders(d)] if d["kind"] == "theorem" else []})
+    return {"heads": [at[h["name"]] for h in H], "files": F, "marks": [hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:6] for f in F], "all": out}
 
 
 FOLDER = ROOT / "site/assets/t"
+def leaf(path):
+    """the name under which the site keeps the text of a file of code: that of its module. assets/proof.js makes the same one"""
+    return path.removesuffix(".lean").replace("/", ".") + ".txt"
+
+
 def stamp(slug):
     """what the tree of a problem is read from: its code, the code that it imports, and this file. Nothing, when it has no code"""
     seen = {}; todo = sorted((ROOT / "problems" / slug).glob("lean/**/*.lean"))

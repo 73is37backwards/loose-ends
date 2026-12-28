@@ -33,16 +33,16 @@
 
   /* ---- the stage ---- */
   class Tree {
-    /* o: uses(i), top, colour(i), loose, pick(way), point(i), pull() */
+    /* o: uses(i), top, colour(i), loose, pick(way), point(i), pull(), foot(): the height of what lies over the lower edge once the result is pulled */
     constructor(el, o) {
-      this.o = o; this.el = el; this.m = new Mobile(o.uses, o.top); this.way = []; this.shut = true; this.cam = null; this.trip = null; this.seen = []; this.lines = []; this.sway = { x: 0, v: 0 }; this.hum = new Map(); this.drag = null; this.rub = { x: 0, v: 0 }; this.rubx = { x: 0, v: 0 }; this.lit = null; this.sel = null; this.mouse = null;
+      this.o = o; this.el = el; this.m = new Mobile(o.uses, o.top); this.way = []; this.shut = true; this.cam = null; this.trip = null; this.seen = []; this.lines = []; this.sway = { x: 0, v: 0 }; this.hum = new Map(); this.drag = null; this.rub = { x: 0, v: 0 }; this.rubx = { x: 0, v: 0 }; this.lit = null; this.told = null; this.glow = { x: 0, v: 0 }; this.sel = null; this.mouse = null;
       this.flat = new Flat(el, (g, w, h, t, dt) => this.draw(g, w, h, dt), () => { if (!this.trip) this.cam = this.view(); }); this.hands();
     }
     wake() { this.flat.wake(); }
     /* where the eye stands for a piece. The cover is the result alone, from near */
     view(way = this.way, shut = this.shut) {
-      const W = this.flat.w, H = this.flat.h; if (shut) { const r = Math.min(W * .27, H * .24, 200), k = R / r; return { x: 0, y: -.02 * H * k, k }; }
-      const m = this.m.of(this.m.at(way)), root = !way.length, up = root ? -NAIL + .03 : m.high, low = root && this.o.loose ? .24 : R, tall = up + low, k = Math.max(tall / (H * .86), 2 * Math.max(m.half, root ? .5 : .3) / (W * .9)); return { x: 0, y: (low - up) / 2, k };
+      const W = this.flat.w, foot = shut ? 0 : this.o.foot(), H = this.flat.h - foot; if (shut) { const r = Math.min(W * .27, H * .24, 200), k = R / r; return { x: 0, y: -.02 * H * k, k }; }
+      const m = this.m.of(this.m.at(way)), root = !way.length, up = root ? -NAIL + .03 : m.high, low = root && this.o.loose ? .24 : R, tall = up + low, k = Math.max(tall / (H * .86), 2 * Math.max(m.half, root ? .5 : .3) / (W * .9)); return { x: 0, y: (low - up) / 2 + foot / 2 * k, k };
     }
     go(way, shut = false) {
       /* untested: the canvas may not have its size yet */
@@ -57,6 +57,7 @@
       if (this.trip) { const t = this.trip; t.u += dt / t.T; if (t.u >= 1) this.land(); else { const u = t.u * t.u * t.u * (t.u * (t.u * 6 - 15) + 10); this.cam = t.at(u); if (dt) this.sway.push = clamp(Math.abs(this.cam.x - was.x) / this.cam.k / dt / 1600) * Math.sign(this.cam.x - was.x) * 26; } busy = true; } else this.sway.push = 0;
       const S = this.sway; if (Shell.calm.matches) S.x = S.v = 0; else if (dt) { S.v += (((S.push || 0) - S.x) * 60 - S.v * 4.2) * dt; S.x += S.v * dt; if (Math.abs(S.x) + Math.abs(S.v) * .1 > .12 || S.push) busy = true; else S.x = S.v = 0; }
       const soft = v => v / (1 + Math.abs(v) / 170), D = this.drag; if (Flat.spring(this.rub, D ? soft(D.y) : 0, dt, D ? 420 : 130, D ? 34 : 13)) busy = true; if (Flat.spring(this.rubx, D ? soft(D.x) : 0, dt, D ? 420 : 130, D ? 34 : 13)) busy = true;
+      if (this.lit !== null) this.told = this.lit; if (Flat.glide(this.glow, this.lit === null ? 0 : 1, dt, 18)) busy = true;
       for (const [k, h] of this.hum) { h.v += (-h.x * 2600 - h.v * 5.5) * dt; h.x += h.v * dt; if (Math.abs(h.x) > .1 || Math.abs(h.v) > 2) busy = true; else this.hum.delete(k); } return busy;
     }
 
@@ -66,19 +67,24 @@
       let way = this.way, v = c; while (way.length && up < 14) { v = M.lift(v, way, way.length - 1); way = way.slice(0, -1); up++; }
       const s = 1 / v.k, first = { i: M.at(way), x: W / 2 - v.x * s, y: H / 2 - v.y * s, s, way, up: null, n: 0 }; let q = { ...first }; for (let n = way.length - 1; n >= 0; n--) { const k = M.of(M.at(way.slice(0, n))).kids[way[n]], z = q.s / k.w; q = { x: q.x - k.x * z, y: q.y - k.y * z, s: z }; }
       const bar = q.y + BAR * q.s, nail = q.y + NAIL * q.s, dx = this.rubx.x, dy = this.rub.x, sway = this.sway.x, shift = f => { /* the lowest pieces follow the hand most */ const u = clamp((f.y - bar) / Math.max(1, H - bar)); f.X = f.x + dx * u + sway * u; f.Y = f.y + dy * u; return f; };
-      const wide = s => Math.max(.7, Math.min(2.4, s / 170)), todo = [shift(first)], T = [[], [], []];
+      const wide = s => Math.max(.7, Math.min(2.4, s / 170)), todo = [shift(first)], T = [[], [], []], told = this.glow.x > .01 ? this.told : null, kin = [];
       while (todo.length) {
         const f = todo.pop(); if (f.x + f.s / 2 < -30 || f.x - f.s / 2 > W + 30 || f.y + ray(f.s) < -20) continue; const m = M.of(f.i); if (ray(f.s) > 1) seen.push(f);
         if (!m.kids.length || f.s < 7) { T[f.s < 40 ? 0 : f.s < 200 ? 1 : 2].push([f.X, f.Y, f.X, Math.max(bar, -10), wide(f.s)]); continue; }
-        m.kids.forEach((k, n) => { const e = shift({ i: k.i, x: f.x + k.x * f.s, y: f.y + k.y * f.s, s: f.s * k.w, up: f, n }); todo.push(e); if (Math.max(f.X, e.X) > -30 && Math.min(f.X, e.X) < W + 30 && e.Y < H + 30) { const l = { a: e, b: f }; if (e.s > 60) lines.push(l); const h = this.hum.get(this.key(e)); T[e.s < 40 ? 0 : e.s < 200 ? 1 : 2].push([f.X, f.Y, e.X, e.Y, wide(e.s), h ? h.x : 0]); } });
+        m.kids.forEach((k, n) => { const e = shift({ i: k.i, x: f.x + k.x * f.s, y: f.y + k.y * f.s, s: f.s * k.w, up: f, n }); todo.push(e); if (Math.max(f.X, e.X) > -30 && Math.min(f.X, e.X) < W + 30 && e.Y < H + 30) { const l = { a: e, b: f }; if (e.s > 60) lines.push(l); if (told !== null && (e.i === told || f.i === told)) kin.push([f.X, f.Y, e.X, e.Y]); const h = this.hum.get(this.key(e)); T[e.s < 40 ? 0 : e.s < 200 ? 1 : 2].push([f.X, f.Y, e.X, e.Y, wide(e.s), h ? h.x : 0]); } });
       }
       g.strokeStyle = P.ink; g.lineCap = 'butt'; for (const [n, L] of T.entries()) { if (!L.length) continue; /* far threads are many and close: lighter, they are still seen one by one */ g.globalAlpha = [.34, .7, 1][n]; g.lineWidth = L.reduce((a, l) => a + l[4], 0) / L.length; g.beginPath(); for (const [x, y, X, Y, , h] of L) { g.moveTo(x, y); if (h) { const l = Math.hypot(X - x, Y - y) || 1; g.quadraticCurveTo((x + X) / 2 - (Y - y) / l * h * 2, (y + Y) / 2 + (X - x) / l * h * 2, X, Y); } else g.lineTo(X, Y); } g.stroke(); } g.globalAlpha = 1;
+      /* what is pointed at shows what it holds and what holds it. The same theorem can hang in several places: a loose dotted thread goes from one to the next */
+      if (told !== null) {
+        g.globalAlpha = this.glow.x; g.strokeStyle = P.ink; g.lineWidth = 2.6; g.beginPath(); for (const [x, y, X, Y] of kin) { g.moveTo(x, y); g.lineTo(X, Y); } g.stroke();
+        const L = seen.filter(f => f.i === told && f.X > -10 && f.X < W + 10).sort((a, b) => a.X - b.X); if (L.length > 1) { g.strokeStyle = P[this.o.colour(told)]; g.lineWidth = 3; g.lineCap = 'round'; g.setLineDash([.1, 7]); g.beginPath(); L.forEach((f, n) => { if (!n) return; const a = L[n - 1], l = Math.hypot(f.X - a.X, f.Y - a.Y); g.moveTo(a.X, a.Y); g.quadraticCurveTo((a.X + f.X) / 2, Math.max(a.Y, f.Y) + Math.min(90, 12 + l * .3), f.X, f.Y); }); g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; } g.globalAlpha = 1;
+      }
       /* Mathlib, and the three axioms from which it hangs */
       if (bar > -10) { const a = q.x - .49 * q.s, b = q.x + .49 * q.s, t = Math.max(4, Math.min(12, .012 * q.s)); g.fillStyle = P.ink; g.fillRect(a, bar - t / 2, b - a, t); g.lineWidth = 2.4; for (const x of [-.32, 0, .32]) { const X = q.x + x * q.s; Flat.line(g, [X, bar], [X, nail], 2.4, P.ink); Flat.dot(g, [X, nail], Math.max(3.5, Math.min(9, .011 * q.s)), P.ink); } }
       /* what is not settled hangs loose from the result */
-      if (this.o.loose && !way.length) { const { X: x, Y: y, s } = first, l = Math.min(.12 * s, 90), e = [x + l * .16 - sway * .5, y + R * s + l]; g.strokeStyle = P.red; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x, y + R * s + l * .3, x - l * .4 - sway * .3, y + R * s + l * .5, e[0], e[1]); g.stroke(); Flat.dot(g, e, 5, P.red); }
+      if (this.o.loose && !way.length) { const { X: x, Y: y, s } = first, l = Math.min(.12 * s, 90, Math.max(20, H - y - R * s - 14)), e = [x + l * .16 - sway * .5, y + R * s + l]; g.strokeStyle = P.red; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x, y + R * s + l * .3, x - l * .4 - sway * .3, y + R * s + l * .5, e[0], e[1]); g.stroke(); Flat.dot(g, e, 5, P.red); }
       for (const f of seen) if (f.Y - ray(f.s) < H + 10) Flat.dot(g, [f.X, f.Y], ray(f.s), P[this.o.colour(f.i)]);
-      const mark = this.sel, lit = this.lit; for (const f of seen) { const me = mark && !this.shut && f.i === M.at(mark) && f.s < 900 && mark.length > (this.goal.length), on = lit !== null && f.i === lit; if (me || on) { g.strokeStyle = P.ink; g.lineWidth = me && !on ? 3 : 2.5; g.beginPath(); g.arc(f.X, f.Y, ray(f.s) + 6, 0, Flat.TAU); g.stroke(); } }
+      const mark = this.sel, lit = this.lit; for (const f of seen) { const me = mark && !this.shut && f.i === M.at(mark) && f.s < 900 && mark.length > (this.goal.length), on = lit !== null && f.i === lit && ray(f.s) > 1.6; if (me || on) { g.strokeStyle = P.ink; g.lineWidth = me && !on ? 3 : 2.5; g.beginPath(); g.arc(f.X, f.Y, ray(f.s) + 6, 0, Flat.TAU); g.stroke(); } }
       return busy;
     }
     key(f) { const L = []; let e = f; while (e.up) { L.push(e.n); e = e.up; } return [...(e.way || []), ...L.reverse()].join(); }
@@ -95,7 +101,7 @@
       const drop = e => { const D = this.drag; if (!D) return; this.drag = null; el.style.cursor = ''; this.wake(); if (e.type === 'pointercancel') return; if (this.shut) { if (D.far < 6 || D.y > 60) o.pull(); } else if (D.far < 6) o.pick(this.wayTo(D.f)); };
       el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop); el.addEventListener('pointerleave', () => { this.mouse = null; point(null); });
       el.addEventListener('touchstart', e => { const t = e.touches[0]; if (this.shut && piece(pos(t), 20)) e.preventDefault(); }, { passive: false });
-      el.addEventListener('keydown', e => { const w = this.sel, up = w.slice(0, -1), n = w.at(-1), U = this.m.uses(this.m.at(w)), S = w.length ? this.m.uses(this.m.at(up)).length : 0, to = { ArrowUp: U.length && [...w, 0], ArrowDown: w.length && up, ArrowLeft: n > 0 && [...up, n - 1], ArrowRight: n < S - 1 && [...up, n + 1] }[e.key]; if (to) { e.preventDefault(); this.shut ? o.pull() : o.pick(to); } });
+      el.addEventListener('keydown', e => { const w = this.sel, up = w.slice(0, -1), n = w.at(-1), U = this.m.uses(this.m.at(w)), S = w.length ? this.m.uses(this.m.at(up)).length : 0, to = { ArrowUp: U.length && [...w, 0], ArrowDown: w.length && up, ArrowLeft: n > 0 && [...up, n - 1], ArrowRight: n < S - 1 && [...up, n + 1], Home: w.length && [] }[e.key]; if (to) { e.preventDefault(); this.shut ? o.pull() : o.pick(to); } });
     }
   }
   root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel;
