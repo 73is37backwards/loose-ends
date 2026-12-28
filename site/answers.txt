@@ -1,5 +1,6 @@
 # slug | the answer to the question of problems.txt in plain words, with the limits stated in the README of the problem
 augmented_happy_functions | Yes, for every odd base at least three and every positive odd number added at each step. Runs of any length reach the chosen cycle.
+avkhadiev_hardy_problem8 | No. One connected domain of dimension three violates it for every $p\ge2^{640}$. In dimensions four and higher the proposed bound holds for every exponent at least one. In dimension three the range $2<p<2^{640}$ is not settled here.
 balanced_beta_designs | No. Odd radii are excluded by the theorem proved here: no nontrivial balanced beta design of parameter two or more exists. Even radii already follow from the ordinary Johnson-code theorem. Radius one remains open in general.
 boskovic_keszegh_oriented_saturation | Yes. For each fixed pattern containing an arrow, all sufficiently large sizes admit such a graph. The omitted fraction and the threshold can depend on the pattern.
 bras_amoros_even_gap_growth | No, they grow faster than that. The exact rate is still open.

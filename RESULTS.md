@@ -42,6 +42,7 @@ New results of this repository, as far as we know. Each link opens the statement
 | ❌ | [Tao, asymmetric Balog–Szemerédi](problems/tao_asymmetric_bsg) | ❌ | [Alaifari et al., Hilbert transform](problems/truncated_hilbert_variation) |
 | ❌ | [Páles, Jensen convex differences](problems/pales_jensen_differences) | ❌ | [Páles, almost monotone maps](problems/pales_monotone_stability) |
 | ❌ | [Szostok, functional inequalities](problems/szostok_linear_inequalities) | ❌ | [Kiss, bisymmetric operations](problems/kiss_bisymmetric_reflexivity) |
+| ❌ | [Avkhadiev, weighted Hardy constants](problems/avkhadiev_hardy_problem8) | | |
 | 🟡 | [Erdős #610, clique transversals](problems/erdos_0610) | 🟡 | [Erdős #176, discrepancy of progressions](problems/erdos_0176) |
 | 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) | 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) |
 | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |

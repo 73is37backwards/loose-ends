@@ -1,5 +1,6 @@
 # slug | field | year of the source ("-" if not recorded) | posed by | the question in plain words
 augmented_happy_functions | Number theory | 2014 | Baker Swart and others | Can arbitrarily long runs of consecutive numbers all end up in the same cycle?
+avkhadiev_hardy_problem8 | Analysis | 2026 | Avkhadiev | Does the proposed bound for the weighted Hardy constant hold in every domain of dimension at least three?
 balanced_beta_designs | Combinatorics | 2016 | Bannai, Noda; Godsil | Can an odd graph have a nontrivial perfect code of radius two or more?
 boskovic_keszegh_oriented_saturation | Graph theory | 2026 | Bošković, Keszegh | Can a graph saturated for an oriented pattern omit a positive fraction of all pairs?
 bras_amoros_even_gap_growth | Algebra | 2016 | Bernardini, Torres | Do these numerical semigroups multiply at the rate of the golden ratio squared?
