@@ -13,4 +13,4 @@ Cite the closest earlier and independent answers, with dates and primary links w
 
 ## Verification and files
 
-Say exactly what [Lean](lean/) verifies, including explicit external premises and anything not formalized. Link only actual evidence or indispensable reproducibility inputs. For a personally reviewed signed result, add the approved paper links and an `**Author:**` line immediately after Status; otherwise omit both.
+Say exactly what Lean verifies (link the local entry point, e.g. `lean/main.lean`), including explicit external premises and anything not formalized. Link only actual evidence or indispensable reproducibility inputs. For a personally reviewed signed result, add the approved paper links and an `**Author:**` line immediately after Status; otherwise omit both.
