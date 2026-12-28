@@ -28,11 +28,10 @@ jobs:
       site: ${{ steps.plan.outputs.site }}
       pages: ${{ steps.plan.outputs.pages }}
     steps:
-      # The whole history without its files: enough to compare two commits, and light.
+      # Full history also makes the historical evidence links checkable without lazy fetches.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          filter: blob:none
           persist-credentials: false
 
       - name: Choose the checks

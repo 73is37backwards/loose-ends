@@ -31,6 +31,14 @@
     return { S, at: u => { const s = u * S, c0 = Math.cosh(r0), q = wa / (r * r * d) * (c0 * Math.tanh(r * s + r0) - Math.sinh(r0)); return { x: a.x + q * dx, y: a.y + q * dy, k: a.k * c0 / Math.cosh(r * s + r0) }; } };
   }
 
+  /* Up/down follow the dependency path; left/right stay among siblings. A boundary is not a request for global Back/Next. */
+  function keyWay(e, m, w, pick) {
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home'].includes(e.key) || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const parent = w.slice(0, -1), n = w.at(-1), step = e.key === 'ArrowLeft' ? -1 : 1;
+    const to = e.key === 'Home' ? [] : e.key === 'ArrowUp' ? (m.uses(m.at(w)).length ? [...w, 0] : null) : e.key === 'ArrowDown' ? (w.length ? parent : null) : w.length && n + step >= 0 && n + step < m.uses(m.at(parent)).length ? [...parent, n + step] : null;
+    if (to && to.join() !== w.join()) pick(to);
+  }
   /* ---- the stage ---- */
   class Tree {
     /* o: uses(i), top, colour(i), loose, pick(way), point(i) */
@@ -79,8 +87,8 @@
         g.globalAlpha = this.glow.x; g.strokeStyle = P.ink; g.lineWidth = 2.6; g.beginPath(); for (const [x, y, X, Y] of kin) { g.moveTo(x, y); g.lineTo(X, Y); } g.stroke();
         const L = seen.filter(f => f.i === told && f.X > -10 && f.X < W + 10).sort((a, b) => a.X - b.X); if (L.length > 1) { g.strokeStyle = P[this.o.colour(told)]; g.lineWidth = 3; g.lineCap = 'round'; g.setLineDash([.1, 7]); g.beginPath(); L.forEach((f, n) => { if (!n) return; const a = L[n - 1], l = Math.hypot(f.X - a.X, f.Y - a.Y); g.moveTo(a.X, a.Y); g.quadraticCurveTo((a.X + f.X) / 2, Math.max(a.Y, f.Y) + Math.min(90, 12 + l * .3), f.X, f.Y); }); g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; } g.globalAlpha = 1;
       }
-      /* Mathlib, and the three axioms from which it hangs */
-      this.beam = null; if (bar > -10) { this.beam = [q.x, .49 * q.s, bar, nail]; const a = q.x - .49 * q.s, b = q.x + .49 * q.s, t = Math.max(4, Math.min(12, .012 * q.s)); g.fillStyle = P.ink; g.fillRect(a, bar - t / 2, b - a, t); g.lineWidth = 2.4; for (const x of [-.32, 0, .32]) { const X = q.x + x * q.s; Flat.line(g, [X, bar], [X, nail], 2.4, P.ink); Flat.dot(g, [X, nail], Math.max(3.5, Math.min(9, .011 * q.s)), P.ink); } }
+      /* The reference bar, with one nail per actually audited axiom of the selected piece. */
+      this.beam = null; if (bar > -10) { this.beam = [q.x, .49 * q.s, bar, nail]; const a = q.x - .49 * q.s, b = q.x + .49 * q.s, t = Math.max(4, Math.min(12, .012 * q.s)); g.fillStyle = P.ink; g.fillRect(a, bar - t / 2, b - a, t); g.lineWidth = 2.4; for (const [i] of (this.o.axioms() || []).entries()) { const X = q.x + .64 * (this.o.axioms().length === 1 ? 0 : i / (this.o.axioms().length - 1) - .5) * q.s; Flat.line(g, [X, bar], [X, nail], 2.4, P.ink); Flat.dot(g, [X, nail], Math.max(3.5, Math.min(9, .011 * q.s)), P.ink); } }
       /* what is not settled hangs loose from the result */
       if (this.o.loose && !way.length) { const { X: x, Y: y, s } = first, l = Math.min(.12 * s, 90, Math.max(20, H - y - R * s - 14)), e = [x + l * .16 - sway * .5, y + R * s + l]; g.strokeStyle = P.red; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x, y + R * s + l * .3, x - l * .4 - sway * .3, y + R * s + l * .5, e[0], e[1]); g.stroke(); Flat.dot(g, e, 5, P.red); }
       for (const f of seen) if (f.Y - f.r < H + 10) Flat.dot(g, [f.X, f.Y], f.r, P[this.o.colour(f.i)]);
@@ -95,7 +103,7 @@
       const piece = ([x, y], slack = 12) => { let best = null, d = 1e9; for (const f of this.seen) { const e = Math.hypot(f.X - x, f.Y - y) - f.r; if ((f.r > 1.2 || f.next) && e < slack && e < d) { d = e; best = f; } } return best; };
       /* the thread that goes out of the window leads down to what hangs from here */
       const down = ([x, y], slack = 10) => { const k = this.way.join(), l = k && this.lines.find(l => this.key(l.a) === k); if (!l) return null; const { a, b } = l, dx = b.X - a.X, dy = b.Y - a.Y, u = clamp(((x - a.X) * dx + (y - a.Y) * dy) / (dx * dx + dy * dy)); return Math.hypot(a.X + dx * u - x, a.Y + dy * u - y) < slack ? b : null; };
-      const word = ([x, y]) => { const B = this.beam; return !B || Math.abs(x - B[0]) > B[1] + 8 || y > B[2] + 12 || y < B[3] - 12 ? '' : y > B[2] - 12 ? 'Mathlib' : 'The three axioms'; };
+      const word = ([x, y]) => { const B = this.beam; return !B || Math.abs(x - B[0]) > B[1] + 8 || y > B[2] + 12 || y < B[3] - 12 ? '' : y > B[2] - 12 ? 'Mathlib' : Proof.basis(this.o.axioms()); };
       const point = q => { const f = q && !this.trip && (piece(q) || down(q)), i = f ? f.i : null, w = q && !f ? word(q) : ''; el.style.cursor = f ? 'pointer' : ''; if (i !== this.lit || w !== this.word) { this.lit = i; this.word = w; o.point(i, w); this.wake(); } };
       /* untested: no thread is a point */
       const cross = (a, b) => { for (const { a: e, b: f } of this.lines) { const side = p => (p[0] - f.X) * (e.Y - f.Y) - (p[1] - f.Y) * (e.X - f.X), l = Math.hypot(e.X - f.X, e.Y - f.Y) || 1, s = side(a), t = side(b), u = ((b[0] - f.X) * (e.X - f.X) + (b[1] - f.Y) * (e.Y - f.Y)) / l / l; if (s * t < 0 && u > .03 && u < .97) { const k = this.key(e), h = this.hum.get(k) || { x: 0, v: 0 }; h.v += Math.max(-700, Math.min(700, (t - s) / l * 22)); this.hum.set(k, h); this.wake(); } } };
@@ -103,8 +111,8 @@
       el.addEventListener('pointermove', e => { const q = pos(e), D = this.drag; if (D) { D.x = q[0] - D.from[0]; D.y = q[1] - D.from[1]; D.far = Math.max(D.far, Math.hypot(D.x, D.y)); if (D.far > 6) el.style.cursor = 'grabbing'; return this.wake(); } if (!Flat.moved() || e.pointerType !== 'mouse') return; if (this.mouse && !Shell.calm.matches && !this.trip) cross(this.mouse, q); this.mouse = q; point(q); });
       const drop = e => { const D = this.drag; if (!D) return; this.drag = null; el.style.cursor = ''; this.wake(); if (e.type !== 'pointercancel' && D.far < 6) o.pick(this.wayTo(D.f)); };
       el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop); el.addEventListener('pointerleave', () => { this.mouse = null; point(null); });
-      el.addEventListener('keydown', e => { const w = this.sel, to = { ArrowUp: this.m.uses(this.m.at(w)).length && [...w, 0], ArrowDown: w.length && w.slice(0, -1), Home: w.length && [] }[e.key]; if (to && !e.metaKey && !e.altKey && !e.ctrlKey) { e.preventDefault(); o.pick(to); } });
+      el.addEventListener('keydown', e => keyWay(e, this.m, this.sel || [], o.pick));
     }
   }
-  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel;
+  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel; Tree.keyWay = keyWay;
 })(window);

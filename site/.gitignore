@@ -4,6 +4,8 @@
 /sitemap.xml
 /assets/texts.json
 /assets/t/
+/assets/models/
+/assets/site.css
 # an older format of the pictures
 /assets/o/*.webp
 # photographs of the screens: each computer draws letters in its own way

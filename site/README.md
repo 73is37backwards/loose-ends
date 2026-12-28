@@ -12,14 +12,14 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 - Read [DESIGN.md](DESIGN.md) before changing how anything looks or moves.
 - Written by hand: `src/` (text of the front door and of the five experiences), `assets/`, and `problems.txt` (field, year and plain question of each problem) `answers.txt` (the plain answer) and `results.txt` (the exact result, how it was checked, the earlier results that it extends and where it comes from: new, beyond earlier answers, proved again or a check).
-- Generated from those and the problem pages: every `.html` file here and in `p/`. Do not edit them.
-- `assets/objects.js` holds one object per problem, with its caption. `assets/solid.js` draws them with WebGL on the problem pages. Everything opens with pictures of them, made by `node site/draw.mjs` and kept in `assets/o/`; `heroes.txt` says where each large one goes. The 3D code is loaded only when somebody turns an object.
+- Generated from those and the problem pages: every `.html` file here and in `p/`, the compact `assets/site.css` from the readable `src/site.css`, and the individual JavaScript models in `assets/models/`. Do not edit generated files. The CSS build preserves strings, values and token-separating comments; a browser test compares the CSSOM before and after minification.
+- `assets/objects.js` holds one object per problem, with its caption. `assets/solid.js` draws them with WebGL on the problem pages. Everything opens with pictures of them, made by `node site/draw.mjs` and kept in `assets/o/`; `heroes.txt` says where each large one goes. The 3D code is loaded only when somebody turns an object: the shared renderer and that single model, never the entire catalogue. The test compares every generated model against the complete original scene.
 - `assets/find.js` is the search of the list. It reads `assets/texts.json`, the plain text of every README, which `build.py` writes.
 - `assets/flat.js` draws everything flat: four of the experiences and the dots above the list. The fifth has a stage in space: `theatre.js` draws it with WebGL, `windows-view.js` says what stands on it, `windows-core.js` holds the rules of the board and `windows.js` tells the story.
-- `src/index.html` is the front door. Its opening is still to be made: write it in `assets/opening.js`, which draws on `#opening .floor` and is put on the page, after `flat.js`, as soon as the file exists.
+- `src/index.html` is the front door. The builder gives it counts from the catalogue, a picture and an explicit random-experience action. It has its own image for shared links.
 - `tests/minima_sat.py` reproduces the table of minima on the page of the triangles. It needs CaDiCaL or Kissat.
 - `trees.py` reads the Lean code of each problem and writes `assets/t/<slug>.json`: the theorems, what each one uses and where each name leads. `build.py` puts the text of each file of code beside it, as `assets/t/<module>.txt`, and the page asks for one when somebody comes to a piece in it. The page `p/<slug>-proof.html` draws it, with `proof.js` (the code), `tree.js` (the mobile) and `climb.js` (the page).
-- `threads.txt` has the threads that the text of a proof does not show, such as `h.trans`, as Lean finds them, and with a dash those that the text names and the proof does not use. After `lake build`, `lake env lean --run .github/trees.lean <modules> > rows.txt` and `python3 site/trees.py rows.txt write` bring it up to date; the Lean workflow says when a thread is wrong or missing.
+- `threads.txt` has the threads that the text of a proof does not show, such as `h.trans`, as Lean finds them, and with a dash those that the text names and the proof does not use. After `lake build`, `lake env lean --run .github/trees.lean <modules> > rows.txt` and `python3 site/trees.py rows.txt write` bring it up to date; the Lean workflow fails when a thread is wrong or missing. `site/axioms.txt` contains exactly the headline axiom sets audited by Lean. To update it after changing a proof: `lake env lean .github/axioms.lean > axioms.txt` and `python3 .github/check_axioms.py .github/axioms.lean axioms.txt site/axioms.txt --write`. CI compares the whole file against actual Lean reports. A non-headline piece without a report is shown as not audited, not as axiom-free. The nails are the audited axiom set of the selected theorem (the union for a synthetic result).
 - The font is Schibsted Grotesk, cut down to the characters in use; its licence is `assets/font/OFL.txt`.
 
 ## Tests
@@ -39,7 +39,7 @@ python3 site/test.py           # everything, in Chrome and Safari; before a pull
 
 ## Publishing
 
-When a commit on `main` passes its checks and changes something that the site shows, [the workflow](../.github/workflows/publish.yml) runs `python3 site/publish.py folder` and sends the folder to GitHub Pages. It can also be started by hand, from the Actions tab. The folder has the pages, the parts of `assets/` that they ask for, a picture of each page for the links that people share (`share.mjs`) and `sitemap.xml`; the tests, the sources and this file stay out.
+When a commit on `main` passes its checks and changes something that the site shows, [the workflow](../.github/workflows/publish.yml) runs `python3 site/publish.py folder` and sends the folder to GitHub Pages. It can also be started by hand, from the Actions tab. Publication also checks that the catalogue is complete and that every historical GitHub blob/tree link resolves in the named Git commit. Site checking and publishing require a full Git checkout (not a shallow clone). The folder has the pages, the parts of `assets/` that they ask for, a picture of each page for the links that people share (`share.mjs`) and `sitemap.xml`; the tests, the sources and this file stay out.
 
 - Before the first time: Settings, Pages, Source: GitHub Actions.
 - If a run on `main` fails, its change is not public until it is run again, or until Publish is started by hand.
@@ -49,9 +49,26 @@ When a commit on `main` passes its checks and changes something that the site sh
 
 ## A new problem
 
-The index uses one row per result group. If an earlier development is covered by the same group, link its folder in the Extends column; its problem page remains available without a duplicate main row. Other links in the result or verification columns are citations, not companion assignments.
+The index uses one row per result group. Prefix the Verification cell with `lean:`, `lean-conditional:`, `lean-partial:` or `written:` according to the indexed result’s formal scope. Explain exact premises and paper-only conclusions in the README. A companion inherits the group’s origin and scope, and its own README gives its specific limitations. If an earlier development is covered by the same group, link its folder in the Extends column; its problem page remains available without a duplicate main row. Other links in the result or verification columns are citations, not companion assignments.
 
-1. Add its folder to `problems/` and its line to `results.txt`. If the result is new, add its name and icon to `RESULTS.md` too, two problems per row; `check.py` says when the two lists do not agree. The site can wait: until step 2 it is built without the new problem, and says so.
+1. Add its folder to `problems/` and its line to `results.txt`. If the result is new, add its name and icon to `RESULTS.md` too, two problems per row; `check.py` says when the two lists do not agree. A local preview can be built before step 2, but the website tests and publication fail if the new problem is absent from the site.
 2. Run `python3 site/add.py`. The page, the card, the filters, the links and the counts are made from the README. The field, the year and the names are guessed, and the title and the result stand in for the question and the answer.
 3. Its line in `problems.txt` and `answers.txt` is marked as a draft: put the question and the answer in plain words, check the rest, and delete the mark.
 4. Optional: give it an object of its own in `assets/objects.js`, and run `add.py` again. Until then it has the common one, a thread with loose ends.
+
+### Scientific metadata and fonts
+
+Signed paper citation titles, authors and dates come from the corresponding TeX
+and linked PDF, not the original question's authors. Palomar submission bundles
+are linked separately from confirmed, version-pinned registry records. The
+repository DOI and the Lean/Mathlib versions come from their source files.
+
+MathML uses an explicit system math-font stack, while missing text glyphs use
+the existing system fallback. To check changes to the subset, run
+`python3 site/font_subset.py` in a development environment with FontTools and
+Brotli installed. `python3 site/font_subset.py --characters` emits the Unicode
+list for `pyftsubset --flavor=woff2 --unicodes-file=...` when updating the two
+original OFL variable fonts. The normal face should cover all Latin characters
+in authored prose; the narrower italic face and miscellaneous mathematical
+symbols may fall back. These tools are optional: publication uses only the
+Python standard library.

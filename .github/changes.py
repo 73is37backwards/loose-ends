@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; CHECKS = ("lean", "site", "pages", "manifest", "plan"); ALL = {k: True for k in CHECKS}
 EVERYTHING = r"\.github/(workflows/ci\.yml|changes\.py|test_changes\.py)"
-LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/(check_axioms\.py|orphans\.py|workflows/lean\.yml)|site/(trees\.py|threads\.txt)"
+LEAN = r".*\.lean|lakefile\.(toml|lean)|lake-manifest\.json|lean-toolchain|\.github/((?:check|test)_axioms\.py|orphans\.py|workflows/lean\.yml)|site/(trees\.py|threads\.txt|axioms\.txt)"
 SITE = r"site/(?!(README|DESIGN)\.md$).*|\.github/workflows/(site|publish)\.yml"
 BUTTONS = r"problems/[^/]+/[^/]*paper[^/]*\.pdf"
 MANIFEST = r"problems/[^/]+/.*|\.github/(check_manifests|test_manifests|check_readmes|test_readmes)\.py|templates/problem-readme\.md|site/(data\.py|results\.txt)"

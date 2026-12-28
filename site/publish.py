@@ -8,7 +8,7 @@ then reads the folder as a visitor would: every address inside it must exist. .g
 """
 import os, re, shutil, subprocess, sys
 from pathlib import Path
-import data, serve
+import data, serve, pipeline
 from data import HERE, HOME
 
 def files():
@@ -38,7 +38,11 @@ def broken(out):
 def main(out):
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()): raise SystemExit(f"{out} is not empty")
+    if pending := pipeline.pending_errors(): raise SystemExit("\n".join(pending))
     subprocess.run([sys.executable, str(HERE / "build.py")], check=True)
+    pages = [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]
+    if errors := pipeline.archive_errors(pipeline.page_links(pages), data.ROOT):
+        raise SystemExit("\n".join(errors))
     for f in files(): to = out / f.relative_to(HERE); to.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, to)
     subprocess.run(["node", str(HERE / "share.mjs"), str(out / "share")], check=True, env={**os.environ, "SITE_URL": serve.start()})
     if L := broken(out): print(*("PROBLEM " + x for x in L[:20]), sep="\n"); raise SystemExit(f"{len(L)} addresses lead to nothing")

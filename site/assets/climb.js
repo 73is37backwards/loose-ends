@@ -4,14 +4,15 @@
   const $ = s => document.querySelector(s), { make, named, short } = Proof, { calm } = Shell, box = $('#proof'), stage = $('#mobile'), all = $('#whole');
   let D; try { D = await Proof.load(box.dataset.tree); } catch { box.classList.add('fixed'); return; } D.at = box.dataset.at;
   /* several theorems can be the result: then it hangs from all of them */
-  const A = D.all, top = D.heads.length > 1 ? A.length : D.heads[0]; if (top === A.length) A.push({ n: 'The result', k: 'result', u: D.heads, x: [] });
+  const A = D.all, top = D.heads.length > 1 ? A.length : D.heads[0]; if (top === A.length) A.push({ n: 'The result', k: 'result', u: D.heads, x: [], a: D.heads.every(i => A[i].a != null) ? [...new Set(D.heads.flatMap(i => A[i].a))].sort() : null });
+  const basis = () => A[text ?? M.at(way)].a;
   const uses = i => A[i].u, users = A.map(() => []); A.forEach((p, i) => p.u.forEach(c => users[c].push(i)));
   const colour = i => i === top ? box.dataset.colour : users[i].length > 1 ? 'sun' : uses(i).length ? 'blue' : 'ink';
 
   /* ---- where one is. The address says it too, so that the way back of the browser works. text: a definition that one reads without leaving the piece ---- */
   let way = [], text = null;
   const pane = $('.pane'), about = $('.about'), views = $('#piece .tray'), tabs = [...views.children], looks = $('.hold .tray'), sizes = [...looks.children], home = $('#home'), back = $('#back'), next = $('#next'), spot = $('#spot'); Shell.tray(views); Shell.tray(looks);
-  const tree = new Tree(stage, { uses, top, colour, loose: 'loose' in box.dataset, pick: w => pick(w), point: (i, word) => light(i, word) }), M = tree.m, ways = M.ways(), called = i => A[i].k === 'result' ? A[i].n : short(A[i].n);
+  const tree = new Tree(stage, { uses, top, colour, loose: 'loose' in box.dataset, axioms: basis, pick: w => pick(w), point: (i, word) => light(i, word) }), M = tree.m, ways = M.ways(), called = i => A[i].k === 'result' ? A[i].n : short(A[i].n);
   /* the walk of Next: up along the first thread as far as Mathlib, then the next one, and every theorem once */
   const walk = [], turn = new Map(); (function f(i, w) { turn.set(i, walk.length); walk.push(w); uses(i).forEach((c, n) => { if (!turn.has(c)) f(c, [...w, n]); }); })(top, []); const count = walk.length - (A[top].k === 'result');
   const eye = w => uses(M.at(w)).length ? w : w.slice(0, -1);
@@ -29,7 +30,7 @@
   /* Back goes to where one was. Who came by a link to the middle has been nowhere: then it is the piece before, in the walk of Next */
   const been = () => history.state?.n > 0, at = () => turn.get(M.at(way));
   home.addEventListener('click', () => pick([])); next.addEventListener('click', () => pick(walk[at() + 1])); back.addEventListener('click', () => been() ? history.back() : pick(text === null ? walk[at() - 1] : way));
-  document.addEventListener('keydown', e => { const b = { ArrowRight: next, ArrowLeft: back }[e.key]; if (!b || e.target.matches('input') || e.repeat || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (!b.disabled) b.click(); });
+  document.addEventListener('keydown', e => { const b = { ArrowRight: next, ArrowLeft: back }[e.key]; if (!b || e.defaultPrevented || e.target.matches('input, textarea, [contenteditable], #mobile, #whole') || e.repeat || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (!b.disabled) b.click(); });
 
   /* ---- what one reads: the name, and under it the file, or the list of what it hangs from, or of what it holds ---- */
   let cur = null, view = 0, seek = null, found = null, sheet = null, last = 0, dy = 1, lists = {};
@@ -48,6 +49,7 @@
   function tell(i) {
     cur = i; lists = {}; const p = A[i], h = named(make('h2'), called(i)), [U, V] = ties(i), code = !!p.c, held = p.k === 'theorem' || p.k === 'result'; if (!code) h.translate = true; about.replaceChildren(h);
     const a = $('.place a'); a.textContent = code ? D.files[p.f].replace(/^problems\/(\w+)\/lean\//, (_, s) => box.dataset.tree.includes(`/${s}.json`) ? '' : s + '/') + ', line ' + p.l : 'On GitHub'; a.href = code ? D.at + D.files[p.f] + '#L' + p.l : box.dataset.code;
+    const evidence = $('#axiom-evidence'); evidence.textContent = Proof.basisShort(p.a); evidence.title = Proof.basis(p.a); evidence.setAttribute('aria-label', Proof.basis(p.a) + '. See the audit report.'); tree.wake(); wake();
     [[code, 'Its file'], [U.length, U.length ? `Hangs from ${U.length}` : held ? 'Hangs from Mathlib' : 'A definition'], [V.length, (held ? 'Holds ' : 'Named by ') + V.length]].forEach(([on, t], n) => { tabs[n].disabled = !on; tabs[n].textContent = t; });
     const had = document.activeElement; home.disabled = !way.length && text === null; back.disabled = home.disabled && !been(); next.disabled = at() === walk.length - 1; if (had && had.disabled) (had === next ? back : next).focus({ preventScroll: true }); say(null); /* the next file is asked for before somebody goes there */ const then = !next.disabled && A[M.at(walk[at() + 1])]; if (then) Proof.text(D, then.f).catch(() => {});
     const inside = pane.contains(document.activeElement), n = turn.get(i) ?? Infinity; dy = n < last ? -1 : 1; last = n; show(code ? 0 : 1); if (inside) pane.querySelector('.folio:not([inert])').focus({ preventScroll: true });
@@ -114,11 +116,12 @@
       const P = Flat.P, at = place(w, h), many = T.length > 200, r = Math.max(.7, Math.min(11, 90 / Math.sqrt(T.length), .45 * (w - 72) / (/* untested: the same */ span || 1))), here = M.at(way), size = i => i === top ? Math.max(7, r * 1.8) : r; if (near !== null && of !== near) { S = over(near); of = near; glow.x = Math.min(glow.x, .3); } if (found) kept = found; const top_ = at(null), fade = Flat.glide(pale, found ? 1 : 0, dt, 16), busy = Flat.glide(glow, near === null ? 0 : 1, dt, 16) || fade; spots = T.map(i => [i, ...at(i)]); const thin = Math.max(.6, Math.min(1.4, 14 / Math.sqrt(T.length)));
       const threads = (L, alpha, wide) => { g.globalAlpha = alpha; g.lineWidth = wide; g.beginPath(); for (const [i, x, y] of L) { for (const c of uses(i)) { const q = at(c); g.moveTo(x, y); g.lineTo(q[0], q[1]); } if (!uses(i).length) { g.moveTo(x, y); g.lineTo(x, top_); } } g.stroke(); };
       g.strokeStyle = P.ink; threads(spots, (many ? .11 : .18) * (1 - .4 * glow.x), thin); if (glow.x > .01) threads(spots.filter(s => S.has(s[0])), (many ? .42 : .58) * glow.x, thin * 1.2); g.globalAlpha = 1;
-      const x0 = Math.min(...spots.map(s => s[1])), x1 = Math.max(...spots.map(s => s[1])); beam = [x0 - 12, x1 + 12, top_]; g.fillStyle = P.ink; g.fillRect(x0 - 12, top_ - 2.5, x1 - x0 + 24, 5); if (top_ > 40) for (const k of [.17, .5, .83]) { const x = x0 + (x1 - x0) * k; Flat.line(g, [x, top_], [x, top_ - 26], 2.4, P.ink); Flat.dot(g, [x, top_ - 26], 4, P.ink); }
+      const x0 = Math.min(...spots.map(s => s[1])), x1 = Math.max(...spots.map(s => s[1])); beam = [x0 - 12, x1 + 12, top_]; g.fillStyle = P.ink; g.fillRect(x0 - 12, top_ - 2.5, x1 - x0 + 24, 5); if (top_ > 40) for (const [i] of (basis() || []).entries()) { const x = x0 + (x1 - x0) * (basis().length === 1 ? .5 : .17 + .66 * i / (basis().length - 1)); Flat.line(g, [x, top_], [x, top_ - 26], 2.4, P.ink); Flat.dot(g, [x, top_ - 26], 4, P.ink); }
       const dots = (L, more) => { for (const [i, x, y] of L) { g.globalAlpha = (S && !S.has(i) ? 1 - .65 * glow.x : 1) * (more || !kept || i === near || i === here ? 1 : 1 - .8 * pale.x); Flat.dot(g, [x, y], Math.max(size(i), more), P[colour(i)]); } }; /* what was searched for is seen in the largest proof too */ dots(kept ? spots.filter(s => !kept.has(s[0])) : spots, 0); if (kept) dots(spots.filter(s => kept.has(s[0])), 4 * pale.x); g.globalAlpha = 1; const circle = (x, y, r) => { g.strokeStyle = P.ink; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r + 5, 0, Flat.TAU); g.stroke(); }, [hx, hy] = at(here); /* the ring goes along with who reads */ if (was !== w + ' ' + h) { ring.x.x = hx; ring.y.x = hy; ring.x.v = ring.y.v = 0; } was = w + ' ' + h; const a = Flat.glide(ring.x, hx, dt, 11, .1), b = Flat.glide(ring.y, hy, dt, 11, .1); circle(ring.x.x, ring.y.x, size(here)); if (near !== null && near !== here) circle(...at(near), size(near)); return busy || a || b;
     });
     const nearest = e => { const b = all.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = 26; for (const [i, a, c] of spots) { const q = Math.hypot(a - x, c - y); if (q < d) { d = q; best = i; } } return best; };
-    all.addEventListener('pointermove', e => { if (!Flat.moved() || e.pointerType !== 'mouse') return; const i = nearest(e); all.style.cursor = i === null ? '' : 'pointer'; over_(i); const b = all.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = i === null && x > beam[0] && x < beam[1] && Math.abs(y - beam[2]) < 12 ? 'Mathlib' : ''; if (w !== said_) { said_ = w; say(i, w); } }); all.addEventListener('pointerleave', () => { over_(null); if (said_) say(null); said_ = ''; });
+    all.addEventListener('pointermove', e => { if (!Flat.moved() || e.pointerType !== 'mouse') return; const i = nearest(e); all.style.cursor = i === null ? '' : 'pointer'; over_(i); const b = all.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = i === null && x > beam[0] && x < beam[1] && Math.abs(y - beam[2]) < 12 ? 'Mathlib' : i === null && x > beam[0] && x < beam[1] && Math.abs(y - beam[2] + 26) < 12 ? Proof.basis(basis()) : ''; if (w !== said_) { said_ = w; say(i, w); } }); all.addEventListener('pointerleave', () => { over_(null); if (said_) say(null); said_ = ''; });
+    all.addEventListener('keydown', e => Tree.keyWay(e, M, way, pick));
     all.addEventListener('click', e => { const i = nearest(e); if (i !== null) lead(i); }); return flat;
   }
 

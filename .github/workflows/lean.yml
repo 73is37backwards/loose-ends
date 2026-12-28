@@ -38,8 +38,9 @@ jobs:
       - name: Check axioms
         run: |
           set -o pipefail
+          python3 .github/test_axioms.py
           lake env lean .github/axioms.lean | tee axioms.txt
-          python3 .github/check_axioms.py .github/axioms.lean axioms.txt
+          python3 .github/check_axioms.py .github/axioms.lean axioms.txt site/axioms.txt
 
       # The site draws each proof from the text of its code. Lean says here whether every thread is true.
       - name: Check the drawn proofs

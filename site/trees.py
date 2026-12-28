@@ -174,6 +174,13 @@ def known():
 KNOWN = known()
 
 
+def axioms():
+    f = ROOT / "site/axioms.txt"
+    return {name: raw.strip().split(", ") if raw.strip() else [] for line in (f.read_text().splitlines() if f.exists() else ()) if line and not line.startswith("#") for name, _, raw in [line.partition(":")]}
+
+AXIOMS = axioms()
+
+
 def heads(slug, code):
     """the theorems that are the result: those that .github/axioms.lean lists, without the ones that only serve another"""
     f = ROOT / ".github/axioms.lean"; L = list(dict.fromkeys(re.findall(r"^#print axioms\s+(\S+)", f.read_text() if f.exists() else "", re.M))); home = Path("problems") / slug
@@ -198,7 +205,7 @@ def tree(slug):
     for d in L:
         a, s, z = d["at"]; b = d["bare"][a:z]; z = a + len(b.rstrip()); links = {(x, y, at[n["name"]]) for x, y, n in code.names(d) if n["name"] in at}
         vars_ = [d["text"][x:y].strip() for x, y in d["vars"] if set(re.findall(ID, d["bare"][x:y].split(":")[0])) & set(re.findall(ID, d["bare"][a:s]))]
-        out.append({"n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "o": a, "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[x["name"]] for x in code.holders(d)] if d["kind"] == "theorem" else []})
+        out.append({"a": AXIOMS.get(d["name"]), "n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "o": a, "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[x["name"]] for x in code.holders(d)] if d["kind"] == "theorem" else []})
     return {"heads": [at[h["name"]] for h in H], "files": F, "marks": [hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:6] for f in F], "all": out}
 
 
@@ -213,7 +220,7 @@ def stamp(slug):
     seen = {}; todo = sorted((ROOT / "problems" / slug).glob("lean/**/*.lean"))
     for p in todo:      # the list grows while it is read
         if p not in seen and p.exists(): seen[p] = p.read_bytes(); todo += [ROOT / (m.decode().replace(".", "/") + ".lean") for m in re.findall(rb"import\s+(?:all\s+)?(problems\.\S+)", seen[p])]
-    rest = [f.read_bytes() for f in (Path(__file__), ROOT / "site/threads.txt", ROOT / ".github/axioms.lean") if f.exists()]
+    rest = [f.read_bytes() for f in (Path(__file__), ROOT / "site/threads.txt", ROOT / "site/axioms.txt", ROOT / ".github/axioms.lean") if f.exists()]
     return seen and hashlib.sha1(b"\0".join([*rest, *(x for p, b in sorted(seen.items()) for x in (str(p.relative_to(ROOT)).encode(), b))])).hexdigest()
 
 
@@ -283,8 +290,8 @@ def main(argv):
     if "write" in argv:
         (ROOT / "site/threads.txt").write_text("# What the text of a proof does not show: a theorem that it uses, as in h.trans, and with a dash one that it names and Lean does not need. Written by site/trees.py from what .github/trees.lean says\n" + "".join(f"{k}: {' '.join(v)}\n" for k, v in sorted({**KNOWN, **LINES}.items()) if v)); late = {}
     wrong = [(k, x[1:]) for k, v in sorted(late.items()) for x in v if x[0] == "-" and x not in KNOWN.get(k, ())]
-    print(*(("::warning::site/threads.txt needs " if os.environ.get("GITHUB_ACTIONS") else "") + f"{k}: {' '.join(v)}" for k, v in sorted(late.items())), *(f"NOT IN LEAN {a} -> {b}" for a, b in wrong), sep="\n")
-    print(len(LINES), "theorems compared with Lean,", sum(map(bool, LINES.values())), "need a line of threads.txt,", len(wrong), "threads that are drawn are not in Lean"); return bool(wrong)      # a thread too few is a line to add; one too many is false
+    print(*(("::error::site/threads.txt needs " if os.environ.get("GITHUB_ACTIONS") else "") + f"{k}: {' '.join(v)}" for k, v in sorted(late.items())), *(f"NOT IN LEAN {a} -> {b}" for a, b in wrong), sep="\n")
+    print(len(LINES), "theorems compared with Lean,", sum(map(bool, LINES.values())), "need a line of threads.txt,", len(wrong), "threads that are drawn are not in Lean"); return bool(late)      # missing and false threads both fail the audit
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

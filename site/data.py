@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; ASSETS = HERE / "ass
 FIELDS = {"Number theory": "number", "Combinatorics": "combinatorics", "Graph theory": "graph", "Analysis": "analysis", "Algebra": "algebra", "Geometry": "geometry", "Probability": "probability"}
 OUTCOMES = {"Proofs": "Proved", "Refutations": "Refuted", "Partial results and specific cases": "Partial"}      # the headings of results.txt
 ORIGINS = {"new": "New here", "part": "Goes beyond earlier answers", "again": "Own proof, not the first", "check": "Check of an earlier proof"}      # the last column of results.txt
+SCOPES = {"lean": "Headline in Lean", "lean-conditional": "Lean with published premises", "lean-partial": "Partly in Lean", "written": "Written proof and checks"}
 SECTIONS = ("Statement and result", "Prior work", "Verification")      # of a README. One with another name would not be on the site
 PICTURES = ("light", "dark", "light-big", "dark-big"); COMMON = "loose_end"      # the object of a problem that has none of its own
 HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
@@ -69,7 +70,11 @@ def results(errors):
         if c[4] not in ORIGINS: errors.append(f"{at}: the origin is {c[4]!r}; it can be {', '.join(ORIGINS)}"); continue
         if not group: continue
         if m[1] in own: errors.append(f"{at}: {m[1]} already has a line"); continue
-        own[m[1]] = dict(outcome=group, result=c[1], check=c[2], origin=c[4])
+        scope, sep, detail = c[2].partition(": ")
+        if not sep or scope not in SCOPES or not detail:
+            errors.append(f"{at}: verification must begin with one of {', '.join(SCOPES)} followed by ': ' and a description")
+            continue
+        own[m[1]] = dict(outcome=group, result=c[1], check=detail, scope=scope, origin=c[4])
         for s in re.findall(rf"\]\(problems/({SLUG})/?\)", c[3]):
             if s == m[1]: continue
             parent = (m[1], group)
@@ -161,11 +166,19 @@ def load():
         if s in own:
             d.update(own[s])
             if d["status"].startswith("Already known") != (d["origin"] in ("again", "check")): errors.append(f"results.txt: {s}: the origin {d['origin']!r} does not agree with its README. “Already known” there is again or check here")
-        elif s in later: d["later"], d["outcome"] = later[s]
+        elif s in later:
+            d["later"], d["outcome"] = later[s]
+            parent = own[d["later"]]
+            d["scope"], d["origin"] = parent["scope"], parent["origin"]
         else: errors.append(f"results.txt: no line for {s}"); continue
-        d["origin"] = ORIGINS[d.get("origin", "new")]
-        k = d.get("check") or own.get(d["later"], {}).get("check", ""); d["level"] = "Fully in Lean" if k == "Lean" else "Partly in Lean" if "Lean" in k and not k.startswith("Paper") else "Written proof and checks"
-        f = ROOT / "problems" / s; d["paper"] = next((x.name for x in (f / "paper.pdf", *sorted(f.glob("*paper*.pdf"))) if x.exists()), None); d["lean"] = (f / "lean").is_dir()
+        d["origin_key"] = d["origin"]
+        d["origin"] = ORIGINS[d["origin_key"]]
+        d["level"] = SCOPES[d["scope"]]
+        f = ROOT / "problems" / s
+        d["papers"] = [x.name for x in (f / "paper.pdf", *sorted(f.glob("*paper*.pdf")), f / "repair.pdf") if x.is_file()]
+        d["papers"] = list(dict.fromkeys(d["papers"]))
+        d["paper"] = d["papers"][0] if d["papers"] else None
+        d["lean"] = (f / "lean").is_dir()
     E = experiences(meta, errors)
     if errors: raise Bad(errors)
     return meta, G, E

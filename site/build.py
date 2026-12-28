@@ -6,7 +6,7 @@ Input: the README of each problem; problems.txt, answers.txt, results.txt, exper
 Output: every site/*.html, site/p/, assets/texts.json and assets/t/, the proofs in Lean, which trees.py reads. They are written at the end, all or none, and pages of problems that no longer exist go.
 """
 import hashlib, html, json, math, re, sys
-import data, trees
+import data, trees, metadata, css
 from tex import mathml
 
 HERE, ROOT, FIELDS = data.HERE, data.ROOT, data.FIELDS; GH = "https://github.com/73is37backwards/loose-ends/"
@@ -15,6 +15,16 @@ try: meta, G, ROOMS = data.load()
 except data.Bad as b: stop(b.errors)
 PLAY = {e["problem"]: e for e in ROOMS}; errors = []; OUT = {}
 esc = html.escape
+OUT["assets/site.css"] = css.compact((HERE / "src/site.css").read_text())
+
+# Preserve the object source used by the drawing tests. Deliver only the chosen
+# registration and the shared helpers to a visitor turning an object.
+object_source = (data.ASSETS / "objects.js").read_text()
+for slug in G:
+    OUT[f"assets/models/{slug}.js"] = data.BLOCK.sub(
+        lambda match: match[0] if match[1] == slug else "", object_source
+    )
+
 
 # ---- Markdown, only what the READMEs use ----
 def link(url, base):
@@ -41,6 +51,15 @@ def inline(t, base):
     t = re.sub(r"\\\n|  \n", "<br>", t); t = re.sub(r"\\([*_|\\])", r"\1", t)
     while "\x00" in t: t = re.sub("\x00(\\d+)\x00", lambda m: keep[int(m[1])], t)
     return t
+def code_block(text, language="", label="Copy code"):
+    lang = re.sub(r"[^a-zA-Z0-9_+.-]", "", language)
+    code_class = f' class="language-{esc(lang)}"' if lang else ""
+    return (f'<div class="code-block"><div class="code-tools"><span>{esc(language or "Code")}</span>'
+            f'<button type="button" class="copy-code" aria-label="{esc(label)}">Copy</button>'
+            f'<span role="status" class="copy-status" aria-live="polite"></span></div>'
+            f'<pre><code{code_class} translate="no">{esc(text)}</code></pre></div>')
+
+
 def md(t, base):
     out = []; L = t.strip("\n").split("\n"); i = 0
     while i < len(L):
@@ -49,7 +68,11 @@ def md(t, base):
         elif l.startswith("```"):
             j = i + 1
             while not L[j].startswith("```"): j += 1
-            out.append("<pre><code>" + esc("\n".join(L[i + 1:j])) + "</code></pre>"); i = j + 1
+            out.append(code_block("\n".join(L[i + 1:j]), l[3:].strip())); i = j + 1
+        elif re.match(r"^> ?", l):
+            j = i
+            while j < len(L) and re.match(r"^> ?", L[j]): j += 1
+            out.append("<blockquote>" + md("\n".join(re.sub(r"^> ?", "", x) for x in L[i:j]), base) + "</blockquote>"); i = j
         elif m := re.match(r"(#{2,5}) (.*)", l): out.append(f"<h3>{inline(m[2], base)}</h3>"); i += 1
         elif l.startswith("|"):
             j = i
@@ -67,7 +90,7 @@ def md(t, base):
             out.append(f"<{tag}>" + "".join(f"<li>{inline(x, base)}</li>" for x in items) + f"</{tag}>")
         else:
             j = i + 1
-            while j < len(L) and L[j].strip() and not re.match(r"```|#{2,5} |\||[-*] ", L[j]): j += 1
+            while j < len(L) and L[j].strip() and not re.match(r"```|#{2,5} |\||[-*] |>", L[j]): j += 1
             b = "\n".join(L[i:j])
             out.append(inline(b, base) if re.fullmatch(r"\s*\$\$[^$]+\$\$\s*", b) else f"<p>{inline(b, base)}</p>"); i = j
     return "\n".join(out)
@@ -81,12 +104,16 @@ HEAD = """<!doctype html>
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/icon.png"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/site.css">{js}<meta name="generator" content="site/build.py"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 """
-NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" data-up="{up}" data-rooms="{rooms}" aria-describedby="dice" translate="no">Loose Ends</a><span class="dice" id="dice"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M23 6H1M6 1 1 6l5 5"/></svg>Open a random experience</span><span class="beta">beta</span></div>
+NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a><span class="beta">beta</span></div>
 <nav class="tray" aria-label="Main"><a href="{up}experiences.html"{e}>Experiences</a><a href="{up}problems.html"{p}>Problems</a></nav>
 <div class="tray theme" role="group" aria-label="Colours"><button type="button" data-t="light" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/></svg></button><button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4"/><path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/></svg></button><button type="button" data-t="dark" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 20 20"><path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/></svg></button></div></div></header>
 """
-FOOT = """<footer class="foot"><div class="wrap"><p class="three"><span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span><span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span><span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span></p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p></div></footer>
-"""
+REPO_DOI = re.search(r'^doi:\s*"([^"\n]+)"', (ROOT / "CITATION.cff").read_text(), re.M)[1]
+TOOLCHAIN = (ROOT / "lean-toolchain").read_text().strip().split(":", 1)[-1]
+MATHLIB = next(p for p in json.loads((ROOT / "lake-manifest.json").read_text())["packages"] if p["name"] == "mathlib")
+GOVERNANCE = " · ".join(f'<a href="{GH}blob/main/{path}">{label}</a>' for path,label in (("CITATION.cff", "Citation"), ("CONTRIBUTING.md", "Contribute"), ("REVIEW.md", "Review policy"), ("PRIORITY.md", "Priority"), ("LICENSE", "Licence")))
+FOOT = """<footer class="foot"><div class="wrap"><p class="three"><span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span><span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span><span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span></p><p><a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a></p><p><a href="https://doi.org/REPO_DOI">Repository DOI: REPO_DOI</a> · GOVERNANCE</p></div></footer>
+""".replace("REPO_DOI", esc(REPO_DOI)).replace("GOVERNANCE", GOVERNANCE)
 def pic(s, up=""):
     return "".join(f'<img class="{t}" src="{up}assets/o/{s}-{t}.avif" width="560" height="526" alt="" loading="lazy" decoding="async">' for t in ("light", "dark"))
 
@@ -102,7 +129,7 @@ def shared(name, page):
     """what other places show of a page when somebody shares its link: its title, its first words and a picture (share.mjs makes them).
     The question of a problem says more than its formal title. Whoever reads the page without scripts, as they do, finds the front door too"""
     title = re.search(r"<h1[^>]*>(.*?)</h1>", page)[1] if name.startswith("p/") and not name.endswith("-proof.html") else re.search(r"<title>(.*?)(?: · Loose Ends)?</title>", page)[1]
-    desc = re.search(r'<meta name="description" content="([^"]*)"', page)[1]; desc = desc[len(title):].strip() if desc.startswith(title) else desc; here = HOME + ("" if name == "index.html" else name); picture = HOME + "share/" + ("experiences" if name in ("index.html", "404.html") else name[:-5].removesuffix("-proof")) + ".jpg"
+    desc = re.search(r'<meta name="description" content="([^"]*)"', page)[1]; desc = desc[len(title):].strip() if desc.startswith(title) else desc; here = HOME + ("" if name == "index.html" else name); picture = HOME + "share/" + (name[:-5].removesuffix("-proof")) + ".jpg"
     if name == "404.html": return '<meta name="robots" content="noindex">'
     PUBLIC.append(here)
     return f'<link rel="canonical" href="{here}"><meta property="og:site_name" content="Loose Ends"><meta property="og:type" content="{"article" if name.startswith("p/") else "website"}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{here}"><meta property="og:image" content="{picture}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
@@ -115,43 +142,73 @@ def write(name, page):
     OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|json|svg|png))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
 def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS):
     js = "".join(f'<link rel="preload" href="{up}assets/{x}.js" as="script">' for x in (*base, *extra)); cur = ' aria-current="page"'
-    return HEAD.format(title=title, desc=desc, up=up, js=css + js + "<noscript><style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style></noscript>") + NAV.format(up=up, rooms=" ".join(e["page"] for e in ROOMS), e=cur if e else "", p=cur if p else "")
+    return HEAD.format(title=title, desc=desc, up=up, js=css + js + "<noscript><style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style></noscript>") + NAV.format(up=up, e=cur if e else "", p=cur if p else "")
 
 order = sorted(meta, key=lambda s: (meta[s]["year"] or 9999, s))
 tint = lambda d: f'style="--t:var(--{FIELDS[d["field"]]})"'
 HAS = '<span class="has">Experience</span>'
+def citation_status(d):
+    """The README's Author line is the only source of signed authorship."""
+    return ("Signed papers" if d["by"] and d["author"] != d["by"] else "Signed result" if d["by"] else "Unsigned result")
+def status_name(d):
+    return d["outcome"] + " · Already known" if d["origin_key"] in ("again", "check") else d["outcome"]
+def scope_note(d):
+    return " · ".join((d["level"], citation_status(d)))
 def card(d, up=""):
-    s = d["slug"]; words = " ".join([d["q"], d["title"], d["who"], d["field"], re.sub(r"\$[^$]*\$|[\\*_]", " ", d.get("result", ""))]).lower()
-    data = "" if up else f' data-s="{s}" data-outcome="{d["outcome"]}" data-field="{d["field"]}" data-year="{d["year"] or ""}" data-level="{d["level"]}" data-origin="{d["origin"]}" data-author="{esc(d["by"])}" data-who="{esc(d["who"].strip("-"))}" data-words="{esc(words)}"{" data-play" if s in PLAY else ""}'
-    return f'<a class="card" href="{"" if up else "p/"}{s}.html" {tint(d)}{data}><span class="pic">{pic(d["obj"], up)}</span><span class="tag {d["outcome"].lower()}">{d["outcome"]}{HAS if s in PLAY else ""}</span><span class="t"><span class="q">{esc(d["q"])}</span><span class="by" translate="no">{esc(", ".join(x for x in (str(d["year"] or ""), d["who"].split(";")[0].strip("-")) if x))}</span></span></a>'
+    s = d["slug"]
+    data = "" if up else f' data-s="{s}" data-outcome="{d["outcome"]}" data-field="{d["field"]}" data-year="{d["year"] or ""}" data-level="{d["level"]}" data-origin="{d["origin"]}" data-author="{esc(d["by"])}" data-who="{esc(d["who"].strip("-"))}"{" data-play" if s in PLAY else ""}'
+    return f'<a class="card" href="{"" if up else "p/"}{s}.html" {tint(d)}{data}><span class="pic">{pic(d["obj"], up)}</span><span class="tag {d["outcome"].lower()}">{status_name(d)}{HAS if s in PLAY else ""}</span><span class="t"><span class="q">{esc(d["q"])}</span><span class="by" translate="no">{esc(", ".join(x for x in (str(d["year"] or ""), d["who"].split(";")[0].strip("-")) if x))}</span><span class="by">{esc(scope_note(d))}</span></span></a>'
 
-def told(ver):
-    """whether what has been checked opens with a sentence, and not with a list of files"""
-    b = ver.strip().split("\n\n")[0]; return b[:1] not in "-*|#[`" and len(b) > 60
 def problem(s):
     d = meta[s]; base = f"problems/{s}"; files = []
     if s in PLAY: files.append(f'<a class="btn" href="../{PLAY[s]["page"]}.html">Play with it</a>')
-    if d["paper"]: files.append(f'<a class="btn line" href="{GH}blob/main/{base}/{d["paper"]}">Read the paper</a>')
-    if s in TREES: files.append(f'<a class="btn line" href="{s}-proof.html">See the proof</a>')
-    elif d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean proof</a>')
+    articles = metadata.papers(ROOT, d)
+    for i, paper in enumerate(d["papers"]):
+        label = "Read the paper" if i == 0 else "Repair and distance paper" if paper == "repair.pdf" else f"Additional paper ({i + 1})"
+        files.append(f'<a class="btn line" href="{GH}blob/main/{base}/{paper}">{label}</a>')
+    if s in TREES: files.append(f'<a class="btn line" href="{s}-proof.html">Explore Lean proof</a>')
+    elif d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean development</a>')
     files.append(f'<a class="btn line" href="{GH}tree/main/{base}">All files</a>')
     near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
     near = (near + [x for x in order if x != s and x not in near])[:4]
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
-    how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks.", "Written proof + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") and (d["check"] in ("Lean", "Paper + checks", "Written proof + checks") or not told(d["ver"])) else ""      # the section often opens with the same in more words
-    facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), *([] if "result" in d and "under study" not in d["status"] else [("Status", inline(d["status"][:1].upper() + d["status"][1:], base))]), *([("Author of the result", inline(d["author"], base))] if d["by"] else []), ("Source", inline(d["source"], base))]
-    words = " ".join(x for x in re.split(r"(?<=[.!?]) (?=[A-Z])", d["short"]) if "$" not in x) or f"{d['outcome']}. " + (f"A question by {d['who']}" + (f", {d['year']}." if d["year"] else ".") if d["who"] != "-" else "See what is known.")      # a formula cannot go in a description
-    page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + words), "../") + f"""<main id="main">
-<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{d["outcome"]}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
-<figure><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/objects.js" role="img" aria-label="{esc(G[d["obj"]]["cap"])}" style="{G[d["obj"]]["place"]}">{hero(d["obj"])}</div><figcaption>{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</figcaption></figure></div>
+    # The explicit classification covers the indexed statement, not all remarks in the files.
+    detail = d.get("check", "")
+    how = f'<p class="how">{inline(detail.rstrip(".") + ".", ".")}</p>' if detail and detail != "Lean" else ""
+    facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"),
+             ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]),
+             ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)),
+             ("Origin", esc(d["origin"])), ("Verification scope", esc(d["level"])),
+             ("Author of the result", inline(d["author"], base)) if d["by"] else ("Authorship", "Unsigned; no author is recorded for this result."),
+             ("Source", inline(d["source"], base))]
+    if d["lean"]:
+        facts.extend([("Lean toolchain", f'<a href="{GH}blob/main/lean-toolchain">{esc(TOOLCHAIN)}</a>'),
+                      ("Mathlib", f'<a href="{esc(MATHLIB["url"])}/tree/{esc(MATHLIB["rev"])}">{esc(MATHLIB["inputRev"])} ({esc(MATHLIB["rev"][:10])})</a>')])
+    if (ROOT / "palomar" / s / "formalization.yaml").exists():
+        bundle = f'<a href="{GH}tree/main/palomar/{s}">Palomar submission files</a>'
+        if s in metadata.PALOMAR:
+            record, version = metadata.PALOMAR[s]
+            bundle += f' · <a href="https://palomar-registry.org/entry?id={record}&amp;version={version}">Registered proof (v{version})</a>'
+        else:
+            bundle += ' (registration not confirmed)'
+        facts.append(("Palomar", bundle))
+    words = metadata.strip_markup(inline(d["short"], "."))
+    title = metadata.strip_markup(inline(d["title"], base))
+    citations = ""
+    if articles:
+        citations = '<section><h2>Cite / BibTeX</h2>' + "".join(f'<p>{esc(a["author"])} ({a["year"]}). <a href="{esc(a["url"])}">{esc(a["title"])}</a>.</p>' + (f'<p><a href="https://doi.org/{esc(a["doi"])}">Zenodo preprint archive</a></p>' if a["doi"] else "") + code_block(metadata.bibtex(a), "BibTeX", "Copy citation") for a in articles) + '</section>'
+    page = head(esc(title) + " · Loose Ends", esc(d["q"] + " " + words), "../") + f"""<main id="main">
+<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{status_name(d)}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><p class="formal">{esc(d["origin"])} · {esc(scope_note(d))}</p><div class="row">{"".join(files)}</div></div>
+<figure><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/models/{d["obj"]}.js" role="application" tabindex="0" aria-label="{esc(G[d["obj"]]["cap"])}" aria-describedby="object-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" style="{G[d["obj"]]["place"]}">{hero(d["obj"])}</div><figcaption>{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")} <span id="object-help">Drag or use arrow keys to turn.</span></figcaption></figure></div>
 <div class="wrap body"><div class="text">{answer}
 <section><h2>In full</h2>{md(d["st"], base)}</section>
 {f'<section><h2>What was known before</h2>{md(d["prior"], base)}</section>' if d["prior"] else ""}
-<section><h2>What has been checked</h2>{how}{md(d["ver"], base)}</section></div>
+<section><h2>What has been checked</h2>{how}{md(d["ver"], base)}</section>{citations}</div>
 <aside><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></aside></div>
 <div class="wrap more"><h2>{"More in " + d["field"].lower() if d["field"] != "Probability" else "More problems"}</h2><div class="cards">{"".join(card(meta[x], "../") for x in near)}</div></div></main>
 """ + FOOT + "</body></html>\n"
+    page = page.replace('<meta name="generator"', metadata.citation_head(articles) + '<meta name="generator"')
     write(f"p/{s}.html", page)
 TREES = {}
 def first(s, T):
@@ -165,6 +222,11 @@ def first(s, T):
         # become its headline, so the initial file is relative to this problem.
         path = D["files"][p["f"]]; file = path.removeprefix(f"problems/{s}/lean/")
         where = f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'
+    raw = [A[i].get("a") for i in H]
+    ax = sorted({a for row in raw for a in row}) if all(row is not None for row in raw) else None
+    summary = "Axioms: not audited" if ax is None else f"Axioms: {len(ax)} audited"
+    exact = "Axioms not audited for this piece" if ax is None else "Audited axioms: " + ", ".join(ax) if ax else "No axioms (audited)"
+    where += f'<a id="axiom-evidence" href="{GH}blob/main/site/axioms.txt" title="{esc(exact)}" aria-label="{esc(exact)}. See the audit report.">{summary}</a>'
     off = " disabled"
     tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
     return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, tray, f"{0 if many else 1} of {n}", off if n + many == 1 else ""
@@ -177,11 +239,11 @@ def proof(s):
     dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[d["outcome"]]
     # one screen that does not scroll: no foot, and the bar at the top takes its own place
     title, where, tray, spot, last = first(s, T)
-    page = head(esc("The proof: " + d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(f"What holds up the answer to: {d['q']} {told}, each hanging from the ones that it uses, read from the Lean code."), "../", extra=("proof", "tree", "climb"), base=FLAT).replace('<html lang="en">', '<html lang="en" class="app">').replace('class="nav"', f'class="nav solid" {tint(d)}')
+    page = head(esc("Lean development: " + d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(f"{d['level']}. {d['q']} {told}; dependencies read from Lean code. See the problem page for exact verification scope."), "../", extra=("proof", "tree", "climb"), base=FLAT).replace('<html lang="en">', '<html lang="en" class="app">').replace('class="nav"', f'class="nav solid" {tint(d)}')
     write(f"p/{s}-proof.html", page + f"""<main id="main" {tint(d)}><div class="climb" id="proof" data-tree="../assets/t/{s}.json" data-at="{GH}blob/main/" data-code="{GH}tree/main/problems/{s}/lean" data-colour="{dot}"{" data-loose" if d["outcome"] == "Partial" else ""}>
-<section id="piece" aria-label="The Lean code"><div class="of"><p class="tag {d["outcome"].lower()}"><a href="{s}.html">{d["outcome"]}</a></p><h1><a href="{s}.html">{esc(d["q"])}</a></h1></div>
+<section id="piece" aria-label="The Lean code"><div class="of"><p class="tag {"partial" if d["scope"] != "lean" or d["outcome"] == "Partial" else d["outcome"].lower()}"><a href="{s}.html" title="Read the exact verification scope">{esc(d["level"])}</a></p><h1><a href="{s}.html">{esc(d["q"])}</a></h1></div>
 <div class="about" aria-live="polite">{title}</div><p class="place">{where}</p><div class="tray" role="group" aria-label="What to read">{tray}<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button></div><div class="pane" tabindex="0" role="region" aria-label="What is read"></div></section>
-<div class="sight"><canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrow up goes to what holds a piece, the arrow down to what hangs from it, and Home to the result"></canvas><canvas id="whole" aria-hidden="true" hidden></canvas></div>
+<div class="sight"><canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. Up and Down follow the dependencies, Left and Right move between siblings, and Home returns to the result"></canvas><canvas id="whole" tabindex="0" role="application" aria-label="The whole proof. Up and Down follow the dependencies, Left and Right move between siblings, and Home returns to the result" hidden></canvas></div>
 <div class="hold"><div class="tray" role="group" aria-label="How much of the proof"><button type="button" aria-pressed="true">Piece by piece</button><button type="button" aria-pressed="false">The whole proof</button></div><p id="spot">{spot}</p>
 <div class="steer"><button class="btn line" type="button" id="home" disabled><i class="{dot}"></i>Back to the result</button><button class="btn line" type="button" id="back" disabled>Back</button><button class="btn line" type="button" id="next"{last}>Next</button></div></div>
 </div></main>
@@ -204,7 +266,8 @@ X = '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg>'
 SAYS = {"Proved": "Proved, solved, true", "Refuted": "Refuted, disproved, false, counterexample", "Partial": "Partial, partly settled, open"}
 def plain(t, base):
     """simple formulas stay; one that would read wrong without its layout becomes three dots"""
-    h = re.sub(r"<math.*?</math>", lambda m: "…" if re.search(r"<m(sup|sub|subsup|frac|sqrt|root|under|over|underover|table)\b", m[0]) else re.sub(r"<[^>]+>", "", m[0]), md(t, base), flags=re.S)
+    rendered = re.sub(r'<div class="code-tools">.*?</div>', "", md(t, base), flags=re.S)
+    h = re.sub(r"<math.*?</math>", lambda m: "…" if re.search(r"<m(sup|sub|subsup|frac|sqrt|root|under|over|underover|table)\b", m[0]) else re.sub(r"<[^>]+>", "", m[0]), rendered, flags=re.S)
     h = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"</(p|li|h3|td|th|pre|tr)>|<br>", " ", h))); h = re.sub(r"[\u2061-\u2064\u200b]", "", h); return re.sub(r"\s+", " ", re.sub(r"…(\s*…)+", "…", h)).strip()
 def texts(d):
     s = d["slug"]; base = f"problems/{s}"; raw = (ROOT / base / "README.md").read_text(); body = lambda t: plain(re.sub(r"^!\[.*$", "", t, flags=re.M), base)
@@ -232,7 +295,9 @@ kind = lambda e: meta[e["problem"]]["outcome"].lower(); libs = lambda *L: [x for
 def room(e):
     """the link to an experience at the end of another"""
     return f'<a class="room link" href="{e["page"]}.html" style="--t:var(--{e["tint"]})"><canvas class="paper disc" data-room="{e["room"]}" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn">Start</span></div></a>'
-write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}"><canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><a class="btn" href="{e["page"]}.html">Start</a></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
+def random_button():
+    return f'<a class="btn line random" href="{ROOMS[0]["page"]}.html" data-rooms="{esc(" ".join(e["page"] for e in ROOMS))}">Random experience</a>' if ROOMS else ""
+write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}"><canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn" href="{e["page"]}.html">Start</a>{random_button() if not i else ""}</div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
 def pair(*v):
     """two triangles on eight points, as a small picture"""
     at = lambda i: "%.1f %.1f" % (50 + 40 * math.sin(i * math.pi / 4), 50 - 40 * math.cos(i * math.pi / 4)); tri = lambda t, c: f'<path class="{c}" d="M{at(t[0])}L{at(t[1])}L{at(t[2])}Z"/>'
@@ -261,14 +326,16 @@ def page_of(i, e):
     t = re.sub(r"\{\{([^{}]*)\}\}", fill, t)
     write(e["page"] + ".html", head(esc(e["title"]), esc(e["desc"]), extra=(*libs(e["needs"], after["room_needs"]), e["script"], "rooms"), e=True, base=FLAT).replace('class="nav"', 'class="nav over"') + t + "</main>\n" + FOOT + "</body></html>\n")
 for i, e in enumerate(ROOMS): page_of(i, e)
-# the front door. Its text is src/index.html, and assets/opening.js, when there is one, draws on its stage: until then the page is complete without it
-OPENING = ["opening"] if (data.ASSETS / "opening.js").exists() else []
-write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", extra=OPENING, base=FLAT if OPENING else SCRIPTS).replace('class="nav"', 'class="nav over"') + (HERE / "src/index.html").read_text() + FOOT + "</body></html>\n")
+# The front door opens with a static object from the catalogue, and live counts from the same model.
+landing = (HERE / "src/index.html").read_text()
+landing = (landing.replace("{{problems}}", str(n)).replace("{{experiences}}", str(len(ROOMS)))
+           .replace("{{object}}", pic(data.COMMON)).replace("{{random}}", random_button()))
+write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Explore interactive mathematics, proofs and verification.").replace('class="nav"', 'class="nav over"') + landing + FOOT + "</body></html>\n")
 
 # GitHub shows this page for every address that does not exist, at any depth: its links start at the root
 write("404.html", head("Nothing here · Loose Ends", "This page does not exist.", BASE) + f"""<main id="main">
 <div class="top wrap lost" style="--t:var(--combinatorics)"><div class="txt"><p class="tag">Page not found</p><h1>This thread leads nowhere</h1><p class="formal">The address may have a mistake, or the page may have a new name.</p><div class="row"><a class="btn" href="{BASE}problems.html">See all the problems</a><a class="btn line" href="{BASE}experiences.html">Experiences</a></div></div>
-<figure><div class="obj" data-o="{data.COMMON}" data-code="{BASE}assets/solid.js {BASE}assets/objects.js" role="img" aria-label="A thread with two loose ends." style="{G[data.COMMON]["place"]}">{hero(data.COMMON).replace("../", BASE)}</div></figure></div></main>
+<figure><div class="obj fixed" role="img" aria-label="A thread with two loose ends." style="{G[data.COMMON]["place"]}">{hero(data.COMMON).replace("../", BASE)}</div></figure></div></main>
 """ + FOOT + "</body></html>\n")
 OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{x}</loc></url>\n" for x in PUBLIC) + "</urlset>\n"
 
@@ -278,5 +345,7 @@ for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages
     if str(f.relative_to(HERE)) not in OUT and '<meta name="generator" content="site/build.py">' in f.read_text(): f.unlink(); print("gone:", f.relative_to(HERE))
 for f in (HERE / "assets/t").glob("*.txt"):      # code that no page shows any more
     if "assets/t/" + f.name not in OUT: f.unlink()
+for f in (HERE / "assets/models").glob("*.js"):
+    if f"assets/models/{f.name}" not in OUT: f.unlink()
 if WAIT: print(len(WAIT), "not in the site yet:", *WAIT, "(python3 site/add.py brings them in)")
-print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Written proof and checks")}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)
+print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in data.SCOPES.values()}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)

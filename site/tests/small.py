@@ -66,24 +66,24 @@ RESULTS = """# Results
 
 | Problem | Result | Check | Notes | Origin |
 | :--- | :--- | :--- | :--- | :--- |
-| [Alpha](problems/alpha/) | The sum $a|b$ is at most $n^2$. | Lean | extends [gamma](problems/gamma) | part |
-| [Epsilon](problems/epsilon/) | $x$ is small | Paper + checks | - | new |
-| [Zeta](problems/zeta) | Yes. | Lean | - | again |
-| [Eta](problems/eta_0007/) | With \\| a bar | Paper; Lean checks one step | - | new |
-| [Theta](problems/theta/) | Always | Lean for the main part, [a file](RESULTS.md) for the rest | - | new |
+| [Alpha](problems/alpha/) | The sum $a|b$ is at most $n^2$. | lean: Lean | extends [gamma](problems/gamma) | part |
+| [Epsilon](problems/epsilon/) | $x$ is small | written: Paper + checks | - | new |
+| [Zeta](problems/zeta) | Yes. | lean: Lean | - | again |
+| [Eta](problems/eta_0007/) | With \\| a bar | lean-partial: Paper; Lean checks one step | - | new |
+| [Theta](problems/theta/) | Always | lean-conditional: Lean with a cited premise, [a file](RESULTS.md) for the rest | - | new |
 
 ## Refutations
 
 | Problem | Result | Check | Notes | Origin |
 | :--- | :--- | :--- | :--- | :--- |
-| [Beta](problems/beta/) | False at $n = 5$ | Paper + checks | - | new |
-| [Iota](problems/iota/) | False | Lean | - | new |
+| [Beta](problems/beta/) | False at $n = 5$ | written: Paper + checks | - | new |
+| [Iota](problems/iota/) | False | lean: Lean | - | new |
 
 ## Partial results and specific cases
 
 | Problem | Result | Check | Notes | Origin |
 | :--- | :--- | :--- | :--- | :--- |
-| [Delta](problems/delta/) | Only $n=2$ | Lean | - | new |
+| [Delta](problems/delta/) | Only $n=2$ | lean: Lean | - | new |
 """
 PROBLEMS = """# slug | field | year | who | question
 alpha | Number theory | 1950 | Erdős, Turán; after Gauss | Is the sum of a-b & c < d always small?
@@ -121,7 +121,7 @@ OBJECTS = """  def('loose_end', 'A knot.', () => 1);
 """
 """Lean code with all that trees.py has to understand: names, sections, variables, comments, texts, what a name of a hypothesis hides, and a private theorem"""
 PROOF = {".github/axioms.lean": "import problems.iota.lean.main\n#print axioms Iota.main\n#print axioms Iota.other\n#print axioms Iota.step\n#print axioms Theta.end\n#print axioms Nobody.knows\n",
- "site/threads.txt": "# written by hand\niota Iota.other: Iota.hidden\n", "problems/iota/lean/only.lean": "/- /- a comment inside -/ theorem ghost -/ def Iota.Only : Prop := True\ntheorem Iota.Only.yes : True := trivial\n",
+ "site/threads.txt": "# written by hand\niota Iota.other: Iota.hidden\n", "site/axioms.txt": "Iota.main: propext\nIota.other:\n", "problems/iota/lean/only.lean": "/- /- a comment inside -/ theorem ghost -/ def Iota.Only : Prop := True\ntheorem Iota.Only.yes : True := trivial\n",
  "Mathlib/Order.lean": "theorem Iota.not_here : True := trivial\n",
  "problems/iota/lean/forms.lean": """public import problems.iota.lean.base
 import problems.iota.lean.only
@@ -259,10 +259,21 @@ t\t_private.problems.iota.lean.main.0.Iota.helper\tproblems.iota.lean.main\tIota
 def trees(top):
     """what Lean says against what is read: a thread that is not there, some that are missing, and then all of them written down"""
     say = lambda *a: (lambda p: f"({p.returncode}) {p.stdout}{p.stderr[-300:]}")(subprocess.run([PY, "-B", "trees.py", "../rows.txt", *a], cwd=top / "site", capture_output=True, text=True)); (top / "rows.txt").write_text(ROWS)
-    return "\n".join([say(), say("write"), (top / "site/threads.txt").read_text(), say()])
-FILES = {"RESULTS.md": "# Results\n", "site/results.txt": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
+    checked = [say(), say("write"), (top / "site/threads.txt").read_text(), say()]
+    # Removing a genuine positive correction by itself must also fail the audit.
+    f = top / "site/threads.txt"; correct = f.read_text(); altered = []; stale = []
+    for line in correct.splitlines():
+        name, sep, values = line.partition(": "); v = values.split()
+        if not line.startswith("#") and sep and (p := next((x for x in v if not x.startswith("-")), None)) and not altered:
+            v.remove(p); altered.append((name, p)); line = name + sep + " ".join(v)
+        stale.append(line)
+    assert altered
+    f.write_text("\n".join(stale) + "\n"); missing = say(); assert missing.startswith("(1)"), missing
+    checked.extend(["missing-only control", missing]); f.write_text(correct)
+    return "\n".join(checked)
+FILES = {"RESULTS.md": "# Results\n", "site/results.txt": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/paper.tex": r"\title{A test of sums}" + "\n" + r"\author{Zoë O’Neill}" + "\n" + r"\date{25 December 2026}", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
          **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, **PROOF, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/src/index.html": '<main id="main"><h1>The door</h1></main>\n', "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
-         "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", "icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
+         "site/src/site.css": "body { color: black; }\n", "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
          "site/draw.mjs": "console.log('it draws', ...process.argv.slice(2), /^http:.*site.$/.test(process.env.SITE_URL));process.exit(process.argv.includes('zeta')?1:0)", "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
 def heroes(js):
     """the stamp of an object is the start of the SHA-1 of solid.js, of objects.js without its objects, and of the object. An object goes on until the next one"""
@@ -274,7 +285,8 @@ def make(top, change=()):
         if b is None: F.pop(f); continue
         assert a == "" or F.get(f, "").count(a) >= 1, (f, a); F[f] = F[f].replace(a, b, 1) if a else F.get(f, "") + b
     for f, t in F.items(): p = top / f; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t)
-    for f in ("build.py", "data.py", "tex.py", "add.py", "serve.py", "trees.py"): shutil.copy(SITE / f, top / "site" / f)
+    for f in ("build.py", "data.py", "metadata.py", "css.py", "tex.py", "add.py", "serve.py", "trees.py"): shutil.copy(SITE / f, top / "site" / f)
+    for f in ("CITATION.cff", "lean-toolchain", "lake-manifest.json"): shutil.copy(SITE.parent / f, top / f)
 def run(top, what): p = subprocess.run([PY, "-B", what], cwd=top / "site", capture_output=True, text=True); e = p.stderr.strip().split("\n")[-1] if "Traceback" in p.stderr else p.stderr[-300:]; return f"({p.returncode}) " + (p.stdout + e).replace(str(top), "").strip()      # of a traceback only the message: the rest changes with the version of Python
 
 TEX = r"""a+b ¦ -a+b ¦ (-1) ¦ a=-1 ¦ a - -b ¦ x^{-1} ¦ n! ¦ 3.14x ¦ a_1^2 ¦ a_{ij} ¦ x'^2 ¦ f' ¦ f'' ¦ f'(x) ¦ x^{a}{}^{b} ¦ \alpha\Gamma\lambda ¦ \infty -1 ¦ x\in A ¦ \{x\mid y\} ¦ \|x\| ¦ |x| ¦ a/b ¦ a,b;c ¦ a*b
@@ -295,10 +307,10 @@ def formulas():
 
 NEW = page("Kappa and the constant $c_1$ of a graph with many edges in every one of its very long and winding cycles of odd length, once more", "Someone, arXiv https://arxiv.org/abs/1904.01234 (posted late)", "proved", NONE, "A sum of primes and of divisors of a number.", "Lean."); LAMBDA = page("Lambda", "old [notes](https://example.org/1812/x)", "partial", NONE, "The measure of a function of two variables.", "Paper.")
 MU = page("M" + "any words " * 10 + "sixteen o six, seven", "[A](https://a.org/1812) and [B](https://arxiv.org/abs/2106.00001v2) of 1650 or 1920", "proved", NONE, "A graph with triangles.", "Lean.")
-MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | Lean | [Lambda](problems/lambda) | new |\n| [Mu](problems/beta_two) | So | Lean | - | new |\n| [Epsilon]")]
+MORE = [("problems/beta_two/README.md", "", MU), ("problems/kappa/README.md", "", NEW), ("problems/lambda/README.md", "", LAMBDA), ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | It is $a | b$ and [this](problems/lambda) | lean: Lean | [Lambda](problems/lambda) | new |\n| [Mu](problems/beta_two) | So | lean: Lean | - | new |\n| [Epsilon]")]
 OWN = [("site/assets/objects.js", "", "".join(f"  def('{s}', 'Own.', () => 1);\n" for s in README if s not in ("alpha", "beta"))), *((f"site/assets/o/{s}-{t}.avif", "", s + t) for s in README if s not in ("alpha", "beta") for t in ("light", "dark", "light-big", "dark-big"))]
 T, W = "site/problems.txt", "site/answers.txt"; E = "site/experiences.json"
-KAPPA = ("problems/kappa/README.md", "", NEW); LINE = ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | So | Lean | - | new |\n| [Epsilon]")
+KAPPA = ("problems/kappa/README.md", "", NEW); LINE = ("site/results.txt", "| [Epsilon]", "| [Kappa](problems/kappa/) | So | lean: Lean | - | new |\n| [Epsilon]")
 WRONG = {
  "one that waits, without a line": [KAPPA], "one that waits, with an author like none": [("problems/kappa/README.md", "", NEW.replace("## Statement", "**Author:** none (AI)\n\n## Statement")), LINE], "one that waits, with a broken link": [("problems/kappa/README.md", "", NEW + "\n[A](x.py)\n"), LINE], "one that waits, with a broken formula": [("problems/kappa/README.md", "", NEW + "\n$\\foo$\n"), LINE], "one that waits, with a broken line": [KAPPA, (LINE[0], LINE[1], LINE[2].replace("So", "[So](gone.md)"))],
  "a problem that loses its lines": [("site/problems.txt", "beta | Number theory | 1952 | Turán | Is beta true?\n", ""), ("site/answers.txt", "beta | No: it fails at 5.\n", "")],
@@ -306,6 +318,7 @@ WRONG = {
  "no answer": [(W, "beta | No: it fails at 5.\n", "")], "no question": [(T, "beta | Number theory | 1952 | Turán | Is beta true?\n", "")], "a field": [(T, "| Probability |", "| Chance |")], "a year": [(T, "| 1952 |", "| 1499 |")], "a year to come": [(T, "| 1952 |", "| 2100 |")], "no question mark": [(T, "Is beta true?", "Beta is true.")], "no full stop": [(W, "fails at 5.", "fails at 5")],
  "a long question": [(T, "Is beta true?", "x" * 110 + "?")], "a question that just fits": [(T, "Is beta true?", "x" * 109 + "?")], "a long answer": [(W, "No: it fails at 5.", "x" * 300 + ".")], "an answer that just fits": [(W, "No: it fails at 5.", "x" * 299 + ".")], "a long draft": [(W, "This is an earlier step", "x" * 400)], "a long draft of a question": [(T, "Gamma, an", "x" * 111)],
  "a formula in a question": [(T, "Is beta true?", "Is $b$ true?")], "a name in bold": [(T, "| Turán |", "| **Turán** |")], "nobody posed it": [(T, "| Turán |", "| - |")],
+ "unknown verification scope": [("site/results.txt", "| lean: Lean |", "| unknown: Lean |")], "missing verification scope": [("site/results.txt", "| lean: Lean |", "| Lean |")],
  "a heading": [("site/results.txt", "## Refutations", "## Disproofs")], "no link in a line": [("site/results.txt", "[Beta](problems/beta/)", "Beta, problems/beta")], "an origin": [("site/results.txt", "| part |", "| old |")], "an origin that its README denies": [("site/results.txt", "| part |", "| again |")], "an origin that its README does not know": [("site/results.txt", "| again |", "| new |")], "six columns": [("site/results.txt", "| Only $n=2$ |", "| Only | $n=2$ |")], "two lines": [("site/results.txt", "[Iota](problems/iota/)", "[Iota](problems/beta/)")], "a line of nothing": [("site/results.txt", "problems/gamma)", "problems/gone)")],
  "no title": [("problems/beta/README.md", "# Beta", "Beta")], "no source": [("problems/beta/README.md", "**Source:** Turán, 1952\n\n", "")], "a section": [("problems/beta/README.md", "## Verification and files", "## Checks")], "two sections": [("problems/beta/README.md", "## Verification and files", "## Statement and result\n\nx\n\n## Verification")], "open code": [("problems/beta/README.md", "A program.", "```\nA program.")], "an author who is nobody": [("problems/beta/README.md", "## Statement", "**Author:** None\n\n## Statement")], "an author without a name": [("problems/beta/README.md", "## Statement", "**Author:** (AI)\n\n## Statement")], "an empty author": [("problems/beta/README.md", "## Statement", "**Author:**\n\n## Statement")],
  "two objects": [("site/assets/objects.js", "def('beta'", "def('alpha'")], "an object of nothing": [("site/assets/objects.js", "def('beta'", "def('nothing'")], "no common object": [("site/assets/objects.js", "  def('loose_end', 'A knot.', () => 1);\n", "")], "an old picture": [("site/assets/objects.js", "=> 3", "=> 4")], "every picture is old": [("site/assets/solid.js", "solid", "solid2")], "a lost picture": [("site/assets/o/beta-dark.avif", "", None), ("site/assets/o/beta-light-big.avif", "", None)], "no picture": [("site/heroes.txt", "beta |", "zeta |")],
@@ -324,7 +337,7 @@ def everything():
         b = (Path(d) / "b").resolve(); make(b, MORE); out["add.py says"] = run(b, "add.py"); L = lambda f, t: "\n".join(x for x in difflib.unified_diff(FILES[f].splitlines(), t.splitlines(), lineterm="", n=1)); out["what add.py writes"] = L(T, (b / T).read_text()) + "\n" + L(W, (b / W).read_text()); out["build.py after add.py"] = run(b, "build.py"); out["add.py again"] = run(b, "add.py")
         DEF = "  def('{}', 'New.', () => 1);\n"; O = "site/assets/objects.js"
         for i, (k, change) in enumerate({"add.py draws what is new, old or lost": [(O, "", DEF.format("delta")), (O, "=> 3", "=> 4"), ("site/assets/o/alpha-dark.avif", "", None)], "add.py draws nothing": [], "add.py stops when the drawing fails": [(O, "", DEF.format("zeta"))]}.items()): x = (Path(d) / f"d{i}").resolve(); make(x, change); out[k] = run(x, "add.py")
-        w = (Path(d) / "wait").resolve(); make(w, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "A program.", "[Kappa](../kappa/)"), ("site/results.txt", "extends [gamma](problems/gamma) | part |\n", "- | part |\n| [Kappa](problems/kappa/) | So | Lean | extends [gamma](problems/gamma) | new |\n")]); out["a new problem waits"] = "\n".join([run(w, "build.py"), *(m[0] for s in ("beta", "gamma") for m in re.finditer(r"[^<>]*<a href=\"[^\"]*kappa[^\"]*\">[^<]*</a>", (w / f"site/p/{s}.html").read_text())), f"in the list: {'kappa' in (w / 'site/problems.html').read_text()}, a page: {(w / 'site/p/kappa.html').exists()}"])
+        w = (Path(d) / "wait").resolve(); make(w, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "A program.", "[Kappa](../kappa/)"), ("site/results.txt", "extends [gamma](problems/gamma) | part |\n", "- | part |\n| [Kappa](problems/kappa/) | So | lean: Lean | extends [gamma](problems/gamma) | new |\n")]); out["a new problem waits"] = "\n".join([run(w, "build.py"), *(m[0] for s in ("beta", "gamma") for m in re.finditer(r"[^<>]*<a href=\"[^\"]*kappa[^\"]*\">[^<]*</a>", (w / f"site/p/{s}.html").read_text())), f"in the list: {'kappa' in (w / 'site/problems.html').read_text()}, a page: {(w / 'site/p/kappa.html').exists()}"])
         o = (Path(d) / "o").resolve(); make(o, OWN); out["every problem has its object"] = run(o, "build.py") + "\n" + re.search(r"<h1>.*", (o / "site/problems.html").read_text())[0]
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")
         for i, (k, change) in enumerate(WRONG.items()): x = (Path(d) / f"w{i}").resolve(); make(x, change); r = run(x, "build.py"); out["wrong: " + k] = r + ("\nIT WROTE" if r[1] != "0" and (x / "site/index.html").exists() else "")
@@ -337,19 +350,19 @@ def companion_links():
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)
         rows = ("## Proofs\n"
-                "| [Alpha](problems/alpha) | mentions [Beta](problems/beta) | Lean | - | new |\n"
-                "| [Gamma](problems/gamma) | Proof | Lean | [Beta](problems/beta/) | new |\n")
+                "| [Alpha](problems/alpha) | mentions [Beta](problems/beta) | lean: Lean | - | new |\n"
+                "| [Gamma](problems/gamma) | Proof | lean: Lean | [Beta](problems/beta/) | new |\n")
         f = path / "results.txt"
         with patch.object(data, "HERE", path):
             f.write_text(rows)
             errors = []
             own, later = data.results(errors)
             assert not errors and later == {"beta": ("gamma", "Proved")}, (errors, later)
-            f.write_text(rows + "| [Delta](problems/delta) | Proof | Lean | [Beta](problems/beta) | new |\n")
+            f.write_text(rows + "| [Delta](problems/delta) | Proof | lean: Lean | [Beta](problems/beta) | new |\n")
             errors = []
             data.results(errors)
             assert len(errors) == 1 and "companion beta has two result groups" in errors[0], errors
-            f.write_text(f.read_text() + "| [Beta](problems/beta) | Proof | Lean | - | new |\n")
+            f.write_text(f.read_text() + "| [Beta](problems/beta) | Proof | lean: Lean | - | new |\n")
             errors = []
             own, later = data.results(errors)
             assert not errors and "beta" in own, errors

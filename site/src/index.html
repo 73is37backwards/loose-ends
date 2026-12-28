@@ -1,10 +1,17 @@
 <main id="main">
-<!-- The opening experience goes on this stage: a canvas in .floor, drawn by opening.js, which build.py brings in as soon as it is among the assets. -->
 <section class="opening" id="opening">
-  <div class="floor" aria-hidden="true"></div>
-  <div class="wrap txt">
-    <h1>Open problems in mathematics, and what became of them</h1>
-    <div class="row"><a class="btn line" href="experiences.html">Experiences</a><a class="btn line" href="problems.html">Problems</a></div>
+  <div class="wrap opening-grid">
+    <div class="txt">
+      <p class="opening-kicker"><span class="num">{{problems}}</span> problems · <span class="num">{{experiences}}</span> experiences</p>
+      <h1>Open problems in mathematics, and what became of them</h1>
+      <p>Explore the ideas behind proofs and counterexamples, play with the mathematics, and see how the results were checked.</p>
+      <div class="row"><a class="btn" href="problems.html">Browse problems</a><a class="btn line" href="experiences.html">Experiences</a></div>
+      <p class="small"><a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">How results are checked</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a></p>
+    </div>
+    <div class="opening-art">
+      <div class="opening-picture" aria-hidden="true">{{object}}</div>
+      {{random}}
+    </div>
   </div>
 </section>
 </main>

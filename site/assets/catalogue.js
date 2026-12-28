@@ -9,7 +9,7 @@
     ['field', 'Field', c => [c.dataset.field]],
     ['decade', 'Period', c => [decade(c)]],
     ['who', 'Posed by', people],
-    ['level', 'Proof', c => [c.dataset.level], ['Fully in Lean', 'Partly in Lean', 'Written proof and checks']],
+    ['level', 'Proof', c => [c.dataset.level], ['Headline in Lean', 'Lean with published premises', 'Partly in Lean', 'Written proof and checks']],
     ['author', 'Result by', c => [c.dataset.author].filter(Boolean)],
     ['origin', 'Origin', c => [c.dataset.origin], ['New here', 'Goes beyond earlier answers', 'Own proof, not the first', 'Check of an earlier proof']],
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
@@ -23,12 +23,42 @@
 
   /* ---- menus ---- */
   function drop(label, cls) {
-    const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d'); p.setAttribute('role', 'menu'); p.setAttribute('aria-label', label); d.append(p);
-    const o = { d, b, n, p, t, open(v, focus) { if (v) drops.forEach(x => x !== o && x.open(false)); /* the focus leaves a menu when the next one is already open: closing it again must not touch the bar */ else if (!p.classList.contains('open')) return; b.setAttribute('aria-expanded', v); p.classList.toggle('open', v); loose(v && p.classList.contains('wide') ? p : null); if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); } if (v && focus) enter(30); } };
+    const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d');
+    const searchable = cls === 'who', menu = searchable ? el('div', 'who-options') : p;
+    let search = null;
+    if (searchable) {
+      p.classList.add('who-panel'); search = el('input', 'who-search');
+      search.type = 'search'; search.placeholder = 'Filter names'; search.setAttribute('aria-label', 'Filter names'); search.autocomplete = 'off';
+      menu.id = 'who-options'; search.setAttribute('aria-controls', menu.id);
+      p.append(search, menu);
+      search.addEventListener('input', () => {
+        const q = Find.fold(search.value.trim());
+        for (const x of menu.children) x.hidden = !Find.fold(x.firstElementChild.textContent).includes(q);
+        loose(p.classList.contains('wide') ? p : null);
+      });
+      // The search changes only the menu, not the catalogue or its shareable filter state.
+      search.addEventListener('search', () => search.dispatchEvent(new Event('input')));
+    }
+    menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', label); d.append(p);
+    const o = { d, b, n, p, menu, t, open(v, focus) {
+      if (v) drops.forEach(x => x !== o && x.open(false));
+      else if (!p.classList.contains('open')) return;
+      b.setAttribute('aria-expanded', v); p.classList.toggle('open', v);
+      if (!v && search) { put(search, ''); for (const x of menu.children) x.hidden = false; }
+      loose(v && p.classList.contains('wide') ? p : null);
+      if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); }
+      if (v && focus) enter(30);
+    } };
+    const visible = () => [...menu.querySelectorAll('.opt:not([hidden])')];
     /* a menu that is still opening cannot take the focus: try again in the next frame, not after a guessed time */
-    const enter = k => { const x = p.querySelector('.opt'); x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
+    const enter = k => { const x = search || visible()[0]; if (!x) return; x.focus({ preventScroll: true }); if (document.activeElement !== x && k && p.classList.contains('open')) requestAnimationFrame(() => enter(k - 1)); };
     b.onclick = e => o.open(!p.classList.contains('open'), e.detail === 0);
-    d.addEventListener('keydown', e => { const L = [...p.children], i = L.indexOf(document.activeElement); if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && p.classList.contains('open')) { e.preventDefault(); L[(i + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); } else if (e.key === 'ArrowDown' && i < 0) { e.preventDefault(); o.open(true, true); } });
+    d.addEventListener('keydown', e => {
+      const L = visible(), i = L.indexOf(document.activeElement);
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && p.classList.contains('open') && L.length) {
+        e.preventDefault(); L[i < 0 ? (e.key === 'ArrowDown' ? 0 : L.length - 1) : (i + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus();
+      } else if (e.key === 'ArrowDown' && i < 0 && !p.classList.contains('open')) { e.preventDefault(); o.open(true, true); }
+    });
     d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) o.open(false); });
     drops.push(o); return o;
   }
@@ -40,7 +70,7 @@
     const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
       const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); c.translate = false; { const s = el('span', '', v); if (k === 'who') s.translate = false; b.append(s, c); } if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
-      b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.p.append(b); opts.push({ k, v, b, c });
+      b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.menu.append(b); opts.push({ k, v, b, c });
     }
   }
   /* on a phone the filters open under a button; it is open when somebody comes with some of them chosen */
@@ -66,7 +96,7 @@
 
   /* ---- filtering, with every card gliding to its new place ---- */
   /* the search reads every README. They come when somebody goes to the search; until then it knows what the cards say */
-  let ix = Find.index(Object.fromEntries(cards.map(c => [c.dataset.s, { q: c.querySelector('.q').textContent, who: c.dataset.who, author: c.dataset.author, field: c.dataset.field, year: c.dataset.year, outcome: c.dataset.outcome, title: c.dataset.words }]))), full = false, asked = false;
+  let ix = Find.index(Object.fromEntries(cards.map(c => [c.dataset.s, { q: c.querySelector('.q').textContent, who: c.dataset.who, author: c.dataset.author, field: c.dataset.field, year: c.dataset.year, outcome: c.dataset.outcome, title: c.querySelector('.by').textContent }]))), full = false, asked = false;
   const read = () => { if (asked) return; asked = true; fetch($('#all').dataset.texts).then(r => r.json()).then(t => { ix = Find.index(t); full = true; if (state.q) apply(); }).catch(() => { asked = false; }); };
   const by = new Map(cards.map(c => { const e = c.querySelector('.by'); return [c, [e, e.textContent]]; })), marks = !!(window.CSS && CSS.highlights && window.Highlight);
   /* a card that is there for something it does not show says what, in the place of its year and names. The words that were found are marked */
@@ -113,7 +143,10 @@
   }
   const type = v => { state.q = v; put($('#q'), v); }, clear = () => { type(''); for (const [k] of FACETS) state[k].clear(); apply(); };
   tray($('#outcome')); $('#outcome').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.outcome.clear(); if (b.dataset.v) state.outcome.add(b.dataset.v); apply(); };
-  const p = new URLSearchParams(location.search); type(p.get('q') || ''); if (SORT[p.get('sort')]) { state.sort = p.get('sort'); state.own = true; } for (const [k] of FACETS) (p.get(k) || '').split('~').filter(Boolean).forEach(v => state[k].add(v));
+  const p = new URLSearchParams(location.search); type(p.get('q') || ''); if (SORT[p.get('sort')]) { state.sort = p.get('sort'); state.own = true; } for (const [k] of FACETS) (p.get(k) || '').split('~').filter(Boolean).forEach(v => {
+    // Older shared catalogue links used this label before scope was explicit.
+    state[k].add(k === 'level' && v === 'Fully in Lean' ? 'Headline in Lean' : v);
+  });
   $('#play').onclick = () => { state.play.has('yes') ? state.play.clear() : state.play.add('yes'); apply(); };
   /* Enter or the down arrow goes to the first card */
   $('#q').onfocus = $('.find').onpointerenter = read; $('#q').onkeydown = e => { if ((e.key === 'Enter' || e.key === 'ArrowDown') && !e.isComposing && shown.length) { e.preventDefault(); shown[0].focus({ preventScroll: true }); shown[0].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); } };
