@@ -4,7 +4,7 @@ Corrections, overlooked references, counterexamples and substantial mathematical
 
 ## Before contributing
 
-- For a correction or earlier result, open an issue identifying the problem, exact claim, and the proof, counterexample or primary citation. Distinguish an error from a difference of scope.
+- [Open an issue](https://github.com/73is37backwards/loose-ends/issues/new/choose) to suggest a problem, share a result, flag a possible error or earlier work, or ask a question. A short description is enough; a proof, counterexample or primary citation is helpful if available.
 - For a new result, check the literal source question and the [research and priority guide](PRIORITY.md) first. Do not claim novelty merely because a search returned nothing.
 - Follow [AGENTS.md](AGENTS.md) for repository conventions and [REVIEW.md](REVIEW.md) for the mathematical release gate.
 
