@@ -24,7 +24,13 @@ def grow():
         f = top / "problems" / s / "README.md"; t = f.read_text().replace(f"../{src}", f"../{s}"); f.unlink()      # a new file: the old one is shared with the repository
         t = re.sub(r"^# (.+)", lambda m: f"# {m[1]} & <i>number</i> {i}" + " and so on" * (i % 9), t)
         if i % 5 == 0: t = re.sub(r"^\**Author:\**[^\n]*\n", "", t, flags=re.M).replace("\n## ", f"\n**Author:** {BY[i // 5 % 4]} (AI-assisted)\n\n## ", 1)
-        f.write_text(t); twins.append((src, s)); at, line = own[src]; L.setdefault(at, []).append(line.replace(f"problems/{src}", f"problems/{s}"))
+        f.write_text(t); twins.append((src, s)); at, line = own[src]
+        # Each synthetic copy is a separate result group. Its original companion
+        # folders were not cloned, and must stay assigned to the original row.
+        row = data.cells(line.replace(f"problems/{src}", f"problems/{s}"))
+        assert len(row) == 5
+        row[3] = "-"
+        L.setdefault(at, []).append("| " + " | ".join(row) + " |")
         who = ", ".join(sorted({pick(NAMES) if chance.random() < .3 else pick("BCDFGHKLMNPRSTVW") + pick("aeiouáéö") + pick(["ndr", "lk", "rt", "ss", "v", "mb"]) + pick(["ov", "ez", "ini", "berg", "son", "ić", "a"]) for _ in range(pick([1, 2, 2, 3, 5]))}))
         P.append(f"{s} | {pick(list(data.FIELDS))} | {pick(['-', *map(str, range(1890, 2030, 3))])} | {who} | {LONG if i % 7 == 0 else r['q']}"); A.append(f"{s} | {('It is <u>so</u> & more. ' * 20)[:data.LIMIT['answer'] - 1].rstrip(' .') + '.' if i % 7 == 0 else r['short']}")
     (T / "results.txt").write_text("\n".join(x for i, l in enumerate(R) for x in (l, *L.get(i, []))) + "\n"); short = (top / "RESULTS.md").read_text().splitlines(); (top / "RESULTS.md").unlink()

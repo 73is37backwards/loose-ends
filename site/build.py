@@ -157,8 +157,15 @@ TREES = {}
 def first(s, T):
     """what the page of a proof says when it opens, as tell() in climb.js writes it: nothing moves when the proof arrives"""
     D = json.loads(T["text"]); A, H = D["all"], D["heads"]; many = len(H) > 1; p = A[H[0]]; up = len(H) if many else len(p["u"]); down = 0 if many else sum(H[0] in q["u"] for q in A); n = sum(q["k"] == "theorem" for q in A)
-    name = "The result" if many else re.sub(r"(?<=[._])(?=.)", "<wbr>", esc(p["n"].split(".")[-1])); path = D["files"][0 if many else p["f"]]; file = re.sub(r"^problems/(\w+)/lean/", lambda m: "" if m[1] == s else m[1] + "/", path)
-    where = f'<a href="{GH}tree/main/problems/{s}/lean">On GitHub</a>' if many else f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'; off = " disabled"
+    name = "The result" if many else re.sub(r"(?<=[._])(?=.)", "<wbr>", esc(p["n"].split(".")[-1]))
+    if many:
+        where = f'<a href="{GH}tree/main/problems/{s}/lean">On GitHub</a>'
+    else:
+        # trees.heads selects the result's own files; dependencies do not
+        # become its headline, so the initial file is relative to this problem.
+        path = D["files"][p["f"]]; file = path.removeprefix(f"problems/{s}/lean/")
+        where = f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'
+    off = " disabled"
     tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
     return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, tray, f"{0 if many else 1} of {n}", off if n + many == 1 else ""
 def proof(s):
