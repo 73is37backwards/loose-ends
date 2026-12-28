@@ -1,7 +1,7 @@
 # Erdős–Tenenbaum: continuity of dyadic divisor occupancy
 
-**Source:** [Erdős–Tenenbaum (1981), p. 19](https://www.numdam.org/articles/10.5802/aif.815/); [Tenenbaum (2013), p. 7, question (ii) after (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).  
-**Status:** Global continuity proved, using the previously established smooth-part approximation and small-ratio estimate.
+**Source:** [Erdős–Tenenbaum (1981), p. 19](https://www.numdam.org/articles/10.5802/aif.815/); [Tenenbaum (2013), p. 7, question (ii) after (15)](https://tenenb.perso.math.cnrs.fr/PPP/Erdos-100.pdf).\
+**Status:** Proved; global continuity from the previously established smooth-part approximation and small-ratio estimate.
 
 ## Statement and result
 
@@ -15,4 +15,6 @@ Hall–Tenenbaum established the existence of the limiting distribution and its 
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_dyadic_occupancy_continuity/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+The Lean theorem uses Rosser–Schoenfeld (1962), (3.17), (3.20), [Uyar’s exact distribution source](https://github.com/lefttosolve2/open-math-agents/blob/2eefaff2d7d5b6f94cfb45cd7b00525ccbf8adcb/proofs/Erdos448.erdos_448.variants.hall_tenenbaum_distribution.lean) (blob `0965c42c0312344854bf96921990111ac75e1a04`, `all_collision_count` lines 3453–3455 and `splitAverage_mixing` lines 3765–3766), and [the left-closed bin upper bound](https://github.com/lefttosolve2/open-math-agents/pull/66392). These exact coordinates supersede the archived verification record; the published inputs are not re-proved in Lean. The supplementary check is `python3 scripts/check.py` from this folder.
+
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_dyadic_occupancy_continuity/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/tenenbaum_dyadic_occupancy_continuity/verification.md) · [Checks](scripts/)

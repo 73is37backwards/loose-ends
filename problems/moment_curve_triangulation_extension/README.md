@@ -1,7 +1,7 @@
 # Optimal triangulation extension on the three-dimensional moment curve
 
-**Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).  
-**Status:** Solved for dimension three; written proof and computational checks, with a Lean core.
+**Source:** [Lee–Nevo, Problem 5.1](https://arxiv.org/abs/2511.14176v2).\
+**Status:** Proved for dimension three; written proof and computational checks, with a Lean core.
 
 ## Statement and result
 

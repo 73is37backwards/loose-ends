@@ -1,6 +1,6 @@
 # Freiman: local progression-free density
 
-**Source:** [Croot–Lev (2007), §3.5, p. 12 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf).  
+**Source:** [Croot–Lev (2007), §3.5, p. 12 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf).\
 **Status:** Already known; proved again here and checked in Lean. Exact finite characterization for every local window length; exact values for lengths 3–8.
 
 ## Statement and result
@@ -13,4 +13,4 @@ The survey gives general factor-two estimates and examples of density $2/3$ at $
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/freiman_local_ap_free/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Exact checks](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/freiman_local_ap_free/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/freiman_local_ap_free/verification.md) · [Exact checks](scripts/check.py)

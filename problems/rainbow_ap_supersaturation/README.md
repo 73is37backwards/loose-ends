@@ -1,13 +1,13 @@
 # Rainbow arithmetic progressions in balanced colourings
 
-**Source:** [Jungić–Licht–Mahdian–Nešetřil–Radoičić (2003), Conjecture 5.6](https://doi.org/10.1017/S096354830300587X); repeated in [Jungić–Nešetřil–Radoičić (2005), Conjecture 4](https://math.colgate.edu/~integers/a9int2003/a9int2003.pdf).  
+**Source:** [Jungić–Licht–Mahdian–Nešetřil–Radoičić (2003), Conjecture 5.6](https://doi.org/10.1017/S096354830300587X); repeated in [Jungić–Nešetřil–Radoičić (2005), Conjecture 4](https://math.colgate.edu/~integers/a9int2003/a9int2003.pdf).\
 **Status:** Proved, with the optimal order of growth.
 
 ## Statement and result
 
 Colour the integers from 1 to 3n with three colours, exactly n of each. The conjecture asserts that the minimum number of three-term arithmetic progressions whose three terms have different colours grows at least linearly in n.
 
-The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^400, in fact at least 2^(-21) n^(11/10). The weighted large sieve proof strengthens this to Θ(n²), determining the exact order of growth. It supplies explicit constants, not the limiting optimal coefficient.
+The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^400. The archived refinement 2^(-21) n^(11/10) is not separately formalized. The weighted large sieve proof strengthens this to Θ(n²), determining the exact order of growth. It supplies explicit constants, not the limiting optimal coefficient.
 
 ## Prior work
 
@@ -17,4 +17,4 @@ The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^
 
 The new quadratic deduction is formalised in Lean conditional on the two published theorems above. The Fourier conversion and reduced-fraction grouping are formalised, not assumed.
 
-[Elementary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](lean/) · [Verification](verification.md)
+[Elementary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/rainbow_ap_supersaturation/verification.md)

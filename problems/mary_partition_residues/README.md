@@ -1,7 +1,7 @@
 # Residue classification of integer-base partitions
 
-**Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).  
-**Status:** Complete classification for prime-supported moduli. Earlier work answered Żmija’s Problem 7.2 and refuted the first question of Zindulka’s Problem 2.
+**Source:** [Żmija, 2017 preprint Problem 7.2](https://arxiv.org/abs/1710.04303v1); [Zindulka, Problem 2](https://arxiv.org/abs/2612.06707v1).\
+**Status:** Proved. Complete classification for prime-supported moduli. Earlier work answered Żmija’s Problem 7.2 and refuted the first question of Zindulka’s Problem 2.
 
 ## Statement and result
 
@@ -15,4 +15,4 @@ The digit formulae and congruences of Andrews–Fraenkel–Sellers and Żmija ar
 
 Lean checks the full classification, both occurrence infinitely often and nonoccurrence, for the literal count of $m$-ary partitions. The deduction about Żmija's Problem 7.2 is only in the archived paper. The JavaScript audits are finite checks and stop with an error on any mismatch.
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/paper.pdf) · [Binary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/binary-paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/paper.pdf) · [Binary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/mary_partition_residues/binary-paper.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/mary_partition_residues/notes) · [Checks](scripts/)

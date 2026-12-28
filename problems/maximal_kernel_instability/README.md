@@ -1,6 +1,6 @@
 # Carneiro–Weigt: variation contraction for maximal convolution
 
-**Source:** [E. Carneiro and J. Weigt, Conjecture 1.1 (2026)](https://arxiv.org/html/2610.18544v1).  
+**Source:** [E. Carneiro and J. Weigt, Conjecture 1.1 (2026)](https://arxiv.org/html/2610.18544v1).\
 **Status:** Refuted.
 
 ## Statement and result
@@ -15,4 +15,4 @@ This neither decides the single-box Hardy–Littlewood conjecture nor the bounde
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/maximal_kernel_instability/paper.pdf) · [Lean](lean/) · [Independent check](scripts/check.py) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/maximal_kernel_instability/paper.pdf) · [Lean](lean/) · [Independent check](scripts/check.py) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/maximal_kernel_instability/verification.md)

@@ -1,6 +1,6 @@
 # Trailing zeros of factorials: square-free counterexample
 
-**Source:** [Oller-Marcén–Grau, Conjecture 2 (2010), journal Conjecture 26 (2011)](https://arxiv.org/abs/1002.4175).  
+**Source:** [Oller-Marcén–Grau, Conjecture 2 (2010), journal Conjecture 26 (2011)](https://arxiv.org/abs/1002.4175).\
 **Status:** Already known; proved again here and checked in Lean. Refuted.
 
 ## Statement and result
@@ -13,4 +13,4 @@ Legendre’s formula and the source’s limiting coefficient are standard. [Yufe
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oller_grau_trailing_zeros/paper.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/oller_grau_trailing_zeros/paper.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/oller_grau_trailing_zeros/notes) · [Checks](scripts/)

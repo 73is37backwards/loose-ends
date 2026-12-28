@@ -13,14 +13,27 @@ class Plan(unittest.TestCase):
         for files, want in {
             ("problems/b/lean/main.lean",): {"lean", "pages"}, ("site/trees.py",): {"lean", "site"}, ("site/threads.txt",): {"lean", "site"}, (".github/trees.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean", "pages"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
-            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
+            ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site", "manifest"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
             ("problems/b/paper.tex", "problems/b/paper.pdf"): set(), ("A problems/b/scripts/run.py",): set(), ("A problems/b/paper.pdf",): {"pages"}, ("A problems/b/lean/main.lean",): {"lean", "pages"}, ("A problems/b/paper.tex",): set(), ("D problems/b/scripts/run.py",): {"pages"}, ("D problems/b/lean/old.lean",): {"lean", "pages"}, ("D palomar/x/README.md",): {"pages"}, ("D REVIEW.md",): {"pages"}, ("D site/tests/play.mjs",): {"site"},
             ("problems/zarankiewicz_rl_14x4/data/x.txt",): {"manifest"}, ("problems/zarankiewicz_rl_14x4/README.md",): {"manifest", "pages"},
             ("problems/b/README.md", "RESULTS.md", "problems/b/lean/main.lean", ".github/axioms.lean"): {"lean", "pages"}, ("problems/b/README.md", "site/problems.txt"): {"site"},
             ("AGENTS.md",): set(), ("README.md",): set(), ("LICENSE",): set(), (".github/dependabot.yml",): set(), (): set(),
             (".github/workflows/ci.yml",): set(c.CHECKS), (".github/changes.py",): set(c.CHECKS), (".github/test_changes.py", "README.md"): set(c.CHECKS),
-        }.items(): self.assertEqual(on(*files), want, files)
+        }.items():
+            expected = want | ({"manifest"} if any("problems/" in f for f in files) else set())
+            self.assertEqual(on(*files), expected, files)
+
+    def test_manifest_plan(self):
+        self.assertEqual(on("problems/b/notes/priority.md"), {"manifest"})
+        self.assertEqual(on("problems/b/SHA256SUMS"), {"manifest"})
+        self.assertEqual(on(".github/check_manifests.py"), {"manifest"})
+        self.assertEqual(on(".github/test_manifests.py"), {"manifest"})
+        self.assertEqual(on(".github/check_readmes.py"), {"manifest"})
+        self.assertEqual(on(".github/test_readmes.py"), {"manifest"})
+        self.assertEqual(on("templates/problem-readme.md"), {"manifest"})
+        self.assertEqual(on("site/data.py"), {"site", "manifest"})
+        self.assertNotIn("manifest", on("README.md"))
 
     def test_every_lean_file_of_the_repository(self):
         L = subprocess.run(["git", "ls-files", "-z"], cwd=c.ROOT, capture_output=True, text=True, check=True).stdout.split("\0")[:-1]
@@ -57,20 +70,20 @@ class Git(unittest.TestCase):
     def test_a_pull_request_is_compared_with_main_as_it_is_now(self):
         self.git("checkout", "-qb", "mine"); self.put("notes.md", "mine"); self.commit(); self.git("checkout", "-q", "main"); self.put("site/assets/a.css", "main moved"); self.commit()
         self.git("checkout", "-q", "--detach"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), set())
-        self.git("checkout", "-q", "mine"); self.put("problems/b/lean/x.lean", "mine"); self.commit(); self.git("checkout", "-q", "--detach", "main"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), {"lean", "pages"})
+        self.git("checkout", "-q", "mine"); self.put("problems/b/lean/x.lean", "mine"); self.commit(); self.git("checkout", "-q", "--detach", "main"); self.git("merge", "-q", "--no-ff", "mine", "-m", "merge"); self.assertEqual(self.plan("pull_request"), {"lean", "pages", "manifest"})
 
     def test_a_push_of_several_commits(self):
-        self.put("problems/b/lean/x.lean", "new"); self.commit(); self.put("notes.md", "new"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
+        self.put("problems/b/lean/x.lean", "new"); self.commit(); self.put("notes.md", "new"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages", "manifest"})
 
     def test_a_new_name_is_seen_from_both_sides(self):
-        self.git("mv", "problems/b/lean/x.lean", "problems/b/x.txt"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
+        self.git("mv", "problems/b/lean/x.lean", "problems/b/x.txt"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages", "manifest"})
 
     def test_strange_names(self):
-        self.put("problems/b/lean/Erdős 1.lean", "x"); self.put('problems/b/lean/"q"\n.lean', "x"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages"})
+        self.put("problems/b/lean/Erdős 1.lean", "x"); self.put('problems/b/lean/"q"\n.lean', "x"); self.commit(); self.assertEqual(self.plan("push", self.first), {"lean", "pages", "manifest"})
 
     def test_when_in_doubt_everything(self):
         for event, before in (("push", "0" * 40), ("push", "1" * 40), ("push", ""), ("pull_request", ""), ("workflow_dispatch", ""), ("", "")): self.assertEqual(self.plan(event, before), set(c.CHECKS), (event, before))
-        self.assertEqual(self.plan("schedule"), {"lean"}); self.assertEqual(self.plan("push", self.first), set())
+        self.assertEqual(self.plan("schedule"), {"lean", "manifest"}); self.assertEqual(self.plan("push", self.first), set())
 
 
 class Gate(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Bošković–Keszegh Question 4.1: a universal upper bound for oriented saturation
 
-**Source:** [Bošković–Keszegh, Question 4.1](https://arxiv.org/html/2610.18600v1#S4).  
+**Source:** [Bošković–Keszegh, Question 4.1](https://arxiv.org/html/2610.18600v1#S4).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

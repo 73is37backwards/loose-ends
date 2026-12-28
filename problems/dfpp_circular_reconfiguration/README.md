@@ -1,6 +1,6 @@
 # Robust circle colourings and single-vertex recolouring
 
-**Source:** [Zhou, §4.3, Lemma 4.5](https://hexagonmath.org/pdf/2611.00619v1#page=11) and the [circle-colouring problem](../dfpp_nearly_ramsey_triangles/).  
+**Source:** [Zhou, §4.3, Lemma 4.5](https://hexagonmath.org/pdf/2611.00619v1#page=11) and the [circle-colouring problem](../dfpp_nearly_ramsey_triangles/).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

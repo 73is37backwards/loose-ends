@@ -20,12 +20,12 @@ lake build
 lake env lean .github/axioms.lean
 ```
 
-For repository conventions, see [AGENTS.md](AGENTS.md).
+For contributors, see [CONTRIBUTING.md](CONTRIBUTING.md); repository conventions are in [AGENTS.md](AGENTS.md).
 
 ## Reference
 
 - [Palomar entries](palomar/) · [Citation](CITATION.cff) · [License](LICENSE)
-- [Report a correction](https://github.com/73is37backwards/loose-ends/issues)
+- [Suggest a problem, report a correction, or ask a question](https://github.com/73is37backwards/loose-ends/issues/new/choose)
 
 ## Authorship
 

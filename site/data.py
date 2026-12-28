@@ -55,7 +55,7 @@ def objects():
 cells = lambda l: [c.replace("\x01", "|").strip() for c in re.split(r"(?<!\\)\|", re.sub(r"\$[^$]*\$", lambda m: m[0].replace("|", "\x01"), l))[1:-1]]
 def results(errors):
     """the lines of results.txt: what each problem owns, and the problems that a later one extends"""
-    own, later, group = {}, {}, None
+    own, later, conflicts, group = {}, {}, [], None
     for i, l in enumerate((HERE / "results.txt").read_text().splitlines(), 1):
         at = f"results.txt:{i}"
         if l.startswith("## "):
@@ -70,8 +70,13 @@ def results(errors):
         if not group: continue
         if m[1] in own: errors.append(f"{at}: {m[1]} already has a line"); continue
         own[m[1]] = dict(outcome=group, result=c[1], check=c[2], origin=c[4])
-        for s in re.findall(rf"problems/({SLUG})", l):
-            if s != m[1]: later.setdefault(s, (m[1], group))
+        for s in re.findall(rf"\]\(problems/({SLUG})/?\)", c[3]):
+            if s == m[1]: continue
+            parent = (m[1], group)
+            previous = later.setdefault(s, parent)
+            if previous != parent: conflicts.append((at, s, previous[0], parent[0]))
+    for at, s, first, second in conflicts:
+        if s not in own: errors.append(f"{at}: companion {s} has two result groups, {first} and {second}")
     return own, later
 
 def readme(s, errors):
@@ -159,7 +164,7 @@ def load():
         elif s in later: d["later"], d["outcome"] = later[s]
         else: errors.append(f"results.txt: no line for {s}"); continue
         d["origin"] = ORIGINS[d.get("origin", "new")]
-        k = d.get("check") or own.get(d["later"], {}).get("check", ""); d["level"] = "Fully in Lean" if k == "Lean" else "Partly in Lean" if "Lean" in k and not k.startswith("Paper") else "Paper and checks"
+        k = d.get("check") or own.get(d["later"], {}).get("check", ""); d["level"] = "Fully in Lean" if k == "Lean" else "Partly in Lean" if "Lean" in k and not k.startswith("Paper") else "Written proof and checks"
         f = ROOT / "problems" / s; d["paper"] = next((x.name for x in (f / "paper.pdf", *sorted(f.glob("*paper*.pdf"))) if x.exists()), None); d["lean"] = (f / "lean").is_dir()
     E = experiences(meta, errors)
     if errors: raise Bad(errors)

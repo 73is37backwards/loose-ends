@@ -1,6 +1,6 @@
 # Oriented saturation of weighted directed triangles
 
-**Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/abs/2610.18600v1).  
+**Source:** [Bošković–Keszegh, §3 and Question 4.4](https://arxiv.org/abs/2610.18600v1).\
 **Status:** Proved for directed-triangle bases with all weights at least two; checked in Lean.
 
 ## Statement and result

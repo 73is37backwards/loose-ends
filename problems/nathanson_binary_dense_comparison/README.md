@@ -1,7 +1,7 @@
 # Almost-all comparisons of binary forms
 
-**Source:** [Nathanson (2006), Problem 7](https://arxiv.org/abs/math/0604340v2).  
-**Status:** Complete classification for the almost-all interpretation under uniform subset sampling.
+**Source:** [Nathanson (2006), Problem 7](https://arxiv.org/abs/math/0604340v2).\
+**Status:** Partial. Complete classification for the almost-all interpretation under uniform subset sampling.
 
 ## Statement and result
 
@@ -17,4 +17,4 @@ This completes the almost-all classification in the stated model, not the exact 
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_binary_dense_comparison/paper.pdf) · [Lean](lean/Main.lean) · [Verification](verification.md) · [Checker](scripts/check.py)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_binary_dense_comparison/paper.pdf) · [Lean](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/nathanson_binary_dense_comparison/verification.md) · [Checker](scripts/check.py)

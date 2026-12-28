@@ -1,8 +1,7 @@
 # Páles' problem on the stability of power means
 
-**Source:** Zs. Páles, *Problem 2 (Stability of power means)*, in: Report of Meeting, The Eighth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 22 (2008)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14054), p. 95.
-
-**Status:** Solved. The answer is affirmative, with the constant asked for.
+**Source:** Zs. Páles, *Problem 2 (Stability of power means)*, in: Report of Meeting, The Eighth Debrecen–Katowice Winter Seminar, [Ann. Math. Sil. 22 (2008)](https://journals.us.edu.pl/index.php/AMSIL/article/view/14054), p. 95.\
+**Status:** Proved, with the constant asked for.
 
 ## Statement and result
 
@@ -25,4 +24,4 @@ Whether the constant $\varepsilon$ can be improved is not settled here.
 Lean proves both statements above, with no external premise. The remarks at the end of the archived paper are not formalized.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/pales_power_mean_stability/paper.pdf)
-- [Lean: additive form](lean/Core.lean) · [Lean: means](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean: additive form](lean/Core.lean) · [Lean: means](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/pales_power_mean_stability/verification.md) · [Numerical checks](scripts/check.py)

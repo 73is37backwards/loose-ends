@@ -139,7 +139,7 @@ def problem(s):
     near = (near + [x for x in order if x != s and x not in near])[:4]
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
-    how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") and (d["check"] in ("Lean", "Paper + checks") or not told(d["ver"])) else ""      # the section often opens with the same in more words
+    how = f'<p class="how">{ {"Lean": "The result is checked in full by Lean.", "Paper + checks": "Written proof, with computer checks.", "Written proof + checks": "Written proof, with computer checks."}.get(d["check"]) or inline(d["check"], ".") }</p>' if d.get("check") and (d["check"] in ("Lean", "Paper + checks", "Written proof + checks") or not told(d["ver"])) else ""      # the section often opens with the same in more words
     facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"), ("Year of the source", d["year"] or "Not recorded"), ("Field", d["field"]), *([] if "result" in d and "under study" not in d["status"] else [("Status", inline(d["status"][:1].upper() + d["status"][1:], base))]), *([("Author of the result", inline(d["author"], base))] if d["by"] else []), ("Source", inline(d["source"], base))]
     words = " ".join(x for x in re.split(r"(?<=[.!?]) (?=[A-Z])", d["short"]) if "$" not in x) or f"{d['outcome']}. " + (f"A question by {d['who']}" + (f", {d['year']}." if d["year"] else ".") if d["who"] != "-" else "See what is known.")      # a formula cannot go in a description
     page = head(esc(d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(d["q"] + " " + words), "../") + f"""<main id="main">
@@ -157,8 +157,15 @@ TREES = {}
 def first(s, T):
     """what the page of a proof says when it opens, as tell() in climb.js writes it: nothing moves when the proof arrives"""
     D = json.loads(T["text"]); A, H = D["all"], D["heads"]; many = len(H) > 1; p = A[H[0]]; up = len(H) if many else len(p["u"]); down = 0 if many else sum(H[0] in q["u"] for q in A); n = sum(q["k"] == "theorem" for q in A)
-    name = "The result" if many else re.sub(r"(?<=[._])(?=.)", "<wbr>", esc(p["n"].split(".")[-1])); path = D["files"][0 if many else p["f"]]; file = re.sub(r"^problems/(\w+)/lean/", lambda m: "" if m[1] == s else m[1] + "/", path)
-    where = f'<a href="{GH}tree/main/problems/{s}/lean">On GitHub</a>' if many else f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'; off = " disabled"
+    name = "The result" if many else re.sub(r"(?<=[._])(?=.)", "<wbr>", esc(p["n"].split(".")[-1]))
+    if many:
+        where = f'<a href="{GH}tree/main/problems/{s}/lean">On GitHub</a>'
+    else:
+        # trees.heads selects the result's own files; dependencies do not
+        # become its headline, so the initial file is relative to this problem.
+        path = D["files"][p["f"]]; file = path.removeprefix(f"problems/{s}/lean/")
+        where = f'<a href="{GH}blob/main/{esc(path)}#L{p["l"]}">{esc(file)}, line {p["l"]}</a>'
+    off = " disabled"
     tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
     return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, tray, f"{0 if many else 1} of {n}", off if n + many == 1 else ""
 def proof(s):
@@ -272,4 +279,4 @@ for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages
 for f in (HERE / "assets/t").glob("*.txt"):      # code that no page shows any more
     if "assets/t/" + f.name not in OUT: f.unlink()
 if WAIT: print(len(WAIT), "not in the site yet:", *WAIT, "(python3 site/add.py brings them in)")
-print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Paper and checks")}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)
+print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in ("Fully in Lean", "Partly in Lean", "Written proof and checks")}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)

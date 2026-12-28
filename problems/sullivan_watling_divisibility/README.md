@@ -1,7 +1,7 @@
 # Three conjectures on independent divisibility pairs
 
-**Source:** [Sullivan–Watling, Conjectures 6.5, 6.6 and 6.10 (2013)](https://math.colgate.edu/~integers/n65/n65.pdf).  
-**Status:** All three refuted; checked in Lean. Conjectures 6.5 and 6.6 had been refuted earlier by Chen.
+**Source:** [Sullivan–Watling, Conjectures 6.5, 6.6 and 6.10 (2013)](https://math.colgate.edu/~integers/n65/n65.pdf).\
+**Status:** Refuted; all three conjectures, checked in Lean. Chen previously refuted Conjectures 6.5 and 6.6.
 
 ## Statement and result
 
@@ -13,4 +13,4 @@ The original characterization and interval bounds are the starting point. The pr
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/paper.pdf) · [Extrema paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/extrema.pdf) · [Lean](lean/) · [Technical notes and original checked sources](notes/) · [Checks](scripts/)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/paper.pdf) · [Extrema paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/extrema.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/sullivan_watling_divisibility/notes) · [Checks](scripts/)

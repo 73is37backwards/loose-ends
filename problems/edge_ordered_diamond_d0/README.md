@@ -1,6 +1,6 @@
 # Sharp first-order saturation for an edge-ordered diamond
 
-**Source:** [Bošković–Keszegh, Figure 1](https://doi.org/10.37236/13742).  
+**Source:** [Bošković–Keszegh, Figure 1](https://doi.org/10.37236/13742).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

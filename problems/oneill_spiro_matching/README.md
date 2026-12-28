@@ -1,11 +1,11 @@
 # O’Neill–Spiro Conjecture 1: the unique minimum for a convex geometric matching
 
-**Source:** [O’Neill–Spiro, Conjecture 1](https://doi.org/10.1016/j.ejc.2023.103702).  
+**Source:** [O’Neill–Spiro, Conjecture 1](https://doi.org/10.1016/j.ejc.2023.103702).\
 **Status:** Proved, including uniqueness; checked in Lean.
 
 ## Statement and result
 
-A family of $r$-edges on a convex polygon is saturated if it contains no geometrically disjoint pair but adding any missing $r$-edge creates one. For $r\ge3$ and $n\ge2r^5$, the proposed family is the unique smallest one up to rotation. The archived paper gives the exact size; the threshold is not claimed optimal.
+A family of $r$-edges on a convex polygon is saturated if it contains no geometrically disjoint pair but adding any missing $r$-edge creates one. For $r\ge3$ and $n\ge2r^5$, the proposed family is the unique smallest one up to rotation. The exact size is $\binom nr-\binom{n-r}r-(r-1)\binom{n-r-1}{r-1}$; the threshold is not claimed optimal.
 
 ## Prior work
 

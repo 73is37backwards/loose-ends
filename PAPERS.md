@@ -1,6 +1,6 @@
 # Papers
 
-Only results that carry their author's name get a paper. The proof of any other result goes in Lean or in the problem's `notes/`.
+Only results that carry their author's name get a paper. For results not yet personally reviewed and signed, keep only a concise README, Lean code and any indispensable reproducibility inputs. Do not add a separate manuscript, lengthy proof notes or redundant logs. Distinguish any written-only arguments from Lean verification; record detailed review evidence in the PR or privately.
 
 **Nothing goes out before the author reads it.** Send the PDF to Álex and wait for an explicit yes before pushing it, opening a pull request with it or uploading it anywhere. Every later change needs a new yes.
 

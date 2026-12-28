@@ -1,6 +1,6 @@
 # Oriented saturation of balanced blow-ups of prime tournaments
 
-**Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).  
+**Source:** [Bošković–Keszegh, Question 4.4](https://arxiv.org/abs/2610.18600v1).\
 **Status:** Proved for balanced prime bases; checked in Lean.
 
 ## Statement and result

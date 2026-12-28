@@ -1,8 +1,7 @@
 # The Komornik–Loreti conjecture
 
-**Source:** V. Komornik, P. Loreti, *A Bernstein type inequality*, [arXiv:1003.1278](https://arxiv.org/abs/1003.1278) (2010), Conjecture 2.1.
-
-**Status:** The conjecture is true for every $M$. The constant is optimal.
+**Source:** V. Komornik, P. Loreti, *A Bernstein type inequality*, [arXiv:1003.1278](https://arxiv.org/abs/1003.1278) (2010), Conjecture 2.1.\
+**Status:** Proved for every $M$; checked in Lean.
 
 ## Statement and result
 
@@ -14,7 +13,7 @@ We prove:
 
 - The conjecture, for every $M$. The authors proved it for $M=1$ and $M=2$.
 - Total positivity (all minors nonnegative). Let $p$ be a nonnegative integer. If every open interval of length $\pi$ contains at most $p+2$ points $l_j$, then $\det(\cos_+^\alpha(x_i-l_j))\ge0$ for all increasing $x_i,l_j$ and all orders, for real $\alpha>p$ and for $\alpha=p$. Here $\cos_+^\alpha$ is $\cos^\alpha$ on $(-\pi/2,\pi/2)$ and zero elsewhere.
-- Optimality. The constant $M^2$ cannot be improved, for any $M$. If $M$ is replaced by $M+1$ in the gap condition only, no such inequality holds with any constant.
+The historical written proof also establishes optimality of the constant and gap condition; these are not part of the formal result.
 
 ## Prior work
 
@@ -26,4 +25,4 @@ We prove:
 Lean proves the conjecture as stated, and the total positivity theorem, with no external premise. The two optimality statements are proved only in the archived paper.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/komornik_loreti_bernstein/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/komornik_loreti_bernstein/verification.md) · [Numerical checks](scripts/check.py)

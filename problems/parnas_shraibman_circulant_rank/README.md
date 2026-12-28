@@ -1,6 +1,6 @@
 # Uniqueness of extremal circulant rank matrices
 
-**Source:** [Parnas–Shraibman (2025), final question, p. 5](https://arxiv.org/abs/2507.05824v2); journal version [Discrete Applied Mathematics (2026)](https://doi.org/10.1016/j.dam.2026.02.014).  
+**Source:** [Parnas–Shraibman (2025), final question, p. 5](https://arxiv.org/abs/2507.05824v2); journal version [Discrete Applied Mathematics (2026)](https://doi.org/10.1016/j.dam.2026.02.014).\
 **Status:** Already known; proved again here and checked in Lean. Exact classification for even orders: unique at 4 and 6 (previously proved), nonunique at every even order from 8 and at order 2.
 
 ## Statement and result
@@ -15,4 +15,4 @@ Parnas and Shraibman proved the uniqueness cases 4 and 6 in Corollaries 19 and 2
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/parnas_shraibman_circulant_rank/paper.pdf)
 - [Lean proof](lean/) — full counterexample family and order two, exact ranks and inequivalence including transpose. Orders 4 and 6 use the previously published uniqueness results, independently checked by exhaustive exact enumeration.
-- [Checks](scripts/) · [Verification record](verification.md).
+- [Checks](scripts/) · [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/parnas_shraibman_circulant_rank/verification.md).

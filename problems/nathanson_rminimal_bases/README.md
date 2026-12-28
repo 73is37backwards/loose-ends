@@ -1,6 +1,6 @@
 # Nathanson: higher-order r-minimal asymptotic bases
 
-**Source:** [Nathanson, Problem 20 (2008), p. 10](https://arxiv.org/abs/0807.2073v1).  
+**Source:** [Nathanson, Problem 20 (2008), p. 10](https://arxiv.org/abs/0807.2073v1).\
 **Status:** Proved for every integer h ≥ 3 and r ≥ 2; existence and density checked in Lean.
 
 ## Statement and result
@@ -15,4 +15,6 @@ Erdős and Nathanson constructed r-minimal bases of order two (1975, 1979). Thei
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_rminimal_bases/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Checks](scripts/)
+Lean checks the new existence and density construction. Optimality uses [Nathanson–Sárközy (1989), Theorem 3, p. 33](https://doi.org/10.1090/S0002-9939-1989-0973836-1) after deleting $r-1$ elements; the published upper bound is not re-proved in Lean.
+
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_rminimal_bases/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/nathanson_rminimal_bases/verification.md) · [Checks](scripts/)

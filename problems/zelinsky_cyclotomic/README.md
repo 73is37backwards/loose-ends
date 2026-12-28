@@ -1,7 +1,7 @@
 # Relative divisor counts: cyclotomic products and Muttika's hypotheses
 
-**Source:** [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.  
-**Status:** Both 2023 hypotheses refuted; complete classification of finite cyclotomic products, and general finite-support obstruction.
+**Source:** [Muttika, Hypotheses 2.1–2.2 (2023)](https://dspace.ut.ee/bitstreams/df20b790-5ecb-488b-99e6-202b65ac8a7a/download), pp. 10–11; [Abel–Lauer–Redi (2021)](https://doi.org/10.12697/ACUTM.2021.25.07), Section 6.\
+**Status:** Refuted; both 2023 hypotheses. Complete classification of finite cyclotomic products and a general finite-support obstruction.
 
 ## Statement and result
 
@@ -19,4 +19,4 @@ The archived paper classifies all finite cyclotomic products, including repetiti
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/zelinsky_cyclotomic/paper.pdf).
 - [Lean formalisation](lean/): exact refutations and classification.
-- [Reproducible checks](scripts/check.py) and [verification record](verification.md).
+- [Reproducible checks](scripts/check.py) and [Archived verification record](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/zelinsky_cyclotomic/verification.md).

@@ -1,7 +1,7 @@
 # Erdős: prime-factor occupation law
 
-**Source:** [Erdős (1979), equation (4), p. 77](https://www.numdam.org/item/AST_1979__61__73_0.pdf).  
-**Status:** Exact limiting distribution established. Lean derives it from three published estimates: Rosser–Schoenfeld on reciprocal primes, Auld–Neammanee on local probabilities and Ford’s Kubilius approximation; see the [verification record](verification.md).
+**Source:** [Erdős (1979), equation (4), p. 77](https://www.numdam.org/item/AST_1979__61__73_0.pdf).\
+**Status:** Proved; the exact limiting distribution, using three explicit published estimates.
 
 ## Statement and result
 
@@ -13,4 +13,6 @@ Erdős noted the correct scale in 1979 and asked to calculate the distribution. 
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_prime_occupation/paper.pdf) · [Lean](lean/) · [Verification](verification.md) · [Exact checks](scripts/check.py)
+The exact Lean deduction uses Rosser–Schoenfeld (1962), (3.17), (3.20); [Auld–Neammanee (2024), Theorem 1.2](https://doi.org/10.1186/s13660-024-03143-z) (error at most $5/V$ for $V\ge1$); and [Ford, Theorem 4.5, p. 48](https://ford126.web.illinois.edu/Anatomy_lectnotes.pdf). These are explicit published inputs. Reproduce the supplementary checks with `python3 scripts/check.py` from this folder.
+
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/erdos_prime_occupation/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/erdos_prime_occupation/verification.md) · [Exact checks](scripts/check.py)

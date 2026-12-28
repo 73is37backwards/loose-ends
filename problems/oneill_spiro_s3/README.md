@@ -1,7 +1,7 @@
 # Convex geometric $S_3$ saturation
 
-**Source:** [O’Neill–Spiro, Conjecture 2](https://doi.org/10.1016/j.ejc.2023.103702).  
-**Status:** Refuted; checked in Lean.  
+**Source:** [O’Neill–Spiro, Conjecture 2](https://doi.org/10.1016/j.ejc.2023.103702).\
+**Status:** Refuted; checked in Lean.\
 **Author:** Álex Lidón Murcia
 
 ## Statement and result

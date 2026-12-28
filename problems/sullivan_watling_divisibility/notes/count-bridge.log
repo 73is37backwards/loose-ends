@@ -1,2 +1,0 @@
-'SullivanMeanLimit.count_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SullivanMeanLimit.literal_average_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

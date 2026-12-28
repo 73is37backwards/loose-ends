@@ -1,6 +1,6 @@
 # Unique diamond saturation
 
-**Source:** [Li–Xu–Gerbner–Liu, Conjecture 1.1](https://doi.org/10.1016/j.disc.2025.114874).  
+**Source:** [Li–Xu–Gerbner–Liu, Conjecture 1.1](https://doi.org/10.1016/j.disc.2025.114874).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

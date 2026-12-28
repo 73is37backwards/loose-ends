@@ -1,7 +1,6 @@
 # The sharp constant in Steinerberger's support question
 
-**Source:** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the archived paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).
-
+**Source:** S. Steinerberger, *Some open problems* (version of 6 January 2025), [Problem 44, pp. 43–44](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf). Theorem 4 of the archived paper concerns [Kozma–Oravecz, Question 2](https://doi.org/10.14321/realanalexch.28.2.0447).\
 **Status:** Already known; proved again here and checked in Lean. The optimal constant $1/(\pi\sqrt2)$ and the order of magnitude in Kozma–Oravecz's Question 2 are due to [Reshetnikov (28 November 2026)](https://github.com/VladimirReshetnikov/ProveIt/blob/2f9fb0b144d324c5ff7f4a810eaa76894d7752a7/Analysis/GeneralizedRiemannHypothesis/Article/sections/zfg.tex). An exact formula remains open.
 
 ## Statement and result
@@ -26,4 +25,4 @@ By duality this gives cosine polynomials with prescribed frequencies that are po
 Lean checks the inequality for finite and infinite $A$, the equality case, the circle version with its optimal constant, both existence criteria for positive polynomials, and both bounds for squares, with no external premise. The rephrasing in terms of the supremum of zero-free lengths and the comparison remarks are proved only in the archived paper.
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/steinerberger_support_radius/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Numerical checks](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/steinerberger_support_radius/verification.md) · [Numerical checks](scripts/check.py)

@@ -1,6 +1,6 @@
 # Comparing linear forms on finite sets
 
-**Source:** [Nathanson (2006), Problem 8](https://arxiv.org/abs/math/0604340), precisely formulated as [Nathanson (2008), Problem 9](https://arxiv.org/abs/0807.2073).  
+**Source:** [Nathanson (2006), Problem 8](https://arxiv.org/abs/math/0604340), precisely formulated as [Nathanson (2008), Problem 9](https://arxiv.org/abs/0807.2073).\
 **Status:** Proved.
 
 ## Statement and result
@@ -21,4 +21,4 @@ The result answers the directed comparison in Problem 9; it does not claim the s
 
 ## Verification and files
 
-[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_linear_forms_comparison/paper.pdf) · [Lean](lean/) · [Verification](verification.md)
+[Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/nathanson_linear_forms_comparison/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/nathanson_linear_forms_comparison/verification.md)

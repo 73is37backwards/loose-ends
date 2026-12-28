@@ -1,7 +1,6 @@
 # Croot's Fourier restriction problem
 
-**Source:** [Croot–Lev (2007), Problem 7.7, p. 24 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).
-
+**Source:** [Croot–Lev (2007), Problem 7.7, p. 24 of the author version](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24).\
 **Status:** Refuted, even for indicators.
 
 ## Statement and result
@@ -23,6 +22,6 @@ The source credits Problem 7.7 to Ernie Croot. The input estimate uses Gelfond's
 ## Verification and files
 
 - [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/croot_fourier_restriction/paper.pdf)
-- [Lean development](lean/Main.lean) · [Verification](verification.md) · [Independent checker](scripts/check.py)
+- [Lean development](lean/Main.lean) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/croot_fourier_restriction/verification.md) · [Independent checker](scripts/check.py)
 - [Original problem](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=24) · [Published survey](https://doi.org/10.1090/crmp/043/10)
 

@@ -1,6 +1,6 @@
 # Ivan–Jaffe: exact induced saturation for a fork and an isolated point
 
-**Source:** [Ivan–Jaffe, §5](https://arxiv.org/html/2610.06527v1#S5).  
+**Source:** [Ivan–Jaffe, §5](https://arxiv.org/html/2610.06527v1#S5).\
 **Status:** Proved; checked in Lean.
 
 ## Statement and result

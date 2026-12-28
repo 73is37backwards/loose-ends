@@ -1,7 +1,7 @@
 # Double occurrence words of fixed pattern recurrence index
 
-**Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).  
-**Status:** Eventual polynomiality for each fixed positive index and an explicit index-three count. The index-two cubic, checked here in Lean, was proved earlier by TrureTuring.
+**Source:** [Cohen-Rider–Riehl–Wang Hu, Conjecture 6.1](https://arxiv.org/abs/2612.00880).\
+**Status:** Proved by written argument: eventual polynomiality and the explicit index-three count. Lean checks the previously proved index-two cubic.
 
 ## Statement and result
 
@@ -9,7 +9,7 @@ A double occurrence word contains each symbol twice. Count words up to relabelin
 
 ## Prior work
 
-The source checked $3\le n\le20$ and established optimal maximal reductions (Theorem 3.3). [TrureTuring #38397](https://github.com/the-omega-institute/trureturing/pull/38397) proved the index-two count using the same typed-skeleton method earlier on 2 December 2026. The proof here was obtained independently, but posted later that day. The eventual polynomiality and the index-three formula appeared in [this repository on 2 December](https://github.com/73is37backwards/loose-ends/pull/8). [Zixuan He (3 December 2026)](https://worldresearchstate.com/research/papers/WRS-P002127/v/1/) also derives the same index-three formula and proves the stronger statement that the degree is exactly $3k-3$ for every positive $k$. The latter sharpness result is not claimed here. [Earlier insertion work](https://arxiv.org/abs/1811.11739) treats when different insertions give equivalent words.
+The source reports exact agreement for $3\le n\le9$, samples larger sizes, and establishes the sufficiency of maximal reductions (Theorem 3.3). [TrureTuring #38397](https://github.com/the-omega-institute/trureturing/pull/38397) proved the index-two count using the same typed-skeleton method earlier on 2 December 2026. The proof here was obtained independently, but posted later that day. The eventual polynomiality and the index-three formula appeared in [this repository on 2 December](https://github.com/73is37backwards/loose-ends/pull/8). [Zixuan He (3 December 2026)](https://worldresearchstate.com/research/papers/WRS-P002127/v/1/) also derives the same index-three formula and proves the stronger statement that the degree is exactly $3k-3$ for every positive $k$. The latter sharpness result is not claimed here. [Earlier insertion work](https://arxiv.org/abs/1811.11739) treats when different insertions give equivalent words.
 
 ## Verification and files
 

@@ -32,7 +32,7 @@ For new research, apply the [candidate filter and priority-source checklist](PRI
 
 ## 4. Review the manuscript and repository
 
-- The manuscript is the paper of a signed result, which also follows [PAPERS.md](PAPERS.md), or the written proof in `notes/` of any other. Read the final manuscript line by line as a skeptical reader unfamiliar with the investigation. Introduce notation and objects before use, make important transitions explicit, explain the strategy and give a small correct example where it helps. Avoid unnecessary jargon, repeated text or logical jumps. Have the independent reviewer reconstruct the proof from the final manuscript, not from scratch notes.
+- The manuscript is the paper of a signed result, which also follows [PAPERS.md](PAPERS.md), or the private written proof for an unsigned result. The public unsigned result stays compact: Lean, its README, and indispensable reproduction artifacts. Read the final manuscript line by line as a skeptical reader unfamiliar with the investigation. Introduce notation and objects before use, make important transitions explicit, explain the strategy and give a small correct example where it helps. Avoid unnecessary jargon, repeated text or logical jumps. Have the independent reviewer reconstruct the proof from the final manuscript, not from scratch notes.
 - Compare all statements and proof scope across the abstract, introduction, theorem boxes, conclusion, paper title, problem README, results index, links and formalization. Match every hypothesis, constant and classification. Keep novelty and significance proportionate to the actual advance; do not conflate an open problem with an already resolved variant.
 - Review grammar, terminology, consistent English spelling, symbols and formatting. Inspect changed Markdown in its GitHub rendering where possible; avoid unsupported math macros such as `\operatorname` (use a supported notation or plain prose). Confirm internal references and external source links. Verify the bibliography's actual citations and attribution; credits must describe documented roles, never infer human authorship from assistance.
 - If there is a paper, regenerate the PDF from the exact final TeX source, build until references stabilize, examine build warnings, inspect every rendered page (including equations, tables, figures, page breaks and bibliography); ensure the committed PDF is the inspected output. Check all relative links, filenames, metadata and reproducibility instructions.
@@ -40,7 +40,7 @@ For new research, apply the [candidate filter and priority-source checklist](PRI
 
 ## 5. Record evidence and release
 
-Before opening a release PR, make a short evidence record for each new result in `verification.md` or the PR body (not a session log). Include:
+Before opening a release PR, make a short evidence record for each new result in the PR body (not a session log). Include:
 - Original question and exact result scope; candidate-filter justification, dated priority searches and closest primary sources, including scope comparisons and priority caveats.
 - Mathematical review findings and resolution, with reviewer distinct from the proof developer.
 - Headline Lean declaration(s), explicit premises, actual build/axiom results; any part not formalized.

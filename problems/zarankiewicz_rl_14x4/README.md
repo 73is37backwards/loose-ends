@@ -1,7 +1,7 @@
 # The recursive-line Zarankiewicz number on a 14-by-4 grid
 
-**Source:** [Chen–Chen, Problem 5.1](https://arxiv.org/html/2609.11093v2#S5.SS1).  
-**Status:** Exact value; both bounds checked in Lean.  
+**Source:** [Chen–Chen, Problem 5.1](https://arxiv.org/html/2609.11093v2#S5.SS1).\
+**Status:** Proved. Exact value; both bounds checked in Lean.\
 **Author:** Álex Lidón Murcia
 
 ## Statement and result
