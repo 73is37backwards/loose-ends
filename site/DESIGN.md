@@ -72,8 +72,8 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 ## Words
 
 - The first screen says which problem it is, who asked it and what happened to it.
-- The front door, `index.html`, opens an experience at random, never the same twice in a row. Each experience has an address of its own.
-- The name of the site does the same, and never opens the one already open. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
+- The front door, `index.html`, is one screen that says what the site is, with a way to the experiences and one to the problems. It keeps a stage for an opening of its own. Each experience has an address of its own.
+- The name of the site opens an experience at random, never the one already open or the last one. ✓ `note` A quiet note to its right says so, with a thin arrow, once per visit, and leaves by itself in less than five seconds. It fades in and out, and nothing else moves.
 - ✓ `over` No words lie over a drawing, and nothing lies over the bar. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
 - A drawing says what it is. A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
@@ -103,11 +103,10 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 
 - ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
 - ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
-- ✓ `gentle-pull` Where a story asks for a pull, the result follows the hand at once, and the view goes after it slowly: it neither starts nor stops with a jerk, also when the hand lets go halfway.
-- ✓ `whole-tree` Where the whole mobile is shown, the nails and the result are on the screen with room around them. Where a part of it is shown, the edge falls between two rows and never on a piece.
-- ✓ `always-there` The number, the sentence and the button of the scene of the cut are there from the beginning. What happens changes what they say; nothing appears or goes.
+- ✓ `whole-tree` Where the whole proof is shown, its nails, every piece and the result are on the screen at every size of the window, with room around them, and no piece lies on another.
 - ✓ `one-screen` The page of a proof is one screen that does not scroll, at the full width of the window, and nothing on it lies over anything else. It opens at the result. It says the question, the name of the piece and where it is, and no more: the room is for the code and the mobile.
 - ✓ `next-back` Next goes through every theorem once, up along a thread as far as Mathlib and then along the next one. Back goes to where the reader was. Both are always there, also as the arrow keys, and cannot be pressed at the ends.
+- ✓ `one-strip` What one reads lies on a strip. A list comes from the side where its word is, another file from below or from above, and what was there goes out at the same pace, together with the mark. Nothing jumps or lies over anything else, and a faster hand takes the strip from where it is. The mobile and the whole proof change in the same way.
 - ✓ `beside-it` The mobile has the whole Lean file of the chosen piece beside it, scrolled to that piece. The two are one map: what is pointed at in one is marked in the other, and every name in the code leads to what it names. The way back to the result is always at the same place, under the mobile.
 - What belongs together says so. In the file, an arrow up marks what holds the piece and one down what hangs from it. In the mobile, a dotted thread joins the places where the same theorem hangs.
 - ✓ `stays-put` What opens or closes leaves the reader where they were: long texts scroll in a box of their own, and the button that was pressed stays under the hand.

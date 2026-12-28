@@ -12,23 +12,22 @@ const VIEWS = {
   'race.html': [['0', ''], ['631', type('#far', '700')], ['all', type('#far', '1000')], ['kinds', see('.kinds')], ['cells', see('.cells')], ['cells-gold', press('#where button:nth-of-type(2)')], ['cells-blue', press('#where button:nth-of-type(3)')], ['plot', see('#plot')], ['plot-far', type('#at', '930')], ['table', see('.tbl')], ['end', see('.room.link', 'start')]],
   'spare.html': [['0', ''], ...[1, 2, 3, 4, 5, 6, 7].map(i => ['' + i, `scrollTo({top:document.querySelectorAll('.step')[${i}].getBoundingClientRect().top+scrollY,behavior:'instant'})`]), ['sharper', press('#sharpen')], ['cut', `scrollTo({top:document.querySelectorAll('.step')[6].getBoundingClientRect().top+scrollY,behavior:'instant'});setTimeout(()=>${press('#snip2')},300)`], ['table', see('.tbl')], ['end', see('.room.link', 'start')]],
   'windows.html': [['0', ''], ['last', press('#last')], ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(i => ['' + i, `{const r=document.querySelectorAll('.step')[${i}].getBoundingClientRect(),s=innerWidth>860;scrollTo({top:r.top+scrollY+(s?(r.height-innerHeight)/2:0),behavior:'instant'})}`]), ['proof', see('#proof', 'start')], ['proof-end', see('.proof li:last-child', 'end')], ['end', see('.room.link', 'start')]],
-  'p/zelinsky_anti_tau-proof.html': [['0', ''], ...[1, 2, 3, 4].map(i => ['' + i, `scrollTo({top:document.querySelectorAll('.step')[${i}].getBoundingClientRect().top+scrollY,behavior:'instant'})`]), ['cut', `hang.cut(hang.T.find(t=>t.b.id==='bad_card_nat'))`], ['end', see('.foot', 'end')]],
   'p/erdos_0835-proof.html': [['result', ''], ['piece', `climb.lead(climb.A.findIndex(p=>p.n.endsWith('.isStarter_missedPairs')))`], ['list', press('#piece .tray button:nth-of-type(2)')], ['whole', press('.hold .tray button:nth-of-type(2)')]],
   'p/palindromic_polynomial_pairs-proof.html': [['result', ''], ['whole', press('.hold .tray button:nth-of-type(2)')]],
   '404.html': [['lost', '']],
   'experiences.html': ROOMS.map((e, i) => [e.page, `document.querySelectorAll('.room')[${i}].scrollIntoView({behavior:'instant'})`]),
   'problems.html': [['0', ''], ['list', see('#all', 'start')], ...['field', 'decade', 'who', 'level', 'author', 'origin', 'right'].map(k => ['menu-' + k, `{const m=document.querySelector('#more');if(m.offsetHeight&&m.getAttribute('aria-expanded')!=='true')m.click()};${press(`.drop.${k} button`)}`]), ['search', `${press('.drop.right button')};${type('#q', 'hardy')}`], ['nothing', type('#q', 'xyzzyq')], ['chosen', `${type('#q', '')};${press('#outcome [data-v=Refuted]')};${press('#play')}`]],
-  'index.html': [['door', `document.documentElement.style.visibility='visible'`]],
+  'index.html': [['0', '']],
   ...Object.fromEntries(['oneill_spiro_s3', 'hardy_finite_interval', 'erdos_0727', 'nathanson_binary_dense_comparison'].map(s => [`p/${s}.html`, [['0', ''], ['text', see('.body', 'start')], ['more', see('.more', 'end')]]]))
 }, jobs = [];
 /* a screen is photographed when it has stopped changing */
 const still = async (t, name) => { const pic = async () => (await t.S('Page.captureScreenshot', { format: 'png' })).data; await sleep(350); let a = await pic(); for (let i = 0; i < 12; i++) { await sleep(200); const b = await pic(); if (a === b) break; a = b; if (i === 11) { console.log('  PROBLEM', name, 'never stops moving'); process.exitCode = 1; } } writeFileSync(join(out.shots, name + '.png'), Buffer.from(a, 'base64')); };
 for (const [k, size] of Object.entries(SIZES)) for (const dark of [false, true]) for (const [page, L] of Object.entries(VIEWS)) if (!only || page.includes(only)) jobs.push(async () => {
   const t = await tab({ ...size, dark, calm: true, scale: 1, own: true }); await t.S('Page.addScriptToEvaluateOnNewDocument', { source: STILL });
-  if (page === 'index.html') await t.S('Network.setBlockedURLs', { urls: ROOMS.map(e => `*/${e.page}.html`) }); t.errors.length = 0;
+  t.errors.length = 0;
   await t.go(page, 900); await t.js(`document.fonts.ready.then(()=>1)`);
   for (const [name, js] of L) { if (js) await t.js(js + ';1'); await t.js(`(async()=>{for(const m of document.images){const r=m.getBoundingClientRect();if(r.bottom>-300&&r.top<innerHeight+300&&r.width){m.loading='eager';await m.decode().catch(()=>{})}}})()`); await still(t, `${page.replace(/^p\/|\.html$/g, '')}.${name}.${k}.${dark ? 'dark' : 'light'}`); }
-  if (t.errors.length && page !== 'index.html') { console.log('  PROBLEM', page, t.errors[0]); process.exitCode = 1; } await t.close();
+  if (t.errors.length) { console.log('  PROBLEM', page, t.errors[0]); process.exitCode = 1; } await t.close();
 });
 /* every problem from top to bottom, one window at a time, in one theme and size each, by turns */
 const P = readdirSync(join(SITE, 'p')).filter(f => !f.endsWith('-proof.html')).sort(); if (!only || only === 'p/') for (let q = 0; q < 8; q++) jobs.push(async () => { const size = q % 4 < 2 ? SIZES.desktop : SIZES.phone, t = await tab({ ...size, dark: q % 2 > 0, calm: true, scale: 1 }); await t.S('Page.addScriptToEvaluateOnNewDocument', { source: STILL });

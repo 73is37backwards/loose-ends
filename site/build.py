@@ -159,11 +159,6 @@ def proof(s):
     d = meta[s]; T = READ[s]
     if not T: return
     TREES[s] = T; OUT[f"assets/t/{s}.json"] = T["text"]; n, files = T["n"], T["files"]; told = f"{n} theorems in {files} files" if files > 1 else f"{n} theorems" if n > 1 else "One theorem"
-    bar = lambda page: page.replace('class="nav"', f'class="nav over solid" {tint(d)}')      # the threads come out from under it
-    own = HERE / f"src/{s}-proof.html"
-    if own.exists():      # a proof with a story of its own
-        story = own.read_text().replace("{{at}}", GH + "blob/main/").replace("{{code}}", f"{GH}tree/main/problems/{s}/lean"); d = {**d, "field": next((k for k, v in FIELDS.items() if f"--t:var(--{v})" in story), d["field"])}
-        return write(f"p/{s}-proof.html", bar(head("What holds it up? · Loose Ends", esc(f"{d['q']} {told} in Lean, as a mobile: pull the result, and see what it hangs from."), "../", extra=("race-core", "proof", "hang"), base=FLAT)) + story + FOOT + "</body></html>\n")
     for f in json.loads(T["text"])["files"]: OUT["assets/t/" + trees.leaf(f)] = (ROOT / f).read_text()      # the files that the page shows beside the mobile
     dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[d["outcome"]]
     # one screen that does not scroll: no foot, and the bar at the top takes its own place
@@ -251,9 +246,9 @@ def page_of(i, e):
     t = re.sub(r"\{\{([^{}]*)\}\}", fill, t)
     write(e["page"] + ".html", head(esc(e["title"]), esc(e["desc"]), extra=(*libs(e["needs"], after["room_needs"]), e["script"], "rooms"), e=True, base=FLAT).replace('class="nav"', 'class="nav over"') + t + "</main>\n" + FOOT + "</body></html>\n")
 for i, e in enumerate(ROOMS): page_of(i, e)
-door = ", ".join(f'"{e["page"]}"' for e in ROOMS)
-write("index.html", HEAD.format(title="Loose Ends", desc="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", up="", js="").replace("<script>try", f"""<script>{{let L=[{door}];try{{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}}catch{{}}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{{localStorage.setItem("last",to)}}catch{{}}location.replace(to+".html")}}</script><script>try""")
-      + '<main id="main" class="wrap door"><h1>Loose Ends</h1><p>Open problems in mathematics, and what became of them.</p><div class="row">' + "".join(f'<a class="btn line" href="{e["page"]}.html">{esc(e["name"])}</a>' for e in ROOMS) + '<a class="btn" href="problems.html">All problems</a></div></main></body></html>\n')
+# the front door. Its text is src/index.html, and assets/opening.js, when there is one, draws on its stage: until then the page is complete without it
+OPENING = ["opening"] if (data.ASSETS / "opening.js").exists() else []
+write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.", extra=OPENING, base=FLAT if OPENING else SCRIPTS).replace('class="nav"', 'class="nav over"') + (HERE / "src/index.html").read_text() + FOOT + "</body></html>\n")
 
 # GitHub shows this page for every address that does not exist, at any depth: its links start at the root
 write("404.html", head("Nothing here · Loose Ends", "This page does not exist.", BASE) + f"""<main id="main">

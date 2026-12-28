@@ -87,7 +87,7 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
     if to != (s in proofs) or s in proofs and not f.exists(): errors.append(f'{s}: the problem and the page of its proof do not lead to each other'); continue
     if s not in proofs: continue
     T = json.loads(f.read_text()); D = T['all']; say = lambda m: errors.append(f'the proof of {s}: {m}'); done = set(); text = [(REPO / x).read_text() for x in T['files']]; code = [x.splitlines() for x in text]
-    if not (SITE / f'src/{s}-proof.html').exists() and any(not (SITE / 'assets/t' / trees.leaf(x)).exists() or (SITE / 'assets/t' / trees.leaf(x)).read_text() != y for x, y in zip(T['files'], text)): say('the text of a file is missing, or old')
+    if any(not (SITE / 'assets/t' / trees.leaf(x)).exists() or (SITE / 'assets/t' / trees.leaf(x)).read_text() != y for x, y in zip(T['files'], text)): say('the text of a file is missing, or old')
     left = [i for i, d in enumerate(D) if d['k'] == 'theorem']; count['theorems drawn'] += len(left)
     while left and (now := [i for i in left if done.issuperset(D[i]['u'])]): done.update(now); left = [i for i in left if i not in done]
     if left: say(f'{D[left[0]]["n"]} hangs from itself')
@@ -102,8 +102,8 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
 if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
 
 for f in files:      # rule: scripts-last
-    s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)      # index.html only sends the visitor to an experience
-    if f.name != 'index.html' and (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>' if '</footer>' in s else '</main>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
+    s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)
+    if (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>' if '</footer>' in s else '</main>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
     for x in re.findall(r'(?:src|href|data-code|data-texts|data-tree)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
             if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith('.woff2'): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')

@@ -264,7 +264,7 @@ x^
 
 === build.py says
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 
 === again
 (0) 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 0
@@ -294,8 +294,8 @@ p/theta.html 644
 p/zeta.html 644
 play.html 644
 problems.html 644
+src/index.html 644
 src/play.html 644
-src/theta-proof.html 644
 src/third.html 644
 src/tour.html 644
 third.html 644
@@ -542,12 +542,15 @@ tour.html 644
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends</title>
 <meta name="description" content="Open problems in mathematics, and what became of them. Pictures to play with, papers and Lean proofs.">
-<script>{let L=["play", "tour", "third"];try{const x=localStorage.getItem("last");L=L.filter(r=>r!==x)}catch{}document.documentElement.style.visibility="hidden";const to=L[Math.floor(Math.random()*L.length)];try{localStorage.setItem("last",to)}catch{}location.replace(to+".html")}</script>
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=16e4ba">
+<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<noscript>
+<style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
+</noscript>
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/">
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="website">
@@ -562,16 +565,58 @@ tour.html 644
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<main id="main" class="wrap door">
-<h1>Loose Ends</h1>
-<p>Open problems in mathematics, and what became of them.</p>
-<div class="row">
-<a class="btn line" href="play.html">Gold &amp; blue</a>
-<a class="btn line" href="tour.html">Points</a>
-<a class="btn line" href="third.html">Down</a>
-<a class="btn" href="problems.html">All problems</a>
+<header class="nav over">
+<div class="wrap">
+<div class="home">
+<a class="brand" href="index.html" data-up="" data-rooms="play tour third" aria-describedby="dice" translate="no">Loose Ends</a>
+<span class="dice" id="dice">
+<svg viewBox="0 0 24 12" aria-hidden="true">
+<path d="M23 6H1M6 1 1 6l5 5"/>
+</svg>Open a random experience</span>
+<span class="beta">beta</span>
 </div>
+<nav class="tray" aria-label="Main">
+<a href="experiences.html">Experiences</a>
+<a href="problems.html">Problems</a>
+</nav>
+<div class="tray theme" role="group" aria-label="Colours">
+<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="3.6"/>
+<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
+</svg>
+</button>
+<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
+<svg viewBox="0 0 20 20">
+<circle cx="10" cy="10" r="7.4"/>
+<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
+</svg>
+</button>
+<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
+<svg viewBox="0 0 20 20">
+<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<h1>The door</h1>
 </main>
+<footer class="foot">
+<div class="wrap">
+<p class="three">
+<span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span>
+<span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span>
+<span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span>
+</p>
+<p>
+<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
+</p>
+</div>
+</footer>
+<script src="assets/shell.js?v=89edc2">
+</script>
 </body>
 </html>
 
@@ -3155,12 +3200,12 @@ written by hand
 
 === p/theta-proof.html
 <!doctype html>
-<html lang="en">
+<html lang="en" class="app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What holds it up? · Loose Ends</title>
-<meta name="description" content="Is theta true? 2 theorems in 2 files in Lean, as a mobile: pull the result, and see what it hangs from.">
+<title>The proof: Theta · Loose Ends</title>
+<meta name="description" content="What holds up the answer to: Is theta true? 2 theorems in 2 files, each hanging from the ones that it uses, read from the Lean code.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
@@ -3168,17 +3213,17 @@ written by hand
 <link rel="stylesheet" href="../assets/site.css?v=16e4ba">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/flat.js?v=860199" as="script">
-<link rel="preload" href="../assets/race-core.js?v=8b8779" as="script">
 <link rel="preload" href="../assets/proof.js?v=c4168e" as="script">
-<link rel="preload" href="../assets/hang.js?v=e55a78" as="script">
+<link rel="preload" href="../assets/tree.js?v=a35c7d" as="script">
+<link rel="preload" href="../assets/climb.js?v=0273e4" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,.disc,main button,main .tray{display:none!important}</style>
 </noscript>
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/theta-proof.html">
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What holds it up?">
-<meta property="og:description" content="Is theta true? 2 theorems in 2 files in Lean, as a mobile: pull the result, and see what it hangs from.">
+<meta property="og:title" content="The proof: Theta">
+<meta property="og:description" content="What holds up the answer to: Is theta true? 2 theorems in 2 files, each hanging from the ones that it uses, read from the Lean code.">
 <meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/theta-proof.html">
 <meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/theta.jpg">
 <meta property="og:image:width" content="1200">
@@ -3188,7 +3233,7 @@ written by hand
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav over solid" style="--t:var(--analysis)">
+<header class="nav solid" style="--t:var(--analysis)">
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" data-up="../" data-rooms="play tour third" aria-describedby="dice" translate="no">Loose Ends</a>
@@ -3223,33 +3268,63 @@ written by hand
 </div>
 </div>
 </header>
-<main id="main" style="--t:var(--logic)">
-<h1>Theta</h1>
-<p data-at="https://github.com/73is37backwards/loose-ends/blob/main/">
-<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean">Code</a>
+<main id="main" style="--t:var(--analysis)">
+<div class="climb" id="proof" data-tree="../assets/t/theta.json?v=1560da" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean" data-colour="leaf">
+<section id="piece" aria-label="The Lean code">
+<div class="of">
+<p class="tag proved">
+<a href="theta.html">Proved</a>
 </p>
-</main>
-<footer class="foot">
-<div class="wrap">
-<p class="three">
-<span>Loose Ends publishes proofs, counterexamples and partial results on open problems, checked in Lean where possible. </span>
-<span>Álex Lidón Murcia curates every result and is confident in the ones that carry that name. </span>
-<span>The others, obtained with AI, have not yet been checked as thoroughly. Claims of priority may be wrong.</span>
-</p>
-<p>
-<a href="https://github.com/73is37backwards/loose-ends">Source on GitHub</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
-</p>
+<h1>
+<a href="theta.html">Is theta true?</a>
+</h1>
 </div>
-</footer>
+<div class="about" aria-live="polite">
+<h2>The proof</h2>
+</div>
+<p class="place">
+<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean">On GitHub</a>
+</p>
+<div class="tray" role="group" aria-label="What to read">
+<button type="button" aria-pressed="true">Its file</button>
+<button type="button" aria-pressed="false">Hangs from</button>
+<button type="button" aria-pressed="false">Holds</button>
+</div>
+<div class="pane" tabindex="0" role="region" aria-label="What is read">
+</div>
+</section>
+<div class="sight">
+<canvas id="mobile" tabindex="0" role="application" aria-label="The proof as a mobile. The arrow up goes to what holds a piece, the arrow down to what hangs from it, and Home to the result">
+</canvas>
+<canvas id="whole" aria-hidden="true" hidden>
+</canvas>
+</div>
+<div class="hold">
+<div class="tray" role="group" aria-label="How much of the proof">
+<button type="button" aria-pressed="true">Piece by piece</button>
+<button type="button" aria-pressed="false">The whole proof</button>
+</div>
+<p id="spot">
+</p>
+<div class="steer">
+<button class="btn line" type="button" id="home" disabled>
+<i class="leaf">
+</i>Back to the result</button>
+<button class="btn line" type="button" id="back" disabled>Back</button>
+<button class="btn line" type="button" id="next">Next</button>
+</div>
+</div>
+</div>
+</main>
 <script src="../assets/shell.js?v=89edc2">
 </script>
 <script src="../assets/flat.js?v=860199">
 </script>
-<script src="../assets/race-core.js?v=8b8779">
-</script>
 <script src="../assets/proof.js?v=c4168e">
 </script>
-<script src="../assets/hang.js?v=e55a78">
+<script src="../assets/tree.js?v=a35c7d">
+</script>
+<script src="../assets/climb.js?v=0273e4">
 </script>
 </body>
 </html>
@@ -3903,7 +3978,7 @@ new: lambda
 
 === build.py after add.py
 (0) gone: p/gone.html
-12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 8, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 27
+12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 8, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 28
 
 === add.py again
 (3) then the tests: quick
@@ -3924,14 +3999,14 @@ subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta
 === a new problem waits
 (0) gone: p/gone.html
 1 not in the site yet: kappa (python3 site/add.py brings them in)
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">Kappa</a>
 This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
 in the list: False, a page: False
 
 === every problem has its object
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 <h1>9 loose ends</h1><p>Questions that mathematicians left open, and what became of them: 6 proved, 2 refuted, 1 settled in part. Each one has its own object, built from its mathematics.</p>
 
 === add.py with mistakes
@@ -4032,7 +4107,7 @@ experiences.json: third: no problem beta
 
 === wrong: a question that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 
 === wrong: a long answer
 (1) answers.txt: beta: the answer has 301 characters, and there is room for 300
@@ -4040,11 +4115,11 @@ experiences.json: third: no problem beta
 
 === wrong: an answer that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 
 === wrong: a long draft
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 25
 
 === wrong: a long draft of a question
 (1) problems.txt: gamma: the question has 124 characters, and there is room for 110
@@ -4222,7 +4297,7 @@ experiences.json: tour: no file assets/stages.js
 
 === wrong: two are enough
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 23
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Fully in Lean': 5, 'Partly in Lean': 1, 'Paper and checks': 3} with a named author: 2 files changed: 24
 
 === wrong: a single one
 (1) experiences.json: the front door needs two experiences or more

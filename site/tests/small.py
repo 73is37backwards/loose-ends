@@ -189,7 +189,6 @@ set_option maxHeartbeats 1 in
 theorem last_one : True := trivial
 end Iota
 """,
- "site/src/theta-proof.html": '<main id="main" style="--t:var(--logic)"><h1>Theta</h1><p data-at="{{at}}"><a href="{{code}}">Code</a></p></main>\n',
  "problems/theta/lean/one.lean": "import problems.iota.lean.only\nnamespace Theta\ntheorem «end» : 1 = 1 := rfl\ntheorem end : 1 = 1 := by\n  have := Iota.Only.yes\n  simp\nend Theta\n",
  "problems/iota/lean/base.lean": """module
 public import Mathlib
@@ -261,8 +260,8 @@ def trees(top):
     say = lambda *a: (lambda p: f"({p.returncode}) {p.stdout}{p.stderr[-300:]}")(subprocess.run([PY, "-B", "trees.py", "../rows.txt", *a], cwd=top / "site", capture_output=True, text=True)); (top / "rows.txt").write_text(ROWS)
     return "\n".join([say(), say("write"), (top / "site/threads.txt").read_text(), say()])
 FILES = {"RESULTS.md": "# Results\n", "site/results.txt": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
-         **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, **PROOF, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
-         "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", "icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb hang".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
+         **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, **PROOF, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/src/index.html": '<main id="main"><h1>The door</h1></main>\n', "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
+         "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("site.css", "icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
          "site/draw.mjs": "console.log('it draws', ...process.argv.slice(2), /^http:.*site.$/.test(process.env.SITE_URL));process.exit(process.argv.includes('zeta')?1:0)", "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
 def heroes(js):
     """the stamp of an object is the start of the SHA-1 of solid.js, of objects.js without its objects, and of the object. An object goes on until the next one"""
