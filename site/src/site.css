@@ -2475,9 +2475,6 @@ tbody tr:nth-child(odd) {
   white-space:nowrap
 }
 @media(max-width:760px) {
-  .tbl td,.tbl th {
-    padding:12px
-  }
   .tbl td:last-child,.tbl th:last-child {
     text-align:left;
     white-space:normal
@@ -2794,12 +2791,12 @@ tbody tr:nth-child(odd) {
   }
   .tbl tr {
     display:grid;
-    padding-block:16px;
+    padding:16px 12px;
     border-top:2px solid var(--line);
     gap:4px
   }
-  .tbl td {
-    border:0;
+  .tbl td,.tbl td:first-child {
+    width:auto;
     padding:0
   }
 }
