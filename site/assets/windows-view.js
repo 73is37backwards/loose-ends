@@ -49,9 +49,9 @@
     LIVE.up = LIVE.out = LIVE.room = alive ? 0 : 1;
     /* Choreographed 3-act elevator: old clears below floor cleanly before new plinth rises */
     const clear = was < 3 ? .38 : .52;
-    LIVE.late = [clear, clear + .18]; LIVE.soon = clear + .18;
+    LIVE.late = [clear, clear + .18]; /* there is room for the board before it comes out of the ground */ LIVE.soon = clear + .1;
   }
-  /* 3-act tile flight: (1) straight lift out of old board, (2) smooth quintic convergence over rising new plinth, (3) crisp vertical touchdown */
+  /* a tile goes straight up out of the old board, over to the new one, and straight down */
   const way = (t, a, b, high, land) => {
     const up = quint(clamp(t / LIFT));
     const across = quint(clamp((t - MOVE0) / (MOVE1 - MOVE0)));
@@ -61,7 +61,7 @@
   }, nth = c => [...trip.tiles.keys()].indexOf(c) * .035;
   /* where a window hangs: its middle, half its size, and how far its wall leans */
   const hang = w => { const { i, j, k } = WIN[w], p = cell(k, st.tall); return { o: onwall(X((i + j) / 2) + p.x, p.h + (j - i - 1) * st.tall, wallD() + .014), hx: p.hx, hy: p.hy, f: st.fold }; };
-  /* 3-act window flight: lifts up clear of back tiles, arches high while scaling, docks flush */
+  /* a window lifts clear of the tiles, goes over them, and docks */
   const soar = (w, p) => {
     const b = hang(w), t = trip.t, pull = quint(clamp(t / .24)), u = quint(clamp((t - .2) / (DOCK - .34))), dock = quint(clamp((t - (DOCK - .18)) / .18)), off = .11 * pull * (1 - dock), f = mix(p.f, b.f, u), yUp = (.65 * pull + 1.65 * Math.sin(Math.PI * u)) * (1 - dock);
     return { f, o: [mix(p.o[0], b.o[0], u), mix(p.o[1], b.o[1], u) + off * Math.cos(f) + yUp, mix(p.o[2], b.o[2], u) + off * Math.sin(f)], x: mix(p.hx, b.hx, u), y: mix(p.hy, b.hy, u), u };
@@ -195,7 +195,7 @@
   let stage = null, painter = null, dpr = 1, edge = 0;
   function show() {
     const { W, H: HH, side } = now, c = {}; for (const k of ['x', 'y', 'z', 'side', 'high', 'far', 'u', 'v']) c[k] = V[k].x; lens.set(c, W, HH);
-    /* on the way from one place to another the camera steps back as far as it takes for nothing to leave the stage */ let k = 1; const x = c.u * W, y = c.v * HH, l = side ? edge - 30 : 3; const L = [...gone, LIVE].flatMap(outer); if (trip) for (const c of trip.tiles.keys()) { const p = place(c); for (const e of [-.5, .5]) L.push([p[0] + e, p[1], p[2] - .5], [p[0] + e, p[1], p[2] + .5]); } if (trip && trip.t < DOCK) for (const [w, { p }] of trip.panes) { const { f, o, x, y } = soar(w, p); for (const i of [-x, x]) for (const j of [-y, y]) L.push([o[0] + i, o[1] + j * Math.sin(f), o[2] - j * Math.cos(f)]); } if (now.tide) for (const p of L.slice(0, 8)) if (p[1] > TOP) p[1] += SWELL * now.tide; for (const p of L) { const [a, b] = lens.see(p); k = Math.max(k, (a - x) / (W - 3 - x), (x - a) / (x - l), (b - y) / (HH - 3 - y), (y - b) / (y - 3)); } if (k > 1.0005) { c.far *= k; lens.set(c, W, HH); }
+    /* on the way from one place to another the camera steps back as far as it takes for nothing to leave the stage */ let k; const x = c.u * W, y = c.v * HH, l = side ? edge - 30 : 3; const L = [...gone, LIVE].flatMap(outer); if (trip) for (const c of trip.tiles.keys()) { const p = place(c); for (const e of [-.5, .5]) L.push([p[0] + e, p[1], p[2] - .5], [p[0] + e, p[1], p[2] + .5]); } if (trip && trip.t < DOCK) for (const [w, { p }] of trip.panes) { const { f, o, x, y } = soar(w, p); for (const i of [-x, x]) for (const j of [-y, y]) L.push([o[0] + i, o[1] + j * Math.sin(f), o[2] - j * Math.cos(f)]); } if (now.tide) for (const p of L.slice(0, 8)) if (p[1] > TOP) p[1] += SWELL * now.tide; /* what is far shrinks less, so once may not do */ for (let n = 0; n < 5; n++) { k = 1; for (const p of L) { const [a, b] = lens.see(p); k = Math.max(k, (a - x) / (W - 3 - x), (x - a) / (x - l), (b - y) / (HH - 3 - y), (y - b) / (y - 3)); } if (k <= 1.0005) break; c.far *= k; lens.set(c, W, HH); }
     /* the sun looks at as much as there is, so that a small board has shadows as sharp as a large one */ const big = gone.some(s => s.rows > 2) || V.rows.x > 2 ? 1 : 0; compose(); painter.show(T, lens, { ...now.skin, ...light(), middle: [0, mix(.6, 2.6, big), mix(-.4, -1.6, big)], reach: mix(3.6, 12.4, big), dpr });
   }
   /* The page has the colour of the ground, and its words change when the light has gone */
