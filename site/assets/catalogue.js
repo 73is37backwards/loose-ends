@@ -25,26 +25,44 @@
   function drop(label, cls) {
     const d = $('.drop.' + cls), b = d.firstElementChild, [t, n] = b.children, p = el('div', 'panel-d');
     const searchable = cls === 'who', menu = searchable ? el('div', 'who-options') : p;
-    let search = null;
+    let search = null, searchWrap = null, searchOut = null, searchNone = null;
     if (searchable) {
-      p.classList.add('who-panel'); search = el('input', 'who-search');
-      search.type = 'search'; search.placeholder = 'Filter names'; search.setAttribute('aria-label', 'Filter names'); search.autocomplete = 'off';
+      p.classList.add('who-panel');
+      searchWrap = el('div', 'find who-find');
+      searchWrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4 22 22"/></svg><input class="who-search" type="search" placeholder="Filter names" aria-label="Filter names" autocomplete="off" autocapitalize="off" spellcheck="false"><output class="who-count"></output><button type="button" class="who-clear" aria-label="Clear filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>';
+      search = searchWrap.querySelector('input'); searchOut = searchWrap.querySelector('output');
       menu.id = 'who-options'; search.setAttribute('aria-controls', menu.id);
-      p.append(search, menu);
-      search.addEventListener('input', () => {
-        const q = Find.fold(search.value.trim());
-        for (const x of menu.children) x.hidden = !Find.fold(x.firstElementChild.textContent).includes(q);
+      searchNone = el('p', 'who-none', 'No matching name.'); searchNone.hidden = true;
+      p.append(searchWrap, menu, searchNone);
+      const filterNames = () => {
+        const raw = search.value.trim(), q = Find.fold(raw);
+        let shownN = 0;
+        for (const x of menu.children) { const hide = !Find.fold(x.firstElementChild.textContent).includes(q); x.hidden = hide; if (!hide) shownN++; }
+        searchWrap.classList.toggle('some', !!raw);
+        searchOut.textContent = raw ? shownN + ' found' : '';
+        searchNone.hidden = !raw || shownN > 0;
         loose(p.classList.contains('wide') ? p : null);
-      });
+      };
+      search.addEventListener('input', filterNames);
       // The search changes only the menu, not the catalogue or its shareable filter state.
-      search.addEventListener('search', () => search.dispatchEvent(new Event('input')));
+      search.addEventListener('search', filterNames);
+      search.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        const L = [...menu.querySelectorAll('.opt:not([hidden])')];
+        if (!L.length) return;
+        e.preventDefault();
+        const q = Find.fold(search.value.trim());
+        const exact = L.find(x => Find.fold(x.firstElementChild.textContent) === q);
+        (exact || L[0]).click();
+      });
+      searchWrap.querySelector('button').addEventListener('click', () => { put(search, ''); filterNames(); search.focus({ preventScroll: true }); });
     }
     menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', label); d.append(p);
     const o = { d, b, n, p, menu, t, open(v, focus) {
-      if (v) drops.forEach(x => x !== o && x.open(false));
+      if (v) { drops.forEach(x => x !== o && x.open(false)); hideTip(); }
       else if (!p.classList.contains('open')) return;
       b.setAttribute('aria-expanded', v); p.classList.toggle('open', v);
-      if (!v && search) { put(search, ''); for (const x of menu.children) x.hidden = false; }
+      if (!v && search) { put(search, ''); searchWrap.classList.remove('some'); searchOut.textContent = ''; searchNone.hidden = true; for (const x of menu.children) x.hidden = false; }
       loose(v && p.classList.contains('wide') ? p : null);
       if (v) { const r = b.getBoundingClientRect(), low = r.bottom + 8 + p.offsetHeight + 16 - innerHeight; if (low > 0) scrollBy({ top: Math.min(low, r.top - 76), behavior: calm.matches ? 'auto' : 'smooth' }); }
       if (v && focus) enter(30);
@@ -67,7 +85,7 @@
   addEventListener('pointerdown', e => { if (!e.target.closest('.drop')) drops.forEach(d => d.open(false)); });
   for (const [k, title, , fixed] of FACETS) {
     if (!title) continue; const n = {}; cards.forEach(c => vals.get(c)[k].forEach(v => n[v] = (n[v] || 0) + 1));
-    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : k === 'who' ? (a, b) => a.localeCompare(b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [7, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
+    const all = fixed || Object.keys(n).sort(k === 'decade' ? (a, b) => (a > b) - (a < b) : (a, b) => n[b] - n[a] || a.localeCompare(b)), o = drop(title, k); o.k = k; if (all.length > 24) { o.p.classList.add('wide'); if (all.length > 119) o.p.classList.add('long'); for (const c of [6, 4, 2]) o.p.style.setProperty('--r' + c, Math.ceil(all.length / c)); }
     for (const v of all) {
       const b = el('button', 'opt'), c = el('span', 'c'); b.type = 'button'; b.setAttribute('role', 'menuitemcheckbox'); c.translate = false; { const s = el('span', '', v); if (k === 'who') s.translate = false; b.append(s, c); } if (k === 'field') { const i = el('i'); i.style.setProperty('--sw', `var(--${v.split(' ')[0].toLowerCase()})`); b.prepend(i); }
       b.onclick = () => { state[k].has(v) ? state[k].delete(v) : state[k].add(v); apply(); }; o.menu.append(b); opts.push({ k, v, b, c });
@@ -83,16 +101,123 @@
   const fit = () => { const end = Math.min(document.documentElement.clientWidth - 16, $('.tools').getBoundingClientRect().right), L = drops.filter(o => o.p.offsetParent === o.d); for (const o of L) o.p.style.marginLeft = ''; const by = L.map(o => end - o.d.getBoundingClientRect().left - o.p.offsetLeft - o.p.offsetWidth); L.forEach((o, i) => { if (by[i] < 0) o.p.style.marginLeft = by[i] + 'px'; }); };
   new ResizeObserver(fit).observe($('.tools')); document.fonts.ready.then(fit);
 
-  /* ---- the tray of beads: one per problem, up when it matches ---- */
+  /* ---- the tray of beads: one per problem, up when it matches, interactive preview & jump ---- */
   const COL = { Proved: 'leaf', Refuted: 'red', Partial: 'sun' }, base = [...cards], lift = base.map(() => 0), want = base.map(() => 1), speed = base.map(() => 0);
-  const beads = new Flat($('#beads'), (g, w, h, t, dt) => {
-    const rows = +getComputedStyle($('.beads')).getPropertyValue('--r'), cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0; let busy = false;
+  const beadWrap = $('.beads'), beadEl = $('#beads'), beadTip = el('div', 'bead-tip');
+  beadTip.setAttribute('aria-hidden', 'true');
+  const tipPic = el('img', 'bead-tip-pic'), tipBody = el('div', 'bead-tip-body'), tipMeta = el('span', 'bead-tip-meta'), tipMark = el('span', 'mark'), tipSub = el('span'), tipQ = el('span', 'bead-tip-q'), tipBy = el('span', 'bead-tip-by');
+  tipPic.alt = ''; tipPic.decoding = 'async';
+  tipMeta.append(tipMark, tipSub); tipBody.append(tipMeta, tipQ, tipBy); beadTip.append(tipPic, tipBody); beadWrap.append(beadTip);
+  let hot = -1, cardHot = -1, lastHot = -1, beadGeom = null, tipRaf = 0;
+  const cardIndex = new Map(base.map((c, i) => [c, i]));
+  const pop = base.map(() => 0), popV = base.map(() => 0);
+  const hideTip = () => {
+    cancelAnimationFrame(tipRaf);
+    if (hot === -1 && !beadTip.classList.contains('open')) return;
+    hot = -1; beadEl.style.cursor = ''; beadTip.classList.remove('open', 'live'); beads.wake();
+  };
+  const beadPos = i => {
+    if (!beadGeom) return null;
+    const { cols, d, x0, y0 } = beadGeom;
+    return [x0 + (i % cols) * d, y0 + Math.floor(i / cols) * d];
+  };
+  const showTip = i => {
+    const p = beadPos(i); if (!p || !want[i]) return hideTip();
+    const c = base[i], [cx, cy] = p, r = beadGeom.d * .42, wasOpen = beadTip.classList.contains('open');
+    if (i !== lastHot) {
+      lastHot = i;
+      beadTip.style.setProperty('--t', c.style.getPropertyValue('--t'));
+      const img = [...c.querySelectorAll('.pic img')].find(m => getComputedStyle(m).display !== 'none') || c.querySelector('.pic img');
+      if (img && tipPic.src !== img.src) tipPic.src = img.src;
+      tipMark.className = 'mark ' + c.dataset.outcome.toLowerCase();
+      tipSub.textContent = [c.dataset.outcome, c.dataset.year, c.dataset.field].filter(Boolean).join(' · ');
+      tipQ.textContent = c.querySelector('.q').textContent;
+      const who = c.dataset.who.split(';')[0].trim();
+      tipBy.textContent = [who, c.dataset.level].filter(Boolean).join(' · ');
+    }
+    const W = beadWrap.clientWidth, tw = beadTip.offsetWidth, th = beadTip.offsetHeight;
+    const bx = Math.max(0, Math.min(W - tw, Math.round(cx - tw / 2)));
+    const rect = beadWrap.getBoundingClientRect();
+    const above = cy - r - 12 - th;
+    const below = rect.top + above < 8;
+    const by = below ? Math.round(cy + r + 12) : Math.round(above);
+    const ax = Math.max(12, Math.min(tw - 12, Math.round(cx - bx)));
+    beadTip.classList.toggle('below', below);
+    beadTip.style.setProperty('--ax', ax + 'px');
+    beadTip.style.transform = `translate(${bx}px, ${by}px)`;
+    if (!wasOpen) {
+      beadTip.offsetWidth;
+      beadTip.classList.add('open');
+      cancelAnimationFrame(tipRaf);
+      tipRaf = requestAnimationFrame(() => { if (beadTip.classList.contains('open')) beadTip.classList.add('live'); });
+    }
+  };
+  const hitBead = e => {
+    if (!beadGeom) return -1;
+    const rect = beadEl.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const { rows, cols, d, x0, y0 } = beadGeom;
+    const col = Math.round((x - x0) / d), row = Math.round((y - y0) / d);
+    if (col < 0 || col >= cols || row < 0 || row >= rows) return -1;
+    const i = row * cols + col;
+    if (i < 0 || i >= N || !want[i]) return -1;
+    const cx = x0 + col * d, cy = y0 + row * d;
+    return Math.hypot(x - cx, y - cy) <= d * .48 ? i : -1;
+  };
+  const beads = new Flat(beadEl, (g, w, h, t, dt) => {
+    const rows = +getComputedStyle(beadWrap).getPropertyValue('--r'), cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0;
+    beadGeom = { rows, cols, d, x0, y0 };
+    let busy = false;
     for (let i = 0; i < N; i++) {
-      if (calm.matches) { lift[i] = want[i]; speed[i] = 0; } else { speed[i] += ((want[i] - lift[i]) * 190 - speed[i] * 17) * dt; lift[i] += speed[i] * dt; if (Math.abs(want[i] - lift[i]) + Math.abs(speed[i]) > .004) busy = true; else { lift[i] = want[i]; speed[i] = 0; } }
-      const k = Math.max(0, lift[i]), p = [x0 + Math.floor(i / rows) * d, y0 + i % rows * d]; g.globalAlpha = .3 + .7 * Math.min(1, k); Flat.dot(g, p, d * (.09 + .29 * k), Flat.P[COL[base[i].dataset.outcome]]);
+      const pt = i === hot || i === cardHot ? 1 : 0;
+      if (calm.matches) { lift[i] = want[i]; speed[i] = 0; pop[i] = pt; popV[i] = 0; }
+      else {
+        speed[i] += ((want[i] - lift[i]) * 190 - speed[i] * 17) * dt; lift[i] += speed[i] * dt;
+        if (Math.abs(want[i] - lift[i]) + Math.abs(speed[i]) > .004) busy = true; else { lift[i] = want[i]; speed[i] = 0; }
+        popV[i] += ((pt - pop[i]) * 360 - popV[i] * 26) * dt; pop[i] += popV[i] * dt;
+        if (Math.abs(pt - pop[i]) + Math.abs(popV[i]) > .004) busy = true; else { pop[i] = pt; popV[i] = 0; }
+      }
+      const k = Math.max(0, lift[i]), b = Math.max(0, pop[i]), p = [x0 + (i % cols) * d, y0 + Math.floor(i / cols) * d];
+      const baseR = d * (.09 + .29 * k), rad = baseR * (1 - .18 * b);
+      g.globalAlpha = .3 + .7 * Math.min(1, k);
+      Flat.dot(g, p, rad, Flat.P[COL[base[i].dataset.outcome]]);
+      if (b > .04) {
+        g.globalAlpha = Math.min(1, b);
+        g.strokeStyle = Flat.P.ink; g.lineWidth = 2;
+        g.beginPath(); g.arc(p[0], p[1], Math.min(d * .41 - 1, baseR + 1.5), 0, Flat.TAU); g.stroke();
+      }
     }
     g.globalAlpha = 1; return busy;
   });
+  beadEl.addEventListener('pointermove', e => {
+    if (!Flat.moved() || e.pointerType !== 'mouse') return;
+    const i = hitBead(e);
+    if (i === hot) return;
+    if (i < 0) return hideTip();
+    hot = i; beadEl.style.cursor = 'pointer';
+    showTip(i);
+    beads.wake();
+  });
+  Shell.onTheme(() => { lastHot = -1; });
+  beadEl.addEventListener('pointerleave', hideTip);
+  beadEl.addEventListener('click', e => {
+    const i = hitBead(e);
+    if (i < 0) return hideTip();
+    const touch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if (touch && hot !== i) { hot = i; showTip(i); beads.wake(); return; }
+    const url = base[i].href;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) window.open(url, '_blank');
+    else location.href = url;
+  });
+  beadEl.addEventListener('auxclick', e => { if (e.button !== 1) return; const i = hitBead(e); if (i >= 0) window.open(base[i].href, '_blank'); });
+  addEventListener('scroll', hideTip, { passive: true });
+  addEventListener('pointerdown', e => { if (hot >= 0 && !beadWrap.contains(e.target)) hideTip(); });
+  grid.addEventListener('pointerover', e => {
+    if (!Flat.moved() || e.pointerType !== 'mouse') return;
+    const c = e.target.closest('.card'), i = c ? cardIndex.get(c) : -1;
+    const nextHot = i >= 0 && want[i] ? i : -1;
+    if (nextHot !== cardHot) { cardHot = nextHot; beads.wake(); }
+  });
+  grid.addEventListener('pointerleave', () => { if (cardHot !== -1) { cardHot = -1; beads.wake(); } });
 
   /* ---- filtering, with every card gliding to its new place ---- */
   /* the search reads every README. They come when somebody goes to the search; until then it knows what the cards say */
@@ -137,7 +262,7 @@
     const one = [...state.outcome][0] || ''; press($('#outcome'), $(`#outcome [data-v="${one}"]`)); $('.find').classList.toggle('some', !!state.q); $('#play').setAttribute('aria-pressed', state.play.has('yes'));
     { const e = $('#count'); if (!active) words(e, '{0} problems', N); else if (hits && hits.some && n) words(e, n === 1 ? '{0} problem with some of the words' : '{0} problems with some of the words', n); else if (hits && hits.meant.length && n) words(e, '{0} of {1} problems for “{2}”', n, N, hits.meant.map(m => m[1]).join(' ')); else words(e, '{0} of {1} problems', n, N); }
     if (!n) { if (hits && !hits.list.length) words($('#none p'), 'Nothing found for “{0}”.', state.q); else words($('#none p'), 'No problem matches all of this.'); } $('#reset').hidden = !active; $('#none').hidden = n > 0;
-    base.forEach((c, i) => want[i] = set.has(c) ? 1 : 0); beads.wake();
+    base.forEach((c, i) => want[i] = set.has(c) ? 1 : 0); if (hot >= 0 && !want[hot]) hideTip(); if (cardHot >= 0 && !want[cardHot]) cardHot = -1; beads.wake();
     tell(list); arrange(list, animate && !calm.matches); mark(list);
     if (write) { const p = new URLSearchParams(); if (state.q) p.set('q', state.q); if (state.own && (hits || state.sort !== 'old')) p.set('sort', state.sort); for (const [k] of FACETS) if (state[k].size) p.set(k, [...state[k]].join('~')); address = p.size ? '?' + p : location.pathname; clearTimeout(soon); soon = setTimeout(save, 200); }
   }
@@ -148,8 +273,11 @@
     state[k].add(k === 'level' && v === 'Fully in Lean' ? 'Headline in Lean' : v);
   });
   $('#play').onclick = () => { state.play.has('yes') ? state.play.clear() : state.play.add('yes'); apply(); };
-  /* Enter or the down arrow goes to the first card */
-  $('#q').onfocus = $('.find').onpointerenter = read; $('#q').onkeydown = e => { if ((e.key === 'Enter' || e.key === 'ArrowDown') && !e.isComposing && shown.length) { e.preventDefault(); shown[0].focus({ preventScroll: true }); shown[0].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); } };
+  /* Enter or the down arrow goes to the first card; Escape clears or blurs the field */
+  $('#q').onfocus = $('.find').onpointerenter = read; $('#q').onkeydown = e => {
+    if (e.key === 'Escape') { e.preventDefault(); if (state.q) { type(''); apply(); } else $('#q').blur(); }
+    else if ((e.key === 'Enter' || e.key === 'ArrowDown') && !e.isComposing && shown.length) { e.preventDefault(); shown[0].focus({ preventScroll: true }); shown[0].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
+  };
   $('#q').oninput = e => { read(); state.q = e.target.value.trim(); apply(); }; $('#wipe').onclick = () => { type(''); $('#q').focus(); apply(); }; $('#reset').onclick = $('#reset2').onclick = clear;
   addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
   if (FACETS.some(([k]) => k !== 'outcome' && state[k].size)) open(true); apply(false, false); if (state.q) read();

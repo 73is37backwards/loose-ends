@@ -77,7 +77,7 @@ second column.
 
 - ✓ `shapes` Two shapes only: straight corners and circles. No rounded rectangles.
 - ✓ `shadows` No shadows, except under a menu that is open over the page.
-- ✓ `control-line` A control is a word on a line. The line is 3px of ink. Pointing at the control turns it over: a line rises and fills the word, a filled button drains into its line. What is chosen stays filled.
+- ✓ `control-line` A control is a flat tonal plane (`var(--tint)`) with no resting bottom bar. Pointing at a secondary button fills it from below in ink; a primary filled button drains to its flat tint. What is chosen stays filled.
 - The search reads the whole text of every problem, forgives slips of the pen, and puts the best match first. ✓ `search-reason` A card that is there for something it does not show says what, in the place of its year and names, and the words that were found are marked.
 - ✓ `one-order` Any drawing with many see-through shapes goes to the graphics card in one order. Safari paints them too slowly one by one.
 - ✓ `map-lens` On the map of shapes, the lens goes with the mark as if both were one piece. It turns around the mark only where it would be cut or, once the hand rests, where it hides a red point; so at rest it is always whole and never lies on a red point.
@@ -150,7 +150,7 @@ second column.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
-- The brand is only the name and a link home. Use per-result verification labels, not a site-wide beta badge.
+- The brand links home with a quiet `Beta` indicator beside the site name while the site is in beta; verification scope remains per-result.
 - ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
 - ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
 

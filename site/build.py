@@ -114,7 +114,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/icon.png"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/{sheet}.css">{js}<meta name="generator" content="site/build.py"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 """
-NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a></div>
+NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a><span class="beta" translate="no">Beta</span></div>
 <nav class="tray" aria-label="Main"><a href="{up}experiences.html"{e}>Experiences</a><a href="{up}problems.html"{p}>Problems</a></nav>
 <div class="tray theme" role="group" aria-label="Colours"><button type="button" data-t="light" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/></svg></button><button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4"/><path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/></svg></button><button type="button" data-t="dark" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 20 20"><path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/></svg></button></div></div></header>
 """
