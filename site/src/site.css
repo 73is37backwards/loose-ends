@@ -347,7 +347,7 @@ msqrt,mroot {
     background-color:var(--tint)
   }
 }
-.tray>button[aria-pressed=true] {
+.tray:not(.set)>button[aria-pressed=true],.tray>button.on {
   color:var(--bg)
 }
 .tray>a[aria-current] {
@@ -2657,7 +2657,7 @@ tbody tr:nth-child(odd) {
   .theme button:not([aria-pressed=true]),.theme .thumb {
     display:none
   }
-  .theme.tray>button[aria-pressed=true] {
+  .theme.tray>button[aria-pressed=true],.theme.tray>button.on {
     color:var(--ink)
   }
   .find input {
@@ -3311,47 +3311,94 @@ tbody tr:nth-child(odd) {
   z-index:5;
   top:100%;
   right:0;
-  width:min(100%,25rem);
-  max-height:var(--guide-room,42svh);
+  width:min(100%,24rem);
+  max-height:var(--guide-room,48svh);
   overflow:auto;
   overscroll-behavior:none;
-  padding:20px;
+  padding:0;
   background:var(--raise);
+  border:1px solid var(--line);
+  border-top:0;
   color:var(--ink);
   overflow-wrap:anywhere;
-  font-size:.9rem;
+  font-size:.88rem;
   line-height:1.45
 }
+.guide-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 20px;
+  background:var(--sink)
+}
 .guide-body .tag {
-  font-size:.84rem;
-  margin-bottom:16px
+  font-size:.82rem;
+  margin:0
+}
+.guide-sec {
+  padding:16px 20px
+}
+.guide-sec+.guide-sec {
+  border-top:1px solid var(--line)
+}
+.guide-foot {
+  background:var(--sink)
 }
 .guide-body h3 {
   margin:0 0 8px;
-  font-size:.92rem;
-  line-height:1.35;
-  color:var(--ink)
-}
-.guide-body h3:not(:first-child) {
-  margin-top:20px
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--soft)
 }
 .guide-body p,.guide-body dl,.guide-body dd,.guide-legend {
   margin:0
 }
 #audit-subject {
-  font:500 .84rem/1.45 var(--mono)
+  font:600 .84rem/1.4 var(--mono);
+  color:var(--ink)
 }
 #audit-set {
-  margin-top:4px;
-  font-size:.88rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+  font-size:.84rem;
   color:var(--soft)
+}
+.ax-sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap
+}
+.ax-chip {
+  padding:4px 8px;
+  background:var(--tint);
+  color:var(--ink);
+  font:500 .78rem/1.2 var(--mono)
 }
 #axiom-evidence {
   display:inline-flex;
   align-items:center;
   min-height:40px;
-  margin-top:4px;
-  font-size:.88rem
+  font-size:.82rem;
+  font-weight:500;
+  color:var(--soft);
+  text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);
+  text-underline-offset:.2em;
+  white-space:nowrap;
+  transition:color var(--fast),text-decoration-color var(--fast)
+}
+@media(hover:hover) {
+  #axiom-evidence:hover {
+    color:var(--ink);
+    text-decoration-color:currentColor
+  }
 }
 .guide-legend {
   padding:0;
@@ -3359,7 +3406,7 @@ tbody tr:nth-child(odd) {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px 16px;
-  font-size:.86rem
+  font-size:.84rem
 }
 .guide-legend li {
   display:flex;
@@ -3368,8 +3415,8 @@ tbody tr:nth-child(odd) {
 }
 .guide-legend i {
   flex:none;
-  width:10px;
-  height:10px;
+  width:8px;
+  height:8px;
   border-radius:50%;
   background:var(--ink)
 }
@@ -3390,14 +3437,14 @@ tbody tr:nth-child(odd) {
   border:2px solid var(--ink)
 }
 .guide-legend i.beam {
-  width:14px;
-  height:3px;
+  width:12px;
+  height:2px;
   border-radius:0;
   background:var(--ink)
 }
 .guide-keys>div {
   display:grid;
-  grid-template-columns:4.25rem minmax(0,1fr);
+  grid-template-columns:4rem minmax(0,1fr);
   gap:8px;
   align-items:baseline
 }
@@ -3406,21 +3453,24 @@ tbody tr:nth-child(odd) {
 }
 .guide-keys dt {
   color:var(--soft);
-  font-size:.84rem
+  font-size:.8rem;
+  font-weight:600
 }
 .guide-keys dd {
   display:flex;
   flex-wrap:wrap;
   gap:4px 12px;
+  font-size:.82rem;
   line-height:1.5
 }
 .guide-keys dd span {
   white-space:nowrap
 }
 .guide-keys kbd {
-  padding:1px 4px;
-  background:var(--sink);
-  font:500 .8rem/1.3 var(--mono);
+  padding:2px 8px;
+  background:var(--tint);
+  color:var(--ink);
+  font:600 .74rem/1.2 var(--mono);
   white-space:nowrap
 }
 .climb h1 {

@@ -4,8 +4,8 @@
   const $ = s => document.querySelector(s), { make, named, short } = Proof, { calm } = Shell, box = $('#proof'), stage = $('#mobile'), all = $('#whole');
   // The guide also works without the graph: a native disclosure, never a keyboard trap.
   const guide = $('.reader-guide'), trigger = guide.querySelector('summary');
-  const fitGuide = () => { if (guide.open) guide.style.setProperty('--guide-room', Math.max(0, document.documentElement.clientHeight - guide.querySelector('.guide-body').getBoundingClientRect().top - 8) + 'px'); };
-  guide.addEventListener('toggle', fitGuide); new ResizeObserver(fitGuide).observe($('.piece-bar')); addEventListener('resize', fitGuide);
+  const fitGuide = () => guide.style.setProperty('--guide-room', Math.max(0, document.documentElement.clientHeight - $('.piece-bar').getBoundingClientRect().bottom - 8) + 'px');
+  guide.addEventListener('toggle', fitGuide); const guideObs = new ResizeObserver(fitGuide); guideObs.observe($('.piece-bar')); guideObs.observe($('.piece-head')); addEventListener('resize', fitGuide); fitGuide();
   guide.addEventListener('keydown', e => { if (guide.open && e.key === 'Escape') { e.preventDefault(); guide.open = false; trigger.focus({ preventScroll: true }); } });
   document.addEventListener('pointerdown', e => { if (!guide.contains(e.target)) guide.open = false; });
   guide.addEventListener('focusout', e => { if (e.relatedTarget && !guide.contains(e.relatedTarget)) guide.open = false; });
@@ -60,13 +60,16 @@
       const name = make('span', 'source-file', file); name.translate = false;
       a.replaceChildren(name, make('span', 'source-line', ', line ' + p.l)); a.href = D.at + D.files[p.f] + '#L' + p.l; a.title = file + ', line ' + p.l;
     } else { a.textContent = 'On GitHub'; a.href = box.dataset.code; a.removeAttribute('title'); }
-    const union = p.k === 'result', audit = $('#audit-subject'); audit.translate = union;
+    const union = p.k === 'result', audit = $('#audit-subject'), setEl = $('#audit-set'); audit.translate = union;
     audit.textContent = union ? p.a == null ? 'Headline audit incomplete' : 'Union of audited headlines' : p.n;
-    $('#audit-set').textContent = union && p.a == null ? 'Some headlines have no report; the union is unknown.' : Proof.basis(p.a);
+    if (union && p.a == null) setEl.textContent = 'Some headlines have no report; the union is unknown.';
+    else if (p.a && p.a.length) {
+      setEl.replaceChildren(make('span', 'ax-sr', 'Audited axioms: '), ...p.a.flatMap((ax, k) => k ? [make('span', 'ax-sr', ', '), make('span', 'ax-chip', ax)] : [make('span', 'ax-chip', ax)]));
+    } else setEl.textContent = Proof.basis(p.a);
     $('#axiom-evidence').title = Proof.basis(p.a); tree.wake(); wake();
     [[code, 'Its file'], [U.length, U.length ? `Hangs from ${U.length}` : held ? 'Hangs from Mathlib' : 'A definition'], [V.length, (held ? 'Holds ' : 'Named by ') + V.length]].forEach(([on, t], n) => { tabs[n].disabled = !on; tabs[n].textContent = t; });
     const had = document.activeElement; home.disabled = !way.length && text === null; back.disabled = home.disabled && !been(); next.disabled = at() === walk.length - 1; if (had && had.disabled) (had === next ? back : next).focus({ preventScroll: true }); /* the next file is asked for before somebody goes there */ const then = !next.disabled && A[M.at(walk[at() + 1])]; if (then) Proof.text(D, then.f).catch(() => {});
-    const inside = pane.contains(document.activeElement), n = turn.get(i) ?? Infinity; dy = n < last ? -1 : 1; last = n; show(code ? 0 : 1); if (inside) pane.querySelector('.folio:not([inert])').focus({ preventScroll: true });
+    const inside = pane.contains(document.activeElement), n = turn.get(i) ?? Infinity; dy = n < last ? -1 : 1; last = n; show(code ? 0 : 1); fitGuide(); if (inside) pane.querySelector('.folio:not([inert])').focus({ preventScroll: true });
   }
   /* a row of a list: the name, and what the piece says: its comment, or else what Lean has after its name */
   const said = p => { const m = p.c.match(/\b(?:theorem|lemma|def|abbrev|structure|inductive)\s+[^\s:({[]+/); return m ? p.c.slice(m.index + m[0].length, p.s).replace(/\s+/g, ' ').replace(/^ ?:(?!=) ?| ?(:=|where)? ?$/g, '').trim() : ''; }, words = d => d.replace(/\*\*|`/g, '');
@@ -114,7 +117,7 @@
   pane.addEventListener('pointerover', e => { if (Flat.moved() && e.pointerType === 'mouse') over_(to(e)); }); pane.addEventListener('pointerleave', () => over_(null));
 
   /* ---- the whole proof DAG (default) and the piece-by-piece mobile ---- */
-  let whole = true, near = null, beam = null, said_ = '', mouse_ = null, spots = [], picture = null; const wake = () => { if (picture) picture.wake(); };
+  let whole = true, near = null, beam = null, pins_ = [], tip_ = null, spots = [], picture = null; const wake = () => { if (picture) picture.wake(); };
   const swap = strip(stage.parentNode, e => { e.hidden = true; });
   sizes.forEach((b, n) => b.addEventListener('click', () => {
     const want = n === 0;
@@ -123,7 +126,7 @@
     if (whole && !picture) picture = draw();
     if (!whole && stage.hidden && tree.trip) tree.land();
     swap(whole ? all : stage, whole ? -1 : 1, 0);
-    tree.lit = near = null; said_ = ''; light(null); tree.wake(); wake();
+    tree.lit = near = null; tip_ = null; light(null); tree.wake(); wake();
   }));
 
   /* Every theorem once, layered cleanly from Result (bottom) up to Mathlib & axioms (top), with crossing minimization and cubic Bezier threads. */
@@ -192,7 +195,7 @@
     const xs = [...X.values()], lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo;
     const place = (w, h) => {
       const m = Math.max(32, Math.min(56, w * .07));
-      const bar = Math.max(52, Math.min(72, h * .11));
+      const bar = Math.max(88, Math.min(104, h * .15));
       const bot = Math.max(36, Math.min(54, h * .08));
       const room = Math.max(60, h - bar - bot);
       const wide = Math.min(w - 2 * m, Math.max(span, 1) * 108);
@@ -291,19 +294,24 @@
       }
       g.globalAlpha = 1;
 
-      /* 2. Architectural Mathlib beam and stable audited axiom stems (never vanish on helper nodes) */
+      /* 2. Architectural Mathlib beam and individual audited axiom stems (hover each stem for its own tooltip) */
       const x0 = Math.min(...spots.map(s => s[1])), x1 = Math.max(...spots.map(s => s[1]));
       const bx0 = Math.max(20, Math.min(x0 - 20, w / 2 - 64)), bx1 = Math.min(w - 20, Math.max(x1 + 20, w / 2 + 64));
-      beam = [bx0, bx1, top_];
+      beam = [bx0, bx1, top_]; pins_ = [];
       g.fillStyle = P.ink; g.fillRect(bx0, top_ - 1.5, bx1 - bx0, 3);
-      const ax = rootAxioms() || [];
+      const ax = rootAxioms() || [], activeAx = tip_ && tip_.ax >= 0 ? tip_.ax : -1;
       if (top_ > 34 && ax.length) {
-        const stem = Math.min(24, top_ - 14);
+        const stem = Math.min(18, top_ - 18);
         for (let i = 0; i < ax.length; i++) {
           const x = bx0 + (bx1 - bx0) * (ax.length === 1 ? .5 : .2 + .6 * i / (ax.length - 1));
-          Flat.line(g, [x, top_], [x, top_ - stem], 1.8, P.ink);
-          Flat.dot(g, [x, top_ - stem], 3.5, P.ink);
+          const on = i === activeAx, pr = on ? 4.8 : 3.6;
+          pins_.push({ i, name: ax[i], x, bar: top_, nail: top_ - stem, r: pr });
+          g.globalAlpha = activeAx >= 0 && !on ? .35 : 1;
+          Flat.line(g, [x, top_], [x, top_ - stem], on ? 2.4 : 1.8, P.ink);
+          Flat.dot(g, [x, top_ - stem], pr, P.ink);
+          if (on) { g.strokeStyle = P.ink; g.lineWidth = 1.6; g.beginPath(); g.arc(x, top_ - stem, pr + 4.5, 0, Flat.TAU); g.stroke(); }
         }
+        g.globalAlpha = 1;
       }
 
       /* 3. Nodes with crisp flat knockout halos */
@@ -335,30 +343,41 @@
       circle(ring.x.x, ring.y.x, size(here), 2.2);
       if (near !== null && near !== here) { const [nx, ny] = posMap.get(near); circle(nx, ny, size(near), 1.8); }
 
-      /* 5. Crisp in-canvas flat hover label */
+      /* 5. Refined in-canvas tooltip for hovered theorem node, individual axiom stem, or Mathlib beam */
       if (near !== null) {
         const [nx, ny] = posMap.get(near);
-        Tree.tag(g, called(near), nx, ny, w, h, size(near) + 12);
-      } else if (said_ && beam) {
-        Tree.tag(g, said_, mouse_ ? mouse_[0] : (beam[0] + beam[1]) / 2, beam[2], w, h, 14);
+        Tree.tag(g, called(near), nx, ny, w, h, size(near) + 10);
+      } else if (tip_) {
+        Tree.tag(g, tip_.title, tip_.x, tip_.y, w, h, tip_.off, tip_.sub);
       }
       return busy || a || b;
     });
 
     const nearest = e => { const b = all.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = 24; for (const [i, a, c] of spots) { const q = Math.hypot(a - x, c - y); if (q < d) { d = q; best = i; } } return best; };
+    const findTip = (x, y) => {
+      let best = null, d = 28;
+      for (const p of pins_) {
+        if (y >= p.nail - 22 && y <= p.bar - 2) {
+          const dx = Math.abs(x - p.x);
+          if (dx < d) { d = dx; best = { ax: p.i, title: p.name, sub: Tree.axDesc(p.name), x: p.x, y: p.nail, off: p.r + 6 }; }
+        }
+      }
+      if (best) return best;
+      if (beam && x >= beam[0] - 8 && x <= beam[1] + 8 && Math.abs(y - beam[2]) <= 12) return { ax: -1, title: 'Mathlib', sub: 'External library foundation', x, y: beam[2], off: 10 };
+      return null;
+    };
     all.addEventListener('pointermove', e => {
       if (!Flat.moved() || e.pointerType !== 'mouse') return;
       const b = all.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-      mouse_ = [x, y];
       const i = nearest(e);
       all.style.cursor = i === null ? '' : 'pointer';
       over_(i);
-      const w = i === null && beam && x > beam[0] - 8 && x < beam[1] + 8 && Math.abs(y - beam[2]) < 12 ? 'Mathlib'
-        : i === null && beam && x > beam[0] - 8 && x < beam[1] + 8 && y < beam[2] - 8 && y > beam[2] - 38 ? Proof.basis(rootAxioms()) : '';
-      if (w !== said_) { said_ = w; wake(); }
-      else if (said_) wake();
+      const nt = i === null ? findTip(x, y) : null;
+      const ch = (nt?.title !== tip_?.title) || (nt?.ax !== tip_?.ax) || (nt && nt.ax < 0);
+      tip_ = nt;
+      if (ch) wake();
     });
-    all.addEventListener('pointerleave', () => { mouse_ = null; over_(null); if (said_) { said_ = ''; wake(); } });
+    all.addEventListener('pointerleave', () => { over_(null); if (tip_) { tip_ = null; wake(); } });
     all.addEventListener('keydown', e => Tree.keyWay(e, M, way, pick));
     all.addEventListener('click', e => { const i = nearest(e); if (i !== null) lead(i); });
     return flat;

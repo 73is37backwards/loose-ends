@@ -265,15 +265,18 @@ def first(s, T):
     dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[meta[s]["outcome"]]
     d = meta[s]
     tag_cls = "partial" if d["scope"] != "lean" or d["outcome"] == "Partial" else d["outcome"].lower()
+    ax_html = esc(detail) if (ax is None or not ax) else '<span class="ax-sr">Audited axioms: </span>' + '<span class="ax-sr">, </span>'.join(f'<span class="ax-chip">{esc(a)}</span>' for a in ax)
     guide = f'''<details class="reader-guide"><summary>Guide<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
-<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide"><p class="tag {tag_cls}">{esc(d["level"])}</p><h3>Axioms</h3><p id="audit-subject"{"" if many else ' translate="no"'}>{esc(subject)}</p><p id="audit-set">{esc(detail)}</p><a id="axiom-evidence" href="../axioms.txt" title="{esc(exact)}">Read the audit report</a>
-<h3>Colours</h3><ul class="guide-legend"><li><i class="{dot}"></i>Result</li><li><i class="sun"></i>Used more than once</li><li><i class="blue"></i>Used once</li><li><i class="ink"></i>Hangs from Mathlib</li><li><i class="def"></i>Definition</li><li><i class="beam"></i>Mathlib &amp; axioms</li></ul>
-<h3>Keys</h3><dl class="guide-keys">
-<div><dt>Reader</dt><dd><span><kbd>/</kbd> Find</span><span><kbd>?</kbd> Guide</span><span><kbd>←</kbd> <kbd>→</kbd> Back, Next</span></dd></div>
-<div id="graph-keys"><dt>Graph</dt><dd><span><kbd>↑</kbd> Dependency</span><span><kbd>↓</kbd> Parent</span><span><kbd>←</kbd> <kbd>→</kbd> Siblings</span><span><kbd>Home</kbd> Result</span></dd></div>
+<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
+<div class="guide-head"><p class="tag {tag_cls}">{esc(d["level"])}</p><a id="axiom-evidence" href="../axioms.txt" title="{esc(exact)}">Audit report</a></div>
+<div class="guide-sec"><h3>Axioms</h3><p id="audit-subject"{"" if many else ' translate="no"'}>{esc(subject)}</p><p id="audit-set">{ax_html}</p></div>
+<div class="guide-sec"><h3>Graph</h3><ul class="guide-legend"><li><i class="{dot}"></i>Result</li><li><i class="sun"></i>Used more than once</li><li><i class="blue"></i>Used once</li><li><i class="ink"></i>Hangs from Mathlib</li><li><i class="def"></i>Definition</li><li><i class="beam"></i>Mathlib &amp; axioms</li></ul></div>
+<div class="guide-sec guide-foot"><h3>Shortcuts</h3><dl class="guide-keys">
+<div><dt>Reader</dt><dd><span><kbd>/</kbd> Find</span><span><kbd>?</kbd> Guide</span><span><kbd>←</kbd> <kbd>→</kbd> Step</span></dd></div>
+<div id="graph-keys"><dt>Graph</dt><dd><span><kbd>↑</kbd> Uses</span><span><kbd>↓</kbd> Parent</span><span><kbd>←</kbd> <kbd>→</kbd> Sibling</span><span><kbd>Home</kbd> Result</span></dd></div>
 <div><dt>Lists</dt><dd><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span></dd></div>
 <div><dt>Panels</dt><dd><span><kbd>Esc</kbd> Close</span></dd></div>
-</dl></div></details>'''
+</dl></div></div></details>'''
     off = " disabled"
     tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
     return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, guide, tray, off if n + many == 1 else ""

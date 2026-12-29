@@ -29,7 +29,27 @@
   /* ---- trays ---- */
   function slide(t, live = true) {
     const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return;
-    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */ const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`; /* on its way there already */ if (k.style.width === w && k.style.transform === x) return; t.classList.toggle('live', !!(live && t.seen)); k.style.width = w; k.style.transform = x; t.classList.add('set');
+    const btns = $$('button', t), sync = () => btns.forEach(x => x.classList.toggle('on', x === b));
+    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */
+    const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`;
+    if (t._af) { cancelAnimationFrame(t._af); t._af = 0; }
+    if (!B.width || !live || !t.seen || calm.matches || (k.style.width === w && k.style.transform === x)) {
+      t.classList.toggle('live', false); k.style.width = w; k.style.transform = x; t.classList.add('set'); sync(); return;
+    }
+    t.classList.add('live'); k.style.width = w; k.style.transform = x; t.classList.add('set');
+    const t0 = performance.now();
+    const tick = now => {
+      const K = k.getBoundingClientRect();
+      let settled = true;
+      for (const el of btns) {
+        if (el !== b && !el.classList.contains('on')) continue;
+        const R = el.getBoundingClientRect(), cov = R.width ? Math.max(0, Math.min(R.right, K.right) - Math.max(R.left, K.left)) / R.width : 0;
+        if (el === b) { if (cov >= .72) el.classList.add('on'); else settled = false; }
+        else { if (cov < .45) el.classList.remove('on'); else settled = false; }
+      }
+      if (settled || now - t0 > 380) { t._af = 0; sync(); } else t._af = requestAnimationFrame(tick);
+    };
+    t._af = requestAnimationFrame(tick);
   }
   /* the mark moves only once the page has been seen; before that it is put in its place */
   const trayed = new ResizeObserver(L => L.forEach(e => { slide(e.target, false); e.target.seen = true; }));

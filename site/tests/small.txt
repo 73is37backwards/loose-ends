@@ -3518,12 +3518,20 @@ theorem x : 1 &lt; 2</code>
 </svg>
 </summary>
 <div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
+<div class="guide-head">
 <p class="tag refuted">Headline in Lean</p>
+<a id="axiom-evidence" href="../axioms.txt" title="Audited axioms: propext">Audit report</a>
+</div>
+<div class="guide-sec">
 <h3>Axioms</h3>
 <p id="audit-subject">Union of audited headlines</p>
-<p id="audit-set">Audited axioms: propext</p>
-<a id="axiom-evidence" href="../axioms.txt" title="Audited axioms: propext">Read the audit report</a>
-<h3>Colours</h3>
+<p id="audit-set">
+<span class="ax-sr">Audited axioms: </span>
+<span class="ax-chip">propext</span>
+</p>
+</div>
+<div class="guide-sec">
+<h3>Graph</h3>
 <ul class="guide-legend">
 <li>
 <i class="red">
@@ -3544,7 +3552,9 @@ theorem x : 1 &lt; 2</code>
 <i class="beam">
 </i>Mathlib &amp; axioms</li>
 </ul>
-<h3>Keys</h3>
+</div>
+<div class="guide-sec guide-foot">
+<h3>Shortcuts</h3>
 <dl class="guide-keys">
 <div>
 <dt>Reader</dt>
@@ -3554,18 +3564,18 @@ theorem x : 1 &lt; 2</code>
 <span>
 <kbd>?</kbd> Guide</span>
 <span>
-<kbd>←</kbd> <kbd>→</kbd> Back, Next</span>
+<kbd>←</kbd> <kbd>→</kbd> Step</span>
 </dd>
 </div>
 <div id="graph-keys">
 <dt>Graph</dt>
 <dd>
 <span>
-<kbd>↑</kbd> Dependency</span>
+<kbd>↑</kbd> Uses</span>
 <span>
 <kbd>↓</kbd> Parent</span>
 <span>
-<kbd>←</kbd> <kbd>→</kbd> Siblings</span>
+<kbd>←</kbd> <kbd>→</kbd> Sibling</span>
 <span>
 <kbd>Home</kbd> Result</span>
 </dd>
@@ -3587,6 +3597,7 @@ theorem x : 1 &lt; 2</code>
 </dd>
 </div>
 </dl>
+</div>
 </div>
 </details>
 </div>
@@ -3974,12 +3985,17 @@ written by hand
 </svg>
 </summary>
 <div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
+<div class="guide-head">
 <p class="tag partial">Lean with published premises</p>
+<a id="axiom-evidence" href="../axioms.txt" title="Axioms not audited for this piece">Audit report</a>
+</div>
+<div class="guide-sec">
 <h3>Axioms</h3>
 <p id="audit-subject" translate="no">Theta.end</p>
 <p id="audit-set">Axioms not audited for this piece</p>
-<a id="axiom-evidence" href="../axioms.txt" title="Axioms not audited for this piece">Read the audit report</a>
-<h3>Colours</h3>
+</div>
+<div class="guide-sec">
+<h3>Graph</h3>
 <ul class="guide-legend">
 <li>
 <i class="leaf">
@@ -4000,7 +4016,9 @@ written by hand
 <i class="beam">
 </i>Mathlib &amp; axioms</li>
 </ul>
-<h3>Keys</h3>
+</div>
+<div class="guide-sec guide-foot">
+<h3>Shortcuts</h3>
 <dl class="guide-keys">
 <div>
 <dt>Reader</dt>
@@ -4010,18 +4028,18 @@ written by hand
 <span>
 <kbd>?</kbd> Guide</span>
 <span>
-<kbd>←</kbd> <kbd>→</kbd> Back, Next</span>
+<kbd>←</kbd> <kbd>→</kbd> Step</span>
 </dd>
 </div>
 <div id="graph-keys">
 <dt>Graph</dt>
 <dd>
 <span>
-<kbd>↑</kbd> Dependency</span>
+<kbd>↑</kbd> Uses</span>
 <span>
 <kbd>↓</kbd> Parent</span>
 <span>
-<kbd>←</kbd> <kbd>→</kbd> Siblings</span>
+<kbd>←</kbd> <kbd>→</kbd> Sibling</span>
 <span>
 <kbd>Home</kbd> Result</span>
 </dd>
@@ -4043,6 +4061,7 @@ written by hand
 </dd>
 </div>
 </dl>
+</div>
 </div>
 </details>
 </div>

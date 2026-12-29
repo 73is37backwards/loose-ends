@@ -6,27 +6,61 @@
   /* how large a piece is drawn, for a mobile s wide. One that is far is drawn a little larger, to be seen and pressed; it still touches no other */
   const ray = s => Math.max(R * s, Math.min(3.5, .16 * s));
 
-  /* crisp flat in-canvas label: straight corners, high contrast, clamped inside canvas bounds */
-  function tag(g, text, x, y, W, H, off = 14) {
+  const AXIOM_DESC = { propext: 'Propositional extensionality', 'Classical.choice': 'Axiom of choice', 'Quot.sound': 'Quotient soundness' };
+  const axDesc = a => AXIOM_DESC[a] || 'Audited Lean axiom';
+
+  /* Refined flat architectural tooltip with pointer notch, crisp border, optional subtitle, clamped inside canvas bounds */
+  function tag(g, text, x, y, W, H, off = 14, sub = '') {
     if (!text) return;
     g.save();
-    g.font = '500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    const pad = 8, h = 24, maxW = Math.max(40, W - 24);
-    let s = text;
-    if (g.measureText(s).width + pad * 2 > maxW) {
-      while (s.length > 4 && g.measureText(s + '…').width + pad * 2 > maxW) s = s.slice(0, -1);
-      s += '…';
-    }
-    const w = Math.ceil(g.measureText(s).width + pad * 2);
+    const dark = Shell.isDark(), padX = 12, padY = sub ? 8 : 7, maxW = Math.max(80, W - 24);
+    const mono = '600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    const sans = '500 11px Schibsted, sans-serif';
+    const fit = (str, font) => {
+      g.font = font;
+      let s = str;
+      if (g.measureText(s).width + padX * 2 > maxW) {
+        while (s.length > 4 && g.measureText(s + '…').width + padX * 2 > maxW) s = s.slice(0, -1);
+        s += '…';
+      }
+      return [s, g.measureText(s).width];
+    };
+    const [s1, w1] = fit(text, mono);
+    const [s2, w2] = sub ? fit(sub, sans) : ['', 0];
+    const w = Math.ceil(Math.max(w1, w2) + padX * 2);
+    const h = sub ? 42 : 28, notch = 6;
     const bx = Math.max(12, Math.min(W - w - 12, Math.round(x - w / 2)));
-    const above = y - off - h;
-    const by = above >= 10 ? Math.round(above) : Math.min(H - h - 10, Math.round(y + off));
-    g.fillStyle = Flat.P.ink;
-    g.fillRect(bx, by, w, h);
-    g.fillStyle = Flat.P.bg;
-    g.textAlign = 'left';
-    g.textBaseline = 'middle';
-    g.fillText(s, bx + pad, by + h / 2 + .5);
+    const above = y - off - notch - h >= 8;
+    const by = above ? Math.round(y - off - notch - h) : Math.min(H - h - 8, Math.round(y + off + notch));
+    const nx = Math.max(bx + 10, Math.min(bx + w - 10, Math.round(x)));
+
+    g.fillStyle = Flat.P.paper;
+    g.strokeStyle = dark ? 'rgba(241,239,233,0.22)' : 'rgba(27,29,33,0.22)';
+    g.lineWidth = 1;
+    g.shadowColor = dark ? 'rgba(0,0,0,0.42)' : 'rgba(0,0,0,0.14)';
+    g.shadowBlur = 14;
+    g.shadowOffsetY = above ? 5 : -3;
+    g.beginPath();
+    if (above) {
+      g.moveTo(bx, by); g.lineTo(bx + w, by); g.lineTo(bx + w, by + h);
+      g.lineTo(nx + notch, by + h); g.lineTo(nx, by + h + notch); g.lineTo(nx - notch, by + h);
+      g.lineTo(bx, by + h);
+    } else {
+      g.moveTo(bx, by); g.lineTo(nx - notch, by); g.lineTo(nx, by - notch); g.lineTo(nx + notch, by);
+      g.lineTo(bx + w, by); g.lineTo(bx + w, by + h); g.lineTo(bx, by + h);
+    }
+    g.closePath();
+    g.fill();
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.stroke();
+
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.font = mono; g.fillStyle = Flat.P.ink;
+    g.fillText(s1, bx + padX, sub ? by + padY + 6 : by + h / 2 + .5);
+    if (sub) {
+      g.font = sans; g.fillStyle = Flat.P.soft;
+      g.fillText(s2, bx + padX, by + padY + 21);
+    }
     g.restore();
   }
 
@@ -68,7 +102,7 @@
   class Tree {
     /* o: uses(i), top, colour(i), name(i), loose, axioms(), rootAxioms(), pick(way), point(i, word) */
     constructor(el, o) {
-      this.o = o; this.el = el; this.m = new Mobile(o.uses, o.top); this.way = []; this.cam = null; this.trip = null; this.seen = []; this.lines = []; this.sway = { x: 0, v: 0 }; this.hum = new Map(); this.drag = null; this.rub = { x: 0, v: 0 }; this.rubx = { x: 0, v: 0 }; this.lit = null; this.litAt = null; this.told = null; this.glow = { x: 0, v: 0 }; this.sel = null; this.mouse = null; this.word = ''; this.beam = null;
+      this.o = o; this.el = el; this.m = new Mobile(o.uses, o.top); this.way = []; this.cam = null; this.trip = null; this.seen = []; this.lines = []; this.sway = { x: 0, v: 0 }; this.hum = new Map(); this.drag = null; this.rub = { x: 0, v: 0 }; this.rubx = { x: 0, v: 0 }; this.lit = null; this.litAt = null; this.told = null; this.glow = { x: 0, v: 0 }; this.sel = null; this.mouse = null; this.word = ''; this.tip = null; this.beam = null; this.pins = [];
       this.flat = new Flat(el, (g, w, h, t, dt) => this.draw(g, w, h, dt), () => { if (!this.trip) this.cam = this.view(); }); this.hands();
     }
     wake() { this.flat.wake(); }
@@ -132,18 +166,24 @@
         if (L.length > 1) { g.strokeStyle = P[this.o.colour(told)]; g.lineWidth = 2.4; g.lineCap = 'round'; g.setLineDash([.1, 7]); g.beginPath(); L.forEach((f, n) => { if (!n) return; const a = L[n - 1], l = Math.hypot(f.X - a.X, f.Y - a.Y); g.moveTo(a.X, a.Y); g.quadraticCurveTo((a.X + f.X) / 2, Math.max(a.Y, f.Y) + Math.min(84, 12 + l * .28), f.X, f.Y); }); g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; }
         g.globalAlpha = 1;
       }
-      /* The reference bar, with crisp stems for the audited axioms (fallback to root proof axioms so they never vanish). */
+      /* The reference bar, with crisp individual stems for each audited axiom (highlighted cleanly on hover). */
       const ax = this.o.axioms() ?? (this.o.rootAxioms ? this.o.rootAxioms() : null) ?? [];
-      this.beam = null;
+      this.beam = null; this.pins = [];
       if (bar > -10) {
         this.beam = [q.x, .49 * q.s, bar, nail];
         const a = q.x - .49 * q.s, b = q.x + .49 * q.s, t = Math.max(3, Math.min(6, .007 * q.s));
+        const activeAx = this.tip && this.tip.ax >= 0 ? this.tip.ax : -1;
         g.fillStyle = P.ink; g.fillRect(a, bar - t / 2, b - a, t);
-        for (const [i] of ax.entries()) {
+        for (const [i, name] of ax.entries()) {
           const X = q.x + .62 * (ax.length === 1 ? 0 : i / (ax.length - 1) - .5) * q.s;
-          Flat.line(g, [X, bar], [X, nail], 1.8, P.ink);
-          Flat.dot(g, [X, nail], Math.max(3.5, Math.min(6, .007 * q.s)), P.ink);
+          const on = i === activeAx, pr = Math.max(3.5, Math.min(6, .007 * q.s)) * (on ? 1.25 : 1);
+          this.pins.push({ i, name, x: X, bar, nail, r: pr });
+          g.globalAlpha = activeAx >= 0 && !on ? .35 : 1;
+          Flat.line(g, [X, bar], [X, nail], on ? 2.4 : 1.8, P.ink);
+          Flat.dot(g, [X, nail], pr, P.ink);
+          if (on) { g.strokeStyle = P.ink; g.lineWidth = 1.6; g.beginPath(); g.arc(X, nail, pr + 4.5, 0, Flat.TAU); g.stroke(); }
         }
+        g.globalAlpha = 1;
       }
       /* what is not settled hangs loose from the result */
       if (this.o.loose && !way.length) { const { X: x, Y: y, s } = first, l = Math.min(.12 * s, 90, Math.max(20, H - y - R * s - 14)), e = [x + l * .16 - sway * .5, y + R * s + l]; g.strokeStyle = P.red; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x, y + R * s + l * .3, x - l * .4 - sway * .3, y + R * s + l * .5, e[0], e[1]); g.stroke(); Flat.dot(g, e, 4.5, P.red); }
@@ -165,9 +205,9 @@
       }
       if (lit !== null && this.o.name) {
         const p = this.litAt || litPos;
-        if (p) tag(g, this.o.name(lit), p[0], p[1], W, H, (p[2] || 6) + 12);
-      } else if (this.word && this.beam) {
-        tag(g, this.word, this.mouse ? this.mouse[0] : this.beam[0], this.beam[2], W, H, 14);
+        if (p) tag(g, this.o.name(lit), p[0], p[1], W, H, (p[2] || 6) + 10);
+      } else if (this.tip) {
+        tag(g, this.tip.title, this.tip.x, this.tip.y, W, H, this.tip.off, this.tip.sub);
       }
       return busy;
     }
@@ -179,12 +219,26 @@
       const piece = ([x, y], slack = 12) => { let best = null, d = 1e9; for (const f of this.seen) { const e = Math.hypot(f.X - x, f.Y - y) - f.r; if ((f.r > 1.2 || f.next) && e < slack && e < d) { d = e; best = f; } } return best; };
       /* the thread that goes out of the window leads down to what hangs from here */
       const down = ([x, y], slack = 10) => { const k = this.way.join(), l = k && this.lines.find(l => this.key(l.a) === k); if (!l) return null; const { a, b } = l, dx = b.X - a.X, dy = b.Y - a.Y, u = clamp(((x - a.X) * dx + (y - a.Y) * dy) / (dx * dx + dy * dy)); return Math.hypot(a.X + dx * u - x, a.Y + dy * u - y) < slack ? b : null; };
-      const word = ([x, y]) => { const B = this.beam; return !B || Math.abs(x - B[0]) > B[1] + 8 || y > B[2] + 12 || y < B[3] - 12 ? '' : y > B[2] - 12 ? 'Mathlib' : Proof.basis(o.axioms() ?? (o.rootAxioms ? o.rootAxioms() : null)); };
+      const findTip = ([x, y]) => {
+        const B = this.beam; if (!B) return null;
+        let best = null, d = 24;
+        for (const p of this.pins) {
+          if (y >= p.nail - 16 && y <= p.bar - 4) {
+            const dx = Math.abs(x - p.x);
+            if (dx < d) { d = dx; best = { ax: p.i, title: p.name, sub: axDesc(p.name), x: p.x, y: p.nail, off: p.r + 6 }; }
+          }
+        }
+        if (best) return best;
+        if (Math.abs(x - B[0]) <= B[1] + 8 && Math.abs(y - B[2]) <= 12) return { ax: -1, title: 'Mathlib', sub: 'External library foundation', x, y: B[2], off: 10 };
+        return null;
+      };
       const point = q => {
-        const f = q && !this.trip && (piece(q) || down(q)), i = f ? f.i : null, w = q && !f ? word(q) : '';
+        const f = q && !this.trip && (piece(q) || down(q)), i = f ? f.i : null, tp = q && !f ? findTip(q) : null, w = tp ? tp.title : '';
         el.style.cursor = f ? 'pointer' : '';
         this.litAt = f ? [f.X, f.Y, f.r] : null;
-        if (i !== this.lit || w !== this.word) { this.lit = i; this.word = w; o.point(i, w); this.wake(); }
+        const ch = i !== this.lit || w !== this.word || (tp?.ax !== this.tip?.ax) || (tp && tp.ax < 0);
+        this.lit = i; this.word = w; this.tip = tp;
+        if (ch) { o.point(i, w); this.wake(); }
       };
       /* untested: no thread is a point */
       const cross = (a, b) => { for (const { a: e, b: f } of this.lines) { const side = p => (p[0] - f.X) * (e.Y - f.Y) - (p[1] - f.Y) * (e.X - f.X), l = Math.hypot(e.X - f.X, e.Y - f.Y) || 1, s = side(a), t = side(b), u = ((b[0] - f.X) * (e.X - f.X) + (b[1] - f.Y) * (e.Y - f.Y)) / l / l; if (s * t < 0 && u > .03 && u < .97) { const k = this.key(e), h = this.hum.get(k) || { x: 0, v: 0 }; h.v += Math.max(-700, Math.min(700, (t - s) / l * 22)); this.hum.set(k, h); this.wake(); } } };
@@ -195,5 +249,5 @@
       el.addEventListener('keydown', e => keyWay(e, this.m, this.sel || [], o.pick));
     }
   }
-  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel; Tree.keyWay = keyWay; Tree.tag = tag;
+  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel; Tree.keyWay = keyWay; Tree.tag = tag; Tree.axDesc = axDesc;
 })(window);
