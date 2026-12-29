@@ -27,7 +27,7 @@
       if (!Solid.ok) throw 0;
       await load(code[1]); await load(code[2]);
       const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); box.append(c);
-      const w = new Solid.View(c, OBJ[box.dataset.o].make, { dpr: 1.6, map: 1024, wide: true, sway: .35, lift: .14, zoom: .86, pan: () => 0 }); for (let i = 0; i < 4; i++) { w.still(false, true); await frame(); }
+      const w = new Solid.View(c, OBJ[box.dataset.o].make, { dpr: 1.6, map: 1024, wide: true, sway: .35, lift: .14, zoom: .86, pan: () => 0 }); for (let i = 0; i < Solid.SETS; i++) { w.still(false, true); await frame(); }
       const cost = () => { w.still(false, true); Solid.sync(); const t = performance.now(); w.still(false, true); Solid.sync(); return performance.now() - t; }; if (cost() > 14) { w.taps = 1; w.o.dpr = 1.25; if (cost() > 24) throw 0; }
       v = w; state = 2; box.classList.add('live');
       if (at) look();
