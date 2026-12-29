@@ -15,13 +15,11 @@ async function title(t){
 }
 async function rail(t,w,h){
  await t.go('p/erdos_0835.html',80);
- await t.js("window.rail=document.querySelector('.details-rail');window.d=rail.querySelector('details');window.last=Array.from(rail.querySelectorAll('dd a')).at(-1)");
- assert.equal(await t.js('d.open'),w>1000);
+ await t.js("window.rail=document.querySelector('.details-rail');window.last=Array.from(rail.querySelectorAll('dd a')).at(-1)");
+ assert.equal(await t.js("rail.querySelector('details')===null"),true,'details rail should not collapse');
  if(w<=1000){
-  assert.equal(await t.js("rail.getBoundingClientRect().bottom<=document.querySelector('.body>.text').getBoundingClientRect().top+1"),true);
-  await t.js("d.querySelector('summary').focus()");await key(t,'Enter');
+  assert.equal(await t.js("rail.getBoundingClientRect().top>=document.querySelector('.body>.text').getBoundingClientRect().bottom-1"),true);
  }
- assert.equal(await t.js('d.open'),true);
  const pos=w>1000&&h>=1000?'sticky':'static';await wait(t,`getComputedStyle(rail).position===${JSON.stringify(pos)}`);
  if(pos==='sticky'){
   await t.js("rail.scrollIntoView({block:'start',behavior:'instant'});scrollBy({top:100,behavior:'instant'})");
@@ -32,12 +30,12 @@ async function rail(t,w,h){
 }
 async function citations(t){
  await t.go('p/erdos_0835.html',80);await t.js('document.fonts.ready.then(()=>true)');
- assert.equal(await t.js("document.querySelectorAll('.citation-entry details').length"),2);
- const sample="([b,d,code.parentElement].map(x=>{const r=x.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}))";
+ assert.equal(await t.js("document.querySelectorAll('.citation-entry').length"),2);
+ assert.equal(await t.js("document.querySelectorAll('.citation-entry details').length"),0,'BibTeX should not be collapsible');
+ const sample="([b,box,code.parentElement].map(x=>{const r=x.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}))";
  for(let i=0;i<2;i++){
-  await t.js(`window.d=document.querySelectorAll('.citation-entry details')[${i}];window.b=d.querySelector('.copy-code');window.statusNode=d.querySelector('[role=status]');window.code=d.querySelector('pre code');d.querySelector('summary').focus()`);
-  assert.equal(await t.js('d.open'),false);await key(t,'Enter');
-  assert.equal(await t.js('d.open&&b.offsetWidth>=40&&b.offsetHeight>=40'),true);
+  await t.js(`window.box=document.querySelectorAll('.citation-entry .code-block')[${i}];window.b=box.querySelector('.copy-code');window.statusNode=box.querySelector('[role=status]');window.code=box.querySelector('pre code')`);
+  assert.equal(await t.js('b.offsetWidth>=40&&b.offsetHeight>=40'),true);
   assert.equal(await t.js('code.parentElement.scrollWidth<=code.parentElement.clientWidth+1'),true);
   await t.js("b.scrollIntoView({block:'center',behavior:'instant'});b.focus()");
   const before=await t.js(sample),expected=await t.js('code.textContent');
@@ -45,11 +43,10 @@ async function citations(t){
   assert.equal(await t.js('navigator.clipboard.readText()'),expected);
   assert.equal(await t.js('document.activeElement===b'),true);assert.deepEqual(await t.js(sample),before);
   await wait(t,'statusNode.textContent===""');assert.deepEqual(await t.js(sample),before);
-  await t.js("d.querySelector('summary').focus()");await key(t,'Enter');
  }
- await t.js("d.querySelector('summary').focus()");await key(t,'Enter');await deny(t);
+ await deny(t);
  await t.js("document.execCommand=()=>false;b.scrollIntoView({block:'center',behavior:'instant'});b.focus()");
- const dims="([b,d,code.parentElement].map(x=>[x.offsetWidth,x.offsetHeight]))",before=await t.js(dims);
+ const dims="([b,box,code.parentElement].map(x=>[x.offsetWidth,x.offsetHeight]))",before=await t.js(dims);
  await key(t,'Enter');await wait(t,"statusNode.textContent==='Code selected. Use your copy command.'");
  assert.equal(await t.js('getSelection().toString()'),await t.js('code.textContent'));
  assert.equal(await t.js('document.activeElement===b'),true);assert.deepEqual(await t.js(dims),before);await grant();
@@ -65,9 +62,7 @@ async function noScripts(t){
  const remember=async()=>{for(const url of await t.js('Array.from(document.scripts,s=>s.src).filter(Boolean)'))disabled.add(' '+url)};
  await t.S('Emulation.setScriptExecutionDisabled',{value:true});
  await t.go('p/erdos_0835.html',80);await remember();
- for(const s of ['.details-rail details','.citation-entry details']){
-  await t.js(`window.d=document.querySelector(${JSON.stringify(s)});d.querySelector('summary').focus()`);assert.equal(await t.js('d.open'),false);await key(t,'Enter');assert.equal(await t.js('d.open'),true);
- }
+ assert.equal(await t.js("document.querySelector('.details-rail dl').checkVisibility()"),true);
  assert.equal(await t.js("document.querySelector('.citation-entry pre code').checkVisibility()"),true);
  await t.go('p/erdos_0835-proof.html',80);await remember();await t.js("document.querySelector('.reader-guide summary').focus()");await key(t,'Enter');
  assert.equal(await t.js("document.querySelector('.reader-guide').open&&document.querySelector('#axiom-evidence').checkVisibility()"),true);

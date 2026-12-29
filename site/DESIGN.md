@@ -18,20 +18,22 @@ second column.
    The short answer comes before the formal statement, then prior work and
    verification. State a limitation beside the claim it limits.
 2. **Sources beside the article.** Keep the reading measure at most 45rem;
-   put the source, proposer, year, exact status, provenance, authorship and
-   versioned verification facts in a quieter rail. On narrow screens its
-   disclosure precedes the article; on wide screens start it open beside the
-   text. A sticky rail is allowed only if it fits **whole** below the header.
-   Otherwise let it scroll with the document. No inner scrollbar for a facts
-   list, hidden final link or sticky overlay covering a focused element.
+   put the origin, verification coverage, authorship, source, proposer, year,
+   exact status and registry facts in an always-open rail beside the text
+   (below the article on narrow screens). A sticky rail is allowed only if it
+   fits **whole** below the header. Otherwise let it scroll with the document.
+   No inner scrollbar for a facts list, hidden final link or sticky overlay
+   covering a focused element.
 3. **Evidence, then further reading.** Name each paper and each development
    honestly; a submission bundle is not a registry acceptance. Citation
    controls belong to signed papers and keep any restriction in the README's
-   author line. A repository DOI never becomes a paper DOI. A collapsed
-   BibTeX disclosure keeps each reference legible and intact with JS off.
-   Wrap long identifiers visually without changing copied text. Related
-   questions form a compact reading list, not a second hero gallery. Separate
-   the closing authorship/priority notice from repository and policy links.
+   author line. A repository DOI never becomes a paper DOI. Each BibTeX block
+   sits in a framed flat box with its copy action integrated in its bar, intact
+   with JS off, and only multiple papers are separated by a rule. Wrap long
+   identifiers visually without changing copied text. Related problems show
+   a full-width row of cards in the catalogue style, ranked by relation.
+   Separate the closing authorship/priority notice from repository and policy
+   links.
 
 ### Interaction and release checks
 
@@ -40,15 +42,18 @@ second column.
   destinations and native buttons or summaries for actions; a tab stop is for
   something the reader can do. Follow `target-size` below, leave space
   between neighbouring actions, and never rely on hover for meaning.
-- Keep visible keyboard focus in both themes and on the entire row that
-  receives the click. Enter/Space opens disclosures; clipboard success or
-  failure is announced once without widening the toolbar or moving focus.
-  If clipboard access fails, the original text is still selectable.
-- A proof viewer opens on the selected declaration. Keep the route back to
-  the question and its verification scope accessible in short landscape.
-  Group file, dependencies, search and navigation by purpose; put supporting
-  details behind a named control on small screens rather than stacking
-  toolbars over the code. Selected, disabled and focused are distinct states.
+- Keep keyboard navigation limited to intentional app shortcuts (search inputs,
+  Escape, arrow keys, `/` and `?`) without browser Tab-focus cycling or global
+  blue focus outlines; search fields show an inset ink border on focus.
+  Clipboard success or failure is announced once without widening the toolbar or
+  moving focus. If clipboard access fails, the original text is still selectable.
+- A proof viewer opens on the selected declaration with the whole-proof
+  dependency DAG active by default and the piece-by-piece mobile beside it.
+  Keep a compact route back to the problem accessible at all sizes, and place
+  the verification scope, exact axiom audit, colour legend and keys inside the
+  Guide disclosure. Group file, dependencies, search and navigation by purpose
+  without stacking redundant header rows over the code. Selected, disabled and
+  focused are distinct states.
   For a reported declaration show the exact set (including an explicitly
   empty set). For a synthetic root label the union of reported heads; if a
   report is absent, mark it unknown. The link opens evidence included in the
@@ -182,7 +187,7 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 ## Objects in space
 
 - ✓ `picture-first` A problem page opens with a picture of its object. The 3D code is loaded only when somebody reaches for it, its first frame is the same as the picture, and it goes away again on a machine that cannot draw it with ease.
-- Only the drawing accepts a turn. Its title and caption remain ordinary selectable text. Arrow keys turn a focused figure; a small keyboard-only mark identifies it instead of outlining the canvas. A device without 3D keeps a named, noninteractive picture.
+- Only the drawing accepts a turn. Its title and caption remain ordinary selectable text. Arrow keys turn a focused figure without overlaying a badge or outlining the canvas. A device without 3D keeps a named, noninteractive picture.
 - ✓ `same-light` The light on an object does not depend on the place on the screen or on whether it moves. No noise, no cheaper light in motion: both flicker.
 - The shadow on the floor is computed once and lies on the floor. It is soft, and softer the higher the thing that casts it.
 - ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.

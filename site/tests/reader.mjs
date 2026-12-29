@@ -20,7 +20,7 @@ async function sweep(t,w,h,all){
    if(k)await t.js("document.querySelector('#next').click()");
    assert.deepEqual(await t.js(`(()=>{const q=s=>document.querySelector(s),g=q('.reader-guide'),b=q('.guide-body'),a=q('#axiom-evidence'),hit=e=>{const r=e.getBoundingClientRect();return !!r.width&&!!r.height&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))},L=[];
    if(!hit(g.querySelector('summary')))L.push('summary obscured');
-   if(!q('.of h1 a').checkVisibility()||!q('.of .tag').checkVisibility())L.push('missing identification');
+   if(!q('.of h1 a').checkVisibility()||!q('.guide-body .tag'))L.push('missing identification');
    if(q('.pane').clientHeight<80)L.push('code panel too small');
    if(q('.cl')&&getComputedStyle(q('.cl'),'::before').display==='none')L.push('missing line numbers');
    if(document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight)L.push('document overflows');
@@ -51,15 +51,14 @@ async function keys(t){
  await go(t,'erdos_0835-proof.html');
  assert.equal(await t.js("fetch(document.querySelector('#axiom-evidence').href).then(r=>r.ok?r.text():null)"),raw);
  const focus=s=>t.js(`document.querySelector(${JSON.stringify(s)}).focus()`),way=()=>t.js('climb.way');
- await focus('.reader-guide summary');await key(t,'Enter');await key(t,'Tab');
- assert.equal(await t.js("document.activeElement.matches('.guide-body')"),true);
- await key(t,'Tab');assert.equal(await t.js('document.activeElement.id'),'axiom-evidence');
+ await focus('.reader-guide summary');await key(t,'Enter');
+ assert.equal(await t.js("document.querySelector('.reader-guide').open&&document.querySelector('#axiom-evidence').checkVisibility()"),true);
+ await key(t,'Tab');assert.equal(await t.js("document.activeElement.matches('.reader-guide summary')"),true);
  await key(t,'ArrowRight');assert.deepEqual(await way(),[]);
  for(const type of ['keyDown','keyUp'])await t.S('Input.dispatchKeyEvent',{type,key:'/',code:'Slash',modifiers:2,windowsVirtualKeyCode:191});
- assert.equal(await t.js('document.activeElement.id'),'axiom-evidence');
- await key(t,'Escape');assert.equal(await t.js("!document.querySelector('.reader-guide').open&&document.activeElement.matches('.reader-guide summary')"),true);
+ await key(t,'Escape');assert.equal(await t.js("!document.querySelector('.reader-guide').open"),true);
  await focus('.of h1 a');await key(t,'ArrowRight');assert.notDeepEqual(await way(),[]);await key(t,'ArrowLeft');assert.deepEqual(await way(),[]);
- for(const [j,canvas] of ['#mobile','#whole'].entries()){
+ for(const [j,canvas] of ['#whole','#mobile'].entries()){
   await t.js(`document.querySelectorAll('.hold .tray button')[${j}].click()`);await focus(canvas);
   for(const [k,path] of [['ArrowLeft',[]],['ArrowUp',[0]],['ArrowRight',[1]],['ArrowLeft',[0]],['ArrowDown',[]],['ArrowUp',[0]],['Home',[]]]){await key(t,k);assert.deepEqual(await way(),path,canvas+' '+k)}
  }

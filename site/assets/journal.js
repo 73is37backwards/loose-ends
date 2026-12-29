@@ -3,10 +3,9 @@
 // no trapped wheel, clipped entries or extra keyboard traversal to its links.
 const rail = document.querySelector('.details-rail');
 if (rail) {
-  const details = rail.querySelector('details'), wide = matchMedia('(min-width:1001px)');
+  const wide = matchMedia('(min-width:1001px)');
   const measure = () => rail.toggleAttribute('data-fits',
-    wide.matches && details.open && rail.offsetHeight + 48 <= document.documentElement.clientHeight);
-  details.open = wide.matches;
+    wide.matches && rail.offsetHeight + 48 <= document.documentElement.clientHeight);
   new ResizeObserver(measure).observe(rail);
   addEventListener('resize', measure);
   measure();

@@ -57,14 +57,14 @@ def code_block(text, language="", label="Copy code"):
     # Their natural sizes reserve the control's footprint, even after text zoom.
     labels = "".join(f'<span class="copy-{state}">{word}</span>' for state, word in
                      (("idle", "Copy"), ("done", "Copied"), ("manual", "Selected")))
-    heading = "" if lang == "BibTeX" else esc(language or "Code")
+    heading = esc(language or "Code")
     tools = (f'<div class="code-tools"><span class="code-caption"><span>{heading}</span>'
              '<span class="manual-hint" aria-hidden="true">Use your copy command.</span></span>'
              f'<button type="button" class="btn line copy-code" aria-label="{esc(label)}">'
              f'<span class="copy-label" aria-hidden="true">{labels}</span></button>'
              '<span role="status" class="sr copy-status" aria-atomic="true"></span></div>')
     pre = f'<pre><code{code_class} translate="no">{esc(text)}</code></pre>'
-    return '<div class="code-block">' + (pre + tools if lang == "BibTeX" else tools + pre) + '</div>'
+    return '<div class="code-block">' + tools + pre + '</div>'
 
 
 def md(t, base):
@@ -176,6 +176,9 @@ def card(d, up=""):
     data = "" if up else f' data-s="{s}" data-outcome="{d["outcome"]}" data-field="{d["field"]}" data-year="{d["year"] or ""}" data-level="{d["level"]}" data-origin="{d["origin"]}" data-author="{esc(d["by"])}" data-who="{esc(d["who"].strip("-"))}"{" data-play" if s in PLAY else ""}'
     return f'<a class="card" href="{"" if up else "p/"}{s}.html" {tint(d)}{data}><span class="pic">{pic(d["obj"], up)}</span><span class="tag {d["outcome"].lower()}">{status_name(d)}{HAS if s in PLAY else ""}</span><span class="t"><span class="q">{esc(d["q"])}</span><span class="by" translate="no">{esc(", ".join(x for x in (str(d["year"] or ""), d["who"].split(";")[0].strip("-")) if x))}</span><span class="by">{esc(scope_note(d))}</span></span></a>'
 
+def posers(d):
+    raw = re.sub(r"recorded by|and others|\(\d+\)", "", d["who"].strip("-"))
+    return {x.strip().lower() for x in re.split(r"[,;]", raw) if x.strip()}
 def problem(s):
     d = meta[s]; base = f"problems/{s}"; files = []
     if s in PLAY: files.append(f'<a class="btn" href="../{PLAY[s]["page"]}.html">Play with it</a>')
@@ -186,21 +189,27 @@ def problem(s):
     if s in TREES: files.append(f'<a class="btn line" href="{s}-proof.html">Explore Lean proof</a>')
     elif d["lean"]: files.append(f'<a class="btn line" href="{GH}tree/main/{base}/lean">Lean development</a>')
     files.append(f'<a class="btn line" href="{GH}tree/main/{base}">All files</a>')
-    near = [x for x in order if x != s and meta[x]["field"] == d["field"]]; near.sort(key=lambda x: (meta[x]["who"] != d["who"], abs((meta[x]["year"] or 0) - (d["year"] or 0)), x))
-    near = (near or [x for x in order if x != s])[:2]
-    related = "".join(f'<li><a href="{x}.html">{esc(meta[x]["q"])}</a></li>' for x in near)
-    nearby_field = near and all(meta[x]["field"] == d["field"] for x in near)
+    who = posers(d)
+    near = sorted((x for x in order if x != s), key=lambda x: (
+        0 if d.get("later") == x or meta[x].get("later") == s else 1,
+        0 if who and (who & posers(meta[x])) else 1,
+        0 if meta[x]["field"] == d["field"] else 1,
+        abs((meta[x]["year"] or 0) - (d["year"] or 0)),
+        x,
+    ))[:4]
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
     answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
     # The explicit classification covers the indexed statement, not all remarks in the files.
     detail = d.get("check", "")
     how = f'<p class="how">{inline(detail.rstrip(".") + ".", ".")}</p>' if detail and detail != "Lean" else ""
-    facts = [("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"),
+    review = f'{esc(citation_status(d))} · {inline(d["author"], base)}' if d["by"] else esc(citation_status(d))
+    facts = [("Origin", esc(d["origin"])),
+             ("Verification", esc(d["level"])),
+             ("Authorship", review),
+             ("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"),
              ("Source year", d["year"] or "Not recorded"), ("Field", d["field"]),
              ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)),
              ("Source", inline(d["source"], base))]
-    if d["by"]:
-        facts.append(("Author of the result", inline(d["author"], base)))
     environment = ""
     if d["lean"]:
         environment = (f'<p class="environment">Proof environment: <a href="{GH}blob/main/lean-toolchain">Lean {esc(TOOLCHAIN.removeprefix("v"))}</a>'
@@ -220,19 +229,19 @@ def problem(s):
         entries = []
         for a in articles:
             archive = f' · <a href="https://doi.org/{esc(a["doi"])}">Zenodo preprint archive</a>' if a["doi"] else ""
-            entries.append(f'<div class="citation-entry"><p><a href="{esc(a["url"])}">{esc(a["title"])}</a></p>'
+            entries.append(f'<div class="citation-entry"><p><a href="{esc(a["url"])}">{a["html_title"]}</a></p>'
                            f'<p class="credit">{esc(a["author"])} · {esc(a["year"])}{archive}</p>'
-                           '<details><summary>BibTeX</summary>' + code_block(metadata.bibtex(a), "BibTeX", "Copy citation") + '</details></div>')
+                           + code_block(metadata.bibtex(a), "BibTeX", "Copy citation") + '</div>')
         citations = '<section class="citations"><h2>' + ('Cite this paper' if len(entries) == 1 else 'Cite these papers') + '</h2>' + "".join(entries) + '</section>'
 
     page = head(esc(title) + " · Loose Ends", esc(d["q"] + " " + words), "../", extra=("journal", "model-input")) + f"""<main id="main">
-<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{status_name(d)}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><p class="formal">{esc(d["origin"])} · {esc(scope_note(d))}</p><div class="row">{"".join(files)}</div></div>
+<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{status_name(d)}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
 <figure class="model-figure"><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/models/core.js ../assets/models/{d["obj"]}.js" style="{G[d["obj"]]["place"]}"><div class="model-control" role="img" aria-labelledby="model-caption">{hero(d["obj"])}</div></div><figcaption><span id="model-caption">{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</span><span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span></figcaption></figure></div>
-<div class="wrap body"><aside class="details-rail" aria-label="Problem details"><details><summary>Source &amp; details</summary><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></details></aside><div class="text">{answer}
+<div class="wrap body"><div class="text">{answer}
 <section><h2>Statement and result</h2>{md(d["st"], base)}</section>
 {f'<section><h2>Prior work</h2>{md(d["prior"], base)}</section>' if d["prior"] else ""}
-<section><h2>Verification</h2>{how}{md(d["ver"], base)}{environment}</section>{citations}</div></div>
-<nav class="wrap more" aria-labelledby="related-title"><div><h2 id="related-title">{"More in " + d["field"].lower() if nearby_field else "Related problems"}</h2><a href="../problems.html">All problems</a></div><ul>{related}</ul></nav></main>
+<section><h2>Verification</h2>{how}{md(d["ver"], base)}{environment}</section>{citations}</div><aside class="details-rail" aria-label="Problem details"><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)}</dl></aside></div>
+<nav class="wrap more" aria-labelledby="related-title"><h2 id="related-title">More problems</h2><div class="cards">{"".join(card(meta[x], "../") for x in near)}</div></nav></main>
 """ + FOOT + "</body></html>\n"
     page = page.replace('<meta name="generator"', metadata.citation_head(articles) + '<meta name="generator"')
     write(f"p/{s}.html", page)
@@ -253,18 +262,21 @@ def first(s, T):
     exact = "Axioms not audited for this piece" if ax is None else "Audited axioms: " + ", ".join(ax) if ax else "No axioms (audited)"
     subject = ("Headline audit incomplete" if ax is None else "Union of audited headlines") if many else p["n"]
     detail = "Some headlines have no report; the union is unknown." if many and ax is None else exact
-    guide = f'''<details class="reader-guide"><summary>Reader guide</summary>
-<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide"><h3>Axiom evidence</h3><p id="audit-subject"{"" if many else ' translate="no"'}>{esc(subject)}</p><p id="audit-set">{esc(detail)}</p><a id="axiom-evidence" href="../axioms.txt" title="{esc(exact)}">Read the audit report</a>
-<h3>Keyboard shortcuts</h3><dl class="guide-keys">
-<div><dt>Reader</dt><dd><kbd>/</kbd> Find a declaration. <kbd>←</kbd> Back. <kbd>→</kbd> Next. These arrows apply outside the graph, search field and open guide.</dd></div>
-<div id="graph-keys"><dt>Graph</dt><dd><kbd>↑</kbd> First dependency. <kbd>↓</kbd> Parent. <kbd>←</kbd> <kbd>→</kbd> Siblings. <kbd>Home</kbd> Result.</dd></div>
-<div><dt>Lists</dt><dd><kbd>↑</kbd> <kbd>↓</kbd> Move through declarations.</dd></div>
-<div><dt>Search</dt><dd><kbd>Enter</kbd> Open the first match. <kbd>Esc</kbd> Clear the field; press again to leave search.</dd></div>
-<div><dt>Guide</dt><dd><kbd>Esc</kbd> Close this guide.</dd></div>
+    dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[meta[s]["outcome"]]
+    d = meta[s]
+    tag_cls = "partial" if d["scope"] != "lean" or d["outcome"] == "Partial" else d["outcome"].lower()
+    guide = f'''<details class="reader-guide"><summary>Guide<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide"><p class="tag {tag_cls}">{esc(d["level"])}</p><h3>Axioms</h3><p id="audit-subject"{"" if many else ' translate="no"'}>{esc(subject)}</p><p id="audit-set">{esc(detail)}</p><a id="axiom-evidence" href="../axioms.txt" title="{esc(exact)}">Read the audit report</a>
+<h3>Colours</h3><ul class="guide-legend"><li><i class="{dot}"></i>Result</li><li><i class="sun"></i>Used more than once</li><li><i class="blue"></i>Used once</li><li><i class="ink"></i>Hangs from Mathlib</li><li><i class="def"></i>Definition</li><li><i class="beam"></i>Mathlib &amp; axioms</li></ul>
+<h3>Keys</h3><dl class="guide-keys">
+<div><dt>Reader</dt><dd><span><kbd>/</kbd> Find</span><span><kbd>?</kbd> Guide</span><span><kbd>←</kbd> <kbd>→</kbd> Back, Next</span></dd></div>
+<div id="graph-keys"><dt>Graph</dt><dd><span><kbd>↑</kbd> Dependency</span><span><kbd>↓</kbd> Parent</span><span><kbd>←</kbd> <kbd>→</kbd> Siblings</span><span><kbd>Home</kbd> Result</span></dd></div>
+<div><dt>Lists</dt><dd><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span></dd></div>
+<div><dt>Panels</dt><dd><span><kbd>Esc</kbd> Close</span></dd></div>
 </dl></div></details>'''
     off = " disabled"
     tray = "".join(f'<button type="button" aria-pressed="{"true" if k == many else "false"}"{off if no else ""}>{x}</button>' for k, (x, no) in enumerate([("Its file", many), (f"Hangs from {up or 'Mathlib'}", not up), (f"Holds {down}", not down)]))
-    return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, guide, tray, f"{0 if many else 1} of {n}", off if n + many == 1 else ""
+    return f'<h2{"" if many else ' translate="no"'}>{name}</h2>', where, guide, tray, off if n + many == 1 else ""
 def proof(s):
     """the page that shows what a proof in Lean hangs from. Reading the code takes a while, so what was read stays until the code changes"""
     d = meta[s]; T = READ[s]
@@ -273,14 +285,14 @@ def proof(s):
     for f in json.loads(T["text"])["files"]: OUT["assets/t/" + trees.leaf(f)] = (ROOT / f).read_text()      # the files that the page shows beside the mobile
     dot = {"Proved": "leaf", "Refuted": "red", "Partial": "leaf"}[d["outcome"]]
     # one screen that does not scroll: no foot, and the bar at the top takes its own place
-    title, where, guide, tray, spot, last = first(s, T)
+    title, where, guide, tray, last = first(s, T)
     page = head(esc("Lean development: " + d["title"].replace("$", "").replace("_", "")) + " · Loose Ends", esc(f"{d['level']}. {d['q']} {told}; dependencies read from Lean code. See the problem page for exact verification scope."), "../", extra=("proof", "tree", "climb"), base=FLAT).replace('<html lang="en">', '<html lang="en" class="app">').replace('class="nav"', f'class="nav solid" {tint(d)}')
     write(f"p/{s}-proof.html", page + f"""<main id="main" {tint(d)}><div class="climb" id="proof" data-tree="../assets/t/{s}.json" data-at="{GH}blob/main/" data-code="{GH}tree/main/problems/{s}/lean" data-colour="{dot}"{" data-loose" if d["outcome"] == "Partial" else ""}>
-<section id="piece" aria-label="The Lean code"><div class="of"><p class="tag {"partial" if d["scope"] != "lean" or d["outcome"] == "Partial" else d["outcome"].lower()}">{esc(d["level"])}</p><h1><a href="{s}.html" title="Read the problem and its verification scope">{esc(d["q"])}</a></h1>{guide}</div>
-<div class="about" aria-live="polite">{title}</div><p class="place">{where}</p><div class="tray" role="group" aria-label="What to read">{tray}<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button></div><div class="pane" tabindex="0" role="region" aria-label="What is read"></div></section>
-<div class="sight"><canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"></canvas><canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden></canvas></div>
-<div class="hold"><div class="tray" role="group" aria-label="How much of the proof"><button type="button" aria-pressed="true">Piece by piece</button><button type="button" aria-pressed="false">The whole proof</button></div><p id="spot">{spot}</p>
-<div class="steer"><button class="btn line" type="button" id="home" disabled><i class="{dot}"></i>Back to the result</button><button class="btn line" type="button" id="back" disabled>Back</button><button class="btn line" type="button" id="next"{last}>Next</button></div></div>
+<section id="piece" aria-label="The Lean code"><div class="piece-head"><div class="about" aria-live="polite">{title}</div></div>
+<div class="piece-bar"><div class="tray" role="group" aria-label="What to read">{tray}<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button></div><p class="place">{where}</p><div class="of"><h1><a href="{s}.html" title="{esc(d["q"])}">Problem</a></h1>{guide}</div></div><div class="pane" tabindex="0" role="region" aria-label="What is read"></div></section>
+<div class="sight"><canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"></canvas><canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden></canvas></div>
+<div class="hold"><div class="tray" role="group" aria-label="How much of the proof"><button type="button" aria-pressed="true">Whole proof</button><button type="button" aria-pressed="false">Piece by piece</button></div>
+<div class="steer" role="group" aria-label="Step through proof"><button class="btn line" type="button" id="home" disabled><i class="{dot}"></i>Result</button><button class="btn line" type="button" id="back" disabled>Back</button><button class="btn line" type="button" id="next"{last}>Next</button></div></div>
 </div></main>
 </body></html>
 """)

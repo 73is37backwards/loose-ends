@@ -75,14 +75,30 @@ def tex_field(text, name):
     raise ValueError(f"unclosed TeX field {name}")
 
 
-def tex_text(t):
-    t = re.sub(r"\\\((.*?)\\\)|\$([^$]+)\$", lambda m: math_text(mathml(m[1] or m[2])), t, flags=re.S)
+def tex_accents(t):
     accents = {"'": "\u0301", "H": "\u030b", "`": "\u0300", '"': "\u0308", "v": "\u030c"}
     t = re.sub(r"\\(['H`\"v])(?:\{([A-Za-z])\}|([A-Za-z]))", lambda m: unicodedata.normalize("NFC", (m[2] or m[3]) + accents[m[1]]), t)
     t = t.replace("\\\\", " ").replace("\\#", "#").replace("\\&", "&")
     if "\\" in t:
         raise ValueError(f"unknown text TeX in citation: {t!r}")
     return " ".join(t.split())
+
+
+def tex_text(t):
+    t = re.sub(r"\\\((.*?)\\\)|\$([^$]+)\$", lambda m: math_text(mathml(m[1] or m[2])), t, flags=re.S)
+    return tex_accents(t)
+
+
+def tex_html(t):
+    keep = []
+    def put(h):
+        keep.append(h)
+        return f"\x00{len(keep) - 1}\x00"
+    t = re.sub(r"\\\((.*?)\\\)|\$([^$]+)\$", lambda m: put(mathml(m[1] or m[2])), t, flags=re.S)
+    t = html.escape(tex_accents(t), quote=False)
+    while "\x00" in t:
+        t = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m[1])], t)
+    return t
 
 
 def papers(root, d):
@@ -107,6 +123,7 @@ def papers(root, d):
             raise ValueError(f"{tex}: author differs from README")
         raw_title = tex_field(source, "title")
         title = tex_text(raw_title)
+        html_title = tex_html(raw_title)
         dates = [datetime.strptime(m, "%d %B %Y").date().isoformat() for m in
                  re.findall(r"\b\d{1,2} [A-Z][a-z]+ \d{4}\b", tex_field(source, "date"))]
         if not dates:
@@ -115,7 +132,8 @@ def papers(root, d):
         doi = re.search(r"\[Zenodo preprint\]\(https://doi.org/([^\s)]+)\)", readme)
         doi = doi[1] if doi and len(list(folder.glob("*.pdf"))) == 1 else None
         url = f"https://raw.githubusercontent.com/73is37backwards/loose-ends/main/problems/{d['slug']}/{pdf.name}"
-        found.append(dict(title=title, tex_title=raw_title.replace("\\\\", " "), author=author, year=year, dates=dates, url=url, doi=doi,
+        clean_tex = " ".join(raw_title.replace("\\\\", " ").split())
+        found.append(dict(title=title, html_title=html_title, tex_title=clean_tex, author=author, year=year, dates=dates, url=url, doi=doi,
                           key=d['slug'] + ("_" + tex.stem if tex.stem != "paper" else ""), filename=pdf.name))
     return found
 

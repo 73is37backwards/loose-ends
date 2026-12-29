@@ -1602,7 +1602,6 @@ tour.html 644
 </msubsup>
 </mrow>
 </math> of a_b &amp; more</p>
-<p class="formal">Goes beyond earlier answers · Headline in Lean · Signed result</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/alpha/paper.pdf">Read the paper</a>
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/alpha/lean">Lean development</a>
@@ -1623,38 +1622,6 @@ tour.html 644
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>Erdős, Turán; after Gauss</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>1950</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved, <em>fully</em>
-</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>Erdős, <a href="https://example.org/a_(b)">Problem 1</a>, <a href="https://arxiv.org/abs/1234.56789">https://arxiv.org/abs/1234.56789</a> and <a href="https://doi.org/10.1000/xyz_1">https://doi.org/10.1000/xyz_1</a>.</dd>
-</div>
-<div>
-<dt>Author of the result</dt>
-<dd>Zoë O’Neill</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
@@ -1964,21 +1931,10 @@ theorem x : 1 &lt; 2</code>
 <a href="https://raw.githubusercontent.com/73is37backwards/loose-ends/main/problems/alpha/paper.pdf">A test of sums</a>
 </p>
 <p class="credit">Zoë O’Neill · 2026</p>
-<details>
-<summary>BibTeX</summary>
 <div class="code-block">
-<pre>
-<code class="language-BibTeX" translate="no">@misc{alpha,
-  author = {Zoë O’Neill},
-  title = {A test of sums},
-  year = {2026},
-  url = {https://raw.githubusercontent.com/73is37backwards/loose-ends/main/problems/alpha/paper.pdf}
-}</code>
-</pre>
 <div class="code-tools">
 <span class="code-caption">
-<span>
-</span>
+<span>BibTeX</span>
 <span class="manual-hint" aria-hidden="true">Use your copy command.</span>
 </span>
 <button type="button" class="btn line copy-code" aria-label="Copy citation">
@@ -1991,25 +1947,110 @@ theorem x : 1 &lt; 2</code>
 <span role="status" class="sr copy-status" aria-atomic="true">
 </span>
 </div>
+<pre>
+<code class="language-BibTeX" translate="no">@misc{alpha,
+  author = {Zoë O’Neill},
+  title = {A test of sums},
+  year = {2026},
+  url = {https://raw.githubusercontent.com/73is37backwards/loose-ends/main/problems/alpha/paper.pdf}
+}</code>
+</pre>
 </div>
-</details>
 </div>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>Goes beyond earlier answers</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Headline in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Signed result · Zoë O’Neill</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>Erdős, Turán; after Gauss</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>1950</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved, <em>fully</em>
+</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Erdős, <a href="https://example.org/a_(b)">Problem 1</a>, <a href="https://arxiv.org/abs/1234.56789">https://arxiv.org/abs/1234.56789</a> and <a href="https://doi.org/10.1000/xyz_1">https://doi.org/10.1000/xyz_1</a>.</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="gamma.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Gamma, an earlier step</span>
+<span class="by" translate="no">
+</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="zeta.html">Is zeta true?</a>
-</li>
-<li>
-<a href="beta.html">Is beta true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -2141,7 +2182,6 @@ theorem x : 1 &lt; 2</code>
 </mrow>
 </math>
 </p>
-<p class="formal">New here · Written proof and checks · Unsigned result</p>
 <div class="row">
 <a class="btn" href="../third.html">Play with it</a>
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/blob/main/problems/beta/a_paper_2.pdf">Read the paper</a>
@@ -2163,33 +2203,6 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>Turán</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>1952</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Refuted</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>Turán, 1952</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
@@ -2219,20 +2232,95 @@ theorem x : 1 &lt; 2</code>
 <p>A program.</p>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Written proof and checks</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>Turán</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>1952</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Refuted</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Turán, 1952</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by" translate="no">2020, A, B, C</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
-</li>
-<li>
-<a href="zeta.html">Is zeta true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -2348,7 +2436,6 @@ theorem x : 1 &lt; 2</code>
 <p class="tag partial">Partial</p>
 <h1>Is delta true?</h1>
 <p class="formal">Delta</p>
-<p class="formal">New here · Headline in Lean · Signed papers</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/delta">All files</a>
 </div>
@@ -2367,37 +2454,6 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>Erdős</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>1900</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Partial</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>Erdős 1900</dd>
-</div>
-<div>
-<dt>Author of the result</dt>
-<dd>A. Person (the first half)</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>What is known here</h2>
@@ -2436,20 +2492,96 @@ theorem x : 1 &lt; 2</code>
 <p>Mixed.</p>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Headline in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Signed papers · A. Person (the first half)</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>Erdős</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>1900</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Partial</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>Erdős 1900</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by" translate="no">2020, A, B, C</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
-</li>
-<li>
-<a href="beta.html">Is beta true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -2565,7 +2697,6 @@ theorem x : 1 &lt; 2</code>
 <p class="tag proved">Proved</p>
 <h1>Is epsilon true?</h1>
 <p class="formal">Epsilon</p>
-<p class="formal">New here · Written proof and checks · Unsigned result</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/epsilon">All files</a>
 </div>
@@ -2584,33 +2715,6 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>A, B, C</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>2020</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>a talk, 2020</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
@@ -2633,20 +2737,96 @@ theorem x : 1 &lt; 2</code>
 <p>Paper.</p>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Written proof and checks</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>A, B, C</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>2020</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>a talk, 2020</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="zeta.html">Is zeta true?</a>
-</li>
-<li>
-<a href="beta.html">Is beta true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -2769,7 +2949,6 @@ theorem x : 1 &lt; 2</code>
 </mrow>
 </math>
 </p>
-<p class="formal">New here · Partly in Lean · Unsigned result</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/eta_0007">All files</a>
 </div>
@@ -2788,33 +2967,6 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>Kolmogorov</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>Not recorded</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Probability</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Proved</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>a book, 2001</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
@@ -2855,20 +3007,97 @@ theorem x : 1 &lt; 2</code>
 </ul>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Partly in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>Kolmogorov</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Probability</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Proved</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>a book, 2001</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">Related problems</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="gamma.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Gamma, an earlier step</span>
+<span class="by" translate="no">
+</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
+<a class="card" href="iota.html" style="--t:var(--geometry)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is iota true?</span>
+<span class="by" translate="no">1948, Moser, Moser</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="delta.html">Is delta true?</a>
-</li>
-<li>
-<a href="iota.html">Is iota true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -2984,7 +3213,6 @@ theorem x : 1 &lt; 2</code>
 <p class="tag proved">Proved</p>
 <h1>Gamma, an earlier step</h1>
 <p class="formal">Gamma, an earlier step</p>
-<p class="formal">Goes beyond earlier answers · Headline in Lean · Unsigned result</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/gamma">All files</a>
 </div>
@@ -3003,33 +3231,6 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
-<aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
-<dl>
-<div>
-<dt>Posed by</dt>
-<dd>Not recorded</dd>
-</div>
-<div>
-<dt>Source year</dt>
-<dd>Not recorded</dd>
-</div>
-<div>
-<dt>Field</dt>
-<dd>Number theory</dd>
-</div>
-<div>
-<dt>Status</dt>
-<dd>Partial</dd>
-</div>
-<div>
-<dt>Source</dt>
-<dd>nobody knows</dd>
-</div>
-</dl>
-</details>
-</aside>
 <div class="text">
 <section class="answer">
 <h2>The answer</h2>
@@ -3052,20 +3253,96 @@ theorem x : 1 &lt; 2</code>
 <p>By hand.</p>
 </section>
 </div>
+<aside class="details-rail" aria-label="Problem details">
+<dl>
+<div>
+<dt>Origin</dt>
+<dd>Goes beyond earlier answers</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Headline in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
+<div>
+<dt>Posed by</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Source year</dt>
+<dd>Not recorded</dd>
+</div>
+<div>
+<dt>Field</dt>
+<dd>Number theory</dd>
+</div>
+<div>
+<dt>Status</dt>
+<dd>Partial</dd>
+</div>
+<div>
+<dt>Source</dt>
+<dd>nobody knows</dd>
+</div>
+</dl>
+</aside>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="delta.html">Is delta true?</a>
-</li>
-<li>
-<a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -3180,80 +3457,122 @@ theorem x : 1 &lt; 2</code>
 <main id="main" style="--t:var(--geometry)">
 <div class="climb" id="proof" data-tree="../assets/t/iota.json?v=fc3e1a" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean" data-colour="red">
 <section id="piece" aria-label="The Lean code">
-<div class="of">
-<p class="tag refuted">Headline in Lean</p>
-<h1>
-<a href="iota.html" title="Read the problem and its verification scope">Is iota true?</a>
-</h1>
-<details class="reader-guide">
-<summary>Reader guide</summary>
-<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
-<h3>Axiom evidence</h3>
-<p id="audit-subject">Union of audited headlines</p>
-<p id="audit-set">Audited axioms: propext</p>
-<a id="axiom-evidence" href="../axioms.txt" title="Audited axioms: propext">Read the audit report</a>
-<h3>Keyboard shortcuts</h3>
-<dl class="guide-keys">
-<div>
-<dt>Reader</dt>
-<dd>
-<kbd>/</kbd> Find a declaration. <kbd>←</kbd> Back. <kbd>→</kbd> Next. These arrows apply outside the graph, search field and open guide.</dd>
-</div>
-<div id="graph-keys">
-<dt>Graph</dt>
-<dd>
-<kbd>↑</kbd> First dependency. <kbd>↓</kbd> Parent. <kbd>←</kbd> <kbd>→</kbd> Siblings. <kbd>Home</kbd> Result.</dd>
-</div>
-<div>
-<dt>Lists</dt>
-<dd>
-<kbd>↑</kbd> <kbd>↓</kbd> Move through declarations.</dd>
-</div>
-<div>
-<dt>Search</dt>
-<dd>
-<kbd>Enter</kbd> Open the first match. <kbd>Esc</kbd> Clear the field; press again to leave search.</dd>
-</div>
-<div>
-<dt>Guide</dt>
-<dd>
-<kbd>Esc</kbd> Close this guide.</dd>
-</div>
-</dl>
-</div>
-</details>
-</div>
+<div class="piece-head">
 <div class="about" aria-live="polite">
 <h2>The result</h2>
 </div>
-<p class="place">
-<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean">On GitHub</a>
-</p>
+</div>
+<div class="piece-bar">
 <div class="tray" role="group" aria-label="What to read">
 <button type="button" aria-pressed="false" disabled>Its file</button>
 <button type="button" aria-pressed="true">Hangs from 2</button>
 <button type="button" aria-pressed="false" disabled>Holds 0</button>
 <button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
+<p class="place">
+<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean">On GitHub</a>
+</p>
+<div class="of">
+<h1>
+<a href="iota.html" title="Is iota true?">Problem</a>
+</h1>
+<details class="reader-guide">
+<summary>Guide<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</summary>
+<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
+<p class="tag refuted">Headline in Lean</p>
+<h3>Axioms</h3>
+<p id="audit-subject">Union of audited headlines</p>
+<p id="audit-set">Audited axioms: propext</p>
+<a id="axiom-evidence" href="../axioms.txt" title="Audited axioms: propext">Read the audit report</a>
+<h3>Colours</h3>
+<ul class="guide-legend">
+<li>
+<i class="red">
+</i>Result</li>
+<li>
+<i class="sun">
+</i>Used more than once</li>
+<li>
+<i class="blue">
+</i>Used once</li>
+<li>
+<i class="ink">
+</i>Hangs from Mathlib</li>
+<li>
+<i class="def">
+</i>Definition</li>
+<li>
+<i class="beam">
+</i>Mathlib &amp; axioms</li>
+</ul>
+<h3>Keys</h3>
+<dl class="guide-keys">
+<div>
+<dt>Reader</dt>
+<dd>
+<span>
+<kbd>/</kbd> Find</span>
+<span>
+<kbd>?</kbd> Guide</span>
+<span>
+<kbd>←</kbd> <kbd>→</kbd> Back, Next</span>
+</dd>
+</div>
+<div id="graph-keys">
+<dt>Graph</dt>
+<dd>
+<span>
+<kbd>↑</kbd> Dependency</span>
+<span>
+<kbd>↓</kbd> Parent</span>
+<span>
+<kbd>←</kbd> <kbd>→</kbd> Siblings</span>
+<span>
+<kbd>Home</kbd> Result</span>
+</dd>
+</div>
+<div>
+<dt>Lists</dt>
+<dd>
+<span>
+<kbd>↑</kbd> <kbd>↓</kbd> Move</span>
+<span>
+<kbd>Enter</kbd> Open</span>
+</dd>
+</div>
+<div>
+<dt>Panels</dt>
+<dd>
+<span>
+<kbd>Esc</kbd> Close</span>
+</dd>
+</div>
+</dl>
+</div>
+</details>
+</div>
+</div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
 </div>
 </section>
 <div class="sight">
-<canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
+<canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
 </canvas>
-<canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden>
+<canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden>
 </canvas>
 </div>
 <div class="hold">
 <div class="tray" role="group" aria-label="How much of the proof">
-<button type="button" aria-pressed="true">Piece by piece</button>
-<button type="button" aria-pressed="false">The whole proof</button>
+<button type="button" aria-pressed="true">Whole proof</button>
+<button type="button" aria-pressed="false">Piece by piece</button>
 </div>
-<p id="spot">0 of 38</p>
-<div class="steer">
+<div class="steer" role="group" aria-label="Step through proof">
 <button class="btn line" type="button" id="home" disabled>
 <i class="red">
-</i>Back to the result</button>
+</i>Result</button>
 <button class="btn line" type="button" id="back" disabled>Back</button>
 <button class="btn line" type="button" id="next">Next</button>
 </div>
@@ -3343,7 +3662,6 @@ theorem x : 1 &lt; 2</code>
 <p class="tag refuted">Refuted</p>
 <h1>Is iota true?</h1>
 <p class="formal">Iota</p>
-<p class="formal">New here · Headline in Lean · Unsigned result</p>
 <div class="row">
 <a class="btn" href="../tour.html">Play with it</a>
 <a class="btn line" href="iota-proof.html">Explore Lean proof</a>
@@ -3364,10 +3682,38 @@ theorem x : 1 &lt; 2</code>
 </figure>
 </div>
 <div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Is it not?</p>
+<p class="exact">False.</p>
+</section>
+<section>
+<h2>Statement and result</h2>
+<p>No triangles.</p>
+</section>
+
+<section>
+<h2>Verification</h2>
+<p>Lean.</p>
+<p class="environment">Proof environment: <a href="https://github.com/73is37backwards/loose-ends/blob/main/lean-toolchain">Lean 4.36.0</a> · <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib v4.36.0 (fc4f59e577)</a>
+</p>
+</section>
+</div>
 <aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
 <dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Headline in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
 <div>
 <dt>Posed by</dt>
 <dd>Moser, Moser</dd>
@@ -3389,40 +3735,62 @@ theorem x : 1 &lt; 2</code>
 <dd>Moser, 1948</dd>
 </div>
 </dl>
-</details>
 </aside>
-<div class="text">
-<section class="answer">
-<h2>The answer</h2>
-<p>Is it not?</p>
-<p class="exact">False.</p>
-</section>
-<section>
-<h2>Statement and result</h2>
-<p>No triangles.</p>
-</section>
-
-<section>
-<h2>Verification</h2>
-<p>Lean.</p>
-<p class="environment">Proof environment: <a href="https://github.com/73is37backwards/loose-ends/blob/main/lean-toolchain">Lean 4.36.0</a> · <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib v4.36.0 (fc4f59e577)</a>
-</p>
-</section>
-</div>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">Related problems</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="theta.html" style="--t:var(--analysis)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is theta true?</span>
+<span class="by" translate="no">1976, Zelinsky, Kim, Sós</span>
+<span class="by">Lean with published premises · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="delta.html">Is delta true?</a>
-</li>
-<li>
-<a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -3540,51 +3908,17 @@ written by hand
 <main id="main" style="--t:var(--analysis)">
 <div class="climb" id="proof" data-tree="../assets/t/theta.json?v=01fb09" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/theta/lean" data-colour="leaf">
 <section id="piece" aria-label="The Lean code">
-<div class="of">
-<p class="tag partial">Lean with published premises</p>
-<h1>
-<a href="theta.html" title="Read the problem and its verification scope">Is theta true?</a>
-</h1>
-<details class="reader-guide">
-<summary>Reader guide</summary>
-<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
-<h3>Axiom evidence</h3>
-<p id="audit-subject" translate="no">Theta.end</p>
-<p id="audit-set">Axioms not audited for this piece</p>
-<a id="axiom-evidence" href="../axioms.txt" title="Axioms not audited for this piece">Read the audit report</a>
-<h3>Keyboard shortcuts</h3>
-<dl class="guide-keys">
-<div>
-<dt>Reader</dt>
-<dd>
-<kbd>/</kbd> Find a declaration. <kbd>←</kbd> Back. <kbd>→</kbd> Next. These arrows apply outside the graph, search field and open guide.</dd>
-</div>
-<div id="graph-keys">
-<dt>Graph</dt>
-<dd>
-<kbd>↑</kbd> First dependency. <kbd>↓</kbd> Parent. <kbd>←</kbd> <kbd>→</kbd> Siblings. <kbd>Home</kbd> Result.</dd>
-</div>
-<div>
-<dt>Lists</dt>
-<dd>
-<kbd>↑</kbd> <kbd>↓</kbd> Move through declarations.</dd>
-</div>
-<div>
-<dt>Search</dt>
-<dd>
-<kbd>Enter</kbd> Open the first match. <kbd>Esc</kbd> Clear the field; press again to leave search.</dd>
-</div>
-<div>
-<dt>Guide</dt>
-<dd>
-<kbd>Esc</kbd> Close this guide.</dd>
-</div>
-</dl>
-</div>
-</details>
-</div>
+<div class="piece-head">
 <div class="about" aria-live="polite">
 <h2 translate="no">end</h2>
+</div>
+</div>
+<div class="piece-bar">
+<div class="tray" role="group" aria-label="What to read">
+<button type="button" aria-pressed="true">Its file</button>
+<button type="button" aria-pressed="false">Hangs from 1</button>
+<button type="button" aria-pressed="false" disabled>Holds 0</button>
+<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
 </div>
 <p class="place">
 <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/one.lean#L4" title="one.lean, line 4">
@@ -3592,31 +3926,107 @@ written by hand
 <span class="source-line">, line 4</span>
 </a>
 </p>
-<div class="tray" role="group" aria-label="What to read">
-<button type="button" aria-pressed="true">Its file</button>
-<button type="button" aria-pressed="false">Hangs from 1</button>
-<button type="button" aria-pressed="false" disabled>Holds 0</button>
-<button type="button" aria-pressed="false" aria-keyshortcuts="/" title="Press / to find a piece">Find</button>
+<div class="of">
+<h1>
+<a href="theta.html" title="Is theta true?">Problem</a>
+</h1>
+<details class="reader-guide">
+<summary>Guide<svg viewBox="0 0 12 12" aria-hidden="true">
+<path d="M2 4l4 4 4-4"/>
+</svg>
+</summary>
+<div class="guide-body" tabindex="0" role="region" aria-label="Reader guide">
+<p class="tag partial">Lean with published premises</p>
+<h3>Axioms</h3>
+<p id="audit-subject" translate="no">Theta.end</p>
+<p id="audit-set">Axioms not audited for this piece</p>
+<a id="axiom-evidence" href="../axioms.txt" title="Axioms not audited for this piece">Read the audit report</a>
+<h3>Colours</h3>
+<ul class="guide-legend">
+<li>
+<i class="leaf">
+</i>Result</li>
+<li>
+<i class="sun">
+</i>Used more than once</li>
+<li>
+<i class="blue">
+</i>Used once</li>
+<li>
+<i class="ink">
+</i>Hangs from Mathlib</li>
+<li>
+<i class="def">
+</i>Definition</li>
+<li>
+<i class="beam">
+</i>Mathlib &amp; axioms</li>
+</ul>
+<h3>Keys</h3>
+<dl class="guide-keys">
+<div>
+<dt>Reader</dt>
+<dd>
+<span>
+<kbd>/</kbd> Find</span>
+<span>
+<kbd>?</kbd> Guide</span>
+<span>
+<kbd>←</kbd> <kbd>→</kbd> Back, Next</span>
+</dd>
+</div>
+<div id="graph-keys">
+<dt>Graph</dt>
+<dd>
+<span>
+<kbd>↑</kbd> Dependency</span>
+<span>
+<kbd>↓</kbd> Parent</span>
+<span>
+<kbd>←</kbd> <kbd>→</kbd> Siblings</span>
+<span>
+<kbd>Home</kbd> Result</span>
+</dd>
+</div>
+<div>
+<dt>Lists</dt>
+<dd>
+<span>
+<kbd>↑</kbd> <kbd>↓</kbd> Move</span>
+<span>
+<kbd>Enter</kbd> Open</span>
+</dd>
+</div>
+<div>
+<dt>Panels</dt>
+<dd>
+<span>
+<kbd>Esc</kbd> Close</span>
+</dd>
+</div>
+</dl>
+</div>
+</details>
+</div>
 </div>
 <div class="pane" tabindex="0" role="region" aria-label="What is read">
 </div>
 </section>
 <div class="sight">
-<canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
+<canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
 </canvas>
-<canvas id="whole" tabindex="0" role="application" aria-label="Whole dependency graph" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden>
+<canvas id="mobile" tabindex="0" role="application" aria-label="Proof dependencies, piece by piece" aria-describedby="graph-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home" hidden>
 </canvas>
 </div>
 <div class="hold">
 <div class="tray" role="group" aria-label="How much of the proof">
-<button type="button" aria-pressed="true">Piece by piece</button>
-<button type="button" aria-pressed="false">The whole proof</button>
+<button type="button" aria-pressed="true">Whole proof</button>
+<button type="button" aria-pressed="false">Piece by piece</button>
 </div>
-<p id="spot">1 of 2</p>
-<div class="steer">
+<div class="steer" role="group" aria-label="Step through proof">
 <button class="btn line" type="button" id="home" disabled>
 <i class="leaf">
-</i>Back to the result</button>
+</i>Result</button>
 <button class="btn line" type="button" id="back" disabled>Back</button>
 <button class="btn line" type="button" id="next">Next</button>
 </div>
@@ -3706,7 +4116,6 @@ written by hand
 <p class="tag proved">Proved</p>
 <h1>Is theta true?</h1>
 <p class="formal">Theta</p>
-<p class="formal">New here · Lean with published premises · Unsigned result</p>
 <div class="row">
 <a class="btn" href="../play.html">Play with it</a>
 <a class="btn line" href="theta-proof.html">Explore Lean proof</a>
@@ -3727,10 +4136,39 @@ written by hand
 </figure>
 </div>
 <div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes, for every number.</p>
+<p class="exact">Always.</p>
+</section>
+<section>
+<h2>Statement and result</h2>
+<p>Yes.</p>
+</section>
+
+<section>
+<h2>Verification</h2>
+<p class="how">Lean with a cited premise, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">a file</a> for the rest.</p>
+<p>Lean checks the whole result, from the definitions to the last line of the proof.</p>
+<p class="environment">Proof environment: <a href="https://github.com/73is37backwards/loose-ends/blob/main/lean-toolchain">Lean 4.36.0</a> · <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib v4.36.0 (fc4f59e577)</a>
+</p>
+</section>
+</div>
 <aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
 <dl>
+<div>
+<dt>Origin</dt>
+<dd>New here</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Lean with published premises</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
 <div>
 <dt>Posed by</dt>
 <dd>Zelinsky, Kim, Sós; after Ito</dd>
@@ -3752,41 +4190,62 @@ written by hand
 <dd>Zelinsky, 1976</dd>
 </div>
 </dl>
-</details>
 </aside>
-<div class="text">
-<section class="answer">
-<h2>The answer</h2>
-<p>Yes, for every number.</p>
-<p class="exact">Always.</p>
-</section>
-<section>
-<h2>Statement and result</h2>
-<p>Yes.</p>
-</section>
-
-<section>
-<h2>Verification</h2>
-<p class="how">Lean with a cited premise, <a href="https://github.com/73is37backwards/loose-ends/blob/main/RESULTS.md">a file</a> for the rest.</p>
-<p>Lean checks the whole result, from the definitions to the last line of the proof.</p>
-<p class="environment">Proof environment: <a href="https://github.com/73is37backwards/loose-ends/blob/main/lean-toolchain">Lean 4.36.0</a> · <a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib v4.36.0 (fc4f59e577)</a>
-</p>
-</section>
-</div>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">Related problems</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="zeta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved · Already known</span>
+<span class="t">
+<span class="q">Is zeta true?</span>
+<span class="by" translate="no">1961, Erdős, Turán</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="iota.html" style="--t:var(--geometry)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is iota true?</span>
+<span class="by" translate="no">1948, Moser, Moser</span>
+<span class="by">Headline in Lean · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="delta.html">Is delta true?</a>
-</li>
-<li>
-<a href="iota.html">Is iota true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">
@@ -3902,7 +4361,6 @@ written by hand
 <p class="tag proved">Proved · Already known</p>
 <h1>Is zeta true?</h1>
 <p class="formal">Zeta</p>
-<p class="formal">Own proof, not the first · Headline in Lean · Unsigned result</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/zeta">All files</a>
 </div>
@@ -3921,10 +4379,36 @@ written by hand
 </figure>
 </div>
 <div class="wrap body">
+<div class="text">
+<section class="answer">
+<h2>The answer</h2>
+<p>Yes.</p>
+<p class="exact">Yes.</p>
+</section>
+<section>
+<h2>Statement and result</h2>
+<p>Yes, triangles.</p>
+</section>
+
+<section>
+<h2>Verification</h2>
+<p>Lean.</p>
+</section>
+</div>
 <aside class="details-rail" aria-label="Problem details">
-<details>
-<summary>Source &amp; details</summary>
 <dl>
+<div>
+<dt>Origin</dt>
+<dd>Own proof, not the first</dd>
+</div>
+<div>
+<dt>Verification</dt>
+<dd>Headline in Lean</dd>
+</div>
+<div>
+<dt>Authorship</dt>
+<dd>Unsigned result</dd>
+</div>
 <div>
 <dt>Posed by</dt>
 <dd>Erdős, Turán; after Gauss</dd>
@@ -3946,38 +4430,61 @@ written by hand
 <dd>Erdős and Turán, 1961</dd>
 </div>
 </dl>
-</details>
 </aside>
-<div class="text">
-<section class="answer">
-<h2>The answer</h2>
-<p>Yes.</p>
-<p class="exact">Yes.</p>
-</section>
-<section>
-<h2>Statement and result</h2>
-<p>Yes, triangles.</p>
-</section>
-
-<section>
-<h2>Verification</h2>
-<p>Lean.</p>
-</section>
-</div>
 </div>
 <nav class="wrap more" aria-labelledby="related-title">
-<div>
-<h2 id="related-title">More in number theory</h2>
-<a href="../problems.html">All problems</a>
+<h2 id="related-title">More problems</h2>
+<div class="cards">
+<a class="card" href="beta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/beta-light.avif?v=8cffd6" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/beta-dark.avif?v=010706" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag refuted">Refuted<span class="has">Experience</span>
+</span>
+<span class="t">
+<span class="q">Is beta true?</span>
+<span class="by" translate="no">1952, Turán</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
+<a class="card" href="alpha.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/alpha-light.avif?v=e6eef2" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/alpha-dark.avif?v=469108" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is the sum of a-b &amp; c &lt; d always small?</span>
+<span class="by" translate="no">1950, Erdős, Turán</span>
+<span class="by">Headline in Lean · Signed result</span>
+</span>
+</a>
+<a class="card" href="delta.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag partial">Partial</span>
+<span class="t">
+<span class="q">Is delta true?</span>
+<span class="by" translate="no">1900, Erdős</span>
+<span class="by">Headline in Lean · Signed papers</span>
+</span>
+</a>
+<a class="card" href="epsilon.html" style="--t:var(--number)">
+<span class="pic">
+<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+</span>
+<span class="tag proved">Proved</span>
+<span class="t">
+<span class="q">Is epsilon true?</span>
+<span class="by" translate="no">2020, A, B, C</span>
+<span class="by">Written proof and checks · Unsigned result</span>
+</span>
+</a>
 </div>
-<ul>
-<li>
-<a href="alpha.html">Is the sum of a-b &amp; c &lt; d always small?</a>
-</li>
-<li>
-<a href="beta.html">Is beta true?</a>
-</li>
-</ul>
 </nav>
 </main>
 <footer class="foot">

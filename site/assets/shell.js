@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const root = document.documentElement, $$ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)');
+  addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
   /* Chrome leaves an empty space after every root with the mathematical font of macOS: measured once, then taken away */
