@@ -239,7 +239,7 @@
   const store = Shell.store, best = () => +store.get('s3-best-' + n) || 0, mini = () => S3_MINIMA.find(m => m.n === n);
   for (const m of S3_MINIMA) if (m.n >= 5 && m.n <= 10) { const b = document.createElement('button'); b.type = 'button'; b.textContent = m.n; b.dataset.n = m.n; b.setAttribute('aria-label', m.n + ' points'); b.onclick = () => start(m.n); $('#sizes').append(b); }
   const reset = () => { board.pick([]); bp.mark([]); };
-  function start(k) { n = k; H = []; reset(); bp.set(n); Shell.press($('#sizes'), $(`#sizes [data-n="${n}"]`)); $$('#mins [data-n]').forEach(e => e.classList.toggle('cur', +e.dataset.n === n)); paint(['Fill {0} points. The proof does it with {1}.', n, 3 * n - 8]); }
+  function start(k) { n = k; H = []; reset(); bp.set(n); Shell.press($('#sizes'), $(`#sizes [data-n="${n}"]`)); $$('#mins th[data-n]').forEach(e => e.classList.toggle('cur', +e.dataset.n === n)); Shell.slide($('#cols')); paint(['Fill {0} points. The proof does it with {1}.', n, 3 * n - 8]); }
   /* what is drawn follows the list H: new triangles trace cleanly chord-by-chord, removed ones dissolve softly */
   function paint(msg, landed) {
     const by = new Map(T.map(q => [q.id, q])), fresh = H.filter(h => !by.has(h.id)), gone = T.filter(q => q.to && !H.some(h => h.id === q.id)); gone.reverse().forEach((q, i) => { q.to = 0; q.wait = calm.matches || !q.u ? 0 : i * .03; });
@@ -272,6 +272,6 @@
   { const rows = [m => m.n, m => 3 * m.n - 8, m => m.min, m => 3 * m.n - 8 - m.min || '–'];
     $$('#mins tr').forEach((r, k) => { for (const m of S3_MINIMA) { const c = document.createElement(k ? 'td' : 'th'); if (!k) c.scope = 'col'; c.dataset.n = m.n; c.translate = false; c.textContent = rows[k](m); if (k === 3 && c.textContent !== '–') c.className = 'less'; r.append(c); } }); }
 
-  Shell.tray($('#sizes')); reseed(); enter(0); measure(); q = goal; start(6);
+  Shell.tray($('#sizes')); Shell.tray($('#cols'), 'th[data-n]', '.cur'); reseed(); enter(0); measure(); q = goal; start(6);
   window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, get woven() { return loom.t > loom.end + .9; } };
 })();

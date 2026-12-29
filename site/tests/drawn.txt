@@ -1792,117 +1792,117 @@ spare, without motion, without a corner, windows | 790 orders at the end | 29be4
 triangles, dark, a best one, board | 84 orders at the end | f3935173
 triangles, dark, a best one, circle | 84 orders at the end | 5f606da7
 triangles, dark, a best one, glass | 3 orders at the end | 27105e00
-triangles, dark, a best one, page | 0 orders at the end | 826dddb9
+triangles, dark, a best one, page | 0 orders at the end | 6bfda7a6
 triangles, dark, a best one, stage | 73 orders at the end | 6727766c
 triangles, dark, a clash, board | 616 orders at the end | 2dd1efb8
 triangles, dark, a clash, circle | 84 orders at the end | 5f606da7
 triangles, dark, a clash, glass | 3 orders at the end | 27105e00
-triangles, dark, a clash, page | 0 orders at the end | 2313c54d
+triangles, dark, a clash, page | 0 orders at the end | e688232b
 triangles, dark, a clash, stage | 73 orders at the end | 6727766c
 triangles, dark, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, a finger, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, a finger, page | 0 orders at the end | d420a7f7
+triangles, dark, a finger, page | 0 orders at the end | 616469eb
 triangles, dark, a finger, stage | 130 orders at the end | f9e2b2ae
 triangles, dark, a part of the pattern, board | 25 orders at the end | cd2a5d41
 triangles, dark, a part of the pattern, circle | 84 orders at the end | 5f606da7
 triangles, dark, a part of the pattern, glass | 3 orders at the end | 2f237ab7
-triangles, dark, a part of the pattern, page | 0 orders at the end | 37415a6d
+triangles, dark, a part of the pattern, page | 0 orders at the end | 83624105
 triangles, dark, a part of the pattern, stage | 73 orders at the end | 42823048
 triangles, dark, a third point, board | 25 orders at the end | cd2a5d41
 triangles, dark, a third point, circle | 84 orders at the end | 5f606da7
 triangles, dark, a third point, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, a third point, page | 0 orders at the end | d420a7f7
+triangles, dark, a third point, page | 0 orders at the end | 616469eb
 triangles, dark, a third point, stage | 130 orders at the end | cc9e9f31
 triangles, dark, a triangle that clashes, board | 25 orders at the end | cd2a5d41
 triangles, dark, a triangle that clashes, circle | 84 orders at the end | 5f606da7
 triangles, dark, a triangle that clashes, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, a triangle that clashes, page | 0 orders at the end | 56641f72
+triangles, dark, a triangle that clashes, page | 0 orders at the end | 7410e66e
 triangles, dark, a triangle that clashes, stage | 130 orders at the end | eb128ba5
 triangles, dark, and the first pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, and the first pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, and the first pointed at, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, and the first pointed at, page | 0 orders at the end | 8b1ae098
+triangles, dark, and the first pointed at, page | 0 orders at the end | d281bf5d
 triangles, dark, and the first pointed at, stage | 130 orders at the end | 38ee9b18
 triangles, dark, another part, board | 25 orders at the end | cd2a5d41
 triangles, dark, another part, circle | 84 orders at the end | 5f606da7
 triangles, dark, another part, glass | 3 orders at the end | 13250aff
-triangles, dark, another part, page | 0 orders at the end | 37415a6d
+triangles, dark, another part, page | 0 orders at the end | 83624105
 triangles, dark, another part, stage | 73 orders at the end | 42823048
 triangles, dark, back to the crowd, board | 25 orders at the end | cd2a5d41
 triangles, dark, back to the crowd, circle | 84 orders at the end | 5f606da7
 triangles, dark, back to the crowd, glass | 3 orders at the end | 726f3d72
-triangles, dark, back to the crowd, page | 0 orders at the end | d2028fd5
+triangles, dark, back to the crowd, page | 0 orders at the end | 621f11b3
 triangles, dark, back to the crowd, stage | 73 orders at the end | f448f100
 triangles, dark, back to the pattern, board | 25 orders at the end | cd2a5d41
 triangles, dark, back to the pattern, circle | 84 orders at the end | 5f606da7
 triangles, dark, back to the pattern, glass | 3 orders at the end | e05311e1
-triangles, dark, back to the pattern, page | 0 orders at the end | 2a3a946d
+triangles, dark, back to the pattern, page | 0 orders at the end | d30f6030
 triangles, dark, back to the pattern, stage | 73 orders at the end | 0efa0a0d
 triangles, dark, back to the sweep, board | 25 orders at the end | cd2a5d41
 triangles, dark, back to the sweep, circle | 84 orders at the end | 5f606da7
 triangles, dark, back to the sweep, glass | 3 orders at the end | 8bf18623
-triangles, dark, back to the sweep, page | 0 orders at the end | 91c1f383
+triangles, dark, back to the sweep, page | 0 orders at the end | ec2d52a0
 triangles, dark, back to the sweep, stage | 73 orders at the end | bd0329a2
 triangles, dark, board pointed at, board | 28 orders at the end | 684c5750
 triangles, dark, board pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, board pointed at, glass | 3 orders at the end | 27105e00
-triangles, dark, board pointed at, page | 0 orders at the end | 5889f2b0
+triangles, dark, board pointed at, page | 0 orders at the end | a6497155
 triangles, dark, board pointed at, stage | 73 orders at the end | 6727766c
 triangles, dark, board, board | 25 orders at the end | cd2a5d41
 triangles, dark, board, circle | 84 orders at the end | 5f606da7
 triangles, dark, board, glass | 3 orders at the end | 27105e00
-triangles, dark, board, page | 0 orders at the end | e2b193cc
+triangles, dark, board, page | 0 orders at the end | f87c0e7e
 triangles, dark, board, stage | 73 orders at the end | 6727766c
 triangles, dark, by keys, board | 25 orders at the end | cd2a5d41
 triangles, dark, by keys, circle | 84 orders at the end | 5f606da7
 triangles, dark, by keys, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, by keys, page | 0 orders at the end | c99b950d
+triangles, dark, by keys, page | 0 orders at the end | 22a01e07
 triangles, dark, by keys, stage | 130 orders at the end | f9e2b2ae
 triangles, dark, end, board | 112 orders at the end | f9fd62e1
 triangles, dark, end, circle | 105 orders at the end | d0a06509
 triangles, dark, end, glass | 3 orders at the end | 27105e00
-triangles, dark, end, page | 0 orders at the end | b99cd6c8
+triangles, dark, end, page | 0 orders at the end | 48f4808c
 triangles, dark, end, stage | 73 orders at the end | 6727766c
 triangles, dark, fewer points, board | 25 orders at the end | cd2a5d41
 triangles, dark, fewer points, circle | 84 orders at the end | 5f606da7
 triangles, dark, fewer points, glass | 3 orders at the end | 194d2947
-triangles, dark, fewer points, page | 0 orders at the end | 31b5da33
+triangles, dark, fewer points, page | 0 orders at the end | 6a0cabf9
 triangles, dark, fewer points, stage | 22 orders at the end | 2a8a7eff
 triangles, dark, filled again, board | 25 orders at the end | cd2a5d41
 triangles, dark, filled again, circle | 84 orders at the end | 5f606da7
 triangles, dark, filled again, glass | 3 orders at the end | f5d952b2
-triangles, dark, filled again, page | 0 orders at the end | 08110ab2
+triangles, dark, filled again, page | 0 orders at the end | 583e862b
 triangles, dark, filled again, stage | 73 orders at the end | e9f375c9
 triangles, dark, held, board | 25 orders at the end | cd2a5d41
 triangles, dark, held, circle | 84 orders at the end | 5f606da7
 triangles, dark, held, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, held, page | 0 orders at the end | d420a7f7
+triangles, dark, held, page | 0 orders at the end | 616469eb
 triangles, dark, held, stage | 130 orders at the end | f9e2b2ae
 triangles, dark, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, let go, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, let go, page | 0 orders at the end | 11ba7f56
+triangles, dark, let go, page | 0 orders at the end | f6342fdc
 triangles, dark, let go, stage | 130 orders at the end | f9e2b2ae
 triangles, dark, more points, board | 25 orders at the end | cd2a5d41
 triangles, dark, more points, circle | 84 orders at the end | 5f606da7
 triangles, dark, more points, glass | 3 orders at the end | ee7dc997
-triangles, dark, more points, page | 0 orders at the end | a3c94a22
+triangles, dark, more points, page | 0 orders at the end | 1ab00481
 triangles, dark, more points, stage | 181 orders at the end | d99041b1
 triangles, dark, open, board | 25 orders at the end | cd2a5d41
 triangles, dark, open, circle | 84 orders at the end | 5f606da7
 triangles, dark, open, glass | 3 orders at the end | 7a9320fb
-triangles, dark, open, page | 0 orders at the end | 9e878211
+triangles, dark, open, page | 0 orders at the end | 69f722ce
 triangles, dark, open, stage | 163 orders at the end | a09d65a6
 triangles, dark, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, pointed at, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, pointed at, page | 0 orders at the end | d420a7f7
+triangles, dark, pointed at, page | 0 orders at the end | 616469eb
 triangles, dark, pointed at, stage | 130 orders at the end | f9e2b2ae
 triangles, dark, scene 1, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 1, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 1, a finger, glass | 3 orders at the end | 618cc22e
-triangles, dark, scene 1, a finger, page | 0 orders at the end | eb43b54e
+triangles, dark, scene 1, a finger, page | 0 orders at the end | de96637f
 triangles, dark, scene 1, a finger, stage | 69 orders at the end | 88ea8353
 triangles, dark, scene 1, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 1, circle | 84 orders at the end | 5f606da7
@@ -1910,19 +1910,19 @@ triangles, dark, scene 1, glass | 3 orders at the end | 455756b3
 triangles, dark, scene 1, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 1, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 1, let go, glass | 3 orders at the end | 618cc22e
-triangles, dark, scene 1, let go, page | 0 orders at the end | eb43b54e
+triangles, dark, scene 1, let go, page | 0 orders at the end | de96637f
 triangles, dark, scene 1, let go, stage | 69 orders at the end | 88ea8353
-triangles, dark, scene 1, page | 0 orders at the end | dacbe04f
+triangles, dark, scene 1, page | 0 orders at the end | 17615dba
 triangles, dark, scene 1, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 1, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 1, pointed at, glass | 3 orders at the end | 618cc22e
-triangles, dark, scene 1, pointed at, page | 0 orders at the end | eb43b54e
+triangles, dark, scene 1, pointed at, page | 0 orders at the end | de96637f
 triangles, dark, scene 1, pointed at, stage | 69 orders at the end | 88ea8353
 triangles, dark, scene 1, stage | 69 orders at the end | 0c9c89f0
 triangles, dark, scene 2, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 2, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 2, a finger, glass | 3 orders at the end | b6531099
-triangles, dark, scene 2, a finger, page | 0 orders at the end | 2c16518c
+triangles, dark, scene 2, a finger, page | 0 orders at the end | 4d56eaa7
 triangles, dark, scene 2, a finger, stage | 76 orders at the end | e2059cd4
 triangles, dark, scene 2, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 2, circle | 84 orders at the end | 5f606da7
@@ -1930,19 +1930,19 @@ triangles, dark, scene 2, glass | 3 orders at the end | 0f69c70a
 triangles, dark, scene 2, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 2, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 2, let go, glass | 3 orders at the end | 7990fc7b
-triangles, dark, scene 2, let go, page | 0 orders at the end | 2c16518c
+triangles, dark, scene 2, let go, page | 0 orders at the end | 4d56eaa7
 triangles, dark, scene 2, let go, stage | 73 orders at the end | 7b72b555
-triangles, dark, scene 2, page | 0 orders at the end | c2c28b50
+triangles, dark, scene 2, page | 0 orders at the end | 73119142
 triangles, dark, scene 2, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 2, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 2, pointed at, glass | 3 orders at the end | 718cda07
-triangles, dark, scene 2, pointed at, page | 0 orders at the end | 2c16518c
+triangles, dark, scene 2, pointed at, page | 0 orders at the end | 4d56eaa7
 triangles, dark, scene 2, pointed at, stage | 76 orders at the end | 4bfe12f8
 triangles, dark, scene 2, stage | 73 orders at the end | 41ee064d
 triangles, dark, scene 3, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 3, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 3, a finger, glass | 3 orders at the end | b6531099
-triangles, dark, scene 3, a finger, page | 0 orders at the end | b1bb9c7a
+triangles, dark, scene 3, a finger, page | 0 orders at the end | d0b2659a
 triangles, dark, scene 3, a finger, stage | 76 orders at the end | e2059cd4
 triangles, dark, scene 3, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 3, circle | 84 orders at the end | 5f606da7
@@ -1950,19 +1950,19 @@ triangles, dark, scene 3, glass | 3 orders at the end | 20b70be3
 triangles, dark, scene 3, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 3, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 3, let go, glass | 3 orders at the end | 7990fc7b
-triangles, dark, scene 3, let go, page | 0 orders at the end | b1bb9c7a
+triangles, dark, scene 3, let go, page | 0 orders at the end | d0b2659a
 triangles, dark, scene 3, let go, stage | 73 orders at the end | 7b72b555
-triangles, dark, scene 3, page | 0 orders at the end | 6a0d4588
+triangles, dark, scene 3, page | 0 orders at the end | de070d00
 triangles, dark, scene 3, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 3, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 3, pointed at, glass | 3 orders at the end | 718cda07
-triangles, dark, scene 3, pointed at, page | 0 orders at the end | b1bb9c7a
+triangles, dark, scene 3, pointed at, page | 0 orders at the end | d0b2659a
 triangles, dark, scene 3, pointed at, stage | 76 orders at the end | 4bfe12f8
 triangles, dark, scene 3, stage | 73 orders at the end | 42823048
 triangles, dark, scene 4, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 4, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 4, a finger, glass | 3 orders at the end | 3aacf9a2
-triangles, dark, scene 4, a finger, page | 0 orders at the end | 3955f7ed
+triangles, dark, scene 4, a finger, page | 0 orders at the end | 4cf80c89
 triangles, dark, scene 4, a finger, stage | 76 orders at the end | e2059cd4
 triangles, dark, scene 4, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 4, circle | 84 orders at the end | 5f606da7
@@ -1970,19 +1970,19 @@ triangles, dark, scene 4, glass | 3 orders at the end | 77708f5e
 triangles, dark, scene 4, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 4, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 4, let go, glass | 3 orders at the end | 7d8db71b
-triangles, dark, scene 4, let go, page | 0 orders at the end | 3955f7ed
+triangles, dark, scene 4, let go, page | 0 orders at the end | 4cf80c89
 triangles, dark, scene 4, let go, stage | 73 orders at the end | 7b72b555
-triangles, dark, scene 4, page | 0 orders at the end | c3898284
+triangles, dark, scene 4, page | 0 orders at the end | 8273859f
 triangles, dark, scene 4, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 4, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 4, pointed at, glass | 3 orders at the end | 3dff3760
-triangles, dark, scene 4, pointed at, page | 0 orders at the end | 3955f7ed
+triangles, dark, scene 4, pointed at, page | 0 orders at the end | 4cf80c89
 triangles, dark, scene 4, pointed at, stage | 76 orders at the end | 4bfe12f8
 triangles, dark, scene 4, stage | 73 orders at the end | bd36c714
 triangles, dark, scene 5, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 5, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 5, a finger, glass | 3 orders at the end | f78f1ce9
-triangles, dark, scene 5, a finger, page | 0 orders at the end | 1bdfeb2e
+triangles, dark, scene 5, a finger, page | 0 orders at the end | c0a7b1aa
 triangles, dark, scene 5, a finger, stage | 76 orders at the end | e2059cd4
 triangles, dark, scene 5, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 5, circle | 84 orders at the end | 5f606da7
@@ -1990,19 +1990,19 @@ triangles, dark, scene 5, glass | 3 orders at the end | 9278e9a8
 triangles, dark, scene 5, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 5, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 5, let go, glass | 3 orders at the end | 8339062c
-triangles, dark, scene 5, let go, page | 0 orders at the end | c90f1d3e
+triangles, dark, scene 5, let go, page | 0 orders at the end | 4ad34789
 triangles, dark, scene 5, let go, stage | 73 orders at the end | 7b72b555
-triangles, dark, scene 5, page | 0 orders at the end | ee95c56c
+triangles, dark, scene 5, page | 0 orders at the end | 2e56a019
 triangles, dark, scene 5, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 5, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 5, pointed at, glass | 3 orders at the end | d6368a39
-triangles, dark, scene 5, pointed at, page | 0 orders at the end | 1bdfeb2e
+triangles, dark, scene 5, pointed at, page | 0 orders at the end | c0a7b1aa
 triangles, dark, scene 5, pointed at, stage | 76 orders at the end | 4bfe12f8
 triangles, dark, scene 5, stage | 73 orders at the end | 42823048
 triangles, dark, scene 6, a finger, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 6, a finger, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 6, a finger, glass | 3 orders at the end | 3aacf9a2
-triangles, dark, scene 6, a finger, page | 0 orders at the end | 1fed5771
+triangles, dark, scene 6, a finger, page | 0 orders at the end | f6ceee11
 triangles, dark, scene 6, a finger, stage | 76 orders at the end | e2059cd4
 triangles, dark, scene 6, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 6, circle | 84 orders at the end | 5f606da7
@@ -2010,169 +2010,169 @@ triangles, dark, scene 6, glass | 3 orders at the end | e05311e1
 triangles, dark, scene 6, let go, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 6, let go, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 6, let go, glass | 3 orders at the end | 7d8db71b
-triangles, dark, scene 6, let go, page | 0 orders at the end | 1fed5771
+triangles, dark, scene 6, let go, page | 0 orders at the end | f6ceee11
 triangles, dark, scene 6, let go, stage | 73 orders at the end | 7b72b555
-triangles, dark, scene 6, page | 0 orders at the end | 48a56819
+triangles, dark, scene 6, page | 0 orders at the end | 219b125b
 triangles, dark, scene 6, pointed at, board | 25 orders at the end | cd2a5d41
 triangles, dark, scene 6, pointed at, circle | 84 orders at the end | 5f606da7
 triangles, dark, scene 6, pointed at, glass | 3 orders at the end | 3dff3760
-triangles, dark, scene 6, pointed at, page | 0 orders at the end | 1fed5771
+triangles, dark, scene 6, pointed at, page | 0 orders at the end | f6ceee11
 triangles, dark, scene 6, pointed at, stage | 76 orders at the end | 4bfe12f8
 triangles, dark, scene 6, stage | 73 orders at the end | 42823048
 triangles, dark, ten points, board | 884 orders at the end | c1439319
 triangles, dark, ten points, circle | 84 orders at the end | 5f606da7
 triangles, dark, ten points, glass | 3 orders at the end | 27105e00
-triangles, dark, ten points, page | 0 orders at the end | 74e1d30c
+triangles, dark, ten points, page | 0 orders at the end | 906b4f59
 triangles, dark, ten points, stage | 73 orders at the end | 6727766c
 triangles, dark, the sweep, board | 25 orders at the end | cd2a5d41
 triangles, dark, the sweep, circle | 84 orders at the end | 5f606da7
 triangles, dark, the sweep, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, the sweep, page | 0 orders at the end | 56f3945c
+triangles, dark, the sweep, page | 0 orders at the end | 7754672b
 triangles, dark, the sweep, stage | 3774 orders at the end | 813c39b0
 triangles, dark, the whole pattern, board | 25 orders at the end | cd2a5d41
 triangles, dark, the whole pattern, circle | 84 orders at the end | 5f606da7
 triangles, dark, the whole pattern, glass | 3 orders at the end | 685d0393
-triangles, dark, the whole pattern, page | 0 orders at the end | 37415a6d
+triangles, dark, the whole pattern, page | 0 orders at the end | 83624105
 triangles, dark, the whole pattern, stage | 73 orders at the end | 42823048
 triangles, dark, three points, board | 35 orders at the end | a41b26cf
 triangles, dark, three points, circle | 84 orders at the end | 5f606da7
 triangles, dark, three points, glass | 3 orders at the end | 27105e00
-triangles, dark, three points, page | 0 orders at the end | fb4b3133
+triangles, dark, three points, page | 0 orders at the end | cc7a8539
 triangles, dark, three points, stage | 73 orders at the end | 6727766c
 triangles, dark, two more, board | 42 orders at the end | 724c1d3f
 triangles, dark, two more, circle | 84 orders at the end | 5f606da7
 triangles, dark, two more, glass | 3 orders at the end | 27105e00
-triangles, dark, two more, page | 0 orders at the end | fe4b0767
+triangles, dark, two more, page | 0 orders at the end | eb34cd04
 triangles, dark, two more, stage | 73 orders at the end | 6727766c
 triangles, dark, two points, board | 25 orders at the end | cd2a5d41
 triangles, dark, two points, circle | 84 orders at the end | 5f606da7
 triangles, dark, two points, glass | 3 orders at the end | 4cb0caf4
-triangles, dark, two points, page | 0 orders at the end | b1abfa17
+triangles, dark, two points, page | 0 orders at the end | 92a99a4e
 triangles, dark, two points, stage | 83 orders at the end | a1968843
 triangles, dark, what fits after a clash, board | 112 orders at the end | 9953152a
 triangles, dark, what fits after a clash, circle | 84 orders at the end | 5f606da7
 triangles, dark, what fits after a clash, glass | 3 orders at the end | 27105e00
-triangles, dark, what fits after a clash, page | 0 orders at the end | b99cd6c8
+triangles, dark, what fits after a clash, page | 0 orders at the end | 48f4808c
 triangles, dark, what fits after a clash, stage | 73 orders at the end | 6727766c
 triangles, dark, what still fits, board | 133 orders at the end | 99b582e1
 triangles, dark, what still fits, circle | 84 orders at the end | 5f606da7
 triangles, dark, what still fits, glass | 3 orders at the end | 27105e00
-triangles, dark, what still fits, page | 0 orders at the end | 229535ea
+triangles, dark, what still fits, page | 0 orders at the end | 87089577
 triangles, dark, what still fits, stage | 73 orders at the end | 6727766c
 triangles, desktop, a best one, board | 84 orders at the end | 121052a9
 triangles, desktop, a best one, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a best one, glass | 3 orders at the end | dbd9148d
-triangles, desktop, a best one, page | 0 orders at the end | 9107d6f0
+triangles, desktop, a best one, page | 0 orders at the end | 0524035f
 triangles, desktop, a best one, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, a clash, board | 616 orders at the end | 471a8ab5
 triangles, desktop, a clash, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a clash, glass | 3 orders at the end | dbd9148d
-triangles, desktop, a clash, page | 0 orders at the end | ccf8fca4
+triangles, desktop, a clash, page | 0 orders at the end | c060602c
 triangles, desktop, a clash, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a finger, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, a finger, page | 0 orders at the end | 33512411
+triangles, desktop, a finger, page | 0 orders at the end | 4de93cf6
 triangles, desktop, a finger, stage | 130 orders at the end | 1b428c3f
 triangles, desktop, a part of the pattern, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, a part of the pattern, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a part of the pattern, glass | 3 orders at the end | 574b92a3
-triangles, desktop, a part of the pattern, page | 0 orders at the end | 93a81028
+triangles, desktop, a part of the pattern, page | 0 orders at the end | 62a5d4e7
 triangles, desktop, a part of the pattern, stage | 73 orders at the end | 21757b91
 triangles, desktop, a third point, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, a third point, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a third point, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, a third point, page | 0 orders at the end | 33512411
+triangles, desktop, a third point, page | 0 orders at the end | 4de93cf6
 triangles, desktop, a third point, stage | 130 orders at the end | 01b76b38
 triangles, desktop, a triangle that clashes, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, a triangle that clashes, circle | 84 orders at the end | 1364c32d
 triangles, desktop, a triangle that clashes, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, a triangle that clashes, page | 0 orders at the end | bc368e2d
+triangles, desktop, a triangle that clashes, page | 0 orders at the end | 6876e595
 triangles, desktop, a triangle that clashes, stage | 130 orders at the end | ed55c292
 triangles, desktop, and the first pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, and the first pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, and the first pointed at, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, and the first pointed at, page | 0 orders at the end | f1684ac8
+triangles, desktop, and the first pointed at, page | 0 orders at the end | 46587097
 triangles, desktop, and the first pointed at, stage | 130 orders at the end | 8c7cc74c
 triangles, desktop, another part, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, another part, circle | 84 orders at the end | 1364c32d
 triangles, desktop, another part, glass | 3 orders at the end | f6be7264
-triangles, desktop, another part, page | 0 orders at the end | 93a81028
+triangles, desktop, another part, page | 0 orders at the end | 62a5d4e7
 triangles, desktop, another part, stage | 73 orders at the end | 21757b91
 triangles, desktop, back to the crowd, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, back to the crowd, circle | 84 orders at the end | 1364c32d
 triangles, desktop, back to the crowd, glass | 3 orders at the end | 6b6d4d0f
-triangles, desktop, back to the crowd, page | 0 orders at the end | 21f0dc5f
+triangles, desktop, back to the crowd, page | 0 orders at the end | c5922996
 triangles, desktop, back to the crowd, stage | 73 orders at the end | fd5351b6
 triangles, desktop, back to the pattern, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, back to the pattern, circle | 84 orders at the end | 1364c32d
 triangles, desktop, back to the pattern, glass | 3 orders at the end | 9266f21b
-triangles, desktop, back to the pattern, page | 0 orders at the end | 95bf5058
+triangles, desktop, back to the pattern, page | 0 orders at the end | 7cdda9b1
 triangles, desktop, back to the pattern, stage | 73 orders at the end | e5a90836
 triangles, desktop, back to the sweep, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, back to the sweep, circle | 84 orders at the end | 1364c32d
 triangles, desktop, back to the sweep, glass | 3 orders at the end | 1ff315fd
-triangles, desktop, back to the sweep, page | 0 orders at the end | 8ac6058c
+triangles, desktop, back to the sweep, page | 0 orders at the end | 28a226a7
 triangles, desktop, back to the sweep, stage | 73 orders at the end | 91bd4f09
 triangles, desktop, board pointed at, board | 28 orders at the end | 1592d0a5
 triangles, desktop, board pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, board pointed at, glass | 3 orders at the end | dbd9148d
-triangles, desktop, board pointed at, page | 0 orders at the end | 7720ba2a
+triangles, desktop, board pointed at, page | 0 orders at the end | 2d781a9a
 triangles, desktop, board pointed at, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, board, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, board, circle | 84 orders at the end | 1364c32d
 triangles, desktop, board, glass | 3 orders at the end | dbd9148d
-triangles, desktop, board, page | 0 orders at the end | 9b387244
+triangles, desktop, board, page | 0 orders at the end | dd9c8ab4
 triangles, desktop, board, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, by keys, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, by keys, circle | 84 orders at the end | 1364c32d
 triangles, desktop, by keys, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, by keys, page | 0 orders at the end | d274f420
+triangles, desktop, by keys, page | 0 orders at the end | db8aaa08
 triangles, desktop, by keys, stage | 130 orders at the end | 1b428c3f
 triangles, desktop, end, board | 112 orders at the end | 790076ec
 triangles, desktop, end, circle | 105 orders at the end | 78a7b7b9
 triangles, desktop, end, glass | 3 orders at the end | dbd9148d
-triangles, desktop, end, page | 0 orders at the end | 27f6aea2
+triangles, desktop, end, page | 0 orders at the end | 07ecb423
 triangles, desktop, end, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, fewer points, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, fewer points, circle | 84 orders at the end | 1364c32d
 triangles, desktop, fewer points, glass | 3 orders at the end | 31477fa8
-triangles, desktop, fewer points, page | 0 orders at the end | 80b36c31
+triangles, desktop, fewer points, page | 0 orders at the end | dcf2915a
 triangles, desktop, fewer points, stage | 22 orders at the end | a29cdc9b
 triangles, desktop, filled again, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, filled again, circle | 84 orders at the end | 1364c32d
 triangles, desktop, filled again, glass | 3 orders at the end | 57d43565
-triangles, desktop, filled again, page | 0 orders at the end | 2b3070fa
+triangles, desktop, filled again, page | 0 orders at the end | d27b9d07
 triangles, desktop, filled again, stage | 73 orders at the end | ef99aeb3
 triangles, desktop, held, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, held, circle | 84 orders at the end | 1364c32d
 triangles, desktop, held, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, held, page | 0 orders at the end | 33512411
+triangles, desktop, held, page | 0 orders at the end | 4de93cf6
 triangles, desktop, held, stage | 130 orders at the end | 1b428c3f
 triangles, desktop, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, let go, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, let go, page | 0 orders at the end | 6be0de6b
+triangles, desktop, let go, page | 0 orders at the end | 96b96a14
 triangles, desktop, let go, stage | 130 orders at the end | 1b428c3f
 triangles, desktop, more points, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, more points, circle | 84 orders at the end | 1364c32d
 triangles, desktop, more points, glass | 3 orders at the end | 2c6dd5ad
-triangles, desktop, more points, page | 0 orders at the end | 29339d77
+triangles, desktop, more points, page | 0 orders at the end | d037bf79
 triangles, desktop, more points, stage | 181 orders at the end | 13cfcb31
 triangles, desktop, open, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, open, circle | 84 orders at the end | 1364c32d
 triangles, desktop, open, glass | 3 orders at the end | 9c8073df
-triangles, desktop, open, page | 0 orders at the end | 82f74911
+triangles, desktop, open, page | 0 orders at the end | 28e0ff23
 triangles, desktop, open, stage | 163 orders at the end | 4d7ab605
 triangles, desktop, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, pointed at, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, pointed at, page | 0 orders at the end | 33512411
+triangles, desktop, pointed at, page | 0 orders at the end | 4de93cf6
 triangles, desktop, pointed at, stage | 130 orders at the end | 1b428c3f
 triangles, desktop, scene 1, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 1, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 1, a finger, glass | 3 orders at the end | cc08805b
-triangles, desktop, scene 1, a finger, page | 0 orders at the end | 20896607
+triangles, desktop, scene 1, a finger, page | 0 orders at the end | a8ea1a7f
 triangles, desktop, scene 1, a finger, stage | 69 orders at the end | c5040bbc
 triangles, desktop, scene 1, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 1, circle | 84 orders at the end | 1364c32d
@@ -2180,19 +2180,19 @@ triangles, desktop, scene 1, glass | 3 orders at the end | 6b821cd4
 triangles, desktop, scene 1, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 1, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 1, let go, glass | 3 orders at the end | cc08805b
-triangles, desktop, scene 1, let go, page | 0 orders at the end | 20896607
+triangles, desktop, scene 1, let go, page | 0 orders at the end | a8ea1a7f
 triangles, desktop, scene 1, let go, stage | 69 orders at the end | c5040bbc
-triangles, desktop, scene 1, page | 0 orders at the end | d1309cbc
+triangles, desktop, scene 1, page | 0 orders at the end | 47f1f4b5
 triangles, desktop, scene 1, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 1, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 1, pointed at, glass | 3 orders at the end | cc08805b
-triangles, desktop, scene 1, pointed at, page | 0 orders at the end | 20896607
+triangles, desktop, scene 1, pointed at, page | 0 orders at the end | a8ea1a7f
 triangles, desktop, scene 1, pointed at, stage | 69 orders at the end | c5040bbc
 triangles, desktop, scene 1, stage | 69 orders at the end | 5f4c41e4
 triangles, desktop, scene 2, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 2, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 2, a finger, glass | 3 orders at the end | 228fc70a
-triangles, desktop, scene 2, a finger, page | 0 orders at the end | bdb04b63
+triangles, desktop, scene 2, a finger, page | 0 orders at the end | 0a0ba1ee
 triangles, desktop, scene 2, a finger, stage | 76 orders at the end | d9cbed92
 triangles, desktop, scene 2, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 2, circle | 84 orders at the end | 1364c32d
@@ -2200,19 +2200,19 @@ triangles, desktop, scene 2, glass | 3 orders at the end | 7e9fabd0
 triangles, desktop, scene 2, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 2, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 2, let go, glass | 3 orders at the end | 19ed8d9d
-triangles, desktop, scene 2, let go, page | 0 orders at the end | bdb04b63
+triangles, desktop, scene 2, let go, page | 0 orders at the end | 0a0ba1ee
 triangles, desktop, scene 2, let go, stage | 73 orders at the end | 1d14c70a
-triangles, desktop, scene 2, page | 0 orders at the end | ce18792c
+triangles, desktop, scene 2, page | 0 orders at the end | 52e34472
 triangles, desktop, scene 2, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 2, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 2, pointed at, glass | 3 orders at the end | 54046d2f
-triangles, desktop, scene 2, pointed at, page | 0 orders at the end | bdb04b63
+triangles, desktop, scene 2, pointed at, page | 0 orders at the end | 0a0ba1ee
 triangles, desktop, scene 2, pointed at, stage | 76 orders at the end | 59b0a178
 triangles, desktop, scene 2, stage | 73 orders at the end | 5392bca8
 triangles, desktop, scene 3, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 3, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 3, a finger, glass | 3 orders at the end | 228fc70a
-triangles, desktop, scene 3, a finger, page | 0 orders at the end | 994c4ddc
+triangles, desktop, scene 3, a finger, page | 0 orders at the end | b78b301d
 triangles, desktop, scene 3, a finger, stage | 76 orders at the end | d9cbed92
 triangles, desktop, scene 3, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 3, circle | 84 orders at the end | 1364c32d
@@ -2220,19 +2220,19 @@ triangles, desktop, scene 3, glass | 3 orders at the end | 9ef623d2
 triangles, desktop, scene 3, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 3, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 3, let go, glass | 3 orders at the end | 19ed8d9d
-triangles, desktop, scene 3, let go, page | 0 orders at the end | 994c4ddc
+triangles, desktop, scene 3, let go, page | 0 orders at the end | b78b301d
 triangles, desktop, scene 3, let go, stage | 73 orders at the end | 1d14c70a
-triangles, desktop, scene 3, page | 0 orders at the end | 30ff06a1
+triangles, desktop, scene 3, page | 0 orders at the end | 927b2839
 triangles, desktop, scene 3, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 3, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 3, pointed at, glass | 3 orders at the end | 54046d2f
-triangles, desktop, scene 3, pointed at, page | 0 orders at the end | 994c4ddc
+triangles, desktop, scene 3, pointed at, page | 0 orders at the end | b78b301d
 triangles, desktop, scene 3, pointed at, stage | 76 orders at the end | 59b0a178
 triangles, desktop, scene 3, stage | 73 orders at the end | 21757b91
 triangles, desktop, scene 4, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 4, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 4, a finger, glass | 3 orders at the end | 2191ee81
-triangles, desktop, scene 4, a finger, page | 0 orders at the end | 2f2daf4c
+triangles, desktop, scene 4, a finger, page | 0 orders at the end | d37844f8
 triangles, desktop, scene 4, a finger, stage | 76 orders at the end | d9cbed92
 triangles, desktop, scene 4, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 4, circle | 84 orders at the end | 1364c32d
@@ -2240,19 +2240,19 @@ triangles, desktop, scene 4, glass | 3 orders at the end | e2a65e6a
 triangles, desktop, scene 4, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 4, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 4, let go, glass | 3 orders at the end | 553998e9
-triangles, desktop, scene 4, let go, page | 0 orders at the end | 2f2daf4c
+triangles, desktop, scene 4, let go, page | 0 orders at the end | d37844f8
 triangles, desktop, scene 4, let go, stage | 73 orders at the end | 1d14c70a
-triangles, desktop, scene 4, page | 0 orders at the end | 5661e235
+triangles, desktop, scene 4, page | 0 orders at the end | 0885bc09
 triangles, desktop, scene 4, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 4, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 4, pointed at, glass | 3 orders at the end | fecb1a93
-triangles, desktop, scene 4, pointed at, page | 0 orders at the end | 2f2daf4c
+triangles, desktop, scene 4, pointed at, page | 0 orders at the end | d37844f8
 triangles, desktop, scene 4, pointed at, stage | 76 orders at the end | 59b0a178
 triangles, desktop, scene 4, stage | 73 orders at the end | 1ec7fede
 triangles, desktop, scene 5, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 5, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 5, a finger, glass | 3 orders at the end | c73f0fd1
-triangles, desktop, scene 5, a finger, page | 0 orders at the end | 6ccacafc
+triangles, desktop, scene 5, a finger, page | 0 orders at the end | 860efc93
 triangles, desktop, scene 5, a finger, stage | 76 orders at the end | d9cbed92
 triangles, desktop, scene 5, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 5, circle | 84 orders at the end | 1364c32d
@@ -2260,19 +2260,19 @@ triangles, desktop, scene 5, glass | 3 orders at the end | 493cd139
 triangles, desktop, scene 5, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 5, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 5, let go, glass | 3 orders at the end | 5488cb87
-triangles, desktop, scene 5, let go, page | 0 orders at the end | 382958cf
+triangles, desktop, scene 5, let go, page | 0 orders at the end | 0a754176
 triangles, desktop, scene 5, let go, stage | 73 orders at the end | 1d14c70a
-triangles, desktop, scene 5, page | 0 orders at the end | 79280806
+triangles, desktop, scene 5, page | 0 orders at the end | 61db9d58
 triangles, desktop, scene 5, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 5, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 5, pointed at, glass | 3 orders at the end | 9ee2b2d9
-triangles, desktop, scene 5, pointed at, page | 0 orders at the end | 6ccacafc
+triangles, desktop, scene 5, pointed at, page | 0 orders at the end | 860efc93
 triangles, desktop, scene 5, pointed at, stage | 76 orders at the end | 59b0a178
 triangles, desktop, scene 5, stage | 73 orders at the end | 21757b91
 triangles, desktop, scene 6, a finger, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 6, a finger, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 6, a finger, glass | 3 orders at the end | 2191ee81
-triangles, desktop, scene 6, a finger, page | 0 orders at the end | e20aeb21
+triangles, desktop, scene 6, a finger, page | 0 orders at the end | 405675f5
 triangles, desktop, scene 6, a finger, stage | 76 orders at the end | d9cbed92
 triangles, desktop, scene 6, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 6, circle | 84 orders at the end | 1364c32d
@@ -2280,169 +2280,169 @@ triangles, desktop, scene 6, glass | 3 orders at the end | 9266f21b
 triangles, desktop, scene 6, let go, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 6, let go, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 6, let go, glass | 3 orders at the end | 553998e9
-triangles, desktop, scene 6, let go, page | 0 orders at the end | e20aeb21
+triangles, desktop, scene 6, let go, page | 0 orders at the end | 405675f5
 triangles, desktop, scene 6, let go, stage | 73 orders at the end | 1d14c70a
-triangles, desktop, scene 6, page | 0 orders at the end | 9e789c27
+triangles, desktop, scene 6, page | 0 orders at the end | b408b879
 triangles, desktop, scene 6, pointed at, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, scene 6, pointed at, circle | 84 orders at the end | 1364c32d
 triangles, desktop, scene 6, pointed at, glass | 3 orders at the end | fecb1a93
-triangles, desktop, scene 6, pointed at, page | 0 orders at the end | e20aeb21
+triangles, desktop, scene 6, pointed at, page | 0 orders at the end | 405675f5
 triangles, desktop, scene 6, pointed at, stage | 76 orders at the end | 59b0a178
 triangles, desktop, scene 6, stage | 73 orders at the end | 21757b91
 triangles, desktop, ten points, board | 884 orders at the end | be59ec7c
 triangles, desktop, ten points, circle | 84 orders at the end | 1364c32d
 triangles, desktop, ten points, glass | 3 orders at the end | dbd9148d
-triangles, desktop, ten points, page | 0 orders at the end | 6d7a4684
+triangles, desktop, ten points, page | 0 orders at the end | f3f9b491
 triangles, desktop, ten points, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, the sweep, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, the sweep, circle | 84 orders at the end | 1364c32d
 triangles, desktop, the sweep, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, the sweep, page | 0 orders at the end | 3d8db404
+triangles, desktop, the sweep, page | 0 orders at the end | 5b0308c7
 triangles, desktop, the sweep, stage | 3774 orders at the end | 60d10b96
 triangles, desktop, the whole pattern, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, the whole pattern, circle | 84 orders at the end | 1364c32d
 triangles, desktop, the whole pattern, glass | 3 orders at the end | d3caa396
-triangles, desktop, the whole pattern, page | 0 orders at the end | 93a81028
+triangles, desktop, the whole pattern, page | 0 orders at the end | 62a5d4e7
 triangles, desktop, the whole pattern, stage | 73 orders at the end | 21757b91
 triangles, desktop, three points, board | 35 orders at the end | 97c588fc
 triangles, desktop, three points, circle | 84 orders at the end | 1364c32d
 triangles, desktop, three points, glass | 3 orders at the end | dbd9148d
-triangles, desktop, three points, page | 0 orders at the end | 2fdb9b6f
+triangles, desktop, three points, page | 0 orders at the end | a92b9374
 triangles, desktop, three points, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, two more, board | 42 orders at the end | e955506b
 triangles, desktop, two more, circle | 84 orders at the end | 1364c32d
 triangles, desktop, two more, glass | 3 orders at the end | dbd9148d
-triangles, desktop, two more, page | 0 orders at the end | d0139944
+triangles, desktop, two more, page | 0 orders at the end | fbffa84e
 triangles, desktop, two more, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, two points, board | 25 orders at the end | 5ee1bffb
 triangles, desktop, two points, circle | 84 orders at the end | 1364c32d
 triangles, desktop, two points, glass | 3 orders at the end | a07c7d8c
-triangles, desktop, two points, page | 0 orders at the end | cde40e16
+triangles, desktop, two points, page | 0 orders at the end | 1b9193dd
 triangles, desktop, two points, stage | 83 orders at the end | 69dcbf86
 triangles, desktop, what fits after a clash, board | 112 orders at the end | 8f669776
 triangles, desktop, what fits after a clash, circle | 84 orders at the end | 1364c32d
 triangles, desktop, what fits after a clash, glass | 3 orders at the end | dbd9148d
-triangles, desktop, what fits after a clash, page | 0 orders at the end | 27f6aea2
+triangles, desktop, what fits after a clash, page | 0 orders at the end | 07ecb423
 triangles, desktop, what fits after a clash, stage | 73 orders at the end | 9fe7617f
 triangles, desktop, what still fits, board | 133 orders at the end | d6e5aeb4
 triangles, desktop, what still fits, circle | 84 orders at the end | 1364c32d
 triangles, desktop, what still fits, glass | 3 orders at the end | dbd9148d
-triangles, desktop, what still fits, page | 0 orders at the end | 76ce908a
+triangles, desktop, what still fits, page | 0 orders at the end | 365ac99d
 triangles, desktop, what still fits, stage | 73 orders at the end | 9fe7617f
 triangles, phone, a best one, board | 84 orders at the end | e6bd3cc1
 triangles, phone, a best one, circle | 84 orders at the end | cf49fea8
 triangles, phone, a best one, glass | 3 orders at the end | 1b3f9638
-triangles, phone, a best one, page | 0 orders at the end | 3ca32cbe
+triangles, phone, a best one, page | 0 orders at the end | 90c7bba5
 triangles, phone, a best one, stage | 73 orders at the end | 7ef34a69
 triangles, phone, a clash, board | 616 orders at the end | 55014847
 triangles, phone, a clash, circle | 84 orders at the end | cf49fea8
 triangles, phone, a clash, glass | 3 orders at the end | 1b3f9638
-triangles, phone, a clash, page | 0 orders at the end | 634e1a52
+triangles, phone, a clash, page | 0 orders at the end | 7a27d9dc
 triangles, phone, a clash, stage | 73 orders at the end | 7ef34a69
 triangles, phone, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, a finger, glass | 3 orders at the end | 051471c2
-triangles, phone, a finger, page | 0 orders at the end | 3ce5b46b
+triangles, phone, a finger, page | 0 orders at the end | 57ba695b
 triangles, phone, a finger, stage | 130 orders at the end | 88c6a260
 triangles, phone, a part of the pattern, board | 25 orders at the end | 803f9188
 triangles, phone, a part of the pattern, circle | 84 orders at the end | cf49fea8
 triangles, phone, a part of the pattern, glass | 3 orders at the end | cdf7892c
-triangles, phone, a part of the pattern, page | 0 orders at the end | c2255c7c
+triangles, phone, a part of the pattern, page | 0 orders at the end | d77c90de
 triangles, phone, a part of the pattern, stage | 73 orders at the end | f1298458
 triangles, phone, a third point, board | 25 orders at the end | 803f9188
 triangles, phone, a third point, circle | 84 orders at the end | cf49fea8
 triangles, phone, a third point, glass | 3 orders at the end | 051471c2
-triangles, phone, a third point, page | 0 orders at the end | 3ce5b46b
+triangles, phone, a third point, page | 0 orders at the end | 57ba695b
 triangles, phone, a third point, stage | 130 orders at the end | 2ad613fa
 triangles, phone, a triangle that clashes, board | 25 orders at the end | 803f9188
 triangles, phone, a triangle that clashes, circle | 84 orders at the end | cf49fea8
 triangles, phone, a triangle that clashes, glass | 3 orders at the end | 051471c2
-triangles, phone, a triangle that clashes, page | 0 orders at the end | f5fb00d8
+triangles, phone, a triangle that clashes, page | 0 orders at the end | 2033aeb3
 triangles, phone, a triangle that clashes, stage | 130 orders at the end | 9e4df21b
 triangles, phone, and the first pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, and the first pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, and the first pointed at, glass | 3 orders at the end | 051471c2
-triangles, phone, and the first pointed at, page | 0 orders at the end | 3131323b
+triangles, phone, and the first pointed at, page | 0 orders at the end | 38b00d66
 triangles, phone, and the first pointed at, stage | 130 orders at the end | 06bc4fee
 triangles, phone, another part, board | 25 orders at the end | 803f9188
 triangles, phone, another part, circle | 84 orders at the end | cf49fea8
 triangles, phone, another part, glass | 3 orders at the end | 0b0a2870
-triangles, phone, another part, page | 0 orders at the end | c2255c7c
+triangles, phone, another part, page | 0 orders at the end | d77c90de
 triangles, phone, another part, stage | 73 orders at the end | f1298458
 triangles, phone, back to the crowd, board | 25 orders at the end | 803f9188
 triangles, phone, back to the crowd, circle | 84 orders at the end | cf49fea8
 triangles, phone, back to the crowd, glass | 3 orders at the end | 9819b783
-triangles, phone, back to the crowd, page | 0 orders at the end | b14f3ee2
+triangles, phone, back to the crowd, page | 0 orders at the end | d87c7aeb
 triangles, phone, back to the crowd, stage | 73 orders at the end | 3a702891
 triangles, phone, back to the pattern, board | 25 orders at the end | 803f9188
 triangles, phone, back to the pattern, circle | 84 orders at the end | cf49fea8
 triangles, phone, back to the pattern, glass | 3 orders at the end | 7bda5b70
-triangles, phone, back to the pattern, page | 0 orders at the end | 690a96d9
+triangles, phone, back to the pattern, page | 0 orders at the end | 9f2a856a
 triangles, phone, back to the pattern, stage | 73 orders at the end | 8a132516
 triangles, phone, back to the sweep, board | 25 orders at the end | 803f9188
 triangles, phone, back to the sweep, circle | 84 orders at the end | cf49fea8
 triangles, phone, back to the sweep, glass | 3 orders at the end | a8cce0b4
-triangles, phone, back to the sweep, page | 0 orders at the end | 9cc0b49f
+triangles, phone, back to the sweep, page | 0 orders at the end | 6854fbb8
 triangles, phone, back to the sweep, stage | 73 orders at the end | ef16e054
 triangles, phone, board pointed at, board | 28 orders at the end | 0e62e32e
 triangles, phone, board pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, board pointed at, glass | 3 orders at the end | 1b3f9638
-triangles, phone, board pointed at, page | 0 orders at the end | 01a2f31d
+triangles, phone, board pointed at, page | 0 orders at the end | b4904102
 triangles, phone, board pointed at, stage | 73 orders at the end | 7ef34a69
 triangles, phone, board, board | 25 orders at the end | 803f9188
 triangles, phone, board, circle | 84 orders at the end | cf49fea8
 triangles, phone, board, glass | 3 orders at the end | 1b3f9638
-triangles, phone, board, page | 0 orders at the end | 99b31587
+triangles, phone, board, page | 0 orders at the end | a9ee77ff
 triangles, phone, board, stage | 73 orders at the end | 7ef34a69
 triangles, phone, by keys, board | 25 orders at the end | 803f9188
 triangles, phone, by keys, circle | 84 orders at the end | cf49fea8
 triangles, phone, by keys, glass | 3 orders at the end | 051471c2
-triangles, phone, by keys, page | 0 orders at the end | 1768b8ad
+triangles, phone, by keys, page | 0 orders at the end | 3f550adf
 triangles, phone, by keys, stage | 130 orders at the end | 88c6a260
 triangles, phone, end, board | 112 orders at the end | 5ef1c1e0
 triangles, phone, end, circle | 105 orders at the end | bc97f640
 triangles, phone, end, glass | 3 orders at the end | 1b3f9638
-triangles, phone, end, page | 0 orders at the end | 065ad74a
+triangles, phone, end, page | 0 orders at the end | 9cb33f5f
 triangles, phone, end, stage | 73 orders at the end | 7ef34a69
 triangles, phone, fewer points, board | 25 orders at the end | 803f9188
 triangles, phone, fewer points, circle | 84 orders at the end | cf49fea8
 triangles, phone, fewer points, glass | 3 orders at the end | 978b1957
-triangles, phone, fewer points, page | 0 orders at the end | 77af6b87
+triangles, phone, fewer points, page | 0 orders at the end | 35cbbd24
 triangles, phone, fewer points, stage | 22 orders at the end | 1e6013fe
 triangles, phone, filled again, board | 25 orders at the end | 803f9188
 triangles, phone, filled again, circle | 84 orders at the end | cf49fea8
 triangles, phone, filled again, glass | 3 orders at the end | 3ebc1675
-triangles, phone, filled again, page | 0 orders at the end | e76e34e0
+triangles, phone, filled again, page | 0 orders at the end | 7da71a89
 triangles, phone, filled again, stage | 73 orders at the end | 4a0770c8
 triangles, phone, held, board | 25 orders at the end | 803f9188
 triangles, phone, held, circle | 84 orders at the end | cf49fea8
 triangles, phone, held, glass | 3 orders at the end | 051471c2
-triangles, phone, held, page | 0 orders at the end | 3ce5b46b
+triangles, phone, held, page | 0 orders at the end | 57ba695b
 triangles, phone, held, stage | 130 orders at the end | 88c6a260
 triangles, phone, let go, board | 25 orders at the end | 803f9188
 triangles, phone, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, let go, glass | 3 orders at the end | 051471c2
-triangles, phone, let go, page | 0 orders at the end | 2056654c
+triangles, phone, let go, page | 0 orders at the end | f7fef364
 triangles, phone, let go, stage | 130 orders at the end | 88c6a260
 triangles, phone, more points, board | 25 orders at the end | 803f9188
 triangles, phone, more points, circle | 84 orders at the end | cf49fea8
 triangles, phone, more points, glass | 3 orders at the end | 346c6ad1
-triangles, phone, more points, page | 0 orders at the end | 1a159628
+triangles, phone, more points, page | 0 orders at the end | 8c4cddfe
 triangles, phone, more points, stage | 181 orders at the end | 4590b989
 triangles, phone, open, board | 25 orders at the end | 803f9188
 triangles, phone, open, circle | 84 orders at the end | cf49fea8
 triangles, phone, open, glass | 3 orders at the end | ea3d04f7
-triangles, phone, open, page | 0 orders at the end | f8759c5c
+triangles, phone, open, page | 0 orders at the end | 63e8377a
 triangles, phone, open, stage | 163 orders at the end | cb1ef64e
 triangles, phone, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, pointed at, glass | 3 orders at the end | 051471c2
-triangles, phone, pointed at, page | 0 orders at the end | 3ce5b46b
+triangles, phone, pointed at, page | 0 orders at the end | 57ba695b
 triangles, phone, pointed at, stage | 130 orders at the end | 88c6a260
 triangles, phone, scene 1, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 1, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 1, a finger, glass | 3 orders at the end | 17580bf9
-triangles, phone, scene 1, a finger, page | 0 orders at the end | fd248dd4
+triangles, phone, scene 1, a finger, page | 0 orders at the end | 1c33ed9e
 triangles, phone, scene 1, a finger, stage | 69 orders at the end | 0878a526
 triangles, phone, scene 1, board | 25 orders at the end | 803f9188
 triangles, phone, scene 1, circle | 84 orders at the end | cf49fea8
@@ -2450,19 +2450,19 @@ triangles, phone, scene 1, glass | 3 orders at the end | 1259d3f6
 triangles, phone, scene 1, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 1, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 1, let go, glass | 3 orders at the end | 17580bf9
-triangles, phone, scene 1, let go, page | 0 orders at the end | fd248dd4
+triangles, phone, scene 1, let go, page | 0 orders at the end | 1c33ed9e
 triangles, phone, scene 1, let go, stage | 69 orders at the end | 0878a526
-triangles, phone, scene 1, page | 0 orders at the end | dfb1e33b
+triangles, phone, scene 1, page | 0 orders at the end | 3b2d2407
 triangles, phone, scene 1, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 1, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 1, pointed at, glass | 3 orders at the end | 17580bf9
-triangles, phone, scene 1, pointed at, page | 0 orders at the end | fd248dd4
+triangles, phone, scene 1, pointed at, page | 0 orders at the end | 1c33ed9e
 triangles, phone, scene 1, pointed at, stage | 69 orders at the end | 0878a526
 triangles, phone, scene 1, stage | 69 orders at the end | a11e4189
 triangles, phone, scene 2, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 2, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 2, a finger, glass | 3 orders at the end | 98890193
-triangles, phone, scene 2, a finger, page | 0 orders at the end | 95ccdc3d
+triangles, phone, scene 2, a finger, page | 0 orders at the end | f119a80e
 triangles, phone, scene 2, a finger, stage | 76 orders at the end | ffca662a
 triangles, phone, scene 2, board | 25 orders at the end | 803f9188
 triangles, phone, scene 2, circle | 84 orders at the end | cf49fea8
@@ -2470,19 +2470,19 @@ triangles, phone, scene 2, glass | 3 orders at the end | 4af703ea
 triangles, phone, scene 2, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 2, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 2, let go, glass | 3 orders at the end | 5bc6d7da
-triangles, phone, scene 2, let go, page | 0 orders at the end | 95ccdc3d
+triangles, phone, scene 2, let go, page | 0 orders at the end | f119a80e
 triangles, phone, scene 2, let go, stage | 73 orders at the end | 5a356538
-triangles, phone, scene 2, page | 0 orders at the end | 7d488a73
+triangles, phone, scene 2, page | 0 orders at the end | 3c051165
 triangles, phone, scene 2, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 2, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 2, pointed at, glass | 3 orders at the end | abe8787d
-triangles, phone, scene 2, pointed at, page | 0 orders at the end | 95ccdc3d
+triangles, phone, scene 2, pointed at, page | 0 orders at the end | f119a80e
 triangles, phone, scene 2, pointed at, stage | 76 orders at the end | 509c2495
 triangles, phone, scene 2, stage | 73 orders at the end | a3a6971d
 triangles, phone, scene 3, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 3, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 3, a finger, glass | 3 orders at the end | 98890193
-triangles, phone, scene 3, a finger, page | 0 orders at the end | bf85eec0
+triangles, phone, scene 3, a finger, page | 0 orders at the end | 08a1207a
 triangles, phone, scene 3, a finger, stage | 76 orders at the end | ffca662a
 triangles, phone, scene 3, board | 25 orders at the end | 803f9188
 triangles, phone, scene 3, circle | 84 orders at the end | cf49fea8
@@ -2490,19 +2490,19 @@ triangles, phone, scene 3, glass | 3 orders at the end | 1b5a7e16
 triangles, phone, scene 3, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 3, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 3, let go, glass | 3 orders at the end | 5bc6d7da
-triangles, phone, scene 3, let go, page | 0 orders at the end | bf85eec0
+triangles, phone, scene 3, let go, page | 0 orders at the end | 08a1207a
 triangles, phone, scene 3, let go, stage | 73 orders at the end | 5a356538
-triangles, phone, scene 3, page | 0 orders at the end | 0250a3b8
+triangles, phone, scene 3, page | 0 orders at the end | 0e9dd6c8
 triangles, phone, scene 3, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 3, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 3, pointed at, glass | 3 orders at the end | abe8787d
-triangles, phone, scene 3, pointed at, page | 0 orders at the end | bf85eec0
+triangles, phone, scene 3, pointed at, page | 0 orders at the end | 08a1207a
 triangles, phone, scene 3, pointed at, stage | 76 orders at the end | 509c2495
 triangles, phone, scene 3, stage | 73 orders at the end | f1298458
 triangles, phone, scene 4, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 4, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 4, a finger, glass | 3 orders at the end | 12844f2d
-triangles, phone, scene 4, a finger, page | 0 orders at the end | f33f16b5
+triangles, phone, scene 4, a finger, page | 0 orders at the end | 26a6d09f
 triangles, phone, scene 4, a finger, stage | 76 orders at the end | ffca662a
 triangles, phone, scene 4, board | 25 orders at the end | 803f9188
 triangles, phone, scene 4, circle | 84 orders at the end | cf49fea8
@@ -2510,19 +2510,19 @@ triangles, phone, scene 4, glass | 3 orders at the end | d41beecc
 triangles, phone, scene 4, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 4, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 4, let go, glass | 3 orders at the end | 1743de8f
-triangles, phone, scene 4, let go, page | 0 orders at the end | f33f16b5
+triangles, phone, scene 4, let go, page | 0 orders at the end | 26a6d09f
 triangles, phone, scene 4, let go, stage | 73 orders at the end | 5a356538
-triangles, phone, scene 4, page | 0 orders at the end | 4b54a7fb
+triangles, phone, scene 4, page | 0 orders at the end | b06bf274
 triangles, phone, scene 4, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 4, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 4, pointed at, glass | 3 orders at the end | 7e0045ac
-triangles, phone, scene 4, pointed at, page | 0 orders at the end | f33f16b5
+triangles, phone, scene 4, pointed at, page | 0 orders at the end | 26a6d09f
 triangles, phone, scene 4, pointed at, stage | 76 orders at the end | 509c2495
 triangles, phone, scene 4, stage | 73 orders at the end | 507d6da7
 triangles, phone, scene 5, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 5, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 5, a finger, glass | 3 orders at the end | a2f7b1e1
-triangles, phone, scene 5, a finger, page | 0 orders at the end | bc50708c
+triangles, phone, scene 5, a finger, page | 0 orders at the end | a891a210
 triangles, phone, scene 5, a finger, stage | 76 orders at the end | ffca662a
 triangles, phone, scene 5, board | 25 orders at the end | 803f9188
 triangles, phone, scene 5, circle | 84 orders at the end | cf49fea8
@@ -2530,19 +2530,19 @@ triangles, phone, scene 5, glass | 3 orders at the end | 0c8b45d2
 triangles, phone, scene 5, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 5, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 5, let go, glass | 3 orders at the end | 77719f71
-triangles, phone, scene 5, let go, page | 0 orders at the end | afcb72ab
+triangles, phone, scene 5, let go, page | 0 orders at the end | 3cf36f45
 triangles, phone, scene 5, let go, stage | 73 orders at the end | 5a356538
-triangles, phone, scene 5, page | 0 orders at the end | ea9a2408
+triangles, phone, scene 5, page | 0 orders at the end | 0a6f6111
 triangles, phone, scene 5, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 5, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 5, pointed at, glass | 3 orders at the end | fabd8d21
-triangles, phone, scene 5, pointed at, page | 0 orders at the end | bc50708c
+triangles, phone, scene 5, pointed at, page | 0 orders at the end | a891a210
 triangles, phone, scene 5, pointed at, stage | 76 orders at the end | 509c2495
 triangles, phone, scene 5, stage | 73 orders at the end | f1298458
 triangles, phone, scene 6, a finger, board | 25 orders at the end | 803f9188
 triangles, phone, scene 6, a finger, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 6, a finger, glass | 3 orders at the end | 12844f2d
-triangles, phone, scene 6, a finger, page | 0 orders at the end | 8bd46b67
+triangles, phone, scene 6, a finger, page | 0 orders at the end | b194cc67
 triangles, phone, scene 6, a finger, stage | 76 orders at the end | ffca662a
 triangles, phone, scene 6, board | 25 orders at the end | 803f9188
 triangles, phone, scene 6, circle | 84 orders at the end | cf49fea8
@@ -2550,169 +2550,169 @@ triangles, phone, scene 6, glass | 3 orders at the end | 7bda5b70
 triangles, phone, scene 6, let go, board | 25 orders at the end | 803f9188
 triangles, phone, scene 6, let go, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 6, let go, glass | 3 orders at the end | 1743de8f
-triangles, phone, scene 6, let go, page | 0 orders at the end | 8bd46b67
+triangles, phone, scene 6, let go, page | 0 orders at the end | b194cc67
 triangles, phone, scene 6, let go, stage | 73 orders at the end | 5a356538
-triangles, phone, scene 6, page | 0 orders at the end | cb23fa6f
+triangles, phone, scene 6, page | 0 orders at the end | f8a7e3cb
 triangles, phone, scene 6, pointed at, board | 25 orders at the end | 803f9188
 triangles, phone, scene 6, pointed at, circle | 84 orders at the end | cf49fea8
 triangles, phone, scene 6, pointed at, glass | 3 orders at the end | 7e0045ac
-triangles, phone, scene 6, pointed at, page | 0 orders at the end | 8bd46b67
+triangles, phone, scene 6, pointed at, page | 0 orders at the end | b194cc67
 triangles, phone, scene 6, pointed at, stage | 76 orders at the end | 509c2495
 triangles, phone, scene 6, stage | 73 orders at the end | f1298458
 triangles, phone, ten points, board | 884 orders at the end | 8bbe2f77
 triangles, phone, ten points, circle | 84 orders at the end | cf49fea8
 triangles, phone, ten points, glass | 3 orders at the end | 1b3f9638
-triangles, phone, ten points, page | 0 orders at the end | 52b31326
+triangles, phone, ten points, page | 0 orders at the end | 9d768f59
 triangles, phone, ten points, stage | 73 orders at the end | 7ef34a69
 triangles, phone, the sweep, board | 25 orders at the end | 803f9188
 triangles, phone, the sweep, circle | 84 orders at the end | cf49fea8
 triangles, phone, the sweep, glass | 3 orders at the end | 051471c2
-triangles, phone, the sweep, page | 0 orders at the end | 16fcf2cc
+triangles, phone, the sweep, page | 0 orders at the end | 07d52659
 triangles, phone, the sweep, stage | 3774 orders at the end | 2fa8d6d3
 triangles, phone, the whole pattern, board | 25 orders at the end | 803f9188
 triangles, phone, the whole pattern, circle | 84 orders at the end | cf49fea8
 triangles, phone, the whole pattern, glass | 3 orders at the end | 1f409eef
-triangles, phone, the whole pattern, page | 0 orders at the end | c2255c7c
+triangles, phone, the whole pattern, page | 0 orders at the end | d77c90de
 triangles, phone, the whole pattern, stage | 73 orders at the end | f1298458
 triangles, phone, three points, board | 35 orders at the end | d7995ae6
 triangles, phone, three points, circle | 84 orders at the end | cf49fea8
 triangles, phone, three points, glass | 3 orders at the end | 1b3f9638
-triangles, phone, three points, page | 0 orders at the end | 9787a4a0
+triangles, phone, three points, page | 0 orders at the end | 60b1eb42
 triangles, phone, three points, stage | 73 orders at the end | 7ef34a69
 triangles, phone, two more, board | 42 orders at the end | 7d13aea1
 triangles, phone, two more, circle | 84 orders at the end | cf49fea8
 triangles, phone, two more, glass | 3 orders at the end | 1b3f9638
-triangles, phone, two more, page | 0 orders at the end | c6f287eb
+triangles, phone, two more, page | 0 orders at the end | a384f8c1
 triangles, phone, two more, stage | 73 orders at the end | 7ef34a69
 triangles, phone, two points, board | 25 orders at the end | 803f9188
 triangles, phone, two points, circle | 84 orders at the end | cf49fea8
 triangles, phone, two points, glass | 3 orders at the end | 051471c2
-triangles, phone, two points, page | 0 orders at the end | 0e31f305
+triangles, phone, two points, page | 0 orders at the end | 1bb2549c
 triangles, phone, two points, stage | 83 orders at the end | 0beebb98
 triangles, phone, what fits after a clash, board | 112 orders at the end | b9b27c53
 triangles, phone, what fits after a clash, circle | 84 orders at the end | cf49fea8
 triangles, phone, what fits after a clash, glass | 3 orders at the end | 1b3f9638
-triangles, phone, what fits after a clash, page | 0 orders at the end | 065ad74a
+triangles, phone, what fits after a clash, page | 0 orders at the end | 9cb33f5f
 triangles, phone, what fits after a clash, stage | 73 orders at the end | 7ef34a69
 triangles, phone, what still fits, board | 133 orders at the end | 42159ae5
 triangles, phone, what still fits, circle | 84 orders at the end | cf49fea8
 triangles, phone, what still fits, glass | 3 orders at the end | 1b3f9638
-triangles, phone, what still fits, page | 0 orders at the end | 9d6c0019
+triangles, phone, what still fits, page | 0 orders at the end | 11c0b109
 triangles, phone, what still fits, stage | 73 orders at the end | 7ef34a69
 triangles, without motion, a best one, board | 84 orders at the end | 7c3dacbe
 triangles, without motion, a best one, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a best one, glass | 3 orders at the end | 21ad7028
-triangles, without motion, a best one, page | 0 orders at the end | 6a44f169
+triangles, without motion, a best one, page | 0 orders at the end | 73ba8f01
 triangles, without motion, a best one, stage | 22 orders at the end | 61898250
 triangles, without motion, a clash, board | 616 orders at the end | ea004eba
 triangles, without motion, a clash, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a clash, glass | 3 orders at the end | 21ad7028
-triangles, without motion, a clash, page | 0 orders at the end | 9d1517e1
+triangles, without motion, a clash, page | 0 orders at the end | 7d9d60bd
 triangles, without motion, a clash, stage | 22 orders at the end | 61898250
 triangles, without motion, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a finger, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, a finger, page | 0 orders at the end | d19d82eb
+triangles, without motion, a finger, page | 0 orders at the end | 2a07f074
 triangles, without motion, a finger, stage | 130 orders at the end | 646a07d6
 triangles, without motion, a part of the pattern, board | 25 orders at the end | f7b21eb6
 triangles, without motion, a part of the pattern, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a part of the pattern, glass | 3 orders at the end | 16eabc31
-triangles, without motion, a part of the pattern, page | 0 orders at the end | c64f78b6
+triangles, without motion, a part of the pattern, page | 0 orders at the end | 5250cae4
 triangles, without motion, a part of the pattern, stage | 73 orders at the end | d9345e30
 triangles, without motion, a third point, board | 25 orders at the end | f7b21eb6
 triangles, without motion, a third point, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a third point, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, a third point, page | 0 orders at the end | d19d82eb
+triangles, without motion, a third point, page | 0 orders at the end | 2a07f074
 triangles, without motion, a third point, stage | 130 orders at the end | 646a07d6
 triangles, without motion, a triangle that clashes, board | 25 orders at the end | f7b21eb6
 triangles, without motion, a triangle that clashes, circle | 84 orders at the end | 4399ff69
 triangles, without motion, a triangle that clashes, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, a triangle that clashes, page | 0 orders at the end | b02d4303
+triangles, without motion, a triangle that clashes, page | 0 orders at the end | 933646ad
 triangles, without motion, a triangle that clashes, stage | 130 orders at the end | fac7e8cf
 triangles, without motion, and the first pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, and the first pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, and the first pointed at, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, and the first pointed at, page | 0 orders at the end | e7199df6
+triangles, without motion, and the first pointed at, page | 0 orders at the end | cd98585d
 triangles, without motion, and the first pointed at, stage | 130 orders at the end | fdb5aaa5
 triangles, without motion, another part, board | 25 orders at the end | f7b21eb6
 triangles, without motion, another part, circle | 84 orders at the end | 4399ff69
 triangles, without motion, another part, glass | 3 orders at the end | bb6d999d
-triangles, without motion, another part, page | 0 orders at the end | c64f78b6
+triangles, without motion, another part, page | 0 orders at the end | 5250cae4
 triangles, without motion, another part, stage | 73 orders at the end | d9345e30
 triangles, without motion, back to the crowd, board | 25 orders at the end | f7b21eb6
 triangles, without motion, back to the crowd, circle | 84 orders at the end | 4399ff69
 triangles, without motion, back to the crowd, glass | 3 orders at the end | e43424ae
-triangles, without motion, back to the crowd, page | 0 orders at the end | 80d7c04a
+triangles, without motion, back to the crowd, page | 0 orders at the end | abf442ad
 triangles, without motion, back to the crowd, stage | 73 orders at the end | d9345e30
 triangles, without motion, back to the pattern, board | 25 orders at the end | f7b21eb6
 triangles, without motion, back to the pattern, circle | 84 orders at the end | 4399ff69
 triangles, without motion, back to the pattern, glass | 3 orders at the end | 040f1bfb
-triangles, without motion, back to the pattern, page | 0 orders at the end | c64f78b6
+triangles, without motion, back to the pattern, page | 0 orders at the end | 5250cae4
 triangles, without motion, back to the pattern, stage | 73 orders at the end | d9345e30
 triangles, without motion, back to the sweep, board | 25 orders at the end | f7b21eb6
 triangles, without motion, back to the sweep, circle | 84 orders at the end | 4399ff69
 triangles, without motion, back to the sweep, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, back to the sweep, page | 0 orders at the end | e412d2d0
+triangles, without motion, back to the sweep, page | 0 orders at the end | 8340dd57
 triangles, without motion, back to the sweep, stage | 73 orders at the end | d9345e30
 triangles, without motion, board pointed at, board | 28 orders at the end | 66cc4b62
 triangles, without motion, board pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, board pointed at, glass | 3 orders at the end | 21ad7028
-triangles, without motion, board pointed at, page | 0 orders at the end | 8167210f
+triangles, without motion, board pointed at, page | 0 orders at the end | 8bd836c7
 triangles, without motion, board pointed at, stage | 22 orders at the end | 61898250
 triangles, without motion, board, board | 25 orders at the end | f7b21eb6
 triangles, without motion, board, circle | 84 orders at the end | 4399ff69
 triangles, without motion, board, glass | 3 orders at the end | 21ad7028
-triangles, without motion, board, page | 0 orders at the end | f43baad0
+triangles, without motion, board, page | 0 orders at the end | 069bd406
 triangles, without motion, board, stage | 22 orders at the end | 61898250
 triangles, without motion, by keys, board | 25 orders at the end | f7b21eb6
 triangles, without motion, by keys, circle | 84 orders at the end | 4399ff69
 triangles, without motion, by keys, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, by keys, page | 0 orders at the end | 6404e8d6
+triangles, without motion, by keys, page | 0 orders at the end | a7188a15
 triangles, without motion, by keys, stage | 130 orders at the end | 646a07d6
 triangles, without motion, end, board | 112 orders at the end | c7a497fc
 triangles, without motion, end, circle | 105 orders at the end | cb5d73e2
 triangles, without motion, end, glass | 3 orders at the end | 21ad7028
-triangles, without motion, end, page | 0 orders at the end | 1eeac963
+triangles, without motion, end, page | 0 orders at the end | 0e4171e2
 triangles, without motion, end, stage | 22 orders at the end | 61898250
 triangles, without motion, fewer points, board | 25 orders at the end | f7b21eb6
 triangles, without motion, fewer points, circle | 84 orders at the end | 4399ff69
 triangles, without motion, fewer points, glass | 3 orders at the end | 21ad7028
-triangles, without motion, fewer points, page | 0 orders at the end | cd0dfc86
+triangles, without motion, fewer points, page | 0 orders at the end | 636b28e5
 triangles, without motion, fewer points, stage | 22 orders at the end | 61898250
 triangles, without motion, filled again, board | 25 orders at the end | f7b21eb6
 triangles, without motion, filled again, circle | 84 orders at the end | 4399ff69
 triangles, without motion, filled again, glass | 3 orders at the end | 102637f5
-triangles, without motion, filled again, page | 0 orders at the end | 5f95c233
+triangles, without motion, filled again, page | 0 orders at the end | 914e702e
 triangles, without motion, filled again, stage | 73 orders at the end | d9345e30
 triangles, without motion, held, board | 25 orders at the end | f7b21eb6
 triangles, without motion, held, circle | 84 orders at the end | 4399ff69
 triangles, without motion, held, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, held, page | 0 orders at the end | d19d82eb
+triangles, without motion, held, page | 0 orders at the end | 2a07f074
 triangles, without motion, held, stage | 130 orders at the end | 646a07d6
 triangles, without motion, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, let go, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, let go, page | 0 orders at the end | 29a2a480
+triangles, without motion, let go, page | 0 orders at the end | 8cc0a1f0
 triangles, without motion, let go, stage | 130 orders at the end | 646a07d6
 triangles, without motion, more points, board | 25 orders at the end | f7b21eb6
 triangles, without motion, more points, circle | 84 orders at the end | 4399ff69
 triangles, without motion, more points, glass | 3 orders at the end | 3e387a1d
-triangles, without motion, more points, page | 0 orders at the end | db2e675c
+triangles, without motion, more points, page | 0 orders at the end | 0da3088d
 triangles, without motion, more points, stage | 181 orders at the end | aeae80a2
 triangles, without motion, open, board | 25 orders at the end | f7b21eb6
 triangles, without motion, open, circle | 84 orders at the end | 4399ff69
 triangles, without motion, open, glass | 3 orders at the end | e43424ae
-triangles, without motion, open, page | 0 orders at the end | b4369eb2
+triangles, without motion, open, page | 0 orders at the end | e06cd578
 triangles, without motion, open, stage | 73 orders at the end | d9345e30
 triangles, without motion, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, pointed at, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, pointed at, page | 0 orders at the end | d19d82eb
+triangles, without motion, pointed at, page | 0 orders at the end | 2a07f074
 triangles, without motion, pointed at, stage | 130 orders at the end | 646a07d6
 triangles, without motion, scene 1, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 1, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 1, a finger, glass | 3 orders at the end | 7907dde8
-triangles, without motion, scene 1, a finger, page | 0 orders at the end | e9d06772
+triangles, without motion, scene 1, a finger, page | 0 orders at the end | 6f72c182
 triangles, without motion, scene 1, a finger, stage | 69 orders at the end | 44685e49
 triangles, without motion, scene 1, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 1, circle | 84 orders at the end | 4399ff69
@@ -2720,19 +2720,19 @@ triangles, without motion, scene 1, glass | 3 orders at the end | 7907dde8
 triangles, without motion, scene 1, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 1, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 1, let go, glass | 3 orders at the end | 7907dde8
-triangles, without motion, scene 1, let go, page | 0 orders at the end | e9d06772
+triangles, without motion, scene 1, let go, page | 0 orders at the end | 6f72c182
 triangles, without motion, scene 1, let go, stage | 69 orders at the end | 44685e49
-triangles, without motion, scene 1, page | 0 orders at the end | e9d06772
+triangles, without motion, scene 1, page | 0 orders at the end | 6f72c182
 triangles, without motion, scene 1, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 1, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 1, pointed at, glass | 3 orders at the end | 7907dde8
-triangles, without motion, scene 1, pointed at, page | 0 orders at the end | e9d06772
+triangles, without motion, scene 1, pointed at, page | 0 orders at the end | 6f72c182
 triangles, without motion, scene 1, pointed at, stage | 69 orders at the end | 44685e49
 triangles, without motion, scene 1, stage | 69 orders at the end | 44685e49
 triangles, without motion, scene 2, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 2, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 2, a finger, glass | 3 orders at the end | e543a152
-triangles, without motion, scene 2, a finger, page | 0 orders at the end | b4369eb2
+triangles, without motion, scene 2, a finger, page | 0 orders at the end | e06cd578
 triangles, without motion, scene 2, a finger, stage | 76 orders at the end | a4d9cf17
 triangles, without motion, scene 2, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 2, circle | 84 orders at the end | 4399ff69
@@ -2740,19 +2740,19 @@ triangles, without motion, scene 2, glass | 3 orders at the end | e43424ae
 triangles, without motion, scene 2, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 2, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 2, let go, glass | 3 orders at the end | e43424ae
-triangles, without motion, scene 2, let go, page | 0 orders at the end | b4369eb2
+triangles, without motion, scene 2, let go, page | 0 orders at the end | e06cd578
 triangles, without motion, scene 2, let go, stage | 73 orders at the end | d9345e30
-triangles, without motion, scene 2, page | 0 orders at the end | b4369eb2
+triangles, without motion, scene 2, page | 0 orders at the end | e06cd578
 triangles, without motion, scene 2, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 2, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 2, pointed at, glass | 3 orders at the end | 4088b932
-triangles, without motion, scene 2, pointed at, page | 0 orders at the end | b4369eb2
+triangles, without motion, scene 2, pointed at, page | 0 orders at the end | e06cd578
 triangles, without motion, scene 2, pointed at, stage | 76 orders at the end | 9a5c41d8
 triangles, without motion, scene 2, stage | 73 orders at the end | d9345e30
 triangles, without motion, scene 3, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 3, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 3, a finger, glass | 3 orders at the end | e543a152
-triangles, without motion, scene 3, a finger, page | 0 orders at the end | 871b7c74
+triangles, without motion, scene 3, a finger, page | 0 orders at the end | 11fd489b
 triangles, without motion, scene 3, a finger, stage | 76 orders at the end | a4d9cf17
 triangles, without motion, scene 3, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 3, circle | 84 orders at the end | 4399ff69
@@ -2760,19 +2760,19 @@ triangles, without motion, scene 3, glass | 3 orders at the end | e43424ae
 triangles, without motion, scene 3, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 3, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 3, let go, glass | 3 orders at the end | e43424ae
-triangles, without motion, scene 3, let go, page | 0 orders at the end | 871b7c74
+triangles, without motion, scene 3, let go, page | 0 orders at the end | 11fd489b
 triangles, without motion, scene 3, let go, stage | 73 orders at the end | d9345e30
-triangles, without motion, scene 3, page | 0 orders at the end | 871b7c74
+triangles, without motion, scene 3, page | 0 orders at the end | 11fd489b
 triangles, without motion, scene 3, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 3, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 3, pointed at, glass | 3 orders at the end | 4088b932
-triangles, without motion, scene 3, pointed at, page | 0 orders at the end | 871b7c74
+triangles, without motion, scene 3, pointed at, page | 0 orders at the end | 11fd489b
 triangles, without motion, scene 3, pointed at, stage | 76 orders at the end | 9a5c41d8
 triangles, without motion, scene 3, stage | 73 orders at the end | d9345e30
 triangles, without motion, scene 4, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 4, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 4, a finger, glass | 3 orders at the end | 8c363641
-triangles, without motion, scene 4, a finger, page | 0 orders at the end | e975ec53
+triangles, without motion, scene 4, a finger, page | 0 orders at the end | 6bbf06bf
 triangles, without motion, scene 4, a finger, stage | 76 orders at the end | a4d9cf17
 triangles, without motion, scene 4, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 4, circle | 84 orders at the end | 4399ff69
@@ -2780,19 +2780,19 @@ triangles, without motion, scene 4, glass | 3 orders at the end | 040f1bfb
 triangles, without motion, scene 4, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 4, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 4, let go, glass | 3 orders at the end | 040f1bfb
-triangles, without motion, scene 4, let go, page | 0 orders at the end | e975ec53
+triangles, without motion, scene 4, let go, page | 0 orders at the end | 6bbf06bf
 triangles, without motion, scene 4, let go, stage | 73 orders at the end | d9345e30
-triangles, without motion, scene 4, page | 0 orders at the end | e975ec53
+triangles, without motion, scene 4, page | 0 orders at the end | 6bbf06bf
 triangles, without motion, scene 4, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 4, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 4, pointed at, glass | 3 orders at the end | d31ff0bc
-triangles, without motion, scene 4, pointed at, page | 0 orders at the end | e975ec53
+triangles, without motion, scene 4, pointed at, page | 0 orders at the end | 6bbf06bf
 triangles, without motion, scene 4, pointed at, stage | 76 orders at the end | 9a5c41d8
 triangles, without motion, scene 4, stage | 73 orders at the end | d9345e30
 triangles, without motion, scene 5, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 5, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 5, a finger, glass | 3 orders at the end | 31e7b424
-triangles, without motion, scene 5, a finger, page | 0 orders at the end | c4fdf236
+triangles, without motion, scene 5, a finger, page | 0 orders at the end | 90230134
 triangles, without motion, scene 5, a finger, stage | 76 orders at the end | a4d9cf17
 triangles, without motion, scene 5, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 5, circle | 84 orders at the end | 4399ff69
@@ -2800,19 +2800,19 @@ triangles, without motion, scene 5, glass | 3 orders at the end | 7a16bcbd
 triangles, without motion, scene 5, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 5, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 5, let go, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, scene 5, let go, page | 0 orders at the end | cfa90816
+triangles, without motion, scene 5, let go, page | 0 orders at the end | 0384420d
 triangles, without motion, scene 5, let go, stage | 73 orders at the end | d9345e30
-triangles, without motion, scene 5, page | 0 orders at the end | cfa90816
+triangles, without motion, scene 5, page | 0 orders at the end | 0384420d
 triangles, without motion, scene 5, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 5, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 5, pointed at, glass | 3 orders at the end | e971c2ce
-triangles, without motion, scene 5, pointed at, page | 0 orders at the end | c4fdf236
+triangles, without motion, scene 5, pointed at, page | 0 orders at the end | 90230134
 triangles, without motion, scene 5, pointed at, stage | 76 orders at the end | 9a5c41d8
 triangles, without motion, scene 5, stage | 73 orders at the end | d9345e30
 triangles, without motion, scene 6, a finger, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 6, a finger, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 6, a finger, glass | 3 orders at the end | 8c363641
-triangles, without motion, scene 6, a finger, page | 0 orders at the end | 347c897d
+triangles, without motion, scene 6, a finger, page | 0 orders at the end | a97db33a
 triangles, without motion, scene 6, a finger, stage | 76 orders at the end | a4d9cf17
 triangles, without motion, scene 6, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 6, circle | 84 orders at the end | 4399ff69
@@ -2820,54 +2820,54 @@ triangles, without motion, scene 6, glass | 3 orders at the end | 040f1bfb
 triangles, without motion, scene 6, let go, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 6, let go, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 6, let go, glass | 3 orders at the end | 040f1bfb
-triangles, without motion, scene 6, let go, page | 0 orders at the end | 347c897d
+triangles, without motion, scene 6, let go, page | 0 orders at the end | a97db33a
 triangles, without motion, scene 6, let go, stage | 73 orders at the end | d9345e30
-triangles, without motion, scene 6, page | 0 orders at the end | 347c897d
+triangles, without motion, scene 6, page | 0 orders at the end | a97db33a
 triangles, without motion, scene 6, pointed at, board | 25 orders at the end | f7b21eb6
 triangles, without motion, scene 6, pointed at, circle | 84 orders at the end | 4399ff69
 triangles, without motion, scene 6, pointed at, glass | 3 orders at the end | d31ff0bc
-triangles, without motion, scene 6, pointed at, page | 0 orders at the end | 347c897d
+triangles, without motion, scene 6, pointed at, page | 0 orders at the end | a97db33a
 triangles, without motion, scene 6, pointed at, stage | 76 orders at the end | 9a5c41d8
 triangles, without motion, scene 6, stage | 73 orders at the end | d9345e30
 triangles, without motion, ten points, board | 884 orders at the end | 107d6c80
 triangles, without motion, ten points, circle | 84 orders at the end | 4399ff69
 triangles, without motion, ten points, glass | 3 orders at the end | 21ad7028
-triangles, without motion, ten points, page | 0 orders at the end | 679e8ac0
+triangles, without motion, ten points, page | 0 orders at the end | 5a551dd1
 triangles, without motion, ten points, stage | 22 orders at the end | 61898250
 triangles, without motion, the sweep, board | 25 orders at the end | f7b21eb6
 triangles, without motion, the sweep, circle | 84 orders at the end | 4399ff69
 triangles, without motion, the sweep, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, the sweep, page | 0 orders at the end | 226e413d
+triangles, without motion, the sweep, page | 0 orders at the end | 7e9c7e4b
 triangles, without motion, the sweep, stage | 3615 orders at the end | 75f8bf68
 triangles, without motion, the whole pattern, board | 25 orders at the end | f7b21eb6
 triangles, without motion, the whole pattern, circle | 84 orders at the end | 4399ff69
 triangles, without motion, the whole pattern, glass | 3 orders at the end | 040f1bfb
-triangles, without motion, the whole pattern, page | 0 orders at the end | c64f78b6
+triangles, without motion, the whole pattern, page | 0 orders at the end | 5250cae4
 triangles, without motion, the whole pattern, stage | 73 orders at the end | d9345e30
 triangles, without motion, three points, board | 35 orders at the end | 0d3be54b
 triangles, without motion, three points, circle | 84 orders at the end | 4399ff69
 triangles, without motion, three points, glass | 3 orders at the end | 21ad7028
-triangles, without motion, three points, page | 0 orders at the end | 50ef7349
+triangles, without motion, three points, page | 0 orders at the end | 9544381a
 triangles, without motion, three points, stage | 22 orders at the end | 61898250
 triangles, without motion, two more, board | 42 orders at the end | 01b1c387
 triangles, without motion, two more, circle | 84 orders at the end | 4399ff69
 triangles, without motion, two more, glass | 3 orders at the end | 21ad7028
-triangles, without motion, two more, page | 0 orders at the end | 3518cd51
+triangles, without motion, two more, page | 0 orders at the end | a88b2465
 triangles, without motion, two more, stage | 22 orders at the end | 61898250
 triangles, without motion, two points, board | 25 orders at the end | f7b21eb6
 triangles, without motion, two points, circle | 84 orders at the end | 4399ff69
 triangles, without motion, two points, glass | 3 orders at the end | 7a16bcbd
-triangles, without motion, two points, page | 0 orders at the end | 13137cb0
+triangles, without motion, two points, page | 0 orders at the end | 7620a988
 triangles, without motion, two points, stage | 83 orders at the end | 2e178067
 triangles, without motion, what fits after a clash, board | 112 orders at the end | c7a497fc
 triangles, without motion, what fits after a clash, circle | 84 orders at the end | 4399ff69
 triangles, without motion, what fits after a clash, glass | 3 orders at the end | 21ad7028
-triangles, without motion, what fits after a clash, page | 0 orders at the end | 1eeac963
+triangles, without motion, what fits after a clash, page | 0 orders at the end | 0e4171e2
 triangles, without motion, what fits after a clash, stage | 22 orders at the end | 61898250
 triangles, without motion, what still fits, board | 133 orders at the end | 1561f6b2
 triangles, without motion, what still fits, circle | 84 orders at the end | 4399ff69
 triangles, without motion, what still fits, glass | 3 orders at the end | 21ad7028
-triangles, without motion, what still fits, page | 0 orders at the end | a9389db5
+triangles, without motion, what still fits, page | 0 orders at the end | d3d246ab
 triangles, without motion, what still fits, stage | 22 orders at the end | 61898250
 windows, dark, by keys, glass | 2 orders at the end | e5ba0816
 windows, dark, by keys, page | 0 orders at the end | e1615136

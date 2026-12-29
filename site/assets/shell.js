@@ -26,10 +26,10 @@
     if (page !== 'experiences') store.set('last', page);
   }
 
-  /* ---- trays ---- */
+  /* ---- trays. The columns of a table are one too: then all says what can be chosen, and one what is ---- */
   function slide(t, live = true) {
-    const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return;
-    const btns = $$('button', t), sync = () => btns.forEach(x => x.classList.toggle('on', x === b));
+    const b = t.querySelector(t.one), k = t.querySelector('.thumb'); if (!b || !k) return;
+    const btns = $$(t.all, t), sync = () => btns.forEach(x => x.classList.toggle('on', x === b));
     /* to the fraction of a pixel: a whole number leaves an edge of what is under it */
     const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`;
     if (t._af) { cancelAnimationFrame(t._af); t._af = 0; }
@@ -53,7 +53,7 @@
   }
   /* the mark moves only once the page has been seen; before that it is put in its place */
   const trayed = new ResizeObserver(L => L.forEach(e => { slide(e.target, false); e.target.seen = true; }));
-  function tray(t) { if (!t.querySelector('.thumb')) { const k = document.createElement('span'); k.className = 'thumb'; t.prepend(k); } trayed.observe(t); slide(t, false); }
+  function tray(t, all = 'button', one = '[aria-pressed=true]') { t.all = all; t.one = one; if (!t.querySelector('.thumb')) { const k = document.createElement('span'); k.className = 'thumb'; t.prepend(k); } trayed.observe(t); slide(t, false); }
   const press = (t, b) => { $$('button', t).forEach(x => x.setAttribute('aria-pressed', x === b)); slide(t); };
 
   /* ---- theme: follows the system until a choice is made ---- */
@@ -92,5 +92,5 @@
     let x = null; if (text) { x = S.all.get(text); if (!x) { x = { e: document.createElement('span'), text }; compose(x); S.all.set(text, x); e.append(x.e); } x.v = v; fill(x); }
     if (x !== S.now) { if (S.now) S.now.e.hidden = true; if (x) x.e.hidden = false; S.now = x; }
   }
-  window.Shell = { count, words, put, tray, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
+  window.Shell = { count, words, put, tray, slide, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
 })();

@@ -71,12 +71,12 @@
       <div class="row"><button class="btn line" id="undo" type="button">Undo</button><button class="btn line" id="clear" type="button">Clear</button><button class="btn line" id="hint" type="button" aria-pressed="false">What still fits</button><button class="btn line" id="show" type="button">A best one</button></div>
     </div>
   </div>
-  <div class="scroll" style="margin-top:var(--s5)"><table class="mins" id="mins" aria-label="Triangles that fill a small circle">
+  <div class="scroll" style="margin-top:var(--s5)"><div class="cols" id="cols"><table class="mins" id="mins" aria-label="Triangles that fill a small circle">
     <tr><th scope="row">Points</th></tr>
     <tr><th scope="row">The proof, $3n-8$</th></tr>
     <tr><th scope="row">The fewest</th></tr>
     <tr><th scope="row">Fewer by</th></tr>
-  </table></div>
+  </table></div></div>
   <p class="soft small" style="margin-top:var(--s2)">The minimum values come from a SAT solver. A separate exhaustive search confirms them up to 11 points, and a second solver confirms 11 and 12. They are not part of the Lean proof. The exact minimum for every $n$ is still open.</p>
 </div></section>
 

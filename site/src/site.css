@@ -1647,8 +1647,29 @@ mark.red {
   display:grid;
   gap:var(--s3)
 }
-/* the circles of the game, one in each column. The column that is played is filled, like the chosen word of the tray above it */
+/* the circles of the game, one in each column. The fill slides to the column that is played, together with the one of the tray above it */
+.cols {
+  position:relative
+}
+.cols .thumb {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  background:var(--tint)
+}
+.cols .thumb::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:48px;
+  background:var(--ink)
+}
+.cols.live .thumb {
+  transition:transform var(--move) var(--ease),width var(--move) var(--ease)
+}
 .mins {
+  position:relative;
   table-layout:fixed
 }
 .mins tr,.mins tr:nth-child(odd) {
@@ -1670,6 +1691,7 @@ mark.red {
   color:var(--soft)
 }
 .mins tr:first-child {
+  height:48px;
   border-bottom:1px solid var(--line)
 }
 .mins tr:nth-child(2)>* {
@@ -1685,11 +1707,10 @@ mark.red {
 .mins tr:last-child .less {
   color:color-mix(in srgb,var(--leaf) 72%,var(--ink))
 }
-.mins .cur {
-  background:var(--tint)
+.mins th {
+  transition:color var(--fast)
 }
-.mins tr:first-child .cur {
-  background:var(--ink);
+.mins th.on {
   color:var(--bg)
 }
 .room.link {
