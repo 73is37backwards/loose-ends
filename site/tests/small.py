@@ -238,6 +238,10 @@ theorem uses_n : n ≠ 0 ∧ 0 < n := ⟨step hn, hn.pos⟩
 /- theorem ghost : step -/
 theorem below (step : m = m) : m = m := step
 end Many
+section Hides
+variable (good : ℕ)
+theorem not_that_one : good = good := rfl
+end Hides
 def good : Box 3 := by
   exact (uses_n (n := 3) (by decide)).2
 /-- The main result. -/
@@ -245,6 +249,7 @@ theorem main (p : Pair 3) : Box 3 ∧ 3 ≠ 0 :=
   ⟨good, Iota.step (helper p)⟩
 theorem other : True := by
   -- main is not used here
+  have := not_that_one 1
   exact forms_all
 end Iota
 """}

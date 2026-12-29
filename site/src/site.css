@@ -2954,6 +2954,10 @@ tbody tr:nth-child(odd) {
   display:block;
   object-fit:contain
 }
+/* before the first bead is pointed at there is no picture */
+.bead-tip-pic:not([src]) {
+  display:none
+}
 .bead-tip-body {
   min-width:0;
   display:grid;

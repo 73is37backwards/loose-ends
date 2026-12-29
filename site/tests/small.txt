@@ -3430,7 +3430,7 @@ theorem x : 1 &lt; 2</code>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean development: Iota · Loose Ends</title>
-<meta name="description" content="Headline in Lean. Is iota true? 38 theorems in 4 files; dependencies read from Lean code. See the problem page for exact verification scope.">
+<meta name="description" content="Headline in Lean. Is iota true? 39 theorems in 4 files; dependencies read from Lean code. See the problem page for exact verification scope.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
@@ -3450,7 +3450,7 @@ theorem x : 1 &lt; 2</code>
 <meta property="og:site_name" content="Loose Ends">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Lean development: Iota">
-<meta property="og:description" content="Headline in Lean. Is iota true? 38 theorems in 4 files; dependencies read from Lean code. See the problem page for exact verification scope.">
+<meta property="og:description" content="Headline in Lean. Is iota true? 39 theorems in 4 files; dependencies read from Lean code. See the problem page for exact verification scope.">
 <meta property="og:url" content="https://73is37backwards.github.io/loose-ends/p/iota-proof.html">
 <meta property="og:image" content="https://73is37backwards.github.io/loose-ends/share/p/iota.jpg">
 <meta property="og:image:width" content="1200">
@@ -3492,7 +3492,7 @@ theorem x : 1 &lt; 2</code>
 </div>
 </header>
 <main id="main" style="--t:var(--geometry)">
-<div class="climb" id="proof" data-tree="../assets/t/iota.json?v=fc3e1a" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean" data-colour="red">
+<div class="climb" id="proof" data-tree="../assets/t/iota.json?v=9659d0" data-at="https://github.com/73is37backwards/loose-ends/blob/main/" data-code="https://github.com/73is37backwards/loose-ends/tree/main/problems/iota/lean" data-colour="red">
 <section id="piece" aria-label="The Lean code">
 <div class="piece-head">
 <div class="about" aria-live="polite">
@@ -4609,50 +4609,51 @@ written by hand
 
 === the trees
 iota.json
-0 theorem Iota.main, line 24 of file 0, letter 599, hangs from [2, 3, 4]; says 'theorem main (p : Pair 3) : Box 3 ∧ 3 ≠ 0'; 'The main result.'; Pair -> 5; Box -> 6; good -> 7; Iota.step -> 2; helper -> 3
-1 theorem Iota.other, line 26 of file 0, letter 675, hangs from [8, 9]; says 'theorem other : True'; forms_all -> 8
+0 theorem Iota.main, line 28 of file 0, letter 685, hangs from [2, 3, 4]; says 'theorem main (p : Pair 3) : Box 3 ∧ 3 ≠ 0'; 'The main result.'; Pair -> 5; Box -> 6; good -> 7; Iota.step -> 2; helper -> 3
+1 theorem Iota.other, line 30 of file 0, letter 761, hangs from [8, 9, 10]; says 'theorem other : True'; not_that_one -> 8; forms_all -> 9
 2 theorem Iota.step, line 16 of file 1, letter 362, hangs from []; says 'theorem step {n : ℕ} (h : Box n) : n ≠ 0'; 'the first step'; Box -> 6
-3 theorem Iota.helper, line 15 of file 0, letter 308, hangs from [10]; says 'private lemma helper (p : Pair n) : 0 < n'; after ['variable {n : ℕ} (hn : Box n)']; 'not part of the variable'; Pair -> 5; right_pos -> 10
-4 theorem Iota.uses_n, line 17 of file 0, letter 379, hangs from [2, 11]; says 'theorem uses_n : n ≠ 0 ∧ 0 < n'; after ['variable {n : ℕ} (hn : Box n)']; step -> 2; pos -> 11
+3 theorem Iota.helper, line 15 of file 0, letter 308, hangs from [11]; says 'private lemma helper (p : Pair n) : 0 < n'; after ['variable {n : ℕ} (hn : Box n)']; 'not part of the variable'; Pair -> 5; right_pos -> 11
+4 theorem Iota.uses_n, line 17 of file 0, letter 379, hangs from [2, 12]; says 'theorem uses_n : n ≠ 0 ∧ 0 < n'; after ['variable {n : ℕ} (hn : Box n)']; step -> 2; pos -> 12
 5 structure Iota.Pair, line 9 of file 1, letter 227, hangs from []; says 'structure Pair (n : ℕ)'
 6 def Iota.Box, line 8 of file 1, letter 195, hangs from []; says 'def Box (n : ℕ) : Prop'
-7 def Iota.good, line 21 of file 0, letter 512, hangs from []; says 'def good : Box 3'; Box -> 6; uses_n -> 4
-8 theorem Iota.forms_all, line 56 of file 2, letter 2091, hangs from [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]; says 'theorem forms_all : True'; taken -> 12; cast_of -> 13; opened_up -> 14; after_name -> 15; after_hollow -> 16; apart -> 17; in_a_line -> 18; marked -> 19; gives -> 20; chain -> 21; inner -> 22; inner_two -> 23; quotes -> 24; lets -> 25; cases_on -> 26; opened -> 27; rooted -> 28; high_up -> 29
-9 theorem Iota.hidden, line 21 of file 1, letter 601, hangs from []; says 'theorem hidden : True'
-10 theorem Iota.Pair.right_pos, line 23 of file 1, letter 649, hangs from []; says 'theorem right_pos {n : ℕ} (p : Pair n) : 0 < n'; Pair -> 5
-11 theorem Iota.Box.pos, line 19 of file 1, letter 476, hangs from []; says 'theorem Box.pos {n : ℕ} (h : Box n) : 0 < n'; Box -> 6
-12 theorem Iota.taken, line 45 of file 2, letter 1642, hangs from []; says 'theorem taken (K : ℕ) (h : (K : ℕ) = K) [Inhabited ℕ] {n : ℕ} : ∃ L : ℕ, L = L'; L -> 30
-13 theorem Iota.cast_of, line 46 of file 2, letter 1733, hangs from []; says 'theorem cast_of : (K + L : ℕ) = (L : ℕ) + K'; K -> 31; L -> 30; L -> 30; K -> 31
-14 theorem Iota.opened_up, line 49 of file 2, letter 1837, hangs from []; says 'theorem opened_up : ∀ K : ℕ, K = K'
-15 theorem Iota.after_name, line 40 of file 2, letter 1478, hangs from [32, 33]; says 'theorem after_name : Same 1 1'; Same -> 34; twin -> 32; symm -> 33
-16 theorem Iota.after_hollow, line 41 of file 2, letter 1521, hangs from [35]; says 'theorem after_hollow : True'; hollow -> 35
-17 theorem Iota.apart, line 42 of file 2, letter 1564, hangs from [36]; says 'theorem apart (x : ℕ) : True'; refl -> 36
-18 theorem Iota.in_a_line, line 52 of file 2, letter 1971, hangs from [37]; says 'theorem in_a_line : True'; lone -> 37
-19 theorem Iota.marked, line 55 of file 2, letter 2057, hangs from [38]; says 'theorem marked : True'; 'its attribute is in a line of its own'; Only.yes -> 38
-20 theorem Iota.gives, line 22 of file 2, letter 642, hangs from [33, 39]; says 'theorem gives (a b : ℕ) (h : Same a b) : Same b a'; Same -> 34; Same -> 34; symm -> 33; trans -> 39; Same.symm -> 33
-21 theorem Iota.chain, line 23 of file 2, letter 735, hangs from [39, 33]; says 'theorem chain (a b : ℕ) (h : Same a b) : Same a a'; Same -> 34; Same -> 34; trans -> 39; symm -> 33
-22 theorem Iota.inner, line 24 of file 2, letter 805, hangs from [36, 33, 39]; says 'theorem inner (a b : ℕ) : Same a a'; Same -> 34; refl -> 36; symm -> 33; trans -> 39; refl -> 36
-23 theorem Iota.inner_two, line 25 of file 2, letter 886, hangs from [36, 39]; says 'theorem inner_two (a b : ℕ) : Same a a'; Same -> 34; refl -> 36; trans -> 39; refl -> 36
-24 theorem Iota.quotes, line 26 of file 2, letter 971, hangs from [40]; says 'theorem quotes : True'; Same.one -> 40
-25 theorem Iota.lets, line 28 of file 2, letter 1058, hangs from []; says 'theorem lets : (let a := 1; let b := 2; a < b) ∧ let c := 1; have d := 2; c < d'
-26 theorem Iota.cases_on, line 29 of file 2, letter 1173, hangs from [40]; says 'theorem cases_on : ℕ → True'; Same.one -> 40
-27 theorem Iota.opened, line 33 of file 2, letter 1261, hangs from [41, 37]; says 'theorem opened : True ∧ True'; near -> 41; lone -> 37
-28 theorem Iota.rooted, line 34 of file 2, letter 1306, hangs from [42]; says 'theorem rooted : 1 = 1'; _root_.same -> 42
-29 theorem Iota.high_up, line 35 of file 2, letter 1344, hangs from [43]; says 'theorem high_up : True'; Up.high -> 43
-30 def Iota.L, line 43 of file 2, letter 1612, hangs from []; says 'def L : ℕ'
-31 def Iota.K, line 44 of file 2, letter 1627, hangs from []; says 'def K : ℕ'
-32 theorem Iota.twin, line 36 of file 2, letter 1378, hangs from [36]; says 'theorem twin : Same 1 1'; Same -> 34; refl -> 36
-33 theorem Iota.Same.symm, line 9 of file 2, letter 266, hangs from []; says 'theorem symm {a b : ℕ} (h : Same a b) : Same b a'; Same -> 34; Same -> 34
-34 structure Iota.Same, line 5 of file 2, letter 112, hangs from []; says 'structure Same (a b : ℕ) : Prop'
-35 theorem Iota.hollow, line 37 of file 2, letter 1412, hangs from [36]; says 'theorem hollow : True'; Same -> 34; refl -> 36
-36 theorem Iota.refl, line 21 of file 2, letter 601, hangs from []; says 'theorem refl (a : ℕ) : Same a a'; 'it gives something of a type of here'; Same -> 34
-37 theorem Iota.Off.lone, line 17 of file 2, letter 477, hangs from []; says 'theorem lone : True'
-38 theorem Iota.Only.yes, line 2 of file 3, letter 72, hangs from []; says 'theorem Iota.Only.yes : True'
-39 theorem Iota.Same.trans, line 8 of file 2, letter 178, hangs from []; says 'theorem trans {a b c : ℕ} (h : Same a b) (k : Same b c) : Same a c'; Same -> 34; Same -> 34; Same -> 34
-40 theorem Iota.Same.one, line 10 of file 2, letter 330, hangs from []; says 'theorem one : True'
-41 theorem Iota.Far.Away.near, line 13 of file 2, letter 388, hangs from []; says 'theorem near : True'
-42 theorem same, line 3 of file 2, letter 69, hangs from []; says 'theorem same : 1 = 1'
-43 theorem Up.high, line 19 of file 2, letter 516, hangs from []; says 'theorem _root_.Up.high : True'
+7 def Iota.good, line 25 of file 0, letter 598, hangs from []; says 'def good : Box 3'; Box -> 6; uses_n -> 4
+8 theorem Iota.not_that_one, line 23 of file 0, letter 546, hangs from []; says 'theorem not_that_one : good = good'; after ['variable (good : ℕ)']
+9 theorem Iota.forms_all, line 56 of file 2, letter 2091, hangs from [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]; says 'theorem forms_all : True'; taken -> 13; cast_of -> 14; opened_up -> 15; after_name -> 16; after_hollow -> 17; apart -> 18; in_a_line -> 19; marked -> 20; gives -> 21; chain -> 22; inner -> 23; inner_two -> 24; quotes -> 25; lets -> 26; cases_on -> 27; opened -> 28; rooted -> 29; high_up -> 30
+10 theorem Iota.hidden, line 21 of file 1, letter 601, hangs from []; says 'theorem hidden : True'
+11 theorem Iota.Pair.right_pos, line 23 of file 1, letter 649, hangs from []; says 'theorem right_pos {n : ℕ} (p : Pair n) : 0 < n'; Pair -> 5
+12 theorem Iota.Box.pos, line 19 of file 1, letter 476, hangs from []; says 'theorem Box.pos {n : ℕ} (h : Box n) : 0 < n'; Box -> 6
+13 theorem Iota.taken, line 45 of file 2, letter 1642, hangs from []; says 'theorem taken (K : ℕ) (h : (K : ℕ) = K) [Inhabited ℕ] {n : ℕ} : ∃ L : ℕ, L = L'; L -> 31
+14 theorem Iota.cast_of, line 46 of file 2, letter 1733, hangs from []; says 'theorem cast_of : (K + L : ℕ) = (L : ℕ) + K'; K -> 32; L -> 31; L -> 31; K -> 32
+15 theorem Iota.opened_up, line 49 of file 2, letter 1837, hangs from []; says 'theorem opened_up : ∀ K : ℕ, K = K'
+16 theorem Iota.after_name, line 40 of file 2, letter 1478, hangs from [33, 34]; says 'theorem after_name : Same 1 1'; Same -> 35; twin -> 33; symm -> 34
+17 theorem Iota.after_hollow, line 41 of file 2, letter 1521, hangs from [36]; says 'theorem after_hollow : True'; hollow -> 36
+18 theorem Iota.apart, line 42 of file 2, letter 1564, hangs from [37]; says 'theorem apart (x : ℕ) : True'; refl -> 37
+19 theorem Iota.in_a_line, line 52 of file 2, letter 1971, hangs from [38]; says 'theorem in_a_line : True'; lone -> 38
+20 theorem Iota.marked, line 55 of file 2, letter 2057, hangs from [39]; says 'theorem marked : True'; 'its attribute is in a line of its own'; Only.yes -> 39
+21 theorem Iota.gives, line 22 of file 2, letter 642, hangs from [34, 40]; says 'theorem gives (a b : ℕ) (h : Same a b) : Same b a'; Same -> 35; Same -> 35; symm -> 34; trans -> 40; Same.symm -> 34
+22 theorem Iota.chain, line 23 of file 2, letter 735, hangs from [40, 34]; says 'theorem chain (a b : ℕ) (h : Same a b) : Same a a'; Same -> 35; Same -> 35; trans -> 40; symm -> 34
+23 theorem Iota.inner, line 24 of file 2, letter 805, hangs from [37, 34, 40]; says 'theorem inner (a b : ℕ) : Same a a'; Same -> 35; refl -> 37; symm -> 34; trans -> 40; refl -> 37
+24 theorem Iota.inner_two, line 25 of file 2, letter 886, hangs from [37, 40]; says 'theorem inner_two (a b : ℕ) : Same a a'; Same -> 35; refl -> 37; trans -> 40; refl -> 37
+25 theorem Iota.quotes, line 26 of file 2, letter 971, hangs from [41]; says 'theorem quotes : True'; Same.one -> 41
+26 theorem Iota.lets, line 28 of file 2, letter 1058, hangs from []; says 'theorem lets : (let a := 1; let b := 2; a < b) ∧ let c := 1; have d := 2; c < d'
+27 theorem Iota.cases_on, line 29 of file 2, letter 1173, hangs from [41]; says 'theorem cases_on : ℕ → True'; Same.one -> 41
+28 theorem Iota.opened, line 33 of file 2, letter 1261, hangs from [42, 38]; says 'theorem opened : True ∧ True'; near -> 42; lone -> 38
+29 theorem Iota.rooted, line 34 of file 2, letter 1306, hangs from [43]; says 'theorem rooted : 1 = 1'; _root_.same -> 43
+30 theorem Iota.high_up, line 35 of file 2, letter 1344, hangs from [44]; says 'theorem high_up : True'; Up.high -> 44
+31 def Iota.L, line 43 of file 2, letter 1612, hangs from []; says 'def L : ℕ'
+32 def Iota.K, line 44 of file 2, letter 1627, hangs from []; says 'def K : ℕ'
+33 theorem Iota.twin, line 36 of file 2, letter 1378, hangs from [37]; says 'theorem twin : Same 1 1'; Same -> 35; refl -> 37
+34 theorem Iota.Same.symm, line 9 of file 2, letter 266, hangs from []; says 'theorem symm {a b : ℕ} (h : Same a b) : Same b a'; Same -> 35; Same -> 35
+35 structure Iota.Same, line 5 of file 2, letter 112, hangs from []; says 'structure Same (a b : ℕ) : Prop'
+36 theorem Iota.hollow, line 37 of file 2, letter 1412, hangs from [37]; says 'theorem hollow : True'; Same -> 35; refl -> 37
+37 theorem Iota.refl, line 21 of file 2, letter 601, hangs from []; says 'theorem refl (a : ℕ) : Same a a'; 'it gives something of a type of here'; Same -> 35
+38 theorem Iota.Off.lone, line 17 of file 2, letter 477, hangs from []; says 'theorem lone : True'
+39 theorem Iota.Only.yes, line 2 of file 3, letter 72, hangs from []; says 'theorem Iota.Only.yes : True'
+40 theorem Iota.Same.trans, line 8 of file 2, letter 178, hangs from []; says 'theorem trans {a b c : ℕ} (h : Same a b) (k : Same b c) : Same a c'; Same -> 35; Same -> 35; Same -> 35
+41 theorem Iota.Same.one, line 10 of file 2, letter 330, hangs from []; says 'theorem one : True'
+42 theorem Iota.Far.Away.near, line 13 of file 2, letter 388, hangs from []; says 'theorem near : True'
+43 theorem same, line 3 of file 2, letter 69, hangs from []; says 'theorem same : 1 = 1'
+44 theorem Up.high, line 19 of file 2, letter 516, hangs from []; says 'theorem _root_.Up.high : True'
 the result: [0, 1], in ['problems/iota/lean/main.lean', 'problems/iota/lean/base.lean', 'problems/iota/lean/forms.lean', 'problems/iota/lean/only.lean']
 theta.json
 0 theorem Theta.end, line 4 of file 0, letter 76, hangs from [1]; says 'theorem end : 1 = 1'; Iota.Only.yes -> 1
@@ -4667,18 +4668,19 @@ the result: [0], in ['problems/theta/lean/one.lean', 'problems/iota/lean/only.le
 
 === trees.py says
 (1) iota Iota.main: -Iota.helper -Iota.step Iota.hidden
-iota Iota.other: -Iota.forms_all Iota.hidden Iota.step
+iota Iota.other: -Iota.forms_all -Iota.not_that_one Iota.hidden Iota.step
 NOT IN LEAN iota Iota.main -> Iota.helper
 NOT IN LEAN iota Iota.main -> Iota.step
 NOT IN LEAN iota Iota.other -> Iota.forms_all
-6 theorems compared with Lean, 2 need a line of threads.txt, 3 threads that are drawn are not in Lean
+NOT IN LEAN iota Iota.other -> Iota.not_that_one
+6 theorems compared with Lean, 2 need a line of threads.txt, 4 threads that are drawn are not in Lean
 
 (0) 
 6 theorems compared with Lean, 2 need a line of threads.txt, 0 threads that are drawn are not in Lean
 
 # What the text of a proof does not show: a theorem that it uses, as in h.trans, and with a dash one that it names and Lean does not need. Written by site/trees.py from what .github/trees.lean says
 iota Iota.main: -Iota.helper -Iota.step Iota.hidden
-iota Iota.other: -Iota.forms_all Iota.hidden Iota.step
+iota Iota.other: -Iota.forms_all -Iota.not_that_one Iota.hidden Iota.step
 
 (0) 
 6 theorems compared with Lean, 2 need a line of threads.txt, 0 threads that are drawn are not in Lean

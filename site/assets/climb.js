@@ -123,7 +123,6 @@
     const want = n === 0;
     if (whole === want) return;
     whole = want; Shell.press(looks, b);
-    if (whole && !picture) picture = draw();
     if (!whole && stage.hidden && tree.trip) tree.land();
     swap(whole ? all : stage, whole ? -1 : 1, 0);
     tree.lit = near = null; tip_ = null; light(null); tree.wake(); wake();
@@ -277,11 +276,11 @@
     all.addEventListener('pointerleave', () => { over_(null); if (tip_) { tip_ = null; wake(); } });
     all.addEventListener('keydown', e => Tree.keyWay(e, M, way, pick));
     all.addEventListener('click', e => { const i = nearest(e); if (i !== null) lead(i); });
-    flat.ropes = () => laid ? laid.ropes : []; return flat;
+    return flat;
   }
 
   /* ---- it opens where the address says, with the whole proof DAG active by default ---- */
   { const s = from(); way = s.way; text = s.text ?? null; tree.sel = way; tree.way = eye(way); tree.cam = null; picture = draw(); swap(all); tell(text ?? M.at(way)); tree.wake(); wake(); }
   /* what the label over the picture says */ const told = () => whole ? near !== null ? called(near) : tip_ ? tip_.title : '' : tree.lit !== null ? called(tree.lit) : tree.word;
-  window.climb = { tree, get told() { return told(); }, lead, pick, walk, spots: () => spots, get beam() { return beam; }, ropes: () => picture?.ropes() ?? [], get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
+  window.climb = { tree, get told() { return told(); }, lead, pick, walk, spots: () => spots, get beam() { return beam; }, get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
 })();

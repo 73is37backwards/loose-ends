@@ -100,7 +100,7 @@
   const use = x => { gl.useProgram(x.p); U = x.U; };      // lit draws the picture, flat only the depth maps
   function start(strict = false) {
     if (ready) return !!gl; ready = true;
-    const again = !!cv; if (!again) cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: strict }); if (!gl) return false;
+    const again = !!cv; if (!again) cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: strict }); /* untested: a computer that cannot draw in space */ if (!gl) return false;
     const make = (fs, vs = VS) => {
       const p = gl.createProgram(), o = {}; for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) /* untested: an alarm for whoever writes a shader */ throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) /* untested: the same */ throw Error(gl.getProgramInfoLog(p)); return { p, U: new Proxy(o, { get: (o, k) => k in o ? o[k] : o[k] = gl.getUniformLocation(p, k) }) };
@@ -147,7 +147,7 @@
       /* the lamps turn with the pose in which it rests, so that every shadow falls to the same side of the picture */
       const k = c.yaw - (see ? 0 : .5), C = Math.cos(k), Z = Math.sin(k);
       /* seen from above, a tall object would throw its shadow out of the picture: then the lamp stands higher, and dimmer, so that what looks up is as bright as ever. The shadow is a fifth of half the object at most */
-      const low = Math.min(hi[0] - lo[0], hi[2] - lo[2]) / 10 / (hi[1] - c.floor || 1), rise = K => c.pitch > 1.4 ? Math.min(1, low / (K.reduce((s, l) => s + Math.hypot(l[0], l[2]) / l[1], 0) / KEY)) : 1;
+      const low = Math.min(hi[0] - lo[0], hi[2] - lo[2]) / 10 / (hi[1] - c.floor || /* untested: an object that is flat on the floor */ 1), rise = K => c.pitch > 1.4 ? Math.min(1, low / (K.reduce((s, l) => s + Math.hypot(l[0], l[2]) / l[1], 0) / KEY)) : 1;
       this.light = b => { if (!this.lamps[b]) { const L = sets[this.lamp + b], q = rise(L.slice(0, KEY)); if (!b) this.dim = q < 1 ? L.slice(0, KEY).reduce((s, [x, y, z]) => s + y / norm([x * q, y, z * q])[1], 0) / KEY : 1; this.lamps[b] = L.map(([x, y, z], i) => { const [a, h, l] = i < KEY && q < 1 ? norm([x * q, y, z * q]) : [x, y, z]; return [a * C + l * Z, h, l * C - a * Z]; }); } return this.lamps[b]; };
       /* distance that frames the resting pose */
       this.fit = {};

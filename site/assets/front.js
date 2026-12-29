@@ -7,6 +7,7 @@
   'use strict';
   const root = document.getElementById('opening'), canvas = document.getElementById('field');
   if (!root || !canvas || !window.Flat) return;
+  /* untested: the builder writes the data, and an old browser may read no pixels */
   let DATA; try { DATA = JSON.parse(root.dataset.front || '[]'); } catch { return; }
   if (!DATA.length) return;
 
@@ -49,6 +50,7 @@
         }
       }
       g.putImageData(id, 0, 0);
+      /* untested: every picture has something in it */
       if (!n) return { img: c, cx: 0, cy: 0, vr: .39 };
       const cx = sx / n, cy = sy / n;
       let maxR = 0;
@@ -57,6 +59,7 @@
         if (d > maxR) maxR = d;
       }
       return { img: c, cx: cx / Wp - .5, cy: cy / Hp - .5, vr: lim(maxR / Wp, .32, .48) };
+    /* untested: only where a browser refuses to read a picture */
     } catch { return { img: im, cx: 0, cy: 0, vr: .39 }; }
   };
   const loadImages = () => {
@@ -159,7 +162,7 @@
     /* Radial spring bloom entrance (starts compressed closer to center and sweeps outward on first load) */
     if (!calm.matches && elapsed < .05) {
       for (const b of bodies) {
-        const dx = b.x - zone.cx, dy = b.y - zone.cy, d = Math.hypot(dx, dy) || 1;
+        const dx = b.x - zone.cx, dy = b.y - zone.cy, d = Math.hypot(dx, dy) || /* untested: exactly in the middle */ 1;
         const pull = Math.min(130, d * .36);
         b.x -= (dx / d) * pull; b.y -= (dy / d) * pull;
         b.vx += (dx / d) * 190 - (dy / d) * 45;
@@ -176,7 +179,7 @@
   };
 
   const spawnSpark = (x, y, nx, ny, power) => {
-    if (sparks.length > 18) sparks.shift();
+    /* untested: more sparks at once than a hand makes */ if (sparks.length > 18) sparks.shift();
     const rays = [];
     for (let k = 0; k < 6; k++) {
       const ang = Math.atan2(ny, nx) + (k / 6) * TAU + (k % 2 ? .2 : -.2);
@@ -186,14 +189,14 @@
     sparks.push({ x, y, u: 0, r: 10 + 18 * power, rays });
   };
 
-  const spawnShockwave = (x, y, big) => {
-    ripples.push({ x, y, u: 0, max: big ? 280 : 195, w: big ? 2 : 1.4, delay: 0 });
-    if (big) ripples.push({ x, y, u: 0, max: 210, w: 1.2, delay: .09 });
+  const spawnShockwave = (x, y) => {
+    ripples.push({ x, y, u: 0, max: 280, w: 2, delay: 0 });
+    ripples.push({ x, y, u: 0, max: 210, w: 1.2, delay: .09 });
     /* Ripple the background dust field radially */
     for (const m of dust) {
       const dx = m.x - x, dy = m.y - y, d = Math.hypot(dx, dy);
       if (d > 1 && d < 320) {
-        const f = (1 - d / 320) * (big ? 160 : 90);
+        const f = (1 - d / 320) * 160;
         m.vx += (dx / d) * f; m.vy += (dy / d) * f;
       }
     }
@@ -322,7 +325,7 @@
     const fits = c => c.x >= pad && c.x + tw <= W - pad && c.y >= topLim && c.y + th <= H - pad;
     let pick = cands.find(c => fits(c) && !overlapsCore(c.x, c.y, tw, th))
             || cands.find(c => fits(c))
-            || cands[0];
+            /* untested: a window with no room on any side */ || cands[0];
     const bx = lim(pick.x, pad, W - tw - pad), by = lim(pick.y, topLim, H - th - pad);
     const isSide = pick.mode === 'left' || pick.mode === 'right';
     tip.classList.toggle('below', pick.mode === 'below');
@@ -706,7 +709,7 @@
     if (!b) {
       hold = { x: p.x, y: p.y, t: 0, id: e.pointerId };
       canvas.setPointerCapture(e.pointerId);
-      spawnShockwave(p.x, p.y, true);
+      spawnShockwave(p.x, p.y);
       if (!calm.matches) for (const o of bodies) {
         const [sx, sy] = screenOf(o);
         const dx = sx - p.x, dy = sy - p.y, d = Math.hypot(dx, dy);
@@ -744,10 +747,10 @@
       const h = hold; hold = null;
       /* Slingshot release burst if the user spun up a gravity vortex */
       if (h.t > .2 && !calm.matches) {
-        spawnShockwave(h.x, h.y, true);
+        spawnShockwave(h.x, h.y);
         for (const o of bodies) {
           const [sx, sy] = screenOf(o);
-          const dx = sx - h.x, dy = sy - h.y, d = Math.hypot(dx, dy) || 1;
+          const dx = sx - h.x, dy = sy - h.y, d = Math.hypot(dx, dy) || /* untested: exactly in the middle */ 1;
           if (d < 440) {
             const f = (1 - d / 440) * 420;
             o.vx += (dx / d) * f; o.vy += (dy / d) * f;
@@ -773,6 +776,7 @@
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', () => { if (!hold && !drag) { pointer = null; hideTip(); } });
   canvas.addEventListener('auxclick', e => { if (e.button !== 1) return; const b = hitBody(posOf(e)); if (b) window.open('p/' + b.d.s + '.html', '_blank'); });
+  window.__front = { get spots() { return bodies.map(b => [...screenOf(b), visR(b) * b.sc, b.d.s]); }, get hot() { return hot; }, get rings() { return ripples.length; } };
   new ResizeObserver(measureZone).observe(core);
   onTheme(() => { loadImages(); stage.wake(); });
   loadImages();

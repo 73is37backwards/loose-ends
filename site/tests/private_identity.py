@@ -30,6 +30,25 @@ class PrivateHelpers(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
 
+    def test_a_public_name_wins_over_a_private_one(self):
+        # Whichever file is read last, the name means the public declaration.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "problems/fixture/lean"
+            source.mkdir(parents=True)
+            for public, private in (("First", "Second"), ("Second", "First")):
+                (source / f"{public}.lean").write_text("namespace Fixture\ntheorem same : True := trivial\nend Fixture\n")
+                (source / f"{private}.lean").write_text("namespace Fixture\nprivate theorem same : True := trivial\nend Fixture\n")
+                with patch.object(trees, "ROOT", root):
+                    trees.read.cache_clear()
+                    trees.imports.cache_clear()
+                    try:
+                        found = trees.Code("fixture").table["Fixture.same"]
+                    finally:
+                        trees.read.cache_clear()
+                        trees.imports.cache_clear()
+                self.assertEqual(Path(found["file"]).name, f"{public}.lean")
+
     def test_comparison_checks_both_wrong_and_missing_edges(self):
         # A plain TSV fixture exercises the comparison even on a site-only
         # runner, which has no Lean executable. kernel_smoke.py independently

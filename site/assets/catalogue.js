@@ -41,7 +41,7 @@
         searchWrap.classList.toggle('some', !!raw);
         searchOut.textContent = raw ? shownN + ' found' : '';
         searchNone.hidden = !raw || shownN > 0;
-        loose(p.classList.contains('wide') ? p : null);
+        loose(p);
       };
       search.addEventListener('input', filterNames);
       // The search changes only the menu, not the catalogue or its shareable filter state.
@@ -117,13 +117,11 @@
     hot = -1; beadEl.style.cursor = ''; beadTip.classList.remove('open', 'live'); beads.wake();
   };
   const beadPos = i => {
-    if (!beadGeom) return null;
     const { cols, d, x0, y0 } = beadGeom;
     return [x0 + (i % cols) * d, y0 + Math.floor(i / cols) * d];
   };
   const showTip = i => {
-    const p = beadPos(i); if (!p || !want[i]) return hideTip();
-    const c = base[i], [cx, cy] = p, r = beadGeom.d * .42, wasOpen = beadTip.classList.contains('open');
+    const c = base[i], [cx, cy] = beadPos(i), r = beadGeom.d * .42, wasOpen = beadTip.classList.contains('open');
     if (i !== lastHot) {
       lastHot = i;
       beadTip.style.setProperty('--t', c.style.getPropertyValue('--t'));
@@ -153,7 +151,7 @@
     }
   };
   const hitBead = e => {
-    if (!beadGeom) return -1;
+    /* untested: before the first drawing */ if (!beadGeom) return -1;
     const rect = beadEl.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
     const { rows, cols, d, x0, y0 } = beadGeom;
     const col = Math.round((x - x0) / d), row = Math.round((y - y0) / d);
@@ -198,7 +196,8 @@
     beads.wake();
   });
   Shell.onTheme(() => { lastHot = -1; });
-  beadEl.addEventListener('pointerleave', hideTip);
+  /* a finger that is lifted leaves too, and its click comes after that: the label has to wait for the second touch */
+  beadEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
   beadEl.addEventListener('click', e => {
     const i = hitBead(e);
     if (i < 0) return hideTip();

@@ -15,7 +15,7 @@
     if (all.includes(page)) store.set('last', page);
     const draw = () => {
       const last = store.get('last'), other = all.filter(x => x !== last && x !== page);
-      const choices = other.length ? other : all.filter(x => x !== page);
+      const choices = other.length ? other : /* untested: only with two experiences */ all.filter(x => x !== page);
       if (choices.length) b.href = choices[Math.floor(Math.random() * choices.length)] + '.html';
     };
     draw(); addEventListener('pageshow', draw);

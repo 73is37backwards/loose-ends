@@ -168,7 +168,7 @@
   };
 
   const spawnSpark = (x, y, nx, ny, power) => {
-    if (sparks.length > 16) sparks.shift();
+    /* untested: more sparks at once than a hand makes */ if (sparks.length > 16) sparks.shift();
     const rays = [];
     for (let k = 0; k < 8; k++) {
       const ang = Math.atan2(ny, nx) + (k / 8) * TAU + (k % 2 ? .18 : -.18);
@@ -256,11 +256,10 @@
       }
       for (let i = 0; i < N - 1; i++) {
         const a = pts[i], b = pts[i + 1];
-        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || /* untested: two at the same place */ .001;
         const diff = (d - J.seg) / d;
         const aPin = i === 0 || (drag && drag.joined && drag.idx === i);
         const bPin = i + 1 === N - 1 || (drag && drag.joined && drag.idx === i + 1);
-        if (aPin && bPin) continue;
         if (aPin) { b.x -= dx * diff; b.y -= dy * diff; }
         else if (bPin) { a.x += dx * diff; a.y += dy * diff; }
         else { a.x += dx * diff * .5; a.y += dy * diff * .5; b.x -= dx * diff * .5; b.y -= dy * diff * .5; }
@@ -731,6 +730,7 @@
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', () => { if (!drag) { pointer = null; hotThread = -1; canvas.style.cursor = ''; } });
+  window.__lost = { get tips() { return threads.map(t => t.pts.at(-1)); }, get cord() { return joined?.pts ?? null; }, get rings() { return ripples.length; } };
   new ResizeObserver(measureZone).observe(core);
   onTheme(() => stage.wake());
 })();
