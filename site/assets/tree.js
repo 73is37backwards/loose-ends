@@ -99,6 +99,17 @@
   }
 
   /* ---- the stage ---- */
+  /* A thread between two pieces is one curve, at rest, under the pointer and while it swings: h, how far its middle has gone to one side, moves the whole curve and never makes another of it */
+  const strand = (x, y, X, Y, h = 0) => { const dx = X - x, dy = Y - y, l = Math.hypot(dx, dy) || 1, a = -dy / l * h * 4 / 3, b = dx / l * h * 4 / 3; return [x, y, x + dx * .32 + a, y + dy * .42 + b, X - dx * .22 + a, Y - dy * .42 + b, X, Y]; };
+  const hang = (g, c) => { g.moveTo(c[0], c[1]); g.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); };
+  const along = (c, u) => { const v = 1 - u, p = v * v * v, q = 3 * v * v * u, r = 3 * v * u * u, s = u * u * u; return [p * c[0] + q * c[2] + r * c[4] + s * c[6], p * c[1] + q * c[3] + r * c[5] + s * c[7]]; };
+  /* for the hand. far: how far a place is from the curve; meets: where along the curve a straight step from a to b goes across it, or -1. A thread can be many windows long, so both look closer where it matters */
+  const BITS = 24, far = (c, x, y) => { const d = u => { const p = along(c, clamp(u)); return Math.hypot(p[0] - x, p[1] - y); }; let u = 0; for (let k = 1; k <= BITS; k++) if (d(k / BITS) < d(u)) u = k / BITS; for (let w = .5 / BITS; w > 1e-6; w /= 2) for (const v of [u - w, u + w]) if (d(v) < d(u)) u = v; return d(u); };
+  const meets = (c, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, side = u => { const p = along(c, u); return (p[0] - a[0]) * dy - (p[1] - a[1]) * dx; };
+    for (let k = 0; l && k < BITS; k++) { let u = k / BITS, v = (k + 1) / BITS; const s = side(u); if (s * side(v) >= 0) continue; for (let n = 0; n < 24; n++) { const m = (u + v) / 2; if (side(m) * s > 0) u = m; else v = m; } const p = along(c, u), q = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l; if (q >= 0 && q < 1) return u; }
+    return -1;
+  };
   class Tree {
     /* o: uses(i), top, colour(i), name(i), loose, axioms(), rootAxioms(), pick(way), point(i, word) */
     constructor(el, o) {
@@ -140,7 +151,7 @@
       while (todo.length) {
         const f = todo.pop(); if (f.x + f.s / 2 < -30 || f.x - f.s / 2 > W + 30 || f.y + ray(f.s) < -20) continue; const m = M.of(f.i); /* what hangs next to where one is, or goes, is always seen, however small */ f.next = !!f.up && next.has(this.key(f.up)); f.r = f.next ? Math.max(ray(f.s), Math.min(1.6, .35 * f.s)) : ray(f.s); if (f.r > 1 || f.next) seen.push(f);
         if (!m.kids.length || f.s < 7) { /* the end of a thread is tied to the bar, wherever a hand takes its piece */ const x = Math.max(q.x - .485 * q.s, Math.min(q.x + .485 * q.s, f.x)), top = Math.max(bar, -10), u = clamp((f.Y - top) / Math.max(1, f.Y - bar)); if (top === bar) ends.push(f.X + (x - f.X) * u); T[f.s < 40 ? 0 : f.s < 200 ? 1 : 2].push([f.X, f.Y, f.X + (x - f.X) * u, top, wide(f.s), 0, true]); continue; }
-        m.kids.forEach((k, n) => { const e = shift({ i: k.i, x: f.x + k.x * f.s, y: f.y + k.y * f.s, s: f.s * k.w, up: f, n }); todo.push(e); if (Math.max(f.X, e.X) > -30 && Math.min(f.X, e.X) < W + 30 && e.Y < H + 30) { const l = { a: e, b: f }; if (e.s > 60) lines.push(l); if (told !== null && (e.i === told || f.i === told)) kin.push([f.X, f.Y, e.X, e.Y]); const h = this.hum.get(this.key(e)); T[e.s < 40 ? 0 : e.s < 200 ? 1 : 2].push([f.X, f.Y, e.X, e.Y, wide(e.s), h ? h.x : 0, false]); } });
+        m.kids.forEach((k, n) => { const e = shift({ i: k.i, x: f.x + k.x * f.s, y: f.y + k.y * f.s, s: f.s * k.w, up: f, n }); todo.push(e); if (Math.max(f.X, e.X) > -30 && Math.min(f.X, e.X) < W + 30 && e.Y < H + 30) { const l = { a: e, b: f }; if (e.s > 60) lines.push(l); if (told !== null && (e.i === told || f.i === told)) kin.push([f.X, f.Y, e.X, e.Y, this.hum.get(this.key(e))?.x]); const h = this.hum.get(this.key(e)); T[e.s < 40 ? 0 : e.s < 200 ? 1 : 2].push([f.X, f.Y, e.X, e.Y, wide(e.s), h ? h.x : 0, false]); } });
       }
       g.strokeStyle = P.ink; g.lineCap = 'butt';
       for (const [n, L] of T.entries()) {
@@ -149,10 +160,7 @@
         g.lineWidth = L.reduce((a, l) => a + l[4], 0) / L.length;
         g.beginPath();
         for (const [x, y, X, Y, , h, straight] of L) {
-          g.moveTo(x, y);
-          if (h) { const l = Math.hypot(X - x, Y - y) || 1; g.quadraticCurveTo((x + X) / 2 - (Y - y) / l * h * 2, (y + Y) / 2 + (X - x) / l * h * 2, X, Y); }
-          else if (straight) g.lineTo(X, Y);
-          else { const dx = X - x, dy = Y - y; g.bezierCurveTo(x + dx * .32, y + dy * .42, X - dx * .22, Y - dy * .42, X, Y); }
+          if (straight) { g.moveTo(x, y); g.lineTo(X, Y); } else hang(g, strand(x, y, X, Y, h));
         }
         g.stroke();
       }
@@ -160,7 +168,7 @@
       /* what is pointed at shows what it holds and what holds it. The same theorem can hang in several places: a loose dotted thread goes from one to the next */
       if (told !== null) {
         g.globalAlpha = this.glow.x; g.strokeStyle = P.ink; g.lineWidth = 2.2; g.beginPath();
-        for (const [x, y, X, Y] of kin) { const dx = X - x, dy = Y - y; g.moveTo(x, y); g.bezierCurveTo(x + dx * .32, y + dy * .42, X - dx * .22, Y - dy * .42, X, Y); }
+        for (const l of kin) hang(g, strand(...l));
         g.stroke();
         const L = seen.filter(f => f.i === told && f.X > -10 && f.X < W + 10).sort((a, b) => a.X - b.X);
         if (L.length > 1) { g.strokeStyle = P[this.o.colour(told)]; g.lineWidth = 2.4; g.lineCap = 'round'; g.setLineDash([.1, 7]); g.beginPath(); L.forEach((f, n) => { if (!n) return; const a = L[n - 1], l = Math.hypot(f.X - a.X, f.Y - a.Y); g.moveTo(a.X, a.Y); g.quadraticCurveTo((a.X + f.X) / 2, Math.max(a.Y, f.Y) + Math.min(84, 12 + l * .28), f.X, f.Y); }); g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; }
@@ -218,7 +226,7 @@
       const { el, o } = this, pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       const piece = ([x, y], slack = 12) => { let best = null, d = 1e9; for (const f of this.seen) { const e = Math.hypot(f.X - x, f.Y - y) - f.r; if ((f.r > 1.2 || f.next) && e < slack && e < d) { d = e; best = f; } } return best; };
       /* the thread that goes out of the window leads down to what hangs from here */
-      const down = ([x, y], slack = 10) => { const k = this.way.join(), l = k && this.lines.find(l => this.key(l.a) === k); if (!l) return null; const { a, b } = l, dx = b.X - a.X, dy = b.Y - a.Y, u = clamp(((x - a.X) * dx + (y - a.Y) * dy) / (dx * dx + dy * dy)); return Math.hypot(a.X + dx * u - x, a.Y + dy * u - y) < slack ? b : null; };
+      const down = ([x, y], slack = 10) => { const k = this.way.join(), l = k && this.lines.find(l => this.key(l.a) === k); if (!l) return null; return far(strand(l.b.X, l.b.Y, l.a.X, l.a.Y), x, y) < slack ? l.b : null; };
       const findTip = ([x, y]) => {
         const B = this.beam; if (!B) return null;
         let best = null, d = 24;
@@ -240,8 +248,11 @@
         this.lit = i; this.word = w; this.tip = tp;
         if (ch) { o.point(i, w); this.wake(); }
       };
-      /* untested: no thread is a point */
-      const cross = (a, b) => { for (const { a: e, b: f } of this.lines) { const side = p => (p[0] - f.X) * (e.Y - f.Y) - (p[1] - f.Y) * (e.X - f.X), l = Math.hypot(e.X - f.X, e.Y - f.Y) || 1, s = side(a), t = side(b), u = ((b[0] - f.X) * (e.X - f.X) + (b[1] - f.Y) * (e.Y - f.Y)) / l / l; if (s * t < 0 && u > .03 && u < .97) { const k = this.key(e), h = this.hum.get(k) || { x: 0, v: 0 }; h.v += Math.max(-700, Math.min(700, (t - s) / l * 22)); this.hum.set(k, h); this.wake(); } } };
+      /* a hand that goes across a thread plucks it: where the thread is seen, and as hard as the hand is fast. Its ends are tied */
+      const cross = (a, b) => { for (const { a: e, b: f } of this.lines) {
+        const l = Math.hypot(e.X - f.X, e.Y - f.Y) || 1, nx = -(e.Y - f.Y) / l, ny = (e.X - f.X) / l, u = meets(strand(f.X, f.Y, e.X, e.Y), a, b);
+        if (u > .03 && u < .97) { const k = this.key(e), h = this.hum.get(k) || { x: 0, v: 0 }; h.v += Math.max(-700, Math.min(700, ((b[0] - a[0]) * nx + (b[1] - a[1]) * ny) * 22)); this.hum.set(k, h); this.wake(); }
+      } };
       el.addEventListener('pointerdown', e => { if (e.button) return; const q = pos(e), far = e.pointerType === 'touch' ? 20 : 12, f = piece(q, far) || down(q, far); if (!f) return; this.drag = { x: 0, y: 0, from: q, f, far: 0 }; el.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') e.preventDefault(); this.wake(); });
       el.addEventListener('pointermove', e => { const q = pos(e), D = this.drag; if (D) { D.x = q[0] - D.from[0]; D.y = q[1] - D.from[1]; D.far = Math.max(D.far, Math.hypot(D.x, D.y)); if (D.far > 6) el.style.cursor = 'grabbing'; return this.wake(); } if (!Flat.moved() || e.pointerType !== 'mouse') return; if (this.mouse && !Shell.calm.matches && !this.trip) cross(this.mouse, q); this.mouse = q; point(q); });
       const drop = e => { const D = this.drag; if (!D) return; this.drag = null; el.style.cursor = ''; this.wake(); if (e.type !== 'pointercancel' && D.far < 6) o.pick(this.wayTo(D.f)); };
@@ -249,5 +260,5 @@
       el.addEventListener('keydown', e => keyWay(e, this.m, this.sel || [], o.pick));
     }
   }
-  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel; Tree.keyWay = keyWay; Tree.tag = tag; Tree.axDesc = axDesc;
+  root.Tree = Tree; root.Mobile = Mobile; Tree.travel = travel; Tree.keyWay = keyWay; Tree.tag = tag; Tree.axDesc = axDesc; Tree.strand = strand; Tree.along = along; Tree.far = far; Tree.meets = meets;
 })(window);

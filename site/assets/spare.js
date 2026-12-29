@@ -280,7 +280,7 @@
      the wheels roll takes them along, so that the column is empty for the words; who scrolls up fast finds the wheels at their place when the title comes */
   const CLEAR = .62; let A = 0, Z = 1; const gates = () => { const at = e => e.getBoundingClientRect(), y = steps[0].getBoundingClientRect().top; Z = at(second).top - y - H * 1.12; A = Math.min(Z - H * .3, Math.max(H * .08, at(steps[0].firstElementChild).bottom - y - cams[1].y + 1.5 * cams[1].u)); }, gone = () => clamp((scrollY - tops[0] - A) / (Z - A));
   function step(dt) {
-    const was = s, busy = go(dt); if (!side || calm.matches || s >= 1 || !s && !goal || !tops.length) return busy; const k = gone() * (goal ? CLEAR : 1); if (goal ? s < k : s > k) s = follow(s, k, dt, 20); return busy || s !== was;
+    const was = s, busy = go(dt); if (!side || calm.matches || s >= 1 || !s && !goal || !tops.length) return busy; const k = gone() * (goal ? CLEAR : 1); if (goal ? s < k : s > k) s = follow(s, k, dt, 50); return busy || s !== was;
   }
   function go(dt) {
     if (swung) return false; if (hold !== null) { if (goal !== hold + 1) release1(); else { const to = waits(hold); if (calm.matches) s = to; if (s === to) { pace = 0; if (!timer) timer = setTimeout(release1, calm.matches ? 60 : PATIENCE); return false; } const was = s; pace = follow(pace, Math.sign(to - s) * (s > to ? 3 : 1), dt, 14); s += pace * dt / TIME[hold]; if ((to - was) * (to - s) <= 0) { s = to; pace = 0; } falls = []; hover = null; return true; } }

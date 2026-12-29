@@ -8,7 +8,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; NODE = ["node"]; PY = [sys.executable]
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"      # a compiled file is taken for good if the new text is as long and of the same second: the mistake would not be tried
 PARTS = {
-    "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js", "spare-core.js", "windows-core.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
+    "core": (["find.js", "s3-core.js", "s3-minima.js", "circle-core.js", "race-core.js", "spare-core.js", "windows-core.js", "layers.js"], [NODE + ["tests/core.js"], NODE + ["tests/check.js"]], 5, 60),
     "data": (["data.py", "tex.py", "build.py", "add.py", "trees.py"], [PY + ["build.py"], PY + ["tests/check.py", "--archive-repo", str(REPO)], PY + ["tests/small.py"], PY + ["tests/private_identity.py"]], 7, 90),
     "pages": (["catalogue.js", "circle.js", "proof.js", "tree.js", "climb.js", "terrain.js", "home.js", "race.js", "spare.js", "windows.js", "windows-view.js", "theatre.js", "flat.js", "stage.js", "shell.js", "model-input.js", "seeds.js"], [NODE + ["tests/drawn.mjs"], NODE + ["tests/play.mjs"], NODE + ["tests/browser.mjs", "", "use"], NODE + ["tests/list.mjs", "15"], NODE + ["tests/design.mjs"]], 2, 200),
     "objects": (["solid.js"], [NODE + ["tests/objects.mjs"]], 1, 200),

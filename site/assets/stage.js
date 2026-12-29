@@ -2,7 +2,7 @@
    { pos: point -> place on the rim (0..1), count, n, fill, tris: [{ id, v: points, way, a: places, c, c2, m, k, u, stylus }], busy, clash, step, dotAlpha, dotScale }. */
 (function (root) {
   'use strict';
-  const { P, TAU, clamp, ease, out, mix, on, dot, line, poly, blend, follow, spring } = Flat, calm = Shell.calm, PART = ['blue', 'sun', 'red'];
+  const { P, TAU, clamp, ease, out, mix, on, dot, line, poly, blend, follow, spring } = Flat, calm = Shell.calm, PART = ['blue', 'sun', 'red'], GAP = 9;
   /* the short way round from a to b; the share of e that belongs to item i of n, one after the other */
   const turn = (a, b) => ((b - a) % 1 + 1.5) % 1 - .5, win = (e, i, n, s = .7) => ease(e * (1 + s) - s * i / Math.max(1, n - 1));
   const quint = u => { u = clamp(u); return u * u * u * (u * (6 * u - 15) + 10); };
@@ -59,7 +59,7 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
 
   class Stage {
     constructor(el, { model, glass = false, touch = false, labels = false, rim = .85 }) {
-      Object.assign(this, { el, model, touch, labels, rim, hover: -1, held: false, choose: null, part: -1, sel: [], ends: [], marks: [], trace: [], wave: null, test: null, on: new Map(), sz: [], gold: [], dim: 0, verdict: null, key: '', now: null });
+      Object.assign(this, { el, model, touch, labels, rim, most: rim, hover: -1, held: false, choose: null, part: -1, sel: [], ends: [], marks: [], trace: [], wave: null, test: null, on: new Map(), sz: [], gold: [], dim: 0, verdict: null, key: '', now: null });
       this.glass = glass ? Glass.on(el) : null; if (this.glass) this.glass.lost = () => { this.glass = null; this.kick(); };
       this.f = new Flat(el, (g, w, h, t, dt) => this.draw(g, w, h, t, dt), () => this.onsize && this.onsize());
       const box = el.parentElement; let from = null;
@@ -81,7 +81,10 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
     pick(sel) { if (!sel.length) this.ends = []; this.sel = sel; this.kick(); }
     xy(a, r = 1) { return this.f.w ? on(this.f.w, this.f.h, a, this.f.w / 2 * this.rim * r) : null; }
     draw(g, w, h, t, dt) {
-      const m = this.now = this.model(t, dt), R = w / 2 * this.rim, at = a => on(w, h, a, R), { pos, tris } = m; let busy = !!m.busy; g.lineJoin = 'round'; g.lineCap = 'round';
+      const m = this.now = this.model(t, dt), r = Math.max(2.6, Math.min(w / 62, w * 1.1 / Math.max(m.n, 12) / 5)), size = Math.max(13, Math.min(17, w / 34));
+      /* on a small screen the circle makes room for the number of a point with its ring */
+      if (this.labels) this.rim = Math.min(this.most, 1 - 2 * (r * 2.3 + GAP + size * .86 + 2) / w);
+      const R = w / 2 * this.rim, at = a => on(w, h, a, R), { pos, tris } = m; let busy = !!m.busy; g.lineJoin = 'round'; g.lineCap = 'round';
       /* resting on a point shows only its triangles; a point without any changes nothing */
       const chain = this.sel.slice(); if (this.sel.length && this.sel.length < 3 && this.hover >= 0 && !this.sel.includes(this.hover)) chain.push(this.hover);
       /* while the drawing changes, nothing is pointed at: its triangles do not have their place or their colour yet */
@@ -189,7 +192,7 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
       }
 
       /* points, precision focus rings, and numbers at a constant distance */
-      const r = Math.max(2.6, Math.min(w / 62, w * 1.1 / Math.max(m.n, 12) / 5)), size = Math.max(13, Math.min(17, w / 34)); g.globalAlpha = 1; this.rims = [];
+      g.globalAlpha = 1; this.rims = [];
       for (let i = 0; i < m.count; i++) {
         const s = this.sz[i] || (this.sz[i] = { x: 1, v: 0 }), y = this.gold[i] || (this.gold[i] = { x: 0, v: 0 }), share = hit && hit.r === i && much > .1, big = this.sel.includes(i) || this.hover === i && (this.labels || focus === i || chain.includes(i));
         if (spring(s, share ? 1.9 : big ? this.held && this.hover === i ? 1.2 : 1.48 : 1, dt)) busy = true; if (spring(y, share ? 1 : 0, dt)) busy = true;
@@ -206,7 +209,7 @@ float s=S.a*clamp(W+.5-abs(d),0.,1.),f=F.a*clamp(.5-d,0.,1.)*(1.-s);o=vec4(S.rgb
           g.beginPath(); g.arc(q[0], q[1], rr + r * .82, 0, TAU); g.stroke(); g.globalAlpha = da;
         }
         dot(g, q, rr, au > .01 ? blend('ink', 'sun', au) : P.ink);
-        if (this.labels) { const d = R + rr + 8 + size * .5, p = on(w, h, pos(i), d); g.fillStyle = P.ink; g.globalAlpha = da * (m.count - i > 1 ? 1 : clamp((m.n - i) * 2)); Flat.label(g, i + 1, p[0], p[1], size, 600); this.rims[i] = d - size * .5 - R - rr; }
+        if (this.labels) { /* the ring counts as part of the point */ const out_ = rr + r * Math.max(1.43 * au, big ? .82 * clamp((s.x - 1) / .2) : 0), d = R + out_ + GAP + size * .5, p = on(w, h, pos(i), d); g.fillStyle = P.ink; g.globalAlpha = da * (m.count - i > 1 ? 1 : clamp((m.n - i) * 2)); Flat.label(g, i + 1, p[0], p[1], size, 600); this.rims[i] = d - size * .5 - R - out_; }
       }
       g.globalAlpha = 1;
       this.sz.length = this.gold.length = m.count; return busy;

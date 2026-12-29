@@ -1,7 +1,7 @@
 /* node site/tests/core.js : the mathematics and the search once more, written here in the slowest and plainest way, and compared with the code of the pages
    on small cases. check.js asks whether the results are right; this asks whether every line does what it says. mutants.py proves that it does. */
 const path = require('path'), assert = require('assert'), at = p => path.join(__dirname, '../assets', p), eq = assert.deepStrictEqual, done = s => console.log('ok ', s);
-const S3 = require(at('s3-core.js')), MIN = require(at('s3-minima.js')), C = require(at('circle-core.js')), R = require(at('race-core.js')), F = require(at('find.js')), W = require(at('spare-core.js')), H = require(at('windows-core.js'));
+const S3 = require(at('s3-core.js')), MIN = require(at('s3-minima.js')), C = require(at('circle-core.js')), R = require(at('race-core.js')), F = require(at('find.js')), W = require(at('spare-core.js')), H = require(at('windows-core.js')), Y = require(at('layers.js'));
 let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[rnd(L.length)];
 
 /* ---- triangles ---- */
@@ -183,4 +183,32 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
       const F = Float64Array.from({ length: n }, () => chance() - .5), out = M.allow(F, t => +(t <= k)); for (const [x, y] of on) for (const v of tied(x, y, out)) assert(Math.abs(v) < 1e-9, 'a tie does not hold'); assert(Math.abs(out.reduce((a, v, c) => a + v * (F[c] - v), 0)) < 1e-9, 'more of the movement goes than has to'); eq([...M.allow(F, () => 0)], [...F]); const half = M.allow(F, t => t <= k ? .5 : 0); half.forEach((v, c) => assert(Math.abs(v - (F[c] + out[c]) / 2) < 1e-9)); } });
   }
   done('the house: windows, light round by round, dots, pairs that cross, ways to 37 and ties, all worked out again from the rules');
+}
+
+/* ---- the picture of a whole proof: rows, lanes and threads. rule: whole-tree, one-curve ---- */
+{
+  const fs = require('fs'), dir = at('t'), look = (name, pieces, top, uses, few) => {
+    const no = why => assert.fail(`${name}: ${why}`), { row, rows, crossings, x, lanes } = Y.layers(pieces, top, uses), places = Array.from({ length: rows }, () => []), ropes = [], tied = pieces.filter(i => !uses(i).length);
+    eq([row.size, x.size, row.get(top), Math.max(...row.values()) + 1], [pieces.length, pieces.length, 0, rows], name); for (const i of pieces) { places[row.get(i)].push([x.get(i), 1.2, 'p' + i]); if (i !== top && !row.get(i)) no('a piece is in the row of the result'); }
+    /* a thread goes up, one row after the other, and its lane is its own or the trunk of the piece that it leads to */
+    for (const i of pieces) for (const c of uses(i).length ? uses(i) : [null]) { const L = lanes.get(i + ',' + (c ?? '')), end = c === null ? rows + 1 : row.get(c); eq(L.length, end - row.get(i) - 1, name + ': the rows of a thread'); L.forEach((v, k) => { const r = row.get(i) + 1 + k; if (r < rows) places[r].push([v, c === null ? .25 : .5, c === null ? 'b' + i : 'c' + c]); }); ropes.push([row.get(i), [x.get(i), ...L, ...(c === null ? [] : [x.get(c)])]]); }
+    for (const [r, L] of places.entries()) { const seen = new Map(); for (const [v, w, k] of L) { if (seen.has(k) && Math.abs(seen.get(k)[0] - v) > 1e-9) no('a trunk is in two places'); seen.set(k, [v, w]); } const S = [...seen.values()].sort((a, b) => a[0] - b[0]); S.forEach(([v, w], k) => { if (k && v - S[k - 1][0] < (w + S[k - 1][1]) / 2 - 1e-9) no('something lies over something else in row ' + r); }); }
+    /* the crossings, counted pair by pair */
+    if (few) { const E = Array.from({ length: rows }, () => new Map()); for (const [r, P] of ropes) P.forEach((v, k) => { if (k && r + k <= rows) E[r + k - 1].set(P[k - 1].toFixed(6) + ' ' + v.toFixed(6), [P[k - 1], v]); }); let n = 0; for (const M of E) { const L = [...M.values()]; for (let a = 0; a < L.length; a++) for (let b = 0; b < a; b++) n += (L[a][0] - L[b][0]) * (L[a][1] - L[b][1]) < -1e-9; } eq(n, crossings, name + ': crossings'); }
+    return { crossings, plumb: tied.filter(i => new Set([x.get(i), ...lanes.get(i + ',')].map(v => v.toFixed(6))).size === 1).length / (tied.length || 1), row, x };
+  };
+  /* a tree crosses nothing and its threads to the bar are plumb; so is a diamond; two that need the same two cross once */
+  const T = [[1, 2], [3, 4], [5], [], [], []]; { const r = look('a tree', [0, 1, 2, 3, 4, 5], 0, i => T[i], true); eq([r.crossings, r.plumb], [0, 1]); }
+  { const D = [[1, 2], [3], [3], []], r = look('a diamond', [0, 1, 2, 3], 0, i => D[i], true); eq([r.crossings, r.x.get(0).toFixed(3) === r.x.get(3).toFixed(3)], [0, true]); } { const K = [[1, 2], [3, 4], [3, 4], [], []]; eq(look('two and two', [0, 1, 2, 3, 4], 0, i => K[i], true).crossings, 1); }
+  eq(look('a single piece', [7], 7, () => [], true).crossings, 0); /* long threads to one piece run in one trunk */ { const L = [[1, 4], [2, 4], [3, 4], [4], []], { lanes } = Y.layers([0, 1, 2, 3, 4], 0, i => L[i]); eq([lanes.get('0,4').slice(1), lanes.get('0,4').slice(2)], [lanes.get('1,4'), lanes.get('2,4')]); }
+  for (let k = 0; k < 60; k++) { const n = 4 + rnd(26), U = Array.from({ length: n }, (_, i) => Array.from({ length: n - i - 1 }, (_, j) => i + 1 + j).filter(() => rnd(n) < 2)), seen = new Set([0]); for (const i of seen) for (const c of U[i]) seen.add(c); look('by chance ' + k, [...seen], 0, i => U[i], true); }
+  /* and every proof there is */
+  let least = 1; if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { const D = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), A = D.all; if (!A || !D.heads) continue; const top = D.heads.length > 1 ? A.length : D.heads[0], uses = i => i === A.length ? D.heads : A[i].u, seen = new Set([top]); for (const i of seen) for (const c of uses(i)) seen.add(c); least = Math.min(least, look(f, [...seen], top, uses, false).plumb); }
+  if (least < .6) assert.fail('threads to the bar are bent: only ' + least + ' are plumb');
+  /* places that are too near: against every small change of them. What has room enough stays */
+  eq(Y.spread([1, 5, 9], 2, 0, 10), [1, 5, 9]); eq(Y.spread([4], 2, 0, 10), [4]); eq(Y.spread([3, 3, 3], 9, 0, 10), [0, 5, 10]);
+  for (let k = 0; k < 300; k++) { const n = 2 + rnd(7), d = .5 + rnd(9) / 6, X = Array.from({ length: n }, () => rnd(100) / 10).sort((a, b) => a - b), S = Y.spread(X, d, 0, 10), e = Math.min(d, 10 / (n - 1)), fits = L => L.every((x, i) => x >= -1e-9 && x <= 10 + 1e-9 && (!i || x - L[i - 1] >= e - 1e-9)), cost = L => L.reduce((s, x, i) => s + (x - X[i]) ** 2, 0); assert(fits(S), 'too near'); for (let q = 0; q < 200; q++) { const a = rnd(n), b = a + rnd(n - a), m = (rnd(2) ? 1 : -1) * .01, M = S.map((x, i) => i >= a && i <= b ? x + m : x); if (fits(M)) assert(cost(M) > cost(S) - 1e-9, 'moved more than has to be'); } }
+  /* a thread through its places: whole, without a step or a corner, always upwards; a straight run is one part */
+  for (const [P, tied] of [[[[0, 9], [0, 6], [0, 3], [5, 0]]], [[[0, 9], [4, 6], [4, 3], [1, 0]]], [[[2, 5], [2, 0]], true], [[[1, 9], [3, 5], [3, 1]], true]]) { const L = []; Y.through(P, (...a) => L.push(a), tied); eq([L[0].slice(0, 2), L.at(-1).slice(6)], [P[0], P.at(-1)]); L.forEach((c, k) => { assert(c[1] > c[3] && c[3] >= c[5] && c[5] > c[7], 'a thread turns back'); if (!k) return; const o = L[k - 1]; eq(c.slice(0, 2), o.slice(6)); assert(Math.abs(c[2] - c[0]) < 1e-9 && Math.abs(o[6] - o[4]) < 1e-9, 'a thread has a corner'); }); } { let n = 0; Y.through([[0, 9], [0, 6], [0, 3], [0, 0]], () => n++); eq(n, 1); }
+  done('the whole proof: rows, lanes, trunks, crossings and threads');
 }

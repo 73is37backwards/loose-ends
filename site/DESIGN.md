@@ -90,7 +90,7 @@ second column.
 - ✓ `mark-fits` The mark of a selector covers the chosen word exactly, to the fraction of a pixel, also under the pointer.
 - In a tray the line rises to 8px under a word that is pointed at and not chosen; only the chosen word is filled.
 - ✓ `top-bar` Everything in the top bar is 40px tall and stands on one line: the name, the sections and the theme. The section that is open is filled, like any chosen word.
-- One filled button per group at most: the step we suggest inside the site.
+- In an experience every button rests on the flat tint, and the one that does the task comes first in its row. Elsewhere a group has one filled button at most: the step we suggest inside the site.
 - ✓ `files-line` A paper, a proof and the files are always lines, on every page. On the page of a problem only “Play with it” is filled.
 
 ## Colour
@@ -107,7 +107,7 @@ second column.
 - ✓ `card-margin` In the list, a drawing stays 16px or more away from every edge of its card, also when the card is pointed at.
 - ✓ `ink-centre` A number in a circle is in the middle by its ink, not by the box of its letters. Every canvas uses `Flat.label` for that.
 - A chart keeps a margin wide enough for its marker, and every line has its name at its end. ✓ `chart-names` The marker of a chart never covers a name: the names make way for it. No name covers another. Dotted lines are made of round points at equal distances along the curve.
-- ✓ `label-gap` A number beside a point keeps the same gap when the point grows.
+- ✓ `label-gap` A number beside a point keeps the same gap when the point grows. The ring of a chosen point counts as part of it.
 - ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all” and the names in a piece of code, which are words in a line of text.
 - ✓ `formula-place` The text of a problem is one column of 45rem: the answer in large letters, the exact statement in grey, then the sections. A formula on its own line starts 24px in, on the left, never in the middle, and is never cut on a computer. Nothing is said twice on a page.
 - ✓ `menu-whole` On a computer a menu shows all it has, without a scroll bar of its own; if the window is low, the page scrolls.
@@ -156,7 +156,7 @@ second column.
 
 ## The board and its house
 
-- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The filled button does that task, and is no longer filled when it is done. Nobody has to solve anything to see the end: one scrolls on.
+- ✓ `one-task` Every screen has one task, and says in which of the five parts of the story it stands. The first button does that task, and a mark says when it is done. Nobody has to solve anything to see the end: one scrolls on.
 - ✓ `gold-light` Gold is light and nothing else: a free square, a lit window, the spark between two halves. Which windows are lit is calculated from the pieces, never written down. While all of them are lit it is day; the first dark one brings the dusk: the sun goes down, the shadows grow until everything lies in the shade, and the moon comes up on the other side. The words change colour once, in the middle of it. No shape ever wipes over the page.
 - ✓ `no-lines` No line lies over the pieces. A pair is shown by its two squares, which rise, and a spark that goes from one to the other; a rectangle by its four corners, which rise, and its outline flies to its window.
 - ✓ `own-board` The board of the reader keeps the rule at every moment. What cannot stay is taken back, and the page says why. No task is found done: the reader starts with an empty board. The page finishes it for who goes on, and takes that back when the scene comes again.
@@ -170,7 +170,8 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 
 - ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
 - ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
-- ✓ `whole-tree` Where the whole proof is shown, its nails, every piece and the result are on the screen at every size of the window, with room around them, and no piece lies on another.
+- ✓ `whole-tree` Where the whole proof is shown, its nails, every piece and the result are on the screen at every size of the window, with room around them, and no piece lies on another. A thread that passes a row has its own lane there: it never goes over a piece. Threads that lead to the same piece join in one trunk, and those that are tied to the bar hang plumb. `layers.js` finds the places.
+- ✓ `one-curve` A thread is one curve, without corners. It is the same curve at rest, lit and trembling: a hand moves it aside, and never straightens it.
 - ✓ `tied` The threads are tied to the bar. A hand can pull a piece aside, and the threads lean, but their ends stay where they are.
 - ✓ `find-it` Every piece can be found by its name or by a word of its comment, with the key / from anywhere. What is found stays lit in the picture of the whole proof.
 - A row of a list says what the piece claims: its comment, or else what Lean has after its name. A ring in place of a dot is a definition.

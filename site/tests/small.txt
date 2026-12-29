@@ -3440,6 +3440,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/flat.js?v=860199" as="script">
 <link rel="preload" href="../assets/proof.js?v=c4168e" as="script">
 <link rel="preload" href="../assets/tree.js?v=a35c7d" as="script">
+<link rel="preload" href="../assets/layers.js?v=9132f4" as="script">
 <link rel="preload" href="../assets/climb.js?v=0273e4" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
@@ -3633,6 +3634,8 @@ theorem x : 1 &lt; 2</code>
 <script src="../assets/proof.js?v=c4168e">
 </script>
 <script src="../assets/tree.js?v=a35c7d">
+</script>
+<script src="../assets/layers.js?v=9132f4">
 </script>
 <script src="../assets/climb.js?v=0273e4">
 </script>
@@ -3904,6 +3907,7 @@ written by hand
 <link rel="preload" href="../assets/flat.js?v=860199" as="script">
 <link rel="preload" href="../assets/proof.js?v=c4168e" as="script">
 <link rel="preload" href="../assets/tree.js?v=a35c7d" as="script">
+<link rel="preload" href="../assets/layers.js?v=9132f4" as="script">
 <link rel="preload" href="../assets/climb.js?v=0273e4" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
@@ -4097,6 +4101,8 @@ written by hand
 <script src="../assets/proof.js?v=c4168e">
 </script>
 <script src="../assets/tree.js?v=a35c7d">
+</script>
+<script src="../assets/layers.js?v=9132f4">
 </script>
 <script src="../assets/climb.js?v=0273e4">
 </script>

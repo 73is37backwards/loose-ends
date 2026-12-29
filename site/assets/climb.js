@@ -129,100 +129,38 @@
     tree.lit = near = null; tip_ = null; light(null); tree.wake(); wake();
   }));
 
-  /* Every theorem once, layered cleanly from Result (bottom) up to Mathlib & axioms (top), with crossing minimization and cubic Bezier threads. */
+  /* Every theorem once, in rows from the result up to Mathlib. layers.js says where each one stands and which way every thread goes */
   function draw() {
-    const T = [...ways.keys()], active = new Set(T), deep = new Map();
-    { const f = i => { let d = deep.get(i); if (d === undefined) { deep.set(i, 0); d = i === top ? 0 : 1 + Math.max(...users[i].filter(u => active.has(u)).map(f)); deep.set(i, d); } return d; }; T.forEach(f); }
-    const rows = [];
-    { /* DFS initial order puts subtrees near each other before crossing reduction */
-      const seen = new Set();
-      (function dfs(i) { if (seen.has(i)) return; seen.add(i); (rows[deep.get(i)] ||= []).push(i); for (const c of uses(i)) if (active.has(c)) dfs(c); })(top);
-      for (const i of T) if (!seen.has(i)) (rows[deep.get(i)] ||= []).push(i);
-    }
-    const par = new Map(T.map(i => [i, users[i].filter(u => active.has(u))]));
-    const chd = new Map(T.map(i => [i, uses(i).filter(c => active.has(c))]));
-    const idx = new Map(), reindex = () => rows.forEach(r => r.forEach((i, k) => idx.set(i, k)));
-    reindex();
-    /* Crossing reduction: alternating barycenter passes + adjacent-pair swap refinement */
-    const crossBetween = (a, b, rel) => {
-      const A_ = rel.get(a), B_ = rel.get(b); let c = 0;
-      for (const u of A_) { const iu = idx.get(u); for (const v of B_) if (iu > idx.get(v)) c++; }
-      return c;
-    };
-    for (let pass = 0; pass < 24; pass++) {
-      const up = pass % 2 === 0;
-      for (const r of up ? rows.slice(1) : [...rows.slice(1)].reverse()) {
-        const rel = up ? par : chd;
-        const score = new Map(r.map((i, k) => {
-          const L = rel.get(i);
-          return [i, L.length ? L.reduce((s, u) => s + idx.get(u), 0) / L.length : k];
-        }));
-        r.sort((a, b) => score.get(a) - score.get(b));
-        r.forEach((i, k) => idx.set(i, k));
-        /* Local adjacent swaps reduce residual crossings against both neighbor layers */
-        for (let k = 0; k + 1 < r.length; k++) {
-          const a = r[k], b = r[k + 1];
-          const curC = crossBetween(a, b, par) + crossBetween(a, b, chd);
-          const swpC = crossBetween(b, a, par) + crossBetween(b, a, chd);
-          if (swpC < curC) { r[k] = b; r[k + 1] = a; idx.set(b, k); idx.set(a, k + 1); }
-        }
-      }
-    }
-    /* Symmetric horizontal coordinate assignment via spring relaxation + isotonic separation */
-    const X = new Map();
-    rows.forEach(r => r.forEach((i, n) => X.set(i, n - (r.length - 1) / 2)));
-    const pool = (r, targets) => {
-      const B = [];
-      targets.forEach((v, k) => {
-        let b = [v - k, 1];
-        while (B.length && B.at(-1)[0] >= b[0]) { const c = B.pop(); b = [(b[0] * b[1] + c[0] * c[1]) / (b[1] + c[1]), b[1] + c[1]]; }
-        B.push(b);
-      });
-      let k = 0; for (const [v, n] of B) for (let j = 0; j < n; j++, k++) X.set(r[k], v + k);
-    };
-    for (let pass = 0; pass < 28; pass++) {
-      const up = pass % 2 === 0;
-      for (const r of up ? rows.slice(1) : [...rows].reverse()) {
-        const targets = r.map(i => {
-          const P_ = par.get(i), C_ = chd.get(i), allN = P_.concat(C_);
-          const pref = up ? (P_.length ? P_ : C_) : (C_.length ? C_ : P_);
-          const L = pass < 10 ? pref : (allN.length ? allN : pref);
-          return L.length ? L.reduce((s, u) => s + X.get(u), 0) / L.length : X.get(i);
-        });
-        pool(r, targets);
-      }
-    }
-    const xs = [...X.values()], lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo;
+    const T = [...ways.keys()], { row, rows, x: X, lanes } = Layers.layers(T, top, uses), par = new Map(T.map(i => [i, users[i].filter(u => ways.has(u))])), chd = new Map(T.map(i => [i, uses(i)]));
+    const xs = [...X.values(), ...[...lanes.values()].flat()], lo = Math.min(...xs), span = Math.max(...xs) - lo;
+    /* a row is as high as the crowd between it and the next one asks for, within limits */
     const place = (w, h) => {
-      const m = Math.max(32, Math.min(56, w * .07));
-      const bar = Math.max(88, Math.min(104, h * .15));
-      const bot = Math.max(36, Math.min(54, h * .08));
-      const room = Math.max(60, h - bar - bot);
-      const wide = Math.min(w - 2 * m, Math.max(span, 1) * 108);
-      const z = (w - wide) / 2;
-      const tall = Math.min(room, Math.max(1, rows.length) * 116);
-      const a = bar + (room - tall) * .35;
-      const maxD = Math.max(1, rows.length - 1);
-      const topGap = Math.max(24, Math.min(42, tall / (maxD + 1.4)));
-      return i => i === null ? a : [
-        span ? z + (X.get(i) - lo) / span * wide : w / 2,
-        a + tall - (tall - topGap) * deep.get(i) / maxD
-      ];
+      const m = Math.max(32, Math.min(56, w * .07)), bar = Math.max(44, Math.min(104, h * .3 + 8)), room = Math.max(36, h - bar - Math.max(36, Math.min(54, h * .08))), wide = Math.min(w - 2 * m, Math.max(span, 1) * 84), z = (w - wide) / 2, tall = Math.min(room, rows * 116), a = bar + (room - tall) * .35, first = Math.max(24, Math.min(42, tall / (rows + .4))), step = rows > 1 ? (tall - first) / (rows - 1) : 0, foot = rows > 2 ? Math.max(0, 26 - step) : 0; /* the result is the largest piece, and has its ring: the next row stays clear of it */
+      return { bar: a, x: v => span ? z + (v - lo) / span * wide : w / 2, y: r => r >= rows ? a : a + tall - (r && rows > 2 ? step + foot + (r - 1) * (step - foot / (rows - 2)) : step * r) };
     };
     const over = i => { const S = new Set([i]); for (const x of S) for (const c of chd.get(x)) S.add(c); return S; };
     const under = i => { const S = new Set([i]); for (const x of S) for (const u of par.get(x)) S.add(u); return S; };
     let S = null, P_ = null, of = null, was = '', kept = null, selId = -1, selCone = null, selDirect = null;
     const glow = { x: 0, v: 0 }, pale = { x: 0, v: 0 }, ring = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 } };
-    const curve = (g, x1, y1, x2, y2, bend = 0) => {
-      const dx = x2 - x1, dy = y2 - y1;
-      g.moveTo(x1, y1);
-      g.bezierCurveTo(x1 + dx * .28 + bend, y1 + dy * .42, x2 - dx * .28 + bend, y2 - dy * .42, x2, y2);
+    /* the threads as they lie at this size: each one a path of its own, so that any choice of them is one drawing */
+    let laid = null; const radius = w => Math.max(2.2, Math.min(9.5, 76 / Math.sqrt(T.length), .44 * (w - 72) / (span || 1)));
+    const lay = (w, h) => {
+      const at = place(w, h), spots = T.map(i => [i, at.x(X.get(i)), at.y(row.get(i))]), clear = 2.3 * radius(w) + 1; /* in a large proof the pieces of a row would touch: there they take more room, and the threads pass behind them */
+      for (let r = 0; r < rows; r++) { const L = spots.filter(s => row.get(s[0]) === r).sort((a, b) => a[1] - b[1]); if (L.some((s, k) => k && s[1] - L[k - 1][1] < clear)) Layers.spread(L.map(s => s[1]), clear, at.x(lo), at.x(lo + span)).forEach((x, k) => { L[k][1] = x; }); }
+      const pos = new Map(spots.map(([i, x, y]) => [i, [x, y]])), ropes = [];
+      for (const [i, x, y] of spots) for (const c of chd.get(i).length ? chd.get(i) : [null]) {
+        const L = lanes.get(i + ',' + (c ?? '')), P = [[x, y], ...L.map((v, k) => [at.x(v), at.y(row.get(i) + 1 + k)])], path = new Path2D(); if (c !== null) P.push(pos.get(c));
+        Layers.through(P, (x, y, a, b, c, d, X, Y) => { path.moveTo(x, y); if (Math.abs(x - X) < .01) path.lineTo(X, Y); else path.bezierCurveTo(a, b, c, d, X, Y); }, c === null); ropes.push({ i, c, P, path });
+      }
+      return { key: w + ' ' + h, bar: at.bar, ends: [at.x(lo), at.x(lo + span)], spots, pos, ropes, sets: new Map() };
     };
+    /* the threads of one kind, joined once and kept while the kind is the same */
+    const some = (name, of, f) => { const S = laid.sets, old = S.get(name); if (old && old.of === of) return old.path; const path = new Path2D(); for (const l of laid.ropes) if (f(l.i, l.c)) path.addPath(l.path); S.set(name, { of, path }); return path; };
 
     const flat = new Flat(all, (g, w, h, t, dt) => {
-      const P = Flat.P, at = place(w, h), soil = getComputedStyle(all.parentElement).backgroundColor;
+      if (!laid || laid.key !== w + ' ' + h) laid = lay(w, h); const P = Flat.P, soil = getComputedStyle(all.parentElement).backgroundColor;
       const many = T.length > 180;
-      const r = Math.max(2.2, Math.min(9.5, 76 / Math.sqrt(T.length), .38 * (w - 72) / (span || 1)));
+      const r = radius(w);
       const here = M.at(way), atRoot = here === top;
       const size = i => i === top ? Math.max(8, r * 1.65) : users[i].length > 1 ? r * 1.15 : r;
       if (here !== selId) {
@@ -232,70 +170,29 @@
       }
       if (near !== null && of !== near) { S = over(near); P_ = new Set(par.get(near)); of = near; glow.x = Math.min(glow.x, .3); }
       if (found) kept = found;
-      const top_ = at(null), fade = Flat.glide(pale, found ? 1 : 0, dt, 16), busy = Flat.glide(glow, near === null ? 0 : 1, dt, 16) || fade;
-      spots = T.map(i => [i, ...at(i)]);
-      const posMap = new Map(spots.map(([i, x, y]) => [i, [x, y]]));
+      const top_ = laid.bar, posMap = laid.pos, fade = Flat.glide(pale, found ? 1 : 0, dt, 16), busy = Flat.glide(glow, near === null ? 0 : 1, dt, 16) || fade; spots = laid.spots;
       const thin = Math.max(.7, Math.min(1.5, 13 / Math.sqrt(T.length)));
-      /* For multi-row edges in readable-density graphs, gently route around any intermediate node sitting directly on the chord */
-      const clearR = Math.max(16, r * 2.2);
-      const bendFor = (i, c, x1, y1, x2, y2) => {
-        if (many) return 0;
-        const d1 = deep.get(i), d2 = deep.get(c);
-        if (d2 - d1 <= 1) return 0;
-        let worst = null, bestDist = clearR;
-        for (let d = d1 + 1; d < d2; d++) {
-          for (const m of rows[d]) {
-            const [mx, my] = posMap.get(m), u = (my - y1) / (y2 - y1);
-            const lx = x1 + (x2 - x1) * u, dist = Math.abs(mx - lx);
-            if (dist < bestDist) { bestDist = dist; worst = mx - lx; }
-          }
-        }
-        return worst === null ? 0 : (worst >= 0 ? -1 : 1) * (clearR - bestDist + 10);
-      };
 
-      /* 1. Background edges (non-bundling radial-splay cubic Bezier curves) */
-      const drawEdges = (filter, alpha, width) => {
-        if (alpha <= .005) return;
-        g.globalAlpha = alpha; g.lineWidth = width; g.beginPath();
-        for (const [i, x, y] of spots) {
-          const kids = chd.get(i);
-          if (kids.length) {
-            for (const c of kids) if (filter(i, c)) { const q = posMap.get(c); curve(g, x, y, q[0], q[1], bendFor(i, c, x, y, q[0], q[1])); }
-          } else if (filter(i, null)) {
-            let bend = 0;
-            if (!many) {
-              const d1 = deep.get(i);
-              let best = clearR * .75, worst = null;
-              for (let d = d1 + 1; d < rows.length; d++) for (const m of rows[d]) {
-                const [mx] = posMap.get(m), dist = Math.abs(mx - x);
-                if (dist < best) { best = dist; worst = mx - x; }
-              }
-              if (worst !== null) bend = (worst >= 0 ? -1 : 1) * (clearR * .75 - best + 8);
-            }
-            if (bend) curve(g, x, y, x, top_, bend);
-            else { g.moveTo(x, y); g.lineTo(x, top_); }
-          }
-        }
-        g.stroke();
-      };
+      /* 1. The threads */
+      const threads = (name, of, f, alpha, width) => { if (alpha <= .005) return; g.globalAlpha = alpha; g.lineWidth = width; g.stroke(some(name, of, f)); };
       g.strokeStyle = P.ink;
       const dim = 1 - .45 * glow.x;
       if (atRoot) {
-        drawEdges(() => true, (many ? .08 : .20) * dim, thin);
-        drawEdges((i, c) => i === top && c !== null, .46 * dim, thin * 1.2);
+        threads('all', top, () => true, (many ? .08 : .20) * dim, thin);
+        threads('first', top, (i, c) => i === top && c !== null, .46 * dim, thin * 1.2);
       } else {
-        drawEdges((i, c) => !(selCone.has(i) && (c === null || selCone.has(c))), (many ? .06 : .09) * dim, thin * .85);
-        drawEdges((i, c) => selCone.has(i) && (c === null || selCone.has(c)), (many ? .24 : .32) * dim, thin);
-        drawEdges((i, c) => (i === here || c === here) && c !== null, .56 * dim, thin * 1.3);
+        threads('rest', here, (i, c) => !(selCone.has(i) && (c === null || selCone.has(c))), (many ? .06 : .09) * dim, thin * .85);
+        threads('cone', here, (i, c) => selCone.has(i) && (c === null || selCone.has(c)), (many ? .24 : .32) * dim, thin);
+        threads('next', here, (i, c) => (i === here || c === here) && c !== null, .56 * dim, thin * 1.3);
       }
       if (glow.x > .01 && S) {
-        drawEdges((i, c) => S.has(i) && (c === null || S.has(c)), (many ? .46 : .68) * glow.x, thin * 1.35);
-        if (P_ && P_.size) drawEdges((i, c) => c === of && P_.has(i), .42 * glow.x, thin * 1.2);
+        threads('lit', of, (i, c) => S.has(i) && (c === null || S.has(c)), (many ? .46 : .68) * glow.x, thin * 1.35);
+        if (P_ && P_.size) threads('held', of, (i, c) => c === of && P_.has(i), .42 * glow.x, thin * 1.2);
       }
       g.globalAlpha = 1;
 
       /* 2. Architectural Mathlib beam and individual audited axiom stems (hover each stem for its own tooltip) */
-      const x0 = Math.min(...spots.map(s => s[1])), x1 = Math.max(...spots.map(s => s[1]));
+      const [x0, x1] = laid.ends;
       const bx0 = Math.max(20, Math.min(x0 - 20, w / 2 - 64)), bx1 = Math.min(w - 20, Math.max(x1 + 20, w / 2 + 64));
       beam = [bx0, bx1, top_]; pins_ = [];
       g.fillStyle = P.ink; g.fillRect(bx0, top_ - 1.5, bx1 - bx0, 3);
@@ -380,10 +277,11 @@
     all.addEventListener('pointerleave', () => { over_(null); if (tip_) { tip_ = null; wake(); } });
     all.addEventListener('keydown', e => Tree.keyWay(e, M, way, pick));
     all.addEventListener('click', e => { const i = nearest(e); if (i !== null) lead(i); });
-    return flat;
+    flat.ropes = () => laid ? laid.ropes : []; return flat;
   }
 
   /* ---- it opens where the address says, with the whole proof DAG active by default ---- */
   { const s = from(); way = s.way; text = s.text ?? null; tree.sel = way; tree.way = eye(way); tree.cam = null; picture = draw(); swap(all); tell(text ?? M.at(way)); tree.wake(); wake(); }
-  window.climb = { tree, lead, pick, walk, spots: () => spots, get beam() { return beam; }, get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
+  /* what the label over the picture says */ const told = () => whole ? near !== null ? called(near) : tip_ ? tip_.title : '' : tree.lit !== null ? called(tree.lit) : tree.word;
+  window.climb = { tree, get told() { return told(); }, lead, pick, walk, spots: () => spots, get beam() { return beam; }, ropes: () => picture?.ropes() ?? [], get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
 })();

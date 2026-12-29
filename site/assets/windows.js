@@ -22,7 +22,7 @@
   /* ---- words and tasks ---- */
   const say = (e, text, ...v) => words(e, text, ...v), box = k => steps[k].querySelector('.say'), tell = (text, ...v) => say(box(goal), text, ...v), TASK = steps.map(e => [...e.querySelectorAll('.task')]), MAIN = steps.map(e => e.querySelector('.main')), did = new Set();
   /* a task that is done gets its mark; stateful goals uncheck cleanly if undone or cleared */
-  function done(k = goal, n = 0) { const e = TASK[k][n]; if (!e || did.has(e)) return; did.add(e); e.classList.add('ok'); if (TASK[k].every(t => did.has(t))) MAIN[k].classList.add('line'); }
+  function done(k = goal, n = 0) { const e = TASK[k][n]; if (!e || did.has(e)) return; did.add(e); e.classList.add('ok'); }
   function undone(k = goal, n = 0) { const e = TASK[k][n]; if (!e || !did.has(e)) return; did.delete(e); e.classList.remove('ok'); }
 
   /* ---- time: a film runs by itself once and can then be moved by hand, and plans are for later. Both end with their scene. asked: somebody wants to see it, also with less movement ---- */
@@ -64,7 +64,7 @@
   }
   function landed() {
     if (air.down) return; const { a, b } = air, w = [...whole]; w[a] = b; w[b] = a; air.down = true; drop(a, b, .001); drop(b, a, .001); for (const c of [a, b]) { lift.v[c] -= 5; for (const d of around(c)) lift.v[d] -= 1.4; }
-    const L = litOn(w), n = 546 - total(L), s = turnsOf(w); shine(L, w => order.at[w] * .075 + .05); for (const c of heads(whole)) if (s.woke[c] < 0) stir(c, 0, .25 + order.woke[c] * .075); say(last(), 'Take it out'); MAIN[goal].classList.add('line'); tell('{0} of 546 windows go dark, so it cannot stay.', n);
+    const L = litOn(w), n = 546 - total(L), s = turnsOf(w); shine(L, w => order.at[w] * .075 + .05); for (const c of heads(whole)) if (s.woke[c] < 0) stir(c, 0, .25 + order.woke[c] * .075); say(last(), 'Take it out'); tell('{0} of 546 windows go dark, so it cannot stay.', n);
   }
   now.landed = () => { const S = SCENE[goal]; if (S.landed) S.landed(); };
 
