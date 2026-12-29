@@ -22,13 +22,17 @@ def math_text(markup):
     def render(node):
         tag = node.tag
         c = [render(x) for x in node]
+        for k, x in enumerate(node):      # a quotient beside another factor, or under an exponent, keeps together
+            beside = [y for y in (node[k + 1] if k + 1 < len(node) else None,) if y is not None and not (y.tag == "mo" and y.text not in tuple("([{⟨⌊⌈|‖"))]
+            if x.tag == "mfrac" and x.get("linethickness") != "0" and tag not in ("mfrac", "msqrt", "mroot", "munder", "munderover", "mtd") and beside:
+                c[k] = f"({c[k]})"
         if tag in ("mi", "mn", "mo", "mtext"):
             return node.text or ""
         if tag == "mspace":
             return "" if node.get("width") == "0" else " "
         if tag in ("msup", "msub", "msubsup", "munder", "munderover", "mover"):
             base = c[0]
-            if node[0].tag == "mrow" and len(node[0]) > 1:
+            if node[0].tag == "mrow" and len(node[0]) > 1 and not (node[0][0].text == "(" and node[0][-1].text == ")"):
                 base = f"({base})"
             if tag == "mover" and node.get("accent") == "true":
                 accent = {"ˆ": "hat", "¯": "bar", "˜": "tilde", "˙": "dot"}.get(c[1])
@@ -41,7 +45,7 @@ def math_text(markup):
         if tag == "mfrac":
             if node.get("linethickness") == "0":
                 return f"{c[0]} choose {c[1]}"
-            return "/".join(x if re.fullmatch(r"\w+", x) else f"({x})" for x in c)
+            return "/".join(x if re.fullmatch(p, x) else f"({x})" for x, p in zip(c, (r"\w+", r"\d+|[^\W\d]")))
         if tag == "msqrt":
             return f"√({''.join(c)})"
         if tag == "mroot":

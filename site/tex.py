@@ -14,7 +14,8 @@ esc = html.escape
 
 PAIRS = {"(": ")", "[": "]", r"\{": r"\}", r"\lbrace": r"\rbrace", r"\lfloor": r"\rfloor", r"\lceil": r"\rceil", r"\langle": r"\rangle", r"\lvert": r"\rvert", r"\lVert": r"\rVert"}; SHUT = set(PAIRS.values())
 SIZE = re.compile(r"\\([bB]ig+[lrm]?|left|right)$"); FRACS = {r"\frac", r"\dfrac", r"\tfrac"}; RAW = {r"\operatorname", r"\mathrm", r"\text", r"\begin", r"\end"}; FACES = {r"\mathbb", r"\mathcal"}
-SIGNS = set("+-=<>,;:|&") | {r"\\", r"\quad", r"\qquad", r"\pm", r"\mp"} | {"\\" + c for c in "ge geq le leq ne neq to rightarrow mapsto subseteq subset supseteq in notin mid nmid sim asymp approx equiv gtrsim lesssim cap cup setminus ldots dots cdots land lor iff implies Rightarrow ll gg cong colon".split()}
+SIGNS = set("+-=<>,;:|&") | {r"\\", r"\quad", r"\qquad", r"\pm", r"\mp"} | {"\\" + c for c in "ge geq le leq ne neq to rightarrow mapsto subseteq subset supseteq in notin mid nmid sim asymp approx equiv gtrsim lesssim cap cup setminus ldots dots cdots land lor iff implies Rightarrow ll gg cong colon oplus ast circ".split()}
+WALLS = {"|", r"\|"}; CALLED = {r"\mathbb", r"\mathcal", r"\operatorname", r"\mathrm"}; DRESSED = {r"\sqrt", r"\hat", r"\widehat", r"\bar", r"\overline"}
 
 def tokens(t):
     out = []
@@ -25,22 +26,40 @@ def tokens(t):
 def unit(T, i):
     """where the sign, the group or the pair of brackets that begins at i ends"""
     i += i < len(T) and bool(SIZE.match(T[i])); d = 0
+    if T[i:i + 1] and T[i] in WALLS: return wall(T, i) or i + 1
     while i < len(T):
         d += (T[i] == "{" or T[i] in PAIRS) - (T[i] == "}" or T[i] in SHUT); i += 1
         if d <= 0: break
     return i
+def wall(T, i):
+    """an upright bar opens and closes with the same sign: where the pair that begins at i ends, or 0 if it is not one"""
+    d = 0
+    for j in range(i + 1, len(T)):
+        if not d and T[j] == T[i] and j > i + 1: return j + 1
+        d += (T[j] == "{" or T[j] in PAIRS) - (T[j] == "}" or T[j] in SHUT)
+        if d < 0: break
+    return 0
 def scripts(T, i):
     while i < len(T) and T[i] in ("_", "^", "'", "!"): i = unit(T, i + 1) if T[i] in "_^" else i + 1
     return i
 def factor(T, i):
-    """where the factor that begins at i ends: log log n, π, f(x), a pair of brackets, each with its exponent"""
-    while i < len(T) and T[i][1:] in FUN: i = scripts(T, i + 1)
-    if i < len(T) and T[i] in FACES | {r"\sqrt"}: i += 1
-    called = i < len(T) and not SIZE.match(T[i]) and T[i] not in PAIRS and not T[i][0].isdigit(); i = scripts(T, unit(T, i))
-    return scripts(T, unit(T, i)) if called and i < len(T) and T[i] in PAIRS else i
+    """where the factor that begins at i ends: log log n, π, f(x), a pair of brackets, each with its exponent. Brackets belong to the name of a function or to one letter around one letter; after anything else they may be another factor"""
+    named = False
+    while i < len(T) and T[i][1:] in FUN: i = scripts(T, i + 1); named = True
+    first = T[i] if i < len(T) else ""; named |= first in CALLED
+    if first in CALLED | DRESSED: i += 1
+    if first == r"\sqrt" and T[i:i + 1] == ["["]: i = unit(T, i)
+    i = scripts(T, unit(T, i))
+    return scripts(T, unit(T, i)) if T[i:i + 1] == ["("] and first not in PAIRS and (named or first.isalpha() and unit(T, i) == i + 3) else i
 def bare(T):
-    """the part of a fraction leaves the brackets that it needed beside a slash"""
-    a = bool(T) and bool(SIZE.match(T[0])); return T[a + 1:len(T) - 1 - a] if len(T) > 2 and T[a] == "(" and unit(T, 0) == len(T) else T
+    """the part of a fraction leaves the brackets that it needed beside a slash, but a pair (x, y) keeps its own"""
+    a = bool(T) and bool(SIZE.match(T[0])); inner = T[a + 1:len(T) - 1 - a]
+    if len(T) < 3 or T[a] != "(" or unit(T, 0) != len(T): return T
+    i = 0
+    while i < len(inner):
+        if inner[i] in (",", ";"): return T
+        i = unit(inner, i)
+    return inner
 def bars(T, block):
     """A quotient written with a slash gets its bar. The slash stays in exponents and indices, inside another fraction, between two sets as in R/Z and, in a line of text, inside brackets, which would have to grow. What is divided goes back to the last sign or sum; the divisor is one factor, so a/bc has to be written with \\frac."""
     out = []; at = i = 0
@@ -50,16 +69,17 @@ def bars(T, block):
         elif x in RAW or x in FACES: j = unit(T, j)
         elif x in FRACS or x == r"\binom": j = j + 1 if T[j][0].isdigit() and len(T[j]) > 1 else unit(T, unit(T, j))
         elif x[1:] in BIG and x[0] == "\\": j = scripts(T, j)
-        elif x == r"\sqrt" and T[j:j + 1] == ["{"]: j = unit(T, j); out += [x, "{", *bars(T[i + 2:j - 1], block), "}"]; i = j; continue
-        elif x in PAIRS: j = unit(T, i); inner = T[i + 1:j - 1]; out += [x, *(bars(inner, block) if block else inner), T[j - 1]]; i = j; continue
+        elif x == r"\sqrt" and T[j:j + 1] == ["["]: j = unit(T, j)
+        elif x == "{": j = unit(T, i); assert T[j - 1] == "}", f"a group that never closes: {''.join(T)}"; out += [x, *bars(T[i + 1:j - 1], block), "}"]; i = j; continue
+        elif x in PAIRS or x in WALLS and wall(T, i): j = unit(T, i); inner = T[i + 1:j - 1]; out += [x, *(bars(inner, block) if block else inner), T[j - 1]]; i = j; continue
         elif x == "/":
             j = factor(T, j); num, den, rest = out[at:], T[i + 1:j], T[j:j + 1]
             if not num[:1] == den[:1] == [r"\mathbb"]:
-                assert num and den and (not rest or rest[0] in SIGNS | SHUT | {r"\,", r"\;", "."} or SIZE.match(rest[0])), f"what does the slash divide? Write \\frac in {''.join(T)}"
+                assert num and den and (not rest or rest[0] in SIGNS | SHUT | {r"\,", r"\;", ".", r"\end"} or SIZE.match(rest[0])), f"what does the slash divide? Write \\frac in {''.join(T)}"
                 out[at:] = [r"\frac", "{", *bare(num), "}", "{", *bare(den), "}"]; i = j; continue
             j = i + 1
         out += T[i:j]; i = j
-        if x in SIGNS or x[0] == "\\" and x[1:] in BIG: at = len(out)
+        if x in SIGNS or x == r"\begin" or x[0] == "\\" and x[1:] in BIG: at = len(out)
     return out
 
 class P:

@@ -250,7 +250,7 @@ p_1, in a line of its own
 \foo
     stops: ValueError unknown TeX command \foo in '\\foo'
 {a
-    stops: AssertionError {a
+    stops: AssertionError a group that never closes: {a
 \frac{a}
     stops: AssertionError \frac{a}
 a}
