@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-State the original question and the exact answer or advance. Include all material hypotheses, quantifiers, constants, exceptional cases and what remains open. Use a displayed formula only when it is clearer than prose.
+State the original question and the exact answer or advance. Include all material hypotheses, quantifiers, constants, exceptional cases and what remains open. Use a displayed formula only when it is clearer than prose. Write `\frac` when it is not obvious what a slash divides.
 
 ## Prior work
 

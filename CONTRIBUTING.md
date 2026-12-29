@@ -30,4 +30,6 @@ python3 .github/check_manifests.py
 python3 site/test.py quick
 ```
 
+`site/test.py quick` is enough for a problem page. A change to the website itself needs `python3 site/test.py`, and follows [its visual contract](site/DESIGN.md).
+
 A passing CI run does not replace mathematical review. Acknowledge failed or unrun checks and do not request merge while an applicable gate is unresolved.
