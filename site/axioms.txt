@@ -1,5 +1,6 @@
 # Exact headline axiom sets from Lean; regenerate with .github/check_axioms.py (see site/README.md).
 # Initial evidence: https://github.com/73is37backwards/loose-ends/actions/runs/52360084697/job/161950704538 (94419c829668672cef6ab34722eac417fb774c72).
+# Lew rows: https://github.com/73is37backwards/loose-ends/actions/runs/52574156638/job/162673910710 (e727f93bbf9ae92ec0addaaa4d08776b59296211).
 AvkhadievHardyProblem8.problem8_dimensions_ge_four: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_effective_counterexample: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_universal_false: Classical.choice, Quot.sound, propext
@@ -356,6 +357,17 @@ LevCover.quotient_type_bridge: Classical.choice, Quot.sound, propext
 LevCover.scale_formula: Classical.choice, Quot.sound, propext
 LevCover.stability: Classical.choice, Quot.sound, propext
 LevCover.worstSpan_two: Classical.choice, Quot.sound, propext
+Lew.Fermion.rayleigh_particle_hole: Classical.choice, Quot.sound, propext
+Lew.Fermion.wave_car: Classical.choice, Quot.sound, propext
+LewLower.extremalExcess_isLeast: Classical.choice, Quot.sound, propext
+LewLower.extremal_sharp_order: Classical.choice, Quot.sound, propext
+LewLower.lew_sharp_order: Classical.choice, Quot.sound, propext
+LewLower.lew_spectral_lower: Classical.choice, Quot.sound, propext
+LewSharpOrder.graphEdges_card: Classical.choice, Quot.sound, propext
+LewSharpOrder.graphM_diag: Classical.choice, Quot.sound, propext
+LewSharpOrder.graphM_other: Classical.choice, Quot.sound, propext
+LewSharpOrder.graphM_swap: Classical.choice, Quot.sound, propext
+LewSharpOrder.lew_spectral_upper: Classical.choice, Quot.sound, propext
 LiuGeometry.inside: Classical.choice, Quot.sound, propext
 LiuGeometry.left_bound: Classical.choice, Quot.sound, propext
 LiuGeometry.lineDist_minimum: Classical.choice, Quot.sound, propext
