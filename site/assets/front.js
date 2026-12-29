@@ -66,7 +66,7 @@
     const mode = isDark() ? 'dark' : 'light';
     DATA.forEach((d, i) => {
       const im = new Image(); im.decoding = 'async';
-      im.onload = () => { imgs[i] = { ready: true, ...prepareImg(im) }; stage.wake(); };
+      im.onload = () => { imgs[i] = { ready: true, ...prepareImg(im) }; if (calm.matches && imgs.every(x => x.ready)) ready = false; /* at rest nothing pushes them apart: they are placed again, now by their real sizes */ stage.wake(); };
       im.src = d[mode];
     });
   };
