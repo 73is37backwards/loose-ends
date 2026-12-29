@@ -244,9 +244,22 @@ def experiences(meta, errors):
         errors.append("experiences.json: the front door needs two experiences or more")
     return L
 
+def held(errors):
+    """the results that stay off the site on purpose, each with its reason, from held.txt"""
+    f = HERE / "held.txt"
+    out = {}
+    for i, l in enumerate(f.read_text().splitlines() if f.exists() else (), 1):
+        if not l.strip() or l[0] == "#":
+            continue
+        s, _, why = l.partition(" | ")
+        if not re.fullmatch(SLUG, s) or not why.strip() or s in out:
+            errors.append(f"held.txt, line {i}: it must be a slug, once, and the reason: slug | why")
+        out[s] = why
+    return out
+
 def waiting():
-    """the problems that the site does not know yet. They are no mistake: the page is right without them, and add.py brings them in when it is time"""
-    return sorted({p.parent.name for p in ROOT.glob("problems/*/README.md")} - set(table("problems.txt", [])) - set(table("answers.txt", [])))
+    """the problems that the site does not know yet and that nobody keeps off it. add.py brings them in"""
+    return sorted({p.parent.name for p in ROOT.glob("problems/*/README.md")} - set(table("problems.txt", [])) - set(table("answers.txt", [])) - set(held([])))
 
 def load():
     errors = []
@@ -256,6 +269,11 @@ def load():
     for f, T in (("problems.txt", P), ("answers.txt", A)):
         for s in sorted(set(T) - folders):
             errors.append(f"{f}: there is no problems/{s}. If the folder has a new name, change it here too")
+    for s in sorted(held(errors)):
+        if s not in folders:
+            errors.append(f"held.txt: there is no problems/{s}. If the folder has a new name, change it here too")
+        if s in P or s in A:
+            errors.append(f"held.txt: {s} is also in problems.txt or answers.txt. It is on the site or it is held, not both")
     for s in sorted(set(P) - set(A)):
         errors.append(f"answers.txt: no line for {s}")
     for s in sorted(set(A) - set(P)):

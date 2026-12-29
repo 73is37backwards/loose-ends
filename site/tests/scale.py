@@ -20,7 +20,7 @@ def grow():
     meta, _, E = data.load(); R = (T / "results.txt").read_text().splitlines(); own = {m[1]: (i, l) for i, l in enumerate(R) if l.startswith("|") and (m := re.match(r"\|\s*\[.*?\]\(problems/([a-z0-9_]+)/?\)", l))}
     LONG = "Is every Grothendieck–Ogg–Shafarevich characteristic of a pseudohyperbolic hypergraph at most <b>4 & 3</b> \"now\"?".ljust(data.LIMIT["question"], "?")[:data.LIMIT["question"] - 1] + "?"
     NAMES = ["Nguyễn", "O’Neill", "van der Waerden-Schoenenberger", "Ż", "Łukasiewicz", "Ångström", "de la Vallée Poussin", "Smith & Sons", "Ibn <al-Haytham>", "Čech", "Müller-Straße", "王小云"]; BY = ["Zoë van der Waerden-Schoenenberger", "Ana Pérez", "D'Arcy \"DT\" Thompson", "Bo <Li>"]
-    P, A, L, seen, twins = [], [], {}, list(own), []
+    P, A, L, seen, twins = [], [], {}, [s for s in own if s in meta], []
     for i in range(N - len(meta)):
         s, src = f"z{i:03}_grown", seen[i % len(seen)]; r = meta[src]; shutil.copytree(top / "problems" / src, top / "problems" / s, copy_function=near)
         f = top / "problems" / s / "README.md"; t = f.read_text().replace(f"../{src}", f"../{s}"); f.unlink()      # a new file: the old one is shared with the repository

@@ -4890,6 +4890,12 @@ subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta
 This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
 in the list: False, a page: False
 
+=== a proof of one theorem
+<meta name="description" content="Lean with published premises. Is theta true? One theorem; dependencies read from Lean code. See the problem page for exact verification scope.">
+
+=== add.py leaves alone what is held
+(3) then the tests: quick
+
 === every problem has its object
 (0) gone: p/gone.html
 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 39
@@ -4898,6 +4904,40 @@ in the list: False, a page: False
 === add.py with mistakes
 (1) problems.txt or answers.txt: there is no problems/beta. If the folder has a new name, change it there; if it is gone, delete its lines
 results.txt: no line for kappa
+2 mistakes: nothing was written
+
+=== wrong: a companion of two results
+(1) results.txt:8: companion gamma has two result groups, alpha and epsilon
+1 mistake: nothing was written
+
+=== wrong: held, and nothing is wrong
+(0) gone: p/gone.html
+1 kept off the site by held.txt: kappa
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+
+=== wrong: held, and it cannot be read
+(1) problems/kappa: ValueError: unknown TeX command \foo in '\\foo'
+1 mistake: nothing was written
+
+=== wrong: held, and also on the site
+(1) held.txt: beta is also in problems.txt or answers.txt. It is on the site or it is held, not both
+1 mistake: nothing was written
+
+=== wrong: held, and there is no folder
+(1) held.txt: there is no problems/nothing. If the folder has a new name, change it here too
+1 mistake: nothing was written
+
+=== wrong: held without a reason
+(1) held.txt, line 1: it must be a slug, once, and the reason: slug | why
+1 mistake: nothing was written
+
+=== wrong: held twice
+(1) held.txt, line 2: it must be a slug, once, and the reason: slug | why
+1 mistake: nothing was written
+
+=== wrong: held, with a strange name
+(1) held.txt, line 2: it must be a slug, once, and the reason: slug | why
+held.txt: there is no problems/Kap-pa. If the folder has a new name, change it here too
 2 mistakes: nothing was written
 
 === wrong: one that waits, without a line

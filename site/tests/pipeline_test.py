@@ -102,6 +102,9 @@ class PublicationCompleteness(unittest.TestCase):
             problem.parent.mkdir(parents=True)
             problem.write_text("# A new result")
             with patch.object(data, "ROOT", root), patch.object(data, "HERE", root / "site"):
+                (root / "site/held.txt").write_text("new_problem | not yet\n")      # kept off on purpose: nothing is blocked
+                self.assertEqual((data.waiting(), pipeline.pending_errors()), ([], []))
+                (root / "site/held.txt").unlink()
                 self.assertEqual(data.waiting(), ["new_problem"])
                 self.assertIn("site/add.py", pipeline.pending_errors()[0])
                 with patch.object(publish.subprocess, "run") as build:

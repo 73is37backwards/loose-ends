@@ -303,7 +303,7 @@ READ = trees.all_kept(order)
 for s in order:
     try: proof(s); problem(s)
     except Exception as x: errors.append(f"problems/{s}: {type(x).__name__}: {x}")
-WAIT = data.waiting(); LINES = data.results([])[0] if WAIT else {}
+HELD = sorted(data.held([])); WAIT = [*data.waiting(), *HELD]; LINES = data.results([])[0] if WAIT else {}
 for s in WAIT:      # no page yet, but its README must be one that can be read: better to know now than on the day it comes in
     d = data.readme(s, errors); base = f"problems/{s}"
     try: [f(d[k], base) for f, K in ((inline, ("title", "status", "author", "source")), (md, ("st", "prior", "ver"))) for k in K]; [inline(LINES[s][k], ".") for k in ("result", "check") if s in LINES]
@@ -436,5 +436,6 @@ for f in (HERE / "assets/t").glob("*.txt"):      # code that no page shows any m
     if "assets/t/" + f.name not in OUT: f.unlink()
 for f in (HERE / "assets/models").glob("*.js"):
     if f"assets/models/{f.name}" not in OUT: f.unlink()
-if WAIT: print(len(WAIT), "not in the site yet:", *WAIT, "(python3 site/add.py brings them in)")
+if new := [s for s in WAIT if s not in HELD]: print(len(new), "not in the site yet:", *new, "(python3 site/add.py brings them in)")
+if HELD: print(len(HELD), "kept off the site by held.txt:", *HELD)
 print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in data.SCOPES.values()}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)

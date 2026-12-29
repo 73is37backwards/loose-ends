@@ -3,7 +3,7 @@
 
 Usage: python3 site/add.py            (needs Chrome and Pillow only if an object was added or changed)
 
-For every folder of problems/ that the site does not know, this writes a line in problems.txt and in answers.txt, taken from the
+For every folder of problems/ that the site does not know, and that held.txt does not keep off it, this writes a line in problems.txt and in answers.txt, taken from the
 README of the problem and from results.txt. Then it draws the pictures that are missing or older than their code, builds the pages
 and checks them. The lines are drafts: the page is complete and correct with them, but the question and the answer still have to be
 put in plain words. It can be stopped and run again at any moment.
@@ -15,7 +15,7 @@ from data import DRAFT, HERE, LIMIT, ROOT
 from tex import mathml
 
 errors = []; P, A = (data.table(f, errors) for f in ("problems.txt", "answers.txt")); folders = {p.parent.name for p in ROOT.glob("problems/*/README.md")}
-own, later = data.results(errors); new = sorted(folders - (set(P) & set(A))); text = lambda s: (ROOT / "problems" / s / "README.md").read_text()
+own, later = data.results(errors); off = data.held(errors); new = sorted(folders - (set(P) & set(A)) - set(off)); text = lambda s: (ROOT / "problems" / s / "README.md").read_text()
 for s in sorted((set(P) | set(A)) - folders): errors.append(f"problems.txt or answers.txt: there is no problems/{s}. If the folder has a new name, change it there; if it is gone, delete its lines")
 for s in new:
     if s not in own and s not in later: errors.append(f"results.txt: no line for {s}")
