@@ -125,7 +125,7 @@
     if (i !== lastHot) {
       lastHot = i;
       beadTip.style.setProperty('--t', c.style.getPropertyValue('--t'));
-      const img = [...c.querySelectorAll('.pic img')].find(m => getComputedStyle(m).display !== 'none') || c.querySelector('.pic img');
+      const img = [...c.querySelectorAll('.pic img')].find(m => getComputedStyle(m).display !== 'none');
       if (img && tipPic.src !== img.src) tipPic.src = img.src;
       tipMark.className = 'mark ' + c.dataset.outcome.toLowerCase();
       tipSub.textContent = [c.dataset.outcome, c.dataset.year, c.dataset.field].filter(Boolean).join(' · ');
@@ -153,17 +153,16 @@
   const hitBead = e => {
     /* untested: before the first drawing */ if (!beadGeom) return -1;
     const rect = beadEl.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
-    const { rows, cols, d, x0, y0 } = beadGeom;
+    const { cols, d, x0, y0 } = beadGeom;
     const col = Math.round((x - x0) / d), row = Math.round((y - y0) / d);
-    if (col < 0 || col >= cols || row < 0 || row >= rows) return -1;
     const i = row * cols + col;
-    if (i < 0 || i >= N || !want[i]) return -1;
+    if (col < 0 || col >= cols || row < 0 || i >= N || !want[i]) return -1;
     const cx = x0 + col * d, cy = y0 + row * d;
     return Math.hypot(x - cx, y - cy) <= d * .48 ? i : -1;
   };
   const beads = new Flat(beadEl, (g, w, h, t, dt) => {
     const rows = +getComputedStyle(beadWrap).getPropertyValue('--r'), cols = Math.ceil(N / rows), d = w / (cols - 1 + .84), x0 = d * .42, y0 = x0;
-    beadGeom = { rows, cols, d, x0, y0 };
+    beadGeom = { cols, d, x0, y0 };
     let busy = false;
     for (let i = 0; i < N; i++) {
       const pt = i === hot || i === cardHot ? 1 : 0;

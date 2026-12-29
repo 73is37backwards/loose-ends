@@ -324,8 +324,8 @@
 
     const fits = c => c.x >= pad && c.x + tw <= W - pad && c.y >= topLim && c.y + th <= H - pad;
     let pick = cands.find(c => fits(c) && !overlapsCore(c.x, c.y, tw, th))
-            || cands.find(c => fits(c))
-            /* untested: a window with no room on any side */ || cands[0];
+            /* untested: little room, or none, on every side of a figure that is passing */ || cands.find(c => fits(c))
+            || cands[0];
     const bx = lim(pick.x, pad, W - tw - pad), by = lim(pick.y, topLim, H - th - pad);
     const isSide = pick.mode === 'left' || pick.mode === 'right';
     tip.classList.toggle('below', pick.mode === 'below');
