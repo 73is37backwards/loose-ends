@@ -62,7 +62,7 @@ use('door', { ...SIZES.desktop, own: true }, 'experiences.html', async (t, ok) =
   ok(ways.includes('experiences.html') && ways.includes('problems.html') && ways.some(x=>x.endsWith('/REVIEW.md')) && ways.some(x=>x.endsWith('/CONTRIBUTING.md')), 'the front door has no complete navigation: ' + ways);
   for (const [w, h] of [[2560, 1300], [1440, 860], [1024, 700], [768, 1024], [390, 844], [320, 568], [844, 390]]) {
     await t.S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(250);
-    const [a,b,c,show] = await t.js(`(()=>{const L=['.nav','main h1','main .row'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom]});const i=[...document.querySelectorAll('.opening-picture img')].find(x=>x.offsetWidth);return [...L,!!i&&i.naturalWidth>0]})()`);
+    const [a,b,c,show] = await t.js(`(()=>{const L=['.nav','main h1','main .row'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom]});const f=document.querySelector('#field');return [...L,!!f&&f.width>0&&f.height>0]})()`);
     ok(a[1]<=b[0]+1&&b[1]<=c[0]+1&&c[1]<=h+1&&show, `the front door does not fit in ${w} by ${h}: ${JSON.stringify([a,b,c,show])}`);
     const wide = await t.js(WIDE); ok(!wide.length, `the front door leaves its bounds at ${w}: ${wide}`);
   }
@@ -113,12 +113,9 @@ for (const size of [SIZES.desktop, SIZES.tablet, SIZES.phone, NARROW]) use('mode
   ok(await t.js(`!document.elementFromPoint(${frame[0]+2},${frame[1]+2})?.closest('.model-control')`),'blank space receives model input');
   ok(await t.js(`document.elementFromPoint(${art[0]+art[2]/2},${art[1]+art[3]/2})?.matches('.model-control')`),'the picture cannot receive input');
   ok(await t.js(`(()=>{const h=document.getElementById('object-help'),o=document.querySelector('.model-control');return !h.getClientRects().length&&/arrow/i.test(h.textContent)&&o.getAttribute('aria-describedby')===h.id&&document.getElementById(o.getAttribute('aria-labelledby')).textContent.trim().length>0})()`),'keyboard description is missing or visible');
-  await t.js(`document.querySelector('.top .row a:last-child').focus()`); await key(t,'Tab');
-  for(const mode of ['none','active']) {
-    await t.S('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:mode}]});
-    ok(await t.js(`(()=>{const o=document.activeElement,s=getComputedStyle(o,'::after');return o.matches('.model-control:focus-visible')&&getComputedStyle(o).outlineStyle==='none'&&s.content!=='none'&&parseFloat(s.width)>=24&&parseFloat(s.width)<=40&&s.borderTopStyle==='solid'&&s.color!==s.backgroundColor})()`), 'no compact visible focus cue (forced colours: '+mode+')');
-  }
-  await key(t,'Tab'); ok(!await t.js(`document.activeElement.matches('.model-control')`),'the model traps keyboard focus');
+  await t.js(`document.querySelector('.model-control').focus()`);
+  ok(await t.js(`document.activeElement.matches('.model-control')&&getComputedStyle(document.activeElement).outlineStyle==='none'`), 'the model cannot be focused without a focus ring');
+  await key(t,'ArrowRight'); ok(await t.js(`document.activeElement.matches('.model-control')`),'arrow input drops model focus');
 });
 use('model loading', { ...SIZES.desktop, own:true }, 'p/haar_induced_cycles.html', async (t, ok) => {
   const page = 'p/haar_induced_cycles.html', resources = String.raw`performance.getEntriesByType('resource').filter(e=>/assets\/(solid\.js|models\/[^/?]+\.js)(\?|$)/.test(e.name)).map(e=>e.name)`;

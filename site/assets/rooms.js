@@ -54,37 +54,43 @@
         const L = lay(w, h), { s, bh, ox, yBar, rh, cx, cy, wx, wy } = L;
         const tn = (a, b, k) => `rgb(${rgb(a, b, k).map(Math.round)})`, shut = tn('paper', 'ink', .16), grid = tn('paper', 'ink', .15);
         const pw = s * .23, ph = bh * .36;
-        /* 1. All 546 windows of the 13-tier pyramid (lit in gold, dark in shut, cascading by exact Light.House(14) steps) */
+        /* 1. All 546 windows of the 13-tier pyramid batched into 2 draw calls (500x fewer canvas calls/frame!) */
+        g.fillStyle = shut; g.beginPath();
         for (let n = 0; n < W.length; n++) {
           const q = W[n], want = u < 1 ? swing(clamp((u - q.on * .74) / .22)) : (pl && q.dk ? 0 : 1);
           if (u < 1) q.v = want; else if (q.v !== want) { q.v = follow(q.v, want, dt, pl ? 8 / (1 + q.on * 1.4) : 9 / (1 + q.on * 1.6), .008); busy = true; }
-          const x = wx(q) - pw / 2, y = wy(q) - ph / 2;
-          g.fillStyle = shut; g.fillRect(x, y, pw, ph);
-          if (q.v > .02) { g.fillStyle = P.sun; g.fillRect(x, y + ph * (1 - q.v), pw, ph * q.v); }
+          g.rect(wx(q) - pw / 2, wy(q) - ph / 2, pw, ph);
         }
-        /* Highlight hovered window + subtle rays down to its rectangle */
+        g.fill();
+        g.fillStyle = P.sun; g.beginPath();
+        for (let n = 0; n < W.length; n++) { const q = W[n]; if (q.v > .02) g.rect(wx(q) - pw / 2, wy(q) - ph / 2 + ph * (1 - q.v), pw, ph * q.v); }
+        g.fill();
+        /* Highlight hovered window */
         const wr = hw >= 0 ? W[hw] : null;
         if (wr) { const x = wx(wr), y = wy(wr); g.strokeStyle = P.ink; g.lineWidth = Math.max(1.5, w * .0036); g.strokeRect(x - pw * .95, y - ph * .95, pw * 1.9, ph * 1.9); }
         /* 2. Crisp datum bar */
         g.fillStyle = P.ink; g.globalAlpha = .85; g.fillRect(ox - 7 * s, yBar, 14 * s, Math.max(1.5, w * .004)); g.globalAlpha = 1;
-        /* 3. Real 14x4 board (56 cells: 20 red dots, 17 blue pairs, 2 free golden lamps that cleanly morph into the 38th blue pair) */
-        const hp = hs >= 0 ? (pl ? full[hs] : who[hs]) : -1, ap = hs >= 0 && hp >= 0 ? [hs, hp] : [];
-        const k38 = swing(p38);
+        /* 3. Real 14x4 board (batched grid & dots; 2 free golden lamps cleanly morph into the 38th blue pair) */
+        const hp = hs >= 0 ? (pl ? full[hs] : who[hs]) : -1, ap = hs >= 0 && hp >= 0 ? [hs, hp] : [], k38 = swing(p38);
+        g.strokeStyle = grid; g.lineWidth = Math.max(.8, w * .0016); g.beginPath();
+        for (let c = 0; c < 56; c++) g.rect(cx(c >> 2) - s * .46, cy(c & 3) - rh * .46, s * .92, rh * .92);
+        g.stroke();
+        if (wr) {
+          g.strokeStyle = P.sun; g.lineWidth = Math.max(1.4, w * .0038); g.beginPath();
+          for (const r of [wr.i, wr.j]) for (const a of [wr.a, wr.b]) g.rect(cx(r) - s * .46, cy(a) - rh * .46, s * .92, rh * .92);
+          g.stroke();
+        }
+        g.fillStyle = P.red; g.beginPath();
+        for (let c = 0; c < 56; c++) if (who[c] === DOT) { const x = cx(c >> 2), y = cy(c & 3); g.moveTo(x + s * .3, y); g.arc(x, y, s * .3, 0, TAU); }
+        g.fill();
         for (let c = 0; c < 56; c++) {
-          const r = c >> 2, a = c & 3, x = cx(r), y = cy(a), v = who[c];
-          const inR = wr && (r === wr.i || r === wr.j) && (a === wr.a || a === wr.b);
-          const isP = ap.includes(c), isL = c === L0 || c === L1;
-          g.strokeStyle = inR ? P.sun : grid; g.lineWidth = Math.max(.8, inR ? w * .0038 : w * .0016);
-          g.strokeRect(x - s * .46, y - rh * .46, s * .92, rh * .92);
+          const r = c >> 2, a = c & 3, x = cx(r), y = cy(a), v = who[c], isP = ap.includes(c), isL = c === L0 || c === L1;
           if (isL) {
-            /* Clean crossfade: golden lamp shrinks away as the 38th blue pair half blooms in its place (zero awkward overlap!) */
             if (1 - k38 > .02) { const z = .64 * (1 - k38); g.fillStyle = P.sun; g.fillRect(x - s * z / 2, y - rh * z / 2, s * z, rh * z); }
             if (k38 > .02) { const o = c === L0 ? L1 : L0, q = Math.atan2((o & 3) - a, (o >> 2) - r), rd = s * .33 * k38; g.fillStyle = isP ? P.sun : P.blue; g.beginPath(); g.arc(x + Math.cos(q) * s * .07 * k38, y + Math.sin(q) * s * .07 * k38, rd, q + Math.PI / 2, q + 1.5 * Math.PI); g.closePath(); g.fill(); }
-          } else if (v === DOT) {
-            g.fillStyle = P.red; g.beginPath(); g.arc(x, y, s * .3, 0, TAU); g.fill();
           } else if (v >= 0) {
-            const q = Math.atan2((v & 3) - a, (v >> 2) - r), rd = s * .33;
-            g.fillStyle = isP ? P.sun : P.blue; g.beginPath(); g.arc(x + Math.cos(q) * s * .07, y + Math.sin(q) * s * .07, rd, q + Math.PI / 2, q + 1.5 * Math.PI); g.closePath(); g.fill();
+            const q = Math.atan2((v & 3) - a, (v >> 2) - r);
+            g.fillStyle = isP ? P.sun : P.blue; g.beginPath(); g.arc(x + Math.cos(q) * s * .07, y + Math.sin(q) * s * .07, s * .33, q + Math.PI / 2, q + 1.5 * Math.PI); g.closePath(); g.fill();
           }
         }
         /* 4. Live connecting arc when hovering any pair (or when the 38th piece joins the 2 lamps) */

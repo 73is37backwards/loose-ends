@@ -709,7 +709,8 @@ msqrt,mroot {
   --r:var(--r6);
   left:0;
   right:0;
-  padding:0
+  padding:0;
+  scroll-padding-top:56px
 }
 @media(min-width:761px) {
   .panel-d.wide {
@@ -936,7 +937,7 @@ img.dark {
   display:flex;
   flex-direction:column;
   flex:1;
-  min-height:9.35rem
+  min-height:11.25rem
 }
 .card .t span {
   display:block;
@@ -2529,6 +2530,17 @@ tbody tr:nth-child(odd) {
 .foot li+li {
   margin-top:4px
 }
+.foot a {
+  text-decoration-color:color-mix(in srgb,currentColor 34%,transparent);
+  text-underline-offset:.2em;
+  transition:text-decoration-color var(--fast),color var(--fast)
+}
+@media(hover:hover) {
+  .foot a:hover {
+    color:var(--ink);
+    text-decoration-color:currentColor
+  }
+}
 @media(max-width:1000px) {
   .panel-d.wide {
     --k:4;
@@ -2731,7 +2743,8 @@ tbody tr:nth-child(odd) {
     font-size:1rem
   }
   .card .t {
-    min-height:9.75rem
+    min-height:15.25rem;
+    flex:none
   }
   .card .by,.card .tag {
     font-size:.86rem
@@ -2787,11 +2800,11 @@ tbody tr:nth-child(odd) {
     transform:translateX(50%)
   }
   .exp-top {
-    top:68px
+    top:76px
   }
   .room:has(.exp-top) .disc {
-    top:120px;
-    width:min(76vw,32svh)
+    top:132px;
+    width:min(70vw,30svh)
   }
   .foot .wrap {
     grid-template-columns:minmax(0,1fr)
@@ -3121,10 +3134,8 @@ tbody tr:nth-child(odd) {
 .lost-path {
   font:500 .88rem/1.4 var(--mono);
   color:color-mix(in srgb,var(--ink) 78%,transparent);
-  max-width:min(44ch,88vw);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap
+  max-width:min(44ch,100%);
+  overflow-wrap:anywhere
 }
 @media(max-width:760px) {
   .lost-knot {
