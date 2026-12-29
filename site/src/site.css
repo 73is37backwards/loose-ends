@@ -224,14 +224,11 @@ msqrt,mroot {
   gap:8px
 }
 .beta {
-  padding:4px 8px;
-  background:var(--tint);
-  color:var(--ink);
-  font-size:.72rem;
-  font-weight:600;
+  color:color-mix(in srgb,var(--ink) 74%,transparent);
+  font-size:.78rem;
+  font-weight:500;
   line-height:1;
-  letter-spacing:.04em;
-  text-transform:uppercase;
+  letter-spacing:-.01em;
   pointer-events:none;
   user-select:none;
   -webkit-user-select:none
@@ -416,9 +413,6 @@ msqrt,mroot {
   height:11px;
   border-radius:50%;
   background:var(--leaf)
-}
-.lost .tag::before {
-  content:none
 }
 .tag.refuted::before,.mark.refuted {
   background:var(--red);
@@ -2934,6 +2928,59 @@ thead th {
     font-size:2.4rem
   }
 }
+/* 404 page: fractured observatory sibling of the front door */
+.opening.lost {
+  background:color-mix(in srgb,var(--combinatorics) 40%,var(--bg))
+}
+.lost-core {
+  gap:16px
+}
+.lost-knot {
+  width:148px;
+  height:116px;
+  position:relative;
+  will-change:transform
+}
+.lost-knot .obj {
+  --pan:0;
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:100%
+}
+.lost-knot .obj.fixed>img {
+  position:static;
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+.lost-code {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background:var(--tint);
+  color:var(--ink);
+  font-size:.86rem;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.04em;
+  text-transform:uppercase
+}
+.lost-path {
+  font:500 .88rem/1.4 var(--mono);
+  color:color-mix(in srgb,var(--ink) 78%,transparent);
+  max-width:min(44ch,88vw);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+@media(max-width:760px) {
+  .lost-knot {
+    width:120px;
+    height:96px
+  }
+}
 /* a proof: the words on the left, its mobile in a window of its own on the right, one plane darker */
 .app {
   scrollbar-gutter:auto
@@ -3761,9 +3808,7 @@ thead th {
     position:absolute;
     left:0;
     top:36px;
-    padding:0;
-    background:none;
-    font-size:.68rem
+    font-size:.72rem
   }
   .app .beta {
     display:none

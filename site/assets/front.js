@@ -18,31 +18,52 @@
   tipMeta.append(tipMark, tipSub); tip.append(tipMeta, tipQ);
 
   const imgs = DATA.map(() => ({ img: null, ready: false, cx: 0, cy: 0, vr: .39 }));
-  const probe = document.createElement('canvas'); probe.width = 64; probe.height = 60;
-  const pg = probe.getContext('2d', { willReadFrequently: true });
-  const measureImg = im => {
+  /* Surgically strip the pre-baked translucent black floor shadow (vec4(0,0,0,a) from solid.js)
+     so every floating 3D sculpture rotates cleanly without a shadow spinning alongside it,
+     then measure its exact shadow-free visual centroid and circular radius. */
+  const prepareImg = im => {
+    const Wp = 256, Hp = 240;
+    const c = document.createElement('canvas'); c.width = Wp; c.height = Hp;
+    const g = c.getContext('2d', { willReadFrequently: true });
     try {
-      pg.clearRect(0, 0, 64, 60); pg.drawImage(im, 0, 0, 64, 60);
-      const D = pg.getImageData(0, 0, 64, 60).data;
-      let sx = 0, sy = 0, n = 0, pts = [];
-      for (let y = 0; y < 60; y++) for (let x = 0; x < 64; x++) {
-        if (D[(y * 64 + x) * 4 + 3] >= 140) { sx += x; sy += y; n++; pts.push([x, y]); }
+      g.drawImage(im, 0, 0, Wp, Hp);
+      const id = g.getImageData(0, 0, Wp, Hp), D = id.data;
+      let sx = 0, sy = 0, n = 0;
+      const pts = [];
+      for (let y = 0; y < Hp; y++) {
+        for (let x = 0; x < Wp; x++) {
+          const i = (y * Wp + x) * 4;
+          let a = D[i + 3];
+          if (!a) continue;
+          const m = Math.max(D[i], D[i + 1], D[i + 2]);
+          /* Floor shadow is pure black (m < 36) with partial alpha (a < 236); solid geometry is opaque or colored */
+          if (a < 236 && m < 36) {
+            const kA = clamp((a - 196) / 40), kC = clamp((m - 18) / 18);
+            a = Math.round(a * Math.max(kA, kC));
+            D[i + 3] = a;
+          }
+          if (a >= 140) {
+            sx += x; sy += y; n++;
+            if ((x & 1) === 0 && (y & 1) === 0) pts.push(x, y);
+          }
+        }
       }
-      if (!n) return { cx: 0, cy: 0, vr: .39 };
+      g.putImageData(id, 0, 0);
+      if (!n) return { img: c, cx: 0, cy: 0, vr: .39 };
       const cx = sx / n, cy = sy / n;
       let maxR = 0;
-      for (let k = 0; k < pts.length; k++) {
-        const d = Math.hypot(pts[k][0] - cx, pts[k][1] - cy);
+      for (let k = 0; k < pts.length; k += 2) {
+        const d = Math.hypot(pts[k] - cx, pts[k + 1] - cy);
         if (d > maxR) maxR = d;
       }
-      return { cx: cx / 64 - .5, cy: cy / 60 - .5, vr: lim(maxR / 64, .32, .48) };
-    } catch { return { cx: 0, cy: 0, vr: .39 }; }
+      return { img: c, cx: cx / Wp - .5, cy: cy / Hp - .5, vr: lim(maxR / Wp, .32, .48) };
+    } catch { return { img: im, cx: 0, cy: 0, vr: .39 }; }
   };
   const loadImages = () => {
     const mode = isDark() ? 'dark' : 'light';
     DATA.forEach((d, i) => {
       const im = new Image(); im.decoding = 'async';
-      im.onload = () => { imgs[i] = { img: im, ready: true, ...measureImg(im) }; stage.wake(); };
+      im.onload = () => { imgs[i] = { ready: true, ...prepareImg(im) }; stage.wake(); };
       im.src = d[mode];
     });
   };

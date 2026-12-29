@@ -308,7 +308,7 @@ tour.html 644
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nothing here · Loose Ends</title>
+<title>404 · Page not found · Loose Ends</title>
 <meta name="description" content="This page does not exist.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
 <link rel="icon" href="/loose-ends/assets/icon.svg?v=19763b" type="image/svg+xml">
@@ -316,6 +316,8 @@ tour.html 644
 <link rel="preload" href="/loose-ends/assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/loose-ends/assets/site.css?v=ca5e32">
 <link rel="preload" href="/loose-ends/assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="/loose-ends/assets/flat.js?v=860199" as="script">
+<link rel="preload" href="/loose-ends/assets/lost.js?v=201028" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
 </noscript>
@@ -324,11 +326,11 @@ tour.html 644
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav over">
 <div class="wrap">
 <div class="home">
 <a class="brand" href="/loose-ends/index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="/loose-ends/experiences.html">Experiences</a>
@@ -356,23 +358,31 @@ tour.html 644
 </div>
 </header>
 <main id="main">
-<div class="top wrap lost" style="--t:var(--combinatorics)">
-<div class="txt">
-<p class="tag">Page not found</p>
-<h1>This thread leads nowhere</h1>
-<p class="formal">The address may have a mistake, or the page may have a new name.</p>
-<div class="row">
-<a class="btn" href="/loose-ends/problems.html">See all the problems</a>
-<a class="btn line" href="/loose-ends/experiences.html">Experiences</a>
-</div>
-</div>
-<figure>
-<div class="obj fixed" role="img" aria-label="A thread with two loose ends." style="--x:0">
+<section class="opening lost" id="lost">
+  <canvas id="field" aria-hidden="true">
+</canvas>
+  <div class="wrap opening-stage">
+    <div class="opening-core lost-core">
+      <div class="lost-knot">
+<div class="obj fixed" role="img" aria-label="A red thread with two loose ends." style="--x:0">
 <img class="light" src="/loose-ends/assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
 <img class="dark" src="/loose-ends/assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
 </div>
-</figure>
 </div>
+      <p class="lost-code">
+<span class="mark refuted" aria-hidden="true">
+</span>
+<span class="num">404</span> · Page not found</p>
+      <h1>This thread <br>leads nowhere</h1>
+      <p class="lost-path" id="lost-path">The address does not match any page.</p>
+      <div class="row">
+<a class="btn line" href="/loose-ends/problems.html">Problems</a>
+<a class="btn line" href="/loose-ends/experiences.html">Experiences</a>
+<a class="btn line" href="/loose-ends/index.html">Home</a>
+</div>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="foot">
 <div class="wrap">
@@ -409,6 +419,10 @@ tour.html 644
 </div>
 </footer>
 <script src="/loose-ends/assets/shell.js?v=89edc2">
+</script>
+<script src="/loose-ends/assets/flat.js?v=860199">
+</script>
+<script src="/loose-ends/assets/lost.js?v=201028">
 </script>
 </body>
 </html>
@@ -455,7 +469,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html" aria-current="page">Experiences</a>
@@ -619,7 +633,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html">Experiences</a>
@@ -734,7 +748,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html" aria-current="page">Experiences</a>
@@ -913,7 +927,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html">Experiences</a>
@@ -1270,7 +1284,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html" aria-current="page">Experiences</a>
@@ -1400,7 +1414,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="experiences.html" aria-current="page">Experiences</a>
@@ -1577,7 +1591,7 @@ tour.html 644
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -2150,7 +2164,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -2421,7 +2435,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -2683,7 +2697,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -2929,7 +2943,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -3201,7 +3215,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -3449,7 +3463,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -3652,7 +3666,7 @@ theorem x : 1 &lt; 2</code>
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -3902,7 +3916,7 @@ written by hand
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -4108,7 +4122,7 @@ written by hand
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
@@ -4354,7 +4368,7 @@ written by hand
 <div class="wrap">
 <div class="home">
 <a class="brand" href="../index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">Beta</span>
+<span class="beta" translate="no">beta</span>
 </div>
 <nav class="tray" aria-label="Main">
 <a href="../experiences.html">Experiences</a>
