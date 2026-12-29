@@ -95,4 +95,5 @@ radnaasumberel_weighted_hull_areas | --a:1.079;--x:-0.4417;--y:-0.3883;--w:0.962
 steinerberger_sphere_sequence | --a:1.0067;--x:-0.4342;--y:-0.335;--w:0.9233 | width="1108" height="920" | f956972d5e
 balanced_beta_designs | --a:1;--x:-0.3567;--y:-0.3967;--w:0.75 | width="900" height="920" | 50da15e55c
 lamaison_sun_zhou_tight_cycles | --a:1.017;--x:-0.4125;--y:-0.4425;--w:0.8725 | width="1047" height="1054" | 5419ab5360
+lew_compound_laplacian | --a:2.0102;--x:-0.8158;--y:-0.3967;--w:1.7258 | width="2071" height="952" | 8cbc5a3c49
 loose_end | --a:1.172;--x:-0.4567;--y:-0.2658;--w:0.9025 | width="1083" height="829" | 5cda53517f

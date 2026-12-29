@@ -317,6 +317,14 @@
     return o;
   }, { from: 'above', yaw: .45, pitch: .42 });
 
+  def('lew_compound_laplacian', 'The matrix of the problem for the pairs of points of a wheel with five spokes. A tower has one block for each edge that touches its pair. A tile moves one point of the pair along an edge: red for −1, gold for +1. From above it is a flat, symmetric table.', () => {
+    const E = range(1, 6).flatMap(i => [[0, i], [Math.min(i, i % 5 + 1), Math.max(i, i % 5 + 1)]]), P = range(0, 6).flatMap(i => range(i + 1, 6).map(j => [i, j])), w = .134, o = [box(0, .03, 0, 7.5 * w + .035, .03, 7.5 * w + .035, 'bone')];
+    /* Lemma 4.1 of Lew: the edges that a pair touches and, away from the diagonal, a sign for each step along an edge */
+    const entry = (S, T) => { if (S === T) return E.filter(e => e.some(v => S.includes(v))).length; const [i, j] = [...S.filter(v => !T.includes(v)), ...T.filter(v => !S.includes(v))].sort((a, b) => a - b); return S.some(v => T.includes(v)) && E.some(e => e[0] === i && e[1] === j) ? S.some(v => v > i && v < j) ? 1 : -1 : 0; }, M = P.map(S => P.map(T => entry(S, T)));
+    if (M.some((r, a) => r.some((v, b) => v !== M[b][a])) || M.flat().filter(v => v === -1).length !== 54 || M.flat().filter(v => v === 1).length !== 26) throw Error('matrix');
+    M.forEach((r, a) => r.forEach((v, b) => { const x = (b - 7) * w, z = (a - 7) * w, t = .1 + .8 * (a + b) / 28; if (a === b) range(0, v).forEach(k => o.push(box(x, .09 + k * .062, z, .054, .026, .054, 'blue', t + k * .01))); else if (v) o.push(box(x, .078, z, .05, .016, .05, v < 0 ? 'red' : 'sun', t)); })); return o;
+  }, { yaw: -1.12, pitch: .5 });
+
   /* for a problem that has no object of its own yet */
   def('loose_end', 'A thread with two loose ends. This problem does not have an object of its own yet.', () => { const P = range(0, 121).map(i => { const t = .5 + i / 120 * (TAU - 1), k = .3; return [(Math.sin(t) + 2 * Math.sin(2 * t)) * k, .36 - Math.sin(3 * t) * .22, (Math.cos(t) - 2 * Math.cos(2 * t)) * k]; }); return [wire(P, .085, 'red'), ball(...P[0], .13, 'ink'), ball(...P[120], .13, 'ink')]; }, { yaw: .3, pitch: .8 });
 
