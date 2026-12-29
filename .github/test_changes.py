@@ -11,7 +11,7 @@ on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else
 class Plan(unittest.TestCase):
     def test_each_kind(self):
         for files, want in {
-            ("problems/b/lean/main.lean",): {"lean", "pages"}, ("site/trees.py",): {"lean", "site"}, ("site/threads.txt",): {"lean", "site"}, (".github/trees.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean", "pages"}, (".github/check_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
+            ("problems/b/lean/main.lean",): {"lean", "pages"}, ("site/trees.py",): {"lean", "site"}, ("site/threads.txt",): {"lean", "site"}, ("site/axioms.txt",): {"lean", "site"}, (".github/trees.lean",): {"lean"}, ("palomar/x/challenge.lean",): {"lean"}, ("problems/b/scripts/audit.lean",): {"lean"}, (".github/axioms.lean",): {"lean", "pages"}, (".github/check_axioms.py",): {"lean"}, (".github/test_axioms.py",): {"lean"}, (".github/orphans.py",): {"lean"},
             ("lean-toolchain",): {"lean"}, ("lake-manifest.json",): {"lean"}, ("lakefile.toml",): {"lean"}, (".github/workflows/lean.yml",): {"lean"},
             ("site/assets/site.css",): {"site"}, ("site/problems.txt",): {"site"}, ("site/results.txt",): {"site", "manifest"}, ("site/tests/play.mjs",): {"site"}, (".github/workflows/site.yml",): {"site"}, (".github/workflows/publish.yml",): {"site"}, ("site/README.md",): {"pages"}, ("site/DESIGN.md",): {"pages"}, ("site/tests/README.md",): {"site"},
             ("RESULTS.md",): {"pages"}, ("problems/b/README.md",): {"pages"}, ("problems/b/notes/README.md",): set(), ("problems/a/lean/main.lean",): {"lean", "pages"},
@@ -23,6 +23,10 @@ class Plan(unittest.TestCase):
         }.items():
             expected = want | ({"manifest"} if any("problems/" in f for f in files) else set())
             self.assertEqual(on(*files), expected, files)
+
+    def test_graph_changes_require_lean_and_site(self):
+        for name in ("site/kernel_graph.py", "site/tests/kernel_graph.py", "site/tests/kernel_smoke.py"):
+            self.assertEqual(on(name), {"lean", "site"})
 
     def test_manifest_plan(self):
         self.assertEqual(on("problems/b/notes/priority.md"), {"manifest"})

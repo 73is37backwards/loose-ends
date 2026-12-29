@@ -11,6 +11,7 @@
 | [templates/problem-readme.md](templates/problem-readme.md) | Required problem-page structure. |
 | [RESULTS.md](RESULTS.md) | Results that are new here: two per row, each with its name and an icon for proved, refuted or partial. |
 | [site/results.txt](site/results.txt) | Complete index of the problem folders (a row per result group, including links to companion developments), read by the website. |
+| [site/](site/) | The website: [how it is built and tested](site/README.md) and [its visual contract](site/DESIGN.md). |
 | `problems/<slug>/` | One problem or clearly scoped result. Use `erdos_NNNN` or a descriptive `snake_case` slug. |
 | `paper.tex`, `paper.pdf` | Paper of a signed result; see [PAPERS.md](PAPERS.md). |
 | `lean/`, `scripts/`, `data/`, `notes/` | Formal proofs and indispensable reproduction scripts or certificates. Keep unsigned results compact: README and Lean, plus necessary verification inputs. |
@@ -52,6 +53,17 @@ lake env lean .github/axioms.lean
 ```
 
 Run Lean commands from the repository root. Read the actual toolchain pin in [lean-toolchain](lean-toolchain). [The CI workflow](.github/workflows/ci.yml) checks only what a change touches: [.github/changes.py](.github/changes.py) decides between the Lean build, the [website](site/README.md) and the reproduction manifests, and `build`, the required check, passes when all that was needed did. A new kind of file that some check reads goes there, with a case in its test. If the cache or a check is unavailable, state what did not run.
+
+## Website
+
+Read [the visual contract](site/DESIGN.md) before changing how anything looks or moves; it overrides personal taste.
+
+- Correct the shared rule, not one page: styles in `site/src/site.css`, formulas in `site/tex.py`, objects and their shadows in `site/assets/solid.js`, the proof viewer in `site/assets/layers.js`, `tree.js` and `climb.js`. Never edit a generated file.
+- A decision about style goes into the contract as a rule with a name, and gets a test with the comment `rule: name`. If a change on purpose breaks a rule, change the rule and its test in the same commit.
+- Write formulas in plain TeX, with a slash or `\frac`; the builder chooses the form for the page. If it asks what a slash divides, write `\frac`.
+- Look at every changed page in both themes, on a wide and a narrow window, and in Safari as well as Chrome, before accepting new expected output (`drawn`, `small`, photographs). Never accept output only to make a test pass.
+- After changing `solid.js` or `objects.js`, run `python3 site/add.py`: every picture has to match its code.
+- Run `python3 site/test.py quick` while working and `python3 site/test.py` before proposing merge. Do not edit files of the site while its tests run.
 
 ## Git
 

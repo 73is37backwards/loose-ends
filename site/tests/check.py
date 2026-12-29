@@ -1,18 +1,22 @@
 """python3 site/tests/check.py : checks the data, and the links, ids, formulas, scripts, pictures and weight of the built pages."""
-import gzip, json, re, subprocess, sys
+import argparse, gzip, json, re, subprocess, sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; sys.path.insert(0, str(SITE))
-import data, trees
+import data, trees, pipeline, font_coverage
+parser = argparse.ArgumentParser()
+parser.add_argument("--archive-repo", type=Path, default=REPO, help="real source Git checkout for synthetic site fixtures")
+args = parser.parse_args()
 GH = re.compile(r'https://github\.com/73is37backwards/loose-ends/(?:blob|tree)/main/([^#?]*)(?:#L(\d+))?')
 VOID = set('area base br col embed hr img input link meta source track wbr'.split())
 
 class Page(HTMLParser):
     def __init__(s, f):
         super().__init__(); s.f, s.ids, s.links, s.stack, s.bad, s.noalt, s.text, s.h1, s.mute, s.refs = f, Counter(), [], [], [], 0, [], 0, [], []
+        s.prose = set()
         s.feed(f.read_text()); s.close()
         if s.stack: s.bad.append(f'unclosed {s.stack}')
     def handle_starttag(s, t, a):
@@ -31,9 +35,12 @@ class Page(HTMLParser):
         if s.stack and s.stack[-1] == t: s.stack.pop()
         else: s.bad.append(f'</{t}> inside {s.stack[-3:]}')
     def handle_data(s, d):
-        if not {'script', 'style', 'code'} & set(s.stack): s.text.append(d)
+        if not {'script', 'style', 'code'} & set(s.stack):
+            s.text.append(d)
+            if not {'math', 'pre'} & set(s.stack):
+                s.prose.update(d)
 
-errors, count = [], Counter(); ROOT = urlparse(data.HOME).path
+errors, count = pipeline.pending_errors(), Counter(); ROOT = urlparse(data.HOME).path
 def place(f, l):
     """the file behind an address of the page f. The page for wrong addresses starts them at the root"""
     x = unquote(urlparse(l).path); return (SITE / x[len(ROOT):] if x.startswith(ROOT) else f.parent / x).resolve()
@@ -41,6 +48,11 @@ try: meta, G, ROOMS = data.load()
 except data.Bad as b: print(*b.errors, sep='\n'); print(f'{len(b.errors)} problems found'); sys.exit(1)
 files = [*SITE.glob('*.html'), *(SITE / 'p').glob('*.html')]
 pages = {f.resolve(): Page(f) for f in files}
+font_errors, new_fallback = font_coverage.check(SITE, set().union(*(p.prose for p in pages.values())))
+errors.extend(font_errors)
+if new_fallback:
+    print("New system-font fallback in rendered prose:", font_coverage.describe(new_fallback))
+errors.extend(pipeline.archive_errors(((f.relative_to(SITE), url) for f, p in pages.items() for url in p.links), args.archive_repo))
 for f, p in pages.items():
     say = lambda m: errors.append(f'{f.relative_to(SITE)}: {m}')
     for b in p.bad: say(b)
@@ -58,7 +70,10 @@ for f, p in pages.items():
         if g:
             count['repository'] += 1; t = REPO / unquote(g[1])
             if not t.exists(): say(f'not in the repository: {g[1]}')
-            elif g[2] and not re.search(r'\b(theorem|lemma)\b', t.read_text().splitlines()[int(g[2]) - 1]): say(f'no theorem on that line: {l}')
+            elif g[2]:
+                lines = t.read_text().splitlines() if t.is_file() else []
+                if not 1 <= int(g[2]) <= len(lines) or not re.search(r'\b(theorem|lemma)\b', lines[int(g[2]) - 1]): say(f'no theorem on that line: {l}')
+        elif pipeline.ARCHIVE.fullmatch(urlparse(l).path) and urlparse(l).netloc.lower() == 'github.com' and urlparse(l).scheme == 'https': count['historical repository'] += 1
         elif l.startswith(data.HOME): count['public'] += 1; (SITE / (l[len(data.HOME):] or 'index.html')).is_file() or say(f'missing {l!r}')
         elif urlparse(l).scheme: count['external, not tested'] += 1
         else:
@@ -70,6 +85,7 @@ for f, p in pages.items():
 # files that nobody asks for. Those that git ignores do not go out
 used = {place(f, l) for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
 used |= {place(f, l.split('?')[0]) for f in pages for l in re.findall(r'data-tree="([^"]+)"', f.read_text())}
+used |= {place(f, u) for f in pages for v in re.findall(r'data-code="([^"]+)"', f.read_text()) for u in v.split()}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
 used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
 kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
@@ -95,11 +111,25 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
     while todo: new = set(D[todo.pop()]['u']) - seen; seen |= new; todo += new
     if seen != {i for i, d in enumerate(D) if d['k'] == 'theorem'}: say('some theorems hold nothing')
     for d in D:
+        if d.get('a') != (None if d.get('private') else trees.AXIOMS.get(d['n'])): say(f"incorrect axiom evidence for {d['n']}")
         if d['n'].split('.')[-1] not in ' '.join(code[d['f']][d['l'] - 1:d['l'] + 3]): say(f'{d["n"]} is not on line {d["l"]} of its file')
         if text[d['f']][d['o']:d['o'] + len(d['c'])] != d['c']: say(f'{d["n"]} is not where it says in its file')
         for x, n, i in d['x']:
             if not D[i]['n'].split('.')[-1] == d['c'][x:x + n].split('.')[-1]: say(f'in {d["n"]}, {d["c"][x:x + n]!r} leads to {D[i]["n"]}')
 if {f.stem for f in files if f.parent == SITE} != {'index', '404', 'problems', 'experiences', *(e['page'] for e in ROOMS)}: errors.append('there are pages at the top that nothing writes')
+
+# No model scripts are requested until interaction on a suitable device.
+for slug, d in meta.items():
+    page = SITE / "p" / f"{slug}.html"
+    if not page.exists():
+        continue
+    source = page.read_text()
+    lazy = re.findall(r'data-code="([^"]+)"', source)
+    wanted = ["../assets/solid.js", "../assets/models/core.js", f'../assets/models/{d["obj"]}.js']
+    if len(lazy) != 1 or [x.split("?")[0] for x in lazy[0].split()] != wanted:
+        errors.append(f"{slug}: incorrect lazy model asset list")
+    if any(re.search(r'(?:src|href)="' + re.escape(x) + r'\?', source) for x in wanted):
+        errors.append(f"{slug}: eager model download")
 
 for f in files:      # rule: scripts-last
     s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)
@@ -112,13 +142,29 @@ for f in files:      # rule: scripts-last
 kb = lambda *F: sum(len(gzip.compress(f.read_bytes())) for f in F) / 1024; A = SITE / 'assets'; N = len(meta)
 def weigh(name, is_, most):
     if is_ > most: errors.append(f'{name} weighs {is_:.1f} KB, and the limit is {most:.1f} KB')
-weigh('site.css', kb(A / 'site.css'), 13); weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N); weigh('the 3D code', kb(A / 'solid.js', A / 'objects.js'), 14 + .45 * N)
-for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 71 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
+for sheet in ('site.css', 'experiences.css'):
+    weigh(sheet, kb(A / sheet), 11)
+weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', kb(A / 'texts.json'), 4 + .75 * N);
+for s in objects:
+    weigh(f'3D definition for {s}', kb(A / 'models' / f'{s}.js'), 2)
+    weigh(f'3D code for {s}', kb(A / 'solid.js', A / 'models/core.js', A / 'models' / f'{s}.js'), 22)
+for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 73 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
 for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 320)
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
         f = A / f'o/{s}-{t}.avif'
         if f.exists(): weigh(f'the picture {s}-{t}', f.stat().st_size / 1024, most)
+
+# Scope is authored explicitly; it must agree with the source files and the actual
+# axiom audit's module inventory. This detects drift, not mathematical coverage.
+axiom_sources = (REPO / '.github/axioms.lean').read_text()
+for slug, d in meta.items():
+    modules = list((REPO / 'problems' / slug / 'lean').rglob('*.lean'))
+    audited = bool(re.search(r'^import problems\.' + re.escape(slug) + r'\.lean\.', axiom_sources, re.M))
+    if d['scope'] == 'written' and (modules or audited):
+        errors.append(f'{slug}: written scope conflicts with Lean sources or axiom imports')
+    if d['scope'] != 'written' and (not modules or not audited):
+        errors.append(f'{slug}: Lean scope needs Lean sources and an axiom-audit import')
 
 # RESULTS.md has only what is new here: a problem whose status starts with "Already known" stays out of it, and every other one is in it
 short = re.findall(r'\| (\S+) \| \[[^]]*\]\(problems/([a-z0-9_]+)\)', (REPO / 'RESULTS.md').read_text()); listed = Counter(s for _, s in short); every = data.results([])[0]; new = {s for s in every if not data.readme(s, [])['status'].startswith('Already known')}

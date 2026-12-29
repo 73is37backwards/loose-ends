@@ -7,7 +7,7 @@
       <h1>Room for one more</h1>
       <p>How many pieces fit on a board of 14&nbsp;rows and 4&nbsp;columns? There is one rule: all the windows of the house have to stay lit.</p>
       <p>Here are 37 pieces, and two squares are free. Is there room for one more?</p>
-      <div class="row"><button class="btn main" id="last" type="button">Put it in</button></div>
+      <div class="row"><button class="btn line main" id="last" type="button">Put it in</button></div>
       <p class="say" role="status"></p>
       <noscript><p>The drawings on this page need JavaScript. <a href="p/zarankiewicz_rl_14x4.html">Read the result</a> without it.</p></noscript>
     </div></div>
@@ -16,7 +16,7 @@
       <h2>One rectangle, one window</h2>
       <p>Start small. These four squares are the corners of a rectangle, and the rectangle has a window. Every free square is a lamp that lights it.</p>
       {{task Cover the squares with dots, one by one.}}
-      <div class="row"><button class="btn main" type="button">Cover one</button></div>
+      <div class="row"><button class="btn line main" type="button">Cover one</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="every"><div>
@@ -24,7 +24,7 @@
       <h2>546 rectangles, 546 windows</h2>
       <p>Any two rows and any two columns meet in four squares, the corners of a rectangle. Each one has a window of its own: the farther apart the two rows, the higher it is. All 546 have to stay lit.</p>
       {{task Move a corner, or choose a window.}}
-      <div class="row"><button class="btn main" type="button">Show me one</button></div>
+      <div class="row"><button class="btn line main" type="button">Show me one</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="dots"><div>
@@ -32,7 +32,7 @@
       <h2>A dot covers one square</h2>
       <p>This is the first kind of piece. A dot can go anywhere, as long as four dots are never the corners of a rectangle: its window would go dark.</p>
       {{task Place dots until no more fit.}}
-      <div class="row"><button class="btn main" id="dots" type="button">Place the rest</button><button class="btn line" id="nodots" type="button">Clear</button></div>
+      <div class="row"><button class="btn line main" id="dots" type="button">Place the rest</button><button class="btn line" id="nodots" type="button">Clear</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="twenty"><div>
@@ -50,7 +50,7 @@
       <h2>A pair covers two</h2>
       <p>The other kind of piece has two halves. They can lie far apart, and still count as one piece. A pair does what a dot cannot: it lets light through.</p>
       <div class="tasks">{{task Put a dot on the square that stands up. It cannot stay.}}{{task Put a pair there instead. It can.}}</div>
-      <div class="row"><button class="btn main" type="button">Put a dot</button></div>
+      <div class="row"><button class="btn line main" type="button">Put a dot</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="build"><div>
@@ -59,7 +59,7 @@
       <p>Put pairs on the gold squares, and keep every window lit. Choose a square for one half: then the squares that rise are the places for the other.</p>
       {{task Get to 37 pieces, alone or with help.}}
       <div class="read num two"><div><b id="pieces" translate="no">20</b><span class="soft small">pieces</span></div><div><b id="reach" translate="no">37</b><span class="soft small">still possible</span></div></div>
-      <div class="row"><button class="btn main" id="help" type="button">Place one</button><button class="btn line" id="undo" type="button">Undo</button><button class="btn line" id="rest" type="button">Fill it</button></div>
+      <div class="row"><button class="btn line main" id="help" type="button">Place one</button><button class="btn line" id="undo" type="button">Undo</button><button class="btn line" id="rest" type="button">Fill it</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="light"><div>
@@ -67,7 +67,7 @@
       <h2>Two lamps light the whole house</h2>
       <p>On your board two squares stay free. By themselves, those two lamps light fewer than 80 windows. All the others get their light through pairs.</p>
       {{task Choose a window and follow its light.}}
-      <div class="row"><button class="btn main" type="button">Follow one</button><button class="btn line" id="again" type="button">Replay</button></div>
+      <div class="row"><button class="btn line main" type="button">Follow one</button><button class="btn line" id="again" type="button">Replay</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="more"><div>
@@ -75,7 +75,7 @@
       <h2>One more?</h2>
       <p>A pair on the last two squares would make 38: 20 dots, 18 pairs and a full board. On your board it does not fit. But is there another one where it does?</p>
       <p>For every other number of rows the answer was known. For 14 rows, Zhiwei Chen and Yannan Chen showed in 2026 that it is 37 or 38, and asked which.</p>
-      <div class="row"><button class="btn main" id="last2" type="button">Put it in</button></div>
+      <div class="row"><button class="btn line main" id="last2" type="button">Put it in</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="cross"><div>
@@ -83,7 +83,7 @@
       <h2>Light without a lamp</h2>
       <p>A full board has no lamp left. Can any window be lit at all? It can, where two pairs cross.</p>
       {{task Swap the two dots for a pair.}}
-      <div class="row"><button class="btn main" type="button">Swap them</button></div>
+      <div class="row"><button class="btn line main" type="button">Swap them</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="sixteen"><div>
@@ -98,7 +98,7 @@
       <h2>Let the squares move</h2>
       <p>To see why 14 rows cannot do the same, forget the light for a moment. Imagine that every square can go up and down by itself.</p>
       {{task Pull a square.}}
-      <div class="row"><button class="btn main" type="button">Pull one for me</button></div>
+      <div class="row"><button class="btn line main" type="button">Pull one for me</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="tie"><div>
@@ -106,7 +106,7 @@
       <h2>Every pair holds some of them</h2>
       <p>A pair that hands light on also ties squares to each other. When every window is lit, almost all of them are held: at most one way to move is left.</p>
       {{task Pull a square again.}}
-      <div class="row"><button class="btn main" type="button">Pull one for me</button></div>
+      <div class="row"><button class="btn line main" type="button">Pull one for me</button></div>
       <p class="say" role="status"></p>
     </div></div>
     <div class="step" data-s="fourteen"><div>
@@ -123,7 +123,7 @@
       <h2>The answer is 37</h2>
       <p>There is never room for one more. This was the last case with 4 columns: now the answer is known for any number of rows.</p>
       <div class="read num two"><div><b id="pieces2" translate="no">37</b><span class="soft small">pieces</span></div><div><b id="reach2" translate="no">37</b><span class="soft small">still possible</span></div></div>
-      <div class="row"><a class="btn" href="#proof">The proof in four steps</a><button class="btn line" id="fresh" type="button">New dots</button><button class="btn line" id="help2" type="button">Place one</button></div>
+      <div class="row"><a class="btn line" href="#proof">The proof in four steps</a><button class="btn line" id="fresh" type="button">New dots</button><button class="btn line" id="help2" type="button">Place one</button></div>
       <p class="say" role="status"></p>
     </div></div>
   </div>
@@ -153,10 +153,9 @@
     <tr><td>A board is allowed exactly when all its windows are lit</td><td>Proved in the paper</td><td><a href="https://doi.org/10.5281/zenodo.25578876">Lemma 2.2</a></td></tr>
     <tr><td>Which windows are lit on your board, and how far it can go</td><td>Calculated in your browser, the second by a short search</td><td><a href="#main">Above</a></td></tr>
   </tbody></table>
-  <div style="margin-top:var(--s5);display:grid;gap:var(--s3)">
-    <p>It is an answer about these rules, in their strengthened form RW3⁺. The classical Zarankiewicz number counts only the dots, and has been known for a long time.</p>
-    <p>Result by Álex Lidón Murcia. OpenAI models helped to find the argument, to write and check the Lean code and to draft the paper. The author has checked the paper.</p>
-    <div class="row"><a class="btn line" href="https://doi.org/10.5281/zenodo.25578876">Zenodo preprint</a><a class="btn line" href="p/zarankiewicz_rl_14x4.html">The result</a><a class="btn line" href="https://arxiv.org/abs/2609.11093v2">Original question</a></div>
+  <div class="exp-foot">
+    <p class="soft">This settles the strengthened RW3⁺ rules (the classical Zarankiewicz number counts only dots). Result by Álex Lidón Murcia, with OpenAI models assisting in the proof, Lean code and paper draft; the author checked the paper.</p>
+    <div class="row"><a class="btn line" href="p/zarankiewicz_rl_14x4.html">Problem page</a><a class="btn line" href="p/zarankiewicz_rl_14x4-proof.html">Explore Lean proof</a><a class="btn line" href="https://doi.org/10.5281/zenodo.25578876">Zenodo preprint</a><a class="btn line" href="https://arxiv.org/abs/2609.11093v2">Original question</a></div>
   </div>
 </div></section>
 {{next}}

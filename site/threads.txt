@@ -255,7 +255,6 @@ fu_li_reverse_rogozin ReverseRogozin.signed_reference_reduction: ReverseRogozin.
 fu_li_reverse_rogozin ReverseRogozin.split_gamma_kernel_bound: ReverseRogozin.gamma_measurable
 fu_li_reverse_rogozin ReverseRogozin.sumLaw_append: ReverseRogozin.ModeDensity.prob
 fu_li_reverse_rogozin ReverseRogozin.sumLaw_hasDensity: ReverseRogozin.ModeDensity.prob
-hardy_finite_interval HardyInterval.continuous_P: HardyInterval.hasDerivAt_P
 ivan_jaffe_fork_isolate VHat.Fork.swap: VHat.Inc.symm
 ivan_jaffe_fork_isolate VHat.Sat.new_roles: VHat.Fork.swap
 ivan_jaffe_fork_isolate VHat.anti_of_inseparable: VHat.Inc.symm
@@ -301,6 +300,14 @@ lamaison_sun_zhou_tight_cycles LSZTightCycles.GeneralCycle.fs_outside_a: -LSZTig
 lamaison_sun_zhou_tight_cycles LSZTightCycles.ShortCycle.ccBase_order: -LSZTightCycles.ShortCycle.reverseRank_order LSZTightCycles.GeneralCycle.reverseRank_order
 lamaison_sun_zhou_tight_cycles LSZTightCycles.ShortCycle.cycPrev_injective: LSZTightCycles.ShortCycle.cycNext_prev
 lamaison_sun_zhou_tight_cycles LSZTightCycles.ShortCycle.shadow_collision: LSZTightCycles.ShortCycle.cycNext_prev LSZTightCycles.ShortCycle.cycPrev_next
+lew_compound_laplacian Lew.Fermion.betweenNat_untouched: Lew.Bits.flip_off
+lew_compound_laplacian Lew.Fermion.edgeK_off: Lew.Bits.flip_off
+lew_compound_laplacian Lew.Fermion.hop_kernel_trans: Lew.Bits.flip_twice
+lew_compound_laplacian Lew.Fermion.wave_mass: Lew.Fermion.lift_mem
+lew_compound_laplacian Lew.Fermion.wave_p: Lew.Fermion.lift_mem
+lew_compound_laplacian Lew.Fermion.wave_q: Lew.Fermion.lift_mem
+lew_compound_laplacian LewLower.D_vac: Lew.Bits.flip_at
+lew_compound_laplacian LewLower.cc_anticomm: Lew.Bits.flip_at
 li_xu_gerbner_liu_unique_diamond UniqueDiamond.mem_triNbrs: UniqueDiamond.mem_commonNbrs
 li_xu_gerbner_liu_unique_diamond UniqueDiamond.square_mul_form: UniqueDiamond.mem_triBlock
 mary_partition_residues EvenAry.Truncated.MixedSetup.act_projection: EvenAry.Truncated.embed_add EvenAry.Truncated.embed_zero EvenAry.Truncated.step_add EvenAry.Truncated.step_map_zero

@@ -62,7 +62,7 @@
       this.wake();
     }
     wake() { this.f.wake(); }
-    R() { return Math.min(this.f.w, this.f.h) / 2 - this.pad; }
+    R() { return Math.max(0, Math.min(this.f.w, this.f.h) / 2 - this.pad); }
     draw(g, w, h, t, dt) {
       const R = this.R(), a = R * .985, b = R * .8, W = a - b, r = (a + b) / 2, m = this.m, C = [P.blue, P.sun]; let busy = false; if (!m) return false;
       const now = i => this.t0[i] >= 0 && t < this.t0[i] + 260 ? this.o[i] : this.c[i], arc = (i, k, rad, wide, c) => { g.strokeStyle = c; g.lineWidth = wide; g.beginPath(); g.arc(w / 2, h / 2, rad, (i / m - .25) * TAU - .0015, (k / m - .25) * TAU + .0015); g.stroke(); };

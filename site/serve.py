@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A local server for the site. python3 site/serve.py [port], then open http://localhost:8765/site/. The tests start their own, on a free port.
 Like GitHub, it also has the site at /loose-ends/, and shows 404.html for every address of the site that does not exist."""
-import functools, os, re, sys, threading
+import errno, functools, os, re, sys, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from data import HOME
@@ -28,6 +28,17 @@ def start(root=ROOT, port=0, log=None):
     s = Server(("127.0.0.1", port), functools.partial(type("Noting", (Quiet,), {"log": log}), directory=str(root))); threading.Thread(target=s.serve_forever, daemon=True).start()
     return f"http://localhost:{s.server_port}/site/"
 if __name__ == "__main__":
-    print(start(port=int(sys.argv[1]) if len(sys.argv) > 1 else 8765), "(Ctrl+C stops it)")
+    try:
+        port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+        if not 0 <= port <= 65535:
+            raise ValueError
+        url = start(port=port)
+    except ValueError:
+        sys.exit("Use a port from 0 to 65535; 0 chooses a free port.")
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        sys.exit(f"Port {port} is already in use. Run python3 site/serve.py 0 to choose a free port.")
+    print(url, "(Ctrl+C stops it)", flush=True)
     try: threading.Event().wait()
     except KeyboardInterrupt: pass

@@ -31,10 +31,26 @@
   const seven = new Flat($('#hept'), (g, w, h, t, dt) => {
     const R = w / 2 * .8, p = [0, 1, 2, 3, 4, 5, 6].map(i => on(w, h, i / 7, R)), ok = mono(mask); let busy = false;
     g.globalAlpha = .4; g.strokeStyle = P.ink; g.lineWidth = w / 380; g.beginPath(); for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) { g.moveTo(p[i][0], p[i][1]); g.lineTo(p[j][0], p[j][1]); } g.stroke();
-    /* a triangle with one colour is woven by a thread that leaves the point that was pressed; when it loses its colour, the thread goes back */
+    /* a triangle with one colour traces its three sides cleanly and blooms its fill; when it loses its colour, it dissolves softly */
     for (let i = 0; i < 7; i++) {
       const o = rise[i], to = ok[i] ? 1 : 0; if (to && !o.u) { const l = C.LINES[i], s = Math.max(0, l.indexOf(last)); o.way = [l[s], l[(s + 1) % 3], l[(s + 2) % 3]]; } if (to) o.c = bit(mask, C.LINES[i][0]);
-      o.u = calm.matches || !seven.seen ? to : Flat.clamp(o.u + Math.sign(to - o.u) * dt / (to ? .5 : .28)); if (o.u !== to) busy = true; if (o.u) { poly(g, Flat.thread(o.way.map(v => p[v]), Flat.swing(o.u))); g.fillStyle = g.strokeStyle = col2(o.c); g.globalAlpha = .5; g.fill(); g.globalAlpha = 1; g.lineWidth = w / 160; g.lineJoin = 'round'; g.stroke(); }
+      o.u = calm.matches || !seven.seen ? to : Flat.clamp(o.u + Math.sign(to - o.u) * dt / (to ? .46 : .26)); if (o.u !== to) busy = true;
+      if (o.u) {
+        const pts = o.way.map(v => p[v]), col = col2(o.c), u = Flat.swing(o.u);
+        g.fillStyle = g.strokeStyle = col; g.lineWidth = w / 160; g.lineJoin = 'round'; g.lineCap = 'round';
+        if (!to || u >= .99) {
+          poly(g, pts); g.globalAlpha = .5 * u; g.fill(); g.globalAlpha = u; g.stroke();
+        } else {
+          const fu = Flat.swing(Flat.clamp((u - .25) / .75));
+          if (fu > .01) { poly(g, pts); g.globalAlpha = .5 * fu; g.fill(); }
+          const [a, b, c] = pts, d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), d3 = Math.hypot(a[0] - c[0], a[1] - c[1]), s = Flat.clamp(u / .88) * (d1 + d2 + d3);
+          g.globalAlpha = 1; g.beginPath(); g.moveTo(a[0], a[1]);
+          if (s <= d1) g.lineTo(Flat.mix(a[0], b[0], s / d1), Flat.mix(a[1], b[1], s / d1));
+          else if (s <= d1 + d2) { g.lineTo(b[0], b[1]); g.lineTo(Flat.mix(b[0], c[0], (s - d1) / d2), Flat.mix(b[1], c[1], (s - d1) / d2)); }
+          else { g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(Flat.mix(c[0], a[0], Math.min(1, (s - d1 - d2) / d3)), Flat.mix(c[1], a[1], Math.min(1, (s - d1 - d2) / d3))); }
+          g.stroke();
+        }
+      }
     }
     g.globalAlpha = 1; for (let i = 0; i < 7; i++) { if (Flat.spring(pop[i], over === i ? .16 : 0, dt, 420, 24)) busy = true; const r = w * .052 * (1 + pop[i].x); dot(g, p[i], r + w / 90, P.paper); dot(g, p[i], r, col2(bit(mask, i))); } seven.seen = true; return busy;
   }, () => seven && seven.onsize && seven.onsize());

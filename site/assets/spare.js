@@ -4,9 +4,9 @@
   const RAD = Math.PI / 180, UP = Math.PI / 2, DOWN = -UP, win = (e, a, b) => swing((e - a) / (b - a)), turned = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
   /* One movement goes through the whole page: s says where it is, from scene 0 to scene 7. Whatever is drawn follows from s, so it runs forwards and backwards
      and can turn round at any moment. On top of that comes what the hand does */
-  const TIME = [2.6, .8, 2.7, 4.2, 5, 2.6, 1.9], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
+  const TIME = [1.55, .55, 1.75, 2.35, 2.75, 1.55, 1.15], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
   /* Twice a thread waits for a hand to swing it: where in the movement it waits, where its swing ends, and by how many degrees it goes. Who does nothing sees it go by itself */
-  const SWING = { 2: [.3, .7, 90], 4: [.44, .74, 60] }, PATIENCE = 5200; let hold = null, timer = 0, swung = null;
+  const SWING = { 2: [.3, .7, 90], 4: [.44, .74, 60] }, PATIENCE = 2600; let hold = null, timer = 0, swung = null;
 
   /* ---- shapes. A square and its quarter have their corner at the origin; what hangs on the right side has its hook there and lies along the x axis ---- */
   const SQ = F.moved(F.SQUARE, -.5, -.5), SQT = F.table(SQ), QU = F.moved(F.QUARTER, -.5, -.5), PLATE = F.moved(F.SQUARE, 0, -.5), DISC = F.moved(F.DISC, 0, -.5), DT = F.table(DISC), LT = F.table(F.LIMIT);
@@ -280,7 +280,7 @@
      the wheels roll takes them along, so that the column is empty for the words; who scrolls up fast finds the wheels at their place when the title comes */
   const CLEAR = .62; let A = 0, Z = 1; const gates = () => { const at = e => e.getBoundingClientRect(), y = steps[0].getBoundingClientRect().top; Z = at(second).top - y - H * 1.12; A = Math.min(Z - H * .3, Math.max(H * .08, at(steps[0].firstElementChild).bottom - y - cams[1].y + 1.5 * cams[1].u)); }, gone = () => clamp((scrollY - tops[0] - A) / (Z - A));
   function step(dt) {
-    const was = s, busy = go(dt); if (!side || calm.matches || s >= 1 || !s && !goal || !tops.length) return busy; const k = gone() * (goal ? CLEAR : 1); if (goal ? s < k : s > k) s = follow(s, k, dt, 20); return busy || s !== was;
+    const was = s, busy = go(dt); if (!side || calm.matches || s >= 1 || !s && !goal || !tops.length) return busy; const k = gone() * (goal ? CLEAR : 1); if (goal ? s < k : s > k) s = follow(s, k, dt, 50); return busy || s !== was;
   }
   function go(dt) {
     if (swung) return false; if (hold !== null) { if (goal !== hold + 1) release1(); else { const to = waits(hold); if (calm.matches) s = to; if (s === to) { pace = 0; if (!timer) timer = setTimeout(release1, calm.matches ? 60 : PATIENCE); return false; } const was = s; pace = follow(pace, Math.sign(to - s) * (s > to ? 3 : 1), dt, 14); s += pace * dt / TIME[hold]; if ((to - was) * (to - s) <= 0) { s = to; pace = 0; } falls = []; hover = null; return true; } }

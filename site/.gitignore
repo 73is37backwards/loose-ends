@@ -2,8 +2,13 @@
 /*.html
 /p/
 /sitemap.xml
+/catalogue.json
+/feed.xml
 /assets/texts.json
 /assets/t/
+/assets/models/
+/assets/site.css
+/assets/experiences.css
 # an older format of the pictures
 /assets/o/*.webp
 # photographs of the screens: each computer draws letters in its own way

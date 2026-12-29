@@ -1,32 +1,64 @@
-/* Shared by every page: theme, sliding trays, and the object at the top of a problem. */
+/* Shared by every page: theme, sliding trays and controls. */
 (function () {
   'use strict';
   const root = document.documentElement, $$ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)');
+  addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
-  /* Chrome leaves an empty space after every root with the mathematical font of macOS: measured once, then taken away */
-  { const q = document.querySelector('msqrt'); if (q) { const gap = (q.getBoundingClientRect().right - q.lastElementChild.getBoundingClientRect().right) / parseFloat(getComputedStyle(q).fontSize); if (gap > .15) root.style.setProperty('--root', -gap + .03 + 'em'); } }
+  /* Chrome leaves an empty space after a low root with the mathematical font of macOS, and none after a tall one: measured, then taken away where it is */
+  { const gap = q => (q.getBoundingClientRect().right - q.lastElementChild.getBoundingClientRect().right) / parseFloat(getComputedStyle(q).fontSize); for (const [q, g] of $$('msqrt').map(q => [q, gap(q)])) if (g > .15) q.style.marginRight = -g + .03 + 'em'; }
 
-  /* ---- the name of the site opens an experience at random, never the one already open. A note says so once per visit. ---- */
-  const brand = document.querySelector('.brand');
-  if (brand) {
-    const all = brand.dataset.rooms.split(' '), page = location.pathname.split('/').pop().replace('.html', ''), last = all.includes(page) ? page : store.get('last'), L = all.filter(x => x !== last), draw = () => { brand.href = brand.dataset.up + L[Math.floor(Math.random() * L.length)] + '.html'; }; draw(); addEventListener('pageshow', draw); if (last === page) store.set('last', page);
-    let told = true; try { told = sessionStorage.getItem('told'); sessionStorage.setItem('told', 1); } catch { /* private mode */ } if (!told) { brand.parentNode.classList.add('tell'); setTimeout(() => brand.parentNode.classList.remove('tell'), 4500); }
+  /* A random experience is an explicit action, never a surprise behind the home link. */
+  for (const b of $$('.random')) {
+    const all = b.dataset.rooms.split(' ').filter(Boolean);
+    const page = location.pathname.split('/').pop().replace('.html', '');
+    if (all.includes(page)) store.set('last', page);
+    const draw = () => {
+      const last = store.get('last'), other = all.filter(x => x !== last && x !== page);
+      const choices = other.length ? other : /* untested: only with two experiences */ all.filter(x => x !== page);
+      if (choices.length) b.href = choices[Math.floor(Math.random() * choices.length)] + '.html';
+    };
+    draw(); addEventListener('pageshow', draw);
+  }
+  /* Remember the actual experience, not a random choice that was never visited. */
+  if (document.querySelector('.nav nav [aria-current=page][href$="experiences.html"]') && !document.querySelector('.random')) {
+    const page = location.pathname.split('/').pop().replace('.html', '');
+    if (page !== 'experiences') store.set('last', page);
   }
 
-  /* ---- trays ---- */
+  /* ---- trays. The columns of a table are one too: then all says what can be chosen, and one what is ---- */
   function slide(t, live = true) {
-    const b = t.querySelector('[aria-pressed=true]'), k = t.querySelector('.thumb'); if (!b || !k) return;
-    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */ const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`; /* on its way there already */ if (k.style.width === w && k.style.transform === x) return; t.classList.toggle('live', !!(live && t.seen)); k.style.width = w; k.style.transform = x; t.classList.add('set');
+    const b = t.querySelector(t.one), k = t.querySelector('.thumb'); if (!b || !k) return;
+    const btns = $$(t.all, t), sync = () => btns.forEach(x => x.classList.toggle('on', x === b));
+    /* to the fraction of a pixel: a whole number leaves an edge of what is under it */
+    const B = b.getBoundingClientRect(), T = t.getBoundingClientRect(), w = B.width + 'px', x = `translate(${B.left - T.left}px)`;
+    if (t._af) { cancelAnimationFrame(t._af); t._af = 0; }
+    if (!B.width || !live || !t.seen || calm.matches || (k.style.width === w && k.style.transform === x)) {
+      t.classList.toggle('live', false); k.style.width = w; k.style.transform = x; t.classList.add('set'); sync(); return;
+    }
+    t.classList.add('live'); k.style.width = w; k.style.transform = x; t.classList.add('set');
+    const t0 = performance.now();
+    const tick = now => {
+      const K = k.getBoundingClientRect();
+      let settled = true;
+      for (const el of btns) {
+        if (el !== b && !el.classList.contains('on')) continue;
+        const R = el.getBoundingClientRect(), cov = R.width ? Math.max(0, Math.min(R.right, K.right) - Math.max(R.left, K.left)) / R.width : 0;
+        if (el === b) { if (cov >= .72) el.classList.add('on'); else settled = false; }
+        else { if (cov < .45) el.classList.remove('on'); else settled = false; }
+      }
+      if (settled || now - t0 > 640) { t._af = 0; sync(); } else t._af = requestAnimationFrame(tick);
+    };
+    t._af = requestAnimationFrame(tick);
   }
   /* the mark moves only once the page has been seen; before that it is put in its place */
   const trayed = new ResizeObserver(L => L.forEach(e => { slide(e.target, false); e.target.seen = true; }));
-  function tray(t) { if (!t.querySelector('.thumb')) { const k = document.createElement('span'); k.className = 'thumb'; t.prepend(k); } trayed.observe(t); slide(t, false); }
+  function tray(t, all = 'button', one = '[aria-pressed=true]') { t.all = all; t.one = one; if (!t.querySelector('.thumb')) { const k = document.createElement('span'); k.className = 'thumb'; t.prepend(k); } trayed.observe(t); slide(t, false); }
   const press = (t, b) => { $$('button', t).forEach(x => x.setAttribute('aria-pressed', x === b)); slide(t); };
 
   /* ---- theme: follows the system until a choice is made ---- */
   const listeners = [], theme = document.querySelector('.theme'), current = () => root.dataset.theme || 'auto';
-  const repaint = () => { if (v) v.still(true); listeners.forEach(f => f()); };
+  const repaint = () => listeners.forEach(f => f());
   if (theme) {
     const sync = () => press(theme, theme.querySelector(`[data-t=${current()}]`)); tray(theme); sync();
     theme.addEventListener('click', e => {
@@ -40,36 +72,6 @@
   /* a page that comes back from memory takes the theme chosen in the meantime */
   addEventListener('pageshow', e => { if (!e.persisted) return; const t = store.get('theme') || 'auto'; if (t === current()) return; t === 'auto' ? delete root.dataset.theme : root.dataset.theme = t; if (theme) press(theme, theme.querySelector(`[data-t=${t}]`)); repaint(); });
 
-  /* ---- the object of a problem. The page opens with a picture of it; the 3D code is loaded when somebody reaches for it, and
-     only stays if the machine draws it with ease. The first frame is the same as the picture. ---- */
-  const box = document.querySelector('.obj'), code = box ? box.dataset.code.split(' ').map(x => new URL(x, location.href).href) : []; let v = null, state = 0;
-  if (box) {
-    const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }), frame = () => new Promise(r => requestAnimationFrame(r));
-    const bring = async () => {
-      if (state) return; state = 1;
-      try {
-        for (const x of code) await load(x); if (!Solid.ok) throw 0; const c = document.createElement('canvas'), css = getComputedStyle(box); box.append(c);
-        const w = new Solid.View(c, OBJ[box.dataset.o].make, { dpr: 1.6, map: 1024, wide: true, sway: .35, lift: .14, zoom: .86, pan: () => -css.getPropertyValue('--pan') }); for (let i = 0; i < 4; i++) { w.still(false, true); await frame(); }
-        const cost = () => { w.still(false, true); Solid.sync(); const t = performance.now(); w.still(false, true); Solid.sync(); return performance.now() - t; }; if (cost() > 14) { w.taps = 1; w.o.dpr = 1.25; if (cost() > 24) throw 0; }
-        v = w; state = 2; box.classList.add('live'); if (at) look(); if (turned) { v.grasp(); v.ty += turned; if (p) { p[2] = v.ty - turned; p[3] = v.tp; } }
-        let was = 0; new ResizeObserver(() => { if (was) v.still(false); was = 1; }).observe(c);
-      } catch { state = -1; box.classList.add('fixed'); const c = box.querySelector('canvas'); if (c) c.remove(); }
-    };
-    /* turn it by dragging; it stays where it is left and swings a little on release */
-    let p = null, at = null, turned = 0, seen = null; const lim = x => Math.max(.04 - v.scene.cam.pitch, Math.min(1.5 - v.scene.cam.pitch, x));
-    /* it looks at the pointer, wherever it is in the box. One that lies flat opens only for a pointer on the figure, not for one that passes over the words */
-    const look = () => { const r = box.getBoundingClientRect(), y = (at[1] - r.top) / r.height * 2 - 1; if (!v.scene.open) return v.aim(1 - (at[0] - r.left) / r.width * 2, y); const reach = Math.min(r.width / 2, r.height * .7), x = (at[0] - r.left - r.width * (1 + +getComputedStyle(box).getPropertyValue('--pan')) / 2) / reach; Math.abs(x) < 1 ? v.aim(-x, y) : v.rest(); };
-    box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; bring(); p = [e.clientX, e.clientY, v ? v.ty : 0, v ? v.tp : 0, e.clientX, 0]; box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove', e => {
-      if (p) { const y = p[2] - (e.clientX - p[0]) * .009; p[5] = e.clientX - p[4]; p[4] = e.clientX; if (!v) turned = y; else { if (!v.held) { v.grasp(); p[2] = v.ty; p[3] = v.tp; p[0] = e.clientX; p[1] = e.clientY; return; } v.ty = y; v.tp = e.pointerType === 'touch' ? p[3] : lim(p[3] + (e.clientY - p[1]) * .006); v.wake(); } return; }
-      if (e.pointerType !== 'mouse') return; at = [e.clientX, e.clientY];
-      /* a page that scrolls under a still pointer does not count */
-      if (!state) { if (!seen) seen = [e.clientX, e.clientY]; else if (Math.hypot(e.clientX - seen[0], e.clientY - seen[1]) > 12) bring(); } else if (v && !v.held) look();
-    });
-    for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, e => { if (p && v) { if (t === 'pointerup' && e.pointerType === 'touch' && !v.held) v.grasp(); else v.ty -= p[5] * .03; } p = null; });
-    box.addEventListener('pointerleave', () => { seen = at = null; if (v && !v.held) v.rest(); });
-    addEventListener('load', () => setTimeout(() => { for (const href of code) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'script', href })); }, 1200));
-  }
   /* a page that comes back must say in its fields what it shows. Safari returns every field with autocomplete="off" to the value in
      its attribute, so the attribute always holds the present value: fields written by a script go through put */
   const put = (e, v) => { e.value = v; e.defaultValue = e.value; };
@@ -90,5 +92,5 @@
     let x = null; if (text) { x = S.all.get(text); if (!x) { x = { e: document.createElement('span'), text }; compose(x); S.all.set(text, x); e.append(x.e); } x.v = v; fill(x); }
     if (x !== S.now) { if (S.now) S.now.e.hidden = true; if (x) x.e.hidden = false; S.now = x; }
   }
-  window.Shell = { count, words, put, tray, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
+  window.Shell = { count, words, put, tray, slide, press, store, calm, isDark: () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', onTheme: f => listeners.push(f) };
 })();

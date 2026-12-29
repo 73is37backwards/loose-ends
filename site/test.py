@@ -15,14 +15,14 @@ import os, re, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "tests")]; import memory, serve
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "tests")]; import memory, serve, pipeline
 HERE = Path(__file__).resolve().parent; T = HERE / "tests"; LOOKS = T / "looks"; PY = sys.executable; MAC = sys.platform == "darwin"; LIMIT = 900
 def node(name, *a): return ["node", str(T / name), *a]
 def py(name, *a): return [PY, str(T / name), *a]
-QUICK = {"check.py": py("check.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "small.py": py("small.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
-CHROME = {"design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
+QUICK = {"model growth": py("model-growth.py"), "kernel graph": py("kernel_graph.py"), "check.py": py("check.py"), "metadata.py": py("metadata.py"), "formulas": py("tex_test.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "models.js": node("models.js"), "small.py": py("small.py"), "public records": py("public_records.py"), "private identities": py("private_identity.py"), "pipeline": py("pipeline_test.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
+CHROME = {"reader": node("reader.mjs"), "metadata browser": node("metadata-browser.mjs"), "styles": node("styles.mjs"), "design": node("design.mjs"), **{f"play {k}": node("play.mjs", "", f"{k}/3") for k in (1, 2, 3)}, **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
           "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py"), "published": py("published.py")}
-STILL = {k: CHROME[k] for k in ("browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}
+STILL = {k: CHROME[k] for k in ("styles", "reader", "metadata browser", "browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}
 SAFARI = {f"safari {x}": py("safari.py", x) for x in ("light", "dark", "phone", "narrow", "back")}
 ALONE = {"browser speed": node("browser.mjs", "", "speed"), "safari smooth": py("safari.py", "smooth")}      # they measure time: nothing else may run
 MUTANTS = {f"mutants {x}": py("mutants.py", x, n, str(time.localtime().tm_yday)) for x, n in (("core", "60"), ("data", "60"), ("pages", "16"))}      # other mistakes every day; without a number, all of them
@@ -78,6 +78,8 @@ def screens(env, new, report, again):
 
 def main(what):
     if what in ("-h", "--help"): print(__doc__); return True
+    if pending := pipeline.pending_errors():
+        print(*("PROBLEM: " + error for error in pending), sep="\n"); return False
     if not built(): return False
     hands = max(1, (os.cpu_count() or 2) // 3); every = {**QUICK, **CHROME, **(SAFARI if MAC else {}), **ALONE, **MUTANTS}; ok = True; left = []
     if what not in ("quick", "all", "again", "ci", "accept"):
@@ -87,7 +89,8 @@ def main(what):
     env = {"SITE_URL": serve.start()}; again = what == "again"
     if what not in ("all", "again", "ci", "accept"):
         if "safari smooth" in some and dark(): del some["safari smooth"]; print("not checked: how smooth Safari is, because the screen is locked")
-        return asked(some, 1, True)
+        slow = {k: v for k, v in some.items() if k in ALONE or k in MUTANTS}      # they measure time, or use every core themselves
+        return asked({k: v for k, v in some.items() if k not in slow}, hands, True) & asked(slow, 1, True)
     with tempfile.TemporaryDirectory(prefix="loose-ends-test-") as d:
         d = Path(d); new = d / "new"; report = Path(tempfile.gettempdir()) / "loose-ends-looks"
         if what == "accept" and not run("drawn", node("drawn.mjs", "accept"), env): return False
@@ -113,6 +116,5 @@ def main(what):
     return ok
 
 if __name__ == "__main__":
-    t = time.time(); ok = main(sys.argv[1] if sys.argv[1:] else "all"); import data; W = data.waiting()
-    if W: print(("::notice::" if os.environ.get("GITHUB_ACTIONS") else "") + f"{len(W)} problems are not in the site yet, and wait for site/add.py: {', '.join(W)}")
+    t = time.time(); ok = main(sys.argv[1] if sys.argv[1:] else "all")
     print(("everything passes" if ok else "something FAILS") + f", {time.time() - t:.0f} s"); sys.exit(not ok)

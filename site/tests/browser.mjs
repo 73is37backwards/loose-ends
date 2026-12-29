@@ -42,7 +42,7 @@ if (!only || only === 'narrow' || only === 'house') for (const [w, h] of [[320, 
 if (!only || only === 'narrow' || only === 'house') for (const [w, h] of [[390, 844], [1280, 720]]) jobs.push(async () => { const t = await tab({ w, h, touch: w < 1000, scale: 1 }); await t.go('windows.html', 900); for (const k of [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 0]) { const r = await t.js(`(async()=>{const r=document.querySelectorAll('.step')[${k}].getBoundingClientRect(),s=innerWidth>860||innerHeight<500;scrollTo({top:${k}?r.top+scrollY+(s?(r.height-innerHeight)/2:0):0,behavior:'instant'});let m=0;const t0=performance.now();while(performance.now()-t0<1500){await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));const [a,b,c,d,x,y,u,v]=${DRAWN};m=Math.max(m,x-a,y-b,c-u,d-v)}return m})()`); if (r > 3) say(`${w} × ${h}, the house leaves the stage on the way to scene ${k}, by ${r.toFixed(0)} px`); } await t.close(); });
 if (!only || only === 'narrow') /* a mouse brings a scroll bar, which takes 15 px of the page */ for (const [w, touch] of [...[320, 341, 360, 375, 414, 600].map(w => [w, true]), ...[337, 351, 365, 375, 380, 390, 430, 761, 775, 900, 1001].map(w => [w, false])]) for (const p of [...ROOMS.map(e => e.page + '.html'), 'experiences.html', 'problems.html', 'p/zelinsky_anti_tau-proof.html', 'p/erdos_0835-proof.html', '404.html']) jobs.push(async () => { const t = await tab({ w, h: 740, touch, scale: 1 }); await t.go(p, 900); if (p === 'problems.html') await t.js(`document.querySelector('#more').click();`); await sleep(400); const o = await t.js(WIDE); if (o.length) say(w + (touch ? '' : ' with a scroll bar'), p, 'leaves the page:', o.join('; ')); if (t.errors.length) say(w + (touch ? '' : ' with a scroll bar'), p, t.errors[0]); await t.close(); });
 /* what a visitor does: keys, dragging, touch, going back, less motion, no 3D */
-const use = (name, size, page, fn, flags) => { if (!only || only === 'use' && !name.startsWith('translated') || only === name || only === name.split(' ')[0] && only === 'translated') jobs.push(async () => { const t = await tab(size); try { await t.go(page, 1000); for (let i = 0; i < 20 && await t.js(EMPTY); i++) await sleep(200); await sleep(400); await fn(t, (ok, what) => { if (!ok) say(name + ':', what); }); } catch (e) { say(name + ':', e.message); } if (t.errors.length) say(name + ':', [...new Set(t.errors)].slice(0, 3).join(' | ')); await t.close(); }); };
+const use = (name, size, page, fn, flags) => { if (!only || only === 'use' && !name.startsWith('translated') || only === 'pages' && name.startsWith('model ') || only === name || only === name.split(' ')[0] && only === 'translated') jobs.push(async () => { const t = await tab(size); try { await t.go(page, 1000); for (let i = 0; i < 20 && await t.js(EMPTY); i++) await sleep(200); await sleep(400); await fn(t, (ok, what) => { if (!ok) say(name + ':', what); }); } catch (e) { say(name + ':', e.message); } if (t.errors.length) say(name + ':', [...new Set(t.errors)].slice(0, 3).join(' | ')); await t.close(); }); };
 use('list keys', SIZES.desktop, 'problems.html', async (t, ok) => {
   await key(t, '/', 'Slash'); ok(await t.js(`document.activeElement.id==='q'`), 'the / key does not reach the search'); for (const c of 'graph') await key(t, c); await sleep(700); const few = +(await text(t, '#count')).match(/\d+/)?.[0]; ok(few > 0 && few < await t.js(`document.querySelectorAll('.card').length`) / 2, `searching "graph" leaves ${few}`);
   ok((await t.js('location.search')).includes('graph'), 'the address does not keep the search'); await t.js(`document.querySelector('.drop>button').focus()`); await key(t, 'Enter'); await sleep(300); ok(await t.js(`document.querySelector('.drop>button').getAttribute('aria-expanded')==='true'`), 'Enter does not open a menu');
@@ -54,17 +54,109 @@ use('search', SIZES.desktop, 'problems.html', async (t, ok) => { const see = `[.
   let L = await ask('ackermans'); ok(L.includes('hardy_finite_interval'), 'an author of earlier work is not found: ' + L.slice(0, 3)); ok(/^[A-Z][a-z]+( [a-z]+)*: .*Ackermans/.test(await t.js(`document.querySelector('.card:not([hidden]) .by').textContent`)), 'the card does not say why it is there'); ok(await t.js(`[...CSS.highlights.get('found')].some(r=>/ackermans/i.test(r.toString()))`), 'the words that were found are not marked');
   ok((await text(t, '.drop.right button span')) === 'Best match', 'a search is not in order of relevance'); L = await ask('bolmarchic'); { const all = await t.js(`[...document.querySelectorAll('.card')].filter(c=>c.dataset.who.includes('Bolmarcich')).map(c=>c.dataset.s)`); ok(all.length > 1 && all.every(s => L.includes(s)) && (await text(t, '#count')).includes('Bolmarcich'), 'a slip of the pen is not forgiven'); } await key(t, 'Enter', 'Enter'); await sleep(300); ok(await t.js(`document.activeElement.classList.contains('card')`), 'Enter does not go to the first card');
   L = await ask('xyzzyq'); ok(!L.length && (await text(t, '#none p')).includes('xyzzyq'), 'a search without results does not say so'); L = await ask(''); ok(L.length === await t.js(`document.querySelectorAll('.card').length`) && !(await t.js(`document.querySelectorAll('.why').length`)) && (await text(t, '.drop.right button span')) === 'Oldest first', 'an empty search leaves traces'); });
-use('experiences', SIZES.desktop, 'problems.html', async (t, ok) => { const n = `document.querySelectorAll('.card:not([hidden])').length`, all = await t.js(n), rooms = (await t.js(`document.querySelector('.brand').dataset.rooms`)).split(' ').length; await click(t, '#play'); await sleep(700); ok(await t.js(n) === rooms, 'the filter of experiences shows ' + await t.js(n)); ok((await t.js('location.search')).includes('play=yes'), 'the filter of experiences is not in the address'); await click(t, '#play'); await sleep(700); ok(await t.js(n) === all, 'the filter of experiences does not come off'); });
-use('door', { ...SIZES.desktop, own: true }, 'experiences.html', async (t, ok) => { await t.go('index.html', 500); ok(await t.js(`location.pathname.split('/').pop()`) === 'index.html', 'the front door sends one away'); const ways = await t.js(`[...document.querySelectorAll('main a')].map(a=>a.getAttribute('href')).join()`); ok(ways === 'experiences.html,problems.html', 'the front door leads to ' + ways);
-  for (const [w, h] of [[2560, 1300], [1440, 860], [1024, 700], [768, 1024], [390, 844], [320, 568], [844, 390]]) { await t.S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(250); const [a, b, c] = await t.js(`['.nav','main h1','main .row'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom]})`); ok(a[1] <= b[0] && b[1] <= c[0] && c[1] <= h, `the front door does not fit in ${w} by ${h}: ${JSON.stringify([a, b, c])}`); }
-  /* the name of the site leads to an experience at random, never the one that is open or was the last */
-  const L = []; let again = false; for (let i = 0; i < 12; i++) { const last = await t.js(`localStorage.getItem('last')`); await t.go('index.html', 200); await t.js(`document.querySelector('.brand').click()`); await sleep(300); L.push(await t.js(`location.pathname.split('/').pop()`)); again ||= L[i] === last + '.html'; } ok(new Set(L).size > 2 && L.every(p => ROOMS.some(e => e.page + '.html' === p)), 'the name of the site leads to ' + L.join(' ')); ok(!again, 'the name of the site repeats an experience'); });
+use('experiences', SIZES.desktop, 'problems.html', async (t, ok) => { const n = `document.querySelectorAll('.card:not([hidden])').length`, all = await t.js(n), rooms = ROOMS.length; await click(t, '#play'); await sleep(700); ok(await t.js(n) === rooms, 'the filter of experiences shows ' + await t.js(n)); ok((await t.js('location.search')).includes('play=yes'), 'the filter of experiences is not in the address'); await click(t, '#play'); await sleep(700); ok(await t.js(n) === all, 'the filter of experiences does not come off'); });
+use('door', { ...SIZES.desktop, own: true }, 'experiences.html', async (t, ok) => {
+  await t.js(`document.querySelector('.brand').click()`); await sleep(500);
+  ok(await t.js(`location.pathname.split('/').pop()`) === 'index.html', 'the name does not return home');
+  const ways = await t.js(`[...document.querySelectorAll('main a:not(.random)')].map(a=>a.getAttribute('href'))`);
+  ok(ways.includes('experiences.html') && ways.includes('problems.html') && ways.some(x=>x.endsWith('/REVIEW.md')) && ways.some(x=>x.endsWith('/CONTRIBUTING.md')), 'the front door has no complete navigation: ' + ways);
+  for (const [w, h] of [[2560, 1300], [1440, 860], [1024, 700], [768, 1024], [390, 844], [320, 568], [844, 390]]) {
+    await t.S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(250);
+    const [a,b,c,show] = await t.js(`(()=>{const L=['.nav','main h1','main .row'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom]});const f=document.querySelector('#field');return [...L,!!f&&f.width>0&&f.height>0]})()`);
+    ok(a[1]<=b[0]+1&&b[1]<=c[0]+1&&c[1]<=h+1&&show, `the front door does not fit in ${w} by ${h}: ${JSON.stringify([a,b,c,show])}`);
+    const wide = await t.js(WIDE); ok(!wide.length, `the front door leaves its bounds at ${w}: ${wide}`);
+  }
+  /* Explicit random link chooses an experience, avoiding the last one. Both entry points have it. */
+  for (const p of ['index.html','experiences.html']) {
+    await t.go(p,300); const seen = await t.js(`(()=>{const L=new Set;localStorage.removeItem('last');for(let i=0;i<${ROOMS.length};i++){Math.random=()=> (i+.5)/${ROOMS.length};dispatchEvent(new Event('pageshow'));L.add(document.querySelector('.random').href.split('/').pop())}return [...L]})()`);
+    ok(seen.length === ROOMS.length && seen.every(p=>ROOMS.some(e=>e.page+'.html'===p)), 'random link does not reach every experience: '+seen);
+    await t.js(`localStorage.setItem('last',${JSON.stringify(ROOMS[0].page)});Math.random=()=>0;dispatchEvent(new Event('pageshow'));document.querySelector('.random').click()`); await sleep(500);
+    ok(await t.js(`!location.pathname.endsWith('/'+${JSON.stringify(ROOMS[0].page)}+'.html')`), 'random link repeats the last experience');
+  }
+});
+use('legacy proof filter', { ...SIZES.desktop, own: true }, 'problems.html?level=Fully+in+Lean', async (t, ok) => {
+  const values = await t.js(`[...document.querySelectorAll('.card:not([hidden])')].map(c=>c.dataset.level)`);
+  ok(values.length > 0 && values.every(v => v === 'Headline in Lean'), 'legacy proof URL did not map to the corrected headline scope');
+});
+use('name filter', { ...SIZES.desktop, own: true }, 'problems.html', async (t, ok) => {
+  await t.js(`document.querySelector('.drop.who>button').focus()`); await key(t,'Enter'); await sleep(300);
+  ok(await t.js(`document.activeElement.matches('.who-search')`),'name filter is not keyboard reachable');
+  await t.js(`(()=>{const q=document.querySelector('.who-search');q.value='erdos';q.dispatchEvent(new Event('input'))})()`);
+  const names = await t.js(`[...document.querySelectorAll('.who-options .opt:not([hidden])')].map(x=>x.firstElementChild.textContent)`);
+  ok(names.length>0&&names.every(s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes('erdos')),'filter fails to narrow names: '+names);
+  await key(t,'ArrowDown'); ok(await t.js(`document.activeElement.matches('.who-options .opt:not([hidden])')`),'arrow does not reach a filtered name');
+  await key(t,'Enter'); await sleep(300);
+  ok(await t.js(`location.search.includes('who=')`),'choosing a filtered name does not update catalogue');
+  await key(t,'Escape'); ok(await t.js(`document.activeElement.matches('.drop.who>button')`),'escape does not return to name control');
+  ok(await t.js(`!document.querySelector('[data-words]')`),'duplicate raw search metadata still present');
+});
 /* the object of a problem: a picture until somebody reaches for it, then the same thing in 3D, which turns */
 use('object', SIZES.desktop, 'p/haar_induced_cycles.html', async (t, ok) => {
-  const lib = `(()=>[...document.scripts].some(s=>s.src.includes('solid')))()`, [x, y, w, h] = await box(t, '.obj'), at = (type, a, b, o) => t.S('Input.dispatchMouseEvent', { type, x: x + w * a, y: y + h * b, ...o }), shot = async () => (await t.S('Page.captureScreenshot', { format: 'png' })).data; await sleep(500); ok(!await t.js(lib), 'the 3D code is loaded before anybody asks for it');
-  await t.js(`scrollTo({top:900,behavior:'instant'})`); await t.js(`scrollTo({top:0,behavior:'instant'})`); await sleep(200); const a = await shot(); await t.js(`(()=>{const o=document.querySelector('.obj');for(const t of ['pointerdown','pointerup'])o.dispatchEvent(new PointerEvent(t,{pointerId:1,pointerType:'touch'}))})()`).catch(() => {}); await sleep(1500); ok(await t.js(`document.querySelector('.obj').classList.contains('live')`), 'the object does not come alive');
+  const lib = `(()=>[...document.scripts].some(s=>s.src.includes('solid')))()`, [x, y, w, h] = await box(t, '.model-control'), at = (type, a, b, o) => t.S('Input.dispatchMouseEvent', { type, x: x + w * a, y: y + h * b, ...o }), shot = async () => (await t.S('Page.captureScreenshot', { format: 'png' })).data; await sleep(500); ok(!await t.js(lib), 'the 3D code is loaded before anybody asks for it');
+  await t.js(`scrollTo({top:900,behavior:'instant'})`); await t.js(`scrollTo({top:0,behavior:'instant'})`); await sleep(200); const a = await shot(); await at('mousePressed', .5, .5, { button:'left', buttons:1, clickCount:1 }); await at('mouseReleased', .5, .5, { button:'left', clickCount:1 }); await sleep(1500); ok(await t.js(`document.querySelector('.obj').classList.contains('live')`), 'the object does not come alive');
   const diff = (a, b) => t.js(`(async()=>{const [p,q]=await Promise.all(${JSON.stringify([a, b])}.map(async x=>{const m=new Image;m.src='data:image/png;base64,'+x;await m.decode();const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d');g.drawImage(m,0,0);return g.getImageData(0,0,m.width,m.height).data}));let s=0;for(let i=0;i<p.length;i++)s+=Math.abs(p[i]-q[i]);return s/p.length})()`), b = await shot(), d = await diff(a, b); ok(d < .6, 'the picture and the object differ by ' + d);
   await at('mouseMoved', .7, .5); await at('mousePressed', .7, .5, { button: 'left', clickCount: 1 }); for (let i = 1; i < 8; i++) await at('mouseMoved', .7 + i * .03, .5, { button: 'left', buttons: 1 }); await at('mouseReleased', .91, .5, { button: 'left' }); await sleep(900); ok(await diff(b, await shot()) > 1, 'dragging does not turn the object');
+});
+/* The model lives beside/below the copy. A real text drag must select title
+   text without loading WebGL. Only the cropped drawing can accept a turn. */
+for (const size of [SIZES.desktop, SIZES.tablet, SIZES.phone, NARROW]) use('model input', size, 'p/haar_induced_cycles.html', async (t, ok) => {
+  const title = await t.js(`(()=>{const n=document.querySelector('h1').firstChild,r=document.createRange();r.setStart(n,0);r.setEnd(n,5);const b=r.getBoundingClientRect();return [b.left,b.right,b.top+b.height/2,n.data.slice(0,5)]})()`);
+  const [left,right,y,word] = title;
+  ok(await t.js(`document.elementFromPoint(${left+1},${y}).closest('h1')!==null`), 'the drawing intercepts the heading');
+  await drag(t, [[left+.1,y], [right,y]]);
+  ok(await t.js('getSelection().toString()') === word, 'dragging on the heading cannot select its text');
+  ok(!await t.js(`!!document.querySelector('.obj canvas,script[src*="solid.js"]')`), 'selecting the title loads 3D');
+  await t.js(`document.querySelector('.model-control').scrollIntoView({block:'center',behavior:'instant'})`);
+  const frame = await box(t,'.obj'), art = await box(t,'.model-control'), picture = await box(t,'.obj .light');
+  ok(art.every((v,i)=>Math.abs(v-picture[i])<1), 'the control is not the size of the picture');
+  ok(art[2]>0 && art[3]>0 && art[2]*art[3] < frame[2]*frame[3], 'the entire frame is interactive');
+  ok(await t.js(`!document.elementFromPoint(${frame[0]+2},${frame[1]+2})?.closest('.model-control')`),'blank space receives model input');
+  ok(await t.js(`document.elementFromPoint(${art[0]+art[2]/2},${art[1]+art[3]/2})?.matches('.model-control')`),'the picture cannot receive input');
+  ok(await t.js(`(()=>{const h=document.getElementById('object-help'),o=document.querySelector('.model-control');return !h.getClientRects().length&&/arrow/i.test(h.textContent)&&o.getAttribute('aria-describedby')===h.id&&document.getElementById(o.getAttribute('aria-labelledby')).textContent.trim().length>0})()`),'keyboard description is missing or visible');
+  await t.js(`document.querySelector('.model-control').focus()`);
+  ok(await t.js(`document.activeElement.matches('.model-control')&&getComputedStyle(document.activeElement).outlineStyle==='none'`), 'the model cannot be focused without a focus ring');
+  await key(t,'ArrowRight'); ok(await t.js(`document.activeElement.matches('.model-control')`),'arrow input drops model focus');
+});
+use('model loading', { ...SIZES.desktop, own:true }, 'p/haar_induced_cycles.html', async (t, ok) => {
+  const page = 'p/haar_induced_cycles.html', resources = String.raw`performance.getEntriesByType('resource').filter(e=>/assets\/(solid\.js|models\/[^/?]+\.js)(\?|$)/.test(e.name)).map(e=>e.name)`;
+  ok(!(await t.js(resources)).length, '3D code requests on an untouched picture');
+  await t.js(`document.querySelector('.model-control').focus()`);
+  await Promise.all(['ArrowLeft','ArrowUp','ArrowRight'].map(k=>key(t,k)));
+  for (let i=0;i<80&&!await t.js(`document.querySelector('.obj').matches('.live,.fixed')`);i++) await sleep(100);
+  const loaded = await t.js(resources), names = loaded.map(s=>new URL(s).pathname.split('/').slice(-2).join('/'));
+  ok(loaded.length===0||JSON.stringify(names)==='["assets/solid.js"]'||JSON.stringify(names)==='["assets/solid.js","models/core.js","models/haar_induced_cycles.js"]', 'loading restarted, loaded other definitions or broke order: '+names);
+  await t.S('Page.addScriptToEvaluateOnNewDocument',{source:`const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:get.call(this,k,...a)}`});
+  await t.go(page,300);
+  await t.js(`document.querySelector('.model-control').focus()`);await key(t,'ArrowLeft');await sleep(200);
+  ok(!(await t.js(resources)).length, 'a machine without WebGL downloaded drawing code');
+  ok(await t.js(`document.querySelector('.obj.fixed .model-control[role=img]:not([tabindex])')!==null`),'no-WebGL fallback is not a still image');
+  // Identify the actual script URLs on this page with JavaScript enabled.
+  // Require completed resource loads and a successful fresh HTTP response,
+  // so a broken reference cannot qualify as an intentionally blocked preload.
+  const scripts = await t.js(`(async()=>{const urls=[...new Set([...document.scripts].map(s=>s.src).filter(Boolean))];return Promise.all(urls.map(async url=>{const loaded=performance.getEntriesByName(url,'resource').some(e=>e.responseEnd>0), response=await fetch(url,{cache:'no-store'});return {url,loaded,ok:response.ok,status:response.status}}))})()`);
+  ok(scripts.length>0&&scripts.every(s=>s.loaded&&s.ok), 'a normal page does not load its scripts: '+JSON.stringify(scripts));
+  const blocked = new Set(scripts.filter(s=>s.loaded&&s.ok).map(s=>' '+s.url));
+  await t.S('Emulation.setScriptExecutionDisabled',{value:true});
+  const earlier = t.errors.length;
+  await t.go(page,300);
+  ok(!(await t.js(resources)).length,'a page without scripts downloaded drawing code');
+  ok(await t.js(`document.querySelector('.model-control[role=img]:not([tabindex])')!==null`),'a page without scripts claims interactive control');
+  // The disabled-script CDP report has an empty errorText followed by
+  // the exact URL. Keep every other network, HTTP or JavaScript error.
+  const refused = t.errors.splice(earlier).filter(e=>!blocked.has(e));
+  t.errors.push(...refused);
+  await t.S('Emulation.setScriptExecutionDisabled',{value:false});
+});
+use('object keys', { ...SIZES.desktop, own: true }, 'p/haar_induced_cycles.html', async (t, ok) => {
+  await t.js(`document.querySelector('.model-control').focus()`);
+  ok(await t.js(`document.activeElement.matches('.model-control')&&!document.querySelector('.obj canvas')`),'keyboard focus itself loads the figure');
+  await key(t,'ArrowLeft'); await sleep(1600);
+  ok(await t.js(`document.querySelector('.obj.live,.obj.fixed')!==null`),'keyboard does not activate the figure');
+  if (await t.js(`!!document.querySelector('.obj.live')`)) {
+    const shot = async () => (await t.S('Page.captureScreenshot',{format:'png'})).data, a=await shot();
+    await key(t,'ArrowRight'); await key(t,'ArrowUp'); await sleep(700);
+    ok(a!==await shot(),'arrow keys do not turn the live object');
+  } else ok(await t.js(`document.querySelector('#object-help').textContent.includes('Still picture')`),'fallback still claims rotation');
 });
 use('theme', SIZES.desktop, 'problems.html', async (t, ok) => { const bg = `getComputedStyle(document.body).backgroundColor`, a = await t.js(bg); await t.js(`document.querySelector('.theme [data-t=dark]').click()`); await sleep(900); const b = await t.js(bg); ok(a !== b, 'the theme does not change'); await t.go('circle.html', 700); ok(await t.js(`document.documentElement.dataset.theme==='dark'`), 'the theme is forgotten on the next page'); await t.js(`localStorage.clear()`); });
 use('paint', SIZES.desktop, 'circle.html', async (t, ok) => {

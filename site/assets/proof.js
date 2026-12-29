@@ -29,5 +29,6 @@
   }
   /* the file of a piece, or only the piece while the file has not arrived */
   const alone = (D, i, colour) => sheet(D, D.all[i].c, [[i, 0]], D.all[i].l, colour), whole = (D, f, t, colour) => { const to = units(t); return sheet(D, t, D.all.map((p, i) => [i, p]).filter(([, p]) => p.f === f && p.c).map(([i, p]) => [i, to(p.o)]).sort((a, b) => a[1] - b[1]), 1, colour); };
-  root.Proof = { load, text, alone, whole, short, named, make };
+  const basis = a => a == null ? "Axioms not audited for this piece" : a.length ? "Audited axioms: " + a.join(", ") : "No axioms (audited)";
+  root.Proof = { load, text, alone, whole, short, named, make, basis };
 })(window);
