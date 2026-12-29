@@ -110,6 +110,7 @@ second column.
 - ✓ `label-gap` A number beside a point keeps the same gap when the point grows. The ring of a chosen point counts as part of it.
 - ✓ `target-size` Everything that can be pressed is 40px tall or more. Exceptions: the points of a drawing (26px), the names in a menu of more than 24 (32px) and “Clear all” and the names in a piece of code, which are words in a line of text.
 - ✓ `formula-place` The text of a problem is one column of 45rem: the answer in large letters, the exact statement in grey, then the sections. A formula on its own line starts 24px in, on the left, never in the middle, and is never cut on a computer. Nothing is said twice on a page.
+- ✓ `formula-shape` One way to write each thing. A quotient has a bar; the slash stays only in exponents and indices, inside another fraction, between two sets and, in a line of text, inside brackets. The parts of a fraction in a line are four fifths of the text. Roots over letters are equally high whatever the letters are, nothing is left empty after a root, and brackets grow with the fraction between them. `tex.py` does all this: the READMEs are written in plain TeX, and a slash whose divisor is not clear stops the build.
 - ✓ `menu-whole` On a computer a menu shows all it has, without a scroll bar of its own; if the window is low, the page scrolls.
 - ✓ `icon-centre` A picture inside a button is in its middle, at rest and when the button is pointed at.
 

@@ -9,10 +9,61 @@ BIG = dict(sum="∑", int="∫", prod="∏", bigcup="⋃", bigcap="⋂")
 FENCE = set("()[]|‖⟨⟩⌊⌋⌈⌉{}")
 BB = dict(R="ℝ", Z="ℤ", N="ℕ", Q="ℚ", C="ℂ", F="𝔽", P="ℙ", E="𝔼", T="𝕋")
 SCR = {c: chr(0x1D49C + ord(c) - 65) for c in "ACDGJKNOPQSTUVWXYZ"}; SCR.update(B="ℬ", E="ℰ", F="ℱ", H="ℋ", I="ℐ", L="ℒ", M="ℳ", R="ℛ")
+STRUT = '<mspace width="0" height=".74em" depth=".2em"/>'      # roots side by side are equally high, whatever letter is in them
 esc = html.escape
 
+PAIRS = {"(": ")", "[": "]", r"\{": r"\}", r"\lbrace": r"\rbrace", r"\lfloor": r"\rfloor", r"\lceil": r"\rceil", r"\langle": r"\rangle", r"\lvert": r"\rvert", r"\lVert": r"\rVert"}; SHUT = set(PAIRS.values())
+SIZE = re.compile(r"\\([bB]ig+[lrm]?|left|right)$"); FRACS = {r"\frac", r"\dfrac", r"\tfrac"}; RAW = {r"\operatorname", r"\mathrm", r"\text", r"\begin", r"\end"}; FACES = {r"\mathbb", r"\mathcal"}
+SIGNS = set("+-=<>,;:|&") | {r"\\", r"\quad", r"\qquad", r"\pm", r"\mp"} | {"\\" + c for c in "ge geq le leq ne neq to rightarrow mapsto subseteq subset supseteq in notin mid nmid sim asymp approx equiv gtrsim lesssim cap cup setminus ldots dots cdots land lor iff implies Rightarrow ll gg cong colon".split()}
+
+def tokens(t):
+    out = []
+    for x in re.findall(r"\\[A-Za-z]+|\\.|\d+(?:\.\d+)?|\s+|.", t, re.S):
+        if not x.isspace(): out.append(x)
+        elif len(out) > 1 and "{" in out and out[len(out) - 1 - out[::-1].index("{") - 1] in RAW and "}" not in out[len(out) - out[::-1].index("{"):]: out.append(x)      # a space counts only in words
+    return out
+def unit(T, i):
+    """where the sign, the group or the pair of brackets that begins at i ends"""
+    i += i < len(T) and bool(SIZE.match(T[i])); d = 0
+    while i < len(T):
+        d += (T[i] == "{" or T[i] in PAIRS) - (T[i] == "}" or T[i] in SHUT); i += 1
+        if d <= 0: break
+    return i
+def scripts(T, i):
+    while i < len(T) and T[i] in ("_", "^", "'", "!"): i = unit(T, i + 1) if T[i] in "_^" else i + 1
+    return i
+def factor(T, i):
+    """where the factor that begins at i ends: log log n, π, f(x), a pair of brackets, each with its exponent"""
+    while i < len(T) and T[i][1:] in FUN: i = scripts(T, i + 1)
+    if i < len(T) and T[i] in FACES | {r"\sqrt"}: i += 1
+    called = i < len(T) and not SIZE.match(T[i]) and T[i] not in PAIRS and not T[i][0].isdigit(); i = scripts(T, unit(T, i))
+    return scripts(T, unit(T, i)) if called and i < len(T) and T[i] in PAIRS else i
+def bare(T):
+    """the part of a fraction leaves the brackets that it needed beside a slash"""
+    a = bool(T) and bool(SIZE.match(T[0])); return T[a + 1:len(T) - 1 - a] if len(T) > 2 and T[a] == "(" and unit(T, 0) == len(T) else T
+def bars(T, block):
+    """A quotient written with a slash gets its bar. The slash stays in exponents and indices, inside another fraction, between two sets as in R/Z and, in a line of text, inside brackets, which would have to grow. What is divided goes back to the last sign or sum; the divisor is one factor, so a/bc has to be written with \\frac."""
+    out = []; at = i = 0
+    while i < len(T):
+        x = T[i]; j = i + 1
+        if x in "_^": j = unit(T, j)
+        elif x in RAW or x in FACES: j = unit(T, j)
+        elif x in FRACS or x == r"\binom": j = j + 1 if T[j][0].isdigit() and len(T[j]) > 1 else unit(T, unit(T, j))
+        elif x[1:] in BIG and x[0] == "\\": j = scripts(T, j)
+        elif x == r"\sqrt" and T[j:j + 1] == ["{"]: j = unit(T, j); out += [x, "{", *bars(T[i + 2:j - 1], block), "}"]; i = j; continue
+        elif x in PAIRS: j = unit(T, i); inner = T[i + 1:j - 1]; out += [x, *(bars(inner, block) if block else inner), T[j - 1]]; i = j; continue
+        elif x == "/":
+            j = factor(T, j); num, den, rest = out[at:], T[i + 1:j], T[j:j + 1]
+            if not num[:1] == den[:1] == [r"\mathbb"]:
+                assert num and den and (not rest or rest[0] in SIGNS | SHUT | {r"\,", r"\;", "."} or SIZE.match(rest[0])), f"what does the slash divide? Write \\frac in {''.join(T)}"
+                out[at:] = [r"\frac", "{", *bare(num), "}", "{", *bare(den), "}"]; i = j; continue
+            j = i + 1
+        out += T[i:j]; i = j
+        if x in SIGNS or x[0] == "\\" and x[1:] in BIG: at = len(out)
+    return out
+
 class P:
-    def __init__(s, t, block=False): s.t = re.findall(r"\\[A-Za-z]+|\\.|\d+(?:\.\d+)?|\s+|.", t, re.S); s.i = 0; s.src = t; s.block = block; s.deep = 0      # deep: inside an index, an exponent or a small fraction, where TeX leaves no space around the signs
+    def __init__(s, t, block=False): s.t = bars(tokens(t), block); s.i = 0; s.src = t; s.block = block; s.deep = 0      # deep: inside an index or an exponent, where TeX leaves no space around the signs
     def peek(s):
         while s.i < len(s.t) and s.t[s.i].isspace(): s.i += 1
         return s.t[s.i] if s.i < len(s.t) else None
@@ -26,7 +77,7 @@ class P:
     def row(s, stop=()):
         out = []; after = False      # just after the name of a function
         while (x := s.peek()) is not None and x not in stop:
-            sign = x in ("-", "+") and (not out or after or re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}′…∞]*</mo>$", out[-1]))
+            sign = x in ("-", "+", r"\pm", r"\mp") and (not out or after or re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}′…∞]*</mo>$", out[-1]))
             fun = x[0] == "\\" and (x[1:] in FUN or x[1:] in BIG); a, big = s.atom(); sub = sup = None
             if sign: a = a.replace("<mo", '<mo form="prefix"')
             n = 0
@@ -44,6 +95,7 @@ class P:
             elif sup: a = f"<{t[2]}>{a}{sup}</{t[2]}>"
             thin = '<mspace width=".17em"/>'      # as TeX does around the name of a function and a sum
             if fun and out and not after and not re.search(r"<mo[^>]*>[^<)\]|‖⌋⌉⟩}]*</mo>$", out[-1]): out.append(thin)
+            if out and out[-1].endswith('</mfrac>') and not a.startswith('<mo') and not a.startswith('<mspace'): out.append('<mspace width=".12em"/>')      # a root does not touch the bar beside it
             out.append(a)
             after = fun
             if fun and (y := s.peek()) and y not in stop and y not in ("(", "[", ",", ";", ")", "]", "\\lvert", "\\lVert", "\\lfloor", "\\lceil", "\\{", "\\langle") and not re.fullmatch(r"\\[bB]igg?l", y): out.append(thin)
@@ -58,6 +110,7 @@ class P:
         c = {"-": "−", "*": "∗"}.get(c, c); a = ' stretchy="false"' if c in FENCE and not st else ""
         if c in "|‖" and not st: a += ' lspace="0" rspace="0"'
         if c == "/": a = ' lspace="0" rspace="0"'
+        if c in ".…": a = ' lspace="0" rspace="0"'
         if c in ",;" : a = ' separator="true"'
         if s.deep and "lspace" not in a and c not in FENCE: a += ' lspace="0" rspace="0"'
         return f"<mo{a}>{esc(c)}</mo>"
@@ -67,16 +120,19 @@ class P:
         if x == "{": r = s.row(("}",)); assert s.next() == "}", s.src; return f"<mrow>{r}</mrow>", False
         if x[0].isdigit(): return f"<mn>{x}</mn>", False
         if x.isalpha() and len(x) == 1: return f"<mi>{x}</mi>", False
+        if x in PAIRS and FRACS & set(s.t[s.i:unit(s.t, s.i - 1)]):      # brackets grow with the fraction between them
+            j = unit(s.t, s.i - 1); rest = s.t[j - 1:]; s.t = s.t[:j - 1]; r = s.row(); s.i = len(s.t); s.t += rest; y = s.next(); g = "<mfrac" in r
+            return f"<mrow>{s.op(OPS.get(x[1:], x), g)}{r}{s.op(OPS.get(y[1:], y), g)}</mrow>", False
         if x[0] != "\\": return s.op(x), False
         c = x[1:]
         if c in GREEK: return f'<mi{" mathvariant=normal".replace("normal", chr(34) + "normal" + chr(34)) if c[0].isupper() else ""}>{GREEK[c]}</mi>', False
         if c in BIG: return f'<mo lspace="0" rspace="0">{BIG[c]}</mo>', c != "int"
         if c in FUN: return f"<mi>{dict(limsup='lim sup', liminf='lim inf').get(c, c)}</mi>", c in ("max", "min", "sup", "inf", "lim", "limsup", "liminf")
-        if c in ("frac", "dfrac", "tfrac"): part = s.group if s.block and not s.deep else s.small; return f"<mfrac>{part()}{part()}</mfrac>", False
+        if c in ("frac", "dfrac", "tfrac"): part = s.small if s.deep else s.group; return f"<mfrac>{part()}{part()}</mfrac>", False
         if c == "binom": return f'<mrow><mo>(</mo><mfrac linethickness="0">{s.group()}{s.group()}</mfrac><mo>)</mo></mrow>', False
         if c == "sqrt":
             if s.peek() == "[": s.next(); r = s.row(("]",)); s.next(); return f"<mroot>{s.group()}{r}</mroot>", False
-            return f"<msqrt>{s.group()}</msqrt>", False
+            r = s.group(); low = not re.search("<m(frac|under|over|underover|table)[ >]", r); return f'<msqrt{" displaystyle=" + chr(34) + "false" + chr(34) if low and s.block else ""}>{r}{STRUT if low else ""}</msqrt>', False
         if c in ("widehat", "hat"):
             a = s.group()
             return f'<mover accent="true"{" class=" + chr(34) + "f" + chr(34) if ">f<" in a else ""}>{a}<mo>ˆ</mo></mover>', False      # Safari makes the hat of an f too wide

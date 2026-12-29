@@ -42,7 +42,7 @@ x\in A
 |x|
     <math><mrow translate="no"><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>
 a/b
-    <math><mrow translate="no"><mi>a</mi><mo lspace="0" rspace="0">/</mo><mi>b</mi></mrow></math>
+    <math><mrow translate="no"><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math>
 a,b;c
     <math><mrow translate="no"><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">;</mo><mi>c</mi></mrow></math>
 a*b
@@ -82,15 +82,15 @@ n \mod 2
 \frac12
     <math><mrow translate="no"><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>
 \frac{a+b}{c}
-    <math><mrow translate="no"><mfrac><mrow><mi>a</mi><mo lspace="0" rspace="0">+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
+    <math><mrow translate="no"><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
 \dfrac{1}{\sqrt{2}}
-    <math><mrow translate="no"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></mrow></math>
+    <math><mrow translate="no"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow><mspace width="0" height=".74em" depth=".2em"/></msqrt></mrow></mfrac></mrow></math>
 \binom{n}{k}
     <math><mrow translate="no"><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></mrow></math>
 \sqrt[3]{x}
     <math><mrow translate="no"><mroot><mrow><mi>x</mi></mrow><mn>3</mn></mroot></mrow></math>
 \sqrt x
-    <math><mrow translate="no"><msqrt><mi>x</mi></msqrt></mrow></math>
+    <math><mrow translate="no"><msqrt><mi>x</mi><mspace width="0" height=".74em" depth=".2em"/></msqrt></mrow></math>
 \widehat{f}
     <math><mrow translate="no"><mover accent="true" class="f"><mrow><mi>f</mi></mrow><mo>ˆ</mo></mover></mrow></math>
 \hat f
@@ -142,7 +142,7 @@ a \le b \ne c
 \lvert x \rvert
     <math><mrow translate="no"><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>
 \ldots, n
-    <math><mrow translate="no"><mo>…</mo><mo separator="true">,</mo><mi>n</mi></mrow></math>
+    <math><mrow translate="no"><mo lspace="0" rspace="0">…</mo><mo separator="true">,</mo><mi>n</mi></mrow></math>
 \prime
     <math><mrow translate="no"><mo>′</mo></mrow></math>
 x_{\max}
@@ -194,7 +194,7 @@ a \cdot \log x
 \binom12_1^2
     <math><mrow translate="no"><msubsup><mrow><mo>(</mo><mfrac linethickness="0"><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \sqrt x_1^2
-    <math><mrow translate="no"><msubsup><msqrt><mi>x</mi></msqrt><mn>1</mn><mn>2</mn></msubsup></mrow></math>
+    <math><mrow translate="no"><msubsup><msqrt><mi>x</mi><mspace width="0" height=".74em" depth=".2em"/></msqrt><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \sqrt[3]x_1^2
     <math><mrow translate="no"><msubsup><mroot><mi>x</mi><mn>3</mn></mroot><mn>1</mn><mn>2</mn></msubsup></mrow></math>
 \mathbb R_1^2
@@ -238,7 +238,7 @@ x^10
 x_12^34
     <math><mrow translate="no"><msub><mi>x</mi><mn>1</mn></msub><msup><mn>2</mn><mn>3</mn></msup><mn>4</mn></mrow></math>
 \frac345
-    <math><mrow translate="no"><mfrac><mn>3</mn><mn>4</mn></mfrac><mn>5</mn></mrow></math>
+    <math><mrow translate="no"><mfrac><mn>3</mn><mn>4</mn></mfrac><mspace width=".12em"/><mn>5</mn></mrow></math>
 in a line of its own
     <span class="eq"><math displaystyle="true"><mrow translate="no"><mi>x</mi></mrow></math></span>
 \frac{a+b}{c}^{\frac{c-d}{e}}, in a line of its own

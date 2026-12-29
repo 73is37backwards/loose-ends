@@ -5,8 +5,8 @@
   addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
-  /* Chrome leaves an empty space after every root with the mathematical font of macOS: measured once, then taken away */
-  { const q = document.querySelector('msqrt'); if (q) { const gap = (q.getBoundingClientRect().right - q.lastElementChild.getBoundingClientRect().right) / parseFloat(getComputedStyle(q).fontSize); if (gap > .15) root.style.setProperty('--root', -gap + .03 + 'em'); } }
+  /* Chrome leaves an empty space after a low root with the mathematical font of macOS, and none after a tall one: measured, then taken away where it is */
+  { const gap = q => (q.getBoundingClientRect().right - q.lastElementChild.getBoundingClientRect().right) / parseFloat(getComputedStyle(q).fontSize); for (const [q, g] of $$('msqrt').map(q => [q, gap(q)])) if (g > .15) q.style.marginRight = -g + .03 + 'em'; }
 
   /* A random experience is an explicit action, never a surprise behind the home link. */
   for (const b of $$('.random')) {

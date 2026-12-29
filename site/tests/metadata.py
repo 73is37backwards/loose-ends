@@ -48,7 +48,8 @@ assert 'Its area is always below (π+√(3))/6' in (SITE/'p/reduced_body_max_are
 assert '<blockquote><p>If ' in (SITE/'p/pales_power_mean_stability.html').read_text()
 assert 'class="language-' in ''.join((SITE/'p'/f'{s}.html').read_text() for s in D)
 assert 'aria-label="Copy citation"' in (SITE/'p/erdos_0835.html').read_text()
-assert metadata.strip_markup('<p>For <math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>.</p>') == 'For (a)/(b).'
+assert metadata.strip_markup('<p>For <math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>.</p>') == 'For a/b.'
+assert metadata.strip_markup('<math><mfrac><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow><mi>b</mi></mfrac></math>') == '(a+1)/b'
 assert metadata.strip_markup('<math><mover accent="true"><mi>f</mi><mo>ˆ</mo></mover></math>') == 'hat(f)'
 assert metadata.strip_markup('<math><msup><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></msup></math>') == '(a+b)^(2)'
 print(f'checked {len(D)} descriptions, {len(all_papers)} signed citations, Palomar scope and Markdown')

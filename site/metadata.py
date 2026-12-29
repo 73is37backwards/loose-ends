@@ -25,7 +25,7 @@ def math_text(markup):
         if tag in ("mi", "mn", "mo", "mtext"):
             return node.text or ""
         if tag == "mspace":
-            return " "
+            return "" if node.get("width") == "0" else " "
         if tag in ("msup", "msub", "msubsup", "munder", "munderover", "mover"):
             base = c[0]
             if node[0].tag == "mrow" and len(node[0]) > 1:
@@ -41,7 +41,7 @@ def math_text(markup):
         if tag == "mfrac":
             if node.get("linethickness") == "0":
                 return f"{c[0]} choose {c[1]}"
-            return f"({c[0]})/({c[1]})"
+            return "/".join(x if re.fullmatch(r"\w+", x) else f"({x})" for x in c)
         if tag == "msqrt":
             return f"√({''.join(c)})"
         if tag == "mroot":
