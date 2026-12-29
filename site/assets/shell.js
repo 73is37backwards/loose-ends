@@ -47,7 +47,7 @@
         if (el === b) { if (cov >= .72) el.classList.add('on'); else settled = false; }
         else { if (cov < .45) el.classList.remove('on'); else settled = false; }
       }
-      if (settled || now - t0 > 380) { t._af = 0; sync(); } else t._af = requestAnimationFrame(tick);
+      if (settled || now - t0 > 640) { t._af = 0; sync(); } else t._af = requestAnimationFrame(tick);
     };
     t._af = requestAnimationFrame(tick);
   }

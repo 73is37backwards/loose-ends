@@ -1647,8 +1647,10 @@ mark.red {
   display:grid;
   gap:var(--s3)
 }
-/* the circles of the game, one in each column. The fill slides to the column that is played, together with the one of the tray above it */
+/* the circles of the game, one in each column. The fill slides to the column that is played. It goes farther than the one of the tray above it, and so more slowly */
 .cols {
+  --move:.56s;
+  --ease:cubic-bezier(.45,.05,.15,1);
   position:relative
 }
 .cols .thumb {
