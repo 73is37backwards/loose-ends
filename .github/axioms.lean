@@ -1,5 +1,6 @@
 module
 
+import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
 import problems.balanced_beta_designs.lean.main
@@ -897,3 +898,17 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AvkhadievHardyProblem8.problem8_universal_false
 #print axioms AvkhadievHardyProblem8.problem8_dimensions_ge_four
 #print axioms AvkhadievHardyProblem8.problem8_effective_counterexample
+
+
+-- Lew: sharp asymptotic order of the compound-Laplacian excess
+#print axioms LewSharpOrder.graphM_diag
+#print axioms LewSharpOrder.graphM_swap
+#print axioms LewSharpOrder.graphM_other
+#print axioms LewSharpOrder.graphEdges_card
+#print axioms Lew.Fermion.rayleigh_particle_hole
+#print axioms Lew.Fermion.wave_car
+#print axioms LewSharpOrder.lew_spectral_upper
+#print axioms LewLower.lew_spectral_lower
+#print axioms LewLower.lew_sharp_order
+#print axioms LewLower.extremal_sharp_order
+#print axioms LewLower.extremalExcess_isLeast
