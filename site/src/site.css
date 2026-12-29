@@ -3293,6 +3293,7 @@ tbody tr:nth-child(odd) {
   right:0;
   width:min(100%,24rem);
   max-height:var(--guide-room,48svh);
+  transition-property:none;
   overflow:auto;
   overscroll-behavior:none;
   padding:0;
