@@ -2,7 +2,7 @@
    It is the first screen of the page itself, without what can only be pressed. publish.py calls it: the pictures are not kept in git. */
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { ROOMS, SITE, done, sleep, tab } from './tests/chrome.mjs';
 const [to, only = ''] = process.argv.slice(2); mkdirSync(join(to, 'p'), { recursive: true });
-const LOOK = `.nav .tray,.nav .beta,.row,.btn,.top figcaption,.skip,.say,.upto,.bar{display:none!important}*{scrollbar-width:none!important;caret-color:transparent!important}
+const LOOK = `.nav .tray,.row,.btn,.top figcaption,.skip,.say,.upto,.bar{display:none!important}*{scrollbar-width:none!important;caret-color:transparent!important}
 .nav{position:absolute!important;inset:0 0 auto;z-index:9}.intro{padding-top:104px!important}.room{min-height:630px!important;height:630px;margin-top:0!important}.room .disc{top:335px!important}.room~.room{display:none!important}.brand{font-size:1.7rem!important}
 .top{min-height:630px!important;height:630px;margin-top:0!important;padding-top:0!important}.top .txt{padding-block:92px 40px!important}.top h1{font-size:3.5rem!important}.top .formal{font-size:1.35rem!important}.top .tag{font-size:1.25rem!important}.obj{inset:40px 0 40px!important}`;
 const L = [...['index', 'experiences', 'problems', ...ROOMS.map(e => e.page)].map(x => x + '.html'), ...readdirSync(join(SITE, 'p')).filter(f => f.endsWith('.html') && !f.endsWith('-proof.html') /* these go with the picture of their problem */).map(f => 'p/' + f)].filter(x => x.includes(only)); let bad = 0;

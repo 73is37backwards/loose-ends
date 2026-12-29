@@ -42,14 +42,24 @@ jobs:
           lake env lean .github/axioms.lean | tee axioms.txt
           python3 .github/check_axioms.py .github/axioms.lean axioms.txt site/axioms.txt
 
-      # The site draws each proof from the text of its code. Lean says here whether every thread is true.
+      # Export the compiled environment, not guesses from identifiers in source.
       - name: Check the drawn proofs
         run: |
           set -o pipefail
           for d in problems/*/lean; do
-            find "$d" -name '*.lean' | sed 's/\.lean$//; s|/|.|g' | sort | xargs lake env lean --run .github/trees.lean
-          done > threads.tsv
-          python3 site/trees.py threads.tsv
+            find "$d" -name '*.lean' | sed 's/\.lean$//; s|/|.|g' | sort | xargs lake env lean --run .github/trees.lean --jsonl
+          done > "$RUNNER_TEMP/graphs.jsonl"
+          lake env python3 site/tests/kernel_smoke.py
+          python3 site/tests/kernel_graph.py
+          python3 site/kernel_graph.py "$RUNNER_TEMP/graphs.jsonl" "$RUNNER_TEMP/kernel-graph"
+          python3 site/trees.py "$RUNNER_TEMP/kernel-graph/threads.tsv"
+
+      - name: Keep the exact declaration graph for this commit
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-graph-${{ github.sha }}
+          path: ${{ runner.temp }}/kernel-graph
+          retention-days: 7
 
       # Also after a mistake in one proof: the others need not be compiled again.
       - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5

@@ -1,26 +1,37 @@
-/* Confirm the readable CSS and the delivered CSS have the same browser rules. */
+/* Each page gets one compact stylesheet, identical to the readable rules
+   for that page after omitting the intentionally page-specific rules. */
 import { tab, done } from './chrome.mjs';
 const t = await tab();
-await t.go('index.html', 100);
-const result = await t.js(`(async () => {
-  const sources = await Promise.all(['src/site.css', 'assets/site.css'].map(
-    async path => {
-      const response = await fetch(path);
-      if (!response.ok) throw Error(path + ': ' + response.status);
-      return response.text();
+const results = [];
+for (const [page, sheet] of [['index.html', 'site'], ['experiences.html', 'experiences']]) {
+  await t.go(page, 100);
+  results.push(await t.js(`(async () => {
+    const read = async url => {
+      const r = await fetch(url);
+      if (!r.ok) throw Error(url + ': ' + r.status);
+      return r.text();
+    };
+    const installed = [...document.querySelectorAll('link[rel="stylesheet"]')];
+    if (installed.length !== 1 || !new URL(installed[0].href).pathname.endsWith('/${sheet}.css')) {
+      throw Error('wrong stylesheet on ${page}');
     }
-  ));
-  const rules = sources.map(source => {
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync(source);
-    return Array.from(sheet.cssRules, r => r.cssText);
-  });
-  return { count: rules[0].length, difference: rules[0].length !== rules[1].length
-    ? 'different rule count'
-    : rules[0].findIndex((r, i) => r !== rules[1][i]) };
-})()`);
-const ok = result.count > 50 && result.difference === -1;
-console.log(ok ? result.count + ' top-level CSS rules unchanged by minification'
-  : 'PROBLEM: CSS differs: ' + JSON.stringify(result));
+    const source = await read('src/site.css');
+    const reference = source.replace(
+      /\\/\\* @bundle (\\w+) \\*\\/([\\s\\S]*?)\\/\\* @endbundle \\*\\//g,
+      (_, name, block) => name === '${sheet}' ? block : ''
+    );
+    const cssom = css => {
+      const obj = new CSSStyleSheet();
+      obj.replaceSync(css);
+      return [...obj.cssRules].map(rule => rule.cssText);
+    };
+    const expected = cssom(reference);
+    const actual = cssom(await read(installed[0].href));
+    const ok = expected.length > 50 && expected.length === actual.length
+      && expected.every((rule, index) => rule === actual[index]);
+    return {sheet: '${sheet}', count: actual.length, ok};
+  })()`));
+}
 await t.close();
-done(ok ? 0 : 1);
+console.log(results);
+done(results.every(r => r.ok) ? 0 : 1);

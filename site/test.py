@@ -19,10 +19,10 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 HERE = Path(__file__).resolve().parent; T = HERE / "tests"; LOOKS = T / "looks"; PY = sys.executable; MAC = sys.platform == "darwin"; LIMIT = 900
 def node(name, *a): return ["node", str(T / name), *a]
 def py(name, *a): return [PY, str(T / name), *a]
-QUICK = {"check.py": py("check.py"), "metadata.py": py("metadata.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "models.js": node("models.js"), "small.py": py("small.py"), "pipeline": py("pipeline_test.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
-CHROME = {"metadata browser": node("metadata-browser.mjs"), "styles": node("styles.mjs"), "design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
+QUICK = {"model growth": py("model-growth.py"), "kernel graph": py("kernel_graph.py"), "check.py": py("check.py"), "metadata.py": py("metadata.py"), "check.js": node("check.js"), "core.js": node("core.js"), "clash.js": node("clash.js"), "models.js": node("models.js"), "small.py": py("small.py"), "public records": py("public_records.py"), "private identities": py("private_identity.py"), "pipeline": py("pipeline_test.py"), "memory": py("memory.py")}; MEM = memory.Memory(); UNCHANGED = []
+CHROME = {"reader": node("reader.mjs"), "metadata browser": node("metadata-browser.mjs"), "styles": node("styles.mjs"), "design": node("design.mjs"), "play": node("play.mjs"), **{f"browser {x}": node("browser.mjs", "", x) for x in ("use", "translated", "light", "dark", "pages", "narrow")},
           "list": node("list.mjs", "25"), "visitor": node("visitor.mjs", "20"), "drawn": node("drawn.mjs"), "objects": node("objects.mjs"), "scale": py("scale.py"), "published": py("published.py")}
-STILL = {k: CHROME[k] for k in ("styles", "metadata browser", "browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}
+STILL = {k: CHROME[k] for k in ("styles", "reader", "metadata browser", "browser pages", "browser narrow", "browser translated", "objects", "scale", "published")}
 SAFARI = {f"safari {x}": py("safari.py", x) for x in ("light", "dark", "phone", "narrow", "back")}
 ALONE = {"browser speed": node("browser.mjs", "", "speed"), "safari smooth": py("safari.py", "smooth")}      # they measure time: nothing else may run
 MUTANTS = {f"mutants {x}": py("mutants.py", x, n, str(time.localtime().tm_yday)) for x, n in (("core", "60"), ("data", "60"), ("pages", "16"))}      # other mistakes every day; without a number, all of them

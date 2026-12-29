@@ -1,7 +1,7 @@
 /* node site/tests/design.mjs [name of a rule] : checks the rules of site/DESIGN.md, in the style sheet and in Chrome.
    A comment "rule: name" says which rule a test is for. Needs a server; test.py starts one. Expected last line: "The contract holds". */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'; import { join } from 'node:path'; import { BASE, ROOMS, SITE, done, sleep, tab } from './chrome.mjs';
-let bad = 0; const say = (...x) => { bad++; console.log('  PROBLEM', ...x); }, css = readFileSync(join(SITE, 'assets/site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+let bad = 0; const say = (...x) => { bad++; console.log('  PROBLEM', ...x); }, css = readFileSync(join(SITE, 'src/site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 const PLAYS = ROOMS.map(e => e.page + '.html'), ALL = [...PLAYS, 'experiences.html', 'problems.html', 'p/oneill_spiro_s3.html', 'p/zelinsky_anti_tau-proof.html', 'p/erdos_0835-proof.html', 'index.html', '404.html'];
 /* ---- the style sheet. rule: shapes, shadows, two-speeds, grid-4 ---- */

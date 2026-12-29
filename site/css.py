@@ -84,3 +84,29 @@ def readable(source):
             emit("}")
     emit(chunk)
     return "\n".join(lines) + "\n"
+
+
+def bundles(source):
+    """One stylesheet per page, in the original cascade order.
+
+    Only entire top-level ranges dedicated exclusively to experiences or to
+    reference pages may use a bundle marker. The remainder is shared.
+    """
+    sheets = {"site": [], "experiences": []}
+    target = None
+    for line in source.splitlines(keepends=True):
+        if line.startswith("/* @bundle "):
+            name = line.strip().removeprefix("/* @bundle ").removesuffix(" */")
+            if target or name not in sheets:
+                raise ValueError(f"unexpected CSS bundle: {line.strip()}")
+            target = name
+        elif line.strip() == "/* @endbundle */":
+            if target is None:
+                raise ValueError("unmatched CSS end marker")
+            target = None
+        else:
+            for name in (sheets if target is None else (target,)):
+                sheets[name].append(line)
+    if target:
+        raise ValueError(f"unterminated CSS bundle: {target}")
+    return {name: "".join(lines) for name, lines in sheets.items()}

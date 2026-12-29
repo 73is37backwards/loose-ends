@@ -23,7 +23,7 @@ for slug, d in D.items():
     structured = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page)
     assert bool(structured) == bool(articles), slug
     if not articles:
-        assert 'name="citation_author"' not in page and 'Cite / BibTeX' not in page, slug
+        assert 'name="citation_author"' not in page and 'class="citation-entry"' not in page and 'aria-label="Copy citation"' not in page, slug
     else:
         graph = json.loads(structured[0])['@graph']
         assert len(graph) == len(articles), slug

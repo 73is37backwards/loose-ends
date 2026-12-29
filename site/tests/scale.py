@@ -2,7 +2,9 @@
 and names full of signs, is built, checked and tried in Chrome (scale.mjs). With a folder, the copy stays there; without one, it goes at the end."""
 import json, os, random, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; N = 400; PLAYS = 10
+SITE = Path(__file__).resolve().parent.parent; REPO = SITE.parent; N = int(os.environ.get("SITE_SCALE_N", "400")); PLAYS = 10
+if not 300 <= N <= 1000:
+    raise SystemExit("SITE_SCALE_N must be between 300 and 1000")
 top = Path(sys.argv[1]).resolve() if sys.argv[1:] else Path(tempfile.mkdtemp(prefix="loose-ends-scale-"))
 if sys.argv[1:] and top.exists() and any(top.iterdir()): sys.exit(f"{top} is not empty")
 def near(a, b):

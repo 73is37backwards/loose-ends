@@ -6,6 +6,68 @@ The rules every page follows. Each one marked ✓ has a name, and a test in `tes
 
 The site is made of points, lines and flat paper, like the mathematics in it. Nothing shines, floats or glows. Colour is a plane, never a gradient.
 
+## The journal page: order of attention
+
+Use these acceptance criteria at the narrowest width first, before adding a
+second column.
+
+1. **Question, then answer.** One question is the only H1. Give the outcome
+   in words; show whether the result was already known, what Lean actually
+   covers, and whether it is signed. Do not make a visitor expand a panel or
+   interpret a colour to discover that a proof is partial or conditional.
+   The short answer comes before the formal statement, then prior work and
+   verification. State a limitation beside the claim it limits.
+2. **Sources beside the article.** Keep the reading measure at most 45rem;
+   put the source, proposer, year, exact status, provenance, authorship and
+   versioned verification facts in a quieter rail. On narrow screens its
+   disclosure precedes the article; on wide screens start it open beside the
+   text. A sticky rail is allowed only if it fits **whole** below the header.
+   Otherwise let it scroll with the document. No inner scrollbar for a facts
+   list, hidden final link or sticky overlay covering a focused element.
+3. **Evidence, then further reading.** Name each paper and each development
+   honestly; a submission bundle is not a registry acceptance. Citation
+   controls belong to signed papers and keep any restriction in the README's
+   author line. A repository DOI never becomes a paper DOI. A collapsed
+   BibTeX disclosure keeps each reference legible and intact with JS off.
+   Wrap long identifiers visually without changing copied text. Related
+   questions form a compact reading list, not a second hero gallery. Separate
+   the closing authorship/priority notice from repository and policy links.
+
+### Interaction and release checks
+
+- Use the existing paper/ink palette, field tint, grid and rule weights. Give
+  every disclosure a visible label and open/closed cue. Use native links for
+  destinations and native buttons or summaries for actions; a tab stop is for
+  something the reader can do. Follow `target-size` below, leave space
+  between neighbouring actions, and never rely on hover for meaning.
+- Keep visible keyboard focus in both themes and on the entire row that
+  receives the click. Enter/Space opens disclosures; clipboard success or
+  failure is announced once without widening the toolbar or moving focus.
+  If clipboard access fails, the original text is still selectable.
+- A proof viewer opens on the selected declaration. Keep the route back to
+  the question and its verification scope accessible in short landscape.
+  Group file, dependencies, search and navigation by purpose; put supporting
+  details behind a named control on small screens rather than stacking
+  toolbars over the code. Selected, disabled and focused are distinct states.
+  For a reported declaration show the exact set (including an explicitly
+  empty set). For a synthetic root label the union of reported heads; if a
+  report is absent, mark it unknown. The link opens evidence included in the
+  same deployment, not a moving GitHub branch.
+- An object is a captioned, readable poster before it is interactive. Focus
+  or a deliberate turn may activate it; offscreen objects, a menu hover,
+  scrolling text or loading a page do not justify downloading the whole
+  collection. Load only shared drawing code and the selected definition.
+  Pointer and keyboard controls must not consume normal page scrolling away
+  from the active object. Reduced motion removes unrequested movement; it
+  does not take away the reader's ability to turn the object deliberately.
+- Review a long formula, a conditional unsigned result, a signed result
+  with multiple papers, and both audited and unaudited proof pieces. Try
+  light/dark, keyboard only, touch portrait (including 320px), short
+  landscape, reduced motion, print and disabled JavaScript. Check focus,
+  containment and actual network requests, not only screenshot dimensions.
+  Run preview and isolated publication checks; verify that an evidence or
+  metadata link serves the advertised file, not a styled 404.
+
 ## Shapes
 
 - ✓ `shapes` Two shapes only: straight corners and circles. No rounded rectangles.
@@ -83,7 +145,7 @@ The site is made of points, lines and flat paper, like the mathematics in it. No
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
-- While the site is a beta, the word stands under its name, small and pale.
+- The brand is only the name and a link home. Use per-result verification labels, not a site-wide beta badge.
 - ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
 - ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
 
@@ -120,6 +182,7 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 ## Objects in space
 
 - ✓ `picture-first` A problem page opens with a picture of its object. The 3D code is loaded only when somebody reaches for it, its first frame is the same as the picture, and it goes away again on a machine that cannot draw it with ease.
+- Only the drawing accepts a turn. Its title and caption remain ordinary selectable text. Arrow keys turn a focused figure; a small keyboard-only mark identifies it instead of outlining the canvas. A device without 3D keeps a named, noninteractive picture.
 - ✓ `same-light` The light on an object does not depend on the place on the screen or on whether it moves. No noise, no cheaper light in motion: both flicker.
 - The shadow on the floor is computed once and lies on the floor. It is soft, and softer the higher the thing that casts it.
 - ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.

@@ -71,7 +71,7 @@ def read(path):
         elif w in KINDS and (m := re.match(rf"\s*(?:\(priority[^)]*\)\s*)?({NAME})?", c[h.end():])):
             n = m[1] or ""; at = a + h.start(2); end = a + len(c); s = a + h.end() + split(c[h.end():])
             name = n[7:] if n.startswith("_root_.") else n and ".".join(x for x in (space(), n) if x); before = t[:attrs if attrs is not None else a].rstrip(); doc = docs.get(len(before))
-            L.append({"name": name, "kind": "theorem" if w == "lemma" else w, "file": str(path), "line": t.count("\n", 0, at) + 1, "ns": space(), "open": here("open") + once["open"], "vars": here("var"), "at": (at, s, end), "doc": " ".join(doc[1].split()) if doc else "", "bare": b, "text": t})
+            L.append({"name": name, "private": "private" in h[2].split(), "kind": "theorem" if w == "lemma" else w, "file": str(path), "line": t.count("\n", 0, at) + 1, "ns": space(), "open": here("open") + once["open"], "vars": here("var"), "at": (at, s, end), "doc": " ".join(doc[1].split()) if doc else "", "bare": b, "text": t})
         attrs = None; once = {"open": [], "var": []}
     return L
 
@@ -138,7 +138,20 @@ def names(d, table, last):
     return [x for x in out if x[2] is not d]
 
 
+def identity(d):
+    return d["file"], d["name"]
+
+
 def home(d): return f"{Path(d['file']).parts[1]} {d['name']}"      # two problems may give the same name to two theorems
+
+
+@functools.cache
+def kernel():
+    """Only an explicitly supplied, exact-commit kernel artifact is authoritative."""
+    if path := os.environ.get("LEAN_SITE_GRAPH"):
+        from kernel_graph import Reader
+        return Reader(path, ROOT)
+    return None
 
 
 class Code:
@@ -146,25 +159,65 @@ class Code:
     def __init__(self, slug):
         self.files = gather(sorted(p.relative_to(ROOT) for p in (ROOT / "problems" / slug).glob("lean/**/*.lean"))); self.all = [d for p in sorted(self.files) for d in self.files[p]]
         self.table = {d["name"]: d for d in self.all if d["name"]}; self.last = {}; self.slug = slug; self.seen = {}
+        counts = {}
+        for d in self.all:
+            if d["name"]: counts[d["name"]] = counts.get(d["name"], 0) + 1
+        self.collisions = {n for n, count in counts.items() if count > 1}
+        # A public headline may share its spelling with a private declaration.
+        # Only the public declaration can satisfy the headline audit.
+        for d in self.all:
+            if d["name"] in self.collisions and not d["private"]:
+                self.table[d["name"]] = d
+        self.local_tables = {}
         for d in self.all:
             if "." in d["name"]: self.last.setdefault(d["name"].split(".")[-1], []).append(d)
 
+        self.references = {self.ref(d): d for d in self.all if d["name"]}
+        exact = kernel()
+        self.kernel_holders = exact.theorem_edges(self.files, self.table) if exact else None
+
+    def ref(self, d):
+        if d["name"] in self.collisions:
+            return d["file"].removesuffix(".lean").replace("/", ".") + ":" + d["name"]
+        return d["name"]
+
+    def correction_home(self, d):
+        return f"{Path(d['file']).parts[1]} {self.ref(d)}"
+
     def names(self, d):
-        if id(d) not in self.seen: self.seen[id(d)] = names(d, self.table, self.last)
+        if id(d) not in self.seen:
+            table, last = self.table, self.last
+            if self.collisions:
+                file = d["file"]
+                if file not in self.local_tables:
+                    scope = {n: q for n, q in self.table.items() if n not in self.collisions or not q["private"]}
+                    scope.update({q["name"]: q for q in self.files[Path(file)] if q["name"] in self.collisions})
+                    short = {n: [q for q in values if q["name"] not in self.collisions or not q["private"] or q["file"] == file]
+                             for n, values in self.last.items()}
+                    self.local_tables[file] = scope, short
+                table, last = self.local_tables[file]
+            self.seen[id(d)] = names(d, table, last)
         return self.seen[id(d)]
 
     def holders(self, d):
         """the theorems that hold this one, in the order in which its proof names them. A definition stands for the theorems inside it"""
-        out = {}; seen = {d["name"]}; todo = [d]
+        if self.kernel_holders is not None:
+            return self.kernel_holders(d)
+        out = {}; seen = {identity(d)}; todo = [d]
         while todo:
             for *_, x in self.names(todo.pop()):
-                if x["name"] in seen: continue
-                seen.add(x["name"])
-                if x["kind"] == "theorem": out[x["name"]] = x
+                if identity(x) in seen: continue
+                seen.add(identity(x))
+                if x["kind"] == "theorem": out[identity(x)] = x
                 else: todo.append(x)
-        for n in KNOWN.get(home(d), ()):
-            if n[0] == "-": out.pop(n[1:], None)
-            elif n in self.table: out.setdefault(n, self.table[n])
+        # Legacy corrections with ambiguous source names are not looked
+        # up. A new module-qualified correction can be audited unambiguously.
+        for n in KNOWN.get(self.correction_home(d), ()):
+            if n[0] == "-" and n[1:] in self.references:
+                out.pop(identity(self.references[n[1:]]), None)
+            elif n in self.references:
+                x = self.references[n]
+                out.setdefault(identity(x), x)
         return list(out.values())
 
 
@@ -184,13 +237,13 @@ AXIOMS = axioms()
 def heads(slug, code):
     """the theorems that are the result: those that .github/axioms.lean lists, without the ones that only serve another"""
     f = ROOT / ".github/axioms.lean"; L = list(dict.fromkeys(re.findall(r"^#print axioms\s+(\S+)", f.read_text() if f.exists() else "", re.M))); home = Path("problems") / slug
-    H = [d for n in L if (d := code.table.get(n)) and d["kind"] == "theorem" and home in Path(d["file"]).parents]; below = set()
+    H = [d for n in L if (d := code.table.get(n)) and d["kind"] == "theorem" and not d["private"] and home in Path(d["file"]).parents]; below = set()
     for h in H:
         todo = [h]
         while todo:
             for x in code.holders(todo.pop()):
-                if x["name"] not in below: below.add(x["name"]); todo.append(x)
-    return [h for h in H if h["name"] not in below]
+                if identity(x) not in below: below.add(identity(x)); todo.append(x)
+    return [h for h in H if identity(h) not in below]
 
 
 def tree(slug):
@@ -199,14 +252,18 @@ def tree(slug):
     if not H: return None
     at = {}; L = []; todo = list(H)
     for d in todo:      # the list grows while it is read
-        if d["name"] in at: continue
-        at[d["name"]] = len(L); L.append(d); todo += code.holders(d) if d["kind"] == "theorem" else []; todo += [x for *_, x in code.names(d) if x["kind"] != "theorem"]
+        if identity(d) in at: continue
+        at[identity(d)] = len(L); L.append(d); todo += code.holders(d) if d["kind"] == "theorem" else []; todo += [x for *_, x in code.names(d) if x["kind"] != "theorem"]
     F = list(dict.fromkeys(d["file"] for d in L)); out = []
     for d in L:
-        a, s, z = d["at"]; b = d["bare"][a:z]; z = a + len(b.rstrip()); links = {(x, y, at[n["name"]]) for x, y, n in code.names(d) if n["name"] in at}
+        a, s, z = d["at"]; b = d["bare"][a:z]; z = a + len(b.rstrip()); links = {(x, y, at[identity(n)]) for x, y, n in code.names(d) if identity(n) in at}
         vars_ = [d["text"][x:y].strip() for x, y in d["vars"] if set(re.findall(ID, d["bare"][x:y].split(":")[0])) & set(re.findall(ID, d["bare"][a:s]))]
-        out.append({"a": AXIOMS.get(d["name"]), "n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "o": a, "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[x["name"]] for x in code.holders(d)] if d["kind"] == "theorem" else []})
-    return {"heads": [at[h["name"]] for h in H], "files": F, "marks": [hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:6] for f in F], "all": out}
+        out.append({"a": None if d["private"] else AXIOMS.get(d["name"]), "n": d["name"], "k": d["kind"], "f": F.index(d["file"]), "l": d["line"], "o": a, "d": d["doc"], "v": vars_, "c": d["text"][a:z], "s": len(d["text"][a:s].rstrip()), "x": [[x - a, y - x, i] for x, y, i in sorted(links)], "u": [at[identity(x)] for x in code.holders(d)] if d["kind"] == "theorem" else []})
+        if d["name"] in code.collisions:
+            # Hash URLs for private homonyms carry the actual owning module.
+            out[-1]["h"] = code.ref(d)
+            if d["private"]: out[-1]["private"] = True
+    return {"heads": [at[identity(h)] for h in H], "files": F, "marks": [hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:6] for f in F], "all": out}
 
 
 FOLDER = ROOT / "site/assets/t"
@@ -221,6 +278,8 @@ def stamp(slug):
     for p in todo:      # the list grows while it is read
         if p not in seen and p.exists(): seen[p] = p.read_bytes(); todo += [ROOT / (m.decode().replace(".", "/") + ".lean") for m in re.findall(rb"import\s+(?:all\s+)?(problems\.\S+)", seen[p])]
     rest = [f.read_bytes() for f in (Path(__file__), ROOT / "site/threads.txt", ROOT / "site/axioms.txt", ROOT / ".github/axioms.lean") if f.exists()]
+    if exact := kernel():
+        rest.extend([exact.stamp, (ROOT / "site/kernel_graph.py").read_bytes()])
     return seen and hashlib.sha1(b"\0".join([*rest, *(x for p, b in sorted(seen.items()) for x in (str(p.relative_to(ROOT)).encode(), b))])).hexdigest()
 
 
@@ -258,6 +317,27 @@ def compared(rows):
     plain = functools.cache(lambda n: re.sub(r"^_private\..*?\.0\.", "", n))
     for s in sorted({m.split(".")[1] for m in real}):
         c = Code(s); used = {n: u for p in c.files for n, u in real.get(".".join(p.with_suffix("").parts), {}).items()}
+        if c.collisions:
+            # The compiler export already has module information. Compare
+            # module-qualified identities rather than aliasing private names.
+            from kernel_graph import project
+            records = {
+                n: {"module": m, "uses": u}
+                for p in c.files for m in [".".join(p.with_suffix("").parts)]
+                for n, u in real.get(m, {}).items()
+            }
+            holds = project(records, c.files)
+            for d in c.all:
+                if d["kind"] != "theorem" or Path(d["file"]).parts[1] != s: continue
+                true = {c.ref(x) for x in holds(d)}
+                key = c.correction_home(d)
+                was = KNOWN.pop(key, None)
+                try:
+                    mine = {c.ref(x) for x in c.holders(d)}
+                finally:
+                    if was is not None: KNOWN[key] = was
+                lines[key] = [*("-" + x for x in sorted(mine - true)), *sorted(true - mine)]
+            continue
         def owner(n):      # Lean cuts a proof in parts: foo._proof_3 belongs to foo
             n = plain(n)
             while n and n not in c.table: n = n.rpartition(".")[0]

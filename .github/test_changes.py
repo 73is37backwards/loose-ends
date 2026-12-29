@@ -24,6 +24,10 @@ class Plan(unittest.TestCase):
             expected = want | ({"manifest"} if any("problems/" in f for f in files) else set())
             self.assertEqual(on(*files), expected, files)
 
+    def test_graph_changes_require_lean_and_site(self):
+        for name in ("site/kernel_graph.py", "site/tests/kernel_graph.py", "site/tests/kernel_smoke.py"):
+            self.assertEqual(on(name), {"lean", "site"})
+
     def test_manifest_plan(self):
         self.assertEqual(on("problems/b/notes/priority.md"), {"manifest"})
         self.assertEqual(on("problems/b/SHA256SUMS"), {"manifest"})

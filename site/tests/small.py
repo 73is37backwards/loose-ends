@@ -113,7 +113,8 @@ ROOMS = [dict(page="play", problem="theta", room="one", kind="A race", tint="ana
          dict(page="tour", problem="iota", room="two", kind="A question", tint="geometry", name="Points", text="Turn it.", title="Iota", desc="A tour.", script="tour", needs=["stage"], room_needs=["circle-core", "stage"]),
          dict(page="third", problem="beta", room="one", kind="A fall", tint="number", name="Down", text="Drop it.", title="Beta", desc="A fall.", script="third", needs=["seeds"], room_needs=["race-core"])]
 SRC = {"play": '<main id="main"><h1>Theta</h1>{{tag}}<p>So $x^2 \\le 3$, by {{lean problems/theta/lean/main.lean main_result}}.</p>{{pair 0 1 3 2 4 7}}{{divs 12 gold}}{{divs 7 blue}}{{next}}\n', "tour": '<main id="main"><h1>Iota</h1>{{tag}}{{part 2 The rule}}<p>By $y$ and $z$.</p><p>$$\\frac{a}{b}$$</p>{{next}}\n', "third": '<main id="main"><h1>Beta</h1>{{next}}\n'}
-OBJECTS = """  def('loose_end', 'A knot.', () => 1);
+OBJECTS = """  root.Kit = {};
+  def('loose_end', 'A knot.', () => 1);
   def('alpha', 'It\\'s 1 : 2 : 4.', () => {
     return 2;
   }, TOP);
@@ -273,19 +274,22 @@ def trees(top):
     return "\n".join(checked)
 FILES = {"RESULTS.md": "# Results\n", "site/results.txt": RESULTS, "problems/alpha/paper.pdf": "", "problems/alpha/paper.tex": r"\title{A test of sums}" + "\n" + r"\author{Zoë O’Neill}" + "\n" + r"\date{25 December 2026}", "problems/alpha/lean/main.lean": "import X\n\ntheorem a : 1", "problems/beta/my_paper.pdf": "", "problems/beta/a_paper_2.pdf": "", "problems/theta/lean/main.lean": "import X\nprivate theorem main_result2 : 0\n@[simp] theorem no\nprotected theorem main_result : 1\n",
          **{f"problems/{s}/README.md": t for s, t in README.items()}, "site/problems.txt": PROBLEMS, **PROOF, "site/answers.txt": ANSWERS, "site/experiences.json": json.dumps(ROOMS), **{f"site/src/{k}.html": t for k, t in SRC.items()}, "site/src/index.html": '<main id="main"><h1>The door</h1></main>\n', "site/assets/objects.js": OBJECTS, "site/assets/solid.js": "solid",
-         "site/src/site.css": "body { color: black; }\n", "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("icon.svg", "icon.png", *(f"{y}.js" for y in "shell flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
+         "site/src/site.css": "body { color: black; }\n", "site/assets/rooms.js": "  const R = {\n    one(el) { },\n    two(el) { }\n  };", **{f"site/assets/{x}": x for x in ("icon.svg", "icon.png", *(f"{y}.js" for y in "shell journal model-input flat find catalogue s3-core s3-minima circle-core race-core stage seeds play tour third proof tree climb".split()))}, **{f"site/assets/o/{s}-{t}.avif": s + t for s in ("loose_end", "alpha", "beta") for t in ("light", "dark", "light-big", "dark-big")},
          "site/draw.mjs": "console.log('it draws', ...process.argv.slice(2), /^http:.*site.$/.test(process.env.SITE_URL));process.exit(process.argv.includes('zeta')?1:0)", "site/test.py": "import sys; print('then the tests:', *sys.argv[1:]); sys.exit(3)", "site/p/gone.html": '<meta name="generator" content="site/build.py">', "site/p/mine.html": "written by hand"}
 def heroes(js):
     """the stamp of an object is the start of the SHA-1 of solid.js, of objects.js without its objects, and of the object. An object goes on until the next one"""
-    L = re.split(r"\n(?=  def)", js); names = [re.search(r"'(\w+)'", x)[1] for x in L]; rest = "solid\n"
-    return "".join(f"{s} | --x:{i} | width=\"9{i}\" | {hashlib.sha1((rest + b).encode()).hexdigest()[:10]}\n" for i, (s, b) in enumerate(zip(names, L)))
+    block = re.compile(r"^  def\('([a-z0-9_]+)', '((?:[^'\\]|\\.)*)'[^\n]*(?:\n(?!  \S)[^\n]*)*(?:\n  \}[^\n]*)?", re.M)
+    L = list(block.finditer(js)); rest = "solid" + re.sub(r"\n+", "\n", block.sub("", js))
+    return "".join(f'{m[1]} | --x:{i} | width="9{i}" | {hashlib.sha1((rest + m[0]).encode()).hexdigest()[:10]}\n' for i, m in enumerate(L))
+
+
 def make(top, change=()):
     F = {**FILES, "site/heroes.txt": heroes(OBJECTS + (OWN[0][2] if change is OWN else ""))}
     for f, a, b in change:
         if b is None: F.pop(f); continue
         assert a == "" or F.get(f, "").count(a) >= 1, (f, a); F[f] = F[f].replace(a, b, 1) if a else F.get(f, "") + b
     for f, t in F.items(): p = top / f; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t)
-    for f in ("build.py", "data.py", "metadata.py", "css.py", "tex.py", "add.py", "serve.py", "trees.py"): shutil.copy(SITE / f, top / "site" / f)
+    for f in ("build.py", "data.py", "model_files.py", "metadata.py", "exports.py", "css.py", "tex.py", "add.py", "serve.py", "trees.py"): shutil.copy(SITE / f, top / "site" / f)
     for f in ("CITATION.cff", "lean-toolchain", "lake-manifest.json"): shutil.copy(SITE.parent / f, top / f)
 def run(top, what): p = subprocess.run([PY, "-B", what], cwd=top / "site", capture_output=True, text=True); e = p.stderr.strip().split("\n")[-1] if "Traceback" in p.stderr else p.stderr[-300:]; return f"({p.returncode}) " + (p.stdout + e).replace(str(top), "").strip()      # of a traceback only the message: the rest changes with the version of Python
 

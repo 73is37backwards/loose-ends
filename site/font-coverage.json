@@ -1,0 +1,13 @@
+{
+  "faces": {
+    "SchibstedGrotesk-Italic.woff2": {
+      "sha256": "0dc99f1ec916303d4d61ac948b3e834ccdbaa2c6c76b80f8481f9203cd079d4d",
+      "cmap": "20-7e e9 2019 201c-201d"
+    },
+    "SchibstedGrotesk.woff2": {
+      "sha256": "efe7c1b17df009d3086afabebae954e89c92ddb7e625890e8130ce4985eb8877",
+      "cmap": "20-7e a0-ac ae-ff 107 10d 142 151 159 160-161 17b-17c 394 3b1-3b2 3bc 3c0 2013-2014 2019 201c-201d 2026 2032 2074 2079 2113 2192 2211-2212 221a 221e 222b 2260-2261 2264-2265"
+    }
+  },
+  "reviewed_fallback": "398 3ba 1d43 2011 207a 2082 2084 2099 2190 2191 2193 230a 230b"
+}

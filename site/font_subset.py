@@ -6,6 +6,8 @@ separate and do not obtain a new version of the font merely to add glyphs.
 This tool is intentionally not a dependency of the stdlib-only site build.
 """
 import re
+import json
+from font_coverage import codepoints
 import sys
 import unicodedata
 from pathlib import Path
@@ -29,8 +31,12 @@ except ImportError as e:
 authored = '\n'.join(re.sub(r'\$[^$]*\$', '', p.read_text()) for p in prose)
 latin = {ord(c) for c in authored if 'LATIN' in unicodedata.name(c, '') and unicodedata.category(c) in ('Lu', 'Ll')}
 failed = False
+inventory = json.loads((SITE / 'font-coverage.json').read_text())['faces']
 for p in sorted((SITE/'assets/font').glob('*.woff2')):
     cmap = set(TTFont(p).getBestCmap())
+    if cmap != codepoints(inventory[p.name]["cmap"]):
+        print(f"{p.name}: recorded coverage differs from its real cmap")
+        failed = True
     missing = latin - cmap
     print(f'{p.name}: {len(cmap)} glyph mappings; Latin fallback:', ''.join(chr(n) for n in sorted(missing)) or 'none')
     # The intentionally narrower italic face and technical symbols use the
