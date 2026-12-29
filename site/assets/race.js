@@ -44,7 +44,7 @@
     const BOX = [-20, -50, 780, 280], TIP = [711, 52]; let el = null, L = [], end = 0, next = 0, read = 0, state = '';
     function build() {
       el = document.createElementNS(NS, 'svg'); el.setAttribute('class', 'scrawl'); el.setAttribute('viewBox', BOX.join(' ')); el.setAttribute('aria-hidden', 'true'); L = []; let k = 0, t = 0;
-      const add = (d, at, seed, pause) => { /* its points are found when its turn comes: all of them at once would hold up a frame */ const s = { get P() { const P = ink(d, at, seed); Object.defineProperty(this, 'P', { value: P }); return P; } }, p = s.p = document.createElementNS(NS, 'path'); el.append(p); probe.setAttribute('d', d); s.t = t += pause; s.ms = 40 + probe.getTotalLength() * .42; t += s.ms; s.u = s.v = 0; L.push(s); };
+      const add = (d, at, seed, pause) => { /* its points are found when its turn comes: all of them at once would hold up a frame */ const s = { get P() { const P = ink(d, at, seed); Object.defineProperty(this, 'P', { value: P }); return P; } }, p = s.p = document.createElementNS(NS, 'path'); el.append(p); probe.setAttribute('d', d); s.t = t += pause * .7; s.ms = 28 + probe.getTotalLength() * .28; t += s.ms; s.u = s.v = 0; L.push(s); };
       for (const [s, X, Y] of [['Point at', 34, 0], ['a number!', 0, 104]]) { let x = X, gap = 90; for (const c of s) { if (c === ' ') { x += 30; gap = 80; continue; } k++; const [w, ...D] = G[c], r = .045 * Math.sin(k * 2.4), z = 1 + .06 * Math.sin(k * 1.7), y = Y + 100 + 3.4 * Math.sin(k * 1.9 + 1) - x * .075, C = Math.cos(r), N = Math.sin(r), x0 = x + w / 2; for (const d of D) { add(d, (a, b) => { const u = (a - w / 2) * z, v = (b - 100) * z; return [x0 + u * C - v * N, y + u * N + v * C]; }, k * 1.37, gap); gap = 22; } x += w * z + 7; } }
       const same = (a, b) => [a, b]; add('M462 150C520 196 640 190 706 62', same, 3, 160); add('M664 84C684 78 700 68 711 52C714 76 722 96 736 110', same, 5, 60); seed.el.parentElement.append(el); return t;
     }
@@ -73,7 +73,7 @@
   function halt() { if (run && run.u < 1) { n = Math.min(R.LIM, Math.round(m * Math.exp(run.pace / 11))); run = null; tell(); } run = null; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); note.ask(400); }
   function go(a, b, ms, quiet) { if (!quiet) note.leave(false); if (calm.matches) { n = m = b; tell(); halt(); seed.wake(); return; } sel = 0; run = { a: Math.log(a), b: Math.log(b), ms, quiet, u: 0, pace: 0, soft: quiet ? .5 : .16 }; if (!quiet) $('#run').textContent = 'Pause'; why(); seed.wake(); }
   function pick(i) { if (i) note.leave(); if (run && i) { halt(); } if (i === sel) return; if (sel) seed.leave(sel, grow); if (i) grow = 0; sel = i; why(); seed.wake(); }
-  $('#run').onclick = () => { if (run && !run.quiet) return halt(); const a = n >= R.LIM ? 1 : n; go(a, R.LIM, 1200 + 7000 * (1 - Math.log(a) / LOG)); };
+  $('#run').onclick = () => { if (run && !run.quiet) return halt(); const a = n >= R.LIM ? 1 : n; go(a, R.LIM, 850 + 4000 * (1 - Math.log(a) / LOG)); };
   /* a mark that is held does not run away: the race waits for the hand */
   far.addEventListener('pointerdown', () => { if (run) halt(); });
   far.oninput = () => { const v = +far.value; note.leave(false); sliding = true; if (run) halt(); note.ask(1200); sel = 0; keys = false; n = at(v); tell(); sliding = false; $('#run').textContent = n === R.LIM ? 'Run it again' : 'Run the race'; why(); seed.wake(); };
@@ -87,7 +87,7 @@
   el.addEventListener('click', e => { keys = false; forget(); const i = near(e); aimed = i; pick(i === sel && e.pointerType !== 'mouse' ? 0 : i); });
   el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 10, ArrowLeft: -1, ArrowDown: -10 }[e.key]; if (e.key === 'Escape') return pick(0); if (!d) return; e.preventDefault(); keys = true; pick(Math.max(1, Math.min(n, (sel || (d > 0 ? 0 : n + 1)) + d))); });
   el.addEventListener('blur', () => { keys = false; pick(0); });
-  tell(); if (!calm.matches) { n = 1; tell(); go(1, FIRST, 2800, true); } else { why(); note.ask(900); }
+  tell(); if (!calm.matches) { n = 1; tell(); go(1, FIRST, 1350, true); } else { why(); note.ask(900); }
 
   /* ---- 2. rows of numbers: where each colour can be ---- */
   let mode = 0, from = 0; const ROWS = 12, X = [], bar = [0, 0];
@@ -126,10 +126,13 @@
 
     /* the space that the proof leaves to each colour */
     for (const [L, base, c, a] of [[up, foot, P.sun, .2], [low, y(1), P.blue, .14]]) if (L.length > 1) { trail(L); g.lineTo(L[L.length - 1][0], base); g.lineTo(L[0][0], base); g.closePath(); g.globalAlpha = a; g.fillStyle = c; g.fill(); } g.globalAlpha = 1;
-    /* scales */
+    /* scales & subtle Desmos-style coordinate gridlines (explicit logarithmic x-axis + quarter-fraction y-axis) */
     g.font = `600 ${size}px Schibsted, sans-serif`; g.textBaseline = 'alphabetic'; const put = (txt, X, Y, side, c = P.soft) => { g.textAlign = side; g.fillStyle = c; g.fillText(txt, X, Y + size * .3516); };
-    for (const [s, txt] of [[1, 'all'], [.5, '½'], [0, '0']]) { g.globalAlpha = s ? .3 : 1; line(g, [l, y(s)], [l + W, y(s)], 2, P.soft); g.globalAlpha = 1; put(txt, l - 14, y(s), 'right'); }
-    for (const v of small ? [1, 10, 100, R.FROM, 10000] : [1, 10, 100, R.FROM, 1000, 10000]) { line(g, [x(v), foot], [x(v), foot + 8], 2, v === R.FROM ? P.ink : P.soft); put(num(v), x(v) + (small && v === 10000 ? r : 0), foot + (small ? 22 : 24), small && v === 10000 ? 'right' : 'center', v === R.FROM ? P.ink : P.soft); }
+    for (const v of [10, 100, 1000]) { g.globalAlpha = .12; line(g, [x(v), top], [x(v), foot], 1, P.soft); }
+    g.save(); g.setLineDash([4, 4]); g.globalAlpha = .34; line(g, [x(R.FROM), top], [x(R.FROM), foot], 1.5, P.ink); g.restore();
+    for (const [s, txt] of [[1, '1'], [.75, '¾'], [.5, '½'], [.25, '¼'], [0, '0']]) { g.globalAlpha = s ? .16 : .7; line(g, [l, y(s)], [l + W, y(s)], s ? 1 : 1.5, P.soft); g.globalAlpha = 1; put(txt, l - 12, y(s), 'right'); }
+    g.globalAlpha = .7; line(g, [l, top], [l, foot], 1.5, P.soft); g.globalAlpha = 1;
+    for (const v of small ? [1, 10, 100, R.FROM, 10000] : [1, 10, 100, R.FROM, 1000, 10000]) { line(g, [x(v), foot], [x(v), foot + 7], 1.5, v === R.FROM ? P.ink : P.soft); put(num(v), x(v) + (small && v === 10000 ? r : 0), foot + (small ? 22 : 24), small && v === 10000 ? 'right' : 'center', v === R.FROM ? P.ink : P.soft); }
     /* the two limits of the proof: round points at the same distance from each other all along the curve */
     const D = small ? 8 : 9, rd = small ? 1.5 : 1.8; for (const [L, c] of [[up, P.sun], [low, P.blue]]) { g.fillStyle = c; g.beginPath(); let left = 0; for (let i = 1; i < L.length; i++) { const [p, q] = [L[i - 1], L[i]], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (p[1] === q[1] && (p[1] === y(1) || p[1] === foot)) continue; for (; left <= d; left += D) { const X = p[0] + (q[0] - p[0]) * left / d, Y = p[1] + (q[1] - p[1]) * left / d; g.moveTo(X + rd, Y); g.arc(X, Y, rd, 0, TAU); } left -= d; } g.fill(); }
     /* the race itself */

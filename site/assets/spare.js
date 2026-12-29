@@ -4,9 +4,9 @@
   const RAD = Math.PI / 180, UP = Math.PI / 2, DOWN = -UP, win = (e, a, b) => swing((e - a) / (b - a)), turned = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
   /* One movement goes through the whole page: s says where it is, from scene 0 to scene 7. Whatever is drawn follows from s, so it runs forwards and backwards
      and can turn round at any moment. On top of that comes what the hand does */
-  const TIME = [2.6, .8, 2.7, 4.2, 5, 2.6, 1.9], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
+  const TIME = [1.55, .55, 1.75, 2.35, 2.75, 1.55, 1.15], LAST = TIME.length; let s = 0, goal = 0, pace = 0;
   /* Twice a thread waits for a hand to swing it: where in the movement it waits, where its swing ends, and by how many degrees it goes. Who does nothing sees it go by itself */
-  const SWING = { 2: [.3, .7, 90], 4: [.44, .74, 60] }, PATIENCE = 5200; let hold = null, timer = 0, swung = null;
+  const SWING = { 2: [.3, .7, 90], 4: [.44, .74, 60] }, PATIENCE = 2600; let hold = null, timer = 0, swung = null;
 
   /* ---- shapes. A square and its quarter have their corner at the origin; what hangs on the right side has its hook there and lies along the x axis ---- */
   const SQ = F.moved(F.SQUARE, -.5, -.5), SQT = F.table(SQ), QU = F.moved(F.QUARTER, -.5, -.5), PLATE = F.moved(F.SQUARE, 0, -.5), DISC = F.moved(F.DISC, 0, -.5), DT = F.table(DISC), LT = F.table(F.LIMIT);

@@ -46,6 +46,7 @@
   --font:Schibsted,Fallback,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
+  --out:cubic-bezier(.4,0,1,1);
   --fast:.16s;
   --move:.32s;
   --tint:color-mix(in srgb,var(--ink) 8%,transparent);
@@ -286,24 +287,28 @@ msqrt,mroot {
 }
 .btn.line {
   color:var(--ink);
-  background-size:100% 0
+  background-size:100% 0;
+  transition:background-size var(--fast) var(--out),color var(--fast)
 }
 .btn[aria-pressed=true] {
   color:var(--bg);
-  background-size:100% 100%
+  background-size:100% 100%;
+  transition-timing-function:var(--ease)
 }
 .btn:disabled {
   opacity:.36;
   pointer-events:none
 }
 @media(hover:hover) {
-  .btn:not(.line):hover,.room.link:hover .btn {
+  .btn:not(.line):hover,.room.link:hover .btn:not(.line) {
     color:var(--ink);
-    background-size:100% 0
+    background-size:100% 0;
+    transition-timing-function:var(--out)
   }
-  .btn.line:hover {
+  .btn.line:hover,.room.link:hover .btn.line {
     color:var(--bg);
-    background-size:100% 100%
+    background-size:100% 100%;
+    transition-timing-function:var(--ease)
   }
 }
 .btn:active {
@@ -394,16 +399,19 @@ msqrt,mroot {
   gap:8px
 }
 .tag a {
-  text-decoration:none
+  text-decoration:underline;
+  text-decoration-color:color-mix(in srgb,currentColor 34%,transparent);
+  text-underline-offset:.2em;
+  text-decoration-thickness:1.5px
 }
 .step .tag,.hero .tag {
   max-width:none;
-  font-size:1.05rem;
+  font-size:.98rem;
   line-height:1.3
 }
 @media(hover:hover) {
   .tag a:hover {
-    text-decoration:underline
+    text-decoration-color:currentColor
   }
 }
 .tag::before,.mark {
@@ -499,6 +507,11 @@ msqrt,mroot {
 .find input:focus {
   outline-color:var(--ink)
 }
+@media(hover:hover) {
+  .find:hover input {
+    outline-color:var(--ink)
+  }
+}
 .find svg {
   position:absolute;
   left:20px;
@@ -570,16 +583,18 @@ msqrt,mroot {
   display:flex;
   align-items:center;
   gap:8px;
-  transition:background-size var(--fast) var(--ease),color var(--fast)
+  transition:background-size var(--fast) var(--out),color var(--fast)
 }
 .tog[aria-pressed=true],.drop>button[aria-expanded=true] {
   background-size:100% 100%;
-  color:var(--bg)
+  color:var(--bg);
+  transition-timing-function:var(--ease)
 }
 @media(hover:hover) {
   .tog:hover,.drop>button:hover {
     background-size:100% 100%;
-    color:var(--bg)
+    color:var(--bg);
+    transition-timing-function:var(--ease)
   }
 }
 .drop>button svg,#more svg {
@@ -722,11 +737,12 @@ msqrt,mroot {
   text-align:left;
   padding:8px 16px;
   min-height:40px;
-  transition:background-size var(--fast) var(--ease),background-color var(--fast),color var(--fast)
+  transition:background-size var(--fast) var(--out),background-color var(--fast),color var(--fast)
 }
 .opt[aria-checked=true] {
   color:var(--bg);
-  background-size:100% 100%
+  background-size:100% 100%;
+  transition-timing-function:var(--ease)
 }
 .opt[aria-checked=true] .c {
   color:inherit;
@@ -1245,6 +1261,9 @@ pre code {
 .room .disc {
   top:calc(48px + 38vh)
 }
+.room:not(.link) .disc {
+  cursor:pointer
+}
 .room .txt>div {
   max-width:calc(100vw - 2*var(--pad) - var(--disc) - 48px)
 }
@@ -1377,54 +1396,61 @@ pre code {
   width:min(720px,100% - var(--disc) - 40px)
 }
 .step p {
-  font-size:1.2rem;
-  line-height:1.45;
+  font-size:1.125rem;
+  line-height:1.5;
   max-width:440px
 }
 .step .soft,.hero .soft {
   color:color-mix(in srgb,var(--ink) 76%,transparent)
 }
+.scroll-cue {
+  margin-top:8px;
+  font-weight:500
+}
 .big {
   font-weight:800;
-  font-size:clamp(4rem,8vw,7.4rem);
-  line-height:.9;
-  letter-spacing:-.06em
+  font-size:clamp(3.2rem,6.2vw,5.4rem);
+  line-height:.94;
+  letter-spacing:-.05em
 }
 .legend {
   list-style:none;
   margin:0;
   padding:0;
-  display:grid
-}
-.legend li {
-  border-top:2px solid color-mix(in srgb,var(--ink) 18%,transparent)
+  display:grid;
+  gap:4px
 }
 .legend button {
   appearance:none;
   border:0;
-  background:none;
+  background:var(--tint);
   color:inherit;
   font:inherit;
   text-align:left;
   width:100%;
   cursor:pointer;
   display:grid;
-  grid-template-columns:16px 1fr auto;
+  grid-template-columns:14px 1fr auto;
   gap:12px;
   align-items:center;
-  padding:12px 8px;
-  transition:background var(--fast)
+  padding:12px 16px;
+  transition:background var(--fast) var(--ease)
 }
 .legend button.on {
-  background:var(--tint)
+  background:color-mix(in srgb,var(--ink) 16%,transparent)
+}
+@media(hover:hover) {
+  .legend button:hover {
+    background:color-mix(in srgb,var(--ink) 16%,transparent)
+  }
 }
 .legend i {
-  width:16px;
-  height:16px;
+  width:14px;
+  height:14px;
   border-radius:50%
 }
 .legend b {
-  font-size:1.2rem
+  font-size:1.125rem
 }
 .meter {
   height:3px;
@@ -1505,19 +1531,43 @@ input[type=range]::-moz-range-thumb {
 .chart .lab {
   font-weight:700
 }
+.chart .want-t {
+  fill:var(--red)
+}
+.chart .curve-t {
+  fill:var(--blue)
+}
+.chart .grid {
+  stroke-width:1;
+  opacity:.14
+}
 .chart .axis {
-  stroke-width:2;
-  opacity:.3
+  stroke-width:1.5;
+  opacity:.36
 }
 .chart .three {
-  stroke-width:2;
-  stroke-dasharray:2 6
+  stroke-width:1.5;
+  stroke-dasharray:4 4;
+  opacity:.58
 }
 .chart .want {
-  stroke:var(--red)
+  stroke:var(--red);
+  stroke-width:2.5
 }
 .chart #curve {
-  stroke:var(--blue)
+  stroke:var(--blue);
+  stroke-width:2.8
+}
+.chart #drop {
+  stroke:var(--ink);
+  stroke-width:1;
+  stroke-dasharray:2 3;
+  opacity:.4
+}
+.chart #here2 circle {
+  fill:var(--t,var(--algebra));
+  stroke:var(--red);
+  stroke-width:2.5
 }
 .chart #here circle {
   fill:var(--blue);
@@ -1564,7 +1614,7 @@ mark {
   background:none;
   color:inherit;
   font-weight:600;
-  text-decoration:underline 4px;
+  text-decoration:underline 2.5px;
   text-underline-offset:.2em
 }
 mark.sun {
@@ -1594,27 +1644,71 @@ mark.red {
   gap:var(--s3)
 }
 .mins {
-  table-layout:fixed
-}
-.mins th {
-  font-variant-numeric:normal
+  table-layout:fixed;
+  border-bottom:1px solid var(--line)
 }
 .mins th:first-child {
-  width:28%
+  width:22%;
+  text-align:left;
+  padding-left:20px
 }
 .mins td,.mins th {
-  text-align:right;
-  padding:12px 0 12px 20px;
+  text-align:center;
+  padding:16px 12px;
   white-space:nowrap
 }
-.mins th:first-child {
-  text-align:left;
-  padding-left:0;
+.mins thead tr {
+  background:none;
+  border-bottom:1px solid var(--line)
+}
+.mins thead th {
+  padding:12px;
+  border-top:3px solid transparent
+}
+.mins thead th:first-child {
+  padding-left:20px;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
   color:var(--soft)
 }
-.mins .now {
-  color:light-dark(#b8301a,#ff8a70);
+.mins thead th:not(:first-child) {
+  font-size:.96rem;
+  font-weight:700;
+  color:var(--soft);
+  font-variant-numeric:tabular-nums
+}
+.mins thead th.cur {
+  color:var(--ink);
+  border-top-color:var(--ink)
+}
+.mins tbody tr:nth-child(odd) {
+  background:var(--tint)
+}
+.mins tbody tr:nth-child(even) {
+  background:none
+}
+.mins tbody th {
+  font-size:.96rem;
+  font-weight:500;
+  color:var(--soft)
+}
+.mins tbody tr:nth-child(even) th {
+  color:var(--ink);
+  font-weight:600
+}
+.mins tbody td {
+  font-size:1.06rem
+}
+.mins tbody tr:nth-child(even) td {
   font-weight:700
+}
+.mins .cur {
+  background:color-mix(in srgb,var(--ink) 6%,transparent)
+}
+.mins .now {
+  color:light-dark(#9a2210,#ffa08a)
 }
 .room.link {
   text-decoration:none
@@ -1654,8 +1748,8 @@ mark.red {
   font-size:clamp(2.9rem,5.7vw,5.6rem)
 }
 .hero p {
-  font-size:1.2rem;
-  line-height:1.45;
+  font-size:1.125rem;
+  line-height:1.5;
   max-width:440px
 }
 .bead {
@@ -1907,8 +2001,8 @@ mark.blue {
   fill:var(--paper)
 }
 .kinds figcaption {
-  font-size:1.2rem;
-  line-height:1.45;
+  font-size:1.06rem;
+  line-height:1.5;
   max-width:32ch
 }
 .lab.even {
@@ -1932,17 +2026,17 @@ mark.blue {
   visibility:hidden
 }
 .swap p {
-  font-size:1.2rem;
-  line-height:1.45;
+  font-size:1.125rem;
+  line-height:1.5;
   max-width:36ch
 }
 .swap .big {
-  font-size:clamp(3.4rem,5.4vw,5rem);
+  font-size:clamp(3rem,5vw,4.4rem);
   line-height:1;
   word-spacing:.12em
 }
 .swap .soft {
-  font-size:1.06rem
+  font-size:1rem
 }
 .plot {
   width:100%;
@@ -2176,8 +2270,9 @@ mark.blue {
   flex-wrap:wrap;
   align-items:center;
   gap:8px 12px;
-  font-size:.92rem;
-  font-weight:600
+  font-size:.86rem;
+  font-weight:600;
+  color:color-mix(in srgb,var(--ink) 78%,transparent)
 }
 .part span {
   display:grid;
@@ -2185,7 +2280,7 @@ mark.blue {
   gap:4px
 }
 .part i {
-  height:4px;
+  height:3px;
   background:color-mix(in srgb,var(--ink) 20%,transparent)
 }
 .part .on {
@@ -2243,6 +2338,9 @@ mark.blue {
   .house .step h1 {
     font-size:2rem
   }
+  .scroll-cue {
+    display:none
+  }
 }
 @media(max-height:499px) and (min-width:800px) {
   .house .step:first-child .tag {
@@ -2278,31 +2376,41 @@ mark.blue {
   list-style:none;
   margin:0;
   padding:0;
-  counter-reset:n
+  counter-reset:n;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0
 }
 .proof>li {
   counter-increment:n;
   display:grid;
-  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:var(--s2) var(--s5);
-  padding-block:32px;
-  border-top:2px solid var(--line)
+  align-content:start;
+  gap:12px;
+  padding:32px;
+  background:var(--tint)
+}
+.proof>li:nth-child(2),.proof>li:nth-child(3) {
+  background:var(--raise)
+}
+.proof h3 {
+  display:grid;
+  gap:8px
 }
 .proof h3::before {
-  content:counter(n);
-  display:block;
-  margin-bottom:8px;
-  color:var(--soft);
-  font-weight:500
+  content:counter(n,decimal-leading-zero);
+  font:600 .82rem/1 var(--mono);
+  letter-spacing:.04em;
+  color:var(--soft)
 }
 .proof>li>div {
   display:grid;
-  gap:var(--s2);
-  max-width:45rem
+  gap:12px;
+  max-width:44ch
 }
 .proof p,.proof ul {
-  font-size:1.2rem;
-  line-height:1.5;
+  font-size:1.06rem;
+  line-height:1.55;
+  color:color-mix(in srgb,var(--ink) 86%,transparent);
   margin:0
 }
 .proof ul {
@@ -2310,27 +2418,48 @@ mark.blue {
   gap:8px;
   padding-left:24px
 }
+.exp-foot {
+  margin-top:var(--s4);
+  display:grid;
+  gap:20px
+}
+.exp-foot p {
+  font-size:.98rem;
+  line-height:1.5
+}
 @media(max-width:860px) {
-  .proof>li {
+  .proof {
     grid-template-columns:minmax(0,1fr)
   }
-  .proof p,.proof ul {
-    font-size:1.06rem
+  .proof>li {
+    padding:24px
+  }
+  .proof>li:nth-child(odd) {
+    background:var(--tint)
+  }
+  .proof>li:nth-child(even) {
+    background:var(--raise)
+  }
+}
+@media(max-height:499px) {
+  .bench .part {
+    display:none
   }
 }
 /* @endbundle */
 /* sections, tables, footer */
 .sec {
-  padding-block:clamp(80px,11vw,144px)
+  padding-block:clamp(64px,9vw,120px)
 }
 .head {
   display:grid;
-  gap:var(--s3);
-  margin-bottom:var(--s5)
+  gap:16px;
+  margin-bottom:var(--s4)
 }
 .head p {
-  font-size:1.24rem;
-  line-height:1.45;
+  font-size:1.125rem;
+  line-height:1.5;
+  color:var(--soft);
   max-width:60ch
 }
 table {
@@ -2339,16 +2468,38 @@ table {
 }
 th,td {
   text-align:left;
-  padding:16px 24px 16px 0;
-  border-top:2px solid var(--line);
+  padding:16px 20px;
+  border:0;
   vertical-align:top;
   font-weight:400
 }
 thead th {
-  border:0;
   color:var(--soft);
-  font-size:.92rem;
-  padding-block:0 12px
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:0 20px 12px
+}
+tbody tr:nth-child(odd) {
+  background:var(--tint)
+}
+.tbl td:first-child {
+  width:42%;
+  font-weight:500
+}
+.tbl td:last-child,.tbl th:last-child {
+  text-align:right;
+  white-space:nowrap
+}
+@media(max-width:760px) {
+  .tbl td,.tbl th {
+    padding:12px
+  }
+  .tbl td:last-child,.tbl th:last-child {
+    text-align:left;
+    white-space:normal
+  }
 }
 .scroll {
   overflow-x:auto
@@ -2636,11 +2787,11 @@ thead th {
     transform:translateX(50%)
   }
   .exp-top {
-    top:76px
+    top:68px
   }
   .room:has(.exp-top) .disc {
-    top:132px;
-    width:min(82vw,36svh)
+    top:120px;
+    width:min(76vw,32svh)
   }
   .foot .wrap {
     grid-template-columns:minmax(0,1fr)
@@ -3116,7 +3267,7 @@ thead th {
   white-space:nowrap;
   text-decoration:none;
   list-style:none;
-  transition:background-size var(--fast) var(--ease),color var(--fast)
+  transition:background-size var(--fast) var(--out),color var(--fast)
 }
 .reader-guide summary::-webkit-details-marker {
   display:none
@@ -3131,7 +3282,8 @@ thead th {
 }
 .reader-guide[open] summary {
   background-size:100% 100%;
-  color:var(--bg)
+  color:var(--bg);
+  transition-timing-function:var(--ease)
 }
 .reader-guide[open] summary svg {
   transform:rotate(180deg)
@@ -3139,7 +3291,8 @@ thead th {
 @media(hover:hover) {
   .reader-guide summary:hover,.climb h1 a:hover {
     background-size:100% 100%;
-    color:var(--bg)
+    color:var(--bg);
+    transition-timing-function:var(--ease)
   }
 }
 .guide-body {

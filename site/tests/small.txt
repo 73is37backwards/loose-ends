@@ -511,7 +511,7 @@ tour.html 644
 <p>Press a number.</p>
 </div>
 <div class="row">
-<a class="btn" href="play.html">Start</a>
+<a class="btn line" href="play.html">Start</a>
 </div>
 </div>
 </section>
@@ -525,7 +525,7 @@ tour.html 644
 <p>Turn it.</p>
 </div>
 <div class="row">
-<a class="btn" href="tour.html">Start</a>
+<a class="btn line" href="tour.html">Start</a>
 </div>
 </div>
 </section>
@@ -539,7 +539,7 @@ tour.html 644
 <p>Drop it.</p>
 </div>
 <div class="row">
-<a class="btn" href="third.html">Start</a>
+<a class="btn line" href="third.html">Start</a>
 </div>
 </div>
 </section>
@@ -833,7 +833,7 @@ tour.html 644
 <h2>Points</h2>
 <p>Turn it.</p>
 </div>
-<span class="btn">Start</span>
+<span class="btn line">Start</span>
 </div>
 </a>
 </main>
@@ -1322,7 +1322,7 @@ tour.html 644
 <h2>Gold &amp; blue</h2>
 <p>Press a number.</p>
 </div>
-<span class="btn">Start</span>
+<span class="btn line">Start</span>
 </div>
 </a>
 </main>
@@ -1495,7 +1495,7 @@ tour.html 644
 <h2>Down</h2>
 <p>Drop it.</p>
 </div>
-<span class="btn">Start</span>
+<span class="btn line">Start</span>
 </div>
 </a>
 </main>

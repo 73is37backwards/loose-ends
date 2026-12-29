@@ -341,10 +341,10 @@ def tag(e, long=False):
 kind = lambda e: meta[e["problem"]]["outcome"].lower(); libs = lambda *L: [x for x in data.LIBS if any(x in y for y in L)]
 def room(e):
     """the link to an experience at the end of another"""
-    return f'<a class="room link" href="{e["page"]}.html" style="--t:var(--{e["tint"]})"><canvas class="paper disc" data-room="{e["room"]}" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn">Start</span></div></a>'
+    return f'<a class="room link" href="{e["page"]}.html" style="--t:var(--{e["tint"]})"><canvas class="paper disc" data-room="{e["room"]}" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn line">Start</span></div></a>'
 def random_button():
     return f'<a class="btn line random" href="{ROOMS[0]["page"]}.html" data-rooms="{esc(" ".join(e["page"] for e in ROOMS))}">Random experience</a>' if ROOMS else ""
-write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}">{f"<div class=\"exp-top\">{random_button()}</div>" if not i else ""}<canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn" href="{e["page"]}.html">Start</a></div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
+write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}">{f"<div class=\"exp-top\">{random_button()}</div>" if not i else ""}<canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn line" href="{e["page"]}.html">Start</a></div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
 def pair(*v):
     """two triangles on eight points, as a small picture"""
     at = lambda i: "%.1f %.1f" % (50 + 40 * math.sin(i * math.pi / 4), 50 - 40 * math.cos(i * math.pi / 4)); tri = lambda t, c: f'<path class="{c}" d="M{at(t[0])}L{at(t[1])}L{at(t[2])}Z"/>'
@@ -365,7 +365,9 @@ TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1
 def page_of(i, e):
     at = f"src/{e['page']}.html"; after = ROOMS[(i + 1) % len(ROOMS)]; t = (HERE / at).read_text(); t = re.sub(r"\$\$([^$]+)\$\$", lambda m: mathml(m[1], True), t); t = re.sub(r"\$([^$]+)\$([.,;:)]?)", lambda m: f'<span class="nb">{mathml(m[1])}{m[2]}</span>' if m[2] else mathml(m[1]), t)
     FILL = {"pair": lambda *v: pair(*map(int, v)), "divs": lambda k, c: divs(int(k), c), "lean": lambda p, x: lean(at, p, x), "tag": lambda: f'<p class="tag {kind(e)}"><a href="p/{e["problem"]}.html">{tag(e, True)}</a></p>', "next": lambda: room(after),
-            "part": lambda n, *name: f'<p class="part"><span role="img" aria-label="Part {int(n)} of 5">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(5)) + f'</span>{" ".join(name)}</p>', "task": lambda *text: f'<p class="task">{TICK}<span>{" ".join(text)}</span></p>'}
+            "part": lambda n, *name: f'<p class="part"><span role="img" aria-label="Part {int(n)} of 5">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(5)) + f'</span>{" ".join(name)}</p>',
+            "step": lambda n, m, *name: f'<p class="part"><span role="img" aria-label="Step {int(n)} of {int(m)}" style="grid-template-columns:repeat({int(m)},16px)">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(int(m))) + f'</span>{" ".join(name)}</p>',
+            "task": lambda *text: f'<p class="task">{TICK}<span>{" ".join(text)}</span></p>'}
     def fill(m):
         k, *v = m[1].split()
         try: return FILL[k](*v)
