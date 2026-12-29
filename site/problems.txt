@@ -37,7 +37,6 @@ komornik_loreti_bernstein | Analysis | 2010 | Komornik, Loreti | How steep can a
 lamaison_sun_zhou_tight_cycles | Combinatorics | 2026 | Lamaison, Sun, Zhou | Does the uniform density needed to force a tight cycle depend on its length?
 lassak_oriented_square | Geometry | 2017 | Lassak | How large a square of prescribed orientation fits in every convex body of minimum width one?
 lev_ap_covering | Number theory | 2000 | Lev | How well can evenly spaced steps cover a few points on a clock with p hours?
-lew_compound_laplacian | Graph theory | 2026 | Lew | How fast can the largest compound-Laplacian excess grow with the number of selected vertices?
 li_xu_gerbner_liu_unique_diamond | Graph theory | 2025 | Li, Xu, Gerbner, Liu | In which graphs does every new edge create exactly one diamond?
 lifted_zero_sum_prime_powers | Number theory | 2026 | Li, Ling, Sun, Zhu | How many vectors guarantee that some of them add up to zero in a stronger sense?
 liu_erdos_mordell | Geometry | 2022 | Liu | Can the Erdős–Mordell inequality for triangles be sharpened in these two ways?
