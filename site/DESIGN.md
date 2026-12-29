@@ -173,7 +173,7 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 - ✓ `threads` Every piece is a theorem of the code, and every thread one that Lean finds in it. Nothing is drawn that is not there, and nothing that the result needs is left out.
 - ✓ `no-crossing` In the mobile no thread crosses another and no piece touches another. A piece always looks the same, wherever it hangs. Only the eye moves, and from one piece to another it goes in one movement, without a jump.
 - ✓ `whole-tree` Where the whole proof is shown, its nails, every piece and the result are on the screen at every size of the window, with room around them, and no piece lies on another. A thread that passes a row has its own lane there: it never goes over a piece. Threads that lead to the same piece join in one trunk, and those that are tied to the bar hang plumb. `layers.js` finds the places.
-- ✓ `one-curve` A thread is one curve, without corners. It is the same curve at rest, lit and trembling: a hand moves it aside, and never straightens it.
+- ✓ `one-curve` A thread is one curve, without corners. It is the same curve at rest and lit. No thread trembles or swings: not when a hand crosses it, not when one goes to another piece, not when a piece is let go.
 - ✓ `tied` The threads are tied to the bar. A hand can pull a piece aside, and the threads lean, but their ends stay where they are.
 - ✓ `find-it` Every piece can be found by its name or by a word of its comment, with the key / from anywhere. What is found stays lit in the picture of the whole proof.
 - A row of a list says what the piece claims: its comment, or else what Lean has after its name. A ring in place of a dot is a definition.
