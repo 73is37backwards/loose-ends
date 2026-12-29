@@ -268,8 +268,9 @@
   $('#hint').onclick = e => { hint = !hint; e.target.setAttribute('aria-pressed', hint); paint(); };
   $('#show').onclick = () => { reset(); H = mini().family.map((v, i) => ({ id: 'g' + uid++, v, c: i % 3 })); H.demo = true; paint(['A full circle with {0} triangles, the fewest possible for {1} points.', mini().min, n]); };
 
-  const M = S3_MINIMA, cell = (tag, x, c = '', n = '') => `<${tag}${c && ` class="${c}"`}${n && ` data-n="${n}"`}>${x}</${tag}>`;
-  $('#mins').innerHTML = `<thead><tr>${cell('th', 'Points')}${M.map(m => cell('th', m.n, '', m.n)).join('')}</tr></thead><tbody><tr>${cell('th', 'Proof, 3n − 8')}${M.map(m => cell('td', 3 * m.n - 8, '', m.n)).join('')}</tr><tr>${cell('th', 'True minimum')}${M.map(m => cell('td', m.min, m.min < 3 * m.n - 8 ? 'now' : '', m.n)).join('')}</tr></tbody>`;
+  /* the names of the rows are in the page; one column for each circle. What the proof has to spare is a difference, never written down */
+  { const rows = [m => m.n, m => 3 * m.n - 8, m => m.min, m => 3 * m.n - 8 - m.min || '–'];
+    $$('#mins tr').forEach((r, k) => { for (const m of S3_MINIMA) { const c = document.createElement(k ? 'td' : 'th'); if (!k) c.scope = 'col'; c.dataset.n = m.n; c.translate = false; c.textContent = rows[k](m); if (k === 3 && c.textContent !== '–') c.className = 'less'; r.append(c); } }); }
 
   Shell.tray($('#sizes')); reseed(); enter(0); measure(); q = goal; start(6);
   window.__home = { stage, board, S3, get q() { return q; }, get goal() { return goal; }, get woven() { return loom.t > loom.end + .9; } };

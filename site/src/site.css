@@ -1644,72 +1644,56 @@ mark.red {
   display:grid;
   gap:var(--s3)
 }
+/* the circles of the game, one in each column. The column that is played is filled, like the chosen word of the tray above it */
 .mins {
-  table-layout:fixed;
-  border-bottom:1px solid var(--line)
+  table-layout:fixed
+}
+.mins tr,.mins tr:nth-child(odd) {
+  background:none
+}
+.mins th,.mins td {
+  padding:12px 0;
+  text-align:center;
+  vertical-align:middle;
+  white-space:nowrap;
+  line-height:1.2
 }
 .mins th:first-child {
   width:22%;
   text-align:left;
-  padding-left:20px
+  font-size:1rem
 }
-.mins td,.mins th {
-  text-align:center;
-  padding:16px 12px;
-  white-space:nowrap
+.mins tr:not(:nth-child(3)) {
+  color:var(--soft)
 }
-.mins thead tr {
-  background:none;
+.mins tr:first-child {
   border-bottom:1px solid var(--line)
 }
-.mins thead th {
-  padding:12px;
-  border-top:3px solid transparent
+.mins tr:nth-child(2)>* {
+  padding-top:20px
 }
-.mins thead th:first-child {
-  padding-left:20px;
-  font-size:.76rem;
+.mins tr:nth-child(3) td {
+  font-size:1.65rem;
   font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--soft)
+  letter-spacing:-.02em
 }
-.mins thead th:not(:first-child) {
-  font-size:.96rem;
-  font-weight:700;
-  color:var(--soft);
-  font-variant-numeric:tabular-nums
-}
-.mins thead th.cur {
-  color:var(--ink);
-  border-top-color:var(--ink)
-}
-.mins tbody tr:nth-child(odd) {
-  background:var(--tint)
-}
-.mins tbody tr:nth-child(even) {
-  background:none
-}
-.mins tbody th {
-  font-size:.96rem;
-  font-weight:500;
-  color:var(--soft)
-}
-.mins tbody tr:nth-child(even) th {
-  color:var(--ink);
+.mins tr:nth-child(3) th {
   font-weight:600
 }
-.mins tbody td {
-  font-size:1.06rem
+.mins tr:last-child>* {
+  padding-bottom:20px
 }
-.mins tbody tr:nth-child(even) td {
-  font-weight:700
+.mins tr:last-child .less {
+  color:var(--leaf);
+  font-weight:600
 }
 .mins .cur {
-  background:color-mix(in srgb,var(--ink) 6%,transparent)
+  background:var(--tint)
 }
-.mins .now {
-  color:light-dark(#9a2210,#ffa08a)
+.mins tr:first-child .cur {
+  background:var(--ink);
+  color:var(--bg);
+  font-weight:600
 }
 .room.link {
   text-decoration:none
@@ -2622,14 +2606,13 @@ tbody tr:nth-child(odd) {
   .mins {
     font-size:14px
   }
-  .mins td,.mins th {
-    padding:12px 0 12px 4px
-  }
-  .mins th {
-    font-size:13px
-  }
   .mins th:first-child {
-    width:88px
+    width:92px;
+    font-size:13px;
+    white-space:normal
+  }
+  .mins tr:nth-child(3) td {
+    font-size:16px
   }
   .read b {
     font-size:2rem
