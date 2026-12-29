@@ -344,7 +344,7 @@ def room(e):
     return f'<a class="room link" href="{e["page"]}.html" style="--t:var(--{e["tint"]})"><canvas class="paper disc" data-room="{e["room"]}" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn">Start</span></div></a>'
 def random_button():
     return f'<a class="btn line random" href="{ROOMS[0]["page"]}.html" data-rooms="{esc(" ".join(e["page"] for e in ROOMS))}">Random experience</a>' if ROOMS else ""
-write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}"><canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn" href="{e["page"]}.html">Start</a>{random_button() if not i else ""}</div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
+write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}">{f"<div class=\"exp-top\">{random_button()}</div>" if not i else ""}<canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn" href="{e["page"]}.html">Start</a></div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
 def pair(*v):
     """two triangles on eight points, as a small picture"""
     at = lambda i: "%.1f %.1f" % (50 + 40 * math.sin(i * math.pi / 4), 50 - 40 * math.cos(i * math.pi / 4)); tri = lambda t, c: f'<path class="{c}" d="M{at(t[0])}L{at(t[1])}L{at(t[2])}Z"/>'
@@ -373,11 +373,36 @@ def page_of(i, e):
     t = re.sub(r"\{\{([^{}]*)\}\}", fill, t)
     write(e["page"] + ".html", head(esc(e["title"]), esc(e["desc"]), extra=(*libs(e["needs"], after["room_needs"]), e["script"], "rooms"), e=True, base=FLAT).replace('class="nav"', 'class="nav over"') + t + "</main>\n" + FOOT + "</body></html>\n")
 for i, e in enumerate(ROOMS): page_of(i, e)
-# The front door opens with a static object from the catalogue, and live counts from the same model.
+FRONT_CURATED = (
+    "steinerberger_sphere_sequence", "haar_induced_cycles", "zelinsky_primitive_density",
+    "erdos_0835", "bras_amoros_even_gap_growth", "tao_asymmetric_bsg",
+    "balanced_beta_designs", "boskovic_keszegh_oriented_saturation", "demirov_trifonov_gd_sets",
+    "nathanson_product_intersections", "lamaison_sun_zhou_tight_cycles", "txgraffiti_0003",
+    "augmented_happy_functions", "ivan_jaffe_fork_isolate", "oriented_prime_near_uniform_saturation",
+    "kimberling_moses_complementary", "erdos_0727", "prime_tournament_blowup_saturation",
+)
+def front_objects():
+    """Curate cohesive floating 3D sculptural objects (spheres, tori, rings, polyhedra) for the landing stage."""
+    picks = [s for s in FRONT_CURATED if s in meta and meta[s]["obj"] != data.COMMON]
+    if not picks:
+        seen = set()
+        for s in order:
+            d = meta[s]
+            if d["obj"] == data.COMMON or d["obj"] in seen: continue
+            seen.add(d["obj"]); picks.append(s)
+            if len(picks) >= 18: break
+    return json.dumps([
+        dict(s=s, light=f"assets/o/{meta[s]['obj']}-light.avif", dark=f"assets/o/{meta[s]['obj']}-dark.avif",
+             q=meta[s]["q"], y=meta[s]["year"] or "", f=meta[s]["field"], t=FIELDS[meta[s]["field"]],
+             k=meta[s]["outcome"].lower(), l=meta[s]["outcome"])
+        for s in picks
+    ], ensure_ascii=False, separators=(",", ":"))
+# The front door opens with a live interactive constellation of catalogue objects, and live counts from the same model.
 landing = (HERE / "src/index.html").read_text()
-landing = (landing.replace("{{problems}}", str(n)).replace("{{experiences}}", str(len(ROOMS)))
-           .replace("{{object}}", pic(data.COMMON)).replace("{{random}}", random_button()))
-write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Explore interactive mathematics, proofs and verification.").replace('class="nav"', 'class="nav over"') + landing + FOOT + "</body></html>\n")
+landing = (landing.replace("{{problems}}", str(n)).replace("{{lean}}", str(count("level", "Headline in Lean")))
+           .replace("{{experiences}}", str(len(ROOMS))).replace("{{object}}", pic(data.COMMON))
+           .replace("{{random}}", random_button()).replace("{{front}}", esc(front_objects())))
+write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Explore interactive mathematics, proofs and verification.", extra=("front",), base=FLAT).replace('class="nav"', 'class="nav over"') + landing + FOOT + "</body></html>\n")
 
 # GitHub shows this page for every address that does not exist, at any depth: its links start at the root
 write("404.html", head("Nothing here · Loose Ends", "This page does not exist.", BASE) + f"""<main id="main">

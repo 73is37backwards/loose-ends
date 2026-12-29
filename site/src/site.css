@@ -451,96 +451,6 @@ msqrt,mroot {
   height:100%;
   touch-action:pan-y
 }
-.bead-tip {
-  position:absolute;
-  z-index:20;
-  left:0;
-  top:0;
-  width:min(392px,100%);
-  padding:12px 16px 12px 8px;
-  background:var(--t,var(--raise));
-  color:var(--ink);
-  pointer-events:none;
-  display:grid;
-  grid-template-columns:76px minmax(0,1fr);
-  gap:8px;
-  align-items:center;
-  opacity:0;
-  visibility:hidden;
-  clip-path:inset(100% 0 0 0);
-  transition:clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s var(--fast)
-}
-.bead-tip.below {
-  clip-path:inset(0 0 100% 0)
-}
-.bead-tip.open {
-  opacity:1;
-  visibility:visible;
-  clip-path:inset(0 0 -12px 0);
-  transition:clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s
-}
-.bead-tip.open.below {
-  clip-path:inset(-12px 0 0 0)
-}
-.bead-tip.live {
-  transition:transform var(--fast) var(--ease),clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s
-}
-.bead-tip::after {
-  content:"";
-  position:absolute;
-  left:var(--ax,50%);
-  top:100%;
-  width:2px;
-  height:10px;
-  margin-left:-1px;
-  background:var(--ink);
-  transition:left var(--fast) var(--ease)
-}
-.bead-tip.below::after {
-  top:auto;
-  bottom:100%
-}
-.bead-tip-pic {
-  width:76px;
-  height:72px;
-  display:block;
-  object-fit:contain
-}
-.bead-tip-body {
-  min-width:0;
-  display:grid;
-  gap:4px
-}
-.bead-tip-meta {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:.78rem;
-  font-weight:600;
-  line-height:1.2
-}
-.bead-tip-q {
-  font-size:.92rem;
-  font-weight:600;
-  line-height:1.28;
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
-  overflow:hidden
-}
-.bead-tip-by {
-  font-size:.78rem;
-  line-height:1.25;
-  color:color-mix(in srgb,var(--ink) 76%,transparent);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis
-}
-@media(prefers-reduced-motion:reduce) {
-  .bead-tip,.bead-tip::after {
-    transition-duration:0s!important
-  }
-}
 /* everything above this line stays while the list moves under it */
 .has {
   margin-left:auto;
@@ -552,74 +462,6 @@ msqrt,mroot {
   content:"";
   border-left:8px solid;
   border-block:5px solid transparent
-}
-/* the front door: an introduction beside the mathematics, never over it */
-.opening {
-  min-height:100svh;
-  display:grid;
-  align-items:center;
-  background:var(--algebra)
-}
-.opening-grid {
-  display:grid;
-  grid-template-columns:1.15fr 1fr;
-  align-items:center;
-  gap:40px;
-  padding-block:104px 40px
-}
-.opening .txt,.opening-art {
-  display:grid;
-  gap:24px;
-  min-width:0
-}
-.opening .txt p:not(.small) {
-  max-width:44ch
-}
-.opening h1 {
-  max-width:16ch;
-  font-size:clamp(2.4rem,5.3vw,5.8rem)
-}
-.opening-kicker {
-  font-weight:600
-}
-.opening-art {
-  justify-items:center;
-  gap:8px
-}
-.opening-picture {
-  width:min(100%,560px)
-}
-.opening-picture img {
-  width:100%;
-  height:auto
-}
-@media(max-width:760px) {
-  .opening-grid {
-    grid-template-columns:1fr;
-    gap:16px;
-    padding-block:88px 24px
-  }
-  .opening .txt {
-    gap:16px
-  }
-  .opening-picture {
-    width:min(100%,208px)
-  }
-}
-@media(max-height:500px) and (min-width:761px) {
-  .opening-grid {
-    gap:24px;
-    padding-block:80px 24px
-  }
-  .opening .txt {
-    gap:12px
-  }
-  .opening h1 {
-    font-size:2.4rem
-  }
-  .opening-picture {
-    width:min(100%,240px)
-  }
 }
 .bar {
   position:sticky;
@@ -1393,6 +1235,18 @@ pre code {
 }
 .room {
   --disc:min(46vw,62vh,800px)
+}
+.exp-top {
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:25
+}
+.exp-top .btn {
+  height:40px;
+  padding:0 16px;
+  font-size:.94rem
 }
 .room .disc {
   top:calc(48px + 38vh)
@@ -2787,6 +2641,13 @@ thead th {
     right:50%;
     transform:translateX(50%)
   }
+  .exp-top {
+    top:76px
+  }
+  .room:has(.exp-top) .disc {
+    top:132px;
+    width:min(82vw,36svh)
+  }
   .foot .wrap {
     grid-template-columns:minmax(0,1fr)
   }
@@ -2869,6 +2730,210 @@ thead th {
   }
 }
 /* @bundle site */
+/* catalogue hover card & landing hover card */
+.bead-tip,.front-tip {
+  position:absolute;
+  z-index:20;
+  left:0;
+  top:0;
+  background:var(--t,var(--raise));
+  color:var(--ink);
+  pointer-events:none;
+  display:grid;
+  opacity:0;
+  visibility:hidden;
+  clip-path:inset(100% 0 0 0);
+  transition:clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s var(--fast)
+}
+.bead-tip {
+  width:min(392px,100%);
+  padding:12px 16px 12px 8px;
+  grid-template-columns:76px minmax(0,1fr);
+  gap:8px;
+  align-items:center
+}
+.front-tip {
+  z-index:10;
+  width:min(280px,calc(100% - 24px));
+  padding:12px 16px;
+  gap:4px
+}
+.bead-tip.below,.front-tip.below {
+  clip-path:inset(0 0 100% 0)
+}
+.front-tip.side {
+  clip-path:inset(0 100% 0 0)
+}
+.front-tip.side.left {
+  clip-path:inset(0 0 0 100%)
+}
+.bead-tip.open,.front-tip.open {
+  opacity:1;
+  visibility:visible;
+  clip-path:inset(0 0 -12px 0);
+  transition:clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s
+}
+.bead-tip.open.below,.front-tip.open.below {
+  clip-path:inset(-12px 0 0 0)
+}
+.front-tip.open.side {
+  clip-path:inset(0 -12px 0 -12px)
+}
+.bead-tip.live,.front-tip.live {
+  transition:transform var(--fast) var(--ease),clip-path var(--fast) var(--ease),opacity var(--fast) var(--ease),background-color var(--fast) var(--ease),visibility 0s
+}
+.bead-tip::after,.front-tip::after {
+  content:"";
+  position:absolute;
+  left:var(--ax,50%);
+  top:100%;
+  width:2px;
+  height:10px;
+  margin-left:-1px;
+  background:var(--ink);
+  transition:left var(--fast) var(--ease)
+}
+.bead-tip.below::after,.front-tip.below::after {
+  top:auto;
+  bottom:100%
+}
+.front-tip.side::after {
+  top:var(--ay,50%);
+  bottom:auto;
+  left:auto;
+  right:100%;
+  width:10px;
+  height:2px;
+  margin:-1px 0 0
+}
+.front-tip.side.left::after {
+  right:auto;
+  left:100%
+}
+.bead-tip-pic {
+  width:76px;
+  height:72px;
+  display:block;
+  object-fit:contain
+}
+.bead-tip-body {
+  min-width:0;
+  display:grid;
+  gap:4px
+}
+.bead-tip-meta,.front-tip-meta {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.78rem;
+  font-weight:600;
+  line-height:1.2
+}
+.bead-tip-q,.front-tip-q {
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.28;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden
+}
+.bead-tip-by {
+  font-size:.78rem;
+  line-height:1.25;
+  color:color-mix(in srgb,var(--ink) 76%,transparent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+@media(prefers-reduced-motion:reduce) {
+  .bead-tip,.bead-tip::after,.front-tip,.front-tip::after {
+    transition-duration:0s!important
+  }
+}
+/* the front door: interactive mathematical orrery of cohesive 3D sculptures around a minimal editorial sanctuary */
+.opening {
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  align-items:center;
+  overflow:hidden;
+  background:color-mix(in srgb,var(--hover-t,var(--algebra)) 26%,var(--bg));
+  transition:background-color var(--move) var(--ease)
+}
+#field {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:pan-y
+}
+.opening-stage {
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  padding-block:88px 32px;
+  pointer-events:none
+}
+.opening-core {
+  display:grid;
+  justify-items:center;
+  text-align:center;
+  gap:20px;
+  max-width:48rem;
+  min-width:0
+}
+.opening-core a,.opening-core button {
+  pointer-events:auto
+}
+.opening-core .row {
+  justify-content:center;
+  gap:8px;
+  margin-top:4px
+}
+.opening h1 {
+  max-width:none;
+  font-size:clamp(2.8rem,6vw,5.4rem);
+  line-height:.96;
+  letter-spacing:-.045em
+}
+.opening-kicker {
+  font-size:.94rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:var(--soft)
+}
+.opening-fallback {
+  width:min(100%,320px);
+  margin-top:24px
+}
+.opening-fallback img {
+  width:100%;
+  height:auto
+}
+@media(max-width:760px) {
+  .opening-stage {
+    padding-block:80px 24px
+  }
+  .opening-core {
+    gap:16px
+  }
+  .opening h1 {
+    font-size:clamp(2.1rem,9.2vw,3.2rem)
+  }
+}
+@media(max-height:500px) and (min-width:761px) {
+  .opening-stage {
+    padding-block:72px 24px
+  }
+  .opening-core {
+    gap:12px
+  }
+  .opening h1 {
+    font-size:2.4rem
+  }
+}
 /* a proof: the words on the left, its mobile in a window of its own on the right, one plane darker */
 .app {
   scrollbar-gutter:auto

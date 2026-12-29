@@ -485,6 +485,9 @@ tour.html 644
 <main id="main">
 <h1 class="sr">Experiences</h1>
 <section class="room" style="--t:var(--analysis);margin-top:-80px">
+<div class="exp-top">
+<a class="btn line random" href="play.html" data-rooms="play tour third">Random experience</a>
+</div>
 <canvas class="paper disc" data-room="one" role="img" aria-label="Gold &amp; blue">
 </canvas>
 <div class="wrap txt">
@@ -495,7 +498,6 @@ tour.html 644
 </div>
 <div class="row">
 <a class="btn" href="play.html">Start</a>
-<a class="btn line random" href="play.html" data-rooms="play tour third">Random experience</a>
 </div>
 </div>
 </section>
@@ -593,6 +595,8 @@ tour.html 644
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=ca5e32">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
+<link rel="preload" href="assets/flat.js?v=860199" as="script">
+<link rel="preload" href="assets/front.js?v=1b78eb" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
 </noscript>
@@ -680,6 +684,10 @@ tour.html 644
 </div>
 </footer>
 <script src="assets/shell.js?v=89edc2">
+</script>
+<script src="assets/flat.js?v=860199">
+</script>
+<script src="assets/front.js?v=1b78eb">
 </script>
 </body>
 </html>

@@ -1,17 +1,15 @@
 <main id="main">
-<section class="opening" id="opening">
-  <div class="wrap opening-grid">
-    <div class="txt">
-      <p class="opening-kicker"><span class="num">{{problems}}</span> problems · <span class="num">{{experiences}}</span> experiences</p>
-      <h1>Open problems in mathematics, and what became of them</h1>
-      <p>Explore the ideas behind proofs and counterexamples, play with the mathematics, and see how the results were checked.</p>
-      <div class="row"><a class="btn" href="problems.html">Browse problems</a><a class="btn line" href="experiences.html">Experiences</a></div>
-      <p class="small"><a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">How results are checked</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a></p>
+<section class="opening" id="opening" data-front='{{front}}'>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="front-tip" aria-hidden="true"></div>
+  <div class="wrap opening-stage">
+    <div class="opening-core">
+      <p class="opening-kicker"><span class="num">{{problems}}</span> problems · <span class="num">{{lean}}</span> in Lean</p>
+      <h1>Open problems<br>in mathematics</h1>
+      <div class="row"><a class="btn line" href="problems.html">Problems</a><a class="btn line" href="experiences.html">Experiences</a>{{random}}</div>
+      <p class="small"><a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">Verification</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a></p>
     </div>
-    <div class="opening-art">
-      <div class="opening-picture" aria-hidden="true">{{object}}</div>
-      {{random}}
-    </div>
+    <noscript><div class="opening-fallback" aria-hidden="true">{{object}}</div></noscript>
   </div>
 </section>
 </main>
