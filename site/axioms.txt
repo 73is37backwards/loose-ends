@@ -45,6 +45,7 @@ DecimalReverse.unbounded_counterexamples: Classical.choice, Quot.sound, propext
 DenseBinary.equal_span_literal_both: Classical.choice, Quot.sound, propext
 DenseBinary.nathanson_problem7_almost_all: Classical.choice, Quot.sound, propext
 DenseBinary.smaller_span_literal_zero: Classical.choice, Quot.sound, propext
+DenseCyclicSums.lu_wang_zhang_conjecture813: Classical.choice, Quot.sound, propext
 DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext

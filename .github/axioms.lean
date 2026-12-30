@@ -1,5 +1,6 @@
 module
 
+import problems.dense_cyclic_sums.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +913,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
+#print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
