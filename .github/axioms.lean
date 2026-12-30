@@ -914,7 +914,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
 
--- Erdős #983: sharp intermediate and unified logarithmic asymptotics
+-- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
 #print axioms Erdos983Intermediate.erdos_983_intermediate
 #print axioms Erdos983Intermediate.erdos_983_prime_multiple
 #print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
@@ -924,3 +924,5 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
 #print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
 #print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
