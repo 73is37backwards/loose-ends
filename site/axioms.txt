@@ -180,6 +180,13 @@ ErdosHall.success_probability: Classical.choice, Quot.sound, propext
 ErdosHall.unequal_tau_impossible: Classical.choice, Quot.sound, propext
 ErdosPrimeTargets.even_factorial_gap_transfer: Classical.choice, Quot.sound, propext
 ErdosPrimeTargets.even_gap_exact: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_real_lower: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_real_upper: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_sharp: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_unique_optimum: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.publishedMertens_proved: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.sharpConstant_historical_improvement: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.sharpConstant_rational_bounds: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_initial_exact: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_occurs_iff: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_recurring_iff: Classical.choice, Quot.sound, propext
