@@ -921,3 +921,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms ErdosSarkozySharp.sharpConstant_rational_bounds
 #print axioms ErdosSarkozySharp.sharpConstant_historical_improvement
 #print axioms ErdosSarkozySharp.publishedMertens_proved
+#print axioms ErdosSarkozySharp.erdos_sarkozy_pointwise_sharp
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem2
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_upper
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_lower
