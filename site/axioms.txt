@@ -39,6 +39,8 @@ CrootBSG.croot_lev_4_9: Classical.choice, Quot.sound, propext
 CrootRestriction.counterexample: Classical.choice, Quot.sound, propext
 DOW.conjecture61: Classical.choice, Quot.sound, propext
 DOW.ncard_leximinOfIndex_two: Classical.choice, Quot.sound, propext
+DeGiorgiCartesian.degiorgi_cartesian_area: Classical.choice, Quot.sound, propext
+DeGiorgiCartesian.degiorgi_literal_conjecture: Classical.choice, Quot.sound, propext
 DecimalReverse.literal_counterexample: Classical.choice, Quot.sound, propext
 DecimalReverse.padded_counterexamples: Classical.choice, Quot.sound, propext
 DecimalReverse.unbounded_counterexamples: Classical.choice, Quot.sound, propext
