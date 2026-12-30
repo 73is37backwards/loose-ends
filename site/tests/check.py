@@ -110,6 +110,21 @@ for s in sorted(slugs):      # rule: threads. What a page draws is a proof that 
     seen = set(T['heads']); todo = list(seen)
     while todo: new = set(D[todo.pop()]['u']) - seen; seen |= new; todo += new
     if seen != {i for i, d in enumerate(D) if d['k'] == 'theorem'}: say('some theorems hold nothing')
+    # The initial reader guide distinguishes an unknown audit from a
+    # completed audit with an empty axiom set, and displays actual axiom chips.
+    headline_reports = [D[i].get("a") for i in T["heads"]]
+    report = re.search(r'<p id="audit-set">(.*?)</p>', (SITE / f'p/{s}-proof.html').read_text())
+    if not report:
+        say("missing initial axiom report")
+    elif any(a is None for a in headline_reports):
+        expected = "Some headlines have no report; the union is unknown." if len(T["heads"]) > 1 else "Axioms not audited for this piece"
+        if report[1] != expected: say("the initial guide confuses an unknown audit with an audited result")
+    elif not any(headline_reports):
+        if report[1] != "No axioms (audited)": say("the initial guide does not show the audited empty axiom set")
+    else:
+        expected = sorted({a for row in headline_reports for a in row})
+        if re.findall(r'<span class="ax-chip">([^<]+)</span>', report[1]) != expected:
+            say("the initial guide omits or adds axioms")
     for d in D:
         if d.get('a') != (None if d.get('private') else trees.AXIOMS.get(d['n'])): say(f"incorrect axiom evidence for {d['n']}")
         if d['n'].split('.')[-1] not in ' '.join(code[d['f']][d['l'] - 1:d['l'] + 3]): say(f'{d["n"]} is not on line {d["l"]} of its file')
