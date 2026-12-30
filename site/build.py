@@ -404,7 +404,12 @@ def front_objects():
     ], ensure_ascii=False, separators=(",", ":"))
 # The front door opens with a live interactive constellation of catalogue objects, and live counts from the same model.
 landing = (HERE / "src/index.html").read_text()
-landing = (landing.replace("{{problems}}", str(n)).replace("{{lean}}", str(count("level", "Headline in Lean")))
+# what became of the problems: each count leads to its part of the list
+fates = "".join(
+    f'<a href="problems.html?outcome={k}"><span class="mark {k.lower()}" aria-hidden="true"></span><span><span class="num">{count("outcome", k)}</span> {word}</span></a>'
+    for k, word in (("Proved", "proved"), ("Refuted", "refuted"), ("Partial", "partial")) if count("outcome", k)
+)
+landing = (landing.replace("{{fates}}", fates).replace("{{problems}}", str(n)).replace("{{lean}}", str(count("level", "Headline in Lean")))
            .replace("{{experiences}}", str(len(ROOMS))).replace("{{object}}", pic(data.COMMON))
            .replace("{{random}}", random_button()).replace("{{front}}", esc(front_objects())))
 write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Explore interactive mathematics, proofs and verification.", extra=("front",), base=FLAT).replace('class="nav"', 'class="nav over"') + landing + FOOT + "</body></html>\n")

@@ -80,6 +80,14 @@
   let pulseIdx = -1, pulseT = 0, nextPulse = 3.2;
   let zone = { cx: 0, cy: 0, rx: 240, ry: 130, hw: 240, hh: 130, l: 0, r: 0, t: 0, b: 0 };
 
+  /* the lines of words, as boxes: the ellipse around all of them leaves out their corners */
+  let words = [];
+  const measureWords = rr => {
+    words = [...core.children].flatMap(e => {
+      const range = document.createRange(); range.selectNodeContents(e);
+      return [...range.getClientRects()].filter(r => r.width > 1).map(r => ({ l: r.left - rr.left, r: r.right - rr.left, t: r.top - rr.top, b: r.bottom - rr.top }));
+    });
+  };
   const measureZone = () => {
     const rr = root.getBoundingClientRect(), cc = core.getBoundingClientRect();
     const mobile = W < 760;
@@ -90,6 +98,7 @@
       hw: mobile ? W : cc.width / 2 + 22, hh: cc.height / 2 + (mobile ? 20 : 16),
       l: l - 10, r: l + cc.width + 10, t: t - 10, b: t + cc.height + 10
     };
+    measureWords(rr);
   };
 
   const buildDust = () => {
@@ -113,9 +122,12 @@
   const placeBodies = () => {
     measureZone();
     buildDust();
-    const mobile = W < 760, count = Math.min(DATA.length, mobile ? 8 : DATA.length);
+    const mobile = W < 760;
     const baseR = mobile ? Math.max(28, Math.min(36, W * .09)) : Math.max(44, Math.min(62, Math.min(W, H) * .067));
     const topLim = mobile ? 72 : 84;
+    /* no more figures than there is room for around the words: on a phone each row needs its height, elsewhere each figure a square of three radii */
+    const free = W * (H - topLim) - Math.PI * (zone.rx + 12) * (zone.ry + 12), rows = [zone.cy - zone.hh - topLim, H - zone.cy - zone.hh].map(room => room > baseR * 2);
+    const count = Math.min(DATA.length, mobile ? 8 : Math.max(4, Math.floor(free / (baseR * 3) ** 2)));
     bodies.length = 0;
 
     if (mobile) {
@@ -123,6 +135,7 @@
       const half = Math.ceil(count / 2);
       for (let i = 0; i < count; i++) {
         const d = DATA[i], topRow = i < half, k = topRow ? i : i - half, m = topRow ? half : count - half;
+        if (!rows[topRow ? 0 : 1]) continue;
         const z = .84 + (i % 3) * .12;
         const r = baseR * (.86 + .16 * z);
         const tx = (k + .5) * (W / m), ty = (topRow ? topY : botY) + (k % 2 ? -10 : 10);
@@ -257,6 +270,18 @@
         }
       }
 
+      /* No line of words is covered: a figure goes round the box of each, as it is seen */
+      if (!isDragged) {
+        const [sx, sy] = screenOf(A);
+        for (const w of words) {
+          const dx = sx - lim(sx, w.l, w.r), dy = sy - lim(sy, w.t, w.b), d = Math.hypot(dx, dy), pen = Ar + 10 - d;
+          if (pen <= 0 || d < .001) continue;
+          const nx = dx / d, ny = dy / d, push = initial ? pen : Math.min(pen * .5, 9), vn = A.vx * nx + A.vy * ny;
+          A.x += nx * push; A.y += ny * push;
+          if (vn < 0) { A.vx -= 1.58 * vn * nx; A.vy -= 1.58 * vn * ny; }
+        }
+      }
+
       /* Viewport boundary cushion */
       if (!isDragged) {
         if (A.x < Ar + 10) { A.x = Ar + 10; if (A.vx < 0) A.vx = Math.abs(A.vx) * .84; }
@@ -371,11 +396,12 @@
     /* 2. Ambient spontaneous harmonic pulse when idle */
     if (!still && hot === -1 && !drag && !hold) {
       if (elapsed > nextPulse && bodies.length) {
-        pulseIdx = Math.floor((elapsed * 3.7) % bodies.length);
+        const from = bodies[Math.floor((elapsed * 3.7) % bodies.length)];
+        pulseIdx = from.i;
         pulseT = 0;
         nextPulse = elapsed + 5.2;
-        const [px, py] = screenOf(bodies[pulseIdx]);
-        ripples.push({ x: px, y: py, u: 0, max: bodies[pulseIdx].r * 2.6, w: 1.2, delay: 0 });
+        const [px, py] = screenOf(from);
+        ripples.push({ x: px, y: py, u: 0, max: from.r * 2.6, w: 1.2, delay: 0 });
       }
       if (pulseIdx >= 0) {
         pulseT += dt / 1.5;

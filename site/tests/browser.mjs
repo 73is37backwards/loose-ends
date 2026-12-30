@@ -60,6 +60,12 @@ use('door', { ...SIZES.desktop, own: true }, 'experiences.html', async (t, ok) =
   ok(await t.js(`location.pathname.split('/').pop()`) === 'index.html', 'the name does not return home');
   const ways = await t.js(`[...document.querySelectorAll('main a:not(.random)')].map(a=>a.getAttribute('href'))`);
   ok(ways.includes('experiences.html') && ways.includes('problems.html') && ways.some(x=>x.endsWith('/REVIEW.md')) && ways.some(x=>x.endsWith('/CONTRIBUTING.md')), 'the front door has no complete navigation: ' + ways);
+  /* each count is what its part of the list shows, together they are all, and one button is filled. rule: front-answer */
+  const fates = await t.js(`[...document.querySelectorAll('.opening-fates a')].map(a=>[a.getAttribute('href'),+a.querySelector('.num').textContent])`), all = +(await t.js(`document.querySelector('.opening-kicker .num').textContent`));
+  ok(fates.length === 3 && fates.reduce((a, [, n]) => a + n, 0) === all, 'the counts of the front door do not add up: ' + fates + ' of ' + all);
+  ok(await t.js(`[...document.querySelectorAll('main .btn:not(.line)')].map(e=>e.getAttribute('href')).join()`) === 'experiences.html', 'the filled button of the front door is not the way to the experiences');
+  for (const [to, n] of fates) { await t.go(to, 500); const k = await t.js(`document.querySelectorAll('.card:not([hidden])').length`); ok(k === n, `${to} shows ${k} problems, and the front door says ${n}`); }
+  await t.go('index.html', 300);
   for (const [w, h] of [[2560, 1300], [1440, 860], [1024, 700], [768, 1024], [390, 844], [320, 568], [844, 390]]) {
     await t.S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(250);
     const [a,b,c,show] = await t.js(`(()=>{const L=['.nav','main h1','main .row'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.bottom]});const f=document.querySelector('#field');return [...L,!!f&&f.width>0&&f.height>0]})()`);

@@ -4,7 +4,7 @@ The rules every page follows. Each one marked ✓ has a name, and a test in `tes
 
 ## Idea
 
-The site is made of points, lines and flat paper, like the mathematics in it. Nothing shines, floats or glows. Colour is a plane, never a gradient.
+The site is made of points, lines and flat paper, like the mathematics in it. Nothing glows. Colour is a plane, never a gradient. The objects in space are the exception that is made on purpose: they have light and volume, and on [the front door](#the-front-door) they float. Elsewhere nothing floats as decoration.
 
 ## The journal page: order of attention
 
@@ -124,7 +124,7 @@ second column.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
-- ✓ `rest` At rest nothing is drawn, except the circle, the flower of numbers and the wheels under the board, which never stop turning, and the squares that go up and down in three scenes of the house. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
+- ✓ `rest` At rest nothing is drawn, except the figures of the front door, the threads of the page that does not exist, the circle, the flower of numbers and the wheels under the board, which never stop, and the squares that go up and down in three scenes of the house. The flower waits while one of its numbers is explained. A drawing has one loop, whatever is touched while it draws.
 - ✓ `explain` What is explained when the pointer rests on it waits for .075s, so that on the way across a drawing nothing starts.
 - ✓ `still-mouse` Only a mouse that moves points at something. The page that scrolls under it does not, and while a drawing changes it answers to nothing: what is pointed at is shown when every part has its place and its colour, and comes back before the next change.
 - ✓ `in-place` A page that opens in the middle, after a reload or on the way back, opens as it would be if one had read down to there. Nothing of what is above is played.
@@ -142,7 +142,7 @@ second column.
 ## Words
 
 - The first screen says which problem it is, who asked it and what happened to it.
-- The front door, `index.html`, says what the site is, with counts, a mathematical object and ways to the experiences, problems, review and contribution. On small screens the drawing follows the words rather than hiding them. Each experience has its own address.
+- The front door, `index.html`, says that these were open problems and what became of them. Each experience has its own address.
 - ✓ `home-link` The name of the site returns to the front door. A separate “Random experience” action on the front door and the experiences list opens an experience at random, never the last one when another is available.
 - ✓ `over` No words lie over a drawing, and nothing lies over the bar. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
 - A drawing says what it is. A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
@@ -156,6 +156,18 @@ second column.
 - The brand links home with a quiet `Beta` indicator beside the site name while the site is in beta; verification scope remains per-result.
 - ✓ `shared-links` A link that is shared shows its question and a picture of the page itself, not a poster made for the occasion.
 - ✓ `lost-page` An address that does not exist opens a page with the same style, a thread that leads nowhere, and the ways back.
+
+## The front door
+
+The words stand still in the middle, and the figures of the problems float around them. Only here, and on the page that does not exist, do things move for the pleasure of it, so there are rules for that.
+
+- ✓ `front-answer` The first screen says what the site has, in this order: how many questions, that they have answers, how many were proved, refuted and settled in part, and where to go. Each of the three counts leads to its part of the list. All the numbers come from the catalogue. One button is filled, the one that leads to the experiences.
+- ✓ `front-figures` Every figure is the object of a problem, the same picture as on its card, without its shadow on the floor. Pointed at, it says the question; pressed, it opens its page. Nothing floats that is not a problem.
+- The figures have weight. They drift, push each other away without overlapping, and can be thrown. A hand that is held where there is nothing gathers them, and lets them go with a wave. What a push leaves behind, a spark, a ring or a trail, is a thin line that is gone in less than a second.
+- ✓ `front-words` No figure floats over a line of words: it goes round it. Where there is no room there are fewer figures, or none. Only a hand can bring one there, and it leaves as soon as it is let go.
+- The circles, the dots and the threads behind the figures are one plane of ink, so faint that nobody reads them as a drawing.
+- With less movement every figure stays at its place, and can still be pointed at and opened.
+- The page that does not exist is its sister: the same circles and dots, and two threads that a hand can tie.
 
 ## The board and its house
 

@@ -3059,6 +3059,27 @@ tbody tr:nth-child(odd) {
   letter-spacing:.01em;
   color:var(--soft)
 }
+.opening .ways {
+  white-space:nowrap
+}
+.opening-fates {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0 24px;
+  font-size:1.125rem;
+  font-weight:500
+}
+.opening-fates a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:40px;
+  text-decoration-color:transparent
+}
+.opening-fates a:hover {
+  text-decoration-color:currentColor
+}
 .opening-fallback {
   width:min(100%,320px);
   margin-top:24px
@@ -3076,6 +3097,10 @@ tbody tr:nth-child(odd) {
   }
   .opening h1 {
     font-size:clamp(2.1rem,9.2vw,3.2rem)
+  }
+  .opening-fates {
+    column-gap:16px;
+    font-size:1rem
   }
 }
 @media(max-height:500px) and (min-width:761px) {
