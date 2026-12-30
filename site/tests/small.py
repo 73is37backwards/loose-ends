@@ -357,6 +357,17 @@ def everything():
         audit.write_text(audit.read_text() + "Theta.end:\n")
         result = run(w, "build.py"); assert result.startswith("(0)"), result
         assert '<p id="audit-set">No axioms (audited)</p>' in (w / "site/p/theta-proof.html").read_text()
+        # The reader must be able to advance from the virtual root when
+        # there are two independent headline theorems and no dependencies.
+        (w / "problems/theta/lean/one.lean").write_text(
+            "namespace Theta\ntheorem end : True := trivial\n"
+            "theorem second : True := trivial\nend Theta\n")
+        axioms_file = w / ".github/axioms.lean"
+        axioms_file.write_text(axioms_file.read_text() + "#print axioms Theta.second\n")
+        result = run(w, "build.py"); assert result.startswith("(0)"), result
+        tree = json.loads((w / "site/assets/t/theta.json").read_text())
+        assert len(tree["heads"]) == 2 and sum(d["k"] == "theorem" for d in tree["all"]) == 2, tree
+        assert 'id="next">Next</button>' in (w / "site/p/theta-proof.html").read_text()
         h = (Path(d) / "h").resolve(); make(h, [KAPPA, LINE, (HELD, "", "kappa | not yet\n")]); out["add.py leaves alone what is held"] = run(h, "add.py") + ("" if (h / T).read_text() == PROBLEMS else "\nIT WROTE")
         o = (Path(d) / "o").resolve(); make(o, OWN); out["every problem has its object"] = run(o, "build.py") + "\n" + re.search(r"<h1>.*", (o / "site/problems.html").read_text())[0]
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")

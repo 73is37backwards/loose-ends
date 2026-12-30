@@ -25,6 +25,10 @@ eq("half-open brackets", re.sub("<[^>]*>", "", tex.mathml(r"[\frac12,1)")), "[12
 eq("raw word ends at its closing brace", tex.tokens(r"\text{is odd} x"), [r"\text", "{", "i", "s", " ", "o", "d", "d", "}", "x"])
 grouped = tex.mathml(r"(\frac12)^2")
 eq("power of a bracketed fraction is a superscript", ("<msup>" in grouped, "<mover>" in grouped), (True, False))
+eq("a root index keeps its slash in display math", bars(r"\sqrt[1/2]{x}/3", True), r"\frac{\sqrt[1/2]{x}}{3}")
+eq("nested parentheses do not close an outer bar", bars(r"a/|(|x|)|"), r"\frac{a}{|(|x|)|}")
+eq("an absolute value with one term is a divisor", bars(r"a/|x|"), r"\frac{a}{|x|}")
+eq("strip an outer grouping but keep the nested ordered pair", bars(r"((a,b))/c"), r"\frac{(a,b)}{c}")
 for t in (r"\alpha/", r"{a", r"a}", r"\nothing"):
     try: tex.mathml(t); eq("a broken formula: " + t, "a formula", "an error")
     except (AssertionError, ValueError): pass

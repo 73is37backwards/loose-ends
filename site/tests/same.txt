@@ -157,3 +157,4 @@ os.cpu_count()⟦or→and⟧1 | the same
 for s in argv[⟦1→2⟧:]: kept(s) | the one left out is read a moment later
 for (let turn = 0, idle = 0; turn < ⟦40→41⟧ && idle < 6 && best; turn++) | one extra heuristic sweep, not a geometric rule: only a strictly better crossing count is kept
 : Math.min(room[k⟦+→-⟧1], held[k]); | held positions are strictly increasing, so the minimum is held[k]; the unread predecessor is Infinity, except index zero, where room[0] is not used because held[0] is set
+Math.max(row.get(c) || ⟦0→1⟧, row.get(i) + 1) | the candidate row is at least one, so either initial default gives exactly the same maximum

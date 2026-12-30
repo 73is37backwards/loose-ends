@@ -207,6 +207,26 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   /* a tree crosses nothing and its threads to the bar are plumb; so is a diamond; two that need the same two cross once */
   const T = [[1, 2], [3, 4], [5], [], [], []]; { const r = look('a tree', [0, 1, 2, 3, 4, 5], 0, i => T[i], true); eq([r.crossings, r.plumb], [0, 1]); }
   { const D = [[1, 2], [3], [3], []], r = look('a diamond', [0, 1, 2, 3], 0, i => D[i], true); eq([r.crossings, r.x.get(0).toFixed(3) === r.x.get(3).toFixed(3)], [0, true]); } { const K = [[1, 2], [3, 4], [3, 4], [], []]; eq(look('two and two', [0, 1, 2, 3, 4], 0, i => K[i], true).crossings, 1); }
+  /* Looking down as well as up lets this shared pair of dependencies pass the longer branch without crossings. */
+  { const D = [[1, 3, 4], [2, 3, 4], [], [], []]; eq(look('alternating sweeps', [0, 1, 3, 4, 2], 0, i => D[i], true).crossings, 0); }
+  /* An isolated top follows its one-to-one thread with weight 3, against the .06 pull towards the middle. */
+  { const D = [[1], [2, 3], [3, 4], [], []], { x } = Y.layers([0, 1, 2, 3, 4], 0, i => D[i]);
+    assert(Math.abs(x.get(1)) > .1, 'the test must have a nontrivial pull');
+    assert(Math.abs(x.get(0) * 3.06 - x.get(1) * 3) < 1e-8, 'a one-to-one thread has the wrong pull');
+  }
+  /* Every free rod in a chain must be visited in every relaxation sweep, including the two ends. */
+  { const vm = require('vm'), writes = [];
+    class Tracked extends Float64Array {
+      constructor(...args) { super(...args); const count = Array(this.length).fill(0); writes.push(count);
+        return new Proxy(this, { get(t, k) { const v = Reflect.get(t, k, t); return typeof v === 'function' ? v.bind(t) : v; },
+          set(t, k, v) { if (typeof k === 'string' && /^\d+$/.test(k)) count[Number(k)]++; return Reflect.set(t, k, v, t); } });
+      }
+    }
+    const module = { exports: {} }; vm.runInNewContext(fs.readFileSync(at('layers.js'), 'utf8'), { module, Float64Array: Tracked });
+    const D = [[1], [2], []]; module.exports.layers([0, 1, 2], 0, i => D[i]);
+    const [a, b, c, sleeve] = writes.at(-2); // x, just before far; three free rods and the tied sleeve
+    assert(a > sleeve && a === b && b === c, 'a free rod is skipped by the relaxation');
+  }
   eq(look('a single piece', [7], 7, () => [], true).crossings, 0); /* long threads to one piece run in one trunk */ { const L = [[1, 4], [2, 4], [3, 4], [4], []], { lanes } = Y.layers([0, 1, 2, 3, 4], 0, i => L[i]); eq([lanes.get('0,4').slice(1), lanes.get('0,4').slice(2)], [lanes.get('1,4'), lanes.get('2,4')]); }
   for (let k = 0; k < 60; k++) { const n = 4 + rnd(26), U = Array.from({ length: n }, (_, i) => Array.from({ length: n - i - 1 }, (_, j) => i + 1 + j).filter(() => rnd(n) < 2)), seen = new Set([0]); for (const i of seen) for (const c of U[i]) seen.add(c); look('by chance ' + k, [...seen], 0, i => U[i], true); }
   /* and every proof there is */
