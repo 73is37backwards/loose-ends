@@ -926,3 +926,5 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
 #print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
 #print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic

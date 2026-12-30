@@ -3,7 +3,7 @@ module
 public import problems.erdos_0983.lean.Asymptotic
 public import problems.erdos_0983.lean.PrimeMultiple
 public import problems.erdos_0983.lean.phase.Combined
-public import problems.erdos_0983.lean.growth.PolyAll
+public import problems.erdos_0983.lean.growth.FullExact
 @[expose] public section
 
 open Filter Real

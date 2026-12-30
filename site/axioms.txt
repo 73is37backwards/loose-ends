@@ -166,6 +166,8 @@ Erdos835.two_fixed_count: Classical.choice, Quot.sound, propext
 Erdos835.types16_admissible: Classical.choice, Quot.sound, propext
 Erdos835.types18_admissible: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.Growth.erdos_983_critical_exact: Classical.choice, Quot.sound, propext
+Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent: Classical.choice, Quot.sound, propext
+Erdos983Intermediate.Growth.erdos_983_full_logarithmic: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.Growth.erdos_983_polynomial_exact: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.Growth.erdos_983_supercritical_exact: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.Growth.erdos_983_unified_divergent: Classical.choice, Quot.sound, propext
