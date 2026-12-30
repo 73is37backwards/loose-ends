@@ -13,7 +13,7 @@ attains its minimum among $C^1$ maps $u:B\to\mathbb{R}^k$, where the sum runs ov
 
 ## Prior work
 
-[Bellettini–Kholmatov](https://doi.org/10.1007/s11565-026-00732-2) treated one dimension and one codimension. [Continolo–Lorenzini–Scala–Scianna](https://cvgmt.sns.it/paper/7826/) established the one-dimensional case for every codimension; [Bellettini–Kholmatov–Mantegazza](https://cvgmt.sns.it/paper/8276/) and [Barchiesi–Mantegazza](https://cvgmt.sns.it/paper/8297/) established the scalar case in every dimension. The remaining case $n,k\ge2$ is settled by a uniformly convex surrogate, a radius-independent small-gradient estimate and global supporting planes of the original area integrand. No earlier equivalent vector result was located; this is not a priority guarantee.
+[Bellettini–Kholmatov](https://doi.org/10.1007/s11565-026-00732-2) treated one dimension and one codimension. [Continolo–Lorenzini–Scala–Scianna](https://cvgmt.sns.it/paper/7826/) established the one-dimensional case for every codimension; [Bellettini–Kholmatov–Mantegazza](https://cvgmt.sns.it/paper/8276/) and [Barchiesi–Mantegazza](https://cvgmt.sns.it/paper/8297/) established the scalar case in every dimension. The remaining case $n,k\ge2$ is settled by a uniformly convex surrogate, a radius-independent small-gradient estimate and global supporting planes of the original area integrand. [Wang](https://doi.org/10.5281/zenodo.25796282) later posted an overlapping proof (30 December 2026, 14:28 UTC) with additional $W^{1,1}$ and $W^{2,p}$ claims, after [our PR](https://github.com/73is37backwards/loose-ends/pull/157) at 02:17 UTC. No earlier equivalent was located; priority is provisional.
 
 ## Verification and files
 
