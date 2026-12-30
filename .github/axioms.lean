@@ -1,5 +1,6 @@
 module
 
+import problems.moreira_versteegen_sumset_growth.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +913,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Moreira–Versteegen: all-k individual growth of infinite sumsets
+#print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96_strong
+#print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96

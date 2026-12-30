@@ -394,6 +394,8 @@ MomentCurve4.threshold_test: Classical.choice, Quot.sound, propext
 MonotoneStability.exists_not_convex_add_lipschitz_add_bounded: Classical.choice, Quot.sound, propext
 MonotoneStability.exists_unstable: Classical.choice, Quot.sound, propext
 MonotoneStability.not_stable: Classical.choice, Quot.sound, propext
+MoreiraVersteegenGrowth.moreira_versteegen_q96: Classical.choice, Quot.sound, propext
+MoreiraVersteegenGrowth.moreira_versteegen_q96_strong: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_both_directions: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_directed_comparison: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_problem9_normalized: Classical.choice, Quot.sound, propext
