@@ -11,7 +11,7 @@ Yes, uniformly in $k$, the sequence and $Y$. The threshold $1/2$ is asymptotical
 
 ## Prior work
 
-[Müyesser–Pokrovskiy (2025)](https://doi.org/10.1007/s00222-025-01328-x), Theorem 1.4, treats distinct input sets. [Hou–Hu–Wang](https://arxiv.org/abs/2612.18393) and [Di–Peng](https://arxiv.org/abs/2612.26628) allow repetitions with consecutive $Y$. The source's Corollary 8.11 uses a larger support threshold and prescribed output. The prime-modulus case is classical; no earlier equivalent general solution was located.
+[Müyesser–Pokrovskiy (2025)](https://doi.org/10.1007/s00222-025-01328-x), Theorem 1.4, treats distinct input sets. [Hou–Hu–Wang](https://arxiv.org/abs/2612.18393) and [Di–Peng](https://arxiv.org/abs/2612.26628) allow repetitions with consecutive $Y$. The source's Corollary 8.11 uses a larger support threshold and prescribed output. The prime-modulus case is classical. A [second proof](https://github.com/2217173240/lu-wang-zhang-distinct-sums-lean4/pull/1), with a claimed premise-free Lean formalization, was publicly posted on 30 December 2026 at 07:02 UTC, after [our PR](https://github.com/73is37backwards/loose-ends/pull/159) at 04:42 UTC. No earlier equivalent was located; this observed chronology does not establish absolute priority.
 
 ## Verification and files
 
