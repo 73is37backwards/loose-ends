@@ -1,5 +1,6 @@
 module
 
+import problems.pomerance_prime_support.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +913,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Pomerance (1979): refined prime-support bound and the companion conjecture
+#print axioms Pomerance.eventual_square_bound
+#print axioms Pomerance.companion_from_published_run
+#print axioms Pomerance.original_quantitative_companion

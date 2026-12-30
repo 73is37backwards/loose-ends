@@ -554,6 +554,9 @@ PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path: Classical.choice, Quot
 PiecewiseRamsey.half_classification_chord: Classical.choice, Quot.sound, propext
 PiecewiseRamsey.rational_families_near_iff_no_cyclic_path: Classical.choice, Quot.sound, propext
 PiecewiseRamsey.rational_reconfiguration_criterion: Classical.choice, Quot.sound, propext
+Pomerance.companion_from_published_run: Classical.choice, Quot.sound, propext
+Pomerance.eventual_square_bound: Classical.choice, Quot.sound, propext
+Pomerance.original_quantitative_companion: Classical.choice, Quot.sound, propext
 PowerMeanStability.Approx.close: Classical.choice, Quot.sound, propext
 PowerMeanStability.stability_of_power_means: Classical.choice, Quot.sound, propext
 PrimeLift.sharp_prime_power: Classical.choice, Quot.sound, propext
