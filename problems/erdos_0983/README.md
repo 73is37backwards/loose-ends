@@ -14,14 +14,10 @@ In particular $f(\lfloor\lambda\pi(n)\rfloor,n)\sim eL$ for fixed $\lambda>1$. F
 For $1/2<a<1$, define
 $$\Psi(a)=\max_{d\in\mathbb N,\ d\ge3}\frac{1-a-1/d}{d-2}.$$
 The full exponent profile is
-$$
-\Phi(a)=\begin{cases}
-1/2&0\le a\le1/3,\\
-(5-9a)/4&1/3\le a\le7/15,\\
-2/3-a&7/15\le a\le1/2,\\
-\Psi(a)&1/2<a<1.
-\end{cases}
-$$
+- $\Phi(a)=1/2$ for $0\le a\le1/3$;
+- $\Phi(a)=(5-9a)/4$ for $1/3\le a\le7/15$;
+- $\Phi(a)=2/3-a$ for $7/15\le a\le1/2$;
+- $\Phi(a)=\Psi(a)$ for $1/2<a<1$.
 For any fixed $0\le\alpha<1$ and $t=n^{\alpha+o(1)}$, we prove $\log f(k,n)/\log n\to\Phi(\alpha)$. In the whole range $k=o(n)$, without any convergence assumption on $t$ or the parameter ratios, we have
 $$\log f(k,n)\sim\max\{\log L,\log S,X\Phi(1-S/X)\}.$$
 Here $\Phi(1)=0$ by continuity. Since $\Psi(1-\delta)\sim\delta^2/4$ as $\delta\to0^+$, the formula specializes to $\log f\sim\max\{\log L,\log S,H/4\}$ if $S=o(X)$. If $H/L\to\gamma>0$, then $\log f/L\to\max\{1/2,\gamma/4\}$. This determines the leading logarithmic asymptotic throughout the range posed by Erdős; a multiplicative asymptotic equivalent for $f$ itself outside the narrower range remains open.
