@@ -352,6 +352,11 @@ def everything():
         for i, (k, change) in enumerate({"add.py draws what is new, old or lost": [(O, "", DEF.format("delta")), (O, "=> 3", "=> 4"), ("site/assets/o/alpha-dark.avif", "", None)], "add.py draws nothing": [], "add.py stops when the drawing fails": [(O, "", DEF.format("zeta"))]}.items()): x = (Path(d) / f"d{i}").resolve(); make(x, change); out[k] = run(x, "add.py")
         w = (Path(d) / "wait").resolve(); make(w, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "A program.", "[Kappa](../kappa/)"), ("site/results.txt", "extends [gamma](problems/gamma) | part |\n", "- | part |\n| [Kappa](problems/kappa/) | So | lean: Lean | extends [gamma](problems/gamma) | new |\n"), ("problems/theta/lean/one.lean", "  have := Iota.Only.yes\n", "")]); out["a new problem waits"] = "\n".join([run(w, "build.py"), *(m[0] for s in ("beta", "gamma") for m in re.finditer(r"[^<>]*<a href=\"[^\"]*kappa[^\"]*\">[^<]*</a>", (w / f"site/p/{s}.html").read_text())), f"in the list: {'kappa' in (w / 'site/problems.html').read_text()}, a page: {(w / 'site/p/kappa.html').exists()}"])
         out["a proof of one theorem"] = re.search(r'<meta name="description"[^>]*>', (w / "site/p/theta-proof.html").read_text())[0]
+        # A completed empty audit is not the same as a missing report.
+        audit = w / "site/axioms.txt"
+        audit.write_text(audit.read_text() + "Theta.end:\n")
+        result = run(w, "build.py"); assert result.startswith("(0)"), result
+        assert '<p id="audit-set">No axioms (audited)</p>' in (w / "site/p/theta-proof.html").read_text()
         h = (Path(d) / "h").resolve(); make(h, [KAPPA, LINE, (HELD, "", "kappa | not yet\n")]); out["add.py leaves alone what is held"] = run(h, "add.py") + ("" if (h / T).read_text() == PROBLEMS else "\nIT WROTE")
         o = (Path(d) / "o").resolve(); make(o, OWN); out["every problem has its object"] = run(o, "build.py") + "\n" + re.search(r"<h1>.*", (o / "site/problems.html").read_text())[0]
         c = (Path(d) / "c").resolve(); make(c, [("problems/kappa/README.md", "", NEW), ("problems/beta/README.md", "", None)]); out["add.py with mistakes"] = run(c, "add.py") + ("" if (c / T).read_text() == PROBLEMS else "\nIT WROTE")

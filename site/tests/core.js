@@ -182,6 +182,13 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
     M.stages.forEach((s, k) => { const before = on; on = [...on, ...s.pairs]; const reach = L => { const lit = new Set(L.map(([x, y]) => rect(x, y))); for (let more = true; more;) { more = false; for (const [x, y] of L) for (const [u, v] of [[x, y], [y, x]]) for (let z = 0; z < n; z++) if (z !== x && z !== y) { const a = rect(u, z), b = rect(v, z); if (b && !lit.has(b) && (a === '' || lit.has(a))) { lit.add(b); more = true; } } } return lit; }; if (s.pairs.length === 1) { const r = rect(...s.pairs[0]); assert(r === '' || reach(before).has(r), 'a pair wakes up in the dark'); } else eq(rect(...s.pairs[0]), rect(...s.pairs[1])); if (k % 4 === 0 || k === M.stages.length - 1) { eq(s.left, n - rank(n, on)); const lit = reach(on); eq(g.list.map((_, w) => M.when[w] >= 0 && M.when[w] <= k), g.list.map(w => lit.has(named(w))));
       const F = Float64Array.from({ length: n }, () => chance() - .5), out = M.allow(F, t => +(t <= k)); for (const [x, y] of on) for (const v of tied(x, y, out)) assert(Math.abs(v) < 1e-9, 'a tie does not hold'); assert(Math.abs(out.reduce((a, v, c) => a + v * (F[c] - v), 0)) < 1e-9, 'more of the movement goes than has to'); eq([...M.allow(F, () => 0)], [...F]); const half = M.allow(F, t => t <= k ? .5 : 0); half.forEach((v, c) => assert(Math.abs(v - (F[c] + out[c]) / 2) < 1e-9)); } });
   }
+  /* Gram–Schmidt must include the first square even when it is the only overlap between two equations. */
+  { const m = new H.Moves(new H.House(2), Array(8).fill(O));
+    m.tie(Float64Array.of(1, 0, 0, 0, 0, 0, 0, 0), 0);
+    m.tie(Float64Array.of(1, 1, 0, 0, 0, 0, 0, 0), 1);
+    eq(m.Q.length, 2); eq([...m.Q[1].q], [0, 1, 0, 0, 0, 0, 0, 0]);
+    eq([...m.allow(Float64Array.of(3, 5, 7, 0, 0, 0, 0, 0), () => 1)], [0, 0, 7, 0, 0, 0, 0, 0]);
+  }
   done('the house: windows, light round by round, dots, pairs that cross, ways to 37 and ties, all worked out again from the rules');
 }
 
@@ -210,5 +217,12 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   for (let k = 0; k < 300; k++) { const n = 2 + rnd(7), d = .5 + rnd(9) / 6, X = Array.from({ length: n }, () => rnd(100) / 10).sort((a, b) => a - b), S = Y.spread(X, d, 0, 10), e = Math.min(d, 10 / (n - 1)), fits = L => L.every((x, i) => x >= -1e-9 && x <= 10 + 1e-9 && (!i || x - L[i - 1] >= e - 1e-9)), cost = L => L.reduce((s, x, i) => s + (x - X[i]) ** 2, 0); assert(fits(S), 'too near'); for (let q = 0; q < 200; q++) { const a = rnd(n), b = a + rnd(n - a), m = (rnd(2) ? 1 : -1) * .01, M = S.map((x, i) => i >= a && i <= b ? x + m : x); if (fits(M)) assert(cost(M) > cost(S) - 1e-9, 'moved more than has to be'); } }
   /* a thread through its places: whole, without a step or a corner, always upwards; a straight run is one part */
   for (const [P, tied] of [[[[0, 9], [0, 6], [0, 3], [5, 0]]], [[[0, 9], [4, 6], [4, 3], [1, 0]]], [[[2, 5], [2, 0]], true], [[[1, 9], [3, 5], [3, 1]], true]]) { const L = []; Y.through(P, (...a) => L.push(a), tied); eq([L[0].slice(0, 2), L.at(-1).slice(6)], [P[0], P.at(-1)]); L.forEach((c, k) => { assert(c[1] > c[3] && c[3] >= c[5] && c[5] > c[7], 'a thread turns back'); if (!k) return; const o = L[k - 1]; eq(c.slice(0, 2), o.slice(6)); assert(Math.abs(c[2] - c[0]) < 1e-9 && Math.abs(o[6] - o[4]) < 1e-9, 'a thread has a corner'); }); } { let n = 0; Y.through([[0, 9], [0, 6], [0, 3], [0, 0]], () => n++); eq(n, 1); }
+  /* A free end bends into its destination; a tied end and an intermediate join have a vertical tangent. */
+  for (const tied of [false, true]) {
+    const L = []; Y.through([[0, 10], [4, 5], [8, 0]], (...a) => L.push(a), tied);
+    eq(L.length, 2); eq(L[0].slice(4, 6), [4, 7.5]);
+    assert(Math.abs(L[1][5] - (tied ? 2.5 : 2.1)) < 1e-12, 'the end tangent has the wrong height');
+    assert(Math.abs(L[1][4] - (tied ? 8 : 6.88)) < 1e-12, 'the end tangent has the wrong direction');
+  }
   done('the whole proof: rows, lanes, trunks, crossings and threads');
 }

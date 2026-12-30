@@ -21,6 +21,10 @@ for t, m in roots.items(): eq("the strut of " + t, m.count(tex.STRUT + "</msqrt>
 eq("a root over a fraction needs none", tex.STRUT in tex.mathml(r"\sqrt{a/b}"), False)
 grown = tex.mathml(r"f(\frac x2)+g(y)"); eq("only brackets round a fraction grow", (grown.count('<mo>(</mo>'), grown.count('<mo stretchy="false">(</mo>')), (1, 1))
 eq("half-open brackets", re.sub("<[^>]*>", "", tex.mathml(r"[\frac12,1)")), "[12,1)"); eq("words keep their spaces", "is odd" in tex.mathml(r"n\text{ is odd}"), True)
+# A raw word keeps its interior spaces, but the following math does not.
+eq("raw word ends at its closing brace", tex.tokens(r"\text{is odd} x"), [r"\text", "{", "i", "s", " ", "o", "d", "d", "}", "x"])
+grouped = tex.mathml(r"(\frac12)^2")
+eq("power of a bracketed fraction is a superscript", ("<msup>" in grouped, "<mover>" in grouped), (True, False))
 for t in (r"\alpha/", r"{a", r"a}", r"\nothing"):
     try: tex.mathml(t); eq("a broken formula: " + t, "a formula", "an error")
     except (AssertionError, ValueError): pass
