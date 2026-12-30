@@ -180,6 +180,8 @@ ErdosHall.success_probability: Classical.choice, Quot.sound, propext
 ErdosHall.unequal_tau_impossible: Classical.choice, Quot.sound, propext
 ErdosPrimeTargets.even_factorial_gap_transfer: Classical.choice, Quot.sound, propext
 ErdosPrimeTargets.even_gap_exact: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_linear_counterfamily: Classical.choice, Quot.sound, propext
+ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation: Classical.choice, Quot.sound, propext
 ErdosSarkozySharp.erdos_sarkozy_partIII_problem10: Classical.choice, Quot.sound, propext
 ErdosSarkozySharp.erdos_sarkozy_partIII_stronger: Classical.choice, Quot.sound, propext
 ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_lower: Classical.choice, Quot.sound, propext
