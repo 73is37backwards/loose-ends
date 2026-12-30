@@ -165,6 +165,9 @@ Erdos835.symmetry_order_five: Classical.choice, Quot.sound, propext
 Erdos835.two_fixed_count: Classical.choice, Quot.sound, propext
 Erdos835.types16_admissible: Classical.choice, Quot.sound, propext
 Erdos835.types18_admissible: Classical.choice, Quot.sound, propext
+Erdos983Intermediate.Phase.erdos_983_combined: Classical.choice, Quot.sound, propext
+Erdos983Intermediate.Phase.erdos_983_phase_power: Classical.choice, Quot.sound, propext
+Erdos983Intermediate.Phase.erdos_983_superpolylog: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_intermediate: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_prime_multiple: Classical.choice, Quot.sound, propext
 ErdosHall.badPast_probability: Classical.choice, Quot.sound, propext

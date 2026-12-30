@@ -917,3 +917,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 -- Erdős #983: sharp asymptotic for polylogarithmic excess
 #print axioms Erdos983Intermediate.erdos_983_intermediate
 #print axioms Erdos983Intermediate.erdos_983_prime_multiple
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined

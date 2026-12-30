@@ -2,6 +2,7 @@ module
 
 public import problems.erdos_0983.lean.Asymptotic
 public import problems.erdos_0983.lean.PrimeMultiple
+public import problems.erdos_0983.lean.phase.Combined
 @[expose] public section
 
 open Filter Real
