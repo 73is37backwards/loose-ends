@@ -13,7 +13,7 @@ More strongly, there is a constant $c>0$ such that for every sufficiently large 
 
 ## Prior work
 
-[Erdős (1970)](https://www.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–141, reports joint work with Straus obtaining the bound $2\pi(\sqrt{x})+1$ and using the cofactor restriction. Pomerance disproved their stronger divergence conjecture on p. 407 in 1979. The present argument refines the counting bound and uses runs of consecutive prime gaps from [Banks, Freiberg and Turnage–Butterbaugh (2015)](https://arxiv.org/abs/1311.7003v3), Corollary 1 and its proof; the quantitative bound uses the isolated clusters in [Maynard (2016)](https://arxiv.org/abs/1405.2593v2), proof of Theorems 3.1–3.2. We found no earlier proof of Pomerance's separate unboundedness conjecture in the sources searched.
+[Erdős (1970)](https://www.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–141, reports joint work with Straus obtaining the bound $2\pi(\sqrt{x})+1$ and using the cofactor restriction. Pomerance disproved their stronger divergence conjecture on p. 407 in 1979. The prime-gap argument in [Tseng (2026), Propositions 8.5–8.6](https://doi.org/10.5281/zenodo.20045696), applying [Banks, Freiberg and Turnage–Butterbaugh (2015), Corollary 1](https://arxiv.org/abs/1311.7003v3), already gives arbitrarily large prime squares with the corresponding gap/product inequality and Hall deficiency. Our independent argument uses that same arithmetic step; its additional contribution is the finite bound for the different quantity $f$ and the quantitative refinement using [Maynard (2016)](https://arxiv.org/abs/1405.2593v2), proof of Theorems 3.1–3.2. We found no earlier statement of the quantitative deficit estimate or the refined finite bound in the sources searched.
 
 ## Verification and files
 
