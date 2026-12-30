@@ -17,7 +17,7 @@ When $S/L\to\infty$, the estimate is $\max\{\frac{S}{\log(S/L)},\frac{4S}{\log S
 
 ## Prior work
 
-Erdős and Straus treated $k=\pi(n)+1$; Erdős also treated fixed positive density. [Price (2026)](https://www.overleaf.com/read/txdtmxbdctvr#0deab3), §3, and [Left to Solve #262041](https://github.com/lefttosolve2/open-math-agents/pull/262041) give earlier bounds or exact finite profiles, not these asymptotics or the crossover. The October 2025 [forum claim](https://www.erdosproblems.com/forum/thread/983) of a larger lower bound uses a construction containing $q,2q,p,2p$ on only three primes; that construction does not establish its claimed estimate.
+Erdős and Straus treated $k=\pi(n)+1$; Erdős also treated fixed positive density. [Price (2026)](https://www.overleaf.com/read/txdtmxbdctvr#0deab3), §3, and [the December 3 answer proposal](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7877) give earlier bounds and a finite inclusion–exclusion profile, including fixed-excess order and a divergent normalized lower bound for $k=o(n)$. The proposal's [draft PR](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/7878) contains statements, not Lean proofs. [Left to Solve #262041](https://github.com/lefttosolve2/open-math-agents/pull/262041) gives an exact finite profile and earlier bounds. None gives these asymptotics or the crossover. The October 2025 [forum claim](https://www.erdosproblems.com/forum/thread/983) of a larger lower bound uses a construction containing $q,2q,p,2p$ on only three primes; that construction does not establish its claimed estimate.
 
 ## Verification and files
 
