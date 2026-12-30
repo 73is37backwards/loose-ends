@@ -49,6 +49,28 @@ class PrivateHelpers(unittest.TestCase):
                         trees.imports.cache_clear()
                 self.assertEqual(Path(found["file"]).name, f"{public}.lean")
 
+    def test_negative_thread_correction_removes_only_the_named_dependency(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "problems/fixture/lean"
+            source.mkdir(parents=True)
+            (source / "main.lean").write_text(
+                "namespace Fixture\ntheorem left : True := trivial\n"
+                "theorem right : True := trivial\n"
+                "theorem caller : True := by have := left; exact right\nend Fixture\n")
+            with patch.object(trees, "ROOT", root), patch.object(trees, "KNOWN", {}):
+                trees.read.cache_clear()
+                trees.imports.cache_clear()
+                try:
+                    code = trees.Code("fixture")
+                    caller = code.table["Fixture.caller"]
+                    self.assertEqual({x["name"] for x in code.holders(caller)}, {"Fixture.left", "Fixture.right"})
+                    with patch.object(trees, "KNOWN", {code.correction_home(caller): ["-Fixture.left"]}):
+                        self.assertEqual({x["name"] for x in code.holders(caller)}, {"Fixture.right"})
+                finally:
+                    trees.read.cache_clear()
+                    trees.imports.cache_clear()
+
     def test_comparison_checks_both_wrong_and_missing_edges(self):
         # A plain TSV fixture exercises the comparison even on a site-only
         # runner, which has no Lean executable. kernel_smoke.py independently
