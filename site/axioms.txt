@@ -505,6 +505,9 @@ OrientedBlowup.weighted_distinct_two_good_linear: Classical.choice, Quot.sound, 
 OrientedBlowup.weighted_remaining_linear: Classical.choice, Quot.sound, propext
 OrientedBlowup.weighted_two_high_exact_all_labels: Classical.choice, Quot.sound, propext
 OrientedBlowup.weighted_two_low_exact_all_labels: Classical.choice, Quot.sound, propext
+OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted: Classical.choice, Quot.sound, propext
+OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted_all_large_dimensions: Classical.choice, Quot.sound, propext
+OrnsteinUhlenbeckTorsion.planar_sqrt_counterexample: Classical.choice, Quot.sound, propext
 ParnasRank.base_is_circulant: Classical.choice, Quot.sound, propext
 ParnasRank.binary_factorization_iff_nat: Classical.choice, Quot.sound, propext
 ParnasRank.binary_factorization_iff_rectPartition: Classical.choice, Quot.sound, propext

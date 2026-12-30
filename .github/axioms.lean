@@ -1,5 +1,6 @@
 module
 
+import problems.ornstein_uhlenbeck_torsion.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +913,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Nguyen–Stancu: two pointwise concavity refutations
+#print axioms OrnsteinUhlenbeckTorsion.planar_sqrt_counterexample
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted_all_large_dimensions
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted
