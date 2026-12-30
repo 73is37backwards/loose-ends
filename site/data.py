@@ -313,6 +313,9 @@ def load():
             errors.append(f"{at}: the field {field!r} has no colour; the fields are {', '.join(FIELDS)}")
         if year != "-" and not re.fullmatch(r"1[5-9]\d\d|20\d\d", year):
             errors.append(f"{at}: the year is {year!r}")
+        for w in who.split(";")[1:]:      # "recorded by" and "after" say by themselves what the name does there
+            if not re.search(r"\((1[5-9]|20)\d\d\)$", w.strip()) and not re.match(r"[a-z]", w.strip()):
+                errors.append(f"{at}: {w.strip()!r} comes after a semicolon and needs a year of its own, as in “Lassak (2005)”")
         if s not in D and not q.endswith("?"):
             errors.append(f"{at}: the question does not end with a question mark")
         if s not in D and not re.search(r"[.!?]$", A[s][0]):

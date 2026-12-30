@@ -1,7 +1,8 @@
 # slug | field | year of the source ("-" if not recorded) | posed by | the question in plain words
+# The year is that of the first names. Who asked something else, or in another year, comes after a semicolon with a year: Kominers; Lassak (2005)
 augmented_happy_functions | Number theory | 2014 | Baker Swart and others | Can arbitrarily long runs of consecutive numbers all end up in the same cycle?
 avkhadiev_hardy_problem8 | Analysis | 2026 | Avkhadiev | Does the proposed bound for the weighted Hardy constant hold in every domain of dimension at least three?
-balanced_beta_designs | Combinatorics | 2016 | Bannai, Noda; Godsil | Can an odd graph have a nontrivial perfect code of radius two or more?
+balanced_beta_designs | Combinatorics | 2016 | Bannai, Noda; Godsil (1995) | Can an odd graph have a nontrivial perfect code of radius two or more?
 boskovic_keszegh_oriented_saturation | Graph theory | 2026 | Bošković, Keszegh | Can a graph saturated for an oriented pattern omit a positive fraction of all pairs?
 bras_amoros_even_gap_growth | Algebra | 2016 | Bernardini, Torres | Do these numerical semigroups multiply at the rate of the golden ratio squared?
 croot_fourier_restriction | Number theory | 2007 | Croot; recorded by Croot, Lev | If two functions have nearly the same frequencies, do pieces of them match too?
@@ -74,7 +75,7 @@ prime_tournament_blowup_saturation | Graph theory | 2026 | Bošković, Keszegh |
 pure_sparse_gapsets_growth | Algebra | 2021 | Almeida Filho, Bernardini | How fast do these sparse sets of gaps multiply?
 radnaasumberel_weighted_hull_areas | Geometry | 2024 | Radnaasumberel | If n points span an area of 1, how large can the areas of all their triangles add up to?
 rainbow_ap_supersaturation | Combinatorics | 2003 | Jungić, Licht, Mahdian, Nešetřil, Radoičić | How many three-colour progressions must appear in a fair colouring?
-reduced_body_max_area | Geometry | 2005 | Lassak, Kominers | How large can a shape of width 1 be if any trimming makes it narrower?
+reduced_body_max_area | Geometry | 2026 | Kominers; Lassak (2005) | How large can a shape of width 1 be if any trimming makes it narrower?
 relative_tau_spectrum | Number theory | 2021 | Abel, Lauer, Redi | Which divisor counts can divide a given polynomial in the same number?
 rivera_kth_roots | Combinatorics | 2026 | Rivera | When do even and odd k‑th roots of the identity cancel out?
 serradilla_merinero_gap_swaps | Algebra | 2026 | Serradilla-Merinero | When can the large gaps of a semigroup be swapped all the way to the end?

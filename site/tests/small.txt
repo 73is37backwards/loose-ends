@@ -5066,6 +5066,14 @@ experiences.json: third: no problem beta
 experiences.json: third: its problem needs a year and names in problems.txt
 2 mistakes: nothing was written
 
+=== wrong: a second name without a year
+(1) problems.txt: beta: 'Gauss' comes after a semicolon and needs a year of its own, as in “Lassak (2005)”
+1 mistake: nothing was written
+
+=== wrong: a second name with a year
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+
 === wrong: unknown verification scope
 (1) results.txt:7: verification must begin with one of lean, lean-conditional, lean-partial, written followed by ': ' and a description
 results.txt: no line for alpha
