@@ -1407,10 +1407,6 @@ pre code {
 .step .soft,.hero .soft {
   color:color-mix(in srgb,var(--ink) 76%,transparent)
 }
-.scroll-cue {
-  margin-top:8px;
-  font-weight:500
-}
 .big {
   font-weight:800;
   font-size:clamp(3.2rem,6.2vw,5.4rem);
@@ -2342,9 +2338,6 @@ mark.blue {
 @media(max-height:499px) {
   .house .step h1 {
     font-size:2rem
-  }
-  .scroll-cue {
-    display:none
   }
 }
 @media(max-height:499px) and (min-width:800px) {

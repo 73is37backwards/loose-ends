@@ -193,6 +193,8 @@ for icon, s in short:
 for f in files:      # rule: files-line. What is filled leads on inside the site; a paper, a proof and the files are lines
     for c, to, word in re.findall(r'<a class="(btn[^"]*)" href="([^"]*)"[^>]*>([^<]*)', f.read_text()):
         if c == 'btn' and (to.startswith('http') and not to.startswith(data.HOME) or f.parent.name == 'p' and word != 'Play with it'): errors.append(f'{f.relative_to(SITE)}: the button {word!r} is filled')
+for f in files:      # rule: no-scroll-hint
+    if re.search(r'>[^<]*\bscroll (to|down)\b', f.read_text(), re.I): errors.append(f'{f.relative_to(SITE)}: it tells the reader to scroll')
 # every rule of the contract that is marked as checked has a test that says so
 tests = ''.join(f.read_text() for f in (SITE / 'tests').glob('*') if f.suffix in ('.py', '.mjs', '.js')); design = (SITE / 'DESIGN.md').read_text()
 rules = re.findall(r'✓ `([a-z0-9-]+)`', design); named = {x for m in re.findall(r'\brule: ([a-z0-9-]+(?:, [a-z0-9-]+)*)', tests) for x in m.split(', ')} - {'name'}
