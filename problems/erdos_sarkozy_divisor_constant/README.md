@@ -1,7 +1,7 @@
 # Erdős–Sárközy: sharp generalized-divisor bounds
 
-**Source:** [Erdős–Sárközy, Some asymptotic formulas on generalized divisor functions, II (1982)](https://www.renyi.hu/~p_erdos/1982-30.pdf), Theorems 2 and 5, pp. 117 and 134; [Part IV](https://www.renyi.hu/~p_erdos/1980-40.pdf), Problems 1–2, p. 479; [1993 survey](https://bibliotekanauki.pl/articles/967357.pdf), Problem 12, p. 208.\
-**Status:** Proved; sharp limsup and uniform pointwise coefficients; both Part IV questions at the sharp first-order scale.
+**Source:** [Erdős–Sárközy, Some asymptotic formulas on generalized divisor functions, II (1982)](https://www.renyi.hu/~p_erdos/1982-30.pdf), Theorems 2 and 5, pp. 117 and 134; [Part III](https://www.impan.pl/shop/en/publication/transaction/download/product/103426), pp. 406–407; [Part IV](https://www.renyi.hu/~p_erdos/1980-40.pdf), Problems 1–2, p. 479; [1993 survey](https://bibliotekanauki.pl/articles/967357.pdf), Problems 10 and 12, pp. 207–208.\
+**Status:** Proved; sharp limsup and uniform pointwise coefficients; the Part III same-cutoff conjecture and both Part IV questions at the sharp first-order scale.
 
 ## Statement and result
 
@@ -19,10 +19,16 @@ $$
 $$
 Every $b>1/4$ fails for finite sets at all sufficiently large integer cutoffs, even with arbitrarily large reciprocal mass. This answers Part IV, Problem 2 (also 1993 Problem 12). For Part IV, Problem 1 and fixed $\Omega>0$, the threshold for $D_A(x^2)>(\log x)^\Omega$ has sharp first-order constant $2\sqrt\Omega$ in $\log H_A(x)/\sqrt{\log\log x}$: above it by any fixed positive margin suffices for all sufficiently large real $x$; below it by any fixed positive margin fails at every sufficiently large integer $x$. Neither exact boundary is asserted.
 
+At the same cutoff, let $L=\log\log x$. For every $a>2$ and every $\omega>0$, all sufficiently large real $x$ and all $A$ with $H_A(x)>L\exp(a\sqrt{\log L})$ satisfy
+$$
+D_A(x)>\omega H_A(x).
+$$
+This is stronger than the conjectured sufficient threshold $L^{1+\varepsilon}$ for every $\varepsilon>0$ (Part III, pp. 406–407; 1993 Problem 10). The stronger linear threshold in the original paper is not established by this bound; its optimality is not asserted.
+
 ## Prior work
 
-The 1982 paper gives lower and upper coefficients $e/16$ and $e/8$, respectively. Its Theorem 2 already resolves [Erdős #444](https://www.erdosproblems.com/444), which asks only for domination of every fixed power of the reciprocal sum. Here a random divisor amplifier supplies the matching universal lower bound, and an exponential tilt of the prime-factor profile sharpens the earlier construction. This is a sharp strengthening, not a new solution of #444. The pointwise result uses LCM-conditioned amplification and a second prime-factor profile; Part IV and the 1993 survey pose the smaller-dilation problem explicitly. No matching earlier sharp theorem was found; priority remains provisional.
+The 1982 paper gives lower and upper coefficients $e/16$ and $e/8$, respectively. Its Theorem 2 already resolves [Erdős #444](https://www.erdosproblems.com/444), which asks only for domination of every fixed power of the reciprocal sum. Here a random divisor amplifier supplies the matching universal lower bound, and an exponential tilt of the prime-factor profile sharpens the earlier construction. This is a sharp strengthening, not a new solution of #444. The pointwise result uses LCM-conditioned amplification and a second prime-factor profile; Part IV and the 1993 survey pose the smaller-dilation problem explicitly. Part III proved the exponent 20, sketched $2+\varepsilon$ and conjectured $1+\varepsilon$ (or a linear threshold). Its dyadic log-gap decomposition is used here with a uniform multiplicative inverse-moment bound. No matching earlier theorem was found; priority remains provisional.
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks both inequalities, uniqueness of the constant, the real-parameter formulation, its certified numerical interval, both pointwise inequalities and the original real-cutoff questions. There are no external mathematical premises. The proof also derives the classical [Mertens estimates (1874)](https://doi.org/10.1515/crll.1874.78.46) in Lean: $\sum_{p\le x}(\log p)/p=O(\log x)$ and $\sum_{p\le x}1/p=\log\log x+O(1)$. The probabilistic construction and partial summation are proved in Lean.
+[Lean](lean/main.lean) checks both inequalities, uniqueness of the constant, the real-parameter formulation, its certified numerical interval, both pointwise inequalities and the original real-cutoff questions, including the same-cutoff threshold. There are no external mathematical premises. The proof also derives the classical [Mertens estimates (1874)](https://doi.org/10.1515/crll.1874.78.46) in Lean: $\sum_{p\le x}(\log p)/p=O(\log x)$ and $\sum_{p\le x}1/p=\log\log x+O(1)$. The probabilistic construction and partial summation are proved in Lean.

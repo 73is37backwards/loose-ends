@@ -6,6 +6,7 @@ public import problems.erdos_sarkozy_divisor_constant.lean.Consequence
 public import problems.erdos_sarkozy_divisor_constant.lean.ConstantBounds
 public import problems.erdos_sarkozy_divisor_constant.lean.Mertens
 public import problems.erdos_sarkozy_divisor_constant.lean.PointwiseMain
+public import problems.erdos_sarkozy_divisor_constant.lean.SameCutoffMain
 @[expose] public section
 namespace ErdosSarkozySharp
 open Filter Real

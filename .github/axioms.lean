@@ -925,3 +925,5 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem2
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_upper
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_lower
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_problem10
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_stronger
