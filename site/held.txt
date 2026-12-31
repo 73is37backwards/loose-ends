@@ -5,3 +5,4 @@ erdos_0983 | Held from website pending the maintainer’s review.
 dense_cyclic_sums | Maintainer asked to keep research additions off the website.
 ornstein_uhlenbeck_torsion | Maintainer asked to keep research additions off the website.
 degiorgi_cartesian_area | Keep off website pending maintainer review.
+moreira_versteegen_sumset_growth | Keep off website pending maintainer review.
