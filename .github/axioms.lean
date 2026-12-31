@@ -11,6 +11,7 @@ import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
 import problems.erdos_0727.lean.k3.formal_conjectures
 import problems.dow_recurrence_index.lean.main
+import problems.erdos_0983.lean.main
 import problems.erdos_0835.lean.main
 import problems.erdos_0835.lean.star_graph
 import problems.erdos_0835.lean.two_fixed
@@ -930,3 +931,18 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_stronger
 #print axioms ErdosSarkozySharp.erdos_sarkozy_linear_counterfamily
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
+
+-- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
+#print axioms Erdos983Intermediate.erdos_983_intermediate
+#print axioms Erdos983Intermediate.erdos_983_prime_multiple
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined
+#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
