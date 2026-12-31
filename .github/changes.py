@@ -24,18 +24,13 @@ MANIFEST = r"problems/[^/]+/.*|\.github/(check_manifests|test_manifests|check_re
 PAGES = r"RESULTS\.md|\.github/axioms\.lean|problems/[^/]+/lean/.*\.lean|problems/[^/]+/README\.md|site/(README|DESIGN)\.md"
 
 
-def quoted(root=ROOT):
-    """the Lean files whose theorems the pages link to, line by line"""
-    return {p for f in sorted((root / "site/src").glob("*.html")) for p in re.findall(r"\{\{lean (\S+) ", f.read_text())}
-
-
-def needed(files, quoted=frozenset()):
+def needed(files):
     """files: pairs of a letter (A added, D deleted, anything else changed) and a path"""
     some = lambda pattern: any(re.fullmatch(pattern, f) for _, f in files)
     if some(EVERYTHING): return dict(ALL)
     site = some(SITE)
     # a file that is gone can leave a broken link in a page, and a new paper gives it a button. The page of a proof shows its code
-    pages = some(PAGES) or any(f in quoted or k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
+    pages = some(PAGES) or any(k == "D" or k == "A" and re.fullmatch(BUTTONS, f) for k, f in files)
     return {"lean": some(LEAN), "site": site, "pages": pages and not site, "manifest": some(MANIFEST), "plan": False}
 
 
@@ -56,7 +51,7 @@ def plan(event, before, cwd=ROOT):
     if not base or not base.strip("0"): return dict(ALL), "asked for by hand, or without a commit to compare with"
     try: files = changed(base, cwd=cwd)
     except subprocess.CalledProcessError as e: return dict(ALL), "git cannot compare: " + e.stderr.strip()
-    return needed(files, quoted(cwd)), "\n".join(f"{k} {f}" for k, f in files) or "nothing changed"
+    return needed(files), "\n".join(f"{k} {f}" for k, f in files) or "nothing changed"
 
 
 def gate(needs):

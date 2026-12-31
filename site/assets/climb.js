@@ -282,5 +282,5 @@
   /* ---- it opens where the address says, with the whole proof DAG active by default ---- */
   { const s = from(); way = s.way; text = s.text ?? null; tree.sel = way; tree.way = eye(way); tree.cam = null; picture = draw(); swap(all); tell(text ?? M.at(way)); tree.wake(); wake(); }
   /* what the label over the picture says */ const told = () => whole ? near !== null ? called(near) : tip_ ? tip_.title : '' : tree.lit !== null ? called(tree.lit) : tree.word;
-  window.climb = { tree, get told() { return told(); }, lead, pick, walk, spots: () => spots, get beam() { return beam; }, get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
+  window.climb = { tree, get told() { return told(); }, lead, pick, walk, spots: () => spots, get beam() { return beam; }, get pins() { return pins_; }, get way() { return way; }, get filed() { return !!sheet?.all; }, D, A, ways };
 })();
