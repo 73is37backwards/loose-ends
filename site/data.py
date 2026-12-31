@@ -43,11 +43,6 @@ PICTURES = ("light", "dark", "light-big", "dark-big")
 COMMON = "loose_end"      # the object of a problem that has none of its own
 HOME = "https://73is37backwards.github.io/loose-ends/"      # with an address of its own, only this changes
 LIMIT = {"question": 110, "answer": 300}      # a card has room for four lines, an answer is a few sentences
-# Experience scripts in load order.
-LIBS = (
-    "s3-core", "s3-minima", "circle-core", "terrain", "race-core", "spare-core",
-    "windows-core", "theatre", "windows-view", "stage", "seeds",
-)
 SLUG = r"[a-z0-9_]+"
 DRAFT = "# draft, to be written in plain words:"
 FILES = {"problems.txt": 5, "answers.txt": 2, "heroes.txt": 4}
@@ -211,13 +206,12 @@ def readme(s, errors):
 def experiences(meta, errors):
     L = json.loads((HERE / "experiences.json").read_text())
     seen = set()
-    rooms = (ASSETS / "rooms.js").read_text()
     for e in L:
         at = f"experiences.json: {e.get('page')}"
         bad = lambda m: errors.append(f"{at}: {m}")
         lack = [
-            k for k in ("page", "problem", "room", "kind", "tint", "name", "text",
-                        "title", "desc", "script", "needs", "room_needs") if not e.get(k)
+            k for k in ("page", "problem", "kind", "tint", "name", "text",
+                        "title", "desc", "picture") if not e.get(k)
         ]
         if lack:
             bad("lacks " + ", ".join(lack))
@@ -231,17 +225,13 @@ def experiences(meta, errors):
             bad("its problem needs a year and names in problems.txt")
         if e["tint"] not in FIELDS.values():
             bad(f"no colour {e['tint']}")
-        if not re.search(rf"^    {e['room']}\(el\)", rooms, re.M):
-            bad(f"assets/rooms.js does not draw {e['room']}")
-        if set(e["needs"] + e["room_needs"]) - set(LIBS):
-            bad("needs a script that is not in LIBS of data.py")
-        for f in (HERE / "src" / f"{e['page']}.html", ASSETS / f"{e['script']}.js", *(ASSETS / f"{x}.js" for x in e["needs"])):
+        for f in (HERE / "src" / f"{e['page']}.html", ASSETS / f"{e['picture']}.avif"):
             if not f.exists():
                 bad(f"no file {f.relative_to(HERE)}")
     if len({e.get("problem") for e in L}) != len(L):
         errors.append("experiences.json: two experiences of one problem")
-    if len(L) < 2:
-        errors.append("experiences.json: the front door needs two experiences or more")
+    if not L:
+        errors.append("experiences.json: the front door needs an experience")
     return L
 
 def held(errors):
@@ -313,6 +303,9 @@ def load():
             errors.append(f"{at}: the field {field!r} has no colour; the fields are {', '.join(FIELDS)}")
         if year != "-" and not re.fullmatch(r"1[5-9]\d\d|20\d\d", year):
             errors.append(f"{at}: the year is {year!r}")
+        for w in who.split(";")[1:]:      # "recorded by" and "after" say by themselves what the name does there
+            if not re.search(r"\((1[5-9]|20)\d\d\)$", w.strip()) and not re.match(r"[a-z]", w.strip()):
+                errors.append(f"{at}: {w.strip()!r} comes after a semicolon and needs a year of its own, as in “Lassak (2005)”")
         if s not in D and not q.endswith("?"):
             errors.append(f"{at}: the question does not end with a question mark")
         if s not in D and not re.search(r"[.!?]$", A[s][0]):

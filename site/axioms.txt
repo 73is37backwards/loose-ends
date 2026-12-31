@@ -1,6 +1,14 @@
 # Exact headline axiom sets from Lean; regenerate with .github/check_axioms.py (see site/README.md).
 # Initial evidence: https://github.com/73is37backwards/loose-ends/actions/runs/52360084697/job/161950704538 (94419c829668672cef6ab34722eac417fb774c72).
 # Lew rows: https://github.com/73is37backwards/loose-ends/actions/runs/52574156638/job/162673910710 (e727f93bbf9ae92ec0addaaa4d08776b59296211).
+AleskerMoment.General.quadratic_counterexample_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.quadratic_counterexample_ge_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.small_radial_moment_coeff: Classical.choice, Quot.sound, propext
+AleskerMoment.GenericWitness.generic_fourth_coeff: Classical.choice, Quot.sound, propext
+AleskerMoment.one_dim_universal_positive: Classical.choice, Quot.sound, propext
+AleskerMoment.planar_universal_positive: Classical.choice, Quot.sound, propext
+AleskerMoment.zonoid_moment_classification: Classical.choice, Quot.sound, propext
+AleskerMoment.zonoid_moment_segment_counterexample: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_dimensions_ge_four: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_effective_counterexample: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_universal_false: Classical.choice, Quot.sound, propext
@@ -425,6 +433,8 @@ MomentCurve4.threshold_test: Classical.choice, Quot.sound, propext
 MonotoneStability.exists_not_convex_add_lipschitz_add_bounded: Classical.choice, Quot.sound, propext
 MonotoneStability.exists_unstable: Classical.choice, Quot.sound, propext
 MonotoneStability.not_stable: Classical.choice, Quot.sound, propext
+MoreiraVersteegenGrowth.moreira_versteegen_q96: Classical.choice, Quot.sound, propext
+MoreiraVersteegenGrowth.moreira_versteegen_q96_strong: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_both_directions: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_directed_comparison: Classical.choice, Quot.sound, propext
 NathansonComparison.nathanson_problem9_normalized: Classical.choice, Quot.sound, propext
@@ -588,6 +598,9 @@ PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path: Classical.choice, Quot
 PiecewiseRamsey.half_classification_chord: Classical.choice, Quot.sound, propext
 PiecewiseRamsey.rational_families_near_iff_no_cyclic_path: Classical.choice, Quot.sound, propext
 PiecewiseRamsey.rational_reconfiguration_criterion: Classical.choice, Quot.sound, propext
+Pomerance.companion_from_published_run: Classical.choice, Quot.sound, propext
+Pomerance.eventual_square_bound: Classical.choice, Quot.sound, propext
+Pomerance.original_quantitative_companion: Classical.choice, Quot.sound, propext
 PowerMeanStability.Approx.close: Classical.choice, Quot.sound, propext
 PowerMeanStability.stability_of_power_means: Classical.choice, Quot.sound, propext
 PrimeLift.sharp_prime_power: Classical.choice, Quot.sound, propext
