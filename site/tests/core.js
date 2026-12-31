@@ -116,3 +116,15 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   }
   done('the whole proof: rows, lanes, trunks, crossings and threads');
 }
+
+/* ---- the challenge of the gramophone: each triangle has a way out, and a hand that almost finds it is helped the last hair and no more. rule: way-out ---- */
+{
+  global.window = { Circle: C }; require(at('thread/core.js')); const D = window.Disc, L = N => N.map(n => n / D.G), sum = (p, N) => D.read(p, L(N)).sum, R = () => rnd(1e6) / 1e6;
+  eq(D.DUELS.length, 7); let wild = 0; for (const N of [...D.DUELS, ...Array.from({ length: 60 }, () => D.wild(R))]) {
+    assert(N[0] < N[1] && N[1] < N[2] && N[2] < D.G, 'needles out of order'); const best = D.solve(N); assert(sum(best, N) < 1e-9, `no way out for ${N}`); wild++;
+    /* the same disc, painted by a hand that misses by a hundredth of a turn */
+    const shaky = { c: best.c, cuts: best.cuts.map(x => x + (R() - .5) * .02).sort((a, b) => a - b) }; if (shaky.cuts[0] < 0) continue; const mended = D.ease(N, shaky); if (D.DUELS.includes(N)) assert(sum(mended, N) < 1e-6, `not mended for ${N}`);
+    assert(mended === shaky || mended.cuts.length === shaky.cuts.length && mended.cuts.every(x => shaky.cuts.some(y => Math.abs(D.near(x - y)) < .0201)), 'mended too far');
+  }
+  /* a disc that is far from the answer stays as it was painted */ eq(D.ease(D.DUELS[6], D.START), D.START); done(`${wild} triangles with a way out`);
+}

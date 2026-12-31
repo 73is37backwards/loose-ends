@@ -22,6 +22,14 @@ await t.S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 860, devi
 await t.js(`(()=>{window.__raf=[];window.__t=performance.now();window.requestAnimationFrame=f=>(__raf.push(f),1);const P=WebGL2RenderingContext.prototype,f=P.drawElements;window.__drawn=0;P.drawElements=function(...a){__drawn=1;return f.apply(this,a)};window.__step=n=>{let k=0;for(let i=0;i<n;i++){__drawn=0;__t+=1000/60;const L=__raf;__raf=[];for(const f of L)f(__t);k+=__drawn}return k}})()`); await sleep(300);
 await t.js(`(__thread.go('wind'),__thread.still(6),__step(200))`); const frames = 60, drawn = await t.js(`__step(${frames})`);
 if (!drawn || drawn > frames * 2 / 3) say('at rest the machine is drawn', drawn, 'times in', frames, 'frames');
+/* a sign shows a gesture until it has been made: gone while the hand is at work, gone after it, and gone in the scenes that ask for the same. By the same clock. rule: signs */
+const sign = () => t.js(`(()=>{const T=__thread.view.live.at(-1);return !T||!T.lead||T.going||T.w<T.total*.98?0:T.li*(1-T.lo)*(1-(T.hush||0))})()`), place = e => t.js(`(()=>{const T=__thread,p=T.px(${e});return[p[0],p[1]]})()`), mouse = (type, p, buttons) => t.S('Input.dispatchMouseEvent', { type, x: p[0], y: p[1], button: 'left', buttons, clickCount: 1 });
+for (const [id, a, b, on, later] of [['paint', .40, .46, 'T.ring(#,.885,.134)', 'duel'], ['slide', 360 / 840, 300 / 840, 'T.ring(T.here(#),1.2,.27)', 'never']]) {
+  await t.js(`(__thread.go('${id}'),__step(420))`); if (await sign() < .8) say(id, 'does not show what to do', await sign());
+  await mouse('mousePressed', await place(on.replace('#', a)), 1); for (let i = 1; i <= 8; i++) { await mouse('mouseMoved', await place(on.replace('#', a + (b - a) * i / 8)), 1); await t.js('__step(3)'); } await t.js('__step(40)'); if (await sign() > .1) say(id, 'the sign stays under the hand');
+  await mouse('mouseReleased', await place(on.replace('#', b)), 0); await mouse('mouseMoved', [150, 800], 0); await t.js('__step(20)'); if (await sign() > .1) say(id, 'the sign stays when the gesture is known');
+  await t.js(`(__thread.go('${later}'),__step(420))`); if (await sign() > .1) say(later, 'asks again for what is known');
+}
 const error = await t.js(`__thread.E.gl.getError()`); if (error) say('the graphics card reports', error);
 if (t.errors.length) say(page, t.errors.slice(0, 3).join(' | ')); await t.close();
 

@@ -12,9 +12,9 @@ window.Prints = (() => {
       /* the band ends in a small ring at each side */
       for (const q of [-1, 1]) { const a = g0 + q * (side + .013), x = Math.cos(a) * 1.655 * u, y = Math.sin(a) * 1.655 * u; c.lineWidth = .0042 * u; c.beginPath(); c.arc(x, y, .020 * u, 0, TAU); c.stroke(); c.beginPath(); c.arc(x, y, .006 * u, 0, TAU); c.fill(); }
     },
-    label(c, w, words = 'Three needles, one disc') {
+    label(c, w, words = 'Three needles, one disc', gaps = '1 : 2 : 4', side = 'Side one  ·  two colours') {
       const r = w / 2; c.translate(r, r); c.fillStyle = '#efe3cb'; c.fillRect(-r, -r, w, w); c.fillStyle = '#7d1c18'; c.beginPath(); c.arc(0, 0, r * 1.1, Math.PI, TAU); c.fill(); c.strokeStyle = '#d9a75a'; c.lineWidth = r * .012; for (const q of [.955, .30]) { c.beginPath(); c.arc(0, 0, r * q, 0, TAU); c.stroke(); } c.lineWidth = r * .006; c.beginPath(); c.arc(0, 0, r * .92, 0, TAU); c.moveTo(-r * .92, 0); c.lineTo(-r * .3, 0); c.moveTo(r * .3, 0); c.lineTo(r * .92, 0); c.stroke();
-      c.fillStyle = '#f0e4cc'; round(c, 'Loose Ends', r * .70, 0, r * .19, 700, -r * .004, true); round(c, words, r * .52, 0, r * .078, 500, 0, true); c.fillStyle = '#4a1512'; round(c, '1 : 2 : 4', r * .62, 0, r * .17, 700, 0); round(c, 'Side one  ·  two colours', r * .80, 0, r * .070, 500, 0);
+      c.fillStyle = '#f0e4cc'; round(c, 'Loose Ends', r * .70, 0, r * .19, 700, -r * .004, true); round(c, words, r * .52, 0, r * .078, 500, 0, true); c.fillStyle = '#4a1512'; round(c, gaps, r * .62, 0, r * .17 * Math.min(1, 14 / gaps.length), 700, 0); round(c, side, r * .80, 0, r * .070 * Math.min(1, 34 / side.length), 500, 0);
     }
   };
 })();

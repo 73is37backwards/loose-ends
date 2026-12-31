@@ -9,10 +9,11 @@
 @font-face{font-family:Schibsted;src:url(assets/font/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900;font-display:block}
 :root{--light:#f6e7cd;--soft:rgb(246 231 205/.88);--link:rgb(246 231 205/.72);--faint:rgb(246 231 205/.42);--pad:clamp(20px,4.2vw,72px);color-scheme:dark}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0a0b12;overscroll-behavior:none}body{font:400 18px/1.5 Schibsted,system-ui,sans-serif;color:var(--light);-webkit-font-smoothing:antialiased}
-#stage{position:fixed;inset:0;height:100dvh;overflow:clip}
+#stage{position:fixed;inset:0;height:100dvh;overflow:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.8s ease-out;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}[data-ready] #world{opacity:1}
 /* who comes from the list brings the last picture of it: it stays until the machine is drawn from the same place, so that nothing seems to be loaded */
 @view-transition{navigation:auto}#stage[data-porch] #world{transition-duration:.45s}#stage[data-porch] #wait{display:none}
+.over{position:absolute;inset:0;width:100%;height:100%}
 /* the words that go with a title: over the water beside the machine, with nothing behind them */
 .say{position:absolute;left:0;top:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s;transform-style:flat}.say[data-on]{opacity:1;visibility:visible;transition:opacity .9s ease-out}
 .say h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -21,10 +22,10 @@
 .acts a,.acts button{appearance:none;background:none;border:0;padding:0;min-height:44px;font:400 clamp(15px,1.1vw,18px)/44px Schibsted,system-ui,sans-serif;color:var(--link);text-decoration:none;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1),color .3s}
 @media(hover:hover){.acts a:hover,.acts button:hover{color:var(--light);background-size:0 1px;background-position:100% calc(100% - 10px)}}
 #world:focus-visible{outline:2px solid var(--faint);outline-offset:-7px;border-radius:10px}a:focus-visible,button:focus-visible,[role=slider]:focus-visible{outline:2px solid var(--light);outline-offset:4px;border-radius:3px}
-.top{position:absolute;top:0;height:64px;display:flex;align-items:center;color:var(--link);text-decoration:none;font:400 clamp(15px,1.1vw,18px)/1 Schibsted,system-ui,sans-serif;transition:color .3s}.top:hover{color:var(--light)}#home{left:var(--pad)}#sound{right:calc(var(--pad) - 12px);width:44px;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
+.top{position:absolute;top:env(safe-area-inset-top);height:64px;display:flex;align-items:center;color:var(--link);text-decoration:none;font:400 clamp(15px,1.1vw,18px)/1 Schibsted,system-ui,sans-serif;transition:color .3s}.top:hover{color:var(--light)}#home{left:calc(var(--pad) + env(safe-area-inset-left))}#sound{right:calc(var(--pad) - 12px + env(safe-area-inset-right));width:44px;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
 #sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#sound .off{display:none}#sound[aria-pressed=false] .off{display:inline}#sound[aria-pressed=false] .on{display:none}
 /* where one is: a thread with five knots, at the foot of the words */
-#way{position:absolute;left:calc(var(--pad) - 14px);bottom:14px;display:flex;align-items:center;height:48px}
+#way{position:absolute;left:calc(var(--pad) - 14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;height:48px}
 #way button{appearance:none;background:none;border:0;color:var(--light);cursor:pointer;height:44px;padding:0;position:relative}
 /* in the close-up there is nothing but the machine; a touch goes on */
 #way{transition:opacity .6s}[data-film] #way:not(:hover,:focus-within),[data-cross] #way{opacity:0;transition-duration:.3s}
@@ -33,6 +34,10 @@
 #knots button{width:44px;font-size:0}#knots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#0a0b12;box-shadow:inset 0 0 0 1.5px var(--faint);transition:transform .4s,background-color .4s,box-shadow .4s}
 #knots [data-past]::after{background:var(--faint)}#knots [aria-current]::after{background:var(--light);box-shadow:0 0 14px 2px rgb(246 231 205/.45);transform:scale(1.25)}
 #next[data-call]{animation:call 1.8s ease-in-out infinite}@keyframes call{50%{transform:translateX(5px)}}
+/* on a phone the two arrows lie under the thumbs */
+@media(max-width:760px) and (max-aspect-ratio:6/5),(max-aspect-ratio:19/20){#way{left:calc(var(--pad) - 14px);right:calc(var(--pad) - 14px);justify-content:space-between}}
+/* on the shortest phones the knots would lie on the glass; the arrows are enough */
+@media(max-width:760px) and (max-aspect-ratio:6/5) and (max-height:640px){#knots{visibility:hidden}}
 #caps,#tell,#script{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #wait{position:absolute;left:50%;top:50%;width:160px;height:1.5px;margin-left:-80px;overflow:hidden;transition:opacity .5s}#wait::after{content:"";position:absolute;inset:0;background:var(--light);transform-origin:0 0;animation:wait 1.5s cubic-bezier(.6,0,.2,1) infinite}@keyframes wait{0%{transform:scaleX(0)}55%{transform:none}100%{transform:translateX(100%)}}[data-ready] #wait{opacity:0;animation:none}[data-ready] #wait::after{animation:none}
 #bare{display:none}[data-bare] #bare,.plain{display:block;position:absolute;inset:auto var(--pad) 45%;max-width:32rem}[data-bare] :is(#wait,.say,#way,#sound){display:none}
