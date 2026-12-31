@@ -169,7 +169,7 @@
         g.globalAlpha = 1;
       }
       /* The reference bar, with crisp individual stems for each audited axiom (highlighted cleanly on hover). */
-      const ax = this.o.axioms() ?? (this.o.rootAxioms ? this.o.rootAxioms() : null) ?? [];
+      const ax = this.o.axioms() ?? this.o.rootAxioms() ?? [];
       this.beam = null; this.pins = [];
       if (bar > -10) {
         this.beam = [q.x, .49 * q.s, bar, nail];
@@ -207,7 +207,7 @@
       }
       if (lit !== null && this.o.name) {
         const p = this.litAt || litPos;
-        if (p) tag(g, this.o.name(lit), p[0], p[1], W, H, (p[2] || 6) + 10);
+        if (p) tag(g, this.o.name(lit), p[0], p[1], W, H, p[2] + 10);
       } else if (this.tip) {
         tag(g, this.tip.title, this.tip.x, this.tip.y, W, H, this.tip.off, this.tip.sub);
       }

@@ -340,10 +340,12 @@
         }
         for (let i = 0; i < N - 1; i++) {
           const a = pts[i], b = pts[i + 1];
+          /* untested: two points are never in the very same place, but nobody divides by nothing */
           const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001;
           const diff = (d - segLen) / d;
           const aPin = i === 0 || (isDragged && drag.idx === i);
           const bPin = isDragged && drag.idx === i + 1;
+          /* untested: only when the hand has the point beside the nail */
           if (aPin && bPin) continue;
           if (aPin) { b.x -= dx * diff; b.y -= dy * diff; }
           else if (bPin) { a.x += dx * diff; a.y += dy * diff; }
@@ -434,6 +436,7 @@
         const ex = zone.rx + n.r + 18, ey = zone.ry + n.r + 14;
         const u = Math.hypot(dx / ex, dy / ey);
         if (u < 1 && u > .001) {
+          /* untested: u > .001 leaves the middle out already */
           const gx = dx / (ex * ex), gy = dy / (ey * ey), gl = Math.hypot(gx, gy) || 1;
           const nx = gx / gl, ny = gy / gl;
           n.x += nx * Math.min((1 - u) * 30, 5); n.y += ny * Math.min((1 - u) * 30, 5);
@@ -441,9 +444,11 @@
           if (vn < 0) { n.vx -= 1.5 * vn * nx; n.vy -= 1.5 * vn * ny; }
         }
       }
+      /* untested: whether a figure drifts as far as this side is chance */
       if (n.x < 18) { n.x = 18; if (n.vx < 0) n.vx = -n.vx * .8; }
       else if (n.x > W - 18) { n.x = W - 18; if (n.vx > 0) n.vx = -n.vx * .8; }
       if (n.y < topLim + 14) { n.y = topLim + 14; if (n.vy < 0) n.vy = -n.vy * .8; }
+      /* untested: and this one */
       else if (n.y > H - 18) { n.y = H - 18; if (n.vy > 0) n.vy = -n.vy * .8; }
     }
 
@@ -455,6 +460,7 @@
 
     const wmSize = Math.round(Math.min(W * .34, H * .44, 420));
     g.globalAlpha = .038;
+    /* untested: every sheet of styles names its font */
     g.font = `800 ${wmSize}px ${getComputedStyle(document.documentElement).getPropertyValue('--font') || 'sans-serif'}`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('404', ocx, ocy + wmSize * .03);
@@ -639,6 +645,7 @@
       g.beginPath(); g.arc(sp.x, sp.y, 4 + ease * sp.r, 0, TAU); g.stroke();
       for (const r of sp.rays) {
         const px = sp.x + r.dx * ease * .45, py = sp.y + r.dy * ease * .45;
+        /* untested: a ray always has a direction */
         const len = r.len * fade, d = Math.hypot(r.dx, r.dy) || 1;
         g.beginPath(); g.moveTo(px, py); g.lineTo(px + (r.dx / d) * len, py + (r.dy / d) * len); g.stroke();
       }
