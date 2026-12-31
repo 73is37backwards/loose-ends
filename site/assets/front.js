@@ -125,8 +125,8 @@
     const mobile = W < 760;
     const baseR = mobile ? Math.max(28, Math.min(36, W * .09)) : Math.max(44, Math.min(62, Math.min(W, H) * .067));
     const topLim = mobile ? 72 : 84;
-    /* no more figures than there is room for around the words: on a phone each row needs its height, elsewhere each figure a square of three radii */
-    const free = W * (H - topLim) - Math.PI * (zone.rx + 12) * (zone.ry + 12), rows = [zone.cy - zone.hh - topLim, H - zone.cy - zone.hh].map(room => room > baseR * 2);
+    /* no more figures than there is room for around the words: on a phone each row needs its height, with the largest figure and the air that keeps it off the words, elsewhere each figure a square of three radii */
+    const free = W * (H - topLim) - Math.PI * (zone.rx + 12) * (zone.ry + 12), rows = [zone.cy - zone.hh - topLim, H - zone.cy - zone.hh].map(room => room > baseR * 2.6);
     const count = Math.min(DATA.length, mobile ? 8 : Math.max(4, Math.floor(free / (baseR * 3) ** 2)));
     bodies.length = 0;
 

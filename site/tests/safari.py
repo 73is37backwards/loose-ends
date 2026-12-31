@@ -3,7 +3,7 @@ light, dark, phone, narrow: errors, colours and empty drawings in every kind of 
 rule: fields, theme-colours"""
 import hashlib, json, os, re, select, subprocess, sys, tempfile, time
 from pathlib import Path
-SITE = Path(__file__).resolve().parent.parent; URL = os.environ.get("SITE_URL", "http://localhost:8765/site/"); PLAYS = [e["page"] + ".html" for e in json.loads((SITE / "experiences.json").read_text())]
+SITE = Path(__file__).resolve().parent.parent; URL = os.environ.get("SITE_URL", "http://localhost:8765/site/")
 WIDE = re.search(r"export const WIDE = `(.*?)`;", (SITE / "tests/chrome.mjs").read_text(), re.S)[1].strip().rstrip(";")      # the same look as in Chrome
 src = SITE / "tests/safari.swift"; tool = Path(tempfile.gettempdir()) / f"loose-ends-safari-{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}"
 if not tool.exists(): part = tool.with_suffix(f".{os.getpid()}"); subprocess.run(["swiftc", "-O", "-suppress-warnings", str(src), "-o", str(part)], check=True); part.replace(tool)
@@ -33,10 +33,15 @@ VIEWS = {"light": (1440, 850, False), "dark": (1440, 850, True), "phone": (390, 
 if set(PARTS) - {*VIEWS, "back", "smooth"}: P.kill(); sys.exit(__doc__)
 for w, h, dark in (VIEWS[p] for p in PARTS if p in VIEWS):
     tell(do="size", w=w, h=h, dark=dark)
-    for p in (*PLAYS, "experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html", "p/zelinsky_anti_tau-proof.html", "p/erdos_0835-proof.html", "404.html"):
+    for p in ("experiences.html", "problems.html", "p/oneill_spiro_s3.html", "p/erdos_0727.html", "p/zelinsky_anti_tau-proof.html", "p/erdos_0835-proof.html", "404.html"):
         os.environ.get("TALK") and print(f"{time.time() - T0:.1f}", w, dark, p, flush=True); go(p); n = 0
         while n < 24 and not js(f"scrollTo({{top:{n}*innerHeight*.9,behavior:'instant'}});await new Promise(r=>setTimeout(r,350));return scrollY+innerHeight>=document.documentElement.scrollHeight-2"): sound(f"{p} at {w}{' dark' if dark else ''}:"); n += 1
         sound(f"{p} at {w}{' dark' if dark else ''}:")
+if "light" in PARTS:      # the experience has a stage of its own: every scene comes, and the graphics card has no complaint
+    tell(do="size", w=1440, h=850); go("circle.html", 4)
+    r = js("""const P=window.__thread;if(!P)return ['no stage'];if(document.querySelector('#stage[data-bare]'))return ['not drawn'];const L=[];for(const s of P.SCENES){P.go(s.id);P.still(2);await new Promise(r=>setTimeout(r,120));if(P.state.id!==s.id)L.push(s.id+' does not come');}const e=P.E.gl.getError();if(e)L.push('error '+e);return L""")
+    if r: say("circle.html:", r)
+    sound("circle.html:")
 if "back" in PARTS:
     tell(do="size", w=1440, h=850)
     # away and back: the page comes back from memory, and what its fields say must be what it shows
@@ -47,9 +52,6 @@ if "back" in PARTS:
     if a != b or a[0] != "hardy" or a[2] != "?q=hardy": say("the search does not survive going back:", a, b)
     js("document.querySelector('#wipe').click();await new Promise(r=>setTimeout(r,600))"); c = js("return [document.querySelector('#q').value,document.querySelector('#count').innerText,location.search]")
     if c[0] or c[2] or c[1] != js("return document.querySelectorAll('.card').length+' problems'"): say("the cross does not clear the search after going back:", c)
-    for p, f, v, shown in (("race.html", "#far", "700", "#upto"), ("race.html", "#at", "930", "#at"), ("triangles.html", "#n", "60", "#rn")):
-        go(p); js(SET % (f, v)); look = f"return [document.querySelector('{f}').value,document.querySelector('{shown}').textContent]"; a = js(look); go("problems.html"); tell(do="back", wait=1.5); b = js(look)
-        if a != b or a[0] != v: say(p, f, "does not survive going back:", a, b)
     # Safari refuses too many changes of the address in a short time: typing fast must neither fail nor leave an old one.
     # Messages and not timers: with the screen locked macOS lets a chain of timers run once or twice in a second
     go("problems.html"); js("const q=document.querySelector('#q'),c=new MessageChannel();for(let i=0;i<160;i++){q.value='graph'.slice(0,1+i%5);q.dispatchEvent(new Event('input',{bubbles:true}));for(const e=performance.now()+8;performance.now()<e;)await new Promise(r=>{c.port1.onmessage=r;c.port2.postMessage(0)})}q.value='golden';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,2600))")
@@ -58,7 +60,7 @@ if "back" in PARTS:
 if "smooth" in PARTS:
     tell(do="size", w=1440, h=850)
     ROLL = """const D=[],H=document.documentElement.scrollHeight-innerHeight;let p=performance.now(),t0=p;await new Promise(r=>{(function f(){const n=performance.now();D.push(n-p);p=n;const s=(n-t0)/1000,u=s%2;scrollTo({top:H*(u<1?u:2-u),behavior:'instant'});s<4?requestAnimationFrame(f):r()})()});D.splice(0,2);return [D.reduce((a,b)=>a+b)/D.length,Math.max(...D),D.filter(x=>x>25).length,D.length]"""
-    for p in (*PLAYS, "experiences.html", "problems.html", "p/hardy_finite_interval.html", "p/zelinsky_anti_tau-proof.html", "p/balanced_beta_designs-proof.html"):
+    for p in ("experiences.html", "problems.html", "p/hardy_finite_interval.html", "p/zelinsky_anti_tau-proof.html", "p/balanced_beta_designs-proof.html"):
         best = None      # the machine itself stops now and then; a page that is slow is slow every time
         for _ in range(3):
             go(p, 1.5); m = js(ROLL); best = min(best or m, m, key=lambda x: (x[0] > 18, x[2]))

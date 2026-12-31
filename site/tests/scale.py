@@ -12,7 +12,8 @@ def near(a, b):
     except OSError: shutil.copy2(a, b)
 def grow():
     chance = random.Random(7); T = top / "site"; pick = chance.choice
-    shutil.copytree(SITE, T, ignore=shutil.ignore_patterns("__pycache__", "*.webp", "looks", "p"), dirs_exist_ok=True)      # copies, not links: these files are changed below
+    skip = lambda d, names: shutil.ignore_patterns("__pycache__", "looks", "p", *([] if Path(d).name == "thread" else ["*.webp"]))(d, names)      # the pictures of the objects are not needed, those of a stage are
+    shutil.copytree(SITE, T, ignore=skip, dirs_exist_ok=True)      # copies, not links: these files are changed below
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "--", ".", ":!site"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines():
         if (REPO / f).is_file(): (top / f).parent.mkdir(parents=True, exist_ok=True); near(REPO / f, top / f)
     sys.path.insert(0, str(T)); import data

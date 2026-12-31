@@ -1,59 +1,45 @@
-<main id="main">
-<section class="hero" style="--t:var(--number)">
-  <canvas class="paper disc" id="ring" tabindex="0" role="application" aria-label="A ring painted in two colours with seven points turning inside. Arrow keys move the brush, space paints."></canvas>
-  <div class="wrap"><div class="txt">
-    {{tag}}
-    <h1>Paint this circle. You cannot escape.</h1>
-    <p>A triangle of one fixed shape turns inside. Drag along the rim and try to stop its three corners from sharing a colour.</p>
-    <noscript><p>The drawings on this page need JavaScript. <a href="p/dfpp_nearly_ramsey_triangles.html">Read the result</a> without it.</p></noscript>
-    <div class="row"><div class="tray" id="brush" role="group" aria-label="Brush colour"><button type="button" aria-pressed="true"><span class="bead" style="--c:var(--blue)"></span>Blue</button><button type="button" aria-pressed="false"><span class="bead" style="--c:var(--sun)"></span>Gold</button></div><button class="btn line" id="mix" type="button">Another pattern</button></div>
-    <p class="say" id="live" role="status"></p>
-  </div></div></section>
-
-<section class="sec" id="why"><div class="wrap">
-  <div class="head"><h2>Seven points, seven triangles</h2>
-  <p>Why does it always catch you? Put seven evenly spaced points on the circle. The triangle fits on them in seven ways, by turning. However you colour the points, one of the seven has three corners of one colour.</p></div>
-  <div class="why">
-    <div class="stackv"><div class="board"><canvas class="paper" id="hept" role="img" aria-label="Seven points on a circle and the triangles between them"></canvas><div class="pins" id="hpins"></div></div><p id="hsay" class="say" role="status"></p></div>
-    <div class="stackv">
-      <p>The arcs between its corners are in the ratio 1 : 2 : 4, so any two of its seven positions share exactly one point.</p>
-      <p>One colour covers at least four of the seven points. Suppose that it covers exactly four: there are 35 ways to choose them.</p>
-      <p>Each triangle, plus one of the four remaining points, gives a set of four. That makes 28 sets, all different. The other 7 sets are exactly what is left when a triangle is removed, so there the <em>other</em> colour has a triangle.</p>
-      <p>28 + 7 = 35. Nothing is left over. And if one colour has five points or more, the other has at most two, which touch only five of the seven triangles. Here are all 128 ways to colour seven points, each with its triangle: 64 catch you in blue and 64 in gold. Press one to see it.</p>
-      <div class="wall" id="wall"></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec" style="background:var(--sink)"><div class="wrap">
-  <div class="head"><h2>Almost any other shape can be avoided</h2>
-  <p>Every point of this map is a triangle. Drag the mark to choose one. The circle is then painted so that, however the triangle turns, its three corners never share a colour.</p></div>
-  <div class="lab atlas">
-    <div class="stackv">
-      <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of triangle shapes. Arrow keys move the mark."></canvas></div>
-      <div class="key"><div><p class="soft small">Stripes in the painting</p><div class="ramp" id="ramp" aria-hidden="true"><i></i></div><div class="ticks small num" aria-hidden="true"><span style="--x:0">2</span><span style="--x:.301">10</span><span style="--x:.603">50</span><span style="--x:.905">250</span></div></div>
-      <div class="row"><button class="btn line" id="zin">Zoom in</button><button class="btn line" id="zout">Zoom out</button></div></div>
-      <div><p class="soft small" style="margin-bottom:8px"><span class="bead" style="--c:var(--red)"></span>In red, the shapes that no painting avoids</p><div class="pick" id="pick"></div></div>
-    </div>
-    <div class="stackv">
-      <canvas class="paper" id="beat" role="img" aria-label="A painted circle with the chosen triangle turning inside"></canvas>
-      <div role="status"><h3 id="mwin"></h3>
-        <div class="both"><div id="beaten"><p>Turn it as you like: its three corners never share a colour.</p><div class="how2"><canvas class="paper" id="wind" role="img" aria-label="The same triangle after winding the circle"></canvas><p id="mwhy"></p></div></div><p id="msay"></p></div></div>
-      <p class="soft small" id="arcs">Arcs between its corners</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="head"><h2>What is certain, and why</h2><p>“Cannot be avoided” means that every painting has three points of one colour forming the shape as closely as you like. For 1 : 2 : 4 the match is always exact.</p></div>
-  <table class="tbl"><thead><tr><th>Claim</th><th>Status</th><th>Where</th></tr></thead><tbody>
-    <tr><td>Four shapes, and all triangles with a diameter as a side, cannot be avoided</td><td>Published by Damásdi, Frankl, Pach and Pálvölgyi; also checked in Lean</td><td><a href="https://doi.org/10.5070/C6.68671">Theorem 1.6</a></td></tr>
-    <tr><td>Every other shape can be avoided, with a margin (their Conjecture 4.1)</td><td>Proved here and checked in Lean</td><td>{{lean problems/dfpp_nearly_ramsey_triangles/lean/main.lean conjecture41}}</td></tr>
-    <tr><td>Seven points always contain a 1 : 2 : 4 triangle in one colour</td><td>The argument above; all 128 cases run in your browser</td><td><a href="#why">Above</a></td></tr>
-  </tbody></table>
-  <div class="exp-foot">
-    <p class="soft">The proof of the conjecture was obtained entirely with AI.</p>
-    <div class="row"><a class="btn line" href="p/dfpp_nearly_ramsey_triangles.html">Problem page</a><a class="btn line" href="p/dfpp_nearly_ramsey_triangles-proof.html">Explore Lean proof</a><a class="btn line" href="https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/dfpp_nearly_ramsey_triangles/paper.pdf">Archived paper</a><a class="btn line" href="https://arxiv.org/abs/2504.10687v2">Original conjecture</a></div>
-  </div>
-</div></section>
-{{next}}
+<!doctype html>
+<!-- A gramophone with three horns. The page is a stage of its own: it takes from the site only the font, and brings its styles with it. The machine is in assets/thread/, and what made it in gramophone/ -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title><meta name="description" content="{{desc}}"><meta name="theme-color" content="#0a0b12"><meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/font/SchibstedGrotesk.woff2" crossorigin>
+<link rel="preload" as="fetch" href="assets/thread/machine.json" crossorigin><link rel="preload" as="fetch" href="assets/thread/machine.gz" crossorigin><link rel="preload" as="fetch" href="assets/thread/wood.webp" crossorigin><link rel="preload" as="fetch" href="assets/thread/surface.webp" crossorigin><link rel="preload" as="fetch" href="assets/thread/light.webp" crossorigin><meta name="generator" content="site/build.py">
+<style>
+@font-face{font-family:Schibsted;src:url(assets/font/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900;font-display:block}
+:root{--light:#f6e7cd;--soft:rgb(246 231 205/.88);--link:rgb(246 231 205/.72);--faint:rgb(246 231 205/.42);--pad:clamp(20px,4.2vw,72px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0a0b12;overscroll-behavior:none}body{font:400 18px/1.5 Schibsted,system-ui,sans-serif;color:var(--light);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;height:100dvh;overflow:clip}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.8s ease-out;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}[data-ready] #world{opacity:1}
+/* the words that go with a title: over the water beside the machine, with nothing behind them */
+.say{position:absolute;left:0;top:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s;transform-style:flat}.say[data-on]{opacity:1;visibility:visible;transition:opacity .9s ease-out}
+.say h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.say p{font-size:clamp(17px,1.36vw,23px);line-height:1.5;color:var(--soft);text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:14px;pointer-events:auto}.acts:empty{display:none}
+.acts a,.acts button{appearance:none;background:none;border:0;padding:0;min-height:44px;font:400 clamp(15px,1.1vw,18px)/44px Schibsted,system-ui,sans-serif;color:var(--link);text-decoration:none;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1),color .3s}
+@media(hover:hover){.acts a:hover,.acts button:hover{color:var(--light);background-size:0 1px;background-position:100% calc(100% - 10px)}}
+#world:focus-visible{outline:2px solid var(--faint);outline-offset:-7px;border-radius:10px}a:focus-visible,button:focus-visible,[role=slider]:focus-visible{outline:2px solid var(--light);outline-offset:4px;border-radius:3px}
+.top{position:absolute;top:0;height:64px;display:flex;align-items:center;color:var(--link);text-decoration:none;font:400 clamp(15px,1.1vw,18px)/1 Schibsted,system-ui,sans-serif;transition:color .3s}.top:hover{color:var(--light)}#home{left:var(--pad)}#sound{right:calc(var(--pad) - 12px);width:44px;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
+#sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#sound .off{display:none}#sound[aria-pressed=false] .off{display:inline}#sound[aria-pressed=false] .on{display:none}
+/* where one is: a thread with five knots, at the foot of the words */
+#way{position:absolute;left:calc(var(--pad) - 14px);bottom:14px;display:flex;align-items:center;height:48px}
+#way button{appearance:none;background:none;border:0;color:var(--light);cursor:pointer;height:44px;padding:0;position:relative}
+/* in the close-up there is nothing but the machine; a touch goes on */
+#way{transition:opacity .6s}[data-film] #way:not(:hover,:focus-within),[data-cross] #way{opacity:0;transition-duration:.3s}
+#way .step{width:44px;font-size:0}#way .step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}#way .step[disabled]{opacity:.25;cursor:default}
+#knots{display:flex;list-style:none;padding:0}#knots li{position:relative}#knots li+li::before{content:"";position:absolute;left:-18px;width:36px;top:50%;height:1.5px;margin-top:-.75px;background:var(--faint)}
+#knots button{width:44px;font-size:0}#knots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#0a0b12;box-shadow:inset 0 0 0 1.5px var(--faint);transition:transform .4s,background-color .4s,box-shadow .4s}
+#knots [data-past]::after{background:var(--faint)}#knots [aria-current]::after{background:var(--light);box-shadow:0 0 14px 2px rgb(246 231 205/.45);transform:scale(1.25)}
+#next[data-call]{animation:call 1.8s ease-in-out infinite}@keyframes call{50%{transform:translateX(5px)}}
+#caps,#tell,#script{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wait{position:absolute;left:50%;top:50%;width:160px;height:1.5px;margin-left:-80px;overflow:hidden;transition:opacity .5s}#wait::after{content:"";position:absolute;inset:0;background:var(--light);transform-origin:0 0;animation:wait 1.5s cubic-bezier(.6,0,.2,1) infinite}@keyframes wait{0%{transform:scaleX(0)}55%{transform:none}100%{transform:translateX(100%)}}[data-ready] #wait{opacity:0;animation:none}[data-ready] #wait::after{animation:none}
+#bare{display:none}[data-bare] #bare,.plain{display:block;position:absolute;inset:auto var(--pad) 45%;max-width:32rem}[data-bare] :is(#wait,.say,#way,#sound){display:none}
+@media(prefers-reduced-motion:reduce){#world,.say,.say[data-on]{transition-duration:.01s}#next[data-call],#wait::after{animation:none}}
+</style></head><body>
+<main id="stage"><canvas id="world" tabindex="0" role="application" aria-label="A gramophone with three horns. Enter does what is asked; the arrows turn the record or slide the needle"></canvas><div id="wait" role="status" aria-label="Loading"></div>
+<a id="home" class="top" href="index.html">Loose Ends</a><button id="sound" class="top" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+<section id="say" class="say"><h1>Three needles, one disc.</h1><p>A puzzle in two colours. Turn the crank to begin.</p><div id="acts" class="acts"></div></section>
+<nav id="way" aria-label="Parts of the experience"><button class="step" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><ol id="knots"></ol><button class="step" id="next" type="button" aria-label="Do this step for me"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></nav>
+<ul id="script" aria-hidden="true"></ul><div id="caps"></div><div id="tell" aria-live="polite"></div>
+<p id="bare">This experience is drawn by the graphics card, and here the browser cannot use one. <a href="p/dfpp_nearly_ramsey_triangles.html" style="color:inherit">Read about the problem</a> instead.</p><noscript><style>#wait,.say,#way,#sound{display:none!important}</style><p class="plain">This experience needs JavaScript. <a href="p/dfpp_nearly_ramsey_triangles.html" style="color:inherit">Read about the problem</a> instead.</p></noscript></main>
+<script src="assets/circle-core.js"></script><script src="assets/thread/core.js"></script><script src="assets/thread/engine.js"></script><script src="assets/thread/letters.js"></script><script src="assets/thread/view.js"></script><script src="assets/thread/prints.js"></script><script src="assets/thread/sound.js"></script><script src="assets/thread/story.js"></script></body></html>

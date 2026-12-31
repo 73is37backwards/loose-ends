@@ -163,7 +163,9 @@ weigh('the list', kb(SITE / 'problems.html'), 4 + .3 * N); weigh('texts.json', k
 for s in objects:
     weigh(f'3D definition for {s}', kb(A / 'models' / f'{s}.js'), 2)
     weigh(f'3D code for {s}', kb(A / 'solid.js', A / 'models/core.js', A / 'models' / f'{s}.js'), 22)
-for e in ROOMS: t = SITE / f'{e["page"]}.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="assets/([\w-]+\.js)', t.read_text()))), 73 if 'theatre' in e['needs'] else 48)      # a stage in space brings a painter of its own, and this one the longest story
+for e in ROOMS:      # a stage brings its own machine: its scripts, and with them the page and its data. What is compressed already counts as it is
+    t = SITE / f'{e["page"]}.html'; s = t.read_text(); code = [SITE / m for m in re.findall(r'<script src="(assets/[\w/-]+\.js)', s)]; carried = [SITE / m for m in re.findall(r'<link rel="preload" as="fetch" href="(assets/[^"?]+)', s)]
+    weigh(f'the scripts of {t.name}', kb(*code), 80); weigh(f'{t.name} with its scripts and data', kb(t, *code, *(f for f in carried if f.suffix not in ('.gz', '.webp'))) + sum(f.stat().st_size for f in carried if f.suffix in ('.gz', '.webp')) / 1024, 560)
 for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 320)
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
