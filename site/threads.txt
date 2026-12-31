@@ -336,6 +336,8 @@ fu_li_reverse_rogozin ReverseRogozin.signed_reference_reduction: ReverseRogozin.
 fu_li_reverse_rogozin ReverseRogozin.split_gamma_kernel_bound: ReverseRogozin.gamma_measurable
 fu_li_reverse_rogozin ReverseRogozin.sumLaw_append: ReverseRogozin.ModeDensity.prob
 fu_li_reverse_rogozin ReverseRogozin.sumLaw_hasDensity: ReverseRogozin.ModeDensity.prob
+hollom_portier_souza_near_critical RLONearCritical.F_upper: -RLONearCritical.liSum_eq_signedSum
+hollom_portier_souza_near_critical RLONearCritical.liSum_pairEquiv: -RLONearCritical.bitSign_li
 ivan_jaffe_fork_isolate VHat.Fork.swap: VHat.Inc.symm
 ivan_jaffe_fork_isolate VHat.Sat.new_roles: VHat.Fork.swap
 ivan_jaffe_fork_isolate VHat.anti_of_inseparable: VHat.Inc.symm

@@ -3,3 +3,4 @@
 erdos_sarkozy_divisor_constant | awaiting maintainer review
 erdos_0983 | Held from website pending the maintainer’s review.
 dense_cyclic_sums | Maintainer asked to keep research additions off the website.
+hollom_portier_souza_near_critical | awaiting maintainer review
