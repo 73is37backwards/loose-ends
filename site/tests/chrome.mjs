@@ -2,6 +2,8 @@
    port 8765. CHROME is the program, FLAGS its options. With COVER=folder every tab writes there which code it ran, for cover.py. */
 import { spawn } from 'node:child_process'; import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';
 export const SITE = join(dirname(fileURLToPath(import.meta.url)), '..'), BASE = process.env.SITE_URL || 'http://localhost:8765/site/', ROOMS = JSON.parse(readFileSync(join(SITE, 'experiences.json'), 'utf8')), out = { shots: '' };
+/* the pages of the experiences. Each is a stage of its own: tests/stage.mjs looks at it, and what asks for rest, a top bar, a footer or a still picture leaves it out */
+export const STAGE = ROOMS.map(e => e.page + '.html');
 /* a test that stops halfway takes its browser and its folder with it; one that is killed cannot, and the next one clears after it */
 const alive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } }, clear = d => { try { rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* the system clears it */ } };
 for (const f of readdirSync(tmpdir())) { const m = f.match(/^le-(\d+)-/); if (m && !alive(+m[1])) clear(join(tmpdir(), f)); }

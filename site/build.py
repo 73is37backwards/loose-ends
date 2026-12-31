@@ -156,10 +156,10 @@ def write(name, page):
     """scripts go last and in order: there every browser waits for the style sheet before running them (Safari does not with defer)"""
     js = "".join(f'<script src="{x}"></script>' for x in re.findall(r'<link rel="preload" href="([^"]+)" as="script">', page)); assert page.count("</body>") == 1
     page = page.replace('<meta name="generator"', shared(name, page) + '<meta name="generator"')
-    OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|json|svg|png))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
+    OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|webp|gz|json|svg|png))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
 def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS):
     js = "".join(f'<link rel="preload" href="{up}assets/{x}.js" as="script">' for x in (*base, *extra)); cur = ' aria-current="page"'
-    return HEAD.format(title=title, desc=desc, up=up, sheet="experiences" if e else "site", js=css + js + "<noscript><style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style></noscript>") + NAV.format(up=up, e=cur if e else "", p=cur if p else "")
+    return HEAD.format(title=title, desc=desc, up=up, sheet="experiences" if e else "site", js=css + js + "<noscript><style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style></noscript>") + NAV.format(up=up, e=cur if e else "", p=cur if p else "")
 
 order = sorted(meta, key=lambda s: (meta[s]["year"] or 9999, s))
 tint = lambda d: f'style="--t:var(--{FIELDS[d["field"]]})"'
@@ -341,43 +341,19 @@ def names(who): L = [x.strip() for x in who.split(";")[0].split(",")]; return " 
 def tag(e, long=False):
     """what an experience is about. The names, the year and the outcome are those of its problem"""
     d = meta[e["problem"]]; return f'{e["kind"]} by {esc(names(d["who"]))}, {d["year"]}. {d["outcome"]}' if long else f'{e["kind"]} from {d["year"]}. {d["outcome"]}'
-kind = lambda e: meta[e["problem"]]["outcome"].lower(); libs = lambda *L: [x for x in data.LIBS if any(x in y for y in L)]
+kind = lambda e: meta[e["problem"]]["outcome"].lower()
+def engines(e):
+    """which files each engine needs is said once, in the page of the experience itself"""
+    return "".join(f' {x}' for x in re.findall(r'data-(?:gl|gpu)="[^"]+"', (HERE / f"src/{e['page']}.html").read_text()))
 def room(e):
-    """the link to an experience at the end of another"""
-    return f'<a class="room link" href="{e["page"]}.html" style="--t:var(--{e["tint"]})"><canvas class="paper disc" data-room="{e["room"]}" aria-hidden="true"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn line">Start</span></div></a>'
-def random_button():
-    return f'<a class="btn line random" href="{ROOMS[0]["page"]}.html" data-rooms="{esc(" ".join(e["page"] for e in ROOMS))}">Random experience</a>' if ROOMS else ""
-write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", extra=(*libs(*(e["room_needs"] for e in ROOMS)), "rooms"), e=True, base=FLAT) + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(f'<section class="room" style="--t:var(--{e["tint"]});{"margin-top:-80px" if not i else ""}">{f"<div class=\"exp-top\">{random_button()}</div>" if not i else ""}<canvas class="paper disc" data-room="{e["room"]}" role="img" aria-label="{esc(e["name"])}"></canvas><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><div class="row"><a class="btn line" href="{e["page"]}.html">Start</a></div></div></section>' for i, e in enumerate(ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
-def pair(*v):
-    """two triangles on eight points, as a small picture"""
-    at = lambda i: "%.1f %.1f" % (50 + 40 * math.sin(i * math.pi / 4), 50 - 40 * math.cos(i * math.pi / 4)); tri = lambda t, c: f'<path class="{c}" d="M{at(t[0])}L{at(t[1])}L{at(t[2])}Z"/>'
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="p" cx="50" cy="50" r="50"/>' + tri(v[:3], "b") + tri(v[3:], "s") + "".join('<circle cx="{}" cy="{}" r="3.4"/>'.format(*at(i).split()) for i in range(8)) + "</svg>"
-# where the ink of each figure starts and ends, and how far it advances, in em, at weight 650: numbers are centred by their ink
-FIG = dict(zip("0123456789", ((.04, .588, .628), (.026, .321, .393), (.027, .552, .592), (.025, .564, .598), (.024, .596, .619), (.035, .576, .609), (.039, .574, .611), (.021, .54, .561), (.034, .572, .606), (.038, .573, .612))))
-def ink(d): L = [FIG[c] for c in str(d)]; return (L[0][0] + sum(x[2] for x in L[:-1]) + L[-1][1]) / 2
-def divs(n, kind):
-    """the divisors of n as numbered dots, and n itself in its colour"""
-    L = [d for d in range(1, n + 1) if n % d == 0]; o = "".join(f'<circle cx="{24 + 52 * i}" cy="24" r="{22}" class="{kind if d == n else "p"}"/><text x="{24 + 52 * i - 20 * ink(d):.2f}" y="31.03" class="{kind if d == n else "p"}">{d}</text>' for i, d in enumerate(L))
-    return f'<svg viewBox="0 0 308 48" role="img" aria-label="The divisors of {n}: {", ".join(map(str, L))}">{o}</svg>'
-def lean(at, path, name):
-    """a link to a theorem. Its line is looked up in the file, so it is right after any change to the proof"""
-    f = ROOT / path; L = [i for i, l in enumerate(f.read_text().splitlines(), 1) if re.match(rf"(?:\w+ )*(?:theorem|lemma) {re.escape(name)}\b", l)] if f.exists() else []
-    if len(L) != 1: errors.append(f"{at}: {path} states {name} {len(L)} times"); return name
-    return f'<a href="{GH}blob/main/{path}#L{L[0]}">{name}</a>'
-TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.6l3.4 3.4 6.8-7.6"/></svg>'
-def page_of(i, e):
-    at = f"src/{e['page']}.html"; after = ROOMS[(i + 1) % len(ROOMS)]; t = (HERE / at).read_text(); t = re.sub(r"\$\$([^$]+)\$\$", lambda m: mathml(m[1], True), t); t = re.sub(r"\$([^$]+)\$([.,;:)]?)", lambda m: f'<span class="nb">{mathml(m[1])}{m[2]}</span>' if m[2] else mathml(m[1]), t)
-    FILL = {"pair": lambda *v: pair(*map(int, v)), "divs": lambda k, c: divs(int(k), c), "lean": lambda p, x: lean(at, p, x), "tag": lambda: f'<p class="tag {kind(e)}"><a href="p/{e["problem"]}.html">{tag(e, True)}</a></p>', "next": lambda: room(after),
-            "part": lambda n, *name: f'<p class="part"><span role="img" aria-label="Part {int(n)} of 5">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(5)) + f'</span>{" ".join(name)}</p>',
-            "step": lambda n, m, *name: f'<p class="part"><span role="img" aria-label="Step {int(n)} of {int(m)}" style="grid-template-columns:repeat({int(m)},16px)">' + "".join('<i class="on"></i>' if k < int(n) else "<i></i>" for k in range(int(m))) + f'</span>{" ".join(name)}</p>',
-            "task": lambda *text: f'<p class="task">{TICK}<span>{" ".join(text)}</span></p>'}
-    def fill(m):
-        k, *v = m[1].split()
-        try: return FILL[k](*v)
-        except (KeyError, TypeError, ValueError): errors.append(f"{at}: {m[0]} is not understood"); return ""
-    t = re.sub(r"\{\{([^{}]*)\}\}", fill, t)
-    write(e["page"] + ".html", head(esc(e["title"]), esc(e["desc"]), extra=(*libs(e["needs"], after["room_needs"]), e["script"], "rooms"), e=True, base=FLAT).replace('class="nav"', 'class="nav over"') + t + "</main>\n" + FOOT + "</body></html>\n")
-for i, e in enumerate(ROOMS): page_of(i, e)
+    """an experience in the list: a picture of it as wide as the window, and the way in. The whole of it is one link"""
+    source = f'<source media="(hover:none)" srcset="assets/{e["awake"]}.avif">' if e.get("awake") else ""      # who has no mouse sees it already awake
+    return f'<a class="room" href="{e["page"]}.html"{" data-live" + engines(e) if e.get("live") else ""} style="--t:var(--{e["tint"]})"><picture>{source}<img src="assets/{e["picture"]}.avif" width="3456" height="1440" alt="" decoding="async"></picture><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn line">Start</span></div></a>'
+# what the machine needs to wake travels when nothing else does, and is there for the experience too
+LIVE = ("".join(f'<link rel="prefetch" as="script" href="assets/{x}">' for x in ("circle-core.js", "thread/core.js", "thread/machine.js", "thread/prints.js")) + "".join(f'<link rel="prefetch" as="fetch" href="assets/thread/{x}" crossorigin>' for x in ("machine.json", "machine.gz", "wood.webp", "surface.webp"))) if any(e.get("live") for e in ROOMS) else ""
+write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", e=True, base=FLAT, css=LIVE, extra=[e["live"] for e in ROOMS if e.get("live")]).replace('class="nav"', 'class="nav over"') + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(map(room, ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
+# an experience is a page of its own from the first line to the last: src/ has it whole, and only its title and its description are filled in
+for e in ROOMS: write(e["page"] + ".html", (HERE / f"src/{e['page']}.html").read_text().replace("{{title}}", esc(e["title"])).replace("{{desc}}", esc(e["desc"])))
 FRONT_CURATED = (
     "steinerberger_sphere_sequence", "haar_induced_cycles", "zelinsky_primitive_density",
     "erdos_0835", "bras_amoros_even_gap_growth", "tao_asymmetric_bsg",
@@ -404,9 +380,14 @@ def front_objects():
     ], ensure_ascii=False, separators=(",", ":"))
 # The front door opens with a live interactive constellation of catalogue objects, and live counts from the same model.
 landing = (HERE / "src/index.html").read_text()
-landing = (landing.replace("{{problems}}", str(n)).replace("{{lean}}", str(count("level", "Headline in Lean")))
+# what became of the problems: each count leads to its part of the list
+fates = "".join(
+    f'<a href="problems.html?outcome={k}"><span class="mark {k.lower()}" aria-hidden="true"></span><span><span class="num">{count("outcome", k)}</span> {word}</span></a>'
+    for k, word in (("Proved", "proved"), ("Refuted", "refuted"), ("Partial", "partial")) if count("outcome", k)
+)
+landing = (landing.replace("{{fates}}", fates).replace("{{problems}}", str(n)).replace("{{lean}}", str(count("level", "Headline in Lean")))
            .replace("{{experiences}}", str(len(ROOMS))).replace("{{object}}", pic(data.COMMON))
-           .replace("{{random}}", random_button()).replace("{{front}}", esc(front_objects())))
+           .replace("{{front}}", esc(front_objects())))
 write("index.html", head("Loose Ends", "Open problems in mathematics, and what became of them. Explore interactive mathematics, proofs and verification.", extra=("front",), base=FLAT).replace('class="nav"', 'class="nav over"') + landing + FOOT + "</body></html>\n")
 
 # GitHub shows this page for every address that does not exist, at any depth: its links start at the root

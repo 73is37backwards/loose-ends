@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(prefix="loose-ends-public-") as d:
     assert (out / "axioms.txt").read_bytes() == (SITE / "axioms.txt").read_bytes()
     reports = [p for p in (out / "p").glob("*-proof.html")]
     assert reports and all('href="../axioms.txt"' in p.read_text() for p in reports)
-    extra = [str(f.relative_to(out)) for f in out.rglob("*") if f.is_file() and f.suffix not in (".html", ".js", ".css", ".avif", ".jpg", ".png", ".svg", ".woff2", ".xml") and f.name not in ("texts.json", "OFL.txt", "axioms.txt", "catalogue.json") and not (f.parent.name == "t" and f.suffix in (".json", ".txt"))]
+    extra = [str(f.relative_to(out)) for f in out.rglob("*") if f.is_file() and f.suffix not in (".html", ".js", ".css", ".avif", ".jpg", ".png", ".svg", ".woff2", ".xml", ".webp", ".gz") and f.name not in ("texts.json", "machine.json", "OFL.txt", "axioms.txt", "catalogue.json") and not (f.parent.name == "t" and f.suffix in (".json", ".txt"))]
     if extra: print("PROBLEM: the public does not need", *extra[:9])
     # an address that is broken on purpose has to be seen
     (out / "problems.html").rename(out / "gone.html"); lost = publish.broken(out); (out / "gone.html").rename(out / "problems.html")
