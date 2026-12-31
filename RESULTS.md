@@ -50,5 +50,6 @@ New results of this repository, as far as we know. Each link opens the statement
 | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |
 | 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) | 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) |
 | 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | 🟡 | [Erdős #983, intermediate prime support](problems/erdos_0983) |
+| 🟡 | [Kovács, affine line-blocking sets](problems/kovacs_affine_blocking) | | |
 
 The [note on authorship](README.md#authorship) applies to every result.

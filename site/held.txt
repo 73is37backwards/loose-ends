@@ -7,3 +7,4 @@ ornstein_uhlenbeck_torsion | Maintainer asked to keep research additions off the
 degiorgi_cartesian_area | Keep off website pending maintainer review.
 moreira_versteegen_sumset_growth | Keep off website pending maintainer review.
 pomerance_prime_support | Held from website pending the maintainer’s review.
+kovacs_affine_blocking | Keep off website pending maintainer review.

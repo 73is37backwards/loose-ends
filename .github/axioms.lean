@@ -1,5 +1,6 @@
 module
 
+import problems.kovacs_affine_blocking.lean.main
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
 import problems.ornstein_uhlenbeck_torsion.lean.main
@@ -972,3 +973,11 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Pomerance.eventual_square_bound
 #print axioms Pomerance.companion_from_published_run
 #print axioms Pomerance.original_quantitative_companion
+
+-- Kovács: affine line-blocking sets
+#print axioms AffineBlocking.General.exists_blocker
+#print axioms AffineBlocking.General.exists_blocker_exact
+#print axioms AffineBlocking.General.exists_blocker_mod4
+#print axioms AffineBlocking.General.exists_line_free
+#print axioms AffineBlocking.General.exists_line_free_mod4
+#print axioms AffineBlocking.General.prime_blocker
