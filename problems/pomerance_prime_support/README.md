@@ -1,7 +1,7 @@
 # Pomerance's prime-support deficit conjecture
 
 **Source:** [Pomerance, The Prime Number Graph (1979)](https://doi.org/10.1090/S0025-5718-1979-0514836-7), p. 407, after (5.7).\
-**Status:** Proved; the deficit is unbounded even along prime squares.
+**Status:** Already known; proved again here and checked in Lean, with a quantitative version for a prime in every interval $[N,3N]$.
 
 ## Statement and result
 
@@ -13,7 +13,9 @@ More strongly, there is a constant $c>0$ such that for every sufficiently large 
 
 ## Prior work
 
-[Erdős (1970)](https://www.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–141, reports joint work with Straus obtaining the bound $2\pi(\sqrt{x})+1$ and using the cofactor restriction. Pomerance disproved their stronger divergence conjecture on p. 407 in 1979. The prime-gap argument in [Tseng (2026), Propositions 8.5–8.6](https://doi.org/10.5281/zenodo.20045696), applying [Banks, Freiberg and Turnage–Butterbaugh (2015), Corollary 1](https://arxiv.org/abs/1311.7003v3), already gives arbitrarily large prime squares with the corresponding gap/product inequality and Hall deficiency. Our independent argument uses that same arithmetic step; its additional contribution is the finite bound for the different quantity $f$ and the quantitative refinement using [Maynard (2016)](https://arxiv.org/abs/1405.2593v2), proof of Theorems 3.1–3.2. We found no earlier statement of the quantitative deficit estimate or the refined finite bound in the sources searched.
+[AfwAllah (21 December 2026)](https://github.com/srfahd/erdos-983/blob/main/proof.md), Theorem 2, proved the conjecture first, nine days before this page. Maier's theorem gives there a deficit larger than any fixed power of $\log x$ for arbitrarily large $x$, by a bound of the same kind as the one above. What this page adds is a different proof, its formalization, and the bound $c\log\log N$ at some prime of every interval $[N,3N]$ with $N$ large.
+
+[Erdős (1970)](https://www.renyi.hu/~p_erdos/1970-20.pdf), pp. 138–141, reports joint work with Straus obtaining the bound $2\pi(\sqrt{x})+1$ and using the cofactor restriction. Pomerance disproved their stronger divergence conjecture on p. 407 in 1979. The prime-gap argument in [Tseng (2026), Propositions 8.5–8.6](https://doi.org/10.5281/zenodo.20045696), applying [Banks, Freiberg and Turnage–Butterbaugh (2015), Corollary 1](https://arxiv.org/abs/1311.7003v3), already gives arbitrarily large prime squares with the corresponding gap/product inequality and Hall deficiency. The proof here uses that same step, together with [Maynard (2016)](https://arxiv.org/abs/1405.2593v2), proof of Theorems 3.1–3.2, for the quantitative version.
 
 ## Verification and files
 
