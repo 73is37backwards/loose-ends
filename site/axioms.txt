@@ -618,6 +618,11 @@ ReverseRogozin.reverse_rogozin_iid_measure: Classical.choice, Quot.sound, propex
 RiveraKthRoots.rivera_conjecture: Classical.choice, Quot.sound, propext
 RiveraKthRoots.valuation: Classical.choice, Quot.sound, propext
 SerradillaMerinero.count_sandwich: Classical.choice, Quot.sound, propext
+SignedDaisies.binary_basis_positive_link_turan: Classical.choice, Quot.sound, propext
+SignedDaisies.fano_positive_link_turan: Classical.choice, Quot.sound, propext
+SignedDaisies.finite_binary_basis_turan_lower: Classical.choice, Quot.sound, propext
+SignedDaisies.finite_fano_turan_lower: Classical.choice, Quot.sound, propext
+SignedDaisies.signed_fano_dense_host: Classical.choice, Quot.sound, propext
 SparseProfiles.profile_dichotomy: Classical.choice, Quot.sound, propext
 SphereSequence.explicit_optimal_sphere_sequence: Classical.choice, Quot.sound, propext
 SphereSequence.normalized_block_bound: Classical.choice, Quot.sound, propext

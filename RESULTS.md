@@ -48,6 +48,6 @@ New results of this repository, as far as we know. Each link opens the statement
 | 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) | 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) |
 | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |
 | 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) | 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) |
-| 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | | |
+| 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | 🟡 | [Calbet, positive link Turán density](problems/calbet_zero_link_turan) |
 
 The [note on authorship](README.md#authorship) applies to every result.
