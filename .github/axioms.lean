@@ -6,6 +6,8 @@ import problems.ornstein_uhlenbeck_torsion.lean.main
 import problems.degiorgi_cartesian_area.lean.main
 import problems.moreira_versteegen_sumset_growth.lean.main
 import problems.pomerance_prime_support.lean.main
+import problems.alesker_zonoid_moments.lean.main
+
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -972,3 +974,14 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Pomerance.eventual_square_bound
 #print axioms Pomerance.companion_from_published_run
 #print axioms Pomerance.original_quantitative_companion
+
+-- Alesker (1999), Question 4: even moments of symmetric convex sets
+#print axioms AleskerMoment.zonoid_moment_classification
+#print axioms AleskerMoment.zonoid_moment_segment_counterexample
+#print axioms AleskerMoment.planar_universal_positive
+#print axioms AleskerMoment.one_dim_universal_positive
+#print axioms AleskerMoment.GenericWitness.generic_fourth_coeff
+
+#print axioms AleskerMoment.General.small_radial_moment_coeff
+#print axioms AleskerMoment.General.quadratic_counterexample_four
+#print axioms AleskerMoment.General.quadratic_counterexample_ge_four
