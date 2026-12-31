@@ -16,10 +16,10 @@
   const HERE = [0, 1 / 7, 3 / 7], LINKS = f => document.querySelector(`link[href*="thread/${f}"],link[href*="assets/${f}"]`).href, script = f => new Promise((ok, no) => { const e = document.createElement('script'); e.src = LINKS(f); e.onload = ok; e.onerror = no; document.head.append(e); });
   function fit() { L = lies(); const own = Math.min(3, devicePixelRatio || 1), k = clamp(Math.sqrt((E.points ? E.points[0] : 1.45e6) / Math.max(1, L.w * L.h)), Math.min(E.points ? .45 : .62, own), Math.min(1, own)) * thrift, W = Math.max(2, Math.round(L.w * own)), H = Math.max(2, Math.round(L.h * own)); E.sheets(Math.max(2, Math.round(L.w * k)), Math.max(2, Math.round(L.h * k)), W, H, W, H); }
   async function load() {
-    el = document.createElement('canvas'); el.setAttribute('aria-hidden', 'true'); img.parentNode.after(el);
+    el = document.createElement('canvas'); el.setAttribute('aria-hidden', 'true'); img.parentNode.after(el); /* a card that is lost takes the machine with it, and its picture is still there */ el.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; E = null; live = false; el.remove(); });
     await Promise.all(['circle-core.js', 'machine.js', 'prints.js'].map(script)); await script('core.js'); D = window.Disc; E = await window.Gramophone(el); if (!E) return; K = E.K;
     await Promise.race([document.fonts.load('700 40px Schibsted'), new Promise(r => setTimeout(r, 1500))]); E.drawn('deck', 2048, 2048, window.Prints.deck); E.drawn('label', 2048, 2048, (c, w) => window.Prints.label(c, w)); fit();
-    new ResizeObserver(() => { fit(); if (!raf) picture(); }).observe(el);
+    new ResizeObserver(() => { if (!E) return; fit(); if (!raf) picture(); }).observe(el);
     /* gathered in silence until it is as fine as the picture that it takes the place of */
     for (let i = 0; i < 20; i++) picture(); wake();
   }

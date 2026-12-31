@@ -119,15 +119,15 @@ second column.
 
 ## Words
 
-- The first screen says which problem it is, who asked it and what happened to it.
+- The first screen of a problem says which problem it is, who asked it and what happened to it. An experience begins with the question alone, and says who asked it, and that it is settled, at its end; the list that leads to it says so before.
 - The front door, `index.html`, says that these were open problems and what became of them. Each experience has its own address.
 - ✓ `home-link` The name of the site returns to the front door.
-- ✓ `over` No words lie over a drawing, and nothing lies over the bar. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
-- A drawing says what it is. A map has a legend with its colours, the mark carries a small picture of what it stands for, and a limit is something one sees: near it, a hatched strip with its name. Nothing stops for no visible reason.
+- ✓ `over` Nothing lies over the bar, and no words lie over an object: in the list of experiences they stand where the picture is empty. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
+- A drawing says what it is. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
 - One thing at a time. Definitions and tables wait in their own section.
-- ✓ `no-scroll-hint` No page tells anybody to scroll, in no experience, not even where the first action is to go on reading. No button goes to the next scene either: one scrolls.
+- ✓ `no-scroll-hint` No page tells anybody to scroll, in no experience, not even where the first action is to go on reading.
 - ✓ `translated` The page can be read through the translator of a browser. A translator answers late, so a sentence that changes is never written again: it goes through `Shell.words`, which writes it once and then changes only its numbers. Numbers, names and formulas are marked `translate="no"`; a formula is marked inside, because Edge takes a marked one out of its sentence. No comma or full stop right after a number where the sentence can do without: Chrome loses it.
 - ✓ `filters-line` In the list, every filter is in sight: on the line of the outcomes where they fit, else on a line of their own. Only on a phone (760px or less) they open under a button.
 - ✓ `fields` A field always says what the page shows, also after going to another page and coming back.
@@ -156,7 +156,7 @@ The words stand still in the middle, and the figures of the problems float aroun
 - One object for each problem, and that object is the problem: the disc, its needles and its horns are the colouring, the triangle and the answer. The hand moves the story, not the scroll, and every step asks for one gesture on the object.
 - A title, a subtitle and a few quiet links, and nothing behind them: the camera makes room for the words, so they never lie over the object, not even while it is turned.
 - Letters and edges are sharp on every screen. A slow graphics card gets fewer points in the picture of the machine, never in the letters.
-- ✓ `way-out` The challenge only proposes triangles that have a way out, and none is solved when it arrives. A disc that is almost right is helped the last hair, and whoever comes near is shown the answer: the machine finishes the disc and says so. The glass never says 0 % when it is not.
+- ✓ `way-out` The challenge only proposes triangles that have a way out, and none is solved when it arrives. A disc that is almost right is helped the last hair, and whoever comes near is shown the answer: the machine finishes the disc and says so. The glass never says 0 % when it is not: what is too little to be written is `<0.1 %`.
 - ✓ `turning` Where the disc can be painted it turns by itself while nobody touches it, stops under the hand that paints, waits a moment for the next stroke, and turns again. There is no button for it.
 - ✓ `apart` No flower ever touches another. When two needles come near, their flowers close a little, each inside its own half of the way between them, and open again when they part. They do it from afar and at their own pace, as a flower would, never at once: a needle in a hurry waits for them. And the needles change places without passing through each other.
 - ✓ `keys` When the explanation ends the machine is the visitor's, and nothing changes that was not asked for: moving a needle never repaints the disc. A tray slides out of the drum with keys of ivory: where they agree most and least with this disc, the known shapes, a disc that escapes, and a blank one. A key stays down for as long as what it did is there; pressed again, it gives back what the hand had left.

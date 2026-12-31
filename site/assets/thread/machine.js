@@ -60,7 +60,7 @@
   window.Gramophone = async canvas => {
     /* a card that has just been lost is not asked twice in the same minute */
     if (navigator.gpu && files('gpu').length && !/[?&]webgl\b/.test(location.search) && !fell()) try {
-      await scripts('gpu'); const E = await window.Scene(canvas); if (E) { E.G.lost.then(() => { try { sessionStorage.setItem('gpu-lost', Date.now()); } catch { } for (const e of ['webglcontextlost', 'webglcontextrestored']) canvas.dispatchEvent(new Event(e, { cancelable: true })); }); return E; }
+      await scripts('gpu'); const E = await window.Scene(canvas); if (E) { E.G.lost.then(() => { try { sessionStorage.setItem('gpu-lost', Date.now()); } catch { /* nothing can be remembered but in the address */ history.replaceState(history.state, '', '?webgl' + location.hash); } for (const e of ['webglcontextlost', 'webglcontextrestored']) canvas.dispatchEvent(new Event(e, { cancelable: true })); }); return E; }
     } catch (e) { console.warn('WebGPU: ' + e.message); }
     if (!window.Machine.gl) await scripts('gl'); return window.Machine.gl(canvas);
   };

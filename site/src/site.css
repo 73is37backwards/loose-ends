@@ -814,6 +814,9 @@ math:not([displaystyle]) mfrac>* {
   font-size:.88rem;
   font-variant-numeric:tabular-nums
 }
+.opt.zero {
+  opacity:.4
+}
 .opt[hidden] {
   display:none
 }
