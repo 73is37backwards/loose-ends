@@ -319,7 +319,7 @@ tour.html 644
 <link rel="preload" href="/loose-ends/assets/flat.js?v=860199" as="script">
 <link rel="preload" href="/loose-ends/assets/lost.js?v=201028" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <meta name="robots" content="noindex">
 <meta name="generator" content="site/build.py">
@@ -442,13 +442,8 @@ tour.html 644
 <link rel="stylesheet" href="assets/experiences.css?v=ca5e32">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="assets/flat.js?v=860199" as="script">
-<link rel="preload" href="assets/circle-core.js?v=e12fed" as="script">
-<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
-<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
-<link rel="preload" href="assets/seeds.js?v=4d1adc" as="script">
-<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/experiences.html">
@@ -465,7 +460,7 @@ tour.html 644
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav over">
 <div class="wrap">
 <div class="home">
 <a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
@@ -498,51 +493,45 @@ tour.html 644
 </header>
 <main id="main">
 <h1 class="sr">Experiences</h1>
-<section class="room" style="--t:var(--analysis);margin-top:-80px">
-<div class="exp-top">
-<a class="btn line random" href="play.html" data-rooms="play tour third">Random experience</a>
-</div>
-<canvas class="paper disc" data-room="one" role="img" aria-label="Gold &amp; blue">
-</canvas>
+<a class="room" href="play.html" style="--t:var(--analysis)">
+<picture>
+<img src="assets/play/still.avif?v=536209" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag proved">A race from 1976. Proved</p>
 <h2>Gold &amp; blue</h2>
 <p>Press a number.</p>
 </div>
-<div class="row">
-<a class="btn line" href="play.html">Start</a>
+<span class="btn line">Start</span>
 </div>
-</div>
-</section>
-<section class="room" style="--t:var(--geometry);">
-<canvas class="paper disc" data-room="two" role="img" aria-label="Points">
-</canvas>
+</a>
+<a class="room" href="tour.html" style="--t:var(--geometry)">
+<picture>
+<img src="assets/tour/still.avif?v=6ed9dc" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag refuted">A question from 1948. Refuted</p>
 <h2>Points</h2>
 <p>Turn it.</p>
 </div>
-<div class="row">
-<a class="btn line" href="tour.html">Start</a>
+<span class="btn line">Start</span>
 </div>
-</div>
-</section>
-<section class="room" style="--t:var(--number);">
-<canvas class="paper disc" data-room="one" role="img" aria-label="Down">
-</canvas>
+</a>
+<a class="room" href="third.html" style="--t:var(--number)">
+<picture>
+<img src="assets/play/still.avif?v=536209" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag refuted">A fall from 1952. Refuted</p>
 <h2>Down</h2>
 <p>Drop it.</p>
 </div>
-<div class="row">
-<a class="btn line" href="third.html">Start</a>
+<span class="btn line">Start</span>
 </div>
-</div>
-</section>
+</a>
 </main>
 <footer class="foot">
 <div class="wrap">
@@ -582,16 +571,6 @@ tour.html 644
 </script>
 <script src="assets/flat.js?v=860199">
 </script>
-<script src="assets/circle-core.js?v=e12fed">
-</script>
-<script src="assets/race-core.js?v=8b8779">
-</script>
-<script src="assets/stage.js?v=65d26c">
-</script>
-<script src="assets/seeds.js?v=4d1adc">
-</script>
-<script src="assets/rooms.js?v=a58db6">
-</script>
 </body>
 </html>
 
@@ -612,7 +591,7 @@ tour.html 644
 <link rel="preload" href="assets/flat.js?v=860199" as="script">
 <link rel="preload" href="assets/front.js?v=1b78eb" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/">
@@ -710,25 +689,10 @@ tour.html 644
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Theta &lt;1&gt;</title>
 <meta name="description" content="A &quot;game&quot;.">
-<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
-<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/experiences.css?v=ca5e32">
-<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
-<link rel="preload" href="assets/flat.js?v=860199" as="script">
-<link rel="preload" href="assets/circle-core.js?v=e12fed" as="script">
-<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
-<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
-<link rel="preload" href="assets/play.js?v=8d0e2f" as="script">
-<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
-<noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
-</noscript>
+<link rel="preload" as="fetch" href="assets/play/machine.gz?v=0e48c0" crossorigin>
+<link rel="preload" as="fetch" href="assets/play/wood.webp?v=c5b790" crossorigin>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/play.html">
 <meta property="og:site_name" content="Loose Ends">
@@ -743,148 +707,9 @@ tour.html 644
 <meta name="generator" content="site/build.py">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav over">
-<div class="wrap">
-<div class="home">
-<a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">beta</span>
-</div>
-<nav class="tray" aria-label="Main">
-<a href="experiences.html" aria-current="page">Experiences</a>
-<a href="problems.html">Problems</a>
-</nav>
-<div class="tray theme" role="group" aria-label="Colours">
-<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="3.6"/>
-<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
-</svg>
-</button>
-<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="7.4"/>
-<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
-</svg>
-</button>
-<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
-<svg viewBox="0 0 20 20">
-<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
-</svg>
-</button>
-</div>
-</div>
-</header>
-<main id="main">
-<h1>Theta</h1>
-<p class="tag proved">
-<a href="p/theta.html">A race by Zelinsky, Kim and Sós, 1976. Proved</a>
-</p>
-<p>So <span class="nb">
-<math>
-<mrow translate="no">
-<msup>
-<mi>x</mi>
-<mn>2</mn>
-</msup>
-<mo>≤</mo>
-<mn>3</mn>
-</mrow>
-</math>,</span> by <a href="https://github.com/73is37backwards/loose-ends/blob/main/problems/theta/lean/main.lean#L4">main_result</a>.</p>
-<svg viewBox="0 0 100 100" aria-hidden="true">
-<circle class="p" cx="50" cy="50" r="50"/>
-<path class="b" d="M50.0 10.0L78.3 21.7L78.3 78.3Z"/>
-<path class="s" d="M90.0 50.0L50.0 90.0L21.7 21.7Z"/>
-<circle cx="50.0" cy="10.0" r="3.4"/>
-<circle cx="78.3" cy="21.7" r="3.4"/>
-<circle cx="90.0" cy="50.0" r="3.4"/>
-<circle cx="78.3" cy="78.3" r="3.4"/>
-<circle cx="50.0" cy="90.0" r="3.4"/>
-<circle cx="21.7" cy="78.3" r="3.4"/>
-<circle cx="10.0" cy="50.0" r="3.4"/>
-<circle cx="21.7" cy="21.7" r="3.4"/>
-</svg>
-<svg viewBox="0 0 308 48" role="img" aria-label="The divisors of 12: 1, 2, 3, 4, 6, 12">
-<circle cx="24" cy="24" r="22" class="p"/>
-<text x="20.53" y="31.03" class="p">1</text>
-<circle cx="76" cy="24" r="22" class="p"/>
-<text x="70.21" y="31.03" class="p">2</text>
-<circle cx="128" cy="24" r="22" class="p"/>
-<text x="122.11" y="31.03" class="p">3</text>
-<circle cx="180" cy="24" r="22" class="p"/>
-<text x="173.80" y="31.03" class="p">4</text>
-<circle cx="232" cy="24" r="22" class="p"/>
-<text x="225.87" y="31.03" class="p">6</text>
-<circle cx="284" cy="24" r="22" class="gold"/>
-<text x="274.29" y="31.03" class="gold">12</text>
-</svg>
-<svg viewBox="0 0 308 48" role="img" aria-label="The divisors of 7: 1, 7">
-<circle cx="24" cy="24" r="22" class="p"/>
-<text x="20.53" y="31.03" class="p">1</text>
-<circle cx="76" cy="24" r="22" class="blue"/>
-<text x="70.39" y="31.03" class="blue">7</text>
-</svg>
-<a class="room link" href="tour.html" style="--t:var(--geometry)">
-<canvas class="paper disc" data-room="two" aria-hidden="true">
-</canvas>
-<div class="wrap txt">
-<div>
-<p class="tag refuted">A question from 1948. Refuted</p>
-<h2>Points</h2>
-<p>Turn it.</p>
-</div>
-<span class="btn line">Start</span>
-</div>
-</a>
+<main id="stage">
+<h1>A stage</h1>
 </main>
-<footer class="foot">
-<div class="wrap">
-<div class="colophon">
-<p class="foot-label">About Loose Ends</p>
-<p>Álex Lidón Murcia curates the results. Signed results have been personally checked; unsigned results obtained with AI have not been checked as thoroughly. Priority claims are provisional. <a href="https://github.com/73is37backwards/loose-ends/blob/main/README.md#authorship">Authorship note</a>
-</p>
-</div>
-<nav aria-label="Repository">
-<p class="foot-label">Repository</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/">Source on GitHub</a>
-</li>
-<li>
-<a href="https://doi.org/10.5281/zenodo.24733863">DOI 10.5281/zenodo.24733863</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CITATION.cff">Citation</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/LICENSE">Licence</a>
-</li>
-</ul>
-</nav>
-<nav aria-label="Contributions">
-<p class="foot-label">Contributions</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">Review policy</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/PRIORITY.md">Priority policy</a>
-</li>
-</ul>
-</nav>
-</div>
-</footer>
-<script src="assets/shell.js?v=89edc2">
-</script>
-<script src="assets/flat.js?v=860199">
-</script>
-<script src="assets/circle-core.js?v=e12fed">
-</script>
-<script src="assets/race-core.js?v=8b8779">
-</script>
-<script src="assets/stage.js?v=65d26c">
-</script>
-<script src="assets/play.js?v=8d0e2f">
-</script>
-<script src="assets/rooms.js?v=a58db6">
-</script>
 </body>
 </html>
 
@@ -906,7 +731,7 @@ tour.html 644
 <link rel="preload" href="assets/find.js?v=ee22d3" as="script">
 <link rel="preload" href="assets/catalogue.js?v=e5edbd" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/problems.html">
@@ -1248,23 +1073,8 @@ tour.html 644
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beta</title>
 <meta name="description" content="A fall.">
-<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
-<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/experiences.css?v=ca5e32">
-<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
-<link rel="preload" href="assets/flat.js?v=860199" as="script">
-<link rel="preload" href="assets/seeds.js?v=4d1adc" as="script">
-<link rel="preload" href="assets/third.js?v=217588" as="script">
-<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
-<noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
-</noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/third.html">
 <meta property="og:site_name" content="Loose Ends">
@@ -1279,97 +1089,9 @@ tour.html 644
 <meta name="generator" content="site/build.py">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav over">
-<div class="wrap">
-<div class="home">
-<a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">beta</span>
-</div>
-<nav class="tray" aria-label="Main">
-<a href="experiences.html" aria-current="page">Experiences</a>
-<a href="problems.html">Problems</a>
-</nav>
-<div class="tray theme" role="group" aria-label="Colours">
-<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="3.6"/>
-<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
-</svg>
-</button>
-<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="7.4"/>
-<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
-</svg>
-</button>
-<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
-<svg viewBox="0 0 20 20">
-<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
-</svg>
-</button>
-</div>
-</div>
-</header>
-<main id="main">
-<h1>Beta</h1>
-<a class="room link" href="play.html" style="--t:var(--analysis)">
-<canvas class="paper disc" data-room="one" aria-hidden="true">
-</canvas>
-<div class="wrap txt">
-<div>
-<p class="tag proved">A race from 1976. Proved</p>
-<h2>Gold &amp; blue</h2>
-<p>Press a number.</p>
-</div>
-<span class="btn line">Start</span>
-</div>
-</a>
+<main id="stage">
+<h1>A stage</h1>
 </main>
-<footer class="foot">
-<div class="wrap">
-<div class="colophon">
-<p class="foot-label">About Loose Ends</p>
-<p>Álex Lidón Murcia curates the results. Signed results have been personally checked; unsigned results obtained with AI have not been checked as thoroughly. Priority claims are provisional. <a href="https://github.com/73is37backwards/loose-ends/blob/main/README.md#authorship">Authorship note</a>
-</p>
-</div>
-<nav aria-label="Repository">
-<p class="foot-label">Repository</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/">Source on GitHub</a>
-</li>
-<li>
-<a href="https://doi.org/10.5281/zenodo.24733863">DOI 10.5281/zenodo.24733863</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CITATION.cff">Citation</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/LICENSE">Licence</a>
-</li>
-</ul>
-</nav>
-<nav aria-label="Contributions">
-<p class="foot-label">Contributions</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">Review policy</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/PRIORITY.md">Priority policy</a>
-</li>
-</ul>
-</nav>
-</div>
-</footer>
-<script src="assets/shell.js?v=89edc2">
-</script>
-<script src="assets/flat.js?v=860199">
-</script>
-<script src="assets/seeds.js?v=4d1adc">
-</script>
-<script src="assets/third.js?v=217588">
-</script>
-<script src="assets/rooms.js?v=a58db6">
-</script>
 </body>
 </html>
 
@@ -1377,24 +1099,8 @@ tour.html 644
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iota</title>
 <meta name="description" content="A tour.">
-<script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
-<link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
-<link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/experiences.css?v=ca5e32">
-<link rel="preload" href="assets/shell.js?v=89edc2" as="script">
-<link rel="preload" href="assets/flat.js?v=860199" as="script">
-<link rel="preload" href="assets/race-core.js?v=8b8779" as="script">
-<link rel="preload" href="assets/stage.js?v=65d26c" as="script">
-<link rel="preload" href="assets/tour.js?v=0b5115" as="script">
-<link rel="preload" href="assets/rooms.js?v=a58db6" as="script">
-<noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
-</noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/tour.html">
 <meta property="og:site_name" content="Loose Ends">
@@ -1409,142 +1115,9 @@ tour.html 644
 <meta name="generator" content="site/build.py">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav over">
-<div class="wrap">
-<div class="home">
-<a class="brand" href="index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a>
-<span class="beta" translate="no">beta</span>
-</div>
-<nav class="tray" aria-label="Main">
-<a href="experiences.html" aria-current="page">Experiences</a>
-<a href="problems.html">Problems</a>
-</nav>
-<div class="tray theme" role="group" aria-label="Colours">
-<button type="button" data-t="light" aria-pressed="false" aria-label="Light">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="3.6"/>
-<path d="M10 1.6v1.8M10 16.6v1.8M1.6 10h1.8M16.6 10h1.8M4 4l1.3 1.3M14.7 14.7 16 16M16 4l-1.3 1.3M5.3 14.7 4 16"/>
-</svg>
-</button>
-<button type="button" data-t="auto" aria-pressed="true" aria-label="Same as the system">
-<svg viewBox="0 0 20 20">
-<circle cx="10" cy="10" r="7.4"/>
-<path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
-</svg>
-</button>
-<button type="button" data-t="dark" aria-pressed="false" aria-label="Dark">
-<svg viewBox="0 0 20 20">
-<path d="M16.8 11.9A7.3 7.3 0 0 1 8.1 3.2a7.3 7.3 0 1 0 8.7 8.7z"/>
-</svg>
-</button>
-</div>
-</div>
-</header>
-<main id="main">
-<h1>Iota</h1>
-<p class="tag refuted">
-<a href="p/iota.html">A question by Moser and Moser, 1948. Refuted</a>
-</p>
-<p class="part">
-<span role="img" aria-label="Part 2 of 5">
-<i class="on">
-</i>
-<i class="on">
-</i>
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
-</span>The rule</p>
-<p>By <math>
-<mrow translate="no">
-<mi>y</mi>
-</mrow>
-</math> and <span class="nb">
-<math>
-<mrow translate="no">
-<mi>z</mi>
-</mrow>
-</math>.</span>
-</p>
-<p>
-<span class="eq">
-<math displaystyle="true">
-<mrow translate="no">
-<mfrac>
-<mrow>
-<mi>a</mi>
-</mrow>
-<mrow>
-<mi>b</mi>
-</mrow>
-</mfrac>
-</mrow>
-</math>
-</span>
-</p>
-<a class="room link" href="third.html" style="--t:var(--number)">
-<canvas class="paper disc" data-room="one" aria-hidden="true">
-</canvas>
-<div class="wrap txt">
-<div>
-<p class="tag refuted">A fall from 1952. Refuted</p>
-<h2>Down</h2>
-<p>Drop it.</p>
-</div>
-<span class="btn line">Start</span>
-</div>
-</a>
+<main id="stage">
+<h1>A stage</h1>
 </main>
-<footer class="foot">
-<div class="wrap">
-<div class="colophon">
-<p class="foot-label">About Loose Ends</p>
-<p>Álex Lidón Murcia curates the results. Signed results have been personally checked; unsigned results obtained with AI have not been checked as thoroughly. Priority claims are provisional. <a href="https://github.com/73is37backwards/loose-ends/blob/main/README.md#authorship">Authorship note</a>
-</p>
-</div>
-<nav aria-label="Repository">
-<p class="foot-label">Repository</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/">Source on GitHub</a>
-</li>
-<li>
-<a href="https://doi.org/10.5281/zenodo.24733863">DOI 10.5281/zenodo.24733863</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CITATION.cff">Citation</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/LICENSE">Licence</a>
-</li>
-</ul>
-</nav>
-<nav aria-label="Contributions">
-<p class="foot-label">Contributions</p>
-<ul>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/73is37backwards/loose-ends/issues">Report a mistake</a>
-</li>
-<li>
-<a href="https://github.com/73is37backwards/loose-ends/blob/main/REVIEW.md">Review policy</a> · <a href="https://github.com/73is37backwards/loose-ends/blob/main/PRIORITY.md">Priority policy</a>
-</li>
-</ul>
-</nav>
-</div>
-</footer>
-<script src="assets/shell.js?v=89edc2">
-</script>
-<script src="assets/flat.js?v=860199">
-</script>
-<script src="assets/race-core.js?v=8b8779">
-</script>
-<script src="assets/stage.js?v=65d26c">
-</script>
-<script src="assets/tour.js?v=0b5115">
-</script>
-<script src="assets/rooms.js?v=a58db6">
-</script>
 </body>
 </html>
 
@@ -1565,7 +1138,7 @@ tour.html 644
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <meta name="citation_title" content="A test of sums">
 <meta name="citation_author" content="Zoë O’Neill">
@@ -2143,7 +1716,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/beta.html">
@@ -2414,7 +1987,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/delta.html">
@@ -2676,7 +2249,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/epsilon.html">
@@ -2922,7 +2495,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/eta_0007.html">
@@ -3194,7 +2767,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/gamma.html">
@@ -3443,7 +3016,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/layers.js?v=9132f4" as="script">
 <link rel="preload" href="../assets/climb.js?v=0273e4" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/iota-proof.html">
@@ -3659,7 +3232,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/iota.html">
@@ -3910,7 +3483,7 @@ written by hand
 <link rel="preload" href="../assets/layers.js?v=9132f4" as="script">
 <link rel="preload" href="../assets/climb.js?v=0273e4" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/theta-proof.html">
@@ -4126,7 +3699,7 @@ written by hand
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/theta.html">
@@ -4372,7 +3945,7 @@ written by hand
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
-<style>.theme,.beads,.bar,#count,.disc,main button,main .tray,main .random,#object-help{display:none!important}</style>
+<style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
 <link rel="alternate" type="application/json" title="Loose Ends catalogue" href="../catalogue.json">
 <link rel="canonical" href="https://73is37backwards.github.io/loose-ends/p/zeta.html">
@@ -5066,6 +4639,14 @@ experiences.json: third: no problem beta
 experiences.json: third: its problem needs a year and names in problems.txt
 2 mistakes: nothing was written
 
+=== wrong: a second name without a year
+(1) problems.txt: beta: 'Gauss' comes after a semicolon and needs a year of its own, as in “Lassak (2005)”
+1 mistake: nothing was written
+
+=== wrong: a second name with a year
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+
 === wrong: unknown verification scope
 (1) results.txt:7: verification must begin with one of lean, lean-conditional, lean-partial, written followed by ': ' and a description
 results.txt: no line for alpha
@@ -5214,34 +4795,21 @@ experiences.json: problems: no file src/problems.html
 (1) experiences.json: tour: no colour green
 1 mistake: nothing was written
 
-=== wrong: a drawing
-(1) experiences.json: tour: assets/rooms.js does not draw three
-1 mistake: nothing was written
-
-=== wrong: a script
-(1) experiences.json: tour: needs a script that is not in LIBS of data.py
-experiences.json: tour: no file assets/stages.js
-2 mistakes: nothing was written
-
-=== wrong: a script of the next
-(1) experiences.json: play: needs a script that is not in LIBS of data.py
-1 mistake: nothing was written
-
-=== wrong: no script
-(1) experiences.json: tour: no file assets/tour.js
+=== wrong: no picture of it
+(1) experiences.json: tour: no file assets/tour/still.avif
 1 mistake: nothing was written
 
 === wrong: no page
 (1) experiences.json: tour: no file src/tour.html
 1 mistake: nothing was written
 
-=== wrong: two are enough
-(0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 31
+=== wrong: no experience at all
+(1) experiences.json: the front door needs an experience
+1 mistake: nothing was written
 
 === wrong: a single one
-(1) experiences.json: the front door needs two experiences or more
-1 mistake: nothing was written
+(0) gone: p/gone.html
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 30
 
 === wrong: two mistakes
 (1) problems.txt: beta: the year is '52'
@@ -5256,18 +4824,4 @@ problems/beta/README.md: broken link ../../../out.txt
 === wrong: a formula
 (1) problems/beta: ValueError: unknown TeX command \foo in '\\foo'
 1 mistake: nothing was written
-
-=== wrong: a theorem that is not there
-(1) src/play.html: problems/theta/lean/main.lean states other 0 times
-1 mistake: nothing was written
-
-=== wrong: a file that is not there
-(1) src/play.html: problems/theta/lean/other.lean states main_result 0 times
-1 mistake: nothing was written
-
-=== wrong: a sign that is not understood
-(1) src/play.html: {{pair 0 one 3 2 4 7}} is not understood
-src/play.html: {{thing}} is not understood
-src/play.html: {{divs gold}} is not understood
-3 mistakes: nothing was written
 
