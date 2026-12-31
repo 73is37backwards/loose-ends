@@ -33,6 +33,8 @@ New results of this repository, as far as we know. Each link opens the statement
 | ✅ | [Erdős–Tenenbaum, divisor ratios](problems/erdos_divisor_gap_ratio_continuity) | ✅ | [Steinerberger, Feldheim rates](problems/feldheim_tail_rate) |
 | ✅ | [Bolmarcich, Hardy's inequality](problems/hardy_finite_interval) | ✅ | [Bolmarcich, homogeneous kernels](problems/homogeneous_finite_sections) |
 | ✅ | [Páles, stability of power means](problems/pales_power_mean_stability) | ✅ | [Komornik–Loreti, a Bernstein inequality](problems/komornik_loreti_bernstein) |
+| ✅ | [Erdős–Sárközy, generalized-divisor constant](problems/erdos_sarkozy_divisor_constant) | ✅ | [Lu–Wang–Zhang, dense cyclic rearrangements](problems/dense_cyclic_sums) |
+| ✅ | [De Giorgi, Cartesian area minimizers](problems/degiorgi_cartesian_area) | | |
 | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) | ❌ | [Carneiro–Weigt, radial kernels](problems/maximal_kernel_instability) |
 | ❌ | [Muttika, cyclotomic products](problems/zelinsky_cyclotomic) | ❌ | [Damásdi et al., transitive colorings](problems/ddzs_transitive_saturation) |
 | ❌ | [O’Neill–Spiro, shared-chord patterns](problems/oneill_spiro_diagonal) | ❌ | [O’Neill–Spiro, S₃ saturation](problems/oneill_spiro_s3) |
@@ -42,11 +44,11 @@ New results of this repository, as far as we know. Each link opens the statement
 | ❌ | [Tao, asymmetric Balog–Szemerédi](problems/tao_asymmetric_bsg) | ❌ | [Alaifari et al., Hilbert transform](problems/truncated_hilbert_variation) |
 | ❌ | [Páles, Jensen convex differences](problems/pales_jensen_differences) | ❌ | [Páles, almost monotone maps](problems/pales_monotone_stability) |
 | ❌ | [Szostok, functional inequalities](problems/szostok_linear_inequalities) | ❌ | [Kiss, bisymmetric operations](problems/kiss_bisymmetric_reflexivity) |
-| ❌ | [Avkhadiev, weighted Hardy constants](problems/avkhadiev_hardy_problem8) | | |
+| ❌ | [Avkhadiev, weighted Hardy constants](problems/avkhadiev_hardy_problem8) | ❌ | [Nguyen–Stancu, Ornstein–Uhlenbeck torsion](problems/ornstein_uhlenbeck_torsion) |
 | 🟡 | [Erdős #610, clique transversals](problems/erdos_0610) | 🟡 | [Erdős #176, discrepancy of progressions](problems/erdos_0176) |
 | 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) | 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) |
 | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |
 | 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) | 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) |
-| 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | | |
+| 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | 🟡 | [Erdős #983, intermediate prime support](problems/erdos_0983) |
 
 The [note on authorship](README.md#authorship) applies to every result.
