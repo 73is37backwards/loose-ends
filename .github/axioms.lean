@@ -2,6 +2,7 @@ module
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
+import problems.ornstein_uhlenbeck_torsion.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -950,3 +951,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 
 -- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
 #print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
+
+-- Nguyen–Stancu: two pointwise concavity refutations
+#print axioms OrnsteinUhlenbeckTorsion.planar_sqrt_counterexample
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted_all_large_dimensions
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted
