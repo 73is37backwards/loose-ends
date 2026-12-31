@@ -19,4 +19,4 @@ The source proved a lower bound of order $\delta^2\exp(-O(\delta^{-2}))$. [Li](h
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks both finite bounds and the liminf statement. The lower bound explicitly uses the geometric and abstract counting consequences of Li's Lemmas 3.1–3.3 and Proposition 4.2 as prior premises; hereditary deletion, new rectangle estimate and collision law are formalized. The upper bound is unconditional. No extra axioms are added.
+[Lean](lean/main.lean) checks both finite bounds and the liminf statement. Li's pairing geometry and counting argument (Lemmas 3.1–3.3 and Proposition 4.2) are independently reconstructed in Lean, along with the new hereditary, rectangle, collision and upper-bound arguments. No external mathematical premises or extra axioms are used.

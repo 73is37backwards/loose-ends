@@ -132,8 +132,8 @@ def pairY {m:ℕ}(lo hi:Fin m→ℝ)(i:Option (Fin m×Bool)):ℝ :=
 def chordA {m:ℕ}(lo hi:Fin m→ℝ)(j:Fin m):ℝ :=Real.cos (lo j)-Real.cos (hi j)
 def chordB {m:ℕ}(lo hi:Fin m→ℝ)(j:Fin m):ℝ :=Real.sin (hi j)-Real.sin (lo j)
 
-/-- Li, Hexagon:2612.00796v1, Lemmas 3.1–3.3, isolated as a source
-premise. The endpoint inequalities follow from prefix/suffix half-density;
+/-- Li, Hexagon:2612.00796v1, Lemmas 3.1–3.3, isolated as a geometric
+interface established in LiPairingFull. The endpoint inequalities follow from prefix/suffix half-density;
 no probability or radius greater than one is assumed. The geometric
 LiConditions are used also in Li's radius-one counting theorem. -/
 def LiPairingPremise:Prop := ∀ (m:ℕ) (x y:Fin (2*m+1)→ℝ),
@@ -147,7 +147,7 @@ def LiPairingPremise:Prop := ∀ (m:ℕ) (x y:Fin (2*m+1)→ℝ),
       (∀ i,pairX lo hi i=c*oriented f (x∘e) i+d*oriented f (y∘e) i) ∧
       (∀ i,pairY lo hi i=-d*oriented f (x∘e) i+c*oriented f (y∘e) i)
 
-/-- The source pairing premise transports to identical literal sign
+/-- The source pairing interface transports to identical literal sign
 probabilities, while our vertical chord bound is proved in Lean. -/
 theorem li_normalize (hPair:LiPairingPremise) (m:ℕ)(x y:Fin (2*m+1)→ℝ)
     (hUnit:∀ i,x i^2+y i^2=1):

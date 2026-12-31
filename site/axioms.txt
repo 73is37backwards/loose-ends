@@ -603,6 +603,8 @@ ProductIntersection.no_cancellative_problem8: Classical.choice, Quot.sound, prop
 ProductIntersection.problem8_characterization: Classical.choice, Quot.sound, propext
 RLONearCritical.F_lower: Classical.choice, Quot.sound, propext
 RLONearCritical.F_upper: Classical.choice, Quot.sound, propext
+RLONearCritical.liCounting: Classical.choice, Quot.sound, propext
+RLONearCritical.liPairing: Classical.choice, Quot.sound, propext
 RLONearCritical.literal_lower: Classical.choice, Quot.sound, propext
 RLONearCritical.sharp_near_critical: Classical.choice, Quot.sound, propext
 RLOUpper.upper_actual_odd: Classical.choice, Quot.sound, propext

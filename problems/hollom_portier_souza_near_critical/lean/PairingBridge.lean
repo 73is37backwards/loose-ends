@@ -1,6 +1,8 @@
 module
 public import problems.hollom_portier_souza_near_critical.lean.ChordGeometry
 public import problems.hollom_portier_souza_near_critical.lean.PairingSample
+public import problems.hollom_portier_souza_near_critical.lean.LiCount
+public import problems.hollom_portier_souza_near_critical.lean.LiPairingFull
 public import Mathlib.Data.Fintype.BigOperators
 @[expose] public section
 
@@ -47,19 +49,19 @@ theorem signProb_pairs {m:ℕ}(lo hi:Fin m→ℝ)(δ:ℝ):
     (fun i=>Real.cos (hi i)) (fun i=>Real.sin (hi i)) δ)
 
 /-- The finite probability for every indexed odd family of planar unit
-vectors. All original pair/sign transformations have been included. Only
-Li's radius-one source geometry and counting theorem are premises. -/
-theorem literal_lower (hPair:LiPairingPremise)(hCount:LiCountingPremise)
+vectors. All pair/sign transformations and Li's radius-one geometry
+and counting theorem are verified internally. -/
+theorem literal_lower
     (m:ℕ)(x y:Fin (2*m+1)→ℝ)(hUnit:∀ i,x i^2+y i^2=1)
     (δ:ℝ)(hδ:0<δ)(hd:δ≤1/4) :
     (1/10^12:ℝ)*Real.sqrt δ/((2*m+1:ℕ):ℝ) ≤ signProb x y (1+δ) := by
-  obtain ⟨lo,hi,hLi,hmax,hsum,hprob⟩ := li_normalize hPair m x y hUnit
+  obtain ⟨lo,hi,hLi,hmax,hsum,hprob⟩ := li_normalize liPairing m x y hUnit
   rw [hprob,signProb_pairs]
   exact paired_lower (fun i=>Real.cos (lo i)) (fun i=>Real.sin (lo i))
       (fun i=>Real.cos (hi i)) (fun i=>Real.sin (hi i))
       (fun i=>by nlinarith [Real.sin_sq_add_cos_sq (lo i)])
       (fun i=>by nlinarith [Real.sin_sq_add_cos_sq (hi i)])
-      hCount hLi hmax hsum δ hδ hd
+      liCounting hLi hmax hsum δ hδ hd
 
 #print axioms liSum_pairEquiv
 #print axioms signProb_pairs

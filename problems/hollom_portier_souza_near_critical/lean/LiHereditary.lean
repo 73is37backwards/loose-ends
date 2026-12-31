@@ -112,8 +112,8 @@ def liAdmissibleCount {ι:Type*}[Fintype ι][DecidableEq ι](a b:ι→ℝ):ℕ:=
 /-- Mulong Li, Hexagon:2612.00796v1, Proposition4.2, proof by monotone
 matching (Lemma4.1) and four-combination blocks. The geometric inputs
 are precisely Lemmas3.2 and 3.3, which are isolated as LiConditions.
-This premise counts paired signings, BEFORE selection of the anchor
-sign. The deletion transfer above is a theorem, not part of this premise. -/
+This interface, established in LiCount, counts paired signings, BEFORE selection of the anchor
+sign. The deletion transfer above is a theorem, not part of this interface. -/
 def LiCountingPremise:Prop:=
   ∀ (ι:Type) [Fintype ι] [DecidableEq ι] (a b:ι→ℝ),LiConditions a b →
     Fintype.card (ι→Bool)≤2*liAdmissibleCount a b

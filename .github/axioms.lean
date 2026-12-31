@@ -953,6 +953,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 -- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
 #print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
 
+#print axioms RLONearCritical.liPairing
+#print axioms RLONearCritical.liCounting
 #print axioms RLONearCritical.literal_lower
 #print axioms RLOUpper.upper_actual_odd
 #print axioms RLONearCritical.F_lower

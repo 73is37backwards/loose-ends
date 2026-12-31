@@ -40,7 +40,7 @@ theorem F_nonneg (n:ℕ)(r:ℝ):0≤F n r := by
   rintro _ ⟨p,rfl⟩
   exact familyProb_nonneg p r
 
-theorem F_lower (hPair:LiPairingPremise)(hCount:LiCountingPremise)
+theorem F_lower
     (m:ℕ)(δ:ℝ)(hδ:0<δ)(hd:δ≤1/4) :
     (1/10^12:ℝ)*Real.sqrt δ/((2*m+1:ℕ):ℝ)≤F (2*m+1) (1+δ) := by
   unfold F
@@ -48,7 +48,7 @@ theorem F_lower (hPair:LiPairingPremise)(hCount:LiCountingPremise)
   · obtain ⟨p⟩:=family_nonempty (2*m+1)
     exact ⟨familyProb p (1+δ),p,rfl⟩
   rintro _ ⟨p,rfl⟩
-  exact literal_lower hPair hCount m p.val.1 p.val.2 p.property δ hδ hd
+  exact literal_lower m p.val.1 p.val.2 p.property δ hδ hd
 
 theorem F_upper (n:ℕ)(δ:ℝ)(hn:17≤n)(ho:Odd n)(hδ:0<δ)(hd:δ≤1/4)
     (hsize:5≤(n:ℝ)*δ):
@@ -67,10 +67,10 @@ def oddNormalized (δ:ℝ)(m:ℕ):ℝ := ((2*m+1:ℕ):ℝ)*F (2*m+1) (1+δ)
 /-- HPS equation (7.1): liminf along exactly the odd positive integers. -/
 def coefficient (δ:ℝ):ℝ := Filter.liminf (oddNormalized δ) atTop
 
-theorem normalized_lower (hPair:LiPairingPremise)(hCount:LiCountingPremise)
+theorem normalized_lower
     (δ:ℝ)(hδ:0<δ)(hd:δ≤1/4) (m:ℕ):
     (1/10^12:ℝ)*Real.sqrt δ≤oddNormalized δ m := by
-  have H:=F_lower hPair hCount m δ hδ hd
+  have H:=F_lower m δ hδ hd
   have hp:0<((2*m+1:ℕ):ℝ):=by positivity
   unfold oddNormalized
   linarith [(div_le_iff₀ hp).mp H]
@@ -91,15 +91,15 @@ theorem normalized_eventual_upper (δ:ℝ)(hδ:0<δ)(hd:δ≤1/4):
   linarith [(le_div_iff₀ hp).mp H]
 
 /-- Sharp order of HPS's near-critical coefficient as the radius tends
-to one from above. Li's source pairing and counting results are the only
-explicit prior mathematical inputs; the new perturbation, collision,
-triangular-array upper, and actual liminf consequences are formalized. -/
-theorem sharp_near_critical (hPair:LiPairingPremise)(hCount:LiCountingPremise)
+to one from above. Li's source pairing and counting results, the new
+perturbation, collision, triangular-array upper and the actual liminf
+consequences are formalized without additional mathematical premises. -/
+theorem sharp_near_critical
     (δ:ℝ)(hδ:0<δ)(hd:δ≤1/4):
     (1/10^12:ℝ)*Real.sqrt δ≤coefficient δ ∧
       coefficient δ≤13000*Real.sqrt δ := by
   have hl:∀ᶠ m in atTop,(1/10^12:ℝ)*Real.sqrt δ≤oddNormalized δ m :=
-    Eventually.of_forall (normalized_lower hPair hCount δ hδ hd)
+    Eventually.of_forall (normalized_lower δ hδ hd)
   have hu:=normalized_eventual_upper δ hδ hd
   have hb: atTop.IsBoundedUnder (·≥·) (oddNormalized δ) := ⟨_,hl⟩
   have ht: atTop.IsBoundedUnder (·≤·) (oddNormalized δ) := ⟨_,hu⟩
