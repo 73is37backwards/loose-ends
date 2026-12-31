@@ -5,6 +5,7 @@ import problems.dense_cyclic_sums.lean.main
 import problems.ornstein_uhlenbeck_torsion.lean.main
 import problems.degiorgi_cartesian_area.lean.main
 import problems.moreira_versteegen_sumset_growth.lean.main
+import problems.pomerance_prime_support.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -966,3 +967,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 -- Moreira–Versteegen: all-k individual growth of infinite sumsets
 #print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96_strong
 #print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96
+
+-- Pomerance (1979): refined prime-support bound and the companion conjecture
+#print axioms Pomerance.eventual_square_bound
+#print axioms Pomerance.companion_from_published_run
+#print axioms Pomerance.original_quantitative_companion
