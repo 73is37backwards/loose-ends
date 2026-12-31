@@ -33,7 +33,7 @@ New results of this repository, as far as we know. Each link opens the statement
 | ✅ | [Erdős–Tenenbaum, divisor ratios](problems/erdos_divisor_gap_ratio_continuity) | ✅ | [Steinerberger, Feldheim rates](problems/feldheim_tail_rate) |
 | ✅ | [Bolmarcich, Hardy's inequality](problems/hardy_finite_interval) | ✅ | [Bolmarcich, homogeneous kernels](problems/homogeneous_finite_sections) |
 | ✅ | [Páles, stability of power means](problems/pales_power_mean_stability) | ✅ | [Komornik–Loreti, a Bernstein inequality](problems/komornik_loreti_bernstein) |
-| ✅ | [Erdős–Sárközy, generalized-divisor constant](problems/erdos_sarkozy_divisor_constant) | | |
+| ✅ | [Erdős–Sárközy, generalized-divisor constant](problems/erdos_sarkozy_divisor_constant) | ✅ | [Lu–Wang–Zhang, dense cyclic rearrangements](problems/dense_cyclic_sums) |
 | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) | ❌ | [Carneiro–Weigt, radial kernels](problems/maximal_kernel_instability) |
 | ❌ | [Muttika, cyclotomic products](problems/zelinsky_cyclotomic) | ❌ | [Damásdi et al., transitive colorings](problems/ddzs_transitive_saturation) |
 | ❌ | [O’Neill–Spiro, shared-chord patterns](problems/oneill_spiro_diagonal) | ❌ | [O’Neill–Spiro, S₃ saturation](problems/oneill_spiro_s3) |

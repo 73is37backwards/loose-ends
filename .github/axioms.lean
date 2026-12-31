@@ -1,6 +1,7 @@
 module
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
+import problems.dense_cyclic_sums.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -946,3 +947,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
 #print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
 #print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
+
+-- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
+#print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
