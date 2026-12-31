@@ -17,7 +17,7 @@
   function fit() { L = lies(); const own = Math.min(3, devicePixelRatio || 1), k = clamp(Math.sqrt(1.45e6 / Math.max(1, L.w * L.h)), Math.min(.62, own), Math.min(1, own)) * thrift, W = Math.max(2, Math.round(L.w * own)), H = Math.max(2, Math.round(L.h * own)); E.sheets(Math.max(2, Math.round(L.w * k)), Math.max(2, Math.round(L.h * k)), W, H, W, H); }
   async function load() {
     el = document.createElement('canvas'); el.setAttribute('aria-hidden', 'true'); img.parentNode.after(el);
-    await Promise.all(['circle-core.js', 'engine.js', 'prints.js'].map(script)); await script('core.js'); D = window.Disc; E = await window.Gramophone(el); if (!E) return; K = E.K;
+    await Promise.all(['circle-core.js', 'machine.js', 'prints.js'].map(script)); await script('core.js'); D = window.Disc; E = await window.Gramophone(el); if (!E) return; K = E.K;
     await Promise.race([document.fonts.load('700 40px Schibsted'), new Promise(r => setTimeout(r, 1500))]); E.drawn('deck', 2048, 2048, window.Prints.deck); E.drawn('label', 2048, 2048, (c, w) => window.Prints.label(c, w)); fit();
     new ResizeObserver(() => { fit(); if (!raf) picture(); }).observe(el);
     /* gathered in silence until it is as fine as the picture that it takes the place of */

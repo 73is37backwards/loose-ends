@@ -150,6 +150,8 @@ The words stand still in the middle, and the figures of the problems float aroun
 ## The experiences
 
 - ✓ `stage-own` An experience is a stage of its own: a full window that the hand moves, not a page that scrolls. It brings its own styles, a picture in which nothing moves is drawn again only every second time, and without a graphics card it says so and leads to the problem.
+- ✓ `one-core` What experiences share lives in `assets/gpu/` and knows nothing about any of them; what belongs to one lives in its own folder. A visitor fetches one engine only: the one for WebGPU, or the one for WebGL when there is none, when it fails, or when the card has just been lost. Both show the same scenes and obey the same hand.
+- Light is real where the card can afford it: what shines shows what is in front of it, a flower lights the brass under it, and a shadow is soft in the measure in which the sun is wide. No surface is perfect: wood has pores, brass has dirt in its corners. What would lie behind the words is left out of the water.
 - One object for each problem, and that object is the problem: the disc, its needles and its horns are the colouring, the triangle and the answer. The hand moves the story, not the scroll, and every step asks for one gesture on the object.
 - A title, a subtitle and a few quiet links, and nothing behind them: the camera makes room for the words, so they never lie over the object, not even while it is turned.
 - Letters and edges are sharp on every screen. A slow graphics card gets fewer points in the picture of the machine, never in the letters.

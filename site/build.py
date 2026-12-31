@@ -342,12 +342,15 @@ def tag(e, long=False):
     """what an experience is about. The names, the year and the outcome are those of its problem"""
     d = meta[e["problem"]]; return f'{e["kind"]} by {esc(names(d["who"]))}, {d["year"]}. {d["outcome"]}' if long else f'{e["kind"]} from {d["year"]}. {d["outcome"]}'
 kind = lambda e: meta[e["problem"]]["outcome"].lower()
+def engines(e):
+    """which files each engine needs is said once, in the page of the experience itself"""
+    return "".join(f' {x}' for x in re.findall(r'data-(?:gl|gpu)="[^"]+"', (HERE / f"src/{e['page']}.html").read_text()))
 def room(e):
     """an experience in the list: a picture of it as wide as the window, and the way in. The whole of it is one link"""
     source = f'<source media="(hover:none)" srcset="assets/{e["awake"]}.avif">' if e.get("awake") else ""      # who has no mouse sees it already awake
-    return f'<a class="room" href="{e["page"]}.html"{" data-live" if e.get("live") else ""} style="--t:var(--{e["tint"]})"><picture>{source}<img src="assets/{e["picture"]}.avif" width="3456" height="1440" alt="" decoding="async"></picture><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn line">Start</span></div></a>'
+    return f'<a class="room" href="{e["page"]}.html"{" data-live" + engines(e) if e.get("live") else ""} style="--t:var(--{e["tint"]})"><picture>{source}<img src="assets/{e["picture"]}.avif" width="3456" height="1440" alt="" decoding="async"></picture><div class="wrap txt"><div><p class="tag {kind(e)}">{tag(e)}</p><h2>{esc(e["name"])}</h2><p>{esc(e["text"])}</p></div><span class="btn line">Start</span></div></a>'
 # what the machine needs to wake travels when nothing else does, and is there for the experience too
-LIVE = ("".join(f'<link rel="prefetch" as="script" href="assets/{x}">' for x in ("circle-core.js", "thread/core.js", "thread/engine.js", "thread/prints.js")) + "".join(f'<link rel="prefetch" as="fetch" href="assets/thread/{x}" crossorigin>' for x in ("machine.json", "machine.gz", "wood.webp", "surface.webp", "light.webp"))) if any(e.get("live") for e in ROOMS) else ""
+LIVE = ("".join(f'<link rel="prefetch" as="script" href="assets/{x}">' for x in ("circle-core.js", "thread/core.js", "thread/machine.js", "thread/prints.js")) + "".join(f'<link rel="prefetch" as="fetch" href="assets/thread/{x}" crossorigin>' for x in ("machine.json", "machine.gz", "wood.webp", "surface.webp"))) if any(e.get("live") for e in ROOMS) else ""
 write("experiences.html", head("Experiences · Loose Ends", "Problems you can touch: play with them, and see why the answer is what it is.", e=True, base=FLAT, css=LIVE, extra=[e["live"] for e in ROOMS if e.get("live")]).replace('class="nav"', 'class="nav over"') + '<main id="main"><h1 class="sr">Experiences</h1>' + "".join(map(room, ROOMS)) + "</main>\n" + FOOT + "</body></html>\n")
 # an experience is a page of its own from the first line to the last: src/ has it whole, and only its title and its description are filled in
 for e in ROOMS: write(e["page"] + ".html", (HERE / f"src/{e['page']}.html").read_text().replace("{{title}}", esc(e["title"])).replace("{{desc}}", esc(e["desc"])))

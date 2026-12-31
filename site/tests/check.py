@@ -85,7 +85,7 @@ for f, p in pages.items():
 # files that nobody asks for. Those that git ignores do not go out
 used = {place(f, l) for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
 used |= {place(f, l.split('?')[0]) for f in pages for l in re.findall(r'(?:data-tree|srcset)="([^"]+)"', f.read_text())}
-used |= {place(f, u) for f in pages for v in re.findall(r'data-code="([^"]+)"', f.read_text()) for u in v.split()}
+used |= {place(f, u.split('?')[0]) for f in pages for v in re.findall(r'data-(?:code|gl|gpu)="([^"]+)"', f.read_text()) for u in v.split()}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
 used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
 kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
@@ -149,7 +149,7 @@ for slug, d in meta.items():
 for f in files:      # rule: scripts-last
     s = f.read_text(); tags = re.findall(r'<script\b[^>]*src=[^>]*>', s)
     if (not tags or any('defer' in x or 'async' in x for x in tags) or s.index(tags[0]) < s.index('</footer>' if '</footer>' in s else '</main>')): errors.append(f'{f.relative_to(SITE)}: scripts must go last, without defer')
-    for x in re.findall(r'(?:src|href|data-code|data-texts|data-tree)="([^"]*assets/[^"]*)"', s):
+    for x in re.findall(r'(?:src|href|data-code|data-texts|data-tree|data-gl|data-gpu)="([^"]*assets/[^"]*)"', s):
         for y in x.split():
             if not re.search(r'\?v=[0-9a-f]{6}$', y) and not y.endswith('.woff2'): errors.append(f'{f.relative_to(SITE)}: {y} has no stamp, so an old copy could be used with a new page')
 
@@ -165,7 +165,9 @@ for s in objects:
     weigh(f'3D code for {s}', kb(A / 'solid.js', A / 'models/core.js', A / 'models' / f'{s}.js'), 22)
 for e in ROOMS:      # a stage brings its own machine: its scripts, and with them the page and its data. What is compressed already counts as it is
     t = SITE / f'{e["page"]}.html'; s = t.read_text(); code = [SITE / m for m in re.findall(r'<script src="(assets/[\w/-]+\.js)', s)]; carried = [SITE / m for m in re.findall(r'<link rel="preload" as="fetch" href="(assets/[^"?]+)', s)]
-    weigh(f'the scripts of {t.name}', kb(*code), 88); weigh(f'{t.name} with its scripts and data', kb(t, *code, *(f for f in carried if f.suffix not in ('.gz', '.webp'))) + sum(f.stat().st_size for f in carried if f.suffix in ('.gz', '.webp')) / 1024, 560)
+    for engine in ('gl', 'gpu'):      # there are two engines, and a visitor only ever fetches one of them
+        own = [SITE / m for m in re.findall(r'(assets/[\w/.-]+)\?', re.search(rf'data-{engine}="([^"]+)"', s)[1])]; js = code + [f for f in own if f.suffix == '.js']; data_ = carried + [f for f in own if f.suffix != '.js']
+        weigh(f'the scripts of {t.name} ({engine})', kb(*js), {'gl': 92, 'gpu': 108}[engine]); weigh(f'{t.name} with its scripts and data ({engine})', kb(t, *js, *(f for f in data_ if f.suffix not in ('.gz', '.webp'))) + sum(f.stat().st_size for f in data_ if f.suffix in ('.gz', '.webp')) / 1024, 565)
 for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 320)
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):

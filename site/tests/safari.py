@@ -39,7 +39,7 @@ for w, h, dark in (VIEWS[p] for p in PARTS if p in VIEWS):
         sound(f"{p} at {w}{' dark' if dark else ''}:")
 if "light" in PARTS:      # the experience has a stage of its own: every scene comes, and the graphics card has no complaint
     tell(do="size", w=1440, h=850); go("circle.html", 4)
-    r = js("""const P=window.__thread;if(!P)return ['no stage'];if(document.querySelector('#stage[data-bare]'))return ['not drawn'];const L=[];for(const s of P.SCENES){P.go(s.id);P.still(2);await new Promise(r=>setTimeout(r,120));if(P.state.id!==s.id)L.push(s.id+' does not come');}const e=P.E.gl.getError();if(e)L.push('error '+e);return L""")
+    r = js("""const P=window.__thread;if(!P)return ['no stage'];if(document.querySelector('#stage[data-bare]'))return ['not drawn'];const L=[];for(const s of P.SCENES){P.go(s.id);P.still(2);await new Promise(r=>setTimeout(r,120));if(P.state.id!==s.id)L.push(s.id+' does not come');}const e=P.E.gl?P.E.gl.getError():P.E.G.faults[0];if(e)L.push('error '+e);return L""")
     if r: say("circle.html:", r)
     sound("circle.html:")
 if "back" in PARTS:
