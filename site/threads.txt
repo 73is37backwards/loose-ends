@@ -1,4 +1,8 @@
 # What the text of a proof does not show: a theorem that it uses, as in h.trans, and with a dash one that it names and Lean does not need. Written by site/trees.py from what .github/trees.lean says
+alesker_zonoid_moments AleskerMoment.clone_mapDomain: -AleskerMoment.squarefreeIndex_apply
+alesker_zonoid_moments AleskerMoment.clone_squarefree_coeff: -AleskerMoment.squarefreeIndex_apply
+alesker_zonoid_moments AleskerMoment.squarefreeIndex_multinomial: AleskerMoment.squarefreeIndex_support
+alesker_zonoid_moments AleskerMoment.squarefreeIndex_sum: AleskerMoment.squarefreeIndex_support
 augmented_happy_functions Happy.D_append: Happy.D_zero
 augmented_happy_functions Happy.D_digit: Happy.D_zero
 augmented_happy_functions Happy.D_pow_sub_one: Happy.D_zero

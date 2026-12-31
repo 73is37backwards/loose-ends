@@ -1,2 +1,3 @@
 # Results that stay off the website on purpose: slug | why. Everything else in problems/ must be in problems.txt and answers.txt.
 # To bring one in, delete its line here and run: python3 site/add.py
+alesker_zonoid_moments | awaiting maintainer review

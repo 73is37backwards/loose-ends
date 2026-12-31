@@ -1,5 +1,7 @@
 module
 
+import problems.alesker_zonoid_moments.lean.main
+
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +914,9 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+#print axioms AleskerMoment.zonoid_moment_classification
+#print axioms AleskerMoment.zonoid_moment_segment_counterexample
+#print axioms AleskerMoment.planar_universal_positive
+#print axioms AleskerMoment.one_dim_universal_positive
+#print axioms AleskerMoment.GenericWitness.generic_fourth_coeff
