@@ -13,7 +13,7 @@ For arbitrary origin-symmetric compact convex sets, positivity fails even at $q=
 
 ## Prior work
 
-[Mao–Liu (2026)](https://arxiv.org/abs/2612.19832), Theorem 1.1 and Corollary 1.2, proved the quadratic case for zonoids. The volume case is classical. The known connection between zonoids and negative-type metrics (Schneider, *Convex Bodies*, 1993, §3.5) is distinct from the quadratic-moment counterexample. No earlier equivalent results were found.
+[Mao–Liu (2026)](https://arxiv.org/abs/2612.19832), Theorem 1.1 and Corollary 1.2, proved the quadratic case for zonoids; Alesker's Theorem 6.2 already covered it in the plane. The volume case is classical. The known connection between zonoids and negative-type metrics (Schneider, *Convex Bodies*, 1993, §3.5) is distinct from the quadratic-moment counterexample. No earlier equivalent results were found.
 
 ## Verification and files
 
