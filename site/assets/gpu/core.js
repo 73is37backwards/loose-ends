@@ -56,8 +56,17 @@
     G.run = (P, R, w, h = 0, z = 1) => { if (!run || clock) { stop(); run = enc.beginComputePass({ ...stamp(P.name) }); } run.setPipeline(P.p); run.setBindGroup(0, group(P, R)); if (h) run.dispatchWorkgroups(Math.ceil(w / 8), Math.ceil(h / 8), z); else run.dispatchWorkgroups(Math.ceil(w / 64)); };
     G.go = (P, R, x, y = 1) => { if (!run || clock) { stop(); run = enc.beginComputePass({ ...stamp(P.name) }); } run.setPipeline(P.p); run.setBindGroup(0, group(P, R)); run.dispatchWorkgroups(x, y); };
     G.draw = (name, { color, depth }, fn) => { stop(); const r = enc.beginRenderPass({ ...stamp(name), colorAttachments: color.map(c => ({ view: c.v || c.view || c, loadOp: c.keep ? 'load' : 'clear', storeOp: 'store', clearValue: c.clear || [0, 0, 0, 0] })), depthStencilAttachment: depth }); fn({ use(P, R) { r.setPipeline(P.p); r.setBindGroup(0, group(P, R)); return r; }, r }); r.end(); };
-    G.end = () => {
-      stop(); const m = clock && names.length && clock.free.pop(), list = names; if (m) { enc.resolveQuerySet(clock.q, 0, list.length * 2, clock.b, 0); enc.copyBufferToBuffer(clock.b, 0, m, 0, list.length * 16); } d.queue.submit([enc.finish()]); enc = null;
+    /* A browser goes on asking for sixty pictures a second while the card falls behind: they wait in a line, longer and longer, and the hand sees what it did a third of a second ago. So nobody asks for a picture while two are on their way: free() says whether one may be drawn, and counts those that came too late. How long a picture took says nothing, for a card with little to do slows its clock down */
+    let pending = 0, last = 0; const pace = G.pace = { asked: 0, late: 0, fine: 0, wait: 300, up: false, get pending() { return pending; } };
+    G.free = () => { const now = performance.now(), ok = pending < 2; pace.asked++; if (ok) last = now; else if (now - last > 14) { pace.late++; pace.fine = 0; } pace.fine++; return ok; };
+    /* the share of the points that may be drawn: less when pictures come late, more again when none has for a while; and each time that more was too much it waits longer before it tries again */
+    G.ease = (k, least = .6) => {
+      if (pace.asked < 40) return k; const late = pace.late / pace.asked; pace.asked = pace.late = 0;
+      if (late > .12 && k > least) { if (pace.up) pace.wait = Math.min(7200, pace.wait * 3); pace.up = false; pace.asked = -20; return Math.max(least, k * (late > .35 ? .72 : .85)); }
+      if (k < 1 && pace.fine > pace.wait) { pace.up = true; pace.fine = 0; pace.asked = -20; return Math.min(1, k * 1.18); } return k;
+    };
+    G.end = whole => {
+      stop(); const m = clock && names.length && clock.free.pop(), list = names; if (m) { enc.resolveQuerySet(clock.q, 0, list.length * 2, clock.b, 0); enc.copyBufferToBuffer(clock.b, 0, m, 0, list.length * 16); } d.queue.submit([enc.finish()]); enc = null; if (whole) { pending++; const off = () => { pending--; }; d.queue.onSubmittedWorkDone().then(off, off); }
       if (m) { const c = clock; m.mapAsync(1).then(() => { const x = new BigUint64Array(m.getMappedRange()), t = {}; let all = [Infinity, 0]; list.forEach((k, i) => { const a = Number(x[i * 2]), b = Number(x[i * 2 + 1]); t[k] = (t[k] || 0) + (b - a) / 1e6; all = [Math.min(all[0], a), Math.max(all[1], b)]; }); t.all = (all[1] - all[0]) / 1e6; for (const k in t) G.times[k] = G.times[k] === undefined ? t[k] : G.times[k] * .9 + t[k] * .1; m.unmap(); c.free.push(m); }, () => { }); }
     };
     const half = await G.pass({ name: 'half', uses: { src: 'tex', o: 'out rgba8unorm' }, code: `@compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) g:vec3u){let q=vec2i(g.xy);let m=vec2i(textureDimensions(src))-1;var c=vec4f(0);for(var i=0;i<4;i++){c+=textureLoad(src,min(q*2+vec2i(i&1,i>>1),m),0);}textureStore(o,q,c*.25);}` }); return G;

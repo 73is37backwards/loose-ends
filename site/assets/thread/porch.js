@@ -14,7 +14,7 @@
   let E = null, D, K, asked = null, want = false, live = false, raf = 0, last = 0, el, L = null, late = 0, seen = 0, thrift = 1; const mouse = { x: 0, y: 0, last: 0 };
   const s = { now: 0, wound: 0, crank: .6, crankV: 0, gear: 0, power: 0, x: .02, v: 0, open: [BUD, BUD, BUD], openV: [0, 0, 0], lift: [1, 1, 1], liftV: [0, 0, 0], was: [-1, -1, -1], hits: [0, 0, 0], glow: [0, 0, 0], near: [0, 0, 0], cols: [GREY, GREY, GREY], neck: [0, 0, 0], agree: 0, c: 0, all: false, glass: 0, alive: 0, px: 0, py: 0, rings: [], score: 0 };
   const HERE = [0, 1 / 7, 3 / 7], LINKS = f => document.querySelector(`link[href*="thread/${f}"],link[href*="assets/${f}"]`).href, script = f => new Promise((ok, no) => { const e = document.createElement('script'); e.src = LINKS(f); e.onload = ok; e.onerror = no; document.head.append(e); });
-  function fit() { L = lies(); const own = Math.min(3, devicePixelRatio || 1), k = clamp(Math.sqrt(1.45e6 / Math.max(1, L.w * L.h)), Math.min(.62, own), Math.min(1, own)) * thrift, W = Math.max(2, Math.round(L.w * own)), H = Math.max(2, Math.round(L.h * own)); E.sheets(Math.max(2, Math.round(L.w * k)), Math.max(2, Math.round(L.h * k)), W, H, W, H); }
+  function fit() { L = lies(); const own = Math.min(3, devicePixelRatio || 1), k = clamp(Math.sqrt((E.points ? E.points[0] : 1.45e6) / Math.max(1, L.w * L.h)), Math.min(E.points ? .45 : .62, own), Math.min(1, own)) * thrift, W = Math.max(2, Math.round(L.w * own)), H = Math.max(2, Math.round(L.h * own)); E.sheets(Math.max(2, Math.round(L.w * k)), Math.max(2, Math.round(L.h * k)), W, H, W, H); }
   async function load() {
     el = document.createElement('canvas'); el.setAttribute('aria-hidden', 'true'); img.parentNode.after(el);
     await Promise.all(['circle-core.js', 'machine.js', 'prints.js'].map(script)); await script('core.js'); D = window.Disc; E = await window.Gramophone(el); if (!E) return; K = E.K;
@@ -52,8 +52,8 @@
   /* it stops by itself when everything lies as in the picture again */
   const settled = () => !want && s.alive < .002 && !s.v && !s.crankV && s.power < .004 && s.open.every((o, j) => Math.abs(o - BUD) < .002 && Math.abs(s.openV[j]) < .002) && s.lift.every(l => l > .998) && Math.abs(s.px) + Math.abs(s.py) < .001 && s.rings.every(r => s.now - r.t > 4.6);
   function tick(t) {
-    raf = 0; const raw = last ? (t - last) / 1000 : 1 / 60; last = t; const dt = clamp(raw, .001, .05); if (raw < .2 && ++seen > 20) { late = follow(late || raw, raw, 1, .05); if (late > .024 && seen > 90 && thrift > .5) { thrift = Math.max(.5, thrift * .8); seen = 0; late = 0; fit(); } }
-    step(dt); picture(); if (!live) { live = true; el.setAttribute('data-on', ''); } if (!settled() && !document.hidden) raf = requestAnimationFrame(tick); else last = 0;
+    raf = 0; const raw = last ? (t - last) / 1000 : 1 / 60; last = t; const dt = clamp(raw, .001, .05); if (E.G) { const k = E.G.ease(thrift); if (k !== thrift) { thrift = k; fit(); } } else if (raw < .2 && ++seen > 20) { late = follow(late || raw, raw, 1, .05); if (late > .024 && seen > 90 && thrift > .5) { thrift = Math.max(.5, thrift * .8); seen = 0; late = 0; fit(); } }
+    step(dt); if (!E.G || E.G.free()) picture(); if (!live) { live = true; el.setAttribute('data-on', ''); } if (!settled() && !document.hidden) raf = requestAnimationFrame(tick); else last = 0;
   }
   function wake() { if (E && !raf && (want || live)) { last = 0; raf = requestAnimationFrame(tick); } }
   const get = () => { if (!calm.matches) asked ||= load().catch(e => { console.error(e); }); };

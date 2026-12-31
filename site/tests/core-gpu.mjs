@@ -1,5 +1,5 @@
 /* node site/tests/core-gpu.mjs : the core for WebGPU (assets/gpu/), away from any experience. The rays find what trying every triangle finds; numbers written by name arrive where the shader reads them; a program that
-   cannot be compiled says its name; and an experience whose card fails is drawn by the other engine. Needs a graphics card and a server; without WebGPU it says so. rule: one-core */
+   cannot be compiled says its name; no picture waits in a line behind others; and an experience whose card fails is drawn by the other engine. Needs a graphics card and a server; without WebGPU it says so. rule: one-core */
 import { done, sleep, tab } from './chrome.mjs';
 let bad = 0; const say = (...x) => { bad++; console.log('  PROBLEM', ...x); };
 const until = async (t, js, ms = 8000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) if (await t.js(js)) return true; return false; }, READY = `!!window.__thread&&!!document.querySelector('#stage[data-ready]')`;
@@ -25,6 +25,9 @@ const K=G.block({a:'f32',b:'vec3f',c:'f32',d:'vec4f*2',e:'mat4x4f',f:'u32'});K.s
 if(say){G.begin();G.run(say,{K,x:out},64);G.end();const x=[...new Float32Array(await read(out,120))].join();if(x!==[1,2,3,4,5,6,7,8,9,10,11,12,13,...[...Array(16).keys()].map(i=>20+i),99].join())L.push('numbers by name arrive as '+x)}
 const no=await G.pass({name:'broken',uses:{},code:'fn main( {'}).then(()=>'nothing',e=>e.message);if(!/^broken/.test(no))L.push('a broken program says '+no);try{G.block({a:'f32'}).set({b:1});L.push('a number without a field is taken')}catch{}
 /* where the parts of such a list lie depends on the browser */try{G.block({a:'vec2f*3'});L.push('a list of pairs is taken')}catch{}
+/* no picture waits behind two others, and the size gives way only when pictures come late. rule: no-queue */
+const one=()=>{G.begin();G.end(true)};if(!G.free())L.push('an idle card is not free');one();one();if(G.free())L.push('a third picture is asked for while two are on their way');await G.d.queue.onSubmittedWorkDone();await new Promise(r=>setTimeout(r,30));if(!G.free()||G.pace.pending)L.push('the card is not free when it has finished');
+const p=G.pace,ease=(asked,late,k)=>{Object.assign(p,{asked,late});return G.ease(k)};if(ease(60,0,1)!==1)L.push('the size changes when nothing is late');const less=ease(60,12,1);if(!(less<1&&less>=.6))L.push('pictures come late and the size becomes '+less);if(ease(60,60,.6)!==.6)L.push('there is no least size');p.fine=0;if(ease(60,0,.7)!==.7)L.push('the size grows without waiting');p.fine=1e4;const w=p.wait;if(!(ease(60,0,.7)>.7))L.push('the size never grows again');if(!(ease(60,30,.8)<.8)||!(p.wait>w))L.push('after growing too much it does not wait longer');
 if(G.faults.length>1)L.push('the card complains: '+G.faults[0]);return {L,hits}})()`);
 if (!r || !r.L) say('the core does not answer', t.errors[0]); else for (const l of r.L) say(l); await t.close();
 
