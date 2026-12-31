@@ -625,6 +625,13 @@ ProductIntersection.comm_iff_minimal: Classical.choice, Quot.sound, propext
 ProductIntersection.exact_problem10_windows: Classical.choice, Quot.sound, propext
 ProductIntersection.no_cancellative_problem8: Classical.choice, Quot.sound, propext
 ProductIntersection.problem8_characterization: Classical.choice, Quot.sound, propext
+RLONearCritical.F_lower: Classical.choice, Quot.sound, propext
+RLONearCritical.F_upper: Classical.choice, Quot.sound, propext
+RLONearCritical.liCounting: Classical.choice, Quot.sound, propext
+RLONearCritical.liPairing: Classical.choice, Quot.sound, propext
+RLONearCritical.literal_lower: Classical.choice, Quot.sound, propext
+RLONearCritical.sharp_near_critical: Classical.choice, Quot.sound, propext
+RLOUpper.upper_actual_odd: Classical.choice, Quot.sound, propext
 Radnaasumberel.all_k_strict_lub: Classical.choice, Quot.sound, propext
 Radnaasumberel.balancedTriangle_dominates: Classical.choice, Quot.sound, propext
 Radnaasumberel.balanced_hit_formula: Classical.choice, Quot.sound, propext
@@ -656,6 +663,11 @@ ReverseRogozin.reverse_rogozin_iid_measure: Classical.choice, Quot.sound, propex
 RiveraKthRoots.rivera_conjecture: Classical.choice, Quot.sound, propext
 RiveraKthRoots.valuation: Classical.choice, Quot.sound, propext
 SerradillaMerinero.count_sandwich: Classical.choice, Quot.sound, propext
+SignedDaisies.binary_basis_positive_link_turan: Classical.choice, Quot.sound, propext
+SignedDaisies.fano_positive_link_turan: Classical.choice, Quot.sound, propext
+SignedDaisies.finite_binary_basis_turan_lower: Classical.choice, Quot.sound, propext
+SignedDaisies.finite_fano_turan_lower: Classical.choice, Quot.sound, propext
+SignedDaisies.signed_fano_dense_host: Classical.choice, Quot.sound, propext
 SparseProfiles.profile_dichotomy: Classical.choice, Quot.sound, propext
 SphereSequence.explicit_optimal_sphere_sequence: Classical.choice, Quot.sound, propext
 SphereSequence.normalized_block_bound: Classical.choice, Quot.sound, propext

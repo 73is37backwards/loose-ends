@@ -1,6 +1,9 @@
 module
 
 import problems.kovacs_affine_blocking.lean.main
+import problems.hollom_portier_souza_near_critical.lean.main
+import problems.calbet_zero_link_turan.lean.main
+
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
 import problems.ornstein_uhlenbeck_torsion.lean.main
@@ -986,6 +989,22 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AleskerMoment.General.small_radial_moment_coeff
 #print axioms AleskerMoment.General.quadratic_counterexample_four
 #print axioms AleskerMoment.General.quadratic_counterexample_ge_four
+
+-- Hollom–Portier–Souza: sharp near-critical order
+#print axioms RLONearCritical.liPairing
+#print axioms RLONearCritical.liCounting
+#print axioms RLONearCritical.literal_lower
+#print axioms RLOUpper.upper_actual_odd
+#print axioms RLONearCritical.F_lower
+#print axioms RLONearCritical.F_upper
+#print axioms RLONearCritical.sharp_near_critical
+
+-- Calbet, Problem 30.5: positive link Turán density of binary basis hypergraphs
+#print axioms SignedDaisies.signed_fano_dense_host
+#print axioms SignedDaisies.finite_fano_turan_lower
+#print axioms SignedDaisies.fano_positive_link_turan
+#print axioms SignedDaisies.finite_binary_basis_turan_lower
+#print axioms SignedDaisies.binary_basis_positive_link_turan
 
 -- Kovács: affine line-blocking sets
 #print axioms AffineBlocking.General.exists_blocker
