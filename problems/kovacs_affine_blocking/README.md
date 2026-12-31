@@ -9,11 +9,11 @@ Let $a_2(3,q)$ be the minimum number of points meeting every affine line in thre
 
 $$3q^2-3q+1-\frac{h(q-1)}{2}.$$
 
-In particular, for $q\equiv3\pmod{4}$, taking $h=(q-1)/2$ gives $a_2(3,q)\le(11q^2-10q+3)/4$, improving the leading coefficient from 3 to 2.75 for infinitely many primes. Its complement is line-free. The construction modifies plane sections using a multiplicative subgroup of odd order and a choice of one coset from each pair of opposite cosets. The proposed coefficient $5/2$ for all prime orders and the optimal bound remain open.
+In particular, for $q\equiv3\pmod{4}$, taking $h=(q-1)/2$ gives $a_2(3,q)\le(11q^2-10q+3)/4$, improving the leading coefficient from 3 to 2.75 for infinitely many primes. Its complement is line-free. The construction modifies plane sections using a multiplicative subgroup of odd order and a choice of one coset from each pair of opposite cosets. The coefficient $5/2$ [conjectured by Nagy's group](https://nagyzoli.web.elte.hu/RG.html) for all prime orders and the optimal bound remain open.
 
 ## Prior work
 
-[Elsholtz et al. (2025)](https://arxiv.org/abs/2310.03382v2) obtained linear savings, including a residue-based construction. Kovács improves them to order $p^{3/2}$ using planar blocking layers and grids. [Donahue’s subsequent formalization](https://github.com/0thernes/erdos-142-superkovacs-ag3-pachpalincza-z6-and-krachun-lift) claims an unbounded improvement factor over $p^{3/2}$ for all primes. Here the layer method saves a positive fraction of $p^2$ on the stated subsequences. No equivalent earlier construction was found.
+[Elsholtz et al. (2025)](https://arxiv.org/abs/2310.03382v2) obtained linear savings, including a residue-based construction. Kovács improves them to order $p^{3/2}$ using planar blocking layers and grids. [Donahue’s subsequent formalization](https://github.com/0thernes/erdos-142-superkovacs-ag3-pachpalincza-z6-and-krachun-lift) claims an unbounded improvement factor over $p^{3/2}$ for all primes. For square field orders the same work gives a better construction from Baer subplanes, with leading coefficient 2; the gain here concerns the other orders, above all primes. The layer method saves a positive fraction of $p^2$ on the stated subsequences. No equivalent earlier construction was found (searches of 31 December 2026).
 
 ## Verification and files
 
