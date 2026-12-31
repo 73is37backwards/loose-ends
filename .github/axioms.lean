@@ -914,6 +914,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
 
+-- Erdős–Sárközy: sharp generalized-divisor bounds, Parts II–IV
 #print axioms ErdosSarkozySharp.erdos_sarkozy_sharp
 #print axioms ErdosSarkozySharp.erdos_sarkozy_unique_optimum
 #print axioms ErdosSarkozySharp.erdos_sarkozy_real_lower
