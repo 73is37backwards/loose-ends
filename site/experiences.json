@@ -5,6 +5,6 @@
     "text": "Paint a record in two colours so that its three needles never agree. For almost every triangle it can be done.",
     "title": "Three needles, one disc · Loose Ends",
     "desc": "A gramophone with three horns and a puzzle in two colours: when can its needles be kept from agreeing?",
-    "picture": "thread/still"
+    "picture": "thread/still", "live": "thread/porch", "awake": "thread/playing"
   }
 ]

@@ -494,7 +494,9 @@ tour.html 644
 <main id="main">
 <h1 class="sr">Experiences</h1>
 <a class="room" href="play.html" style="--t:var(--analysis)">
-<img src="assets/play/still.avif?v=536209" width="2560" height="1440" alt="" decoding="async">
+<picture>
+<img src="assets/play/still.avif?v=536209" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag proved">A race from 1976. Proved</p>
@@ -505,7 +507,9 @@ tour.html 644
 </div>
 </a>
 <a class="room" href="tour.html" style="--t:var(--geometry)">
-<img src="assets/tour/still.avif?v=6ed9dc" width="2560" height="1440" alt="" decoding="async">
+<picture>
+<img src="assets/tour/still.avif?v=6ed9dc" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag refuted">A question from 1948. Refuted</p>
@@ -516,7 +520,9 @@ tour.html 644
 </div>
 </a>
 <a class="room" href="third.html" style="--t:var(--number)">
-<img src="assets/play/still.avif?v=536209" width="2560" height="1440" alt="" decoding="async">
+<picture>
+<img src="assets/play/still.avif?v=536209" width="3456" height="1440" alt="" decoding="async">
+</picture>
 <div class="wrap txt">
 <div>
 <p class="tag refuted">A fall from 1952. Refuted</p>

@@ -155,6 +155,7 @@ The words stand still in the middle, and the figures of the problems float aroun
 - Letters and edges are sharp on every screen. A slow graphics card gets fewer points in the picture of the machine, never in the letters.
 - Between two scenes nothing is stretched, wiped or faded into something else: what changes is something that the machine can do.
 - The list shows each experience by one large picture of its object, dark in both themes, with the words on its calm side.
+- ✓ `awake` In the list a mouse that comes near wakes the object, in the very place of its picture and with no seam: it does what it can do, as the real one would, and is never only made larger. When the mouse goes, it comes to rest as in the picture and nothing is drawn any more. Who asks for less motion, or has no mouse, gets the picture and fetches nothing else. Who goes in keeps the object before the eyes: the experience goes on from there.
 
 ## The proofs
 

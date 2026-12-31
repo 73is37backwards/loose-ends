@@ -11,6 +11,8 @@
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0a0b12;overscroll-behavior:none}body{font:400 18px/1.5 Schibsted,system-ui,sans-serif;color:var(--light);-webkit-font-smoothing:antialiased}
 #stage{position:fixed;inset:0;height:100dvh;overflow:clip}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.8s ease-out;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}[data-ready] #world{opacity:1}
+/* who comes from the list brings the last picture of it: it stays until the machine is drawn from the same place, so that nothing seems to be loaded */
+@view-transition{navigation:auto}#stage[data-porch] #world{transition-duration:.45s}#stage[data-porch] #wait{display:none}
 /* the words that go with a title: over the water beside the machine, with nothing behind them */
 .say{position:absolute;left:0;top:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s;transform-style:flat}.say[data-on]{opacity:1;visibility:visible;transition:opacity .9s ease-out}
 .say h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -36,7 +38,7 @@
 #bare{display:none}[data-bare] #bare,.plain{display:block;position:absolute;inset:auto var(--pad) 45%;max-width:32rem}[data-bare] :is(#wait,.say,#way,#sound){display:none}
 @media(prefers-reduced-motion:reduce){#world,.say,.say[data-on]{transition-duration:.01s}#next[data-call],#wait::after{animation:none}}
 </style></head><body>
-<main id="stage"><canvas id="world" tabindex="0" role="application" aria-label="A gramophone with three horns. Enter does what is asked; the arrows turn the record or slide the needle"></canvas><div id="wait" role="status" aria-label="Loading"></div>
+<main id="stage"><script>try{const s=sessionStorage,o=JSON.parse(s.getItem('porch'));s.removeItem('porch');if(o&&Date.now()-o.at<2e4&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const e=document.getElementById('stage'),[x,y,w,h]=o.box;window.__from=o;e.dataset.porch='';e.style.background=`#0a0b12 url("${o.shot}") ${x}px ${y}px/${w}px ${h}px no-repeat`}}catch{}</script><canvas id="world" tabindex="0" role="application" aria-label="A gramophone with three horns. Enter does what is asked; the arrows turn the record or slide the needle"></canvas><div id="wait" role="status" aria-label="Loading"></div>
 <a id="home" class="top" href="index.html">Loose Ends</a><button id="sound" class="top" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
 <section id="say" class="say"><h1>Three needles, one disc.</h1><p>A puzzle in two colours. Turn the crank to begin.</p><div id="acts" class="acts"></div></section>
 <nav id="way" aria-label="Parts of the experience"><button class="step" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><ol id="knots"></ol><button class="step" id="next" type="button" aria-label="Do this step for me"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></nav>

@@ -84,7 +84,7 @@ for f, p in pages.items():
 
 # files that nobody asks for. Those that git ignores do not go out
 used = {place(f, l) for f, p in pages.items() for l in p.links if not urlparse(l).scheme}
-used |= {place(f, l.split('?')[0]) for f in pages for l in re.findall(r'data-tree="([^"]+)"', f.read_text())}
+used |= {place(f, l.split('?')[0]) for f in pages for l in re.findall(r'(?:data-tree|srcset)="([^"]+)"', f.read_text())}
 used |= {place(f, u) for f in pages for v in re.findall(r'data-code="([^"]+)"', f.read_text()) for u in v.split()}
 used |= {(SITE / 'assets' / m).resolve() for m in re.findall(r'url\(([^)"]+)\)', (SITE / 'assets/site.css').read_text())}
 used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *(f'o/{data.COMMON}-{t}.avif' for t in ('light', 'dark', 'light-big', 'dark-big')))}      # loaded by a script, and kept for new problems
