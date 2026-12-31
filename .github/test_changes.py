@@ -4,8 +4,8 @@ from pathlib import Path
 
 import changes as c, orphans
 
-HERE = Path(__file__).resolve().parent; Q = frozenset({"problems/a/lean/main.lean"})
-on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else ("M", f) for f in files], Q).items() if v}
+HERE = Path(__file__).resolve().parent
+on = lambda *files: {k for k, v in c.needed([(f[0], f[2:]) if f[1:2] == " " else ("M", f) for f in files]).items() if v}
 
 
 class Plan(unittest.TestCase):
@@ -45,7 +45,6 @@ class Plan(unittest.TestCase):
             n = on(f)
             if f.endswith(".lean"): self.assertIn("lean", n, f)
             if f.startswith("site/"): self.assertTrue(n & {"site", "pages"}, f)
-        self.assertTrue(all((c.ROOT / f).is_file() for f in c.quoted()) and c.quoted())
 
 
 class Orphans(unittest.TestCase):

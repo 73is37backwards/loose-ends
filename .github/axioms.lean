@@ -1,8 +1,16 @@
 module
 
+import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
+import problems.dense_cyclic_sums.lean.main
+import problems.ornstein_uhlenbeck_torsion.lean.main
+import problems.degiorgi_cartesian_area.lean.main
+import problems.moreira_versteegen_sumset_growth.lean.main
+import problems.pomerance_prime_support.lean.main
+import problems.alesker_zonoid_moments.lean.main
+
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -13,6 +21,7 @@ import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
 import problems.erdos_0727.lean.k3.formal_conjectures
 import problems.dow_recurrence_index.lean.main
+import problems.erdos_0983.lean.main
 import problems.erdos_0835.lean.main
 import problems.erdos_0835.lean.star_graph
 import problems.erdos_0835.lean.two_fixed
@@ -933,6 +942,63 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms ErdosSarkozySharp.erdos_sarkozy_linear_counterfamily
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
 
+-- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
+#print axioms Erdos983Intermediate.erdos_983_intermediate
+#print axioms Erdos983Intermediate.erdos_983_prime_multiple
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined
+#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
+
+-- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
+#print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
+
+-- Nguyen–Stancu: two pointwise concavity refutations
+#print axioms OrnsteinUhlenbeckTorsion.planar_sqrt_counterexample
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted_all_large_dimensions
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted
+
+-- De Giorgi (1992): Cartesian area regularity in every dimension and codimension
+#print axioms DeGiorgiCartesian.degiorgi_cartesian_area
+#print axioms DeGiorgiCartesian.degiorgi_literal_conjecture
+
+-- Moreira–Versteegen: all-k individual growth of infinite sumsets
+#print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96_strong
+#print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96
+
+-- Pomerance (1979): refined prime-support bound and the companion conjecture
+#print axioms Pomerance.eventual_square_bound
+#print axioms Pomerance.companion_from_published_run
+#print axioms Pomerance.original_quantitative_companion
+
+-- Alesker (1999), Question 4: even moments of symmetric convex sets
+#print axioms AleskerMoment.zonoid_moment_classification
+#print axioms AleskerMoment.zonoid_moment_segment_counterexample
+#print axioms AleskerMoment.planar_universal_positive
+#print axioms AleskerMoment.one_dim_universal_positive
+#print axioms AleskerMoment.GenericWitness.generic_fourth_coeff
+
+#print axioms AleskerMoment.General.small_radial_moment_coeff
+#print axioms AleskerMoment.General.quadratic_counterexample_four
+#print axioms AleskerMoment.General.quadratic_counterexample_ge_four
+
+-- Hollom–Portier–Souza: sharp near-critical order
+#print axioms RLONearCritical.liPairing
+#print axioms RLONearCritical.liCounting
+#print axioms RLONearCritical.literal_lower
+#print axioms RLOUpper.upper_actual_odd
+#print axioms RLONearCritical.F_lower
+#print axioms RLONearCritical.F_upper
+#print axioms RLONearCritical.sharp_near_critical
+
+-- Calbet, Problem 30.5: positive link Turán density of binary basis hypergraphs
 #print axioms SignedDaisies.signed_fano_dense_host
 #print axioms SignedDaisies.finite_fano_turan_lower
 #print axioms SignedDaisies.fano_positive_link_turan

@@ -11,7 +11,7 @@ Let $B_s$ have the nonzero vectors of $\mathbb F_2^s$ as vertices and all bases 
 
 ## Prior work
 
-[Carptopus, 2 September 2026](https://doi.org/10.5281/zenodo.22253788), gives an obstruction using homomorphisms to finite-field basis hypergraphs. The binary rank-three basis hypergraph maps to the ordinary basis hypergraph over every finite field (the zero-one integer matrix of every basis triple has determinant $\pm1$), so that criterion does not detect it. [Feng](https://arxiv.org/abs/2611.38695) studies sign-symmetric determinant filters; the singleton filter here uses order. No equivalent earlier result was found in the priority review.
+[Carptopus, 2 September 2026](https://doi.org/10.5281/zenodo.22253788), gives an obstruction using homomorphisms to finite-field basis hypergraphs. The binary rank-three basis hypergraph maps to the ordinary basis hypergraph over every finite field (the zero-one integer matrix of every basis triple has determinant $\pm1$), so that criterion does not detect it. [Feng](https://arxiv.org/abs/2611.38695) studies sign-symmetric determinant filters; the singleton filter here uses order. [Pikhurko, Yang and Zhu](https://arxiv.org/abs/2610.11757), Theorem 1.6, bound $\pi(H^{(r)})$ below by $1/(r(\log r)^{1+o(1)})$ when the incidence matrix of $H$ has full column rank; that bound tends to zero. No earlier proof of a positive limit for these hypergraphs was found.
 
 ## Verification and files
 
