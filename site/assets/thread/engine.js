@@ -249,10 +249,10 @@ c=develop(s.rgb+texture(bloom,uv).rgb*glow,uv);float n=fract(52.9829189*fract(do
       S = { w, h, ms, r: [c, d], W, H, fw, fh, small: sheet(w, h), gone: [sheet(fw, fh), sheet(fw, fh)], turn: 0, fresh: 1, was: null, spin: 0, mean: sheet(w, h), wide: sheet(w, h), halfA: sheet(hw, hh), halfB: sheet(hw, hh), chain, back }; g.bindFramebuffer(g.FRAMEBUFFER, S.mean.b); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT1, g.TEXTURE_2D, S.wide.t, 0); g.drawBuffers([g.COLOR_ATTACHMENT0, g.COLOR_ATTACHMENT1]);
     }
     /* ---- where everything stands ---- */
-    const horns = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], pieces = q => {
+    const pieces = q => {
       const L = [['static'], ['platter', turn(q.spin)], ['crank', all(move(...ring(CRANK, 1.830, -.300)), turn(CRANK), ry(q.crank), size(1.25))]], fr = (x, z) => all(move(x, -1.58, ZC - .035 + z), rx(Math.PI / 2));
       L.push(['gear1', all(fr(-.250, 0), rz(q.gear))], ['gear2', all(fr(-.068, .026), rz(-q.gear * 48 / 11 + .1))], ['gear3', all(fr(.052, .008), rz(q.gear * 48 / 11 * 40 / 9))], ['gov', all(move(.25, -1.58, ZC - .097), ry(Math.PI / 2), rz(q.gear * 16))]);
-      for (let j = 0; j < 3; j++) { const n = q.needles[j], R = turn(n.a); L.push(['carriage', R, n], ['arm', all(R, move(0, RAIL, PIVOT), rx(-.17 * n.lift - 1.02 * (n.fold || 0)), move(0, -RAIL, -PIVOT)), n]); const w = ring(n.a, 1.86, 1.16); horns[j] = w; }
+      for (let j = 0; j < 3; j++) { const n = q.needles[j], R = turn(n.a); L.push(['carriage', R, n], ['arm', all(R, move(0, RAIL, PIVOT), rx(-.17 * n.lift - 1.02 * (n.fold || 0)), move(0, -RAIL, -PIVOT)), n]); }
       q.sliders.forEach((v, i) => { const a = MIDS[i] + SPANS[i] * (1 - 2 * v); L.push(['cap', all(move(...ring(a, SLOT, 0)), turn(a)), { hot: q.hotCap === i ? .5 : 0 }]); }); for (const b of q.beads) if (b.k > .01) L.push(['bead', all(move(...b.p), size(b.k)), b]);
       if (q.tray > 0) { const out = move(0, -TRAY.out * q.tray, 0); L.push(['tray', out]); /* a tab at rest lies in the glass; up, it leans towards whoever looks */ q.tabs.forEach((t, i) => L.push(['tab', all(out, turn(TRAY.at[i]), move(0, TRAY.r1, TRAY.z - .0125 * (1 - Math.min(1, t.up * 8))), rx(-.49 * t.up)), { ...t, cell: i }])); } return L;
     };
@@ -311,6 +311,6 @@ c=develop(s.rgb+texture(bloom,uv).rgb*glow,uv);float n=fract(52.9829189*fract(do
       if (!again) { const C = S.chain, B = S.back; C.forEach((c, i) => { const s = i ? C[i - 1] : now_; g.useProgram(P.down.p); to(c); bind(P.down, 'src', 0, s.t); g.uniform2f(P.down.u.px, 1 / s.w, 1 / s.h); g.uniform1f(P.down.u.first, i ? 0 : 2); quad(); if (!i) lines(c, 1); }); g.useProgram(P.up.p); for (let i = C.length - 1; i > 0; i--) { const s = i === C.length - 1 ? C[i] : B[i]; /* each level adds what the smaller ones hold */ to(B[i - 1]); bind(P.up, 'own', 1, C[i - 1].t); bind(P.up, 'src', 0, s.t); g.uniform2f(P.up.u.px, 1 / s.w, 1 / s.h); quad(); } }
       g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); { const u = P.last.u; g.useProgram(P.last.p); bind(P.last, 'sharp', 0, now_.t); bind(P.last, 'blurred', 1, S.halfB.t); bind(P.last, 'film', 2, X.film); bind(P.last, 'bloom', 3, S.back[0].t); g.uniform1f(u.on, blurOn ? 1 : 0); g.uniform1f(u.crisp, q.crisp ?? .13); g.uniform1f(u.glow, q.bloom); g.uniform1f(u.seed, seed = (seed + 5.588238) % 64); film(u); quad(); } lines({ w: W, h: H }, 0);
     }
-    return { frame, apart, need, HORN, still, sheets, drawn, line, edge, dark, seg, ring, V, camera, apply, horns, get size() { return S; }, project: (p, vp = M.vp) => { const o = apply(vp, p); return [(o[0] / o[3] + 1) / 2, (1 - o[1] / o[3]) / 2, o[3]]; }, gl: g, SKY, K: { TAU, A0, RAIL, READ, PIVOT, TOP, SLOT, SPANS, MIDS, HALF, GLASS: GLASS_, CELL, BASE, WATER, FOOT, CRANK, ZC, KEYS, TRAY } };
+    return { frame, apart, need, HORN, sheets, drawn, line, edge, dark, seg, ring, V, get size() { return S; }, project: (p, vp = M.vp) => { const o = apply(vp, p); return [(o[0] / o[3] + 1) / 2, (1 - o[1] / o[3]) / 2, o[3]]; }, gl: g, SKY, K: { TAU, A0, RAIL, READ, PIVOT, TOP, SLOT, SPANS, MIDS, HALF, GLASS: GLASS_, CELL, BASE, WATER, FOOT, CRANK, ZC, KEYS, TRAY } };
   };
 })();

@@ -24,14 +24,13 @@ window.Sounds = (() => {
   function puff(f, q, v, d, type = 'bandpass', t = 0) { const s = a.createBufferSource(), F = a.createBiquadFilter(), g = a.createGain(), at = now() + t; s.buffer = noise; F.type = type; F.frequency.value = f; F.Q.value = q; g.gain.value = 0; g.gain.setValueAtTime(v, at); g.gain.setTargetAtTime(0, at, d / 3); s.connect(F); F.connect(g); g.connect(dry); s.start(at, Math.random() * 3); s.stop(at + d * 2.5); }
   const FELT = [[1, 1, 1.5], [2, .28, .8], [3.01, .07, .35], [5.4, .02, .08]], NOTES = [[293.66, 440], [349.23, 523.25], [220, 329.63]];
   return {
-    start, level, get state() { return a && a.state; }, get ctx() { return a; }, get out() { return low; }, set volume(v) { volume = v; level(); }, get volume() { return volume; }, set tone(v) { colour = v; level(); }, get tone() { return colour; },
+    start, level, hush(on) { if (a) on ? a.suspend() : a.resume(); }, get state() { return a && a.state; }, get ctx() { return a; }, get out() { return low; }, set volume(v) { volume = v; level(); }, get volume() { return volume; }, set tone(v) { colour = v; level(); }, get tone() { return colour; },
     /* a needle meets the other colour: a felted note, its own for each needle, the lower for blue and the higher for gold */
     note(j, c, pan) { if (!on()) return; const gap = now() - last[j]; if (gap < .11) return; last[j] = now(); sung(NOTES[j][c], FELT, .055 * (gap < .4 ? .55 : 1), pan * .6, .006); },
     /* what the pitch is now, while it is being chosen */
     sample() { if (!on()) return; sung(293.66, FELT, .055, -.3, .006); },
     /* the three agree: the notes of the three, opened out and let ring */
     agree(c) { if (!on()) return; if (now() - swell < 1.1) return; swell = now();[c ? 146.83 : 110, c ? 220 : 164.81, c ? 293.66 : 220, c ? 369.99 : 277.18, c ? 440 : 329.63].forEach((f, i) => sung(f, [[1, 1, 2.6], [2, .16, 1.4]], .034, (i - 2) * .22, .05, i * .035)); },
-    lever(v) { if (!on()) return; puff(1900, 1.2, .10, .025); puff(420, 1, .15, .05, 'bandpass', .012); struck(v ? 118 : 96, [[1, 1, .16], [2.7, .3, .05]], .15, .4, .002, .01); },
     drop() { if (!on()) return; struck(82, [[1, 1, .18]], .14, 0, .003); puff(700, .7, .10, .07); puff(3200, .8, .035, .25, 'bandpass', .05); }, lift() { if (!on()) return; puff(1500, .8, .05, .06); },
     tick(k = 0) { if (!on()) return; struck(1240 + 40 * (k % 7), [[1, 1, .06], [2.4, .4, .03]], .035, 0, .001); struck(190, [[1, 1, .07]], .09, 0, .002); }, pin(i, c) { if (!on()) return; const s = [220, 246.94, 293.66, 329.63, 369.99, 440, 493.88][i]; sung(c ? s * 2 : s, [[1, 1, 1.1], [2.76, .22, .5], [5.4, .06, .2]], .05, Math.sin(i / 7 * 6.283) * .5, .002); }, rise(i) { if (!on()) return; const s = [220, 246.94, 293.66, 329.63, 369.99, 440, 493.88][i]; sung(s, [[1, 1, 1.4], [2, .2, .6]], .034, Math.sin(i / 7 * 6.283) * .5, .03); }, cap() { if (!on()) return; struck(300, [[1, 1, .05]], .05, .5, .002); },
     done() { if (!on()) return;[293.66, 369.99, 440, 587.33].forEach((f, i) => sung(f, FELT, .04, (i - 1.5) * .25, .01, i * .09)); },
