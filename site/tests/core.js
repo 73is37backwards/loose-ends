@@ -126,5 +126,7 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
     const shaky = { c: best.c, cuts: best.cuts.map(x => x + (R() - .5) * .02).sort((a, b) => a - b) }; if (shaky.cuts[0] < 0) continue; const mended = D.ease(N, shaky); if (D.DUELS.includes(N)) assert(sum(mended, N) < 1e-6, `not mended for ${N}`);
     assert(mended === shaky || mended.cuts.length === shaky.cuts.length && mended.cuts.every(x => shaky.cuts.some(y => Math.abs(D.near(x - y)) < .0201)), 'mended too far');
   }
-  /* a disc that is far from the answer stays as it was painted */ eq(D.ease(D.DUELS[6], D.START), D.START); done(`${wild} triangles with a way out`);
+  /* a disc that is far from the answer stays as it was painted */ eq(D.ease(D.DUELS[6], D.START), D.START);
+  /* whoever comes near is shown the answer, but nobody begins near it, whatever disc the triangle before has left */
+  for (const N of D.DUELS) { const q = D.solve(N), far = { c: q.c, cuts: q.cuts.map((x, i) => x + (i % 2 ? .006 : .02)) }; assert(D.almost(N, far), `not near for ${N}`); assert(!D.almost(N, D.plain(0)), 'one colour is near'); for (const M of [...D.DUELS, D.wild(R)]) { const p = D.fresh(N, D.solve(M)); assert(!D.almost(N, p) && sum(p, N) >= .15, `${N} begins near its answer after ${M}`); } } done(`${wild} triangles with a way out`);
 }

@@ -30,10 +30,14 @@ window.Disc = (() => {
       if (s <= 1e-6) return make(cuts); }
     return p;
   };
+  /* near enough to be shown the answer: the needles agree for less than a tenth of the turn, or the pieces lie almost as in the best disc. And a disc to begin with, that is not near */
+  const differ = (p, q) => { let n = 0; for (let i = 0; i < G; i++) if (col(p, (i + .5) / G) !== col(q, (i + .5) / G)) n++; return n / G; };
+  const almost = (N, p) => { const s = read(p, N.map(n => n / G)).sum; return s < .10 || s < .20 && differ(p, close(solve(N), p)) < .10; };
+  const START = { cuts: [.01, .09, .14, .22, .3, .47, .72, .79], c: 1 }, fresh = (N, p) => [p, START, ...[1, 2, 3, 4, 5, 6].map(stripes)].find(q => read(q, N.map(n => n / G)).sum >= .15 && !almost(N, q)) || START;
   /* seven triangles that have a way out, for the hand to find it: the needles, and how many equal pairs of pieces are enough. And then as many more as one wants */
   const DUELS = [[200, 300], [140, 170], [100, 110], [150, 290], [70, 280], [110, 280], [80, 320]].map(([a, b]) => [0, a, a + b]), wild = r => { for (;;) { const a = 60 + Math.floor(r() * 66) * 10, b = 60 + Math.floor(r() * 66) * 10, N = [0, a, a + b]; if (G - a - b < 60 || kind(N)) continue; const g = gaps(N), t = C.winding(...g.map(v => v * C.M / G)); if (t < 8 && Math.min(...g.map(v => { const x = t * v / G % .5; return Math.min(x, .5 - x); })) / t > .02) return N; } };
   const reds = (N, j) => { const L = []; for (let x = 0; x < G; x++) { const M = [...N]; M[j] = x; if (Math.min(...gaps(M)) >= LEAST && kind(M)) L.push(x); } return L; };
   /* ---- seven points and seven triangles. A colouring is a number of seven bits; the triangle of stop k is what the needles touch after k sevenths ---- */
   const bit = (m, i) => m >> i & 1, line = k => C.LINES[(7 - k) % 7], one = (m, k) => { const [a, b, c] = line(k); return bit(m, a) === bit(m, b) && bit(m, b) === bit(m, c); }, caught = m => [0, 1, 2, 3, 4, 5, 6].filter(k => one(m, k)), ones = m => { let n = 0; for (; m; m &= m - 1) n++; return n; }, twins = m => { const a = ones(m), b = 7 - a; return (a * (a - 1) + b * (b - 1)) / 2; };
-  return { G, HOME, LEAST, mod1, near, plain, col, steps, build, over, tidy, stripes, sectors, read, gaps, kind, solve, close, escape, ease, DUELS, wild, reds, bit, line, one, caught, ones, twins, START: { cuts: [.01, .09, .14, .22, .3, .47, .72, .79], c: 1 } };
+  return { G, HOME, LEAST, mod1, near, plain, col, steps, build, over, tidy, stripes, sectors, read, gaps, kind, solve, close, escape, ease, almost, fresh, DUELS, wild, reds, bit, line, one, caught, ones, twins, START };
 })();
