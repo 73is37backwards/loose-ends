@@ -1,3 +1,6 @@
 # Results that stay off the website on purpose: slug | why. Everything else in problems/ must be in problems.txt and answers.txt.
 # To bring one in, delete its line here and run: python3 site/add.py
+erdos_sarkozy_divisor_constant | awaiting maintainer review
+erdos_0983 | Held from website pending the maintainer’s review.
+dense_cyclic_sums | Maintainer asked to keep research additions off the website.
 ornstein_uhlenbeck_torsion | Maintainer asked to keep research additions off the website.
