@@ -11,7 +11,7 @@
   const lies = () => { const r = img.getBoundingClientRect(), [px, py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100), w = Math.max(img.offsetWidth, img.offsetHeight * WIDE), h = w / WIDE; return { w: img.offsetWidth, h: img.offsetHeight, left: r.left, top: r.top, x: (img.offsetWidth - w) * px, y: (img.offsetHeight - h) * py, iw: w, ih: h }; };
   /* the same eye for another window, W by H, in which that picture lies at x, y */
   const through = (c, W, H, x, y, iw, ih) => ({ ...c, fov: 2 * Math.atan(Math.tan(c.fov / 2) * H / ih), sx: (2 * x + iw - W + c.sx * iw) / W, sy: (H - 2 * y - ih + c.sy * ih) / H });
-  let E = null, D, K, asked = null, want = false, live = false, raf = 0, last = 0, el, L = null, late = 0, seen = 0, thrift = 1; const mouse = { x: 0, y: 0, on: 0 };
+  let E = null, D, K, asked = null, want = false, live = false, raf = 0, last = 0, el, L = null, late = 0, seen = 0, thrift = 1; const mouse = { x: 0, y: 0, last: 0 };
   const s = { now: 0, wound: 0, crank: .6, crankV: 0, gear: 0, power: 0, x: .02, v: 0, open: [BUD, BUD, BUD], openV: [0, 0, 0], lift: [1, 1, 1], liftV: [0, 0, 0], was: [-1, -1, -1], hits: [0, 0, 0], glow: [0, 0, 0], near: [0, 0, 0], cols: [GREY, GREY, GREY], neck: [0, 0, 0], agree: 0, c: 0, all: false, glass: 0, alive: 0, px: 0, py: 0, rings: [], score: 0 };
   const HERE = [0, 1 / 7, 3 / 7], LINKS = f => document.querySelector(`link[href*="thread/${f}"],link[href*="assets/${f}"]`).href, script = f => new Promise((ok, no) => { const e = document.createElement('script'); e.src = LINKS(f); e.onload = ok; e.onerror = no; document.head.append(e); });
   function fit() { L = lies(); const own = Math.min(3, devicePixelRatio || 1), k = clamp(Math.sqrt(1.45e6 / Math.max(1, L.w * L.h)), Math.min(.62, own), Math.min(1, own)) * thrift, W = Math.max(2, Math.round(L.w * own)), H = Math.max(2, Math.round(L.h * own)); E.sheets(Math.max(2, Math.round(L.w * k)), Math.max(2, Math.round(L.h * k)), W, H, W, H); }
@@ -24,6 +24,7 @@
     for (let i = 0; i < 20; i++) picture(); wake();
   }
   function step(dt) {
+    /* nobody has moved for a while: the spring has run out */ if (want && performance.now() - mouse.last > 3e4) want = false;
     s.now += dt; const on = want ? 1 : 0; s.alive = follow(s.alive, on, dt, want ? 1.6 : 2.4);
     if (want && s.wound < 3) s.crankV = follow(s.crankV, -7.2, dt, 9); else s.crankV *= Math.exp(-2.2 * dt); if (Math.abs(s.crankV) < .02) s.crankV = 0; s.crank += s.crankV * dt; s.wound = want ? Math.min(3, s.wound - s.crankV * dt / 4.2) : Math.max(0, s.wound - 2.4 * dt);
     s.power = follow(s.power, want && s.wound > .9 ? 1 : 0, dt, want ? 2.2 : 1.7); s.v = follow(s.v, s.power * .085 * on, dt, want ? 1.8 : 1.5); if (Math.abs(s.v) < 2e-4 && !want) s.v = 0; s.x += s.v * dt; s.gear += (s.power * .55 * TAU * .35 - s.crankV * .4) * dt * (want || s.v ? 1 : 0);
@@ -58,8 +59,8 @@
   const get = () => { if (!calm.matches) asked ||= load().catch(e => { console.error(e); }); };
   /* the first move of a mouse anywhere on the page is reason enough to fetch it */
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') get(); }, { once: true, passive: true });
-  const at = e => { const r = room.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, begin = () => { if (calm.matches) return; want = true; get(); wake(); }, end = () => { want = false; wake(); };
-  room.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; at(e); if (!want) begin(); }, { passive: true }); room.addEventListener('pointerleave', () => { if (!room.matches(':focus-visible')) end(); }); room.addEventListener('focus', () => { if (room.matches(':focus-visible')) { const r = lies(); mouse.x = r.w * .7; mouse.y = r.h * .4; begin(); } }); room.addEventListener('blur', () => { if (!room.matches(':hover')) end(); });
+  const at = e => { const r = room.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, begin = () => { if (calm.matches) return; want = true; mouse.last = performance.now(); get(); wake(); }, end = () => { want = false; wake(); };
+  room.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; at(e); mouse.last = performance.now(); if (!want) begin(); }, { passive: true }); room.addEventListener('pointerleave', () => { if (!room.matches(':focus-visible')) end(); }); room.addEventListener('focus', () => { if (room.matches(':focus-visible')) { const r = lies(); mouse.x = r.w * .7; mouse.y = r.h * .4; begin(); } }); room.addEventListener('blur', () => { if (!room.matches(':hover')) end(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); addEventListener('pageshow', e => { if (e.persisted) { want = false; wake(); } });
   /* going in: where the eye is, how the machine stands, and the last picture of it, which the next page shows until it can draw its own */
   room.addEventListener('click', e => {
