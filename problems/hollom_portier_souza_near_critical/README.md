@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-For indexed planar unit vectors $v_1,\ldots,v_n$, let $F_{2,r}(n)$ be the infimum of $\mathbb{P}(\|\sum_i\varepsilon_i v_i\|_2\le r)$ over these families, with independent uniform signs. Define $c_\delta$ as the limit inferior of $n F_{2,1+\delta}(n)$ along odd $n$. The authors asked how it behaves as $\delta$ tends to zero from above.
+For indexed planar unit vectors $v_1,\ldots,v_n$, let $F_{2,r}(n)$ be the infimum, over all such families, of the probability that their signed sum lies in the closed disk of radius $r$, with independent uniform signs. Define $c_\delta$ as the limit inferior of $n F_{2,1+\delta}(n)$ along odd $n$. The authors asked how it behaves as $\delta$ tends to zero from above.
 
 For $0<\delta\le1/4$, we prove
 
