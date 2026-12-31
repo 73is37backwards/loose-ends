@@ -920,3 +920,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AleskerMoment.planar_universal_positive
 #print axioms AleskerMoment.one_dim_universal_positive
 #print axioms AleskerMoment.GenericWitness.generic_fourth_coeff
+
+#print axioms AleskerMoment.General.small_radial_moment_coeff
+#print axioms AleskerMoment.General.quadratic_counterexample_four
+#print axioms AleskerMoment.General.quadratic_counterexample_ge_four

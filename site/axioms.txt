@@ -1,6 +1,9 @@
 # Exact headline axiom sets from Lean; regenerate with .github/check_axioms.py (see site/README.md).
 # Initial evidence: https://github.com/73is37backwards/loose-ends/actions/runs/52360084697/job/161950704538 (94419c829668672cef6ab34722eac417fb774c72).
 # Lew rows: https://github.com/73is37backwards/loose-ends/actions/runs/52574156638/job/162673910710 (e727f93bbf9ae92ec0addaaa4d08776b59296211).
+AleskerMoment.General.quadratic_counterexample_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.quadratic_counterexample_ge_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.small_radial_moment_coeff: Classical.choice, Quot.sound, propext
 AleskerMoment.GenericWitness.generic_fourth_coeff: Classical.choice, Quot.sound, propext
 AleskerMoment.one_dim_universal_positive: Classical.choice, Quot.sound, propext
 AleskerMoment.planar_universal_positive: Classical.choice, Quot.sound, propext

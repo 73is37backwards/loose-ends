@@ -5,6 +5,7 @@ public import problems.alesker_zonoid_moments.lean.NegativeAssembly
 public import problems.alesker_zonoid_moments.lean.ExtrusionFibers
 public import problems.alesker_zonoid_moments.lean.StretchGeometry
 public import problems.alesker_zonoid_moments.lean.OrthogonalGeometry
+public import problems.alesker_zonoid_moments.lean.GeneralQuadratic
 @[expose] public section
 namespace AleskerMoment
 
