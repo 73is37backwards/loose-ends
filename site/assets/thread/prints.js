@@ -12,6 +12,17 @@ window.Prints = (() => {
       /* the band ends in a small ring at each side */
       for (const q of [-1, 1]) { const a = g0 + q * (side + .013), x = Math.cos(a) * 1.655 * u, y = Math.sin(a) * 1.655 * u; c.lineWidth = .0042 * u; c.beginPath(); c.arc(x, y, .020 * u, 0, TAU); c.stroke(); c.beginPath(); c.arc(x, y, .006 * u, 0, TAU); c.fill(); }
     },
+    /* the nine tabs of the tray, three by three in the middle of the sheet, where the platter hides them. words: what is written under each; the first two and the last two have a sign of their own, and the others the triangle of their distances */
+    tabs(c, w, words, shapes) {
+      const s = .1375 * w, INK = '#1c0f08', G = '#c98a12', B = '#2a48d8', at = (x, y, a, r) => [x + Math.sin(a * TAU) * r, y - Math.cos(a * TAU) * r], tri = (x, y, A, r) => { c.beginPath(); A.forEach((a, i) => { const p = at(x, y, a, r); i ? c.lineTo(...p) : c.moveTo(...p); }); c.closePath(); }; c.setTransform(1, 0, 0, 1, 0, 0);
+      words.forEach((t, i) => {
+        const X = w / 2 + (i % 3 - 1.5) * s, Y = w / 2 + (Math.floor(i / 3) - 1.5) * s, x = X + s / 2, y = Y + s * .375, r = s * .235, f = shapes[i]; c.fillStyle = '#efe0bf'; c.fillRect(X, Y, s, s); c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = INK;
+        if (f) { const n = f[0] + f[1] + f[2], A = [0, f[0] / n, (f[0] + f[1]) / n].map(a => a - (f[0] / n) / 2); c.lineWidth = s * .022; c.globalAlpha = .55; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.globalAlpha = 1; tri(x, y, A, r); c.fill(); c.lineWidth = s * .030; c.stroke(); for (const a of A) { c.beginPath(); c.arc(...at(x, y, a, r), s * .052, 0, TAU); c.fill(); } }
+        else if (i < 2) { const A = [0, 1 / 3, 2 / 3]; tri(x, y + s * .03, A, r * .86); c.lineWidth = s * .026; if (!i) { c.fillStyle = G; c.globalAlpha = .45; c.fill(); c.globalAlpha = 1; } c.stroke(); A.forEach((a, k) => { c.fillStyle = i && k ? B : G; c.beginPath(); c.arc(...at(x, y + s * .03, a, r * .86), s * .080, 0, TAU); c.fill(); }); }
+        else for (let k = 0; k < 6; k++) { c.strokeStyle = i === 7 && k % 2 ? G : B; c.lineWidth = s * .10; c.beginPath(); c.arc(x, y, r * .86, k / 6 * TAU, (k + 1) / 6 * TAU + .01); c.stroke(); }
+        c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; let h = s * .26; c.font = `700 ${h}px ${FACE}`; const m = c.measureText(t).width; if (m > s * .88) { h *= s * .88 / m; c.font = `700 ${h}px ${FACE}`; } c.fillText(t, x, Y + s * .885);
+      });
+    },
     label(c, w, words = 'Three needles, one disc', gaps = '1 : 2 : 4', side = 'Side one  ·  two colours') {
       const r = w / 2; c.translate(r, r); c.fillStyle = '#efe3cb'; c.fillRect(-r, -r, w, w); c.fillStyle = '#7d1c18'; c.beginPath(); c.arc(0, 0, r * 1.1, Math.PI, TAU); c.fill(); c.strokeStyle = '#d9a75a'; c.lineWidth = r * .012; for (const q of [.955, .30]) { c.beginPath(); c.arc(0, 0, r * q, 0, TAU); c.stroke(); } c.lineWidth = r * .006; c.beginPath(); c.arc(0, 0, r * .92, 0, TAU); c.moveTo(-r * .92, 0); c.lineTo(-r * .3, 0); c.moveTo(r * .3, 0); c.lineTo(r * .92, 0); c.stroke();
       c.fillStyle = '#f0e4cc'; round(c, 'Loose Ends', r * .70, 0, r * .19, 700, -r * .004, true); round(c, words, r * .52, 0, r * .078, 500, 0, true); c.fillStyle = '#4a1512'; round(c, gaps, r * .62, 0, r * .17 * Math.min(1, 14 / gaps.length), 700, 0); round(c, side, r * .80, 0, r * .070 * Math.min(1, 34 / side.length), 500, 0);

@@ -45,6 +45,9 @@ window.Sounds = (() => {
     string(i) { if (!on()) return; const f = [220, 246.94, 293.66, 329.63, 369.99, 440, 493.88][i];[1, 1.5, 2].forEach((k, j) => sung(f * k, [[1, 1, 1.5], [2, .32, .7], [3, .12, .35]], .030, (j - 1) * .35, .003, j * .055)); },
     /* a twin is one note twice, from both sides of the room: low in blue, high in gold. The first to come to a triangle is heard alone; seven of them make the scale, and any other falls on a note that has already been */
     twin(i, c, n) { if (!on()) return; const f = [220, 246.94, 293.66, 329.63, 369.99, 440, 493.88][i] * (c ? 1 : .5), P = [[1, 1, 1.2], [2, c ? .18 : .5, .7], [3, c ? .05 : .22, .4]]; [-.5, .5].forEach((p, j) => sung(f, P, .045, p, .004, j * .115)); if (n > 1) [-.3, .3].forEach((p, j) => sung(f * 1.5, P, .034, p, .004, j * .115)); },
+    /* a key of the tray: wood on felt, a little higher from left to right, and a latch that holds it or lets it go. And the tray itself on its rails */
+    tab(i, on_) { if (!on()) return; struck(150 + 9 * i, [[1, 1, .10], [2.7, .25, .04]], .13, (i - 4) * .1, .002); puff(on_ ? 2100 : 1500, 1.4, .06, .018, 'bandpass', on_ ? .035 : .01); },
+    tray(open) { if (!on()) return; puff(520, .8, .055, .75, 'bandpass'); puff(1500, .7, .018, .6, 'bandpass', .05); struck(open ? 96 : 84, [[1, 1, .18], [2.4, .3, .06]], .13, 0, .003, open ? .85 : .75); },
     fly(i) { if (!on()) return; puff(900 + 160 * i, 1.4, .022, .22); }, night() { if (!on()) return;[73.42, 110, 164.81].forEach((f, j) => sung(f, [[1, 1, 4], [2, .12, 2.4]], .030 - .006 * j, (j - 1) * .3, .9, j * .12)); }, dawn() { if (!on()) return;[146.83, 220, 293.66, 369.99, 554.37].forEach((f, j) => sung(f, [[1, 1, 3.6], [2, .10, 2]], .026 - .003 * j, (j - 2) * .25, .6, j * .22)); },
     thread(v) { if (pen) { pen.g.setTargetAtTime(v * .012, now(), .06); pen.f.setTargetAtTime(3400 + 1600 * v, now(), .2); } }
   };

@@ -129,4 +129,10 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   /* a disc that is far from the answer stays as it was painted */ eq(D.ease(D.DUELS[6], D.START), D.START);
   /* whoever comes near is shown the answer, but nobody begins near it, whatever disc the triangle before has left */
   for (const N of D.DUELS) { const q = D.solve(N), far = { c: q.c, cuts: q.cuts.map((x, i) => x + (i % 2 ? .006 : .02)) }; assert(D.almost(N, far), `not near for ${N}`); assert(!D.almost(N, D.plain(0)), 'one colour is near'); for (const M of [...D.DUELS, D.wild(R)]) { const p = D.fresh(N, D.solve(M)); assert(!D.almost(N, p) && sum(p, N) >= .15, `${N} begins near its answer after ${M}`); } } done(`${wild} triangles with a way out`);
+  /* the keys of the tray: the known shapes, a pair face to face, and where the needles agree most and least with a disc, against thousands of places taken by chance. rule: keys */
+  const K = N => D.kind(N), inOrder = (A, B) => { const f = N => { const o = [0, 1, 2].sort((i, j) => N[i] - N[j]); return ((o.indexOf(1) - o.indexOf(0) + 3) % 3); }; return f(A) === f(B); }; let sought = 0;
+  for (let k = 0; k < 12; k++) {
+    const N = D.wild(R); for (const r of [[1, 2, 4], [1, 2, 5], [1, 2, 9], [2, 3, 7]]) { const M = D.shape(N, r); eq(K(M).replace(/ /g, ''), r.join(':')); assert(inOrder(N, M), 'a needle has passed through another'); } const F = D.facing(N); assert(K(F) === 'd' && Math.min(...D.gaps(F)) >= D.LEAST && inOrder(N, F), `not face to face: ${F}`);
+    const cuts = Array.from({ length: 2 + 2 * (k % 6) }, R).sort((a, b) => a - b), p = k ? { c: k & 1, cuts } : D.plain(1); for (const way of [1, -1]) { const M = D.seek(N, p, way), v = sum(p, M); assert(Math.min(...D.gaps(M)) >= D.LEAST && inOrder(N, M), 'needles too near or out of order'); for (let i = 0; i < 1500; i++) { const a = D.LEAST + rnd(D.G - 3 * D.LEAST + 1), b = D.LEAST + rnd(D.G - 2 * D.LEAST - a + 1); assert(way * (sum(p, [0, a, a + b]) - v) < 1e-9, `there is a better place than ${M}`); } sought++; }
+  } done(`${sought} searches of the tray`);
 }

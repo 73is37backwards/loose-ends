@@ -3,7 +3,7 @@ Angles are in turns, clockwise from the far side. The horns are not here: they g
 import sys, json
 import numpy as np
 from kit import *
-WOOD, ENAMEL, BRASS, KNURL, STEEL, BLACK, IVORY, JEWEL, GLASS, CORE, DISC, EDGE, STEM, WALL, SILK, RED, PLATE, SCALE, REED, FELT, DARK, SCREEN, HORN, PANEL = range(24)
+WOOD, ENAMEL, BRASS, KNURL, STEEL, BLACK, IVORY, JEWEL, GLASS, CORE, DISC, EDGE, STEM, WALL, SILK, RED, PLATE, SCALE, REED, FELT, DARK, SCREEN, HORN, PANEL, TRAY, TAB = range(26)
 A0, RAIL, READ, PIVOT = -3 / 14, 1.26, .885, .345; CELL = .25 / 7
 M = Model(); add = M.add; out_ = lambda q, s=1: face(q, s * (q[0][:, :2] * q[1][:, :2]).sum()); dirn = lambda a: np.array([np.sin(a * TAU), np.cos(a * TAU)])
 # ---- the drum: walnut, turned and reeded, with a window on the motor
@@ -57,6 +57,12 @@ screen(.5, GA, G0, G1, SCREEN, .046)
 SLOT = 1.597; MIDS = (.66175, .72225, .308); HALF = (.0243, .0243, .0545)
 for i, (m, h) in enumerate(zip(MIDS, HALF)): screen(m, h, 1.45, 1.65, PANEL, .046, 2 * i)
 add('cap', lathe([(.036, .040), (.036, .050), (.0425, .053, .003), (.0440, .058, .003), (.0440, .078, .004), (.0385, .085, .004), (.0330, .0835)], KNURL, 72, 4, wave=lambda a, z, r: .0012 * np.cos(36 * a) * ((z > .056) & (z < .080) & (r > .042))), lathe([(.0335, .0832), (.028, .0885, .004), (0, .0900)], IVORY, 48, 4))
+# ---- the tray of the keys. Closed, its lip is the lower brass band of the drum; it slides out from there (engine.js). On it, nine tabs of ivory, each hinged at its front edge: made at the far side, y goes out
+TC, TA, T0, T1, TZ = .51, .134, 1.42, 1.891, -.600; loop = sector(TC - TA, TC + TA, T0, T1, .046, 64)
+add('tray', plate(loop, [(.004, -.618), (0, -.614, .004), (0, -.600, .004), (.004, -.596), (.014, -.596), (.017, TZ)], BRASS, cap=(False, False), k=3))
+for z_, m, s in ((TZ, TRAY, 1), (-.618, WOOD, -1)):
+    i_ = .0145 if s > 0 else .002; r_ = np.linspace(T1 - i_, T0 + i_, 9); a_ = np.linspace(TC + TA - i_ / (1.6 * TAU), TC - TA + i_ / (1.6 * TAU), 97); q = grid(np.array([[(*(dirn(a) * r), z_) for a in a_] for r in r_]), m, np.stack(np.broadcast_arrays((a_ * 12)[None], r_[:, None]), -1)); add('tray', face(q, s * q[1][:, 2].mean()))
+F0, F1, FA = 1.576, 1.838, .0122; add('tab', plate(sector(-FA, FA, F0, F1, .030, 9, 5) - [0, F1], [(.003, 0), (0, .003), (0, .013, .003), (.004, .017)], TAB, k=2))
 # ---- the platter and the record
 add('platter', lathe([(1.0, .020), (1.050, .026, .006), (1.062, .040, .004), (1.062, .082, .004), (1.050, .096, .008), (.99, .098)], KNURL, 210, 3, uv=(1, 1)), lathe([(1.02, .098), (.2, .098)], FELT, 96))
 add('platter', lathe([(.985, .100), (.9985, .106, .005), (.9985, .120, .005), (.990, .1262, .003)], EDGE, 200, 3), lathe([(.991, .1262), (.300, .1262), (.036, .1262)], DISC, 200), lathe([(.037, .100), (.037, .142, .004), (.028, .150, .004), (.018, .168, .006), (.017, .205, .010), (0, .216)], STEEL, 32, 4))

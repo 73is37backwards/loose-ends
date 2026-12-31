@@ -4,16 +4,18 @@ from mathutils import Vector, Matrix
 arg = sys.argv[sys.argv.index('--') + 1:]; D = arg[0]; Z = np.load(D + '/parts.npz'); TAU = 2 * math.pi
 A0, RAIL, PIVOT, CR = -3 / 14, 1.26, .345, .345; HOME = [A0, A0 + 1 / 7, A0 + 3 / 7]
 turn = lambda a: Matrix.Rotation(-a * TAU, 4, 'Z'); T = lambda *v: Matrix.Translation(Vector(v)); zc = -.351
-def lay():
-    """where each part stands: name, part, matrix"""
+TABS = [.51 + .02644 * (4 - i) + (.007 if i < 2 else -.007 if i > 6 else 0) for i in range(9)]   # as in engine.js
+def lay(out=False):
+    """where each part stands: name, part, matrix. out: with the tray of the keys"""
     L = [('static', 'static', Matrix()), ('platter', 'platter', Matrix()), ('stem', 'stem', Matrix()), ('glass', 'glass', Matrix())]
     for j, h in enumerate(HOME): L += [(f'{p}{j}', p, turn(h)) for p in ('carriage', 'arm', 'horn')]
     for m, p, v in zip((.66175, .72225, .308), (.0165, .0165, .0468), (.5, .5, .5)): a = m + p * (1 - 2 * v); L.append((f'cap{m}', 'cap', T(math.sin(a * TAU) * 1.597, math.cos(a * TAU) * 1.597, 0)))
     L.append(('crank', 'crank', T(math.sin(CR * TAU) * 1.830, math.cos(CR * TAU) * 1.830, -.300) @ turn(CR) @ Matrix.Rotation(-.9, 4, 'Y') @ Matrix.Scale(1.25, 4)))
     fr = lambda x, z, y=-1.58: T(x, y, zc - .035 + z) @ Matrix.Rotation(math.pi / 2, 4, 'X'); L += [('gear1', 'gear1', fr(-.250, 0)), ('gear2', 'gear2', fr(-.068, .026) ), ('gear3', 'gear3', fr(.052, .008)), ('gov', 'gov', T(.25, -1.58, zc - .097) @ Matrix.Rotation(math.pi / 2, 4, 'Y'))]
     for i in range(7): a = (.5 + (3 - i) * .25 / 7) * TAU; L.append((f'bead{i}', 'bead', T(math.sin(a) * 1.863, math.cos(a) * 1.863, .088)))
+    if out: L.append(('tray', 'tray', T(0, -.42, 0))); L += [(f'tab{i}', 'tab', T(0, -.42, 0) @ turn(a) @ T(0, 1.838, -.600) @ Matrix.Rotation(-.49, 4, 'X')) for i, a in enumerate(TABS)]
     return L
-C = {0: ((.13, .052, .02), 0, .3), 18: ((.11, .042, .016), 0, .35), 1: ((.02, .11, .085), .85, .3), 2: ((.9, .56, .22), 1, .2), 3: ((.9, .56, .22), 1, .3), 16: ((.85, .55, .25), 1, .35), 17: ((.9, .58, .24), 1, .25), 4: ((.7, .69, .67), 1, .2), 5: ((.01, .01, .01), 0, .5), 6: ((.72, .62, .45), 0, .35), 7: ((.05, .1, .7), 0, .1), 8: None, 9: ((.9, .5, .1), 0, .4), 10: ((.012, .012, .013), 0, .22), 11: ((.012, .012, .013), 0, .3), 12: ((.012, .012, .013), 0, .08), 13: ((.035, .055, .058), 0, .8), 14: ((.7, .62, .5), 0, .6), 15: ((.6, .02, .02), 0, .2), 19: ((.02, .02, .02), 0, .9), 20: ((.01, .008, .006), 0, .8), 21: ((.006, .006, .007), 0, .1), 23: ((.006, .006, .007), 0, .1)}
+C = {0: ((.13, .052, .02), 0, .3), 18: ((.11, .042, .016), 0, .35), 1: ((.02, .11, .085), .85, .3), 2: ((.9, .56, .22), 1, .2), 3: ((.9, .56, .22), 1, .3), 16: ((.85, .55, .25), 1, .35), 17: ((.9, .58, .24), 1, .25), 4: ((.7, .69, .67), 1, .2), 5: ((.01, .01, .01), 0, .5), 6: ((.72, .62, .45), 0, .35), 7: ((.05, .1, .7), 0, .1), 8: None, 9: ((.9, .5, .1), 0, .4), 10: ((.012, .012, .013), 0, .22), 11: ((.012, .012, .013), 0, .3), 12: ((.012, .012, .013), 0, .08), 13: ((.035, .055, .058), 0, .8), 14: ((.7, .62, .5), 0, .6), 15: ((.6, .02, .02), 0, .2), 19: ((.02, .02, .02), 0, .9), 20: ((.01, .008, .006), 0, .8), 21: ((.006, .006, .007), 0, .1), 23: ((.006, .006, .007), 0, .1), 24: ((.006, .006, .007), 0, .1), 25: ((.72, .62, .45), 0, .35)}
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True); mats = {}
     for i, c in C.items():

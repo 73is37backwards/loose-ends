@@ -1,10 +1,11 @@
 """blender -b --factory-startup -P bake.py -- folder: the soft light of the evening, the night and the dawn at every point of the machine, and on the deck and the record.
-What is baked is the light of the room and all that has bounced; the lamp or the sun itself is cast live, with moving shadows."""
+What is baked is the light of the room and all that has bounced; the lamp or the sun itself is cast live, with moving shadows.
+Then once more with -- folder tray: the tray of the keys, which is baked open and must not darken what is there when it is closed."""
 import bpy, sys, os, time, math, numpy as np
 sys.argv.insert(sys.argv.index('--') + 2, 'bake') if len(sys.argv) <= sys.argv.index('--') + 2 else None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from scene import *
 KEYS = [(.78, .50, .46), (.10, .24, 1), (-.80, .46, .56)]; KEYC = [(5.6, 3.25, 1.85), (3.1, 2.75, 2.35), (5.4, 3.9, 3.0)]; t0 = time.time()
-ALB = {0: (.056, .025, .014), 18: (.053, .023, .013), 1: (.03, .13, .095), 12: (.005,) * 3, 21: (.004,) * 3, 23: (.004,) * 3, 5: (.01,) * 3, 10: (.012,) * 3, 11: (.012,) * 3, 20: (.014, .010, .008), 19: (.014, .01, .008), 6: (.75, .66, .5), 14: (.7, .62, .5), 9: (.1, .1, .09)}
+ALB = {0: (.056, .025, .014), 18: (.053, .023, .013), 1: (.03, .13, .095), 12: (.005,) * 3, 21: (.004,) * 3, 23: (.004,) * 3, 24: (.004,) * 3, 25: (.75, .66, .5), 5: (.01,) * 3, 10: (.012,) * 3, 11: (.012,) * 3, 20: (.014, .010, .008), 19: (.014, .01, .008), 6: (.75, .66, .5), 14: (.7, .62, .5), 9: (.1, .1, .09)}
 bpy.ops.wm.read_factory_settings(use_empty=True); w = gpu(int(arg[2]) if len(arg) > 2 else 192); s = bpy.context.scene; s.cycles.use_denoising = False; s.cycles.max_bounces = 5; s.cycles.sample_clamp_indirect = 6
 def material(i):
     m = bpy.data.materials.new(str(i)); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); d = nt.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (*ALB.get(i, (.42, .29, .14)), 1); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(d.outputs[0], o.inputs[0]); return m
@@ -16,7 +17,8 @@ def mesh(name, V, F, N=None, idx=None, mats=()):
     if N is not None: me.normals_split_custom_set_from_vertices(N.astype(np.float32))
     return o
 VV, NN, FF, MM, span = [], [], [], [], []; o = 0
-for name, p, W in lay():
+OUT = arg[1] == 'tray'
+for name, p, W in lay(OUT):
     if p == 'glass': continue
     A = np.array(W); V = Z[p + '_v'] @ A[:3, :3].T + A[:3, 3]; VV.append(V); NN.append(Z[p + '_n'] @ A[:3, :3].T); FF.append(Z[p + '_f'] + o); MM.append(Z[p + '_m'][Z[p + '_f'][:, 0]]); span.append((p, o, o + len(V))); o += len(V)
 V, N, F, M = map(np.concatenate, (VV, NN, FF, MM)); ids = np.unique(M); look_ = {int(x): i for i, x in enumerate(ids)}; allo = mesh('all', V, F, N, np.array([look_[int(x)] for x in M]), [material(int(x)) for x in ids]); allo.data.color_attributes.new('c', 'FLOAT_COLOR', 'POINT'); allo.data.color_attributes.active_color_index = 0
@@ -38,14 +40,14 @@ def bake(o, kind, d, i, img=None):
 res = []; maps = {k: [] for k in flats}; Y = np.array([.2126, .7152, .0722]); tint = []
 for t in range(3):
     im = bpy.data.images.new(f'sky{t}', 512, 256, float_buffer=True); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(np.fromfile(f'{D}/sky{t}.f32', np.float32)); im.update(); env.image = im; sun.rotation_euler = Vector(KEYS[t]).to_track_quat('Z', 'Y').to_euler(); sun.data.color = KEYC[t]; got = {}
-    for name, (o, img) in [('all', (allo, None))] + list(flats.items()):
+    for name, (o, img) in [('all', (allo, None))] + ([] if OUT else list(flats.items())):
         for k, (ob, _) in flats.items(): ob.hide_render = k != name
         bg.inputs[1].default_value = 1; sun.hide_render = True; a = bake(o, 'DIFFUSE', True, True, img); bg.inputs[1].default_value = 0; sun.hide_render = False; sun.data.energy = math.pi; b = bake(o, 'DIFFUSE', False, True, img); got[name] = a + b
-    l = got['all']; c = l[(l @ Y > np.percentile(l @ Y, 40))].mean(0); tint.append(c / (c @ Y)); res.append(l @ Y); [maps[k].append(got[k] @ Y) for k in flats]; print('time', t, 'tint', tint[-1].round(2), 'mid', np.percentile(l @ Y, [5, 50, 95]).round(3), round(time.time() - t0), 's', flush=True)
+    l = got['all']; c = l[(l @ Y > np.percentile(l @ Y, 40))].mean(0); tint.append(c / (c @ Y)); res.append(l @ Y); [maps[k].append(got[k] @ Y) for k in flats if k in got]; print('time', t, 'tint', tint[-1].round(2), 'mid', np.percentile(l @ Y, [5, 50, 95]).round(3), round(time.time() - t0), 's', flush=True)
 for k, (ob, _) in flats.items(): ob.hide_render = True
 sun.hide_render = True; w.light_settings.distance = .30; ao = bake(allo, 'AO', 0, 0)[:, 0]
-save = dict(tint=np.array(tint)); L = np.stack(res, 1)
+save = dict(np.load(D + '/light.npz')) if OUT else dict(tint=np.array(tint)); L = np.stack(res, 1)
 for p in {q[0] for q in span}:
     r = [(a, b) for n, a, b in span if n == p]
-    if p != 'horn': save[p + '_l'] = np.mean([L[a:b] for a, b in r], 0); save[p + '_a'] = np.mean([ao[a:b] for a, b in r], 0)
-np.savez(D + '/light.npz', **save, **{'map_' + k: np.array(v)[:, ::1] for k, v in maps.items()}); print('done', round(time.time() - t0), 's')
+    if p != 'horn' and (not OUT or p in ('tray', 'tab')): save[p + '_l'] = np.mean([L[a:b] for a, b in r], 0); save[p + '_a'] = np.mean([ao[a:b] for a, b in r], 0)
+np.savez(D + '/light.npz', **save, **{'map_' + k: np.array(v)[:, ::1] for k, v in maps.items() if v}); print('done', round(time.time() - t0), 's')
