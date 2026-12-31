@@ -1,5 +1,8 @@
 module
 
+import problems.erdos_sarkozy_divisor_constant.lean.main
+import problems.dense_cyclic_sums.lean.main
+import problems.ornstein_uhlenbeck_torsion.lean.main
 import problems.degiorgi_cartesian_area.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
@@ -11,6 +14,7 @@ import problems.zarankiewicz_rl_14x4.lean.main
 import problems.erdos_0727.lean.formal_conjectures
 import problems.erdos_0727.lean.k3.formal_conjectures
 import problems.dow_recurrence_index.lean.main
+import problems.erdos_0983.lean.main
 import problems.erdos_0835.lean.main
 import problems.erdos_0835.lean.star_graph
 import problems.erdos_0835.lean.two_fixed
@@ -913,6 +917,46 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Erdős–Sárközy: sharp generalized-divisor bounds, Parts II–IV
+#print axioms ErdosSarkozySharp.erdos_sarkozy_sharp
+#print axioms ErdosSarkozySharp.erdos_sarkozy_unique_optimum
+#print axioms ErdosSarkozySharp.erdos_sarkozy_real_lower
+#print axioms ErdosSarkozySharp.erdos_sarkozy_real_upper
+#print axioms ErdosSarkozySharp.sharpConstant_rational_bounds
+#print axioms ErdosSarkozySharp.sharpConstant_historical_improvement
+#print axioms ErdosSarkozySharp.publishedMertens_proved
+#print axioms ErdosSarkozySharp.erdos_sarkozy_pointwise_sharp
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem2
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_upper
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_lower
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_problem10
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_stronger
+#print axioms ErdosSarkozySharp.erdos_sarkozy_linear_counterfamily
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
+
+-- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
+#print axioms Erdos983Intermediate.erdos_983_intermediate
+#print axioms Erdos983Intermediate.erdos_983_prime_multiple
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined
+#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
+
+-- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
+#print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
+
+-- Nguyen–Stancu: two pointwise concavity refutations
+#print axioms OrnsteinUhlenbeckTorsion.planar_sqrt_counterexample
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted_all_large_dimensions
+#print axioms OrnsteinUhlenbeckTorsion.nguyen_stancu_symmetric_log_sqrt_refuted
 
 -- De Giorgi (1992): Cartesian area regularity in every dimension and codimension
 #print axioms DeGiorgiCartesian.degiorgi_cartesian_area
