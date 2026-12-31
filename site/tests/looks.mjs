@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'; import { join }
 mkdirSync(out.shots = process.argv[2], { recursive: true }); const only = process.argv[3];
 const SIZES = { desktop: { w: 1440, h: 900 }, tablet: { w: 820, h: 1100 }, phone: { w: 390, h: 844, touch: true } };
 /* the same chance in every visit, the note already read, and every picture loaded. The helper of the board has a chance of its own and answers when it can: here it says nothing, and the page finishes the board itself */
-const STILL = `{let s=7;Math.random=()=>(s=s*16807%2147483647)/2147483647;try{sessionStorage.setItem('told',1)}catch{}window.Worker=class{postMessage(){}}}`;
+const STILL = `{let s=7;Math.random=()=>(s=s*16807%2147483647)/2147483647;try{sessionStorage.setItem('told',1)}catch{}window.Worker=class{postMessage(){}};/* and the mark that blinks where one writes stays out: it is there or not by chance */addEventListener('DOMContentLoaded',()=>document.documentElement.style.caretColor='transparent')}`;
 const see = (s, block = 'center') => `document.querySelector(${JSON.stringify(s)}).scrollIntoView({block:'${block}',behavior:'instant'})`, press = s => `document.querySelector(${JSON.stringify(s)}).click()`, type = (s, v) => `{const e=document.querySelector('${s}');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))}`;
 /* each page with the states it can be in: a name and what brings it there from the one before */
 const VIEWS = {

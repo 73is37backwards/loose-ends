@@ -40,3 +40,4 @@ above[v].length === 1⟦&&→||⟧below[u].length === 1 ? 3 : 1 | how hard a sho
 let c = 0; for (let r = 0; r + ⟦1→2⟧ < rows.length; r++) c += between(r) | the last row hangs from Mathlib alone, and nothing crosses there: 4000 invented proofs come out alike
 ensure_ascii=⟦False→True⟧, separators= | the same letters, written in another way
 if len(picks) >= ⟦18→19⟧: break | only a small repository, without the chosen figures, comes here
+= [s for s in slugs if (now := stamp(s)) and ⟦not→⟧fresh(s, now)] | only which trees are read by several processors at once: kept() reads again whatever is old
