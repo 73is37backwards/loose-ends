@@ -7,6 +7,14 @@ AffineBlocking.General.exists_blocker_mod4: Classical.choice, Quot.sound, propex
 AffineBlocking.General.exists_line_free: Classical.choice, Quot.sound, propext
 AffineBlocking.General.exists_line_free_mod4: Classical.choice, Quot.sound, propext
 AffineBlocking.General.prime_blocker: Classical.choice, Quot.sound, propext
+AleskerMoment.General.quadratic_counterexample_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.quadratic_counterexample_ge_four: Classical.choice, Quot.sound, propext
+AleskerMoment.General.small_radial_moment_coeff: Classical.choice, Quot.sound, propext
+AleskerMoment.GenericWitness.generic_fourth_coeff: Classical.choice, Quot.sound, propext
+AleskerMoment.one_dim_universal_positive: Classical.choice, Quot.sound, propext
+AleskerMoment.planar_universal_positive: Classical.choice, Quot.sound, propext
+AleskerMoment.zonoid_moment_classification: Classical.choice, Quot.sound, propext
+AleskerMoment.zonoid_moment_segment_counterexample: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_dimensions_ge_four: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_effective_counterexample: Classical.choice, Quot.sound, propext
 AvkhadievHardyProblem8.problem8_universal_false: Classical.choice, Quot.sound, propext
