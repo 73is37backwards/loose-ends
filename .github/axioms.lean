@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.lew_compound_laplacian.lean.main
 import problems.lamaison_sun_zhou_tight_cycles.lean.main
 
@@ -912,3 +913,20 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms LewLower.lew_sharp_order
 #print axioms LewLower.extremal_sharp_order
 #print axioms LewLower.extremalExcess_isLeast
+
+-- Erdős–Sárközy: sharp generalized-divisor bounds, Parts II–IV
+#print axioms ErdosSarkozySharp.erdos_sarkozy_sharp
+#print axioms ErdosSarkozySharp.erdos_sarkozy_unique_optimum
+#print axioms ErdosSarkozySharp.erdos_sarkozy_real_lower
+#print axioms ErdosSarkozySharp.erdos_sarkozy_real_upper
+#print axioms ErdosSarkozySharp.sharpConstant_rational_bounds
+#print axioms ErdosSarkozySharp.sharpConstant_historical_improvement
+#print axioms ErdosSarkozySharp.publishedMertens_proved
+#print axioms ErdosSarkozySharp.erdos_sarkozy_pointwise_sharp
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem2
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_upper
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIV_problem1_lower
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_problem10
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_stronger
+#print axioms ErdosSarkozySharp.erdos_sarkozy_linear_counterfamily
+#print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
