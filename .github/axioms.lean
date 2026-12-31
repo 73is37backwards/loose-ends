@@ -1,5 +1,7 @@
 module
 
+import problems.hollom_portier_souza_near_critical.lean.main
+
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
 import problems.ornstein_uhlenbeck_torsion.lean.main
@@ -985,3 +987,12 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AleskerMoment.General.small_radial_moment_coeff
 #print axioms AleskerMoment.General.quadratic_counterexample_four
 #print axioms AleskerMoment.General.quadratic_counterexample_ge_four
+
+-- Hollom–Portier–Souza: sharp near-critical order
+#print axioms RLONearCritical.liPairing
+#print axioms RLONearCritical.liCounting
+#print axioms RLONearCritical.literal_lower
+#print axioms RLOUpper.upper_actual_odd
+#print axioms RLONearCritical.F_lower
+#print axioms RLONearCritical.F_upper
+#print axioms RLONearCritical.sharp_near_critical

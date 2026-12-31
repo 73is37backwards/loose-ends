@@ -619,6 +619,13 @@ ProductIntersection.comm_iff_minimal: Classical.choice, Quot.sound, propext
 ProductIntersection.exact_problem10_windows: Classical.choice, Quot.sound, propext
 ProductIntersection.no_cancellative_problem8: Classical.choice, Quot.sound, propext
 ProductIntersection.problem8_characterization: Classical.choice, Quot.sound, propext
+RLONearCritical.F_lower: Classical.choice, Quot.sound, propext
+RLONearCritical.F_upper: Classical.choice, Quot.sound, propext
+RLONearCritical.liCounting: Classical.choice, Quot.sound, propext
+RLONearCritical.liPairing: Classical.choice, Quot.sound, propext
+RLONearCritical.literal_lower: Classical.choice, Quot.sound, propext
+RLONearCritical.sharp_near_critical: Classical.choice, Quot.sound, propext
+RLOUpper.upper_actual_odd: Classical.choice, Quot.sound, propext
 Radnaasumberel.all_k_strict_lub: Classical.choice, Quot.sound, propext
 Radnaasumberel.balancedTriangle_dominates: Classical.choice, Quot.sound, propext
 Radnaasumberel.balanced_hit_formula: Classical.choice, Quot.sound, propext
