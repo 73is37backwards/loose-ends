@@ -1,5 +1,7 @@
 module
 
+import problems.erdos_gpf_exponent_irrationality.lean.main
+
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
@@ -1040,3 +1042,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Chouinard.chouinard_unbounded
 #print axioms Chouinard.no_small_index_large_graph
 #print axioms Chouinard.least_unbounded_index
+
+-- Erdős, shifted greatest-prime-factor irrationality (1957)
+#print axioms ErdosGPF.erdos_1957_gpf_exponent

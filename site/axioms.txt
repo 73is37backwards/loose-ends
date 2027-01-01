@@ -199,6 +199,7 @@ Erdos983Intermediate.Phase.erdos_983_phase_power: Classical.choice, Quot.sound, 
 Erdos983Intermediate.Phase.erdos_983_superpolylog: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_intermediate: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_prime_multiple: Classical.choice, Quot.sound, propext
+ErdosGPF.erdos_1957_gpf_exponent: Classical.choice, Quot.sound, propext
 ErdosHall.badPast_probability: Classical.choice, Quot.sound, propext
 ErdosHall.doubleGap_hasDensity_one: Classical.choice, Quot.sound, propext
 ErdosHall.equal_tau_cluster: Classical.choice, Quot.sound, propext
