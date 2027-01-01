@@ -35,6 +35,10 @@ Cameron.Johnson.johnson_actual_coherent_iff_all_transforms: Classical.choice, Qu
 Cameron.Johnson.one_johnson_implies_every_johnson: Classical.choice, Quot.sound, propext
 Cameron.Main.primitive_nonschurian_cameron_sandwich: Classical.choice, Quot.sound, propext
 Cameron.VertexCounts.johnson_intermediate_count: Classical.choice, Quot.sound, propext
+Chouinard.chouinard: Classical.choice, Quot.sound, propext
+Chouinard.chouinard_unbounded: Classical.choice, Quot.sound, propext
+Chouinard.least_unbounded_index: Classical.choice, Quot.sound, propext
+Chouinard.no_small_index_large_graph: Classical.choice, Quot.sound, propext
 Clique610.erdos610_first_question: Classical.choice, Quot.sound, propext
 Clique610.erdos610_sqrt_log_bound: Classical.choice, Quot.sound, propext
 Clique610.erdos610_transversal_explicit: Classical.choice, Quot.sound, propext
@@ -335,6 +339,8 @@ KMComplement.original_A_residues: Classical.choice, Quot.sound, propext
 KMComplement.original_B_recurrence: Quot.sound, propext
 KMComplement.printed_A_modulus_counterexample: propext
 KMComplement.printed_B_recurrence_counterexample: propext
+KPZ.no_absolute_multiplier: Classical.choice, Quot.sound, propext
+KPZ.square_counterexample: Classical.choice, Quot.sound, propext
 KahligMatkowskiComparison.phi_harmonic_lt_avg: Classical.choice, Quot.sound, propext
 KahligMatkowskiComparison.phi_harmonic_lt_avg_on_I: Classical.choice, Quot.sound, propext
 KernelInstability.TwoWall.F_variation_eq: Classical.choice, Quot.sound, propext
@@ -364,6 +370,10 @@ KernelInstability.radial_pointwise: Classical.choice, Quot.sound, propext
 KernelInstability.two_scale_sup_convergence: Classical.choice, Quot.sound, propext
 KimberlingMoses.exists_unique_general: Classical.choice, Quot.sound, propext
 KimberlingMoses.general_unique: Classical.choice, Quot.sound, propext
+KleeSimilarity.cube_general_facet_bound: Classical.choice, Quot.sound, propext
+KleeSimilarity.every_vertex_simplex_cube: Classical.choice, Quot.sound, propext
+KleeSimilarity.exact_proper_simplex_similarity_dimension: Classical.choice, Quot.sound, propext
+KleeSimilarity.vertex_simplex_universal_lower: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cosPow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cos_rpow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.komornik_loreti: Classical.choice, Quot.sound, propext
@@ -441,6 +451,9 @@ MSTDInterior.second_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.unbounded_layer_growth: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_coverage: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_occurs: Classical.choice, Quot.sound, propext
+MinimalBasis.minimal_basis_many_reps: Classical.choice, Quot.sound, propext
+MinimalBasis.order_four: Classical.choice, Quot.sound, propext
+MinimalBasis.order_three: Classical.choice, Quot.sound, propext
 MomentCurve3.greatest_persistent_subgraph: Classical.choice, Quot.sound, propext
 MomentCurve3.persistent_completion_iff: Classical.choice, Quot.sound, propext
 MomentCurve3.scanRow_correct: Classical.choice, Quot.sound, propext
