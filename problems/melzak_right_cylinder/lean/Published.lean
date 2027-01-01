@@ -22,7 +22,7 @@ measures. By the marginal log-concavity theorem and the one-dimensional density
 bound, the density of a mean-zero variance-a marginal is at most 1/√a.
 This is the actual marginal density `area K u s / vol K` (unit normal u).
 Lovász--Vempala, Geometry of logconcave functions and sampling algorithms,
-Theorem 5.1 and Lemma 5.5(a); see also Brazitikos et al. (2026), §2.2, (2.6).
+Theorem 5.1 and Lemma 5.5(a).
 The displayed variance-a version is the rescaling of the unit-variance result. -/
 def PublishedMarginalBound (n : ℕ) : Prop :=
   ∀ (K : Set (E n)) (a : ℝ), Body K → 0<a → CenteredSecondMoment K a →

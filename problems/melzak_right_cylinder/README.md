@@ -11,11 +11,11 @@ Let $F_n$ be the infimum, over all such bodies, of the supremal contained right-
 
 $$\frac{1}{32\sqrt n}\le F_n\le\frac{384\sqrt2}{\sqrt n}.$$
 
-Thus the universal power bound holds exactly when $a\ge1/2$. The lower bound uses isotropic normalization and a coordinate projection estimate; an anisotropically stretched regular simplex gives the upper bound. The optimal multiplicative constant is not determined here.
+Thus a bound $cn^{-a}$ valid for all bodies and dimensions exists exactly when $a\ge1/2$. The lower bound uses isotropic normalization and a coordinate projection estimate; an anisotropically stretched regular simplex gives the upper bound. The optimal multiplicative constant is not determined here.
 
 ## Prior work
 
-[Macbeath (1951), pp. 59–60](https://doi.org/10.4153/CJM-1951-008-7) studied affine cone frusta. [Schymura–Wang–Xue (2025), §§2, 4](https://arxiv.org/abs/2505.07369v2) consider more general cylinders, not this right-angle constraint. No earlier matching answer was found; the full relevant papers of Gritzmann and Rogers were unavailable.
+Melzak noted the bound $cn^{-1}$, from a cylinder inscribed in a cone inscribed in the body. [Macbeath (1951), pp. 59–60](https://doi.org/10.4153/CJM-1951-008-7) studied affine cone frusta. [Schymura–Wang–Xue (2025), §§2, 4](https://arxiv.org/abs/2505.07369v2) consider more general cylinders, not this right-angle constraint. No earlier matching answer was found.
 
 ## Verification and files
 
