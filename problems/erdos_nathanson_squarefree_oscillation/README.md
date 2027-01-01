@@ -1,7 +1,7 @@
 # Erdős–Nathanson: simultaneous oscillation of higher-order bases and nonbases
 
 **Source:** [Nathanson (1977), p. 219](https://doi.org/10.1007/BFb0063066); [Erdős–Nathanson (1979), §5, p. 207](https://doi.org/10.1016/0022-314X(79)90039-8); [Nathanson (2015), p. 142](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2015-157.pdf#page=3).\
-**Status:** Proved. Simultaneous infinite oscillation and both squarefree existence questions for every $h\ge3$.
+**Status:** Proved for every $h\ge3$, using published probabilistic estimates: simultaneous oscillation and both squarefree existence questions.
 
 ## Statement and result
 
