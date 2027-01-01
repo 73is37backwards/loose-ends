@@ -36,8 +36,9 @@ New results of this repository, as far as we know. Each link opens the statement
 | ✅ | [Lu–Wang–Zhang, dense cyclic rearrangements](problems/dense_cyclic_sums) | ✅ | [De Giorgi, Cartesian area minimizers](problems/degiorgi_cartesian_area) |
 | ✅ | [Moreira–Versteegen, growth of higher-order sumsets](problems/moreira_versteegen_sumset_growth) | ✅ | [Alesker, even moments and quadratic counterexamples](problems/alesker_zonoid_moments) |
 | ✅ | [Hollom–Portier–Souza, near-critical Littlewood–Offord](problems/hollom_portier_souza_near_critical) | ✅ | [Kucheriaviy, weighted logarithmic density](problems/kucheriaviy_log_density) |
-| ✅ | [Erdős–Nathanson, minimal bases with many representations](problems/erdos_nathanson_minimal_representations) | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) |
-| ✅ | [Erdős (1957), shifted greatest-prime-factor irrationality](problems/erdos_gpf_exponent_irrationality) | | |
+| ✅ | [Erdős–Nathanson, minimal bases with many representations](problems/erdos_nathanson_minimal_representations) | ✅ | [Erdős–Fejes Tóth (1956), two nearest distances](problems/erdos_fejes_toth_two_nearest) |
+| ✅ | [Nathanson (1977), simultaneous oscillation of bases](problems/erdos_nathanson_squarefree_oscillation) | ✅ | [Erdős, strict Markov gap (Erdélyi 1990)](problems/erdos_erdelyi_markov_gap) |
+| ✅ | [Erdős (1957), shifted greatest-prime-factor irrationality](problems/erdos_gpf_exponent_irrationality) | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) |
 | ❌ | [Carneiro–Weigt, radial kernels](problems/maximal_kernel_instability) | ❌ | [Muttika, cyclotomic products](problems/zelinsky_cyclotomic) |
 | ❌ | [Damásdi et al., transitive colorings](problems/ddzs_transitive_saturation) | ❌ | [O’Neill–Spiro, shared-chord patterns](problems/oneill_spiro_diagonal) |
 | ❌ | [O’Neill–Spiro, S₃ saturation](problems/oneill_spiro_s3) | ❌ | [Xu–He–Lu, saturation of even cycles](problems/xu_he_lu_cycle_saturation) |

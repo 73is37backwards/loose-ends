@@ -5,7 +5,9 @@
 
 ## Statement and result
 
-At square-free base $2310$ and exponent $2309$, the base-eleven digit sum is 25700. The exact defect is 2570 with the ordinary floor, or 2569 with nonterminating truncation. Both occupy two base-2310 digits, while the conjecture allows one.
+Let $Z_b(n)$ count the trailing zeros of $n!$ in base $b$, and let $\theta(b)=\lim Z_b(n)/n$. The conjecture says that for square-free $b$, the difference $\lfloor\theta(b)b^k\rfloor-Z_b(b^k)$ has at most $\lfloor\log_b k+1\rfloor$ digits in base $b$.
+
+Take $b=2310$ and $k=2309$. The base-eleven digit sum of $2310^{2309}$ is 25700, and the difference is 2570. It is 2569 if $\theta(b)b^k$ is instead read off the first $k$ digits of the nonterminating base-$b$ expansion of $\theta(b)$. Both numbers have two base-2310 digits, while the conjecture allows one.
 
 ## Prior work
 
