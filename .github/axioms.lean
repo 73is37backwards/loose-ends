@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_renyi_sos_diameter_four.lean.main
 import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
@@ -1051,3 +1052,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- KPZ: outer-volume-ratio comparison for unconditional bodies
 #print axioms KPZ.square_counterexample
 #print axioms KPZ.no_absolute_multiplier
+
+-- Erdős–Rényi–Sós (1966), minimum edges at diameter four
+#print axioms ERSDiameterFour.upper_graph_exists
+#print axioms ERSDiameterFour.F4_attained
+#print axioms ERSDiameterFour.F4_upper
+#print axioms ERSDiameterFour.graph_lower
+#print axioms ERSDiameterFour.F4_lower
+#print axioms ERSDiameterFour.erdos_renyi_sos_1966_problem4

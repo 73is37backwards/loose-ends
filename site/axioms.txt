@@ -70,6 +70,12 @@ DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture66: Classical.choice, Quot.sound, propext
+ERSDiameterFour.F4_attained: Classical.choice, Quot.sound, propext
+ERSDiameterFour.F4_lower: Classical.choice, Quot.sound, propext
+ERSDiameterFour.F4_upper: Classical.choice, Quot.sound, propext
+ERSDiameterFour.erdos_renyi_sos_1966_problem4: Classical.choice, Quot.sound, propext
+ERSDiameterFour.graph_lower: Classical.choice, Quot.sound, propext
+ERSDiameterFour.upper_graph_exists: Classical.choice, Quot.sound, propext
 Eberhart.continuum_quadrisections: Classical.choice, Quot.sound, propext
 Eberhart.each_area_126: Classical.choice, Quot.sound, propext
 Eberhart.eberhart_counterexample: Classical.choice, Quot.sound, propext
