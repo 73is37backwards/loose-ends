@@ -1,0 +1,8 @@
+module
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ3Combined
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ4Combined
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ5Combined
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ6Combined
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ7Combined
+public import problems.chouinard_graphical_balanced.lean.ArithmeticQ8Combined
+@[expose] public section
