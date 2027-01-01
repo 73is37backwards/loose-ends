@@ -136,6 +136,7 @@ import problems.erdos_0610.lean.main
 import problems.steinerberger_sphere_sequence.lean.main
 
 import problems.avkhadiev_hardy_problem8.lean.main
+import problems.kpz_busemann_petty_ovr.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -1004,3 +1005,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- KPZ: outer-volume-ratio comparison for unconditional bodies
+#print axioms KPZ.square_counterexample
+#print axioms KPZ.no_absolute_multiplier
