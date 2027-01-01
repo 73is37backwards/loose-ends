@@ -15,7 +15,7 @@ The construction separates the high density on the cube outside the radius-three
 
 ## Prior work
 
-[Giannopoulos–Koldobsky–Zvavitch (2023), §4.1, (4.3)](https://arxiv.org/abs/2302.04347) restate the question. [Koldobsky–Zvavitch (2026), Theorem 1.2 and §4](https://arxiv.org/abs/2608.02098) establish sharp unrestricted order and use support-separated gluing; their result does not give bounded outer volume ratio or fixed unconditional cube/ball examples. No earlier equivalent was found in the searches on 1 January 2027.
+[Giannopoulos–Koldobsky–Zvavitch (2023), §4.1, (4.3)](https://arxiv.org/abs/2302.04347) restate the question. [Koldobsky–Zvavitch (2026), Theorem 1.2 and §4](https://arxiv.org/abs/2608.02098) establish sharp unrestricted order and use support-separated gluing; their result does not give bounded outer volume ratio or fixed unconditional cube/ball examples. [Koldobsky–Paouris–Zymonopoulou (2011), Proposition 6.1](https://arxiv.org/abs/1105.2629v1) show that the cube is at Banach–Mazur distance at least $c\sqrt n$ from $\mathcal I_n$, a statement about distances that does not mention measures. No earlier equivalent was found in the searches on 1 January 2027.
 
 ## Verification and files
 
