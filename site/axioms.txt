@@ -371,6 +371,16 @@ KimberlingMoses.general_unique: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cosPow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cos_rpow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.komornik_loreti: Classical.choice, Quot.sound, propext
+Kucheriaviy.Dz_eq_top: Classical.choice, Quot.sound, propext
+Kucheriaviy.critical_Dz_limit: Classical.choice, Quot.sound, propext
+Kucheriaviy.critical_window_Dz: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_critical: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_lambda_finite: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_lambda_infinite: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_lambda_zero: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_poisson: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_supercritical_away: Classical.choice, Quot.sound, propext
+Kucheriaviy.moving_phase_supercritical_near: Classical.choice, Quot.sound, propext
 LSZTightCycles.GeneralCycle.fs_all_minimal_palette_bound: Classical.choice, Quot.sound, propext
 LSZTightCycles.GeneralCycle.fs_coprime_minimal_palette_bound: Classical.choice, Quot.sound, propext
 LSZTightCycles.GeneralCycle.fs_coprime_uniform_turan_density: Classical.choice, Quot.sound, propext
