@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-For rational circular patterns, robust avoidance is possible exactly when a legal colour word can reach its cyclic shift by single-vertex recolourings. For unordered four-gap lists containing $1/2$, the nearly-Ramsey lists are exactly those with a $1/4$ gap and four additional lists given in the archived paper. This does not classify fixed cyclic orders or arbitrary quadrilaterals.
+For rational circular patterns, robust avoidance is possible exactly when a legal colour word can reach its cyclic shift by single-vertex recolourings. For unordered four-gap lists containing $1/2$, the nearly-Ramsey lists are exactly those with a $1/4$ gap and four more: $(1,2,4,7)/14$, $(1,2,5,8)/16$, $(1,2,9,12)/24$ and $(2,3,7,12)/24$. This does not classify fixed cyclic orders or arbitrary quadrilaterals.
 
 ## Prior work
 

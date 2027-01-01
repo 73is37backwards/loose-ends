@@ -30,23 +30,28 @@ rb,rc=area/(s-b),area/(s-c); ma=length(A,mid(B,C)); ha=distance(B,C,A)
 L=(length(P,A)+length(P,B)+length(P,C))/(distance(B,C,P)+distance(C,A,P)+distance(A,B,P))
 R1=2*ma/(rb+rc)+(rb+rc)/(2*ma);R3=ma*ha/(rb*rc)+rb*rc/(ma*ha)
 assert abs(R1-R3)<mp.mpf('1e-70') and L<R1 and L<R3
-# Negative control: if P is the vertex rather than interior, positive barycentric coefficients fail.
-assert not (F(0)>0 and F(0)>0 and F(1)>0)
-print('exact rational certificate, positive interior weights, independent 75-digit evaluation and boundary mutant passed')
+print('exact rational certificate, positive interior weights, independent 75-digit evaluation and wrong-point control passed')
 print('L =',mp.nstr(L,24),'R =',mp.nstr(R1,24),'strict gap =',mp.nstr(R1-L,24))
 # Uniform right-triangle family, including the endpoint t=7.
 assert F(121,196)/(F(51,49)*F(113,98))==F(5929,11526)>F(51,100)
 assert (F(1,2)+F(22,7000))/(1-F(1,49000))==F(8218,16333)<F(51,100)
 T=[F(i,10) for i in range(70,1080)]+[F(10)**i for i in range(2,20)]
-for t in T:
-    C=(F(1),t); e=1/(1000*t*t); P=(1-e/2,t*(1-e))
-    assert e/2>0 and 1-e>0 and e/2+e/2+1-e==1
+def check_family(t,P):
+    """Whether L < 2+0.51/t^2 < both bounds at the point P of the triangle with parameter t."""
+    C=(F(1),t)
     a,b,c=length(B,C),length(C,A),length(A,B)
     s=(a+b+c)/2; area=abs(val(cross(A,B,C)))/2
     rb,rc=area/(s-b),area/(s-c); ma=length(A,mid(B,C)); ha=distance(B,C,A)
     L=(length(P,A)+length(P,B)+length(P,C))/(distance(B,C,P)+distance(C,A,P)+distance(A,B,P))
     R1=2*ma/(rb+rc)+(rb+rc)/(2*ma);R3=ma*ha/(rb*rc)+rb*rc/(ma*ha)
+    assert abs(R1-R3)<mp.mpf('1e-50')
     # Scale the difference before comparing, avoiding loss of significance for very large t.
     tm=val(t); K=2+mp.mpf('0.51')/(tm*tm)
-    assert L<K<R1 and L<K<R3 and abs(R1-R3)<mp.mpf('1e-50')
+    return L<K<R1 and L<K<R3
+for t in T:
+    e=1/(1000*t*t); P=(1-e/2,t*(1-e))
+    assert e/2>0 and 1-e>0 and e/2+e/2+1-e==1
+    assert check_family(t,P),t
+# Negative control: the centroid is interior but does not violate the bounds.
+assert not check_family(F(7),(F(2,3),F(7,3)))
 print(f'{len(T)} right-triangle parameters, including t=7 and t=10^19, all passed')
