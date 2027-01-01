@@ -1,5 +1,7 @@
 module
 
+import problems.erdos_nathanson_squarefree_oscillation.lean.main
+
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 
@@ -1004,3 +1006,14 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Erdős–Nathanson: higher-order simultaneous oscillation and squarefree bases
+#print axioms SquarefreeOscillation.dense_host_partition
+#print axioms SquarefreeOscillation.squarefree_partition
+#print axioms SquarefreeOscillation.nathanson_1977_partition
+#print axioms SquarefreeOscillation.nathanson_1977_singleton_transfer
+#print axioms SquarefreeOscillation.erdos_nathanson_1979
+#print axioms SquarefreeOscillation.nathanson_2015_first_two
+#print axioms SquarefreeOscillation.even_host_prefix
+#print axioms SquarefreeOscillation.even_host_no_absolute_maximal
+#print axioms SquarefreeOscillation.no_absolute_maximal_order_two
