@@ -47,12 +47,13 @@ New results of this repository, as far as we know. Each link opens the statement
 | ❌ | [Páles, almost monotone maps](problems/pales_monotone_stability) | ❌ | [Szostok, functional inequalities](problems/szostok_linear_inequalities) |
 | ❌ | [Kiss, bisymmetric operations](problems/kiss_bisymmetric_reflexivity) | ❌ | [Avkhadiev, weighted Hardy constants](problems/avkhadiev_hardy_problem8) |
 | ❌ | [Nguyen–Stancu, Ornstein–Uhlenbeck torsion](problems/ornstein_uhlenbeck_torsion) | ❌ | [Chouinard, graphical balanced designs](problems/chouinard_graphical_balanced) |
-| 🟡 | [Lamaison–Sun–Zhou, uniform Turán densities of tight cycles](problems/lamaison_sun_zhou_tight_cycles) | 🟡 | [Erdős #610, clique transversals](problems/erdos_0610) |
-| 🟡 | [Erdős #176, discrepancy of progressions](problems/erdos_0176) | 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) |
-| 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) |
-| 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) | 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) |
-| 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) | 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) |
-| 🟡 | [Erdős #983, intermediate prime support](problems/erdos_0983) | 🟡 | [Calbet, positive link Turán density](problems/calbet_zero_link_turan) |
-| 🟡 | [Kovács, affine line-blocking sets](problems/kovacs_affine_blocking) | 🟡 | [Klee, universal simplex sections](problems/klee_universal_simplex_sections) |
+| ❌ | [Koldobsky–Paouris–Zvavitch, outer volume ratio](problems/kpz_busemann_petty_ovr) | 🟡 | [Lamaison–Sun–Zhou, uniform Turán densities of tight cycles](problems/lamaison_sun_zhou_tight_cycles) |
+| 🟡 | [Erdős #610, clique transversals](problems/erdos_0610) | 🟡 | [Erdős #176, discrepancy of progressions](problems/erdos_0176) |
+| 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) | 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) |
+| 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |
+| 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) | 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) |
+| 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) | 🟡 | [Erdős #983, intermediate prime support](problems/erdos_0983) |
+| 🟡 | [Calbet, positive link Turán density](problems/calbet_zero_link_turan) | 🟡 | [Kovács, affine line-blocking sets](problems/kovacs_affine_blocking) |
+| 🟡 | [Klee, universal simplex sections](problems/klee_universal_simplex_sections) | | |
 
 The [note on authorship](README.md#authorship) applies to every result.
