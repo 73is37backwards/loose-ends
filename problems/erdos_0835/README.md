@@ -17,6 +17,6 @@ Can the $k$-subsets of a $2k$-element set be coloured with $k+1$ colours, for so
 | Start here | What you will find |
 | :--- | :--- |
 | [The cases k = 10 and 12](paper.pdf) · [Repair and distance](repair.pdf) | The two papers. |
-| [Results by topic](notes/results.md) | The four main results and their exact scope. The exponential gap and the symmetry bound are still under study. |
+| [Results by topic](notes/results.md) | The four main results and their exact scope. |
 | [Verification record](PROBLEM.md) · [Lean and checks](notes/verification.md) | Which statements are checked in Lean, and how to reproduce computations. |
 | [Research notes](notes/) | Cyclic and symmetry reductions, earlier arguments, and exploratory work. |

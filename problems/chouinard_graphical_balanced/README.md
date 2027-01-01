@@ -1,7 +1,7 @@
 # Chouinard's graphical t-wise balanced designs
 
 **Source:** [Chee (1991), Conjecture 1, p. 206](https://ymchee66.github.io/home/PDF/graphical34.pdf#page=6), recording Chouinard's conjecture circulated around 1983; precise form in [Chee (2026), §1](https://arxiv.org/abs/2608.21846v1).\
-**Status:** Refuted (mixed block sizes; sharp minimum index).
+**Status:** Refuted; the counterexample was already known (Ziegler, 31 December 2026), the sharp minimum index is new.
 
 ## Statement and result
 
@@ -13,7 +13,7 @@ Conversely, designs on sufficiently many vertices have $q=N-t\le\lambda$. For $\
 
 ## Prior work
 
-[Chouinard–Kramer–Kreher (1983)](https://doi.org/10.1016/0012-365X(83)90117-6) classified indices one and two. [Chouinard (1996)](https://doi.org/10.1016/0012-365X(95)00117-F) bounded the vertex count for fixed strength and index. [Chee (2026), Theorem 1.1 and §6](https://arxiv.org/abs/2608.21846v1) proved finiteness for uniform block size and left mixed sizes open. We use the full-star descent from 1983 and Chee's three-size test graph, and reconstruct a vertex bound. No earlier equivalent sharp result was found in the priority searches of 1 January 2027.
+[Chouinard–Kramer–Kreher (1983)](https://doi.org/10.1016/0012-365X(83)90117-6) classified indices one and two. [Chouinard (1996)](https://doi.org/10.1016/0012-365X(95)00117-F) bounded the vertex count for fixed strength and index. [Chee (2026), Theorem 1.1 and §6](https://arxiv.org/abs/2608.21846v1) proved finiteness for uniform block size and left mixed sizes open. [Ziegler (31 December 2026)](https://doi.org/10.5281/zenodo.25827989) first published the counterexample above, the same family with index nine, also checked in Lean. We use the full-star descent from 1983 and Chee's three-size test graph, and reconstruct a vertex bound. No earlier proof that every smaller index fails was found in the searches of 1 January 2027.
 
 ## Verification and files
 
