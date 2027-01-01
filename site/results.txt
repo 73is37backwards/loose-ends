@@ -75,6 +75,7 @@
 | [Erdős–Fejes Tóth (1956): two nearest distances and three-point paths](problems/erdos_fejes_toth_two_nearest) | Sharp two-neighbour distance sum asymptotic $\sqrt{2T/\sqrt3}$ and three-point path constant $2\sqrt{2T/\sqrt3}$; directed two-neighbour Riesz energy constants for $s>0$ and $-1\le s<0$ | lean-conditional: Lean with published closest-pair and variable-radius disk packing premises | - | new |
 | [Nathanson (1977), p. 219 / Erdős–Nathanson (1979), §5 / Nathanson (2015), p. 142](problems/erdos_nathanson_squarefree_oscillation) | Simultaneous infinite oscillation of two complementary bases and nonbases for every order $h\ge3$, in any host of lower density $>1/2$; both absolute squarefree existence questions | lean-conditional: Lean for the full exchange law; published Janson and unrestricted random-model estimates explicit | - | new |
 | [Sárközy (1977), pp. 112, 123 / Erdős–Sárközy (1978), Problem 4](problems/erdos_sarkozy_nonbasis_dimension) | Already known (Ding–Liu, 17 December 2026); proved again here: exact Hausdorff dimension $1/2$ of the family of infinite asymptotic nonbases in the binary encoding, for every fixed order $k\ge3$ | lean: Lean, no external premises | - | again |
+| [Melzak: right cylinders (1965), Problem 38](problems/melzak_right_cylinder) | Worst-case supremal volume ratio satisfies $1/(32\sqrt n)\le F_n\le384\sqrt2/\sqrt n$ for $n\ge2$; a universal power guarantee holds exactly for $a\ge1/2$ | lean-conditional: Lean with published isotropic inball and marginal density bounds | - | new |
 
 ## Refutations
 

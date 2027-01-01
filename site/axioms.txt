@@ -455,6 +455,16 @@ MSTDInterior.second_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.unbounded_layer_growth: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_coverage: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_occurs: Classical.choice, Quot.sound, propext
+MelzakCylinder.exists_normalizedBody: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_exponent_exact: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_genuine_lower: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_lower: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_no_smaller_exponent: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_ratio_bounds: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_sharp_order: Classical.choice, Quot.sound, propext
+MelzakCylinder.melzak38_upper: Classical.choice, Quot.sound, propext
+MelzakCylinder.simplex_centered_second_moment: Classical.choice, Quot.sound, propext
+MelzakCylinder.transfer_normalized_lower: Classical.choice, Quot.sound, propext
 MinimalBasis.minimal_basis_many_reps: Classical.choice, Quot.sound, propext
 MinimalBasis.order_four: Classical.choice, Quot.sound, propext
 MinimalBasis.order_three: Classical.choice, Quot.sound, propext

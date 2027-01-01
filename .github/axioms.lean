@@ -1,5 +1,6 @@
 module
 
+import problems.melzak_right_cylinder.lean.main
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
 import problems.erdos_nathanson_squarefree_oscillation.lean.main
 import problems.erdos_fejes_toth_two_nearest.lean.main
@@ -1075,3 +1076,15 @@ import problems.kpz_busemann_petty_ovr.lean.main
 
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
+
+-- Melzak (1965), optimal exponent for right cylinders
+#print axioms MelzakCylinder.melzak38_genuine_lower
+#print axioms MelzakCylinder.melzak38_upper
+#print axioms MelzakCylinder.melzak38_sharp_order
+#print axioms MelzakCylinder.melzak38_ratio_bounds
+#print axioms MelzakCylinder.melzak38_exponent_exact
+#print axioms MelzakCylinder.melzak38_no_smaller_exponent
+#print axioms MelzakCylinder.melzak38_lower
+#print axioms MelzakCylinder.exists_normalizedBody
+#print axioms MelzakCylinder.transfer_normalized_lower
+#print axioms MelzakCylinder.simplex_centered_second_moment
