@@ -422,6 +422,7 @@ MSTDInterior.eventual_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.first_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.second_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.unbounded_layer_growth: Classical.choice, Quot.sound, propext
+MarkovGap.erdos_markov_gap: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_coverage: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_occurs: Classical.choice, Quot.sound, propext
 MomentCurve3.greatest_persistent_subgraph: Classical.choice, Quot.sound, propext
