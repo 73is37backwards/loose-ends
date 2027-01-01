@@ -1,6 +1,8 @@
 module
 
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
+import problems.erdos_nathanson_squarefree_oscillation.lean.main
+import problems.erdos_fejes_toth_two_nearest.lean.main
 import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
@@ -1052,6 +1054,24 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- KPZ: outer-volume-ratio comparison for unconditional bodies
 #print axioms KPZ.square_counterexample
 #print axioms KPZ.no_absolute_multiplier
+
+-- Erdős–Fejes Tóth: two nearest distances, three-point paths and Riesz energies
+#print axioms EFTNearest.erdos_fejes_toth_two_nearest
+#print axioms EFTNearest.erdos_fejes_toth_three_point_path
+#print axioms EFTNearest.erdos_fejes_toth_zero_area
+#print axioms EFTNearest.erdos_fejes_toth_riesz_positive
+#print axioms EFTNearest.erdos_fejes_toth_riesz_negative
+
+-- Erdős–Nathanson: higher-order simultaneous oscillation and squarefree bases
+#print axioms SquarefreeOscillation.dense_host_partition
+#print axioms SquarefreeOscillation.squarefree_partition
+#print axioms SquarefreeOscillation.nathanson_1977_partition
+#print axioms SquarefreeOscillation.nathanson_1977_singleton_transfer
+#print axioms SquarefreeOscillation.erdos_nathanson_1979
+#print axioms SquarefreeOscillation.nathanson_2015_first_two
+#print axioms SquarefreeOscillation.even_host_prefix
+#print axioms SquarefreeOscillation.even_host_no_absolute_maximal
+#print axioms SquarefreeOscillation.no_absolute_maximal_order_two
 
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
