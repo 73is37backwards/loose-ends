@@ -31,12 +31,10 @@ len(new) > ⟦7→8⟧ | the same
 n = min(⟦6→7⟧ | the same
 os.cpu_count() or ⟦1→2⟧ | the same
 for s in argv[⟦1→2⟧:]: kept(s) | the one left out is read a moment later
+const room = new Float64Array(r.length + ⟦1→2⟧).fill(Infinity) | after initialization, only indices 0 through r.length are read or written; the extra slot is never used
 for (let turn = 0, idle = 0; turn < ⟦40→41⟧ && idle < 6 && best; turn++) | one extra heuristic sweep, not a geometric rule: only a strictly better crossing count is kept
 Math.max(row.get(c) || ⟦0→1⟧, row.get(i) + 1) | the candidate row is at least one, so either initial default gives exactly the same maximum
-x[v] = (x[v] + far[v]) / 2⟦-→+⟧most / 2 | only where the relaxation starts: 240 turns later everything is at the same place
-for (let k = line.length - ⟦1→2⟧; k >= 0; k--) { const a = line[k]; far[ | only where the relaxation starts: 240 turns later everything is at the same place
 for (let k = line.length - 1; k >= ⟦0→1⟧; k--) { const a = line[k]; far[ | only where the relaxation starts: 240 turns later everything is at the same place
-above[v].length === 1⟦&&→||⟧below[u].length === 1 ? 3 : 1 | how hard a short thread pulls its two ends: a preference, not a rule. drawn.mjs sees the places that come of it
 let c = 0; for (let r = 0; r + ⟦1→2⟧ < rows.length; r++) c += between(r) | the last row hangs from Mathlib alone, and nothing crosses there: 4000 invented proofs come out alike
 ensure_ascii=⟦False→True⟧, separators= | the same letters, written in another way
 if len(picks) >= ⟦18→19⟧: break | only a small repository, without the chosen figures, comes here
