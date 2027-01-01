@@ -1,6 +1,7 @@
 module
 
 import problems.erdos_straus_consecutive_products.lean.main
+import problems.erdos_gpf_exponent_irrationality.lean.main
 import problems.erdos_erdelyi_markov_gap.lean.main
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
 import problems.erdos_nathanson_squarefree_oscillation.lean.main
@@ -1080,6 +1081,10 @@ import problems.kpz_busemann_petty_ovr.lean.main
 
 -- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
 #print axioms MarkovGap.erdos_markov_gap
+
+
+-- Erdős, shifted greatest-prime-factor irrationality (1957)
+#print axioms ErdosGPF.erdos_1957_gpf_exponent
 
 -- Erdős–Straus: upper bound for consecutive-product divisibility
 #print axioms ErdosStrausProducts.erdos_straus_upper
