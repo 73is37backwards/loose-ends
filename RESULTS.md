@@ -37,6 +37,7 @@ New results of this repository, as far as we know. Each link opens the statement
 | ✅ | [Moreira–Versteegen, growth of higher-order sumsets](problems/moreira_versteegen_sumset_growth) | ✅ | [Alesker, even moments and quadratic counterexamples](problems/alesker_zonoid_moments) |
 | ✅ | [Hollom–Portier–Souza, near-critical Littlewood–Offord](problems/hollom_portier_souza_near_critical) | ✅ | [Kucheriaviy, weighted logarithmic density](problems/kucheriaviy_log_density) |
 | ✅ | [Erdős–Nathanson, minimal bases with many representations](problems/erdos_nathanson_minimal_representations) | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) |
+| ✅ | [Fejes Tóth, affine cap area](problems/fejes_toth_affine_cap) | | |
 | ❌ | [Carneiro–Weigt, radial kernels](problems/maximal_kernel_instability) | ❌ | [Muttika, cyclotomic products](problems/zelinsky_cyclotomic) |
 | ❌ | [Damásdi et al., transitive colorings](problems/ddzs_transitive_saturation) | ❌ | [O’Neill–Spiro, shared-chord patterns](problems/oneill_spiro_diagonal) |
 | ❌ | [O’Neill–Spiro, S₃ saturation](problems/oneill_spiro_s3) | ❌ | [Xu–He–Lu, saturation of even cycles](problems/xu_he_lu_cycle_saturation) |

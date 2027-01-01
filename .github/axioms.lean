@@ -1,5 +1,6 @@
 module
 
+import problems.fejes_toth_affine_cap.lean.main
 import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
@@ -1051,3 +1052,12 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- KPZ: outer-volume-ratio comparison for unconditional bodies
 #print axioms KPZ.square_counterexample
 #print axioms KPZ.no_absolute_multiplier
+
+
+-- Fejes Tóth 1953 affine cap
+#print axioms FejesCap.geometric_quadric_optimizer
+#print axioms FejesCap.fejes_toth_1953
+#print axioms FejesCap.fejes_toth_1953_area
+#print axioms FejesCap.fejes_toth_full_cone
+#print axioms FejesCap.fejes_toth_1953_all
+#print axioms FejesCap.cap_pair_bound

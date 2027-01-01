@@ -72,6 +72,7 @@
 | [Hollom–Portier–Souza, near-critical reverse Littlewood–Offord](problems/hollom_portier_souza_near_critical) | Sharp order of the odd planar probability coefficient near radius one; leading constant open | lean: Lean; Li’s pairing and counting results proved internally | - | new |
 | [Kucheriaviy, weighted logarithmic density (§1.5)](problems/kucheriaviy_log_density) | Exact upper-half optimizer for $z\ge2$, $D_2(N)\sim\frac{3\log 2}{\log N}$ and the moving-weight Poisson, normal-exponential, critical and supercritical phase limits | lean-conditional: Lean with published prime-sum, Poisson local-limit and critical harmonic-sum/Mertens estimates | - | part |
 | [Erdős–Nathanson (1987), p. 92](problems/erdos_nathanson_minimal_representations) | For every $h\ge3$, a minimal asymptotic basis of order $h$ with $r_h(n)\to\infty$; no earlier answer found for orders 3 and 4 | lean: Lean | - | part |
+| [Fejes Tóth: affine cap in a cone (1953), V §12](problems/fejes_toth_affine_cap) | Sharp squared affine area $12\pi(\sqrt{W(W-V)}-(W-V))$ for every $0<V\le W$; quadric extremizer for $V<W$, zero-area full cone at equality | lean-conditional: Lean with published Schwarz reduction and generalized affine graph-curvature formula | - | new |
 
 ## Refutations
 
