@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_sarkozy_nonbasis_dimension.lean.main
 import problems.erdos_nathanson_squarefree_oscillation.lean.main
 import problems.erdos_fejes_toth_two_nearest.lean.main
 import problems.erdos_nathanson_minimal_representations.lean.main
@@ -1071,3 +1072,6 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms SquarefreeOscillation.even_host_prefix
 #print axioms SquarefreeOscillation.even_host_no_absolute_maximal
 #print axioms SquarefreeOscillation.no_absolute_maximal_order_two
+
+-- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
+#print axioms NonbasisDimension.erdos_sarkozy_1978_problem4

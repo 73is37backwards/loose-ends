@@ -492,6 +492,7 @@ NathansonRMinimal.scheduled_witness: Classical.choice, Quot.sound, propext
 NathansonRMinimal.witness_extension: Classical.choice, Quot.sound, propext
 NearlyRamseyCircle.classification_chord: Classical.choice, Quot.sound, propext
 NearlyRamseyCircle.conjecture41: Classical.choice, Quot.sound, propext
+NonbasisDimension.erdos_sarkozy_1978_problem4: Classical.choice, Quot.sound, propext
 Occupancy.all_prime_tail_witnesses: Classical.choice, Quot.sound, propext
 Occupancy.cdf_count_limit: Classical.choice, Quot.sound, propext
 Occupancy.cdf_lower_from_mask_event: Classical.choice, Quot.sound, propext
