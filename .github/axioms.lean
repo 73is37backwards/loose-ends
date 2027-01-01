@@ -1007,5 +1007,5 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
 
--- Erdős–Erdélyi: strict Markov gap for zero-free polynomials
+-- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
 #print axioms MarkovGap.erdos_markov_gap

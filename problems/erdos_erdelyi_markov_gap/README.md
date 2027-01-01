@@ -13,7 +13,7 @@ The original question restricts the coefficients to be real. The proof works for
 
 ## Prior work
 
-The source proves the order of the constrained Markov bound up to constants, but asks for a strict improvement over the classical coefficient one. Results for the full unit disk or disks near the endpoints do not imply this for an arbitrary small central disk. Halász's resolution of the separate diamond-domain question likewise has a stronger zero-exclusion hypothesis. Searches on 1 January 2027 found no earlier equivalent.
+The source proves the order of the constrained Markov bound up to constants, but asks for a strict improvement over the classical coefficient one. Results for the full unit disk or disks near the endpoints do not imply this for an arbitrary small central disk. Halász's answer to the separate diamond question excludes zeros from a diamond whose corners include $\pm1$; excluding them from a central disk does not give that hypothesis. Searches on 1 January 2027 found no earlier equivalent.
 
 ## Verification and files
 
