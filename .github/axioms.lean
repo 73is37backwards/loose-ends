@@ -1,5 +1,7 @@
 module
 
+import problems.kucheriaviy_log_density.lean.main
+import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 import problems.klee_universal_simplex_sections.lean.main
@@ -1005,6 +1007,26 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Kovács: affine line-blocking sets
+#print axioms AffineBlocking.General.exists_blocker
+#print axioms AffineBlocking.General.exists_blocker_exact
+#print axioms AffineBlocking.General.exists_blocker_mod4
+#print axioms AffineBlocking.General.exists_line_free
+#print axioms AffineBlocking.General.exists_line_free_mod4
+#print axioms AffineBlocking.General.prime_blocker
+
+-- Kucheriaviy §1.5: exact critical logarithmic density and the transition window
+#print axioms Kucheriaviy.Dz_eq_top
+#print axioms Kucheriaviy.critical_Dz_limit
+#print axioms Kucheriaviy.critical_window_Dz
+#print axioms Kucheriaviy.moving_phase_poisson
+#print axioms Kucheriaviy.moving_phase_lambda_zero
+#print axioms Kucheriaviy.moving_phase_lambda_finite
+#print axioms Kucheriaviy.moving_phase_lambda_infinite
+#print axioms Kucheriaviy.moving_phase_critical
+#print axioms Kucheriaviy.moving_phase_supercritical_away
+#print axioms Kucheriaviy.moving_phase_supercritical_near
 
 -- Klee, Problem K22: universal simplex sections
 #print axioms KleeSimilarity.exact_proper_simplex_similarity_dimension
