@@ -9,7 +9,7 @@ Let $E$ be any planar convex body, $K$ its convex hull with a point off the base
 
 $$\Omega^2=12\pi\left(\sqrt{W(W-V)}-(W-V)\right).$$
 
-For $V<W$, equality is attained by a quadric cap of a circular cone. With unit base radius, write $H=3W/\pi$, $s=(1-V/W)^{-1/2}-1$. The extremizing radial height is $\frac{Hs(1-r^2)}{s+\sqrt{1+(s^2-1)r^2}}$ for $0\le r\le1$, a paraboloid at $s=1$. At $V=W$, the cone has zero affine area.
+For $V<W$, equality is attained by a quadric cap in a circular cone; uniqueness is not addressed. With unit base radius, write $H=3W/\pi$, $s=(1-V/W)^{-1/2}-1$. The extremizing radial height is $\frac{Hs(1-r^2)}{s+\sqrt{1+(s^2-1)r^2}}$ for $0\le r\le1$, a paraboloid at $s=1$. At $V=W$, the cone has zero affine area.
 
 ## Prior work
 
