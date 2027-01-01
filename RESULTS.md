@@ -52,6 +52,6 @@ New results of this repository, as far as we know. Each link opens the statement
 | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) | 🟡 | [Interior blocks in sum-dominant sets](problems/mstd_interior_blocks) |
 | 🟡 | [Nathanson, forms on random sets](problems/nathanson_binary_dense_comparison) | 🟡 | [Lew, compound-Laplacian excess](problems/lew_compound_laplacian) |
 | 🟡 | [Erdős #983, intermediate prime support](problems/erdos_0983) | 🟡 | [Calbet, positive link Turán density](problems/calbet_zero_link_turan) |
-| 🟡 | [Kovács, affine line-blocking sets](problems/kovacs_affine_blocking) | | |
+| 🟡 | [Kovács, affine line-blocking sets](problems/kovacs_affine_blocking) | 🟡 | [Klee, universal simplex sections](problems/klee_universal_simplex_sections) |
 
 The [note on authorship](README.md#authorship) applies to every result.

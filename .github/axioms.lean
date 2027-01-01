@@ -4,6 +4,7 @@ import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
+import problems.klee_universal_simplex_sections.lean.main
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
@@ -1026,3 +1027,9 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Kucheriaviy.moving_phase_critical
 #print axioms Kucheriaviy.moving_phase_supercritical_away
 #print axioms Kucheriaviy.moving_phase_supercritical_near
+
+-- Klee, Problem K22: universal simplex sections
+#print axioms KleeSimilarity.exact_proper_simplex_similarity_dimension
+#print axioms KleeSimilarity.cube_general_facet_bound
+#print axioms KleeSimilarity.every_vertex_simplex_cube
+#print axioms KleeSimilarity.vertex_simplex_universal_lower

@@ -363,6 +363,10 @@ KernelInstability.radial_pointwise: Classical.choice, Quot.sound, propext
 KernelInstability.two_scale_sup_convergence: Classical.choice, Quot.sound, propext
 KimberlingMoses.exists_unique_general: Classical.choice, Quot.sound, propext
 KimberlingMoses.general_unique: Classical.choice, Quot.sound, propext
+KleeSimilarity.cube_general_facet_bound: Classical.choice, Quot.sound, propext
+KleeSimilarity.every_vertex_simplex_cube: Classical.choice, Quot.sound, propext
+KleeSimilarity.exact_proper_simplex_similarity_dimension: Classical.choice, Quot.sound, propext
+KleeSimilarity.vertex_simplex_universal_lower: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cosPow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.det_cos_rpow_nonneg: Classical.choice, Quot.sound, propext
 KomornikLoreti.komornik_loreti: Classical.choice, Quot.sound, propext
