@@ -73,6 +73,7 @@
 | [Kucheriaviy, weighted logarithmic density (§1.5)](problems/kucheriaviy_log_density) | Exact upper-half optimizer for $z\ge2$, $D_2(N)\sim\frac{3\log 2}{\log N}$ and the moving-weight Poisson, normal-exponential, critical and supercritical phase limits | lean-conditional: Lean with published prime-sum, Poisson local-limit and critical harmonic-sum/Mertens estimates | - | part |
 | [Erdős–Nathanson (1987), p. 92](problems/erdos_nathanson_minimal_representations) | For every $h\ge3$, a minimal asymptotic basis of order $h$ with $r_h(n)\to\infty$; no earlier answer found for orders 3 and 4 | lean: Lean | - | part |
 | [Erdős–Fejes Tóth (1956): two nearest distances and three-point paths](problems/erdos_fejes_toth_two_nearest) | Sharp two-neighbour distance sum asymptotic $\sqrt{2T/\sqrt3}$ and three-point path constant $2\sqrt{2T/\sqrt3}$; directed two-neighbour Riesz energy constants for $s>0$ and $-1\le s<0$ | lean-conditional: Lean with published closest-pair and variable-radius disk packing premises | - | new |
+| [Nathanson (1977), p. 219 / Erdős–Nathanson (1979), §5 / Nathanson (2015), p. 142](problems/erdos_nathanson_squarefree_oscillation) | Simultaneous infinite oscillation of two complementary bases and nonbases for every order $h\ge3$, in any host of lower density $>1/2$; both absolute squarefree existence questions | lean-conditional: Lean for the full exchange law; published Janson and unrestricted random-model estimates explicit | - | new |
 
 ## Refutations
 

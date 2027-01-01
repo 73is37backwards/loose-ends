@@ -17,3 +17,4 @@ chouinard_graphical_balanced | awaiting maintainer review
 erdos_nathanson_minimal_representations | awaiting maintainer review
 kpz_busemann_petty_ovr | Maintainer asked to keep research additions off the website.
 erdos_fejes_toth_two_nearest | Held from website pending the maintainer’s review.
+erdos_nathanson_squarefree_oscillation | Held from website pending the maintainer’s review.
