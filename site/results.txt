@@ -76,6 +76,7 @@
 | [Nathanson (1977), p. 219 / Erdős–Nathanson (1979), §5 / Nathanson (2015), p. 142](problems/erdos_nathanson_squarefree_oscillation) | Simultaneous infinite oscillation of two complementary bases and nonbases for every order $h\ge3$, in any host of lower density $>1/2$; both absolute squarefree existence questions | lean-conditional: Lean for the full exchange law; published Janson and unrestricted random-model estimates explicit | - | new |
 | [Sárközy (1977), pp. 112, 123 / Erdős–Sárközy (1978), Problem 4](problems/erdos_sarkozy_nonbasis_dimension) | Already known (Ding–Liu, 17 December 2026); proved again here: exact Hausdorff dimension $1/2$ of the family of infinite asymptotic nonbases in the binary encoding, for every fixed order $k\ge3$ | lean: Lean, no external premises | - | again |
 | [Erdélyi (1990), §9: a question of Erdős](problems/erdos_erdelyi_markov_gap) | For every fixed $0<r<1$, a strict uniform Markov coefficient below one for sufficiently large degrees and no zeros in $|z|<r$; complex coefficients allowed | lean-conditional: Lean for all new steps; classical complex Markov inequality explicit | - | new |
+| [Erdős (1957), shifted greatest-prime-factor irrationality](problems/erdos_gpf_exponent_irrationality) | The series with exponents $n+P(n)$ is irrational for every integer base $t\ge2$, where $P$ is the greatest prime factor | lean-conditional: Lean with published prime estimates and Teräväinen's theorem on the greatest prime factors of consecutive integers | - | new |
 
 ## Refutations
 
