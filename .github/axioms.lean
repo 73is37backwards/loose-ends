@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 
@@ -1004,3 +1005,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Erdős–Nathanson (1987), minimal bases with divergent representation counts
+#print axioms MinimalBasis.minimal_basis_many_reps
+#print axioms MinimalBasis.order_three
+#print axioms MinimalBasis.order_four
