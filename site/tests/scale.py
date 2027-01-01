@@ -44,6 +44,7 @@ def grow():
         row[3] = "-"
         L.setdefault(at, []).append("| " + " | ".join(row) + " |")
         who = ", ".join(sorted({pick(NAMES) if chance.random() < .3 else pick("BCDFGHKLMNPRSTVW") + pick("aeiouáéö") + pick(["ndr", "lk", "rt", "ss", "v", "mb"]) + pick(["ov", "ez", "ini", "berg", "son", "ić", "a"]) for _ in range(pick([1, 2, 2, 3, 5]))}))
+        if i % 40 == 3: continue      # some are new, and nobody has written their lines yet
         P.append(f"{s} | {pick(list(data.FIELDS))} | {pick(['-', *map(str, range(1890, 2030, 3))])} | {who} | {LONG if i % 7 == 0 else r['q']}"); A.append(f"{s} | {('It is <u>so</u> & more. ' * 20)[:data.LIMIT['answer'] - 1].rstrip(' .') + '.' if i % 7 == 0 else r['short']}")
     # The synthetic problems copy the original Lean sources. Mirror their
     # audit-import inventory too, without fabricating #print axioms reports.

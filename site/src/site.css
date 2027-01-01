@@ -423,6 +423,11 @@ math:not([displaystyle]) mfrac>* {
   background:linear-gradient(90deg,var(--sun) 50%,transparent 50%);
   border:2px solid var(--sun)
 }
+/* a page that nobody has read yet */
+.tag .auto {
+  color:var(--soft);
+  font-weight:400
+}
 /* catalogue */
 .intro {
   padding-block:clamp(24px,5vh,64px) 0
@@ -748,6 +753,12 @@ math:not([displaystyle]) mfrac>* {
 }
 .panel-d.who-panel,.panel-d.who-panel.open {
   display:block
+}
+/* the names are many: with one more column they fit in a window of 900px */
+@media(min-width:1241px) {
+  .panel-d.who-panel {
+    --k:7
+  }
 }
 .who-options {
   display:grid;
