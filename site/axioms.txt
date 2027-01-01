@@ -60,6 +60,11 @@ DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture66: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_riesz_negative: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_riesz_positive: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_three_point_path: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_two_nearest: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_zero_area: Classical.choice, Quot.sound, propext
 Eberhart.continuum_quadrisections: Classical.choice, Quot.sound, propext
 Eberhart.each_area_126: Classical.choice, Quot.sound, propext
 Eberhart.eberhart_counterexample: Classical.choice, Quot.sound, propext

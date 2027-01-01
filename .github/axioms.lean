@@ -1,5 +1,7 @@
 module
 
+import problems.erdos_fejes_toth_two_nearest.lean.main
+
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 
@@ -1004,3 +1006,10 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Erdős–Fejes Tóth: two nearest distances, three-point paths and Riesz energies
+#print axioms EFTNearest.erdos_fejes_toth_two_nearest
+#print axioms EFTNearest.erdos_fejes_toth_three_point_path
+#print axioms EFTNearest.erdos_fejes_toth_zero_area
+#print axioms EFTNearest.erdos_fejes_toth_riesz_positive
+#print axioms EFTNearest.erdos_fejes_toth_riesz_negative
