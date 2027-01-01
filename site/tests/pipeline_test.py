@@ -90,9 +90,8 @@ class HistoricalLinks(unittest.TestCase):
             pipeline.page_links([self.repo / "page.html"]), self.repo)), 1)
 
 
-class PublicationCompleteness(unittest.TestCase):
-    def test_waiting_result_blocks_packaging_before_build(self):
-        # Use the actual waiting() logic on a minimal local preview.
+class NewResults(unittest.TestCase):
+    def test_a_result_without_lines_is_shown_unless_it_is_held(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "site").mkdir()
@@ -102,26 +101,13 @@ class PublicationCompleteness(unittest.TestCase):
             problem.parent.mkdir(parents=True)
             problem.write_text("# A new result")
             with patch.object(data, "ROOT", root), patch.object(data, "HERE", root / "site"):
-                (root / "site/held.txt").write_text("new_problem | not yet\n")      # kept off on purpose: nothing is blocked
-                self.assertEqual((data.waiting(), pipeline.pending_errors()), ([], []))
-                (root / "site/held.txt").unlink()
                 self.assertEqual(data.waiting(), ["new_problem"])
-                self.assertIn("site/add.py", pipeline.pending_errors()[0])
-                with patch.object(publish.subprocess, "run") as build:
-                    with self.assertRaisesRegex(SystemExit, "new_problem"):
-                        publish.main(root / "public")
-                    build.assert_not_called()
-                self.assertFalse((root / "public").exists())
-                spec = importlib.util.spec_from_file_location("site_test_runner", SITE / "test.py")
-                runner = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(runner)
-                with patch.object(runner, "built") as build, patch("builtins.print"):
-                    self.assertFalse(runner.main("quick"))
-                    self.assertFalse(runner.main("ci"))
-                    build.assert_not_called()
+                (root / "site/held.txt").write_text("new_problem | not yet\n")
+                self.assertEqual(data.waiting(), [])
+                (root / "site/held.txt").unlink()
                 (root / "site/problems.txt").write_text("new_problem | Algebra | 2026 | X | Why?\n")
                 (root / "site/answers.txt").write_text("new_problem | Yes.\n")
-                self.assertEqual(pipeline.pending_errors(), [])
+                self.assertEqual(data.waiting(), [])
 
 
 class WorkflowParity(unittest.TestCase):

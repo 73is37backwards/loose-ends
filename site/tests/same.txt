@@ -39,3 +39,9 @@ let c = 0; for (let r = 0; r + ⟦1→2⟧ < rows.length; r++) c += between(r) |
 ensure_ascii=⟦False→True⟧, separators= | the same letters, written in another way
 if len(picks) >= ⟦18→19⟧: break | only a small repository, without the chosen figures, comes here
 = [s for s in slugs if (now := stamp(s)) and ⟦not→⟧fresh(s, now)] | only which trees are read by several processors at once: kept() reads again whatever is old
+0 if who and (who & posers(meta[x])) else ⟦1→2⟧, | one of two values, and only which is smaller counts
+wide[i] = sum(wide[c] for c in kids[i]) or ⟦1→2⟧ | every width is twice as much, and only their shares count
+(sum(share[c] for c in kids[i]) or ⟦1→2⟧) | only where nothing hangs, and then it is not used
+many = [0] * (last + ⟦1→2⟧); wide | one place more, which is never read
+else "sun" if used.get(c, ⟦0→1⟧) > 1 | every piece but the result is used at least once
+if s <= min(⟦16→17⟧ * .86 ** k | no size of SIZES lies between the two bounds, on any ring

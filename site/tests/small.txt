@@ -264,7 +264,7 @@ x^
 
 === build.py says
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === again
 (0) 9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 0
@@ -314,7 +314,7 @@ tour.html 644
 <link rel="icon" href="/loose-ends/assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/loose-ends/assets/icon.png?v=d181ad">
 <link rel="preload" href="/loose-ends/assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/loose-ends/assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="/loose-ends/assets/site.css?v=759f57">
 <link rel="preload" href="/loose-ends/assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="/loose-ends/assets/flat.js?v=860199" as="script">
 <link rel="preload" href="/loose-ends/assets/lost.js?v=201028" as="script">
@@ -439,7 +439,7 @@ tour.html 644
 <link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/experiences.css?v=ca5e32">
+<link rel="stylesheet" href="assets/experiences.css?v=759f57">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="assets/flat.js?v=860199" as="script">
 <noscript>
@@ -586,7 +586,7 @@ tour.html 644
 <link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="assets/site.css?v=759f57">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="assets/flat.js?v=860199" as="script">
 <link rel="preload" href="assets/front.js?v=1b78eb" as="script">
@@ -722,10 +722,11 @@ tour.html 644
 <title>Problems · Loose Ends</title>
 <meta name="description" content="9 open problems and what happened to them, with papers and Lean proofs.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["assets/o/loose_end-light.avif?v=742e9d","assets/o/loose_end-dark.avif?v=25275b"],["assets/f/iota-light.svg?v=3df377","assets/f/iota-dark.svg?v=71d71f"],["assets/o/alpha-light.avif?v=e6eef2","assets/o/alpha-dark.avif?v=469108"],["assets/o/beta-light.avif?v=8cffd6","assets/o/beta-dark.avif?v=010706"],["assets/o/loose_end-light.avif?v=742e9d","assets/o/loose_end-dark.avif?v=25275b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png?v=d181ad">
 <link rel="preload" href="assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="assets/site.css?v=759f57">
 <link rel="preload" href="assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="assets/flat.js?v=860199" as="script">
 <link rel="preload" href="assets/find.js?v=ee22d3" as="script">
@@ -918,8 +919,8 @@ tour.html 644
 </a>
 <a class="card" href="p/iota.html" style="--t:var(--geometry)" data-s="iota" data-outcome="Refuted" data-field="Geometry" data-year="1948" data-level="Headline in Lean" data-origin="New here" data-author="" data-who="Moser, Moser" data-play>
 <span class="pic">
-<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="light" src="assets/f/iota-light.svg?v=3df377" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/f/iota-dark.svg?v=71d71f" width="560" height="526" alt="" loading="lazy" decoding="async">
 </span>
 <span class="tag refuted">Refuted<span class="has">Experience</span>
 </span>
@@ -968,8 +969,8 @@ tour.html 644
 </a>
 <a class="card" href="p/theta.html" style="--t:var(--analysis)" data-s="theta" data-outcome="Proved" data-field="Analysis" data-year="1976" data-level="Lean with published premises" data-origin="New here" data-author="" data-who="Zelinsky, Kim, Sós; after Ito" data-play>
 <span class="pic">
-<img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="light" src="assets/f/theta-light.svg?v=abb1e3" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="assets/f/theta-dark.svg?v=755e4e" width="560" height="526" alt="" loading="lazy" decoding="async">
 </span>
 <span class="tag proved">Proved<span class="has">Experience</span>
 </span>
@@ -1014,6 +1015,7 @@ tour.html 644
 <span class="by" translate="no">
 </span>
 <span class="by">Headline in Lean · Unsigned result</span>
+<span class="by">Automatic page</span>
 </span>
 </a>
 </div>
@@ -1130,10 +1132,11 @@ tour.html 644
 <title>Sums a_(n)^(2) of a_b &amp; more · Loose Ends</title>
 <meta name="description" content="Is the sum of a-b &amp; c &lt; d always small? Yes. The sum is at most n^(2), always.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/alpha-light-big.avif?v=ac1c10","../assets/o/alpha-dark-big.avif?v=c99d67"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -1614,6 +1617,7 @@ theorem x : 1 &lt; 2</code>
 <span class="by" translate="no">
 </span>
 <span class="by">Headline in Lean · Unsigned result</span>
+<span class="by">Automatic page</span>
 </span>
 </a>
 <a class="card" href="beta.html" style="--t:var(--number)">
@@ -1708,10 +1712,11 @@ theorem x : 1 &lt; 2</code>
 <title>Beta of (n choose 2) · Loose Ends</title>
 <meta name="description" content="Is beta true? No: it fails at 5.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/beta-light-big.avif?v=1f4d30","../assets/o/beta-dark-big.avif?v=d30fdc"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -1979,10 +1984,11 @@ theorem x : 1 &lt; 2</code>
 <title>Delta · Loose Ends</title>
 <meta name="description" content="Is delta true? Only for n=2.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/loose_end-light-big.avif?v=b5b3d4","../assets/o/loose_end-dark-big.avif?v=a2da6b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -2241,10 +2247,11 @@ theorem x : 1 &lt; 2</code>
 <title>Epsilon · Loose Ends</title>
 <meta name="description" content="Is epsilon true? Yes!">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/loose_end-light-big.avif?v=b5b3d4","../assets/o/loose_end-dark-big.avif?v=a2da6b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -2487,10 +2494,11 @@ theorem x : 1 &lt; 2</code>
 <title>Eta of k-term sums a−b · Loose Ends</title>
 <meta name="description" content="Is eta true? Yes, x.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/loose_end-light-big.avif?v=b5b3d4","../assets/o/loose_end-dark-big.avif?v=a2da6b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -2665,6 +2673,7 @@ theorem x : 1 &lt; 2</code>
 <span class="by" translate="no">
 </span>
 <span class="by">Headline in Lean · Unsigned result</span>
+<span class="by">Automatic page</span>
 </span>
 </a>
 <a class="card" href="delta.html" style="--t:var(--number)">
@@ -2681,8 +2690,8 @@ theorem x : 1 &lt; 2</code>
 </a>
 <a class="card" href="iota.html" style="--t:var(--geometry)">
 <span class="pic">
-<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="light" src="../assets/f/iota-light.svg?v=3df377" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/f/iota-dark.svg?v=71d71f" width="560" height="526" alt="" loading="lazy" decoding="async">
 </span>
 <span class="tag refuted">Refuted<span class="has">Experience</span>
 </span>
@@ -2759,10 +2768,11 @@ theorem x : 1 &lt; 2</code>
 <title>Gamma, an earlier step · Loose Ends</title>
 <meta name="description" content="Gamma, an earlier step This is an earlier step of m">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/loose_end-light-big.avif?v=b5b3d4","../assets/o/loose_end-dark-big.avif?v=a2da6b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -2818,9 +2828,9 @@ theorem x : 1 &lt; 2</code>
 <main id="main">
 <div class="top wrap" style="--t:var(--number)">
 <div class="txt">
-<p class="tag proved">Proved</p>
+<p class="tag proved">Proved<span class="auto">Automatic page, not reviewed yet</span>
+</p>
 <h1>Gamma, an earlier step</h1>
-<p class="formal">Gamma, an earlier step</p>
 <div class="row">
 <a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/gamma">All files</a>
 </div>
@@ -3008,7 +3018,7 @@ theorem x : 1 &lt; 2</code>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/flat.js?v=860199" as="script">
 <link rel="preload" href="../assets/proof.js?v=c4168e" as="script">
@@ -3224,13 +3234,13 @@ theorem x : 1 &lt; 2</code>
 <title>Iota · Loose Ends</title>
 <meta name="description" content="Is iota true? Is it not?">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/f/iota-light.svg?v=3df377","../assets/f/iota-dark.svg?v=71d71f"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
-<link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
@@ -3293,15 +3303,14 @@ theorem x : 1 &lt; 2</code>
 </div>
 </div>
 <figure class="model-figure">
-<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/models/core.js?v=2d0ef7 ../assets/models/loose_end.js?v=67c19c" style="--x:0">
+<div class="obj" style="--a:1.0646;--x:-0.5323;--y:-.5;--w:1.0646">
 <div class="model-control" role="img" aria-labelledby="model-caption">
-<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
-<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="light" src="../assets/f/iota-light.svg?v=3df377" width="560" height="526" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/f/iota-dark.svg?v=71d71f" width="560" height="526" alt="" loading="lazy" decoding="async" draggable="false">
 </div>
 </div>
 <figcaption>
-<span id="model-caption">A knot.</span>
-<span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span>
+<span id="model-caption">The Lean development, seen from the result: 39 theorems, each tied to one that uses it. Gold ones serve several others.</span>
 </figcaption>
 </figure>
 </div>
@@ -3403,8 +3412,8 @@ theorem x : 1 &lt; 2</code>
 </a>
 <a class="card" href="theta.html" style="--t:var(--analysis)">
 <span class="pic">
-<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="light" src="../assets/f/theta-light.svg?v=abb1e3" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/f/theta-dark.svg?v=755e4e" width="560" height="526" alt="" loading="lazy" decoding="async">
 </span>
 <span class="tag proved">Proved<span class="has">Experience</span>
 </span>
@@ -3455,8 +3464,6 @@ theorem x : 1 &lt; 2</code>
 </script>
 <script src="../assets/journal.js?v=ac4191">
 </script>
-<script src="../assets/model-input.js?v=cf74b0">
-</script>
 </body>
 </html>
 
@@ -3475,7 +3482,7 @@ written by hand
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/flat.js?v=860199" as="script">
 <link rel="preload" href="../assets/proof.js?v=c4168e" as="script">
@@ -3691,13 +3698,13 @@ written by hand
 <title>Theta · Loose Ends</title>
 <meta name="description" content="Is theta true? Yes, for every number.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/f/theta-light.svg?v=abb1e3","../assets/f/theta-dark.svg?v=755e4e"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
-<link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
 <noscript>
 <style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style>
 </noscript>
@@ -3760,15 +3767,14 @@ written by hand
 </div>
 </div>
 <figure class="model-figure">
-<div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/models/core.js?v=2d0ef7 ../assets/models/loose_end.js?v=67c19c" style="--x:0">
+<div class="obj" style="--a:1.0646;--x:-0.5323;--y:-.5;--w:1.0646">
 <div class="model-control" role="img" aria-labelledby="model-caption">
-<img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false">
-<img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="light" src="../assets/f/theta-light.svg?v=abb1e3" width="560" height="526" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="dark" src="../assets/f/theta-dark.svg?v=755e4e" width="560" height="526" alt="" loading="lazy" decoding="async" draggable="false">
 </div>
 </div>
 <figcaption>
-<span id="model-caption">A knot.</span>
-<span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span>
+<span id="model-caption">The Lean development, seen from the result: one theorem, which it uses.</span>
 </figcaption>
 </figure>
 </div>
@@ -3871,8 +3877,8 @@ written by hand
 </a>
 <a class="card" href="iota.html" style="--t:var(--geometry)">
 <span class="pic">
-<img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async">
-<img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="light" src="../assets/f/iota-light.svg?v=3df377" width="560" height="526" alt="" loading="lazy" decoding="async">
+<img class="dark" src="../assets/f/iota-dark.svg?v=71d71f" width="560" height="526" alt="" loading="lazy" decoding="async">
 </span>
 <span class="tag refuted">Refuted<span class="has">Experience</span>
 </span>
@@ -3923,8 +3929,6 @@ written by hand
 </script>
 <script src="../assets/journal.js?v=ac4191">
 </script>
-<script src="../assets/model-input.js?v=cf74b0">
-</script>
 </body>
 </html>
 
@@ -3937,10 +3941,11 @@ written by hand
 <title>Zeta · Loose Ends</title>
 <meta name="description" content="Is zeta true? Yes.">
 <script>try{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}addEventListener("pagereveal",e=>{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{})})</script>
+<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of [["../assets/o/loose_end-light-big.avif?v=b5b3d4","../assets/o/loose_end-dark-big.avif?v=a2da6b"]].slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>
 <link rel="icon" href="../assets/icon.svg?v=19763b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon.png?v=d181ad">
 <link rel="preload" href="../assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ca5e32">
+<link rel="stylesheet" href="../assets/site.css?v=759f57">
 <link rel="preload" href="../assets/shell.js?v=89edc2" as="script">
 <link rel="preload" href="../assets/journal.js?v=ac4191" as="script">
 <link rel="preload" href="../assets/model-input.js?v=cf74b0" as="script">
@@ -4167,6 +4172,42 @@ written by hand
 </script>
 </body>
 </html>
+
+=== assets/f/iota-dark.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1120 -1052 2240 2104" width="560" height="526" fill="none" stroke-linecap="round">
+<path stroke="#eeeeee" stroke-opacity=".36" stroke-width="6" d="M0 0C92 -167 92 -167 185 -334M0 0C-92 167 -92 167 -185 334M185 -334C226 -409 78 -461 92 -544M185 -334C226 -409 226 -409 267 -483M185 -334C226 -409 348 -312 412 -368M-185 334C-226 409 434 -172 514 -203M-185 334C-226 409 -226 409 -267 483M-185 334C-226 409 -86 -459 -102 -543M267 -483C321 -581 321 -581 374 -678M412 -368C494 -442 494 -442 577 -517M-267 483C-321 581 662 -47 773 -54M-267 483C-321 581 654 113 763 132M-267 483C-321 581 608 265 710 310M-267 483C-321 581 486 452 567 528M-267 483C-321 581 308 587 360 686M-267 483C-321 581 159 644 186 752M-267 483C-321 581 1 663 1 774M-267 483C-321 581 -157 644 -184 752M-267 483C-321 581 -307 588 -358 687M-267 483C-321 581 -438 498 -512 581M-267 483C-321 581 -544 379 -636 442M-267 483C-321 581 -619 238 -723 278M-267 483C-321 581 -658 83 -768 97M-267 483C-321 581 -659 -76 -769 -89M-267 483C-321 581 -622 -231 -726 -270M-267 483C-321 581 -549 -373 -640 -435M-267 483C-321 581 -444 -493 -518 -576M-267 483C-321 581 -313 -585 -366 -683M567 528C614 572 673 502 725 540M567 528C614 572 549 635 591 684M360 686C390 743 390 743 420 800M186 752C202 815 202 815 217 878M1 774C1 839 1 839 1 904M-184 752C-199 815 -199 815 -215 878M-358 687C-388 744 -388 744 -418 802M-768 97C-833 105 -833 105 -897 114M-640 -435C-694 -472 -694 -472 -748 -508M-518 -576C-561 -624 -561 -624 -605 -672M-366 -683C-396 -740 -396 -740 -427 -797"/>
+<path stroke="#dddddd" stroke-width="60" d="M725 540h0M420 800h0"/>
+<path stroke="#eeeeee" stroke-width="60" d="M591 684h0M217 878h0M1 904h0M-215 878h0M-418 802h0M-897 114h0M-748 -508h0M-605 -672h0M-427 -797h0"/>
+<path stroke="#dddddd" stroke-width="80" d="M267 -483h0M412 -368h0M-267 483h0M567 528h0M360 686h0M186 752h0M1 774h0M-184 752h0M-358 687h0M-512 581h0M-636 442h0M-723 278h0M-768 97h0M-726 -270h0M-640 -435h0M-518 -576h0M-366 -683h0"/>
+<path stroke="#eeeeee" stroke-width="80" d="M92 -544h0M514 -203h0M-102 -543h0M374 -678h0M577 -517h0M773 -54h0M763 132h0M710 310h0M-769 -89h0"/>
+<path stroke="#dddddd" stroke-width="104" d="M185 -334h0M-185 334h0"/>
+<circle r="80" fill="#bbbbbb"/>
+</svg>
+
+=== assets/f/iota-light.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1120 -1052 2240 2104" width="560" height="526" fill="none" stroke-linecap="round">
+<path stroke="#111111" stroke-opacity=".36" stroke-width="6" d="M0 0C92 -167 92 -167 185 -334M0 0C-92 167 -92 167 -185 334M185 -334C226 -409 78 -461 92 -544M185 -334C226 -409 226 -409 267 -483M185 -334C226 -409 348 -312 412 -368M-185 334C-226 409 434 -172 514 -203M-185 334C-226 409 -226 409 -267 483M-185 334C-226 409 -86 -459 -102 -543M267 -483C321 -581 321 -581 374 -678M412 -368C494 -442 494 -442 577 -517M-267 483C-321 581 662 -47 773 -54M-267 483C-321 581 654 113 763 132M-267 483C-321 581 608 265 710 310M-267 483C-321 581 486 452 567 528M-267 483C-321 581 308 587 360 686M-267 483C-321 581 159 644 186 752M-267 483C-321 581 1 663 1 774M-267 483C-321 581 -157 644 -184 752M-267 483C-321 581 -307 588 -358 687M-267 483C-321 581 -438 498 -512 581M-267 483C-321 581 -544 379 -636 442M-267 483C-321 581 -619 238 -723 278M-267 483C-321 581 -658 83 -768 97M-267 483C-321 581 -659 -76 -769 -89M-267 483C-321 581 -622 -231 -726 -270M-267 483C-321 581 -549 -373 -640 -435M-267 483C-321 581 -444 -493 -518 -576M-267 483C-321 581 -313 -585 -366 -683M567 528C614 572 673 502 725 540M567 528C614 572 549 635 591 684M360 686C390 743 390 743 420 800M186 752C202 815 202 815 217 878M1 774C1 839 1 839 1 904M-184 752C-199 815 -199 815 -215 878M-358 687C-388 744 -388 744 -418 802M-768 97C-833 105 -833 105 -897 114M-640 -435C-694 -472 -694 -472 -748 -508M-518 -576C-561 -624 -561 -624 -605 -672M-366 -683C-396 -740 -396 -740 -427 -797"/>
+<path stroke="#222222" stroke-width="60" d="M725 540h0M420 800h0"/>
+<path stroke="#111111" stroke-width="60" d="M591 684h0M217 878h0M1 904h0M-215 878h0M-418 802h0M-897 114h0M-748 -508h0M-605 -672h0M-427 -797h0"/>
+<path stroke="#222222" stroke-width="80" d="M267 -483h0M412 -368h0M-267 483h0M567 528h0M360 686h0M186 752h0M1 774h0M-184 752h0M-358 687h0M-512 581h0M-636 442h0M-723 278h0M-768 97h0M-726 -270h0M-640 -435h0M-518 -576h0M-366 -683h0"/>
+<path stroke="#111111" stroke-width="80" d="M92 -544h0M514 -203h0M-102 -543h0M374 -678h0M577 -517h0M773 -54h0M763 132h0M710 310h0M-769 -89h0"/>
+<path stroke="#222222" stroke-width="104" d="M185 -334h0M-185 334h0"/>
+<circle r="80" fill="#444444"/>
+</svg>
+
+=== assets/f/theta-dark.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1120 -1052 2240 2104" width="560" height="526" fill="none" stroke-linecap="round">
+<path stroke="#eeeeee" stroke-opacity=".36" stroke-width="6" d="M0 0C0 452 0 452 0 904"/>
+<path stroke="#eeeeee" stroke-width="104" d="M0 904h0"/>
+<circle r="80" fill="#aaaaaa"/>
+</svg>
+
+=== assets/f/theta-light.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1120 -1052 2240 2104" width="560" height="526" fill="none" stroke-linecap="round">
+<path stroke="#111111" stroke-opacity=".36" stroke-width="6" d="M0 0C0 452 0 452 0 904"/>
+<path stroke="#111111" stroke-width="104" d="M0 904h0"/>
+<circle r="80" fill="#555555"/>
+</svg>
 
 === without comments
 '--a' -> '   '
@@ -4439,10 +4480,15 @@ new: lambda
 
 === build.py after add.py
 (0) gone: p/gone.html
-12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 8, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 35
+12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 8, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 39
 
 === add.py again
 (3) then the tests: quick
+
+=== a page that nobody has read, and then somebody
+[True, 4] [True, 4]
+(0) 12 problems: {'Proved': 9, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 8, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 16
+[False, 0]
 
 === add.py draws what is new, old or lost
 (3) it draws alpha beta delta true
@@ -4459,11 +4505,39 @@ subprocess.CalledProcessError: Command '['node', '/site/draw.mjs', 'beta', 'zeta
 
 === a new problem waits
 (0) gone: p/gone.html
-1 not in the site yet: kappa (python3 site/add.py brings them in)
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
-<a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">Kappa</a>
-This is an earlier step. It is extended by <a href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">a later result</a>
-in the list: False, a page: False
+1 shown with what the repository says of them: kappa (python3 site/add.py starts their lines)
+10 problems: {'Proved': 7, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 6, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 37
+<a href="kappa.html">Kappa</a>
+This is an earlier step. It is extended by <a href="kappa.html">Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…</a>
+in the list: True, a page: True
+<a class="card" href="p/kappa.html" style="--t:var(--tint)" data-s="kappa" data-outcome="Proved" data-field="" data-year="" data-level="Headline in Lean" data-origin="New here" data-author="" data-who=""><span class="pic"><img class="light" src="assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async"><img class="dark" src="assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async"></span><span class="tag proved">Proved</span><span class="t"><span class="q">Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…</span><span class="by" translate="no"></span><span class="by">Headline in Lean · Unsigned result</span><span class="by">Automatic page</span></span></a>
+ id="main">
+<div class="top wrap" style="--t:var(--tint)"><div class="txt"><p class="tag proved">Proved<span class="auto">Automatic page, not reviewed yet</span></p><h1>Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…</h1><p class="formal">Kappa and the constant <math><mrow translate="no"><msub><mi>c</mi><mn>1</mn></msub></mrow></math> of a graph with many edges in every one of its very long and winding cycles of odd length, once more</p><div class="row"><a class="btn line" href="https://github.com/73is37backwards/loose-ends/tree/main/problems/kappa">All files</a></div></div>
+<figure class="model-figure"><div class="obj" data-o="loose_end" data-code="../assets/solid.js?v=69e699 ../assets/models/core.js?v=2d0ef7 ../assets/models/loose_end.js?v=67c19c" style="--x:0"><div class="model-control" role="img" aria-labelledby="model-caption"><img class="light" src="../assets/o/loose_end-light-big.avif?v=b5b3d4" width="90" alt="" loading="lazy" decoding="async" draggable="false"><img class="dark" src="../assets/o/loose_end-dark-big.avif?v=a2da6b" width="90" alt="" loading="lazy" decoding="async" draggable="false"></div></div><figcaption><span id="model-caption">A knot.</span><span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span></figcaption></figure></div>
+<div class="wrap body"><div class="text"><section class="answer"><h2>The answer</h2><p class="exact">So.</p></section>
+<section><h2>Statement and result</h2><p>A sum of primes and of divisors of a number.</p></section>
+
+<section><h2>Verification</h2><p>Lean.</p></section></div><aside class="details-rail" aria-label="Problem details"><dl><div><dt>Origin</dt><dd>New here</dd></div><div><dt>Verification</dt><dd>Headline in Lean</dd></div><div><dt>Authorship</dt><dd>Unsigned result</dd></div><div><dt>Posed by</dt><dd>Not recorded</dd></div><div><dt>Source year</dt><dd>Not recorded</dd></div><div><dt>Field</dt><dd>Not recorded</dd></div><div><dt>Status</dt><dd>Proved</dd></div><div><dt>Source</dt><dd>Someone, arXiv <a href="https://arxiv.org/abs/1904.01234">https://arxiv.org/abs/1904.01234</a> (posted late)</dd></div></dl></aside></div>
+<nav class="wrap more" aria-labelledby="related-title"><h2 id="related-title">More problems</h2><div class="cards"><a class="card" href="gamma.html" style="--t:var(--number)"><span class="pic"><img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async"><img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async"></span><span class="tag proved">Proved</span><span class="t"><span class="q">Gamma, an earlier step</span><span class="by" translate="no"></span><span class="by">Headline in Lean · Unsigned result</span><span class="by">Automatic page</span></span></a><a class="card" href="eta_0007.html" style="--t:var(--probability)"><span class="pic"><img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async"><img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async"></span><span class="tag proved">Proved</span><span class="t"><span class="q">Is eta true?</span><span class="by" translate="no">Kolmogorov</span><span class="by">Partly in Lean · Unsigned result</span></span></a><a class="card" href="delta.html" style="--t:var(--number)"><span class="pic"><img class="light" src="../assets/o/loose_end-light.avif?v=742e9d" width="560" height="526" alt="" loading="lazy" decoding="async"><img class="dark" src="../assets/o/loose_end-dark.avif?v=25275b" width="560" height="526" alt="" loading="lazy" decoding="async"></span><span class="tag partial">Partial</span><span class="t"><span class="q">Is delta true?</span><span class="by" translate="no">1900, Erdős</span><span class="by">Headline in Lean · Signed papers</span></span></a><a class="card" href="iota.html" style="--t:var(--geometry)"><span class="pic"><img class="light" src="../assets/f/iota-light.svg?v=3df377" width="560" height="526" alt="" loading="lazy" decoding="async"><img class="dark" src="../assets/f/iota-dark.svg?v=71d71f" width="560" height="526" alt="" loading="lazy" decoding="async"></span><span class="tag refuted">Refuted<span class="has">Experience</span></span><span class="t"><span class="q">Is iota true?</span><span class="by" translate="no">1948, Moser, Moser</span><span class="by">Headline in Lean · Unsigned result</span></span></a></div></nav>
+[
+ {
+  "slug": "kappa",
+  "url": "https://73is37backwards.github.io/loose-ends/p/kappa.html",
+  "question": "Kappa and the constant … of a graph with many edges in every one of its very long and winding cycles of odd…",
+  "answer": "So",
+  "title": "Kappa and the constant c_(1) of a graph with many edges in every one of its very long and winding cycles of odd length, once more",
+  "source_year": null,
+  "posed_by": null,
+  "field": null,
+  "outcome": "Proved",
+  "status": "proved",
+  "origin": "new",
+  "verification_scope": "lean",
+  "authorship": null,
+  "extended_by": null,
+  "updated": null
+ }
+]
 
 === a proof of one theorem
 <meta name="description" content="Lean with published premises. Is theta true? One theorem; dependencies read from Lean code. See the problem page for exact verification scope.">
@@ -4488,7 +4562,7 @@ results.txt: no line for kappa
 === wrong: held, and nothing is wrong
 (0) gone: p/gone.html
 1 kept off the site by held.txt: kappa
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === wrong: held, and it cannot be read
 (1) problems/kappa: ValueError: unknown TeX command \foo in '\\foo'
@@ -4537,7 +4611,7 @@ held.txt: there is no problems/Kap-pa. If the folder has a new name, change it h
 
 === wrong: a problem that loses its lines
 (1) assets/objects.js: beta has an object, and no line in problems.txt or answers.txt. Run: python3 site/add.py
-experiences.json: third: no problem beta
+experiences.json: third: its problem needs a year and names in problems.txt
 2 mistakes: nothing was written
 
 === wrong: a folder with a new name
@@ -4608,7 +4682,7 @@ experiences.json: third: no problem beta
 
 === wrong: a question that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === wrong: a long answer
 (1) answers.txt: beta: the answer has 301 characters, and there is room for 300
@@ -4616,11 +4690,11 @@ experiences.json: third: no problem beta
 
 === wrong: an answer that just fits
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === wrong: a long draft
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === wrong: a long draft of a question
 (1) problems.txt: gamma: the question has 124 characters, and there is room for 110
@@ -4645,7 +4719,7 @@ experiences.json: third: its problem needs a year and names in problems.txt
 
 === wrong: a second name with a year
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 32
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 36
 
 === wrong: unknown verification scope
 (1) results.txt:7: verification must begin with one of lean, lean-conditional, lean-partial, written followed by ': ' and a description
@@ -4809,7 +4883,7 @@ experiences.json: problems: no file src/problems.html
 
 === wrong: a single one
 (0) gone: p/gone.html
-9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 30
+9 problems: {'Proved': 6, 'Refuted': 2, 'Partial': 1} {'Headline in Lean': 5, 'Lean with published premises': 1, 'Partly in Lean': 1, 'Written proof and checks': 2} with a named author: 2 files changed: 34
 
 === wrong: two mistakes
 (1) problems.txt: beta: the year is '52'
