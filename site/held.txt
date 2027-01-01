@@ -10,4 +10,5 @@ pomerance_prime_support | Held from website pending the maintainer’s review.
 alesker_zonoid_moments | awaiting maintainer review
 hollom_portier_souza_near_critical | awaiting maintainer review
 calbet_zero_link_turan | awaiting maintainer review
+kovacs_affine_blocking | Keep off website pending maintainer review.
 erdos_sarkozy_nonbasis_dimension | Held from website pending the maintainer’s review.

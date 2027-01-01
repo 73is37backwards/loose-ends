@@ -1,7 +1,7 @@
 module
 
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
-
+import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
 
@@ -1006,6 +1006,14 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Kovács: affine line-blocking sets
+#print axioms AffineBlocking.General.exists_blocker
+#print axioms AffineBlocking.General.exists_blocker_exact
+#print axioms AffineBlocking.General.exists_blocker_mod4
+#print axioms AffineBlocking.General.exists_line_free
+#print axioms AffineBlocking.General.exists_line_free_mod4
+#print axioms AffineBlocking.General.prime_blocker
 
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
