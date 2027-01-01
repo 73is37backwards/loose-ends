@@ -15,6 +15,6 @@ The elementary proof gives at least n distinct rainbow progressions for n ≥ 2^
 
 ## Verification and files
 
-Both bounds are conditional in Lean. The linear bound assumes the Axenovich–Fon-Der-Flaass theorem above; the quadratic deduction assumes both published theorems above. The Fourier conversion and reduced-fraction grouping are formalised, not assumed.
+The linear bound is fully proved in Lean, including the finite rainbow theorem of Axenovich–Fon-Der-Flaass. The quadratic deduction assumes only the published weighted Farey-fraction inequality of Montgomery–Vaughan. The Fourier conversion and reduced-fraction grouping are formalised, not assumed.
 
 [Elementary paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/paper.pdf) · [Quadratic paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/rainbow_ap_supersaturation/quadratic.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/rainbow_ap_supersaturation/verification.md)

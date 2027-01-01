@@ -3,6 +3,7 @@ module
 public import problems.rainbow_ap_supersaturation.lean.Scale
 public import problems.rainbow_ap_supersaturation.lean.Numeric
 public import problems.rainbow_ap_supersaturation.lean.Translation
+public import problems.rainbow_ap_supersaturation.lean.AFComplete
 
 @[expose] public section
 
@@ -62,5 +63,13 @@ theorem conjecture_2003 (H : finiteRainbowTheorem) :
     change 48*(Q:ℝ)*(1+2*(n:ℝ)*M)/(n:ℝ)^2+n≤3*(R:ℝ)^2 at hbad
     linarith
   exact (by exact_mod_cast hnr : n≤(rainbows (k*L) M c').card).trans (shift_rainbows_le n (k*L) c)
+/-- The original balanced multiplicity conjecture, with the finite
+rainbow-existence theorem now proved internally. -/
+theorem conjecture_2003_unconditional :
+    ∀ n : ℕ, 2^400≤n → ∀ c : ℕ → Fin 3, balanced n c →
+      n≤(rainbows 0 (3*n) c).card :=
+  conjecture_2003 finiteRainbowTheorem_proved
+
 #print axioms conjecture_2003
+#print axioms conjecture_2003_unconditional
 end RainbowAmplification

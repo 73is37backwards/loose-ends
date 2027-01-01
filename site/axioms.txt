@@ -670,9 +670,10 @@ Radnaasumberel.triangle_area_sum_bound: Classical.choice, Quot.sound, propext
 Radnaasumberel.weightedPhi_labelled_max: Classical.choice, Quot.sound, propext
 Radnaasumberel.weightedPhi_strict_lub: Classical.choice, Quot.sound, propext
 Radnaasumberel.weighted_triangle_supremum: Classical.choice, Quot.sound, propext
-RainbowAmplification.conjecture_2003: Classical.choice, Quot.sound, propext
-RainbowAmplification.quadratic_bound_from_MV: Classical.choice, Quot.sound, propext
-RainbowAmplification.quadratic_bound_general_from_MV: Classical.choice, Quot.sound, propext
+RainbowAmplification.conjecture_2003_unconditional: Classical.choice, Quot.sound, propext
+RainbowAmplification.finiteRainbowTheorem_proved: Classical.choice, Quot.sound, propext
+RainbowAmplification.quadratic_bound_from_MV_only: Classical.choice, Quot.sound, propext
+RainbowAmplification.quadratic_bound_general_from_MV_only: Classical.choice, Quot.sound, propext
 RainbowAmplification.rainbow_count_upper: Classical.choice, Quot.sound, propext
 RainbowAmplification.weightedSieve_of_Farey: Classical.choice, Quot.sound, propext
 ReducedBody.reduced_body_max_area: Classical.choice, Quot.sound, propext
