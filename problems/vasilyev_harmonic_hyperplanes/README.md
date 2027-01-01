@@ -11,7 +11,7 @@ Schwarz reflection makes such a function change sign under each generator. Local
 
 ## Prior work
 
-Vasilyev treats triangular prisms. [Agranovsky–Krasnov (2000), §6](https://doi.org/10.1007/BF02791236) treats central hyperplanes for harmonic polynomials; [Agranovsky (2017), Lemma 11.1](https://ems.press/content/serial-article-files/33630?nt=1) treats compactly supported spherical-mean problems. [Rowlett et al. (2021), Theorems 2 and 4](https://doi.org/10.1080/00029890.2021.1890498) classify analytic extensions of first Dirichlet eigenfunctions on bounded polytopes. These do not settle entire harmonic functions at eigenvalue zero.
+Vasilyev treats triangular prisms and remarks that symmetric arrangements with discrete reflection groups, such as those of Coxeter groups, give nontrivial examples; the full classification is left open. [Agranovsky–Krasnov (2000), §6](https://doi.org/10.1007/BF02791236) treats central hyperplanes for harmonic polynomials; [Agranovsky (2017), Lemma 11.1](https://ems.press/content/serial-article-files/33630?nt=1) treats compactly supported spherical-mean problems. [Rowlett et al. (2021), Theorems 2 and 4](https://doi.org/10.1080/00029890.2021.1890498) classify analytic extensions of first Dirichlet eigenfunctions on bounded polytopes. These do not settle entire harmonic functions at eigenvalue zero.
 
 ## Verification and files
 
