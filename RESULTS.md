@@ -36,6 +36,7 @@ New results of this repository, as far as we know. Each link opens the statement
 | ✅ | [Erdős–Sárközy, generalized-divisor constant](problems/erdos_sarkozy_divisor_constant) | ✅ | [Lu–Wang–Zhang, dense cyclic rearrangements](problems/dense_cyclic_sums) |
 | ✅ | [De Giorgi, Cartesian area minimizers](problems/degiorgi_cartesian_area) | ✅ | [Moreira–Versteegen, growth of higher-order sumsets](problems/moreira_versteegen_sumset_growth) |
 | ✅ | [Alesker, even moments and quadratic counterexamples](problems/alesker_zonoid_moments) | ✅ | [Hollom–Portier–Souza, near-critical Littlewood–Offord](problems/hollom_portier_souza_near_critical) |
+| ✅ | [Erdős–Sárközy (1977–78), dimension of nonbases](problems/erdos_sarkozy_nonbasis_dimension) | | |
 | ❌ | [Eberhart, polygon quadrisections](problems/eberhart_quadrisection_nonagon) | ❌ | [Carneiro–Weigt, radial kernels](problems/maximal_kernel_instability) |
 | ❌ | [Muttika, cyclotomic products](problems/zelinsky_cyclotomic) | ❌ | [Damásdi et al., transitive colorings](problems/ddzs_transitive_saturation) |
 | ❌ | [O’Neill–Spiro, shared-chord patterns](problems/oneill_spiro_diagonal) | ❌ | [O’Neill–Spiro, S₃ saturation](problems/oneill_spiro_s3) |
