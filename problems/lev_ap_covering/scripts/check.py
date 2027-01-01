@@ -19,6 +19,11 @@ def lift_span(p,a,t):
 def matvec(M,z):
     return [sum(x*y for x,y in zip(row,z)) for row in M]
 
+def critical_ok(z,span=reach):
+    """Check one nonzero integer z against the critical lattice."""
+    y=[x+sum(z) for x in z]
+    return sum(y)==(len(z)+1)*sum(z) and span(y)>=2
+
 def main():
     checks=0
     for p in (5,7,11,13,17,19,23,29,31):
@@ -36,9 +41,7 @@ def main():
     for d in range(1,8):
         for z in product(range(-2,3),repeat=d):
             if not any(z): continue
-            y=[x+sum(z) for x in z]
-            assert sum(y)==(d+1)*sum(z)
-            assert reach(y)>=2
+            assert critical_ok(z),z
             cnt+=1
     print("Critical lattice checks:",cnt)
     rng=Random(627)
@@ -58,8 +61,8 @@ def main():
             assert Fraction(reach(x),s) >= 2*(1-eps)
             cnt+=1
     print("Perturbed integer basis checks:",cnt)
-    y=[4,4,4]
-    assert reach(y)>0 and max(y)-min(y)==0
+    # Negative control: a span that forgets the zero coordinate must be rejected.
+    assert not critical_ok((1,1,1),span=lambda v: max(v)-min(v))
     print("Missing-zero-coordinate mutant rejected.")
     print("All checks passed.")
 if __name__=="__main__": main()

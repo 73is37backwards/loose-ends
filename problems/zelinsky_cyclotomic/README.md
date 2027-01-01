@@ -9,7 +9,7 @@ Let $\tau(n)$ count positive divisors. Muttika asked whether a nontrivial soluti
 
 For $Q=\Phi_{292}\Phi_{365}$ there are infinitely many solutions but none of those forms. An explicit witness is $3^{72}5^{6570}$.
 
-The archived paper classifies all finite cyclotomic products, including repetitions. More strongly, no fixed finite set of prime bases suffices to find nontrivial solutions for every type-II polynomial, even when infinitely many solutions exist.
+The archived paper classifies all finite cyclotomic products, including repetitions. More strongly, no fixed finite set of prime bases suffices to find nontrivial solutions for every type-II polynomial (one with $|Q(0)Q(1)|=1$), even when infinitely many solutions exist.
 
 ## Prior work
 

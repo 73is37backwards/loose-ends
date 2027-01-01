@@ -70,6 +70,11 @@ DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture66: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_riesz_negative: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_riesz_positive: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_three_point_path: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_two_nearest: Classical.choice, Quot.sound, propext
+EFTNearest.erdos_fejes_toth_zero_area: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_attained: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_lower: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_upper: Classical.choice, Quot.sound, propext
@@ -454,6 +459,7 @@ MSTDInterior.eventual_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.first_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.second_defect: Classical.choice, Quot.sound, propext
 MSTDInterior.unbounded_layer_growth: Classical.choice, Quot.sound, propext
+MarkovGap.erdos_markov_gap: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_coverage: Classical.choice, Quot.sound, propext
 MaryClassification.actual_full_occurs: Classical.choice, Quot.sound, propext
 MinimalBasis.minimal_basis_many_reps: Classical.choice, Quot.sound, propext
@@ -493,6 +499,7 @@ NathansonRMinimal.scheduled_witness: Classical.choice, Quot.sound, propext
 NathansonRMinimal.witness_extension: Classical.choice, Quot.sound, propext
 NearlyRamseyCircle.classification_chord: Classical.choice, Quot.sound, propext
 NearlyRamseyCircle.conjecture41: Classical.choice, Quot.sound, propext
+NonbasisDimension.erdos_sarkozy_1978_problem4: Classical.choice, Quot.sound, propext
 Occupancy.all_prime_tail_witnesses: Classical.choice, Quot.sound, propext
 Occupancy.cdf_count_limit: Classical.choice, Quot.sound, propext
 Occupancy.cdf_lower_from_mask_event: Classical.choice, Quot.sound, propext
@@ -704,6 +711,15 @@ SphereSequence.optimal_prefixes: Classical.choice, Quot.sound, propext
 SphereSequence.point_injective: Classical.choice, Quot.sound, propext
 SphereSequence.quasi_uniform_prefixes: Classical.choice, Quot.sound, propext
 SphereSequence.steinerberger15: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.dense_host_partition: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.erdos_nathanson_1979: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.even_host_no_absolute_maximal: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.even_host_prefix: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.nathanson_1977_partition: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.nathanson_1977_singleton_transfer: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.nathanson_2015_first_two: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.no_absolute_maximal_order_two: Classical.choice, Quot.sound, propext
+SquarefreeOscillation.squarefree_partition: Classical.choice, Quot.sound, propext
 StableMaximal.abs_variation_le: Classical.choice, Quot.sound, propext
 StableMaximal.avg_path_bound: Classical.choice, Quot.sound, propext
 StableMaximal.bv_ray_approx: Classical.choice, Quot.sound, propext
