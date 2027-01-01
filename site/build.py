@@ -6,7 +6,7 @@ Input: the README of each problem; problems.txt, answers.txt, results.txt, exper
 Output: every site/*.html, site/p/, assets/texts.json and assets/t/, the proofs in Lean, which trees.py reads. They are written at the end, all or none, and pages of problems that no longer exist go.
 """
 import hashlib, html, json, math, re, sys
-import data, trees, metadata, css, exports, model_files
+import data, trees, metadata, css, exports, model_files, figure
 from tex import mathml
 
 HERE, ROOT, FIELDS = data.HERE, data.ROOT, data.FIELDS; GH = "https://github.com/73is37backwards/loose-ends/"
@@ -14,6 +14,14 @@ def stop(errors): print(*errors, sep="\n"); raise SystemExit(f"{len(errors)} mis
 try: meta, G, ROOMS = data.load()
 except data.Bad as b: stop(b.errors)
 PLAY = {e["problem"]: e for e in ROOMS}; errors = []; OUT = {}
+READ = trees.all_kept(sorted(meta))
+# A problem without an object of its own shows the figure of its proof; one without a proof to draw, the common object.
+FIGURE = {}
+INK = figure.colours((HERE / "src/site.css").read_text())
+for s, d in meta.items():
+    if d["obj"] == data.COMMON and READ[s]:
+        T = json.loads(READ[s]["text"]); FIGURE[s] = figure.caption(T)
+        for theme, ink in zip(("light", "dark"), INK): OUT[f"assets/f/{s}-{theme}.svg"] = figure.draw(T, d["outcome"], ink)
 esc = html.escape
 for sheet, source in css.bundles((HERE / "src/site.css").read_text()).items():
     OUT[f"assets/{sheet}.css"] = css.compact(source)
@@ -111,7 +119,7 @@ HEAD = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <script>try{{const t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}}catch{{}}addEventListener("pagereveal",e=>{{if(e.viewTransition)for(const k of["ready","finished","updateCallbackDone"])e.viewTransition[k].catch(()=>{{}})}})</script>
-<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/icon.png"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/{sheet}.css">{js}<meta name="generator" content="site/build.py"></head>
+{early}<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}assets/icon.png"><link rel="preload" href="{up}assets/font/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{up}assets/{sheet}.css">{js}<meta name="generator" content="site/build.py"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 """
 NAV = """<header class="nav"><div class="wrap"><div class="home"><a class="brand" href="{up}index.html" aria-label="Loose Ends home" translate="no">Loose Ends</a><span class="beta" translate="no">beta</span></div>
@@ -127,8 +135,17 @@ FOOT = f"""<footer class="foot"><div class="wrap">
 <nav aria-label="Contributions"><p class="foot-label">Contributions</p><ul><li><a href="{GH}blob/main/CONTRIBUTING.md">Contribute</a> · <a href="{GH}issues">Report a mistake</a></li><li><a href="{GH}blob/main/REVIEW.md">Review policy</a> · <a href="{GH}blob/main/PRIORITY.md">Priority policy</a></li></ul></nav>
 </div></footer>
 """
-def pic(s, up=""):
-    return "".join(f'<img class="{t}" src="{up}assets/o/{s}-{t}.avif" width="560" height="526" alt="" loading="lazy" decoding="async">' for t in ("light", "dark"))
+def still(d, big=False):
+    """the two pictures of a problem, one for each theme: of its object, or the figure of its proof"""
+    s = d["slug"]
+    return [f"assets/f/{s}-{t}.svg" if s in FIGURE else f"assets/o/{d['obj']}-{t}{'-big' * big}.avif" for t in ("light", "dark")]
+def early(L):
+    """the pictures of the first screen are asked for before the style sheet has come. Only the ones of the theme in use travel, and fewer on a phone.
+    Who comes with a search in the address sees other cards"""
+    return ('<script>{const e=document.documentElement,k=+(e.dataset.theme?e.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(!location.search)for(const p of '
+            + json.dumps(L, separators=(",", ":")) + '.slice(0,innerWidth<760?2:5)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href=p[k];document.head.append(l)}}</script>')
+def pic(s, up="", L=None):
+    return "".join(f'<img class="{t}" src="{up}{f}" width="560" height="526" alt="" loading="lazy" decoding="async">' for t, f in zip(("light", "dark"), L or [f"assets/o/{s}-{t}.avif" for t in ("light", "dark")]))
 
 def hero(s): return "".join(f'<img class="{t}" src="../assets/o/{s}-{t}-big.avif" {G[s]["size"]} alt="" loading="lazy" decoding="async" draggable="false">' for t in ("light", "dark"))
 
@@ -157,13 +174,13 @@ def write(name, page):
     js = "".join(f'<script src="{x}"></script>' for x in re.findall(r'<link rel="preload" href="([^"]+)" as="script">', page)); assert page.count("</body>") == 1
     page = page.replace('<meta name="generator"', shared(name, page) + '<meta name="generator"')
     OUT[name] = re.sub(r'(?<=[" ])((?:\.\./|/[\w-]+/)?assets/[\w./-]+\.(?:js|css|avif|webp|gz|json|svg|png))(?=[" ])', stamped, page.replace("</body>", js + "</body>"))
-def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS):
+def head(title, desc, up="", extra=(), e=False, p=False, css="", base=SCRIPTS, first=()):
     js = "".join(f'<link rel="preload" href="{up}assets/{x}.js" as="script">' for x in (*base, *extra)); cur = ' aria-current="page"'
-    return HEAD.format(title=title, desc=desc, up=up, sheet="experiences" if e else "site", js=css + js + "<noscript><style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style></noscript>") + NAV.format(up=up, e=cur if e else "", p=cur if p else "")
+    return HEAD.format(title=title, desc=desc, up=up, sheet="experiences" if e else "site", early=early([[up + x for x in L] for L in first]) if first else "", js=css + js + "<noscript><style>.theme,.beads,.bar,#count,main button,main .tray,#object-help{display:none!important}</style></noscript>") + NAV.format(up=up, e=cur if e else "", p=cur if p else "")
 
 order = sorted(meta, key=lambda s: (meta[s]["year"] or 9999, s))
-tint = lambda d: f'style="--t:var(--{FIELDS[d["field"]]})"'
-HAS = '<span class="has">Experience</span>'
+tint = lambda d: f'style="--t:var(--{FIELDS.get(d["field"], "tint")})"'
+HAS = '<span class="has">Experience</span>'; AUTO = '<span class="auto">Automatic page, not reviewed yet</span>'      # until somebody has read it
 def citation_status(d):
     """The README's Author line is the only source of signed authorship."""
     return ("Signed papers" if d["by"] and d["author"] != d["by"] else "Signed result" if d["by"] else "Unsigned result")
@@ -173,12 +190,13 @@ def scope_note(d):
     return " · ".join((d["level"], citation_status(d)))
 def card(d, up=""):
     s = d["slug"]
-    data = "" if up else f' data-s="{s}" data-outcome="{d["outcome"]}" data-field="{d["field"]}" data-year="{d["year"] or ""}" data-level="{d["level"]}" data-origin="{d["origin"]}" data-author="{esc(d["by"])}" data-who="{esc(d["who"].strip("-"))}"{" data-play" if s in PLAY else ""}'
-    return f'<a class="card" href="{"" if up else "p/"}{s}.html" {tint(d)}{data}><span class="pic">{pic(d["obj"], up)}</span><span class="tag {d["outcome"].lower()}">{status_name(d)}{HAS if s in PLAY else ""}</span><span class="t"><span class="q">{esc(d["q"])}</span><span class="by" translate="no">{esc(", ".join(x for x in (str(d["year"] or ""), d["who"].split(";")[0].strip("-")) if x))}</span><span class="by">{esc(scope_note(d))}</span></span></a>'
+    data = "" if up else f' data-s="{s}" data-outcome="{d["outcome"]}" data-field="{d["field"] or ""}" data-year="{d["year"] or ""}" data-level="{d["level"]}" data-origin="{d["origin"]}" data-author="{esc(d["by"])}" data-who="{esc(d["who"].strip("-"))}"{" data-play" if s in PLAY else ""}'
+    return f'<a class="card" href="{"" if up else "p/"}{s}.html" {tint(d)}{data}><span class="pic">{pic(d["obj"], up, still(d))}</span><span class="tag {d["outcome"].lower()}">{status_name(d)}{HAS if s in PLAY else ""}</span><span class="t"><span class="q">{esc(d["q"])}</span><span class="by" translate="no">{esc(", ".join(x for x in (str(d["year"] or ""), d["who"].split(";")[0].strip("-")) if x))}</span><span class="by">{esc(scope_note(d))}</span>{'<span class="by">Automatic page</span>' if d["auto"] else ""}</span></a>'
 
 def posers(d):
     raw = re.sub(r"recorded by|and others|\(\d+\)", "", d["who"].strip("-"))
     return {x.strip().lower() for x in re.split(r"[,;]", raw) if x.strip()}
+FLAT_PLACE = f"--a:{figure.W / figure.H:.4f};--x:{-figure.W / figure.H / 2:.4f};--y:-.5;--w:{figure.W / figure.H:.4f}"      # the figure of a proof fills the height of its frame
 def problem(s):
     d = meta[s]; base = f"problems/{s}"; files = []
     if s in PLAY: files.append(f'<a class="btn" href="../{PLAY[s]["page"]}.html">Play with it</a>')
@@ -193,12 +211,13 @@ def problem(s):
     near = sorted((x for x in order if x != s), key=lambda x: (
         0 if d.get("later") == x or meta[x].get("later") == s else 1,
         0 if who and (who & posers(meta[x])) else 1,
-        0 if meta[x]["field"] == d["field"] else 1,
+        0 if d["field"] and meta[x]["field"] == d["field"] else 1,
         abs((meta[x]["year"] or 0) - (d["year"] or 0)),
         x,
     ))[:4]
     later = f'<p class="note">This is an earlier step. It is extended by {f'<a href="{d["later"]}.html">{esc(meta[d["later"]]["q"])}</a>' if d["later"] in meta else f'<a href="{GH}tree/main/problems/{d["later"]}">a later result</a>'}</p>' if "later" in d else ""
-    answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2><p>{inline(d["short"], ".")}</p>' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
+    answer = f'<section class="answer"><h2>{ {"Proved": "The answer", "Refuted": "The answer", "Partial": "What is known here"}[d["outcome"]]}</h2>{"" if d["brief"] else f"<p>{inline(d['short'], '.')}</p>"}' + (f'<p class="exact">{inline(d["result"].rstrip(".") + ".", ".")}</p>' if "result" in d else "") + "</section>" + later
+    if d["brief"] and "result" not in d: answer = later      # the page says already what it is a step of
     # The explicit classification covers the indexed statement, not all remarks in the files.
     detail = d.get("check", "")
     how = f'<p class="how">{inline(detail.rstrip(".") + ".", ".")}</p>' if detail and detail != "Lean" else ""
@@ -207,7 +226,7 @@ def problem(s):
              ("Verification", esc(d["level"])),
              ("Authorship", review),
              ("Posed by", esc(d["who"]) if d["who"] != "-" else "Not recorded"),
-             ("Source year", d["year"] or "Not recorded"), ("Field", d["field"]),
+             ("Source year", d["year"] or "Not recorded"), ("Field", d["field"] or "Not recorded"),
              ("Status", inline(d["status"][:1].upper() + d["status"][1:], base)),
              ("Source", inline(d["source"], base))]
     environment = ""
@@ -234,9 +253,15 @@ def problem(s):
                            + code_block(metadata.bibtex(a), "BibTeX", "Copy citation") + '</div>')
         citations = '<section class="citations"><h2>' + ('Cite this paper' if len(entries) == 1 else 'Cite these papers') + '</h2>' + "".join(entries) + '</section>'
 
-    page = head(esc(title) + " · Loose Ends", esc(d["q"] + " " + words), "../", extra=("journal", "model-input")) + f"""<main id="main">
-<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{status_name(d)}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1><p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p><div class="row">{"".join(files)}</div></div>
-<figure class="model-figure"><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/models/core.js ../assets/models/{d["obj"]}.js" style="{G[d["obj"]]["place"]}"><div class="model-control" role="img" aria-labelledby="model-caption">{hero(d["obj"])}</div></div><figcaption><span id="model-caption">{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</span><span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span></figcaption></figure></div>
+    formal = "" if data.plain(d["title"]) == d["q"] else f'<p class="formal">{inline(re.sub(r"(?<![\w$-])([a-z])-(?=[a-z])", lambda m: m[1] + chr(0x2011), d["title"]), base)}</p>'
+    if s in FIGURE:
+        pictures = "".join(f'<img class="{t}" src="../{f}" width="{figure.W}" height="{figure.H}" alt="" loading="lazy" decoding="async" draggable="false">' for t, f in zip(("light", "dark"), still(d)))
+        model = f'<figure class="model-figure"><div class="obj" style="{FLAT_PLACE}"><div class="model-control" role="img" aria-labelledby="model-caption">{pictures}</div></div><figcaption><span id="model-caption">{esc(FIGURE[s])}</span></figcaption></figure>'
+    else:
+        model = f'<figure class="model-figure"><div class="obj" data-o="{d["obj"]}" data-code="../assets/solid.js ../assets/models/core.js ../assets/models/{d["obj"]}.js" style="{G[d["obj"]]["place"]}"><div class="model-control" role="img" aria-labelledby="model-caption">{hero(d["obj"])}</div></div><figcaption><span id="model-caption">{esc(G[d["obj"]]["cap"]).replace(" : ", "\u202f:\u202f")}</span><span id="object-help" hidden>Use the arrow keys or drag the model to rotate it.</span></figcaption></figure>'
+    page = head(esc(title) + " · Loose Ends", esc(d["q"] + " " + words), "../", extra=("journal",) if s in FIGURE else ("journal", "model-input"), first=[still(d, True)]) + f"""<main id="main">
+<div class="top wrap" {tint(d)}><div class="txt"><p class="tag {d["outcome"].lower()}">{status_name(d)}{AUTO if d["auto"] else ""}</p><h1>{esc(d["q"]).replace("-", chr(0x2011))}</h1>{formal}<div class="row">{"".join(files)}</div></div>
+{model}</div>
 <div class="wrap body"><div class="text">{answer}
 <section><h2>Statement and result</h2>{md(d["st"], base)}</section>
 {f'<section><h2>Prior work</h2>{md(d["prior"], base)}</section>' if d["prior"] else ""}
@@ -299,12 +324,11 @@ def proof(s):
 </div></main>
 </body></html>
 """)
-READ = trees.all_kept(order)
 for s in order:
     try: proof(s); problem(s)
     except Exception as x: errors.append(f"problems/{s}: {type(x).__name__}: {x}")
-HELD = sorted(data.held([])); WAIT = [*data.waiting(), *HELD]; LINES = data.results([])[0] if WAIT else {}
-for s in WAIT:      # no page yet, but its README must be one that can be read: better to know now than on the day it comes in
+HELD = sorted(data.held([])); BRIEF = [s for s in order if meta[s]["brief"]]; LINES = data.results([])[0] if HELD else {}
+for s in HELD:      # no page yet, but its README must be one that can be read: better to know now than on the day it comes in
     d = data.readme(s, errors); base = f"problems/{s}"
     try: [f(d[k], base) for f, K in ((inline, ("title", "status", "author", "source")), (md, ("st", "prior", "ver"))) for k in K]; [inline(LINES[s][k], ".") for k in ("result", "check") if s in LINES]
     except Exception as x: errors.append(f"{base}: {type(x).__name__}: {x}")
@@ -328,7 +352,7 @@ OUT["assets/texts.json"] = json.dumps({s: texts(meta[s]) for s in order}, ensure
 # the dots above the list, in as many rows as keep them readable: a wide drawing on a screen, a squarer one on a phone
 grid = lambda k, rows: f"--r{k}:{rows};--c{k}:{math.ceil(n / rows)}"; beads = grid(1, max(3, round(math.sqrt(n / 9.8)))) + ";" + grid(2, max(3, math.ceil(n / 38)))
 own = " Each one has its own object, built from its mathematics." if all(d["obj"] != data.COMMON for d in meta.values()) else ""      # it is said only when it is true
-page = head("Problems · Loose Ends", f"{n} open problems and what happened to them, with papers and Lean proofs.", extra=("find", "catalogue"), p=True, base=FLAT) + f"""<main id="main">
+page = head("Problems · Loose Ends", f"{n} open problems and what happened to them, with papers and Lean proofs.", extra=("find", "catalogue"), p=True, base=FLAT, first=[still(meta[s]) for s in order[:5]]) + f"""<main id="main">
 <section class="wrap intro"><h1>{n} loose ends</h1><p>Questions that mathematicians left open, and what became of them: {count("outcome", "Proved")} proved, {count("outcome", "Refuted")} refuted, {count("outcome", "Partial")} settled in part.{own}</p>
 <div class="beads" style="{beads}"><canvas id="beads" aria-hidden="true"></canvas></div></section>
 <section id="all" aria-label="All problems" data-texts="assets/texts.json"><div class="bar wrap"><div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4 22 22"/></svg><input id="q" type="search" aria-label="Search problems" placeholder="Name, word or year" autocomplete="off" spellcheck="false"><button type="button" id="wipe" aria-label="Clear the search">{X}</button></div>
@@ -415,8 +439,9 @@ for f in [*HERE.glob("*.html"), *(HERE / "p").glob("*.html")]:      # only pages
     if str(f.relative_to(HERE)) not in OUT and '<meta name="generator" content="site/build.py">' in f.read_text(): f.unlink(); print("gone:", f.relative_to(HERE))
 for f in (HERE / "assets/t").glob("*.txt"):      # code that no page shows any more
     if "assets/t/" + f.name not in OUT: f.unlink()
-for f in (HERE / "assets/models").glob("*.js"):
-    if f"assets/models/{f.name}" not in OUT: f.unlink()
-if new := [s for s in WAIT if s not in HELD]: print(len(new), "not in the site yet:", *new, "(python3 site/add.py brings them in)")
+for folder, kind in (("models", "*.js"), ("f", "*.svg")):
+    for f in (HERE / "assets" / folder).glob(kind):
+        if f"assets/{folder}/{f.name}" not in OUT: f.unlink()
+if BRIEF: print(len(BRIEF), "shown with what the repository says of them:", *BRIEF, "(python3 site/add.py starts their lines)")
 if HELD: print(len(HELD), "kept off the site by held.txt:", *HELD)
 print(f"{n} problems:", {k: count("outcome", k) for k in ("Proved", "Refuted", "Partial")}, {k: count("level", k) for k in data.SCOPES.values()}, "with a named author:", sum(bool(d["by"]) for d in meta.values()), "files changed:", changed)
