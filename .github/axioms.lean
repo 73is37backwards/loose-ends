@@ -1,5 +1,7 @@
 module
 
+import problems.erdos_sigma_exponent_irrationality.lean.main
+
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
@@ -1026,3 +1028,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Kucheriaviy.moving_phase_critical
 #print axioms Kucheriaviy.moving_phase_supercritical_away
 #print axioms Kucheriaviy.moving_phase_supercritical_near
+
+-- Erdős, shifted divisor-sum irrationality (1957)
+#print axioms ErdosSigmaExponent.erdos_1957_sigma_exponent
