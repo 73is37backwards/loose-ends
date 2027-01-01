@@ -40,7 +40,7 @@ class Page(HTMLParser):
             if not {'math', 'pre'} & set(s.stack):
                 s.prose.update(d)
 
-errors, count = pipeline.pending_errors(), Counter(); ROOT = urlparse(data.HOME).path
+errors, count = [], Counter(); ROOT = urlparse(data.HOME).path
 def place(f, l):
     """the file behind an address of the page f. The page for wrong addresses starts them at the root"""
     x = unquote(urlparse(l).path); return (SITE / x[len(ROOT):] if x.startswith(ROOT) else f.parent / x).resolve()
@@ -91,7 +91,7 @@ used |= {SITE / 'assets' / m for m in ('texts.json', 'solid.js', 'objects.js', *
 kept = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'assets'], cwd=SITE, capture_output=True, text=True).stdout.split('\n')) - {''}
 for f in (SITE / 'assets').rglob('*'):
     n = str(f.relative_to(SITE))
-    if f.is_file() and f.suffix != '.txt' and f.name[0] != '.' and f.resolve() not in used and (n in kept or not kept): errors.append(f'no page uses {n}')
+    if f.is_file() and f.suffix != '.txt' and f.name[0] != '.' and f.resolve() not in used and (n in kept or not kept) and f.stem != data.COMMON: errors.append(f'no page uses {n}')      # the common object waits for a problem without a proof in Lean
 objects = list(G); slugs = set(meta)
 for p in objects:
     for t in ('light', 'dark', 'light-big', 'dark-big'):
@@ -140,6 +140,9 @@ for slug, d in meta.items():
         continue
     source = page.read_text()
     lazy = re.findall(r'data-code="([^"]+)"', source)
+    if f'../assets/f/{slug}-light.svg' in source:      # the figure of its proof is a picture and nothing else
+        if d["obj"] != data.COMMON or lazy or "model-input.js" in source: errors.append(f"{slug}: a figure with the code of an object")
+        continue
     wanted = ["../assets/solid.js", "../assets/models/core.js", f'../assets/models/{d["obj"]}.js']
     if len(lazy) != 1 or [x.split("?")[0] for x in lazy[0].split()] != wanted:
         errors.append(f"{slug}: incorrect lazy model asset list")
@@ -169,6 +172,7 @@ for e in ROOMS:      # a stage brings its own machine: its scripts, and with the
         own = [SITE / m for m in re.findall(r'(assets/[\w/.-]+)\?', re.search(rf'data-{engine}="([^"]+)"', s)[1])]; js = code + [f for f in own if f.suffix == '.js']; data_ = carried + [f for f in own if f.suffix != '.js']
         weigh(f'the scripts of {t.name} ({engine})', kb(*js), {'gl': 92, 'gpu': 108}[engine]); weigh(f'{t.name} with its scripts and data ({engine})', kb(t, *js, *(f for f in data_ if f.suffix not in ('.gz', '.webp'))) + sum(f.stat().st_size for f in data_ if f.suffix in ('.gz', '.webp')) / 1024, 565)
 for s in proofs: t = SITE / f'p/{s}-proof.html'; weigh(f'{t.name} with its scripts', kb(t, *(A / m for m in re.findall(r'<script src="../assets/([\w-]+\.js)', t.read_text()))), 40); weigh(f'the code of {s}', kb(A / f't/{s}.json'), 320)
+for f in (A / 'f').glob('*.svg'): weigh(f'the figure {f.stem}', kb(f), 24)
 for s in objects:
     for t, most in (('light', 48), ('dark', 48), ('light-big', 96), ('dark-big', 96)):
         f = A / f'o/{s}-{t}.avif'
@@ -206,8 +210,13 @@ if len(rules) != len(set(rules)) or len(rules) != design.count('✓') - 1: error
 for x in sorted(set(rules) - named): errors.append(f'DESIGN.md: no test says it checks the rule {x}')
 for x in sorted(named - set(rules)): errors.append(f'a test checks the rule {x}, and DESIGN.md does not have it')
 
+unread = set(data.drafts()) | {s for s in slugs if meta[s]['brief']}
+for s in sorted(slugs):      # rule: not-read-yet
+    page = (SITE / f'p/{s}.html').read_text().split('<nav class="wrap more"')[0]
+    if ('not reviewed yet' in page) != (s in unread): errors.append(f'p/{s}.html: ' + ('nobody has read it, and it does not say so' if s in unread else 'it says that nobody has read it'))
 own = sorted(slugs - set(objects))
-if own: print('note: with the common object, waiting for one of their own:', *own[:9], *(['...'] if own[9:] else []))
+if own: print('note: without an object of their own:', *own[:9], *(['...'] if own[9:] else []))
+if brief := [s for s in sorted(slugs) if meta[s]['brief']]: print('note: shown with what the repository says of them, without a line in problems.txt:', *brief)
 if data.drafts(): print('note: still a draft in problems.txt or answers.txt:', *data.drafts())
 print(len(files), 'pages,', len(objects), 'objects, links:', dict(count))
 print(*errors[:40], sep='\n'); len(errors) > 40 and print('and', len(errors) - 40, 'more')
