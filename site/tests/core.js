@@ -77,23 +77,64 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   { const D = [[1, 2], [3], [3], []], r = look('a diamond', [0, 1, 2, 3], 0, i => D[i], true); eq([r.crossings, r.x.get(0).toFixed(3) === r.x.get(3).toFixed(3)], [0, true]); } { const K = [[1, 2], [3, 4], [3, 4], [], []]; eq(look('two and two', [0, 1, 2, 3, 4], 0, i => K[i], true).crossings, 1); }
   /* Looking down as well as up lets this shared pair of dependencies pass the longer branch without crossings. */
   { const D = [[1, 3, 4], [2, 3, 4], [], [], []]; eq(look('alternating sweeps', [0, 1, 3, 4, 2], 0, i => D[i], true).crossings, 0); }
+  /* A longer branch shares two dependencies: adjacent swaps must improve, not reverse, the crossing count. */
+  { const D = [[1, 3, 4], [2, 3, 4], [3], [4], []]; eq(look('shared dependency ordering', [0, 1, 3, 4, 2], 0, i => D[i], true).crossings, 0); }
+  /* A row's ordering must be a well-formed comparator, even at tied barycentres. A crossing-free chain need not enter a sweep at all. */
+  { const vm = require('vm'), module = { exports: {} }, stats = { sorts: 0, bad: 0 }, box = vm.createContext({ module, stats });
+    vm.runInContext(`const sort = Array.prototype.sort; Array.prototype.sort = function(compare) {
+      stats.sorts++;
+      if (compare) for (let i = 0; i < this.length; i++) for (let j = i; j < this.length; j++) {
+        if (Math.sign(compare(this[i], this[j])) !== -Math.sign(compare(this[j], this[i]))) stats.bad++;
+      }
+      return sort.call(this, compare);
+    }`, box);
+    vm.runInContext(fs.readFileSync(at('layers.js'), 'utf8'), box);
+    const D = [[1], [2], []]; eq(module.exports.layers([0, 1, 2], 0, i => D[i]).crossings, 0);
+    eq(stats.sorts, 3, 'a crossing-free chain should only count its three row transitions');
+    const K = [[1, 2], [3, 4], [3, 4], [], []]; stats.sorts = 0; eq(module.exports.layers([0, 1, 2, 3, 4], 0, i => K[i]).crossings, 1);
+    eq(stats.sorts, 5 + 6 * (3 + 5), 'the unavoidable crossing should stop after six idle sweeps');
+    eq(stats.bad, 0, 'row ordering is not antisymmetric on tied keys');
+  }
+  /* A branching top has two immediate threads of equal unit weight, against the .06 pull towards the middle. */
+  { const D = [[1, 4], [2, 3], [], [], []], { row, x } = Y.layers([0, 1, 4, 2, 3], 0, i => D[i]), sum = x.get(1) + x.get(4);
+    eq([row.get(1), row.get(4)], [1, 1]); assert(Math.abs(sum) > .1, 'the branching test must have a nontrivial pull');
+    assert(Math.abs(x.get(0) * 2.06 - sum) < 1e-8, 'a branching thread has the wrong pull');
+  }
   /* An isolated top follows its one-to-one thread with weight 3, against the .06 pull towards the middle. */
   { const D = [[1], [2, 3], [3, 4], [], []], { x } = Y.layers([0, 1, 2, 3, 4], 0, i => D[i]);
     assert(Math.abs(x.get(1)) > .1, 'the test must have a nontrivial pull');
     assert(Math.abs(x.get(0) * 3.06 - x.get(1) * 3) < 1e-8, 'a one-to-one thread has the wrong pull');
   }
+  /* The equally spaced branches of a symmetric root stay centred. */
+  { const D = [[1, 2], [], []], { x } = Y.layers([0, 1, 2], 0, i => D[i]);
+    assert(Math.abs(x.get(1) + x.get(2)) < 1e-8 && Math.abs(x.get(0)) < 1e-8, 'a symmetric proof has shifted away from the centre');
+  }
+  /* A split trunk is pulled by a lane with weight 8 and by its three attached pieces with weight 1 each. */
+  { const D = [[1, 7, 9, 11], [2, 6, 7, 8, 9], [3, 6, 7, 9, 11], [4, 5, 7, 10, 11], [7, 9, 10], [6, 7, 9], [8], [8, 11], [9], [10], [11], []],
+      { row, x, lanes } = Y.layers([0, 1, 7, 9, 11, 2, 6, 8, 10, 3, 4, 5], 0, i => D[i]), chain = lanes.get('0,9'), u = chain[3], v = chain[4];
+    eq([row.get(4), row.get(5), row.get(9), chain.length], [4, 4, 7, 6]);
+    eq([chain[5], lanes.get('4,9')[0], lanes.get('5,9')[0]], [v, v, v]);
+    assert(Math.abs(v - u) > .1 && Math.abs(11.06 * v - 8 * u - x.get(4) - x.get(5) - x.get(9)) < 1e-8, 'a split trunk has the wrong pull');
+  }
+  /* A stiff rod must not pull itself: after relaxation, this free leaf balances its one incoming thread and the central force. */
+  { const D = [[1, 2], [], [3], [4], [5], []], { x } = Y.layers([0, 1, 2, 3, 4, 5], 0, i => D[i]);
+    assert(x.get(5) > .1 && Math.abs(x.get(5) * 3.06 - x.get(4) * 3) < 1e-8, 'a free leaf did not reach equilibrium');
+  }
   /* Every free rod in a chain must be visited in every relaxation sweep, including the two ends. */
-  { const vm = require('vm'), writes = [];
+  { const vm = require('vm'), writes = [], order = [];
     class Tracked extends Float64Array {
-      constructor(...args) { super(...args); const count = Array(this.length).fill(0); writes.push(count);
+      constructor(...args) { super(...args); const count = Array(this.length).fill(0); writes.push(count); const steps = []; order.push(steps);
         return new Proxy(this, { get(t, k) { const v = Reflect.get(t, k, t); return typeof v === 'function' ? v.bind(t) : v; },
-          set(t, k, v) { if (typeof k === 'string' && /^\d+$/.test(k)) count[Number(k)]++; return Reflect.set(t, k, v, t); } });
+          set(t, k, v) { if (typeof k === 'string' && /^\d+$/.test(k)) { count[Number(k)]++; steps.push(Number(k)); } return Reflect.set(t, k, v, t); } });
       }
     }
     const module = { exports: {} }; vm.runInNewContext(fs.readFileSync(at('layers.js'), 'utf8'), { module, Float64Array: Tracked });
     const D = [[1], [2], []]; module.exports.layers([0, 1, 2], 0, i => D[i]);
     const [a, b, c, sleeve] = writes.at(-2); // x, just before far; three free rods and the tied sleeve
     assert(a > sleeve && a === b && b === c, 'a free rod is skipped by the relaxation');
+    const sweeps = order.at(-2).slice(3, -4); // the three initial positions and final four rod copies are outside relaxation
+    assert(sweeps.length > 3 && sweeps.length % 3 === 0);
+    for (let k = 0; k < sweeps.length; k += 3) eq(sweeps.slice(k, k + 3), k % 6 ? [2, 1, 0] : [0, 1, 2], 'relaxation sweeps must alternate direction');
   }
   eq(look('a single piece', [7], 7, () => [], true).crossings, 0); /* long threads to one piece run in one trunk */ { const L = [[1, 4], [2, 4], [3, 4], [4], []], { lanes } = Y.layers([0, 1, 2, 3, 4], 0, i => L[i]); eq([lanes.get('0,4').slice(1), lanes.get('0,4').slice(2)], [lanes.get('1,4'), lanes.get('2,4')]); }
   for (let k = 0; k < 60; k++) { const n = 4 + rnd(26), U = Array.from({ length: n }, (_, i) => Array.from({ length: n - i - 1 }, (_, j) => i + 1 + j).filter(() => rnd(n) < 2)), seen = new Set([0]); for (const i of seen) for (const c of U[i]) seen.add(c); look('by chance ' + k, [...seen], 0, i => U[i], true); }
@@ -103,10 +144,10 @@ let sd = 5; const rnd = n => (sd = sd * 16807 % 2147483647) % n, pick = L => L[r
   /* places that are too near: against every small change of them. What has room enough stays */
   /* what cannot be avoided is counted, down to the last row */ { const K = [[1, 2], [3, 4], [3, 4], [], []]; eq(Y.layers([0, 1, 2, 3, 4], 0, i => K[i]).crossings, 1); }
   /* the shape of a thread, by its numbers: it leans where it leaves a piece, and is straight in a lane and at an end that is tied */ { const L = []; Y.through([[0, 100], [100, 0]], (...a) => L.push(a.map(Math.round))); Y.through([[0, 100], [100, 0]], (...a) => L.push(a.map(Math.round)), true); Y.through([[0, 200], [100, 100], [0, 0]], (...a) => L.push(a.map(Math.round))); eq(L, [[0, 100, 28, 58, 72, 42, 100, 0], [0, 100, 28, 58, 100, 50, 100, 0], [0, 200, 28, 158, 100, 150, 100, 100], [100, 100, 100, 50, 28, 42, 0, 0]]); }
-  eq(Y.spread([1, 5, 9], 2, 0, 10), [1, 5, 9]); eq(Y.spread([4], 2, 0, 10), [4]); eq(Y.spread([3, 3, 3], 9, 0, 10), [0, 5, 10]);
+  eq(Y.spread([1, 5, 9], 2, 0, 10), [1, 5, 9]); eq(Y.spread([4], 2, 0, 10), [4]); eq(Y.spread([3, 3, 3], 9, 0, 10), [0, 5, 10]); eq(Y.spread([4, 4, 4], 9, 3, 5), [3, 4, 5]);
   for (let k = 0; k < 300; k++) { const n = 2 + rnd(7), d = .5 + rnd(9) / 6, X = Array.from({ length: n }, () => rnd(100) / 10).sort((a, b) => a - b), S = Y.spread(X, d, 0, 10), e = Math.min(d, 10 / (n - 1)), fits = L => L.every((x, i) => x >= -1e-9 && x <= 10 + 1e-9 && (!i || x - L[i - 1] >= e - 1e-9)), cost = L => L.reduce((s, x, i) => s + (x - X[i]) ** 2, 0); assert(fits(S), 'too near'); for (let q = 0; q < 200; q++) { const a = rnd(n), b = a + rnd(n - a), m = (rnd(2) ? 1 : -1) * .01, M = S.map((x, i) => i >= a && i <= b ? x + m : x); if (fits(M)) assert(cost(M) > cost(S) - 1e-9, 'moved more than has to be'); } }
   /* a thread through its places: whole, without a step or a corner, always upwards; a straight run is one part */
-  for (const [P, tied] of [[[[0, 9], [0, 6], [0, 3], [5, 0]]], [[[0, 9], [4, 6], [4, 3], [1, 0]]], [[[2, 5], [2, 0]], true], [[[1, 9], [3, 5], [3, 1]], true]]) { const L = []; Y.through(P, (...a) => L.push(a), tied); eq([L[0].slice(0, 2), L.at(-1).slice(6)], [P[0], P.at(-1)]); L.forEach((c, k) => { assert(c[1] > c[3] && c[3] >= c[5] && c[5] > c[7], 'a thread turns back'); if (!k) return; const o = L[k - 1]; eq(c.slice(0, 2), o.slice(6)); assert(Math.abs(c[2] - c[0]) < 1e-9 && Math.abs(o[6] - o[4]) < 1e-9, 'a thread has a corner'); }); } { let n = 0; Y.through([[0, 9], [0, 6], [0, 3], [0, 0]], () => n++); eq(n, 1); }
+  for (const [P, tied] of [[[[0, 9], [0, 6], [0, 3], [5, 0]]], [[[0, 9], [4, 6], [4, 3], [1, 0]]], [[[2, 5], [2, 0]], true], [[[1, 9], [3, 5], [3, 1]], true]]) { const L = []; Y.through(P, (...a) => L.push(a), tied); eq([L[0].slice(0, 2), L.at(-1).slice(6)], [P[0], P.at(-1)]); L.forEach((c, k) => { assert(c[1] > c[3] && c[3] >= c[5] && c[5] > c[7], 'a thread turns back'); if (!k) return; const o = L[k - 1]; eq(c.slice(0, 2), o.slice(6)); assert(Math.abs(c[2] - c[0]) < 1e-9 && Math.abs(o[6] - o[4]) < 1e-9, 'a thread has a corner'); }); } { let n = 0; Y.through([[0, 9], [0, 6], [0, 3], [0, 0]], () => n++); eq(n, 1); n = 0; Y.through([[2, 9], [2, 6], [2, 3], [2, 0]], () => n++); eq(n, 1); }
   /* A free end bends into its destination; a tied end and an intermediate join have a vertical tangent. */
   for (const tied of [false, true]) {
     const L = []; Y.through([[0, 10], [4, 5], [8, 0]], (...a) => L.push(a), tied);
