@@ -338,6 +338,8 @@ KMComplement.original_A_residues: Classical.choice, Quot.sound, propext
 KMComplement.original_B_recurrence: Quot.sound, propext
 KMComplement.printed_A_modulus_counterexample: propext
 KMComplement.printed_B_recurrence_counterexample: propext
+KPZ.no_absolute_multiplier: Classical.choice, Quot.sound, propext
+KPZ.square_counterexample: Classical.choice, Quot.sound, propext
 KahligMatkowskiComparison.phi_harmonic_lt_avg: Classical.choice, Quot.sound, propext
 KahligMatkowskiComparison.phi_harmonic_lt_avg_on_I: Classical.choice, Quot.sound, propext
 KernelInstability.TwoWall.F_variation_eq: Classical.choice, Quot.sound, propext
