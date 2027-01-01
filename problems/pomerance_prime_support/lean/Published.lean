@@ -47,7 +47,9 @@ theorem cluster_of_fixed_run (published : PublishedFixedPrimeRun) : PrimeCluster
   exact ⟨p,by omega,hp0,hp1,hpnext,(le_max_left m 2).trans hcard⟩
 
 /-- Pomerance's original 1979 companion conjecture follows from the
-published fixed-offset run theorem, with PNT already proved in Mathlib. -/
+published fixed-offset run theorem, with PNT already proved in Mathlib.
+The statement does not show it, but the witness `x` is a prime square `p * p`
+(see `original_companion`), so that `x.sqrt = p`. -/
 theorem companion_from_published_run (published : PublishedFixedPrimeRun) :
     ∀ m X : ℕ, ∃ x : ℕ, X ≤ x ∧
       m+originalF (x.primeCounting+1) x ≤ 2*x.sqrt.primeCounting :=

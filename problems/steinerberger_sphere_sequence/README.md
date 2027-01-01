@@ -1,6 +1,6 @@
 # Steinerberger §15: one optimal sequence on the sphere
 
-**Source:** Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf#page=18), March 31, 2026 revision, §15, p. 18 (second construction question).\
+**Source:** Stefan Steinerberger, Some Open Problems, March 31, 2026 revision, §15, p. 18 (second construction question). The original address no longer resolves; this [Wayback Machine copy](https://web.archive.org/web/20250520163530/https://faculty.washington.edu/steinerb/openproblems.pdf) dates from 20 May 2025, so it is an earlier revision than the one cited.\
 **Status:** Proved; one explicit all-prefix sequence for all $0<\alpha<2$, with optimal-order separation and covering radius. The separate greedy question remains outside the result.
 
 ## Statement and result
