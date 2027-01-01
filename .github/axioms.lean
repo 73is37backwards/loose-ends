@@ -4,6 +4,7 @@ import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
+import problems.chouinard_graphical_balanced.lean.main
 import problems.klee_universal_simplex_sections.lean.main
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
@@ -1033,3 +1034,9 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms KleeSimilarity.cube_general_facet_bound
 #print axioms KleeSimilarity.every_vertex_simplex_cube
 #print axioms KleeSimilarity.vertex_simplex_universal_lower
+
+-- Chouinard: mixed graphical t-wise balanced designs
+#print axioms Chouinard.chouinard
+#print axioms Chouinard.chouinard_unbounded
+#print axioms Chouinard.no_small_index_large_graph
+#print axioms Chouinard.least_unbounded_index
