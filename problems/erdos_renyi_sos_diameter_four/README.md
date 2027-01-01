@@ -9,7 +9,7 @@ Let $F_d(n,k)$ be the minimum number of edges of a simple undirected graph on $n
 
 $$k^2+k-500k^{2/3}\le F_4(k^2+2,k)\le k^2+k+3.$$
 
-Consequently $F_4(k^2+2,k)-k^2\sim k$. The lower bound counts incidences between parents of degree-one vertices and high-degree vertices in the remaining core. If many parents share one neighbour, a connected edge-deletion argument instead gives the required cycle rank. The exact finite minimum is not determined.
+Consequently $F_4(k^2+2,k)-k^2\sim k$. The lower bound counts incidences between parents of degree-one vertices and high-degree vertices in the remaining core. If many parents share one neighbour, a connected edge-deletion argument instead gives the required cycle rank. The error term is not optimized, and the exact minimum is not determined.
 
 ## Prior work
 
