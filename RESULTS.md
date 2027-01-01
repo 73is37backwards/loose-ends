@@ -48,6 +48,7 @@ New results of this repository, as far as we know. Each link opens the statement
 | ❌ | [Kiss, bisymmetric operations](problems/kiss_bisymmetric_reflexivity) | ❌ | [Avkhadiev, weighted Hardy constants](problems/avkhadiev_hardy_problem8) |
 | ❌ | [Nguyen–Stancu, Ornstein–Uhlenbeck torsion](problems/ornstein_uhlenbeck_torsion) | ❌ | [Chouinard, graphical balanced designs](problems/chouinard_graphical_balanced) |
 | ❌ | [Koldobsky–Paouris–Zvavitch, outer volume ratio](problems/kpz_busemann_petty_ovr) | 🟡 | [Lamaison–Sun–Zhou, uniform Turán densities of tight cycles](problems/lamaison_sun_zhou_tight_cycles) |
+| ❌ | [Erdős–Rényi–Sós, sparse diameter graphs](problems/erdos_renyi_sos_sparse_diameter) | | |
 | 🟡 | [Erdős #610, clique transversals](problems/erdos_0610) | 🟡 | [Erdős #176, discrepancy of progressions](problems/erdos_0176) |
 | 🟡 | [Erdős #835, colorings of k-subsets](problems/erdos_0835) | 🟡 | [Henning et al., induced cycles](problems/haar_induced_cycles) |
 | 🟡 | [Means along Fibonacci progressions](problems/mandal_mohan_fibonacci_means) | 🟡 | [Lifted zero-sum constants](problems/lifted_zero_sum_prime_powers) |

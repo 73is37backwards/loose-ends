@@ -70,6 +70,15 @@ DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture66: Classical.choice, Quot.sound, propext
+ERSGolden.coverPairs_univ: Classical.choice, Quot.sound, propext
+ERSGolden.erdos_renyi_sos_problem3: Classical.choice, Quot.sound, propext
+ERSGolden.finite_golden_bound_all: Classical.choice, Quot.sound, propext
+ERSGolden.golden_pointwise: Classical.choice, Quot.sound, propext
+ERSGolden.goodWeight_calibrated: Classical.choice, Quot.sound, propext
+ERSGolden.graph_asymptotic_golden_bound: Classical.choice, Quot.sound, propext
+ERSGolden.raw_pair_bound: Classical.choice, Quot.sound, propext
+ERSGolden.sharp_diameter_three: Classical.choice, Quot.sound, propext
+ERSGolden.sharp_edge_ratio: Classical.choice, Quot.sound, propext
 Eberhart.continuum_quadrisections: Classical.choice, Quot.sound, propext
 Eberhart.each_area_126: Classical.choice, Quot.sound, propext
 Eberhart.eberhart_counterexample: Classical.choice, Quot.sound, propext
