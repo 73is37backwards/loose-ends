@@ -15,8 +15,8 @@ Let $a_k$ count the inputs with $n+P(n)=k$. In every fixed residue class, their 
 
 ## Prior work
 
-Erdős's 1957 methods settle related unshifted series; this is the shifted exponent, not a series with greatest-prime-factor coefficients. The [joint Dickman law (2026), Theorem 1.1](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf) supplies the simultaneous prime-factor distribution, not irrationality. No equivalent prior solution was found in the priority search.
+Erdős's 1957 methods settle related unshifted series; this is the shifted exponent, not a series with greatest-prime-factor coefficients. [Teräväinen (2018), Theorem 1.19](https://arxiv.org/pdf/1710.01195#page=6) shows that the greatest prime factors of $n$ and $n+1$ lie in prescribed power ranges for a positive lower density of $n$; it supplies the exponents with two preimages, not irrationality. No equivalent prior solution was found in the priority search.
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks the literal series, all new counting, analytic and carry arguments, with explicit published prime estimates ([Rosser–Schoenfeld 1962, pp. 69–70](https://doi.org/10.1215/ijm/1255631807)) and the stated joint and marginal Dickman laws and standard Dickman values. The premises are displayed in [PrimeEstimates.lean](lean/PrimeEstimates.lean) and [Doubles.lean](lean/Doubles.lean).
+[Lean](lean/main.lean) checks the literal series, all new counting, analytic and carry arguments, with two explicit published premises: prime estimates ([Rosser–Schoenfeld 1962, pp. 69–70](https://doi.org/10.1215/ijm/1255631807)) and Teräväinen's theorem. They are stated in [PrimeEstimates.lean](lean/PrimeEstimates.lean) and [Doubles.lean](lean/Doubles.lean).

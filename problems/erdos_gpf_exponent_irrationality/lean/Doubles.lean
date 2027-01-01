@@ -9,73 +9,65 @@ public import Mathlib.Data.Finset.Sigma
 namespace ErdosGPF
 open Finset Filter Topology
 
-/-- The two inequalities from the joint Dickman law, with its exact moving
-threshold n in both coordinates. -/
+/-- The greatest prime factor of `n` is at most `n ^ a`. -/
 def lowGPF (a : ℝ) (n : ℕ) : Prop := 2 ≤ n ∧ (n.maxPrimeFac : ℝ) ≤ (n : ℝ)^a
 
-def jointGPF (a b : ℝ) (n : ℕ) : Prop := lowGPF a n ∧ ((n+1).maxPrimeFac : ℝ) ≤ (n : ℝ)^b
-
+/-- The event used below: `n` has only small prime factors and `n+1` has a large one. -/
 def goodGPF (n : ℕ) : Prop := lowGPF (1/3) n ∧ (n : ℝ)^(4/5 : ℝ) < ((n+1).maxPrimeFac : ℝ)
-
-noncomputable def marginalCount (a : ℝ) (X : ℕ) : ℕ := by
-  classical
-  exact ((range (X+1)).filter (lowGPF a)).card
-
-noncomputable def jointCount (a b : ℝ) (X : ℕ) : ℕ := by
-  classical
-  exact ((range (X+1)).filter (jointGPF a b)).card
 
 noncomputable def goodCount (X : ℕ) : ℕ := by
   classical
   exact ((range (X+1)).filter goodGPF).card
 
-/-- Published analytic inputs: classical moving-threshold Dickman marginal;
-OpenAI, The joint Dickman law for consecutive integers, September 24 2026,
-Theorem 1.1 p.2, ordinary unweighted natural density; and standard positivity
-and formula on [1,2] for the Dickman function. These do not assert anything
-about the shift map or the multiplicity of its fibers. -/
-structure JointDickmanPremises where
-  rho : ℝ → ℝ
-  rhoPos : 0 < rho 3
-  rhoFormula : rho (5/4) = 1 - Real.log (5/4)
-  marginal : ∀ a : ℝ, 0 < a → a < 1 →
-    Tendsto (fun X : ℕ => (marginalCount a X : ℝ) / X) atTop (𝓝 (rho (1/a)))
-  joint : ∀ a b : ℝ, 0 < a → a < 1 → 0 < b → b < 1 →
-    Tendsto (fun X : ℕ => (jointCount a b X : ℝ) / X) atTop (𝓝 (rho (1/a) * rho (1/b)))
+/-- The greatest prime factors of `n` and `n+1` lie in the given power windows. -/
+def windowGPF (a b c d : ℝ) (n : ℕ) : Prop :=
+  ((n : ℝ)^a ≤ (n.maxPrimeFac : ℝ) ∧ (n.maxPrimeFac : ℝ) ≤ (n : ℝ)^b) ∧
+  ((n : ℝ)^c ≤ ((n+1).maxPrimeFac : ℝ) ∧ ((n+1).maxPrimeFac : ℝ) ≤ (n : ℝ)^d)
 
-theorem goodCount_partition (X : ℕ) :
-    goodCount X + jointCount (1/3) (4/5) X = marginalCount (1/3) X := by
+noncomputable def windowCount (a b c d : ℝ) (X : ℕ) : ℕ := by
   classical
-  unfold goodCount jointCount marginalCount
-  let S := (range (X+1)).filter (lowGPF (1/3))
-  let A := S.filter (fun n : ℕ => (n : ℝ)^(4/5 : ℝ) < ((n+1).maxPrimeFac : ℝ))
-  let B := S.filter (fun n : ℕ => ((n+1).maxPrimeFac : ℝ) ≤ (n : ℝ)^(4/5 : ℝ))
-  have hA : (range (X+1)).filter goodGPF = A := by ext n; simp [A,S,goodGPF,and_assoc]
-  have hB : (range (X+1)).filter (jointGPF (1/3) (4/5)) = B := by ext n; simp [B,S,jointGPF,and_assoc]
-  rw [hA,hB]
-  have hAB : Disjoint A B := Finset.disjoint_left.mpr (by intro n hn hm; simp [A,B] at hn hm; exact (not_lt_of_ge hm.2 hn.2))
-  have hU : A ∪ B = S := by
-    ext n; simp only [mem_union,A,B,mem_filter]; constructor
-    · rintro (⟨hs,_⟩|⟨hs,_⟩); exact hs; exact hs
-    · intro hs; rcases lt_or_ge ((n : ℝ)^(4/5 : ℝ)) ((n+1).maxPrimeFac : ℝ) with h|h
-      · exact Or.inl ⟨hs,h⟩
-      · exact Or.inr ⟨hs,h⟩
-  rw [← Finset.card_union_of_disjoint hAB,hU]
+  exact ((Icc 1 X).filter (windowGPF a b c d)).card
 
-theorem goodCount_tendsto (hD : JointDickmanPremises) :
-    Tendsto (fun X : ℕ => (goodCount X : ℝ)/X) atTop
-      (𝓝 (hD.rho 3 * Real.log (5/4))) := by
-  have hm := hD.marginal (1/3) (by norm_num) (by norm_num)
-  have hj := hD.joint (1/3) (4/5) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have h := hm.sub hj
-  norm_num [hD.rhoFormula] at h
-  have he : hD.rho 3 - hD.rho 3 * (1-Real.log (5/4)) = hD.rho 3 * Real.log (5/4) := by ring
-  rw [he] at h
-  apply h.congr'
-  filter_upwards with X
-  have hp := congrArg (fun n : ℕ => (n : ℝ)) (goodCount_partition X)
-  push_cast at hp
-  rw [← hp, add_div, add_sub_cancel_right]
+/-- Teräväinen, *On binary correlations of multiplicative functions*, Forum Math. Sigma 6
+(2018), e10, Theorem 1.19: for `a < b` and `c < d` in `(0,1)`, the integers `n` with
+`n^a ≤ P(n) ≤ n^b` and `n^c ≤ P(n+1) ≤ n^d` have positive lower natural density.
+It asserts nothing about the shift map or the multiplicity of its fibers. -/
+def TeravainenPremise : Prop :=
+  ∀ a b c d : ℝ, 0 < a → a < b → b < 1 → 0 < c → c < d → d < 1 →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ X : ℕ in atTop, ε ≤ (windowCount a b c d X : ℝ) / X
+
+theorem windowCount_le_goodCount (X : ℕ) :
+    windowCount (1/4) (1/3) (5/6) (9/10) X ≤ goodCount X := by
+  classical
+  unfold windowCount goodCount
+  apply card_le_card
+  intro n hn
+  simp only [mem_filter, mem_Icc] at hn
+  obtain ⟨⟨h1, hX⟩, ⟨_, hb⟩, hc, hd⟩ := hn
+  have h2 : 2 ≤ n := by
+    by_contra hlt
+    have he : n = 1 := by omega
+    subst he
+    have hp : (1+1 : ℕ).maxPrimeFac = 2 := Nat.prime_two.maxPrimeFac_eq_self
+    rw [hp] at hd
+    norm_num at hd
+  have hn1 : (1 : ℝ) < n := by exact_mod_cast (show 1 < n by omega)
+  have hlt : (n : ℝ)^(4/5 : ℝ) < (n : ℝ)^(5/6 : ℝ) :=
+    Real.rpow_lt_rpow_of_exponent_lt hn1 (by norm_num)
+  simp only [mem_filter, mem_range]
+  exact ⟨by omega, ⟨h2, hb⟩, hlt.trans_le hc⟩
+
+theorem goodCount_lower (hD : TeravainenPremise) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ X : ℕ in atTop, c/2 ≤ (goodCount X : ℝ)/X := by
+  obtain ⟨ε, hε, h⟩ := hD (1/4) (1/3) (5/6) (9/10) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨2*ε, by positivity, ?_⟩
+  filter_upwards [h] with X hX
+  have hle : (windowCount (1/4) (1/3) (5/6) (9/10) X : ℝ) ≤ goodCount X := by
+    exact_mod_cast windowCount_le_goodCount X
+  calc 2*ε/2 = ε := by ring
+    _ ≤ _ := hX
+    _ ≤ _ := div_le_div_of_nonneg_right hle (by positivity)
 
 /-- A candidate p,n with explicitly bounded exponents; thresholds are real
 powers so their relation to the source law is literal. -/
@@ -308,14 +300,12 @@ private theorem quot_lower_power {X p : ℕ} (hX : 1 ≤ X)
     (X:ℝ)^(2/3:ℝ)*(p:ℝ) ≤ (X:ℝ)^(2/3:ℝ)*(X:ℝ)^(1/3:ℝ) := mul_le_mul_of_nonneg_left hpU (Real.rpow_nonneg hX0.le _)
     _ = X := by rw [← Real.rpow_add hX0]; norm_num
 
-/-- Uniform per-prime lower bound. Keeping only a fixed fraction of the joint
-asymptotic leaves ample room for rounding and the deleted small prefix. -/
-theorem candidateFiber_uniform_lower (hD : JointDickmanPremises) :
+/-- Uniform per-prime lower bound. Keeping only a fixed fraction of the lower
+density leaves ample room for rounding and the deleted small prefix. -/
+theorem candidateFiber_uniform_lower {c : ℝ} (hc : 0 < c)
+    (he : ∀ᶠ X : ℕ in atTop, c/2 ≤ (goodCount X : ℝ)/X) :
     ∀ᶠ X : ℕ in atTop, ∀ p ∈ primeBand X (1/4) (1/3),
-      (hD.rho 3 * Real.log (5/4))/4 * ((X:ℝ)/(p:ℝ)) ≤ (candidateFiber X p).card := by
-  let c := hD.rho 3 * Real.log (5/4)
-  have hc : 0<c := mul_pos hD.rhoPos (Real.log_pos (by norm_num))
-  have he := (goodCount_tendsto hD).eventually_const_le (show c/2<c by linarith)
+      c/4 * ((X:ℝ)/(p:ℝ)) ≤ (candidateFiber X p).card := by
   obtain ⟨T0,hT0⟩ := eventually_atTop.1 he
   have hpow : Tendsto (fun X : ℕ => (X:ℝ)^(2/3:ℝ)) atTop atTop :=
     (tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop
@@ -361,10 +351,9 @@ theorem candidateFiber_uniform_lower (hD : JointDickmanPremises) :
 
 /-- Positive lower natural density of exponents with at least two distinct
 preimages under n ↦ n+P⁺(n). The constants are intentionally not sharp. -/
-theorem double_density_of_joint_dickman (hP : PrimeEstimates) (hD : JointDickmanPremises) :
+theorem double_density (hP : PrimeEstimates) (hD : TeravainenPremise) :
     ∃ ε : ℝ, 0<ε ∧ ∀ᶠ X : ℕ in atTop, ε≤(doubleCount X:ℝ)/X := by
-  let c := hD.rho 3 * Real.log (5/4)
-  have hc : 0<c := mul_pos hD.rhoPos (Real.log_pos (by norm_num))
+  obtain ⟨c,hc,hgood⟩ := goodCount_lower hD
   let L := Real.log (4/3)
   have hL : 0<L := Real.log_pos (by norm_num)
   have hlim := prime_band_tendsto hP (a:=(1/4:ℝ)) (b:=1/3) (by norm_num) (by norm_num)
@@ -372,7 +361,7 @@ theorem double_density_of_joint_dickman (hP : PrimeEstimates) (hD : JointDickman
     convert hlim using 2; norm_num [L]
   have he := hlim'.eventually_const_le (show L/2<L by linarith)
   refine ⟨c*L/8,by positivity,?_⟩
-  filter_upwards [eventually_ge_atTop (1:ℕ),candidateFiber_uniform_lower hD,he] with X hX hF hsum
+  filter_upwards [eventually_ge_atTop (1:ℕ),candidateFiber_uniform_lower hc hgood,he] with X hX hF hsum
   have hX0 : 0<(X:ℝ) := by exact_mod_cast (show 0<X by omega)
   have hcard := candidate_count_le_doubles hX
   have hcard' : (∑ p ∈ primeBand X (1/4) (1/3), ((candidateFiber X p).card:ℝ)) ≤ doubleCount X := by exact_mod_cast hcard
