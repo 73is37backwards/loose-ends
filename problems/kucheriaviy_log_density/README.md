@@ -1,22 +1,25 @@
-# Critical weighted logarithmic density of primitive sets
+# Weighted logarithmic density of primitive sets
 
 **Source:** [Kucheriaviy (2024), arXiv:2406.05896v1](https://arxiv.org/abs/2406.05896v1), §1.5, fourth question; [JNT (2026)](https://doi.org/10.1016/j.jnt.2025.08.004).\
-**Status:** Proved; the asymptotic of $D_2(N)$, with the finite optimizer and critical window.
+**Status:** Proved; exact critical asymptotic, finite optimizer and moving-parameter phase limits.
 
 ## Statement and result
 
-A set is primitive if no distinct member divides another. Write $h_z(n)=\frac{z^{\Omega(n)}}{n}$, where $\Omega$ counts prime factors with multiplicity. For $z>0$, let $D_z(N)$ be the maximum of $\frac{\sum_{a\in A}h_z(a)}{\sum_{n\le N}h_z(n)}$ over primitive subsets of $\{1,\ldots,N\}$. The source asks for the asymptotic of $D_2(N)$.
+A set is primitive if no distinct member divides another. Let $h_z(n)=z^{\Omega(n)}/n$ ($\Omega$ counts prime factors with multiplicity), and let $D_z(N)$ maximize $\frac{\sum_{a\in A}h_z(a)}{\sum_{n\le N}h_z(n)}$ over primitive subsets of $\{1,\ldots,N\}$. For $z\ge2$, $(N/2,N]$ attains the exact finite maximum. In particular $D_2(N)\sim3\log 2/\log N$, answering the source question.
 
-For every $z\ge2$ and $N\ge1$, the interval $(N/2,N]$ attains the exact finite maximum; in particular, $D_2(N)\sim\frac{3\log 2}{\log N}$.
+For a positive moving weight $z=z_N$, put $T=\log\log N$, $L=\log N/\log 2$, $r=z/2$, and $\sigma=\sqrt{zT}$.
 
-More generally, put $L=\frac{\log N}{\log 2}$ (base-two logarithm). If $z_N>0$ and $L\log\frac{z_N}{2}\to a\in\mathbb R$, then
+- If $zT\to\ell\ge0$, then $D_z(N)\to\max_{k\ge0}e^{-\ell}\ell^k/k!$ (with $0^0=1$).
+- If $z<2$, $zT\to\infty$ and $(1-r)L\to\infty$, write $\lambda=(1-r)\sigma$. If $\lambda\to0$, then $D_z(N)\sim1-r$; if $\lambda\to\infty$, then $\sigma D_z(N)\to1/\sqrt{2\pi}$. If $\lambda\to\lambda_0\in(0,\infty)$, the latter limit is the maximum over $y\in\mathbb R$ of $\int_0^\infty\lambda_0 e^{-\lambda_0 t}\phi(y-t)\,dt$, where $\phi$ is the standard normal density.
+- If $L\log r\to a\in\mathbb R$, then $LD_z(N)\to\max(a,0)+\frac{1}{\int_0^1e^{at}(1-t)^2\,dt}$.
+- If $z$ is bounded away from $2$ above, or $z\to2^+$ with $L\log r\to\infty$, then $D_z(N)\sim1-1/r$ and $1-D_z(N)\sim1/r$.
 
-$$L D_{z_N}(N)\to \max(a,0)+\frac{1}{\int_0^1 e^{at}(1-t)^2\,dt}.$$
+The proof reduces primitive sets to weighted rank layers on small primes; an independent large-prime truncation controls the discarded mass.
 
 ## Prior work
 
-Kucheriaviy's Theorem 7B gives the order $\frac{1}{\log N}$, without the leading constant. [Ahlswede–Khachatrian–Sárközy (2004)](https://doi.org/10.1016/j.jnt.2004.07.011) treat general multiplicative weights: their Proposition and Theorem 4 give lower bounds, not this optimizer. [Vaseghi (2026)](https://doi.org/10.5281/zenodo.24541057) claims a result about the different infinite weighted Erdős sum. No equivalent critical-density result was found.
+The source proves the fixed subcritical asymptotic (Theorem 7A), the critical order (7B) and a supercritical lower bound (7C). [Ahlswede–Khachatrian–Sárközy (2004)](https://doi.org/10.1016/j.jnt.2004.07.011) give lower bounds for general multiplicative weights. The weighted rank argument reconstructs [Harper’s product theorem (1974)](https://doi.org/10.1016/0097-3165(74)90027-2); [Martinevski (2026), Lemma 7.3 and Corollary 7.5](https://hexagonmath.org/2612.10583v1) also use normalized increasing chains, for an infinite Dirichlet measure. [Koukoulopoulos–Lamzouri–Lichtman (2025), Theorem 4.1](https://arxiv.org/abs/2502.09539) give a related order bound. [Kaled (2026)](https://hexagonmath.org/2612.12153v1) studies translated infinite sums, and [Vaseghi (2026)](https://doi.org/10.5281/zenodo.24541057) the different weighted Erdős sum. No equivalent finite moving-density limits were found.
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks the finite maximum unconditionally and the limiting results with explicit published premises. The premises are $\sum_{n\le N}\frac{2^{\Omega(n)}}{n}\sim c(\log N)^3$ for a positive constant $c$ (Lemma 6.2) and $\prod_{p\le N}(1-\frac{1}{p})^{-1}=O(\log N)$ (Lemma 7.1, from Rosser–Schoenfeld), used only for the critical window. All new steps are formalized.
+[Lean](lean/main.lean) checks the finite optimizer and all stated regimes. Explicit published inputs: Kucheriaviy Lemmas 6.2 and 7.1 for the critical window, [Rosser–Schoenfeld (1962), pp. 69–70, (3.17), (3.18), (3.24)](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf#page=7) for prime sums, and the univariate Poisson local limit from [Ouimet (2021), (2.1)–(2.2)](https://doi.org/10.1016/j.jmaa.2021.125033) for positive and infinite limits of $\lambda$. All new steps are formalized; the supercritical regime bounded away from two is premise-free.
