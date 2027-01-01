@@ -1,11 +1,11 @@
 # Generalized Hosoya stars of arbitrary length
 
 **Source:** [Flórez–Higuita–Junes, 2014, Section 5, Open Questions 1–2 and Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL17/Florez/florez3.pdf).\
-**Status:** Refuted; Questions 1–2 answered. He previously settled Question 2 and refuted Conjecture 13.
+**Status:** Refuted; Questions 1–2 answered. Zixuan He previously settled Question 2 and refuted Conjecture 13.
 
 ## Statement and result
 
-The generalized Hosoya triangle has entries $G_mG_n$ for a Fibonacci recurrence with arbitrary integer initial terms. For a star of length $s+1$, divide each of its two stride triples by its adjacent GCD ($g$ and $h$), writing their normalized terms as $X_0,X_1,X_2$ and $Y_0,Y_1,Y_2$.
+The generalized Hosoya triangle has entries $G_mG_n$ for a Fibonacci recurrence with arbitrary integer initial terms. Write $G_i$ for the terms of the recurrence, with $G_1,G_2$ not both zero. A star of length $s+1$ ($s\ge1$, $m\ge1$, $n\ge2s+1$) has stride triples $x_i=G_{m+is}$ and, in the opposite direction, $y_i=G_{n-is}$, for $i=0,1,2$. Put $g=\gcd(x_0,x_1)$, $h=\gcd(y_0,y_1)$, $X_i=x_i/g$ and $Y_i=y_i/h$.
 
 The two triangle GCDs are exactly $gh\gcd(X_2,Y_2,L_s^2)$ and $gh\gcd(X_0,Y_0,L_s^2)$, where $L_s$ is the Lucas number. Their equality has a prime-by-prime characterization, and their common value is $gh\gcd(X_0,Y_0,L_s)$ whenever equal. No single positive modulus of the form proposed in Conjecture 13 works at any length. Even restricting its condition to endpoints does not repair it in general.
 

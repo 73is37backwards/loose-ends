@@ -27,6 +27,13 @@ def check(limit):
             out.append((p, e))
         return out
 
+    def obstruction_holds(n):
+        """For even n: e+1 divides the square part of the odd part, e = v_2(n)."""
+        fs = factors(n)
+        e = next(e for p, e in fs if p == 2)
+        v2 = prod(p ** (2 * (a // 2)) for p, a in fs if p != 2)
+        return v2 % (e + 1) == 0
+
     tau = [0] + [prod(e + 1 for _, e in factors(n)) for n in range(1, limit + 1)]
     is_tau = [False] + [n % tau[n] == 0 for n in range(1, limit + 1)]
     odd_ancestor = [False] * (limit + 1)
@@ -50,15 +57,14 @@ def check(limit):
             odd_descendants += odd_ancestor[n]
         elif odd_ancestor[n]:
             even_descendants += 1
-            e = next(e for p, e in fs if p == 2)
-            v2 = prod(p ** (2 * (a // 2)) for p, a in fs if p != 2)
-            assert v2 % (e + 1) == 0
+            assert obstruction_holds(n)
     if limit >= 180:
-        # Positive witness and a mutant of the obstruction test.
+        # Positive witnesses, and a negative control for the obstruction test.
         assert is_tau[9] and is_tau[36] and is_tau[180]
         assert odd_ancestor[36] and odd_ancestor[180]
         assert is_tau[8] and not odd_ancestor[8]
-        assert 1 % (3 + 1) != 0
+        # 8 has no odd ancestor, and the same test must reject it.
+        assert obstruction_holds(36) and not obstruction_holds(8)
     print(f"Checked n <= {limit}: {sum(is_tau)} tau numbers, {edges} direct generator edges.")
     print(f"Odd-ancestor descendants: {odd_descendants} odd, {even_descendants} even.")
     print("Odd part square and even-descendant divisibility: PASS.")

@@ -1,7 +1,7 @@
 # Zelinsky: anti-tau numbers outnumber tau numbers
 
 **Source:** [J. Zelinsky, Conjecture 56 (2002)](https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf).\
-**Status:** Proved; under study by the maintainer.
+**Status:** Proved.
 
 ## Statement and result
 
