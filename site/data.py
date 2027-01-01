@@ -5,6 +5,7 @@ Nothing is written before all of it is right.
 """
 import hashlib, json, os, re, tempfile
 from pathlib import Path
+from tex import mathml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -247,8 +248,25 @@ def held(errors):
         out[s] = why
     return out
 
+def plain(t):
+    """a title or a result in words: a simple formula stays, and one that would read wrong without its layout becomes three dots"""
+    def words(m):
+        h = mathml(m[1])
+        return "…" if re.search(r"<m(sup|sub|subsup|frac|sqrt|root|under|over|underover|table)\b", h) else re.sub(r"<[^>]+>|[\u2061-\u2064\u200b]", "", h)
+    t = re.sub(r"\$([^$]+)\$", words, re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t))
+    return re.sub(r"\s+", " ", re.sub(r"[*`\\$]", "", t).replace("|", "∣")).strip()
+
+def short(t, n):
+    return t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+def answer(s, own, later):
+    """what stands in for the answer of a problem until somebody writes it: its line in results.txt, or the later result that extends it"""
+    t = own[s]["result"] if s in own else f"This is an earlier step of {plain(readme(later[s][0], [])['title'])}."
+    return re.sub(r"\s+", " ", re.sub(r"\$[^$]*\$", lambda m: m[0].replace(" | ", r" \mid "), t).replace(" | ", " ∣ "))
+
 def waiting():
-    """the problems that the site does not know yet and that nobody keeps off it. add.py brings them in"""
+    """the problems that have no line in problems.txt and answers.txt, and that nobody keeps off the site. They are shown with what the
+    repository says of them, and what it does not say (who asked, the year, the field) is left empty: it is never guessed"""
     return sorted({p.parent.name for p in ROOT.glob("problems/*/README.md")} - set(table("problems.txt", [])) - set(table("answers.txt", [])) - set(held([])))
 
 def load():
@@ -296,10 +314,18 @@ def load():
         errors.append(f"results.txt: no line for {s}")
     # Draft rows can skip selected editorial checks, but still must be valid data.
     D = set(drafts())
+    brief = [s for s in waiting() if s in own or s in later]
+    for s in brief:
+        try:
+            P[s] = [None, "-", "-", short(plain(readme(s, [])["title"]), LIMIT["question"])]
+            A[s] = [answer(s, own, later)]
+        except Exception as x:
+            errors.append(f"problems/{s}: {type(x).__name__}: {x}")
+        D.add(s)
     for s in sorted(folders & set(P) & set(A)):
         field, year, who, q = P[s]
         at = f"problems.txt: {s}"
-        if field not in FIELDS:
+        if field not in FIELDS and s not in brief:
             errors.append(f"{at}: the field {field!r} has no colour; the fields are {', '.join(FIELDS)}")
         if year != "-" and not re.fullmatch(r"1[5-9]\d\d|20\d\d", year):
             errors.append(f"{at}: the year is {year!r}")
@@ -318,7 +344,7 @@ def load():
                 errors.append(f"{f}: {s}: plain words only, without TeX or Markdown: {x!r}")
         d = meta[s] = dict(
             slug=s, field=field, year=int(year) if year.isdigit() else None,
-            who=who, q=q, short=A[s][0], obj=s if s in G else COMMON,
+            who=who, q=q, short=A[s][0], obj=s if s in G else COMMON, brief=s in brief, auto=s in D,
             **readme(s, errors),
         )
         if who == "-" and s not in D:

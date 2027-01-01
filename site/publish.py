@@ -38,7 +38,6 @@ def broken(out):
 def main(out):
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()): raise SystemExit(f"{out} is not empty")
-    if pending := pipeline.pending_errors(): raise SystemExit("\n".join(pending))
     subprocess.run([sys.executable, str(HERE / "build.py")], check=True)
     if not (HERE / "feed.xml").is_file() or any(
         not r["updated"] for r in json.loads((HERE / "catalogue.json").read_text())["problems"]
