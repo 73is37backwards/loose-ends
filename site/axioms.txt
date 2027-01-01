@@ -780,7 +780,12 @@ TauSupport.no_fixed_support: Classical.choice, Quot.sound, propext
 TrailingZeros.conjecture26_refuted: Classical.choice, Quot.sound, propext
 TrailingZeros.eta_exact: Classical.choice, Quot.sound, propext
 TrailingZeros.ordinary_eta_exact: Classical.choice, Quot.sound, propext
+TransitiveSaturation.avoidingOrder_le: Classical.choice, Quot.sound, propext
+TransitiveSaturation.classicalMaximum_witness: Classical.choice, Quot.sound, propext
 TransitiveSaturation.maximalFamily: Classical.choice, Quot.sound, propext
+TransitiveSaturation.problem24_five: Classical.choice, Quot.sound, propext
+TransitiveSaturation.problem24_literal_three: Quot.sound, propext
+TransitiveSaturation.problem24_refuted: Classical.choice, Quot.sound, propext
 TruncatedHilbert.eventually_exists_small_hilbert: Classical.choice, Quot.sound, propext
 TruncatedHilbert.exists_family: Classical.choice, Quot.sound, propext
 TruncatedHilbert.not_exponential_total_variation: Classical.choice, Quot.sound, propext

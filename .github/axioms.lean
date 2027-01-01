@@ -277,6 +277,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms EdgeOrderedDiamond.ordered_diamond_asymptotic
 
 #print axioms TransitiveSaturation.maximalFamily
+#print axioms TransitiveSaturation.avoidingOrder_le
+#print axioms TransitiveSaturation.classicalMaximum_witness
+#print axioms TransitiveSaturation.problem24_refuted
+#print axioms TransitiveSaturation.problem24_five
+#print axioms TransitiveSaturation.problem24_literal_three
 
 #print axioms OrderedDiamondFamily.figure1_classification
 
