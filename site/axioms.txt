@@ -31,6 +31,8 @@ Cameron.Main.primitive_nonschurian_cameron_sandwich: Classical.choice, Quot.soun
 Cameron.VertexCounts.johnson_intermediate_count: Classical.choice, Quot.sound, propext
 Chouinard.chouinard: Classical.choice, Quot.sound, propext
 Chouinard.chouinard_unbounded: Classical.choice, Quot.sound, propext
+Chouinard.least_unbounded_index: Classical.choice, Quot.sound, propext
+Chouinard.no_small_index_large_graph: Classical.choice, Quot.sound, propext
 Clique610.erdos610_first_question: Classical.choice, Quot.sound, propext
 Clique610.erdos610_sqrt_log_bound: Classical.choice, Quot.sound, propext
 Clique610.erdos610_transversal_explicit: Classical.choice, Quot.sound, propext

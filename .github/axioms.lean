@@ -1009,3 +1009,5 @@ import problems.avkhadiev_hardy_problem8.lean.main
 -- Chouinard: mixed graphical t-wise balanced designs
 #print axioms Chouinard.chouinard
 #print axioms Chouinard.chouinard_unbounded
+#print axioms Chouinard.no_small_index_large_graph
+#print axioms Chouinard.least_unbounded_index

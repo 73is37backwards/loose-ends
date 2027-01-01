@@ -1,18 +1,20 @@
 # Chouinard's graphical t-wise balanced designs
 
 **Source:** [Chee (1991), Conjecture 1, p. 206](https://ymchee66.github.io/home/PDF/graphical34.pdf#page=6), recording Chouinard's conjecture circulated around 1983.\
-**Status:** Refuted (mixed block sizes).
+**Status:** Refuted (mixed block sizes; sharp minimum index).
 
 ## Statement and result
 
-A graphical $t$-wise balanced design is a family of subsets (blocks) of the edges of a complete graph, invariant under relabeling its vertices, with each $t$-edge set in exactly $\lambda$ blocks. Chouinard conjectured that for fixed $\lambda$ there are only finitely many simple nontrivial designs with $t>1$.
+A graphical $t$-wise balanced design is a family of subsets (blocks) of the edges of a complete graph, invariant under vertex relabeling, with each $t$-edge set in exactly $\lambda$ blocks. Chouinard conjectured finiteness for each fixed $\lambda$ in the simple nontrivial case with $2\le t\le N$, where $N$ is the number of edges.
 
-For every $n\ge6$, put $N=\binom{n}{2}$ and $t=N-9$. Take the complements of all seven-edge graphs containing a $K_4$ and all eight-edge graphs not containing one. Every $t$-edge set belongs to exactly nine blocks. Both block sizes $t+1$ and $t+2$ occur, neither level is complete, and no block is repeated. Each four-clique in a nine-edge complement contributes three seven-edge sets and excludes three eight-edge sets; distinct four-cliques have at least nine edges in their union, so there is no double counting. Thus the fixed index $\lambda=9$ gives infinitely many designs, even with unbounded strength.
+The least positive index allowing infinitely many such designs is exactly $9$. For every $n\ge6$, put $N=\binom{n}{2}$ and $t=N-9$. Take the complements of seven-edge graphs containing a $K_4$ and eight-edge graphs not containing one. Each $t$-edge set lies in nine blocks; both sizes occur, neither level is complete, and no block is repeated.
+
+Conversely, sufficiently large designs have $q=N-t\le\lambda$. For $\lambda<9$, matching and weighted incidence equations reduce the remaining cases to graph classes with at most six edges, checked against rows with at most seven edges. The certificate excludes every such case, giving an explicit vertex cutoff for each smaller index.
 
 ## Prior work
 
-[Chouinard–Kramer–Kreher (1983)](https://doi.org/10.1016/0012-365X(83)90117-6) classified indices one and two. [Chee (2026), Theorem 1.1 and §6](https://arxiv.org/abs/2608.21846v1) proved finiteness for uniform block size and stated that the mixed case remained open. Our construction uses two different sizes; it does not contradict the uniform theorem. No earlier equivalent construction was found in the priority searches of 1 January 2027.
+[Chouinard–Kramer–Kreher (1983)](https://doi.org/10.1016/0012-365X(83)90117-6) classified indices one and two. [Chouinard (1996)](https://doi.org/10.1016/0012-365X(95)00117-F) bounded the vertex count for fixed strength and index. [Chee (2026), Theorem 1.1 and §6](https://arxiv.org/abs/2608.21846v1) proved finiteness for uniform block size and left mixed sizes open. We use the full-star descent from 1983 and Chee's three-size test graph, and reconstruct a vertex bound. No earlier equivalent sharp result was found in the priority searches of 1 January 2027.
 
 ## Verification and files
 
-[Lean](lean/main.lean) proves the complete construction, its graphical invariance, exact index, nontriviality and unbounded strength, with no external mathematical premises.
+[Lean](lean/main.lean) proves the counterexamples, explicit vertex cutoff and sharp minimum index, including the graph representative coverage and all finite arithmetic certificates, with no external mathematical premises.
