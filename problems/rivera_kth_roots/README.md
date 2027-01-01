@@ -6,7 +6,7 @@
 
 ## Statement and result
 
-Let $T_k(c)$ be the sum of the signs of permutations of $c$ elements whose $k$-th power is the identity. If $T_k(c)=0$ and $c\ge2$, then $c(c-1)$ divides $k$, as Rivera conjectured for even $k$; for odd $k$ the count is never zero. The paper gives a formula for the exact power of a prime dividing $T_k(c)$.
+Let $T_k(c)$ be the sum of the signs of permutations of $c$ elements whose $k$-th power is the identity. If $T_k(c)=0$ and $c\ge2$, then $c(c-1)$ divides $k$, as Rivera conjectured for even $k$; for odd $k$ the count is never zero. For a prime $p$ with $c\equiv0$ or $1\pmod{p^{v_p(k)+1}}$, where $v_p$ is the $p$-adic valuation, the paper gives a formula for the exact power of $p$ dividing $T_k(c)$.
 
 ## Prior work
 

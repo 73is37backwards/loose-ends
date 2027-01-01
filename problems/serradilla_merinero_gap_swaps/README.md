@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-A static criterion is necessary and sufficient for an entire large-gap swap orbit to remain numerical and reach its canonical terminal set. For fixed $k\ge3$, the count of type-A obstructions has sharp order $\Theta_k(g^{k-2})$, also on the natural domain. This answers the growth question as a polynomial order for fixed $k$; it is not an exact polynomial formula.
+A static criterion is necessary and sufficient for an entire large-gap swap orbit to remain numerical and reach its canonical terminal set. Let $g$ be the genus (number of gaps) and $F_1>F_2>\cdots$ the gaps. A type-A obstruction is a numerical semigroup with $2F_k\in\{F_1,\ldots,F_{k-1}\}$; the natural domain is the condition $m\le g-k+1$ on the multiplicity $m$. For fixed $k\ge3$, the number of genus-$g$ type-A obstructions has sharp order $\Theta_k(g^{k-2})$, also on the natural domain. This answers the growth question as a polynomial order for fixed $k$; it is not an exact polynomial formula.
 
 ## Prior work
 
