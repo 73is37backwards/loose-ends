@@ -1,5 +1,6 @@
 module
 
+import problems.vasilyev_harmonic_hyperplanes.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
@@ -1013,3 +1014,6 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AffineBlocking.General.exists_line_free
 #print axioms AffineBlocking.General.exists_line_free_mod4
 #print axioms AffineBlocking.General.prime_blocker
+
+-- Vasilyev: global harmonic functions on affine hyperplane arrangements
+#print axioms VasilyevReflection.harmonic_arrangement_classification_operator

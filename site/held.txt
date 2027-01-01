@@ -11,3 +11,4 @@ alesker_zonoid_moments | awaiting maintainer review
 hollom_portier_souza_near_critical | awaiting maintainer review
 calbet_zero_link_turan | awaiting maintainer review
 kovacs_affine_blocking | Keep off website pending maintainer review.
+vasilyev_harmonic_hyperplanes | Held from website pending the maintainer’s review.
