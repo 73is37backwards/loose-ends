@@ -1015,7 +1015,6 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
 
--- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
 -- Kovács: affine line-blocking sets
 #print axioms AffineBlocking.General.exists_blocker
 #print axioms AffineBlocking.General.exists_blocker_exact
@@ -1078,5 +1077,5 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
 
--- Erdős–Erdélyi: strict Markov gap for zero-free polynomials
+-- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
 #print axioms MarkovGap.erdos_markov_gap
