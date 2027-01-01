@@ -306,6 +306,21 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms FiniteFO.component_semantics
 #print axioms FiniteFO.finite_family_saturation_periodicity
 #print axioms FiniteFO.ordinary_FO_sparse_periodicity
+#print axioms FiniteFO.edgeCount_eq_edgeFinset
+#print axioms FiniteFO.component_edges_eq_edgeCount
+#print axioms FiniteFO.union_vertex_count
+#print axioms FiniteFO.union_edge_count
+#print axioms FiniteFO.exists_component_decomposition
+#print axioms FiniteFO.denotes_equiv
+#print axioms FiniteFO.decompose_graph
+#print axioms FiniteFO.realize_graph
+#print axioms FiniteFO.simpleGraph_FO_sparse_periodicity
+#print axioms FiniteFO.denotes_graphFamilySaturation
+#print axioms FiniteFO.simpleGraph_finite_family_saturation_periodicity
+#print axioms FiniteFO.exists_minimum_saturated
+#print axioms FiniteFO.finite_sparse_slopes
+#print axioms FiniteFO.finite_family_sparse_slopes
+#print axioms FiniteFO.calbet_freschi_remark4
 
 #print axioms PiecewiseRamsey.rational_reconfiguration_criterion
 #print axioms PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path

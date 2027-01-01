@@ -253,12 +253,27 @@ FibStride.allPowersSuitableSign: Classical.choice, Quot.sound, propext
 FibStride.finiteFailures: Classical.choice, Quot.sound, propext
 FibStride.signedStrideInfinite: Classical.choice, Quot.sound, propext
 FibStride.signedStrideInfinite_odd: Classical.choice, Quot.sound, propext
+FiniteFO.calbet_freschi_remark4: Classical.choice, Quot.sound, propext
+FiniteFO.component_edges_eq_edgeCount: Classical.choice, Quot.sound, propext
 FiniteFO.component_semantics: Classical.choice, Quot.sound, propext
+FiniteFO.decompose_graph: Classical.choice, Quot.sound, propext
+FiniteFO.denotes_equiv: Quot.sound, propext
+FiniteFO.denotes_graphFamilySaturation: Classical.choice, Quot.sound, propext
 FiniteFO.denotes_saturation: Classical.choice, Quot.sound, propext
+FiniteFO.edgeCount_eq_edgeFinset: Classical.choice, Quot.sound, propext
+FiniteFO.exists_component_decomposition: Classical.choice, Quot.sound, propext
+FiniteFO.exists_minimum_saturated: Classical.choice, Quot.sound, propext
 FiniteFO.finite_family_saturation_periodicity: Classical.choice, Quot.sound, propext
+FiniteFO.finite_family_sparse_slopes: Classical.choice, Quot.sound, propext
+FiniteFO.finite_sparse_slopes: Classical.choice, Quot.sound, propext
 FiniteFO.formula_agrees: Classical.choice, Quot.sound, propext
 FiniteFO.graph_sparse_periodicity: Classical.choice, Quot.sound, propext
 FiniteFO.ordinary_FO_sparse_periodicity: Classical.choice, Quot.sound, propext
+FiniteFO.realize_graph: Classical.choice, Quot.sound, propext
+FiniteFO.simpleGraph_FO_sparse_periodicity: Classical.choice, Quot.sound, propext
+FiniteFO.simpleGraph_finite_family_saturation_periodicity: Classical.choice, Quot.sound, propext
+FiniteFO.union_edge_count: Classical.choice, Quot.sound, propext
+FiniteFO.union_vertex_count: Classical.choice, Quot.sound, propext
 FreimanLocal.density34_exact: Classical.choice, Quot.sound, propext
 FreimanLocal.density58_exact: Classical.choice, Quot.sound, propext
 FreimanLocal.freiman_local_density: Classical.choice, Quot.sound, propext
