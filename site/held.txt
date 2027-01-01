@@ -10,4 +10,6 @@ pomerance_prime_support | Held from website pending the maintainer’s review.
 alesker_zonoid_moments | awaiting maintainer review
 hollom_portier_souza_near_critical | awaiting maintainer review
 calbet_zero_link_turan | awaiting maintainer review
+kovacs_affine_blocking | Keep off website pending maintainer review.
+kucheriaviy_log_density | awaiting maintainer review
 erdos_fejes_toth_two_nearest | Held from website pending the maintainer’s review.
