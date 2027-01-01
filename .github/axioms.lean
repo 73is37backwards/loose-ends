@@ -1,9 +1,13 @@
 module
 
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
-
+import problems.erdos_nathanson_minimal_representations.lean.main
+import problems.kucheriaviy_log_density.lean.main
+import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
+import problems.chouinard_graphical_balanced.lean.main
+import problems.klee_universal_simplex_sections.lean.main
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
@@ -138,6 +142,7 @@ import problems.erdos_0610.lean.main
 import problems.steinerberger_sphere_sequence.lean.main
 
 import problems.avkhadiev_hardy_problem8.lean.main
+import problems.kpz_busemann_petty_ovr.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -1006,6 +1011,47 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Kovács: affine line-blocking sets
+#print axioms AffineBlocking.General.exists_blocker
+#print axioms AffineBlocking.General.exists_blocker_exact
+#print axioms AffineBlocking.General.exists_blocker_mod4
+#print axioms AffineBlocking.General.exists_line_free
+#print axioms AffineBlocking.General.exists_line_free_mod4
+#print axioms AffineBlocking.General.prime_blocker
+
+-- Kucheriaviy §1.5: exact critical logarithmic density and the transition window
+#print axioms Kucheriaviy.Dz_eq_top
+#print axioms Kucheriaviy.critical_Dz_limit
+#print axioms Kucheriaviy.critical_window_Dz
+#print axioms Kucheriaviy.moving_phase_poisson
+#print axioms Kucheriaviy.moving_phase_lambda_zero
+#print axioms Kucheriaviy.moving_phase_lambda_finite
+#print axioms Kucheriaviy.moving_phase_lambda_infinite
+#print axioms Kucheriaviy.moving_phase_critical
+#print axioms Kucheriaviy.moving_phase_supercritical_away
+#print axioms Kucheriaviy.moving_phase_supercritical_near
+
+-- Klee, Problem K22: universal simplex sections
+#print axioms KleeSimilarity.exact_proper_simplex_similarity_dimension
+#print axioms KleeSimilarity.cube_general_facet_bound
+#print axioms KleeSimilarity.every_vertex_simplex_cube
+#print axioms KleeSimilarity.vertex_simplex_universal_lower
+
+-- Chouinard: mixed graphical t-wise balanced designs
+#print axioms Chouinard.chouinard
+#print axioms Chouinard.chouinard_unbounded
+#print axioms Chouinard.no_small_index_large_graph
+#print axioms Chouinard.least_unbounded_index
+
+-- Erdős–Nathanson (1987), minimal bases with divergent representation counts
+#print axioms MinimalBasis.minimal_basis_many_reps
+#print axioms MinimalBasis.order_three
+#print axioms MinimalBasis.order_four
+
+-- KPZ: outer-volume-ratio comparison for unconditional bodies
+#print axioms KPZ.square_counterexample
+#print axioms KPZ.no_absolute_multiplier
 
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
