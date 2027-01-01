@@ -12,8 +12,8 @@ open scoped Topology
 universe u
 
 /-- Actual sequences of finite simple graphs, including varying vertex types.
-The degree and diameter assumptions are deliberately upper bounds, stronger
-than the exact degree and diameter assumptions of the source problem. -/
+The degree and diameter assumptions are only upper bounds, weaker than the
+exact ones of the source problem, so the theorem covers more graphs. -/
 theorem graph_asymptotic_golden_bound {d : ℕ} (hd : 3≤d) {c : ℝ} (hc : 0<c)
     (V : ℕ → Type u) [∀ j, Fintype (V j)]
     (G : ∀ j, SimpleGraph (V j)) [∀ j, DecidableRel (G j).Adj] (k : ℕ → ℕ)
