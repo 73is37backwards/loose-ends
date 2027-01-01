@@ -5,7 +5,7 @@
 
 ## Statement and result
 
-For a finite first-order sentence defining a class of finite simple graphs, the minimum edge count below a cutoff $n-B$ eventually follows an exact affine rule on each applicable residue class. On other classes every admissible graph has at least $n-B$ edges; there may be no admissible graph. Ordinary finite-family saturation has only finitely many possible sparse slopes.
+For a finite first-order sentence defining a class of finite simple graphs, the minimum edge count below a cutoff $n-B$ eventually follows an exact affine rule on each applicable residue class. On other classes every admissible graph has at least $n-B$ edges; there may be no admissible graph. For saturation by a fixed finite family of graphs, only finitely many sparse slopes are possible.
 
 ## Prior work
 
