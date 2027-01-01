@@ -1,7 +1,7 @@
 module
 
 import problems.erdos_gpf_exponent_irrationality.lean.main
-
+import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
@@ -142,6 +142,7 @@ import problems.erdos_0610.lean.main
 import problems.steinerberger_sphere_sequence.lean.main
 
 import problems.avkhadiev_hardy_problem8.lean.main
+import problems.kpz_busemann_petty_ovr.lean.main
 
 #print axioms Erdos727.erdos_727_k_2
 #print axioms Erdos727.statement
@@ -1042,6 +1043,16 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Chouinard.chouinard_unbounded
 #print axioms Chouinard.no_small_index_large_graph
 #print axioms Chouinard.least_unbounded_index
+
+-- Erdős–Nathanson (1987), minimal bases with divergent representation counts
+#print axioms MinimalBasis.minimal_basis_many_reps
+#print axioms MinimalBasis.order_three
+#print axioms MinimalBasis.order_four
+
+-- KPZ: outer-volume-ratio comparison for unconditional bodies
+#print axioms KPZ.square_counterexample
+#print axioms KPZ.no_absolute_multiplier
+
 
 -- Erdős, shifted greatest-prime-factor irrationality (1957)
 #print axioms ErdosGPF.erdos_1957_gpf_exponent
