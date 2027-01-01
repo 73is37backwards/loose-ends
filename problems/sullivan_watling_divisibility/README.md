@@ -13,4 +13,6 @@ The original characterization and interval bounds are the starting point. The pr
 
 ## Verification and files
 
+For Conjecture 6.6, the Lean theorem `infinite66` states only that arbitrarily large $N$ with $420\nmid N$ have $v(N)>0.45N$, which refutes it; the stronger $7\nmid N$ form is stated in the paper.
+
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/paper.pdf) · [Extrema paper (archived)](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/sullivan_watling_divisibility/extrema.pdf) · [Lean](lean/) · [Archived technical notes and original checked sources](https://github.com/73is37backwards/loose-ends/tree/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/sullivan_watling_divisibility/notes) · [Checks](scripts/)

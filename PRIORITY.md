@@ -35,7 +35,7 @@ Search by the original authors and question number, arXiv identifier (with and w
 | [Open Math Results](https://github.com/kolinhuang0427/open-math-results) | Exact question identifiers and proof files. |
 | [Rethlas results](https://github.com/frenzymath/Rethlas_results) | Manuscript index and associated research papers. |
 | [AIM](https://github.com/MColbrook/AIM) | Resolution archive and reviews, especially analysis/operator theory. |
-| [Kiwi Math](https://github.com/aadrianvv/kiwi-math-slopdrop) | Full problem tree, proof files, companion results, dated review reports and earliest commits. |
+| Kiwi Math (aadrianvv/kiwi-math-slopdrop) | No longer public (checked 1 January 2027). |
 | [Truth Mines](https://github.com/tomato414941/truth-mines) | Open and closed PRs, formal statements and first proof commits. |
 | [mxym/math](https://github.com/mxym/math) | Research directories, PRs and exact theorem statements. |
 | [MathNotSlop](https://github.com/alexlegeartis/MathNotSlop) | Results tree, source proof files and earliest commits; check related partial and complete statements. |
