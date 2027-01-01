@@ -1,7 +1,7 @@
 # The two-nearest distance sum and three-point paths
 
-**Source:** [Erdős–Fejes Tóth (1956), p. 189](https://www.renyi.hu/~p_erdos/1956-16.pdf#page=5).\
-**Status:** Proved for the two-neighbour sum and the explicitly asked three-point path case.
+**Source:** [Erdős–Fejes Tóth (1956), p. 189](https://www.renyi.hu/~p_erdos/1956-16.pdf#page=5); [archived copy](https://real.mtak.hu/200427/).\
+**Status:** Proved for the two-neighbour sum and for three-point paths, the first open case of the path question.
 
 ## Statement and result
 
@@ -10,7 +10,7 @@ In a closed bounded Jordan-measurable planar set of positive area $T$, place $n$
 $$\lim_{n\to\infty}\frac{S'_n}{\sqrt n}=\sqrt{\frac{2T}{\sqrt3}},\qquad
 \lim_{n\to\infty}\sqrt n\,L_n^{(3)}=2\sqrt{\frac{2T}{\sqrt3}}.$$
 
-At each point shift a disk of radius $(a_i+b_i)/4$ away from its nearest neighbour by $(b_i-a_i)/4$. The disks have disjoint interiors, including in the case of ties. Applying the authors' packing inequality on expanded squares and then Jordan approximation gives the upper bound. Separated triangular-lattice configurations give equality asymptotically. The shortest three-point path equals $\min_i(a_i+b_i)$. Paths with four or more vertices are not settled. Suprema avoid assuming attainment. Both limits vanish for infinite Jordan-null sets.
+At each point shift a disk of radius $(a_i+b_i)/4$ away from its nearest neighbour by $(b_i-a_i)/4$. The disks have disjoint interiors, including in the case of ties. Applying L. Fejes Tóth's packing inequality on expanded squares and then Jordan approximation gives the upper bound. Separated triangular-lattice configurations give equality asymptotically. The shortest three-point path equals $\min_i(a_i+b_i)$. Paths with four or more vertices are not settled. Suprema avoid assuming attainment. Both limits vanish for infinite compact sets of Jordan content zero.
 
 For the directed two-neighbour Riesz energy $E_s=\sum_i(a_i^{-s}+b_i^{-s})$, Jensen's inequality gives the sharp limit of the infimum ($s>0$), or supremum ($-1\le s<0$), of $n^{-1-s/2}E_s$: $2(2T/\sqrt3)^{-s/2}$.
 
@@ -20,4 +20,4 @@ The 1956 paper proves the one-neighbour result and leaves both assertions above 
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks the shifted disks, localization, exact three-point path reduction and both asymptotic limits, and [the Riesz constants](lean/Riesz.lean). The Jordan hypothesis is expressed by finite inner and outer square content. The explicit published premises are the separation asymptotic (1956, equation (1), p. 185) and the disk packing inequality (equation (4), p. 186).
+[Lean](lean/main.lean) checks the shifted disks, localization, exact three-point path reduction and both asymptotic limits, and [the Riesz constants](lean/Riesz.lean). The Jordan hypothesis is expressed by finite inner and outer square content. The explicit published premises are two results of L. Fejes Tóth quoted in the 1956 paper: the separation asymptotic (equation (1), p. 185) and the disk packing inequality (equation (4), p. 186).
