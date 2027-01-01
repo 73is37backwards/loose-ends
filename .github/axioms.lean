@@ -1,5 +1,7 @@
 module
 
+import problems.ulam_schreier_symmetric_subgroups.lean.main
+
 import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
@@ -1046,3 +1048,12 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms MinimalBasis.minimal_basis_many_reps
 #print axioms MinimalBasis.order_three
 #print axioms MinimalBasis.order_four
+
+-- Ulam–Schreier, corrected Scottish Book Problem 22
+#print axioms UlamSchreier.kunen_of_allSymmetricGenerated
+#print axioms UlamSchreier.allSymmetricGenerated_of_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_real_iff_finsupp
+#print axioms UlamSchreier.real_allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.real_subgroup_sigma_iff_kunen
+#print axioms UlamSchreier.literal_problem22_negative

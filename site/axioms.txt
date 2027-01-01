@@ -769,6 +769,13 @@ TruncatedHilbert.not_exponential_total_variation: Classical.choice, Quot.sound, 
 Txgraffiti3.exists_regular_counterexample: Classical.choice, Quot.sound, propext
 Txgraffiti3.main: Classical.choice, Quot.sound, propext
 Txgraffiti3.not_statement: Classical.choice, Quot.sound, propext
+UlamSchreier.allSymmetricGenerated_iff_kunen: Classical.choice, Quot.sound, propext
+UlamSchreier.allSymmetricGenerated_of_kunen: Classical.choice, Quot.sound, propext
+UlamSchreier.allSymmetricGenerated_real_iff_finsupp: Classical.choice, Quot.sound, propext
+UlamSchreier.kunen_of_allSymmetricGenerated: Classical.choice, Quot.sound, propext
+UlamSchreier.literal_problem22_negative: Classical.choice, Quot.sound, propext
+UlamSchreier.real_allSymmetricGenerated_iff_kunen: Classical.choice, Quot.sound, propext
+UlamSchreier.real_subgroup_sigma_iff_kunen: Classical.choice, Quot.sound, propext
 UniqueDiamond.actual_count_formula: Classical.choice, Quot.sound, propext
 UniqueDiamond.conjecture11: Classical.choice, Quot.sound, propext
 UniqueDiamond.copyEquivActual: Classical.choice, Quot.sound, propext

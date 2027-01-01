@@ -15,3 +15,4 @@ kucheriaviy_log_density | awaiting maintainer review
 klee_universal_simplex_sections | awaiting maintainer review
 chouinard_graphical_balanced | awaiting maintainer review
 erdos_nathanson_minimal_representations | awaiting maintainer review
+ulam_schreier_symmetric_subgroups | Held from website pending the maintainer’s review.
