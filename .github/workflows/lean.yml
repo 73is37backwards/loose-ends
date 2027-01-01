@@ -20,7 +20,7 @@ jobs:
       # With Mathlib inside, four copies filled the 10 GB of GitHub, main lost its copy, and every
       # pull request compiled all the proofs again, for an hour. Lake looks at the sums of the files, so
       # an old copy only saves work: what changed, and all that imports it, is compiled.
-      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: github.event_name != 'schedule'
         with:
           path: .lake/build
@@ -30,7 +30,7 @@ jobs:
       - name: Forget the proofs that are gone
         run: python3 .github/orphans.py
 
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         id: lean
         with:
           use-github-cache: false
@@ -62,7 +62,7 @@ jobs:
           retention-days: 7
 
       # Also after a mistake in one proof: the others need not be compiled again.
-      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ !cancelled() && steps.lean.outcome != 'skipped' }}
         with:
           path: .lake/build
