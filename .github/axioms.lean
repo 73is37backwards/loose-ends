@@ -1,6 +1,7 @@
 module
 
 import problems.erdos_erdelyi_markov_gap.lean.main
+import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
@@ -1014,6 +1015,18 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms AffineBlocking.General.exists_line_free
 #print axioms AffineBlocking.General.exists_line_free_mod4
 #print axioms AffineBlocking.General.prime_blocker
+
+-- Kucheriaviy §1.5: exact critical logarithmic density and the transition window
+#print axioms Kucheriaviy.Dz_eq_top
+#print axioms Kucheriaviy.critical_Dz_limit
+#print axioms Kucheriaviy.critical_window_Dz
+#print axioms Kucheriaviy.moving_phase_poisson
+#print axioms Kucheriaviy.moving_phase_lambda_zero
+#print axioms Kucheriaviy.moving_phase_lambda_finite
+#print axioms Kucheriaviy.moving_phase_lambda_infinite
+#print axioms Kucheriaviy.moving_phase_critical
+#print axioms Kucheriaviy.moving_phase_supercritical_away
+#print axioms Kucheriaviy.moving_phase_supercritical_near
 
 -- Erdős–Erdélyi: strict Markov gap for zero-free polynomials
 #print axioms MarkovGap.erdos_markov_gap
