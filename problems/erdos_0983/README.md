@@ -29,4 +29,4 @@ The tools are known: the random hypergraph method of [Paterson–Stinson–Wei (
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks all the limits above. Two published estimates are explicit premises: [Erdős–Nicolas (1981), Proposition 3](https://www.renyi.hu/~p_erdos/1981-34.pdf), on integers with many prime factors, and [Mertens (1874), (13)](https://doi.org/10.1515/crll.1874.78.46). The fixed-exponent limit needs only Mertens. The prime number theorem comes from Mathlib.
+[Lean](lean/main.lean) checks the limits above. The prime-harmonic estimate of Mertens is now derived from the [Erdős–Sárközy development](../erdos_sarkozy_divisor_constant/lean/Mertens.lean); the prime number theorem comes from Mathlib. Seven of the thirteen headline theorems, including the fixed-exponent limit, have no external mathematical premises. The other six explicitly use [Erdős–Nicolas (1981), Proposition 3](https://www.renyi.hu/~p_erdos/1981-34.pdf), on integers with many prime factors.
