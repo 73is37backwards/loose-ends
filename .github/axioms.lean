@@ -1,6 +1,7 @@
 module
 
 import problems.melzak_right_cylinder.lean.main
+import problems.erdos_erdelyi_markov_gap.lean.main
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
 import problems.erdos_nathanson_squarefree_oscillation.lean.main
 import problems.erdos_fejes_toth_two_nearest.lean.main
@@ -1076,6 +1077,9 @@ import problems.kpz_busemann_petty_ovr.lean.main
 
 -- Erdős–Sárközy: fixed-order Hausdorff dimension of asymptotic nonbases
 #print axioms NonbasisDimension.erdos_sarkozy_1978_problem4
+
+-- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
+#print axioms MarkovGap.erdos_markov_gap
 
 -- Melzak (1965), optimal exponent for right cylinders
 #print axioms MelzakCylinder.melzak38_genuine_lower

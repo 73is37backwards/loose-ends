@@ -11,7 +11,7 @@ For every nonnegative integer $w$,
 
 $$\left|g_w-\frac{(1+\sqrt2)^w}{\sqrt2}\right|\le 22538(50/21)^w.$$
 
-Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$. These are the two ratios tabulated in the original article. The exact dominant subclass has size $2P_w-F_w$, where $P_w$ and $F_w$ denote Pell and Fibonacci numbers. Questions 6.1 and 6.2 are not resolved.
+Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$. These are the two ratios tabulated in the original article. The count passes, by the stabilization theorem, to gapsets of genus $4w+4$ with gap distance $3w+4$. Call $m$ the least positive integer outside such a gapset. The dominant subclass consists of those with exactly one gap after the step of length $3w+4$, that gap being larger than $2m$. It has exactly $2P_w-F_w$ members, where $P_w$ and $F_w$ denote Pell and Fibonacci numbers. Questions 6.1 and 6.2 are not resolved.
 
 ## Prior work
 
