@@ -71,6 +71,7 @@
 | [Alesker, Question 4 (1999): even moments of symmetric convex sets](problems/alesker_zonoid_moments) | For $d\ge1,q\ge0$, universal positivity on origin-symmetric zonoids holds exactly when $d\le2$ or $q\le1$. For arbitrary origin-symmetric compact convex sets, quadratic positivity fails in every $d\ge4$ (explicit mixed coefficient $-64$ in dimension four); $d=3,q=1$ for arbitrary sets remains open | lean-conditional: Lean with published polynomiality, continuity, generic tiling, volume, quadratic-moment and weighted first-variation premises | - | part |
 | [Hollom–Portier–Souza, near-critical reverse Littlewood–Offord](problems/hollom_portier_souza_near_critical) | Sharp order of the odd planar probability coefficient near radius one; leading constant open | lean: Lean; Li’s pairing and counting results proved internally | - | new |
 | [Kucheriaviy, weighted logarithmic density (§1.5)](problems/kucheriaviy_log_density) | Exact upper-half optimizer for $z\ge2$, $D_2(N)\sim\frac{3\log 2}{\log N}$ and the moving-weight Poisson, normal-exponential, critical and supercritical phase limits | lean-conditional: Lean with published prime-sum, Poisson local-limit and critical harmonic-sum/Mertens estimates | - | part |
+| [Erdős–Nathanson (1987), p. 92](problems/erdos_nathanson_minimal_representations) | For every $h\ge3$, a minimal asymptotic basis of order $h$ with $r_h(n)\to\infty$; no earlier answer found for orders 3 and 4 | lean: Lean | - | part |
 
 ## Refutations
 

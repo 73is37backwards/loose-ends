@@ -14,3 +14,4 @@ kovacs_affine_blocking | Keep off website pending maintainer review.
 kucheriaviy_log_density | awaiting maintainer review
 klee_universal_simplex_sections | awaiting maintainer review
 chouinard_graphical_balanced | awaiting maintainer review
+erdos_nathanson_minimal_representations | awaiting maintainer review

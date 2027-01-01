@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_nathanson_minimal_representations.lean.main
 import problems.kucheriaviy_log_density.lean.main
 import problems.kovacs_affine_blocking.lean.main
 import problems.hollom_portier_souza_near_critical.lean.main
@@ -1040,3 +1041,8 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms Chouinard.chouinard_unbounded
 #print axioms Chouinard.no_small_index_large_graph
 #print axioms Chouinard.least_unbounded_index
+
+-- Erdős–Nathanson (1987), minimal bases with divergent representation counts
+#print axioms MinimalBasis.minimal_basis_many_reps
+#print axioms MinimalBasis.order_three
+#print axioms MinimalBasis.order_four
