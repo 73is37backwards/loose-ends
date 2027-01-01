@@ -29,6 +29,8 @@ Cameron.Johnson.johnson_actual_coherent_iff_all_transforms: Classical.choice, Qu
 Cameron.Johnson.one_johnson_implies_every_johnson: Classical.choice, Quot.sound, propext
 Cameron.Main.primitive_nonschurian_cameron_sandwich: Classical.choice, Quot.sound, propext
 Cameron.VertexCounts.johnson_intermediate_count: Classical.choice, Quot.sound, propext
+Chouinard.chouinard: Classical.choice, Quot.sound, propext
+Chouinard.chouinard_unbounded: Classical.choice, Quot.sound, propext
 Clique610.erdos610_first_question: Classical.choice, Quot.sound, propext
 Clique610.erdos610_sqrt_log_bound: Classical.choice, Quot.sound, propext
 Clique610.erdos610_transversal_explicit: Classical.choice, Quot.sound, propext

@@ -2,6 +2,7 @@ module
 
 import problems.hollom_portier_souza_near_critical.lean.main
 import problems.calbet_zero_link_turan.lean.main
+import problems.chouinard_graphical_balanced.lean.main
 
 import problems.erdos_sarkozy_divisor_constant.lean.main
 import problems.dense_cyclic_sums.lean.main
@@ -1004,3 +1005,7 @@ import problems.avkhadiev_hardy_problem8.lean.main
 #print axioms SignedDaisies.fano_positive_link_turan
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
 #print axioms SignedDaisies.binary_basis_positive_link_turan
+
+-- Chouinard: mixed graphical t-wise balanced designs
+#print axioms Chouinard.chouinard
+#print axioms Chouinard.chouinard_unbounded
