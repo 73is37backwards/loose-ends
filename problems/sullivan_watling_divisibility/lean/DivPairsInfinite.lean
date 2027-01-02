@@ -118,15 +118,14 @@ theorem scaled65_of_cert (h : D*T<2*cert 800 0) (s : ℕ) (hs : 0<s) :
     _ = 2*((C 800 0*s)*cert 800 0) := by ring
     _ ≤ 2*v (Nscaled 800 0 s) := Nat.mul_le_mul_left _ hv
 
-theorem scaled66_of_cert (h : 9*(D*T)<20*cert 200 7) (s : ℕ) (hs : 0<s) (h7 : ¬7∣s) :
-    0<Nscaled 200 7 s ∧ ¬420∣Nscaled 200 7 s ∧ 9*Nscaled 200 7 s<20*v (Nscaled 200 7 s) := by
+theorem scaled66_of_cert_seven (h : 9*(D*T)<20*cert 200 7) (s : ℕ) (hs : 0<s) (h7 : ¬7∣s) :
+    0<Nscaled 200 7 s ∧ ¬7∣Nscaled 200 7 s ∧ 9*Nscaled 200 7 s<20*v (Nscaled 200 7 s) := by
   have hc := Nat.mul_pos (C_pos 200 7) hs
   have hv := scaled_count_lower 200 7 s hs (by decide)
   refine ⟨scaled_pos 200 7 s hs,?_,?_⟩
   · intro hn
-    have H := dvd_trans (by decide : 7∣420) hn
     have H' : 7∣(D*(T*C 200 7))*s := by
-      simpa only [Nscaled,mul_assoc] using H
+      simpa only [Nscaled,mul_assoc] using hn
     rcases (show Nat.Prime 7 by decide).dvd_mul.mp H' with h|h
     · exact N_avoid_seven 200 h
     · exact h7 h
@@ -135,6 +134,11 @@ theorem scaled66_of_cert (h : 9*(D*T)<20*cert 200 7) (s : ℕ) (hs : 0<s) (h7 : 
       _ < (C 200 7*s)*(20*cert 200 7) := Nat.mul_lt_mul_of_pos_left h hc
       _ = 20*((C 200 7*s)*cert 200 7) := by ring
       _ ≤ 20*v (Nscaled 200 7 s) := Nat.mul_le_mul_left _ hv
+
+theorem scaled66_of_cert (h : 9*(D*T)<20*cert 200 7) (s : ℕ) (hs : 0<s) (h7 : ¬7∣s) :
+    0<Nscaled 200 7 s ∧ ¬420∣Nscaled 200 7 s ∧ 9*Nscaled 200 7 s<20*v (Nscaled 200 7 s) := by
+  obtain ⟨hp, hnd, hv⟩ := scaled66_of_cert_seven h s hs h7
+  exact ⟨hp, fun hd => hnd (dvd_trans (by decide : 7∣420) hd), hv⟩
 
 theorem scaled_ge (M skip s : ℕ) : s≤Nscaled M skip s := by
   have hc : 0<C M skip := C_pos M skip
@@ -150,8 +154,8 @@ theorem infinite65_of_cert (h : D*T<2*cert 800 0) :
   intro B
   exact ⟨Nscaled 800 0 (B+1),by have := scaled_ge 800 0 (B+1); omega,(scaled65_of_cert h (B+1) (by omega)).2⟩
 
-theorem infinite66_of_cert (h : 9*(D*T)<20*cert 200 7) :
-    ∀ B : ℕ, ∃ N : ℕ, B<N ∧ ¬420∣N ∧ 9*N<20*v N := by
+theorem infinite66_of_cert_seven (h : 9*(D*T)<20*cert 200 7) :
+    ∀ B : ℕ, ∃ N : ℕ, B<N ∧ ¬7∣N ∧ 9*N<20*v N := by
   intro B
   let s := 7*B+1
   have hs : 0<s := by unfold s; omega
@@ -160,7 +164,13 @@ theorem infinite66_of_cert (h : 9*(D*T)<20*cert 200 7) :
     have HH := Nat.mod_eq_zero_of_dvd H
     unfold s at HH
     omega
-  obtain ⟨_,hnd,hv⟩ := scaled66_of_cert h s hs h7
+  obtain ⟨_,hnd,hv⟩ := scaled66_of_cert_seven h s hs h7
   exact ⟨Nscaled 200 7 s,by have := scaled_ge 200 7 s; unfold s at *; omega,hnd,hv⟩
+
+theorem infinite66_of_cert (h : 9*(D*T)<20*cert 200 7) :
+    ∀ B : ℕ, ∃ N : ℕ, B<N ∧ ¬420∣N ∧ 9*N<20*v N := by
+  intro B
+  obtain ⟨N, hN, hnd, hv⟩ := infinite66_of_cert_seven h B
+  exact ⟨N, hN, fun hd => hnd (dvd_trans (by decide : 7∣420) hd), hv⟩
 
 end DivPairs

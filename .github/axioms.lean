@@ -442,6 +442,7 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms DivPairs.not_conjecture66
 #print axioms DivPairs.infinite65
 #print axioms DivPairs.infinite66
+#print axioms DivPairs.infinite66_seven
 #print axioms SullivanMean.actual_mean
 #print axioms TrailingZeros.conjecture26_refuted
 #print axioms TrailingZeros.ordinary_eta_exact
