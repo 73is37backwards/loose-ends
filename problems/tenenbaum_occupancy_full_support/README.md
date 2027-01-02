@@ -15,6 +15,6 @@ The 1981 remark suggests a continuous increasing distribution but does not expli
 
 ## Verification and files
 
-Lean proves the new support argument from the hypotheses of the [continuity theorem](../tenenbaum_dyadic_occupancy_continuity/), which are not proved here: quantitative reciprocal Mertens, Uyar collision and mixing, and Hall–Tenenbaum lower-tail upper bound.
+The [discharged-input theorems](../tenenbaum_occupancy_linear_upper/lean/DischargedInputs.lean) prove full support and strict increase using quantitative reciprocal Mertens as their sole remaining premise; Uyar collision and mixing are ported in the [continuity development](../tenenbaum_dyadic_occupancy_continuity/), and the small-ratio bound is proved from the model upper estimate.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_full_support/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/tenenbaum_occupancy_full_support/verification.md) · [Checks](scripts/)
