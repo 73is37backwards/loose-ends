@@ -1,5 +1,6 @@
 module
 
+import problems.melzak_right_cylinder.lean.main
 import problems.erdos_renyi_sos_sparse_diameter.lean.main
 import problems.erdos_renyi_sos_diameter_four.lean.main
 import problems.ulam_schreier_symmetric_subgroups.lean.main
@@ -1129,3 +1130,15 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ERSGolden.raw_pair_bound
 #print axioms ERSGolden.coverPairs_univ
 #print axioms ERSGolden.goodWeight_calibrated
+
+-- Melzak (1965), optimal exponent for right cylinders
+#print axioms MelzakCylinder.melzak38_genuine_lower
+#print axioms MelzakCylinder.melzak38_upper
+#print axioms MelzakCylinder.melzak38_sharp_order
+#print axioms MelzakCylinder.melzak38_ratio_bounds
+#print axioms MelzakCylinder.melzak38_exponent_exact
+#print axioms MelzakCylinder.melzak38_no_smaller_exponent
+#print axioms MelzakCylinder.melzak38_lower
+#print axioms MelzakCylinder.exists_normalizedBody
+#print axioms MelzakCylinder.transfer_normalized_lower
+#print axioms MelzakCylinder.simplex_centered_second_moment
