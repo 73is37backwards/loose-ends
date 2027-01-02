@@ -204,6 +204,7 @@ Erdos983Intermediate.Phase.erdos_983_phase_power: Classical.choice, Quot.sound, 
 Erdos983Intermediate.Phase.erdos_983_superpolylog: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_intermediate: Classical.choice, Quot.sound, propext
 Erdos983Intermediate.erdos_983_prime_multiple: Classical.choice, Quot.sound, propext
+ErdosGPF.erdos_1957_gpf_exponent: Classical.choice, Quot.sound, propext
 ErdosHall.badPast_probability: Classical.choice, Quot.sound, propext
 ErdosHall.doubleGap_hasDensity_one: Classical.choice, Quot.sound, propext
 ErdosHall.equal_tau_cluster: Classical.choice, Quot.sound, propext
@@ -234,6 +235,10 @@ ErdosSarkozySharp.erdos_sarkozy_unique_optimum: Classical.choice, Quot.sound, pr
 ErdosSarkozySharp.publishedMertens_proved: Classical.choice, Quot.sound, propext
 ErdosSarkozySharp.sharpConstant_historical_improvement: Classical.choice, Quot.sound, propext
 ErdosSarkozySharp.sharpConstant_rational_bounds: Classical.choice, Quot.sound, propext
+ErdosSigmaExponent.erdos_1957_sigma_exponent: Classical.choice, Quot.sound, propext
+ErdosStrausProducts.erdos_straus_1977: Classical.choice, Quot.sound, propext
+ErdosStrausProducts.erdos_straus_polynomial: Classical.choice, Quot.sound, propext
+ErdosStrausProducts.erdos_straus_upper: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_initial_exact: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_occurs_iff: Classical.choice, Quot.sound, propext
 EvenAry.Truncated.MixedSetup.binary_recurring_iff: Classical.choice, Quot.sound, propext
@@ -801,6 +806,7 @@ UniqueDiamond.degree_identity: Classical.choice, Quot.sound, propext
 UniqueDiamond.square_formula: Classical.choice, Quot.sound, propext
 VHat.exact_interval: Classical.choice, Quot.sound, propext
 VHat.fork_isolate_exact: Classical.choice, Quot.sound, propext
+VasilyevReflection.harmonic_arrangement_classification_operator: Classical.choice, Quot.sound, propext
 ZarankiewiczRL.Packed.loop_below_eighteen: Classical.choice, Quot.sound, propext
 ZarankiewiczRL.Packed.sixteen_le: Classical.choice, Quot.sound, propext
 ZarankiewiczRL.exact14: Classical.choice, Quot.sound, propext

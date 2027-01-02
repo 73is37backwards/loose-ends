@@ -49,6 +49,28 @@ class PrivateHelpers(unittest.TestCase):
                         trees.imports.cache_clear()
                 self.assertEqual(Path(found["file"]).name, f"{public}.lean")
 
+    def test_a_name_after_a_point_is_the_one_of_its_own_file(self):
+        # h.step, where two files have a private Rel.step: each file means its own.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "problems/fixture/lean"
+            source.mkdir(parents=True)
+            for file in ("First", "Second"):
+                (source / f"{file}.lean").write_text(
+                    f"namespace Fixture\nprivate theorem Rel.step : True := trivial\n"
+                    f"theorem use{file} (h : Rel) : True := h.step\nend Fixture\n")
+            with patch.object(trees, "ROOT", root), patch.object(trees, "KNOWN", {}):
+                trees.read.cache_clear()
+                trees.imports.cache_clear()
+                try:
+                    code = trees.Code("fixture")
+                    for file in ("First", "Second"):
+                        found = code.holders(code.table[f"Fixture.use{file}"])
+                        self.assertEqual([(x["name"], Path(x["file"]).name) for x in found], [("Fixture.Rel.step", f"{file}.lean")])
+                finally:
+                    trees.read.cache_clear()
+                    trees.imports.cache_clear()
+
     def test_negative_thread_correction_removes_only_the_named_dependency(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
