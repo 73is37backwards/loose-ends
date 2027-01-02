@@ -1,6 +1,7 @@
 module
 
 public import problems.pure_sparse_gapsets_growth.lean.Structural
+public import problems.pure_sparse_gapsets_growth.lean.Stabilization
 public import problems.pure_sparse_gapsets_growth.lean.OtherTail
 public import problems.pure_sparse_gapsets_growth.lean.DominantAssembly
 public import problems.pure_sparse_gapsets_growth.lean.SingletonExact
@@ -60,6 +61,25 @@ theorem gapset_growth_cumulative_ratio (hstable : stableGapsetTheorem) :
       (gapsets (3*n) (2*n)).card) atTop (𝓝 (1+1/Real.sqrt 2)) :=
   cumulative_ratio_of_error (fun n => (gapsets (3*n) (2*n)).card) 22538
     (by norm_num) (gapset_growth_limit hstable) (gapset_growth_error hstable)
+
+/-- Unconditional wrappers, using the internally proved stabilization bijection. -/
+theorem gapset_growth_error_proved (w : ℕ) :
+    |((gapsets (3*w) (2*w)).card:ℝ)-alpha^w/Real.sqrt 2|≤22538*(50/21:ℝ)^w :=
+  gapset_growth_error stableGapsetTheorem_proved w
+
+theorem gapset_growth_limit_proved :
+    Tendsto (fun n => ((gapsets (3*n) (2*n)).card:ℝ)/alpha^n) atTop (𝓝 (1/Real.sqrt 2)) :=
+  gapset_growth_limit stableGapsetTheorem_proved
+
+theorem gapset_growth_ratio_proved :
+    Tendsto (fun n => ((gapsets (3*(n+1)) (2*(n+1))).card:ℝ) /
+      (gapsets (3*n) (2*n)).card) atTop (𝓝 alpha) :=
+  gapset_growth_ratio stableGapsetTheorem_proved
+
+theorem gapset_growth_cumulative_ratio_proved :
+    Tendsto (fun n => (∑ i∈range (n+1),((gapsets (3*i) (2*i)).card:ℝ)) /
+      (gapsets (3*n) (2*n)).card) atTop (𝓝 (1+1/Real.sqrt 2)) :=
+  gapset_growth_cumulative_ratio stableGapsetTheorem_proved
 
 #print axioms gapset_growth_error
 #print axioms gapset_growth_limit

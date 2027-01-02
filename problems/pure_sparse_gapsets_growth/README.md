@@ -1,7 +1,7 @@
 # Growth of pure sparse gapsets
 
 **Source:** [Almeida Filho and Bernardini, *On pure κ-sparse gapsets* (2021 preprint; 2022 publication), Question 6.3](https://doi.org/10.1007/s00233-022-10254-w).\
-**Status:** Proved. Asymptotic formula and both tabulated ratio limits proved; Lean deduction from the published stabilization theorem.
+**Status:** Proved. Asymptotic formula and both tabulated ratio limits proved; Checked in Lean.
 
 ## Statement and result
 
@@ -15,7 +15,7 @@ Consequently $g_{w+1}/g_w\to 1+\sqrt2$ and $\sum_{j=0}^w g_j/g_w\to 1+1/\sqrt2$.
 
 ## Prior work
 
-The proof uses the authors’ stabilization theorem (Theorem 5.1) as an explicit published input. [Almeida Filho and Vieira (2024)](https://arxiv.org/abs/2407.21563) study an adjacent sequence, OEIS A374773, rather than A348619.
+The proof uses the authors’ stabilization theorem (Theorem 5.1), now proved in Lean by their finite-set bijection and its inverse. [Almeida Filho and Vieira (2024)](https://arxiv.org/abs/2407.21563) study an adjacent sequence, OEIS A374773, rather than A348619.
 
 ## Verification and files
 

@@ -323,10 +323,11 @@ GapRatio.ratioDeficit_eq_one_sub_mean: Classical.choice, Quot.sound, propext
 GapRatio.ratioDeficit_insert_contract: Classical.choice, Quot.sound, propext
 GapRatio.ratioDeficit_le_scaled_occupancy: Classical.choice, Quot.sound, propext
 GapRatio.stat_bounded_lip_law: Classical.choice, Quot.sound, propext
-GapsetGrowth.gapset_growth_cumulative_ratio: Classical.choice, Quot.sound, propext
-GapsetGrowth.gapset_growth_error: Classical.choice, Quot.sound, propext
-GapsetGrowth.gapset_growth_limit: Classical.choice, Quot.sound, propext
-GapsetGrowth.gapset_growth_ratio: Classical.choice, Quot.sound, propext
+GapsetGrowth.gapset_growth_cumulative_ratio_proved: Classical.choice, Quot.sound, propext
+GapsetGrowth.gapset_growth_error_proved: Classical.choice, Quot.sound, propext
+GapsetGrowth.gapset_growth_limit_proved: Classical.choice, Quot.sound, propext
+GapsetGrowth.gapset_growth_ratio_proved: Classical.choice, Quot.sound, propext
+GapsetGrowth.stableGapsetTheorem_proved: Classical.choice, Quot.sound, propext
 GiniHardy.F_le_one: Classical.choice, Quot.sound, propext
 GiniHardy.H_max: Classical.choice, Quot.sound, propext
 GiniHardy.finite_constant_lower: Classical.choice, Quot.sound, propext
