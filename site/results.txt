@@ -78,6 +78,7 @@
 | [Erdélyi (1990), §9: a question of Erdős](problems/erdos_erdelyi_markov_gap) | For every fixed $0<r<1$, a strict uniform Markov coefficient below one for sufficiently large degrees and no zeros in $|z|<r$; complex coefficients allowed | lean-conditional: Lean for all new steps; classical complex Markov inequality explicit | - | new |
 | [Erdős (1957), shifted greatest-prime-factor irrationality](problems/erdos_gpf_exponent_irrationality) | The series with exponents $n+P(n)$ is irrational for every integer base $t\ge2$, where $P$ is the greatest prime factor | lean-conditional: Lean with published prime estimates and Teräväinen's theorem on the greatest prime factors of consecutive integers | - | new |
 | [Erdős–Straus (1977): consecutive-product divisibility](problems/erdos_straus_consecutive_products) | For every fixed $k\ge6$, $f(n,k)=O_k(n^{k-1})$ and $f(n,k)<n^{k-1/2}$ for all sufficiently large $n$ | lean-conditional: Lean with published Rosser–Schoenfeld prime-counting bound | - | new |
+| [Erdős, shifted divisor-sum irrationality (1957)](problems/erdos_sigma_exponent_irrationality) | The series with exponents $n+\sigma(n)$ is irrational for every integer base $t>1$ | lean-conditional: Lean with the published fixed-modulus density-one divisor-sum lemma | - | new |
 
 ## Refutations
 

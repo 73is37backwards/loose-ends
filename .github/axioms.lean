@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_sigma_exponent_irrationality.lean.main
 import problems.erdos_straus_consecutive_products.lean.main
 import problems.erdos_gpf_exponent_irrationality.lean.main
 import problems.erdos_erdelyi_markov_gap.lean.main
@@ -1090,3 +1091,6 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ErdosStrausProducts.erdos_straus_upper
 #print axioms ErdosStrausProducts.erdos_straus_polynomial
 #print axioms ErdosStrausProducts.erdos_straus_1977
+
+-- Erdős, shifted divisor-sum irrationality (1957)
+#print axioms ErdosSigmaExponent.erdos_1957_sigma_exponent
