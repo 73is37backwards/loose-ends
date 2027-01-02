@@ -1,5 +1,6 @@
 module
 
+import problems.vasilyev_harmonic_hyperplanes.lean.main
 import problems.erdos_sigma_exponent_irrationality.lean.main
 import problems.erdos_straus_consecutive_products.lean.main
 import problems.erdos_gpf_exponent_irrationality.lean.main
@@ -1094,3 +1095,6 @@ import problems.kpz_busemann_petty_ovr.lean.main
 
 -- Erdős, shifted divisor-sum irrationality (1957)
 #print axioms ErdosSigmaExponent.erdos_1957_sigma_exponent
+
+-- Vasilyev: global harmonic functions on affine hyperplane arrangements
+#print axioms VasilyevReflection.harmonic_arrangement_classification_operator
