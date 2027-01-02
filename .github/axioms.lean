@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_renyi_sos_sparse_diameter.lean.main
 import problems.erdos_renyi_sos_diameter_four.lean.main
 import problems.ulam_schreier_symmetric_subgroups.lean.main
 import problems.vasilyev_harmonic_hyperplanes.lean.main
@@ -1117,3 +1118,14 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ERSDiameterFour.graph_lower
 #print axioms ERSDiameterFour.F4_lower
 #print axioms ERSDiameterFour.erdos_renyi_sos_1966_problem4
+
+-- Erdős–Rényi–Sós (1966), sparse diameter graphs
+#print axioms ERSGolden.finite_golden_bound_all
+#print axioms ERSGolden.graph_asymptotic_golden_bound
+#print axioms ERSGolden.erdos_renyi_sos_problem3
+#print axioms ERSGolden.sharp_diameter_three
+#print axioms ERSGolden.sharp_edge_ratio
+#print axioms ERSGolden.golden_pointwise
+#print axioms ERSGolden.raw_pair_bound
+#print axioms ERSGolden.coverPairs_univ
+#print axioms ERSGolden.goodWeight_calibrated
