@@ -1008,6 +1008,7 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- De Giorgi (1992): Cartesian area regularity in every dimension and codimension
 #print axioms DeGiorgiCartesian.degiorgi_cartesian_area
 #print axioms DeGiorgiCartesian.degiorgi_literal_conjecture
+#print axioms DeGiorgiCartesian.gramCauchyBinet
 
 -- Moreira–Versteegen: all-k individual growth of infinite sumsets
 #print axioms MoreiraVersteegenGrowth.moreira_versteegen_q96_strong

@@ -21,7 +21,6 @@ structure ClassicalDeGiorgiInputs : Prop where
   variational : BaseAnalyticInputs
   gradient : ∀ n k : ℕ, 0 < n → 0 < k →
     ∃ C > 0, GradientAnalyticInputs n k (ENNReal.ofReal (proofExponent n)) C
-  gram : ∀ n k, GramCauchyBinet n k
 
 /-- De Giorgi's full Cartesian-area small-data conjecture for every positive
 source and target dimension, in the stronger finite-cost determinant form.
@@ -57,7 +56,7 @@ Conjecture 1, p. 34), including all n,k>0, arbitrary balls, measurable bounded
 data, and the unconstrained C¹ competitor class. -/
 theorem degiorgi_literal_conjecture (I : ClassicalDeGiorgiInputs) :
     LiteralDeGiorgiConjecture :=
-  literal_of_cartesian I.gram (degiorgi_cartesian_area I)
+  literal_of_cartesian gramCauchyBinet (degiorgi_cartesian_area I)
 
 #print axioms degiorgi_cartesian_area
 #print axioms degiorgi_literal_conjecture
