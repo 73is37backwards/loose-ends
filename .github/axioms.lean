@@ -1,5 +1,6 @@
 module
 
+import problems.erdos_renyi_sos_diameter_four.lean.main
 import problems.ulam_schreier_symmetric_subgroups.lean.main
 import problems.vasilyev_harmonic_hyperplanes.lean.main
 import problems.erdos_sigma_exponent_irrationality.lean.main
@@ -1108,3 +1109,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms UlamSchreier.real_allSymmetricGenerated_iff_kunen
 #print axioms UlamSchreier.real_subgroup_sigma_iff_kunen
 #print axioms UlamSchreier.literal_problem22_negative
+
+-- Erdős–Rényi–Sós (1966), minimum edges at diameter four
+#print axioms ERSDiameterFour.upper_graph_exists
+#print axioms ERSDiameterFour.F4_attained
+#print axioms ERSDiameterFour.F4_upper
+#print axioms ERSDiameterFour.graph_lower
+#print axioms ERSDiameterFour.F4_lower
+#print axioms ERSDiameterFour.erdos_renyi_sos_1966_problem4
