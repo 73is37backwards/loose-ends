@@ -115,12 +115,156 @@ noncomputable def minorSq {n k : ℕ} (A : Matrix (Fin k) (Fin n) ℝ)
     (A.submatrix (s.orderEmbOfFin h) (t.orderEmbOfFin rfl)).det ^ 2
   else 0
 
-/-- Ordinary rectangular Cauchy–Binet for the Gram matrix of a column submatrix.
-This classical algebra fact is stated explicitly where needed, rather than a new axiom. -/
+/-- Ordinary rectangular Cauchy–Binet for the Gram matrix of a column submatrix. -/
 def GramCauchyBinet (n k : ℕ) : Prop :=
   ∀ (A : Matrix (Fin k) (Fin n) ℝ) (t : Finset (Fin n)),
     ((Aᵀ*A).submatrix (Subtype.val : t → Fin n) Subtype.val).det =
       ∑ s ∈ Finset.univ.powersetCard t.card, minorSq A s t
+
+/-- Expand the determinant of a rectangular Gram matrix by multilinearity
+in its rows, before discarding repeated row choices. -/
+private theorem gram_row_sum {m k : ℕ} (B : Matrix (Fin k) (Fin m) ℝ) :
+    (Bᵀ * B).det =
+      ∑ f : Fin m → Fin k, (∏ i, B (f i) i) * (B.submatrix f id).det := by
+  classical
+  let D := (Matrix.detRowAlternating : (Fin m → ℝ) [⋀^Fin m]→ₗ[ℝ] ℝ)
+  let g : Fin m → Fin k → Fin m → ℝ := fun i j => B j i • B.row j
+  have hrows : (Bᵀ * B).row = fun i => ∑ j : Fin k, g i j := by
+    funext i l
+    simp [g, Matrix.row, Matrix.mul_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  calc
+    (Bᵀ * B).det = D ((Bᵀ * B).row) := rfl
+    _ = D (fun i => ∑ j : Fin k, g i j) := by rw [hrows]
+    _ = ∑ f : Fin m → Fin k, D (fun i => g i (f i)) :=
+      D.toMultilinearMap.map_sum g
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro f _
+      change D (fun i => B (f i) i • B.row (f i)) = _
+      rw [D.map_smul_univ, smul_eq_mul]
+      rfl
+
+/-- All injective choices with the same image are exactly the row permutations
+of that image in increasing order. -/
+private theorem gram_fiber_sum {m k : ℕ} (B : Matrix (Fin k) (Fin m) ℝ)
+    (s : Finset (Fin k)) (hs : s.card = m) :
+    (∑ f ∈ ((Finset.univ : Finset (Fin m → Fin k)).filter
+        Function.Injective).filter (fun f => Finset.univ.image f = s),
+      (∏ i, B (f i) i) * (B.submatrix f id).det) =
+      (B.submatrix (s.orderEmbOfFin hs) id).det ^ 2 := by
+  classical
+  let e := s.orderEmbOfFin hs
+  let M := B.submatrix e id
+  let I := (Finset.univ : Finset (Fin m → Fin k)).filter Function.Injective
+  change (∑ f ∈ I.filter (fun f => Finset.univ.image f = s),
+      (∏ i, B (f i) i) * (B.submatrix f id).det) = M.det ^ 2
+  have hfiber :
+      (∑ σ : Equiv.Perm (Fin m), (∏ i, M (σ i) i) * (M.submatrix σ id).det) =
+      ∑ f ∈ I.filter (fun f => Finset.univ.image f = s),
+        (∏ i, B (f i) i) * (B.submatrix f id).det := by
+    refine Finset.sum_bij (fun σ _ => e ∘ σ) ?_ ?_ ?_ ?_
+    · intro σ _
+      apply Finset.mem_filter.mpr
+      refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, e.injective.comp σ.injective⟩, ?_⟩
+      rw [Finset.image_comp, Finset.image_univ_of_surjective σ.surjective]
+      exact s.image_orderEmbOfFin_univ hs
+    · intro σ _ τ _ h
+      apply Equiv.ext
+      intro i
+      exact e.injective (congrFun h i)
+    · intro f hf
+      obtain ⟨hfI, hfimg⟩ := Finset.mem_filter.mp hf
+      have hinj := (Finset.mem_filter.mp hfI).2
+      have hmem (i : Fin m) : f i ∈ s := by
+        rw [← hfimg]
+        exact Finset.mem_image_of_mem f (Finset.mem_univ i)
+      let g : Fin m → Fin m := fun i =>
+        (s.orderIsoOfFin hs).symm ⟨f i, hmem i⟩
+      have hg : Function.Injective g := by
+        intro i j hij
+        have hsub : (⟨f i, hmem i⟩ : s) = ⟨f j, hmem j⟩ :=
+          (s.orderIsoOfFin hs).symm.injective hij
+        exact hinj (congrArg Subtype.val hsub)
+      let σ : Equiv.Perm (Fin m) := Equiv.ofBijective g hg.bijective_of_finite
+      refine ⟨σ, Finset.mem_univ _, ?_⟩
+      funext i
+      change e (g i) = f i
+      change ((s.orderIsoOfFin hs) (g i) : Fin k) = f i
+      rw [show g i = (s.orderIsoOfFin hs).symm ⟨f i, hmem i⟩ from rfl, OrderIso.apply_symm_apply]
+    · intro σ _
+      have hM : M.submatrix σ id = B.submatrix (e ∘ σ) id := by
+        ext i j
+        rfl
+      rw [hM]
+      rfl
+  rw [← hfiber]
+  calc
+    (∑ σ : Equiv.Perm (Fin m), (∏ i, M (σ i) i) * (M.submatrix σ id).det) =
+      ∑ σ : Equiv.Perm (Fin m),
+        (((Equiv.Perm.sign σ : ℤ) : ℝ) * ∏ i, M (σ i) i) * M.det := by
+          apply Finset.sum_congr rfl
+          intro σ _
+          rw [Matrix.det_permute]
+          ring
+    _ = M.det ^ 2 := by
+      rw [← Finset.sum_mul, ← Matrix.det_apply']
+      ring
+
+/-- Rectangular Gram Cauchy–Binet for all dimensions, including zero and
+column counts larger than the number of rows. -/
+private theorem gram_rectangular {m k : ℕ} (B : Matrix (Fin k) (Fin m) ℝ) :
+    (Bᵀ * B).det = ∑ s ∈ (Finset.univ : Finset (Fin k)).powersetCard m,
+      (if hs : s.card = m then (B.submatrix (s.orderEmbOfFin hs) id).det ^ 2 else 0) := by
+  classical
+  let I := (Finset.univ : Finset (Fin m → Fin k)).filter Function.Injective
+  let S := (Finset.univ : Finset (Fin k)).powersetCard m
+  let w : (Fin m → Fin k) → ℝ := fun f =>
+    (∏ i, B (f i) i) * (B.submatrix f id).det
+  have hI : ∀ f ∈ I, Finset.univ.image f ∈ S := by
+    intro f hf
+    have hinj := (Finset.mem_filter.mp hf).2
+    exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,
+      by rw [Finset.card_image_of_injective _ hinj]; simp⟩
+  rw [gram_row_sum]
+  change ∑ f : Fin m → Fin k, w f = _
+  calc
+    ∑ f : Fin m → Fin k, w f = ∑ f ∈ I, w f := by
+      symm
+      refine Finset.sum_subset (Finset.filter_subset _ _) ?_
+      intro f _ hf
+      have hn : ¬ Function.Injective f := by
+        intro hi
+        exact hf (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩)
+      obtain ⟨i,j,hij, hne⟩ := Function.not_injective_iff.mp hn
+      have hz : (B.submatrix f id).det = 0 :=
+        Matrix.det_zero_of_row_eq hne (funext fun l => by simp [Matrix.submatrix_apply, hij])
+      simp [w, hz]
+    _ = ∑ s ∈ S, ∑ f ∈ I.filter (fun f => Finset.univ.image f = s), w f :=
+      (Finset.sum_fiberwise_of_maps_to hI w).symm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro s hs
+      have hcard := (Finset.mem_powersetCard.mp hs).2
+      rw [dite_eq_left hcard]
+      exact gram_fiber_sum B s hcard
+
+/-- Ordinary rectangular Cauchy–Binet for each column subset. -/
+theorem gramCauchyBinet (n k : ℕ) : GramCauchyBinet n k := by
+  classical
+  intro A t
+  let e := (t.orderIsoOfFin rfl).toEquiv
+  let B : Matrix (Fin k) (Fin t.card) ℝ := A.submatrix id (t.orderEmbOfFin rfl)
+  let G : Matrix t t ℝ := (Aᵀ * A).submatrix (Subtype.val : t → Fin n) Subtype.val
+  have hB : Bᵀ * B = G.submatrix e e := by
+    ext i j
+    rfl
+  change G.det = _
+  rw [← Matrix.det_submatrix_equiv_self e G, ← hB, gram_rectangular]
+  apply Finset.sum_congr rfl
+  intro s hs
+  have hcard := (Finset.mem_powersetCard.mp hs).2
+  rw [dite_eq_left hcard, minorSq, dite_eq_left hcard]
+  rfl
 
 /-- De Giorgi's literal density: one plus the squares of all positive-order minors. -/
 noncomputable def literalArea {n k : ℕ} (A : AreaMat n k) : ℝ :=
