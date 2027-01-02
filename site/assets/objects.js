@@ -325,6 +325,127 @@
     M.forEach((r, a) => r.forEach((v, b) => { const x = (b - 7) * w, z = (a - 7) * w, t = .1 + .8 * (a + b) / 28; if (a === b) range(0, v).forEach(k => o.push(box(x, .09 + k * .062, z, .054, .026, .054, 'blue', t + k * .01))); else if (v) o.push(box(x, .078, z, .05, .016, .05, v < 0 ? 'red' : 'sun', t)); })); return o;
   }, { yaw: -1.12, pitch: .5 });
 
+  def('alesker_zonoid_moments', 'Six centred segments, and the body that all their sums fill, shown open. Each of its 30 equal faces is parallel to two segments; the gold belt follows the gold one. In space, sums of segments fail from the fourth moment on.', () => {
+    const A = [[0, 1, 0], ...range(0, 5).map(k => { const [x, z] = ring(k / 5 + .06, 2 / Math.sqrt(5)); return [x, 1 / Math.sqrt(5), z]; })].map(v => V.mul(v, .58)), eye = [Math.sin(.5) * Math.cos(.45), Math.sin(.45), Math.cos(.5) * Math.cos(.45)], o = [ball(0, 0, 0, .04, 'ink')], seen = new Set(); let n = 0, m;
+    A.forEach((a, i) => [-.5, .5].forEach(s => o.push(rod([0, 0, 0], V.mul(a, s), .022, i ? 'red' : 'sun', .1))));
+    pairs(6).forEach(([i, j]) => { let u = V.add(A[i], A[j]), w = V.sub(A[i], A[j]); if (V.len(u) < V.len(w)) [u, w] = [w, u]; const N = V.norm(V.cross(u, w)), c = A.reduce((s, a, k) => k === i || k === j ? s : V.add(s, V.mul(a, Math.sign(V.dot(a, N)) / 2)), [0, 0, 0]); seen.add([V.len(u), V.len(w)].map(x => x.toFixed(6)).join());
+      m = m || plate([[V.len(u) / 2, 0], [0, V.len(w) / 2], [-V.len(u) / 2, 0], [0, -V.len(w) / 2]].map(p => p.map(x => x * .94)), .018, .008); for (const s of [1, -1]) { n++; const y = V.mul(N, s), x = V.norm(u); if (V.dot(y, eye) < .42) o.push(slab(m, V.mul(c, s), i ? 'blue' : 'sun', .3 + n / 50, { q: pose(x, y, V.cross(x, y)) })); } });
+    if (n !== 30 || seen.size !== 1) throw Error('thirty rhombi'); return o;
+  }, { yaw: .5, pitch: .45 });
+
+  def('avkhadiev_hardy_problem8', 'A sketch with few pieces. A plate with a dent is broken into small copies of itself, and every copy again (red, drawn for some of them), without end. What is left of it, repeated through all space, is the wall; the rest is one connected domain.', () => {
+    /* the bowl of the proof: a unit sphere around a point 3/5 above the plate */
+    const at = (x, z, R) => { const d = Math.hypot(x, z), y = Math.sqrt(R * R - d * d); return d < .8 * R ? [[x, .6 * R - y, z], [-x / R, y / R, -z / R]] : [[x, 0, z], [0, 1, 0]]; }, put = (n, R, s, f) => range(0, n * n).forEach(i => { const [p, y] = at((i % n - (n - 1) / 2) * s, (Math.floor(i / n) - (n - 1) / 2) * s, R), x = V.norm([y[1], -y[0], 0]); f(p, [x, y, V.cross(x, y)], i); }), o = [];
+    put(9, .92, .25, (p, [x, y, z], i) => { const P = V.add(p, [0, .5, 0]), a = i % 9, b = Math.floor(i / 9), t = (a + b) / 20; if (a + b < 11) o.push({ k: 'box', p: P, q: pose(x, y, z), h: [.1, .02, .1], r: .012, c: 'bone', o: t }); else put(5, .17, .043, (r, [u, v, w]) => { const g = d => V.add(V.add(V.mul(x, d[0]), V.mul(y, d[1])), V.mul(z, d[2])); o.push({ k: 'lo', p: V.add(P, g(r)), q: pose(g(u), g(v), g(w)), h: [.0165, .007, .0165], r: .004, c: 'red', o: t + .2 }); }); }); return o;
+  }, { yaw: .5, pitch: .72 });
+
+  def('calbet_zero_link_turan', 'The seven nonzero words of three bits; the more ones, the higher. On each of the seven lines the three words add up to zero. The other 28 triples, like the red balls, are the bases: the edges of the hypergraph.', () => {
+    const P = range(0, 8).map(w => { const L = range(0, 3).filter(i => w >> i & 1), c = L.map(i => ring(i / 3, 1)), k = L.length; return [c.reduce((s, p) => s + p[0], 0) / k, .1 + (k - 1) * .42, c.reduce((s, p) => s + p[1], 0) / k]; }), T = range(1, 8).flatMap(a => range(a + 1, 8).flatMap(b => range(b + 1, 8).map(c => [a, b, c]))), L = T.filter(([a, b, c]) => (a ^ b ^ c) === 0);
+    if (L.length !== 7 || T.length - L.length !== 28 || L.some(l => l.includes(1) && l.includes(2) && l.includes(4))) throw Error('fano');
+    return [...range(1, 8).map(w => ball(...P[w], [1, 2, 4].includes(w) ? .1 : .085, [1, 2, 4].includes(w) ? 'red' : 'ink', w / 9)), ...[[1, 3], [3, 2], [2, 6], [6, 4], [4, 5], [5, 1], [1, 7], [7, 6], [2, 7], [7, 5], [4, 7], [7, 3]].map(([a, b], i) => rod(P[a], P[b], .026, 'blue', .3 + i / 20)), ...range(0, 3).map(k => wire(range(3, 38).map(i => { const [x, z] = ring((k + .5 + i / 40) / 3, .5); return [x, .52 + .12 * Math.sin((i - 3) / 34 * Math.PI), z]; }), .026, 'blue', .9))];
+  }, { from: 'above', yaw: .45, pitch: .5 });
+
+  def('chouinard_graphical_balanced', 'A graph with nine edges, nine times. Six copies lose an edge of the tetrahedron (blue); three keep it whole and lose two other edges (gold). Any graph with nine edges gives nine such pieces: that is the index of the design.', () => {
+    const E = [[1, 2], [2, 3], [3, 1], [0, 1], [0, 2], [0, 3], [1, 4], [2, 5], [3, 6]], whole = L => range(0, 7).some(a => range(a + 1, 7).some(b => range(b + 1, 7).some(c => range(c + 1, 7).some(d => pairs(4).every(([i, j]) => L.some(e => e.includes([a, b, c, d][i]) && e.includes([a, b, c, d][j])))))));
+    const cut = [...E.keys()].map(i => [i]).concat(pairs(9)).filter(x => whole(E.filter((_, i) => !x.includes(i))) === (x.length === 2)); if (cut.length !== 9 || cut.filter(x => x.length === 1).length !== 6) throw Error('nine');
+    return cut.flatMap((x, n) => { const X = (n % 3 - 1) * .92, Z = (Math.floor(n / 3) - 1) * .92, P = range(0, 7).map(i => { const [a, b] = ring((i - 1) % 3 / 3, i ? i < 4 ? .2 : .4 : 0); return [X + a, i ? .05 : .32, Z + b]; }); return [...P.map(p => ball(...p, .045, 'ink', n / 10)), ...E.flatMap((e, i) => x.includes(i) ? [] : [rod(P[e[0]], P[e[1]], .021, x.length > 1 ? 'sun' : 'blue', n / 10 + .05)])]; });
+  }, { from: 'above', yaw: .4, pitch: .55 });
+
+  def('degiorgi_cartesian_area', 'Data that jump (white), and in front of them the surface that best weighs its own area against the distance to them (blue). Where it leaves the data it bends like a circle of radius one: every jump turns into a smooth bend.', () => {
+    const J = [[0, .25], [1.1, .95], [2.7, .45], [4.3, 1.2], [5.4]], k = .4, g = J.slice(0, -1), bend = g.slice(1).map(([x, y], i) => { const d = (y - g[i][1]) / 2, c = 1 - Math.abs(d); return [x, g[i][1] + d, Math.sign(d), Math.sqrt(1 - c * c), c]; });
+    const u = x => { for (const [a, m, s, w, c] of bend) { const t = x - a; if (Math.abs(t) < w) return m + (t < 0 ? s * (c - Math.sqrt(1 - (t + w) ** 2)) - 0 : s * (Math.sqrt(1 - (t - w) ** 2) - c)); } return g.filter(([a]) => a <= x).pop()[1]; };
+    /* between two jumps there is room for both bends, and the bend has no corner */
+    if (bend.some(([x, , , w], i) => x - w < (i ? bend[i - 1][0] + bend[i - 1][3] : 0) || x + w > J[4][0]) || bend.some(([x]) => Math.abs(u(x + 1e-4) - u(x - 1e-4)) > 1e-3)) throw Error('bends');
+    return [...g.map(([x, y], i) => { const w = (J[i + 1][0] - x) * k / 2; return box((x - 2.7) * k + w, y * k / 2 + .05, -.18, w - .004, y * k / 2 + .05, .16, 'bone', i / 9); }), slab(wall(range(0, 217).map(i => { const x = i / 40; return [(x - 2.7) * k, 0, u(x) * k + .1]; }), .16, .016), [0, 0, .16], 'blue', .6)];
+  }, { yaw: .4, pitch: .5 });
+
+  def('dense_cyclic_sums', 'Sums modulo 13. The rows are eleven numbers, two of which come twice (gold), and the columns eleven different ones. Each row and each column has one peg, as high as its sum: no two pegs are equally high.', () => {
+    const X = [0, 1, 2, 3, 5, 5, 6, 8, 9, 9, 12], Y = [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12], M = [], go = (i, used, sums) => i === 11 || Y.map((_, j) => (j + i * 4) % 11).some(j => { const s = (X[i] + Y[j]) % 13; if (used.has(j) || sums.has(s)) return false; M[i] = j; return go(i + 1, new Set([...used, j]), new Set([...sums, s])); });
+    if (!go(0, new Set(), new Set()) || new Set(M).size !== 11 || new Set(M.map((j, i) => (X[i] + Y[j]) % 13)).size !== 11 || new Set(X).size < 7) throw Error('sums');
+    return [...grid(121, 11, (n, x, z) => box((x - 5) * .18, .02, (z - 5) * .18, .084, .02, .084, 'bone', (x + z) / 40)), ...M.map((j, i) => { const h = .03 + (X[i] + Y[j]) % 13 * .036; return box((j - 5) * .18, .042 + h, (i - 5) * .18, .06, h, .06, X.filter(x => x === X[i]).length > 1 ? 'sun' : 'blue', .5 + i / 30); })];
+  }, { from: 'above', yaw: .5, pitch: .5 });
+
+  def('erdos_0983', 'The exponent of the answer (height) against the exponent of the surplus of numbers over primes, from 0 (left) towards 1. It comes down from one half in straight pieces: a level one, a steep one, and one for each whole number from 3 on, ever shorter.', () => {
+    const line = d => a => (1 - a - 1 / d) / (d - 2), meet = d => { const p = 1 / (d - 2), q = 1 / (d - 1); return ((1 - 1 / d) * p - (1 - 1 / (d + 1)) * q) / (p - q); }, L = [[0, 1 / 3, () => .5], [1 / 3, 7 / 15, a => (5 - 9 * a) / 4], ...range(3, 12).map(d => [d > 3 ? meet(d - 1) : 7 / 15, meet(d), line(d)])], best = a => Math.max(...range(3, 99).map(d => line(d)(a)));
+    /* the pieces join, each is the largest line on its stretch, and after the first two they get shorter */
+    L.forEach(([a, b, f], i) => { if (i && Math.abs(L[i - 1][2](a) - f(a)) > 1e-9 || i > 2 && (Math.abs(f((a + b) / 2) - best((a + b) / 2)) > 1e-9 || b - a >= L[i - 1][1] - L[i - 1][0])) throw Error('exponent'); });
+    return L.map(([a, b, f], i) => slab(wall([a, b].map(x => [(x - .44) * 2.3, 0, f(x) * 1.9]), .21 - i * .012, .008), [0, 0, 0], i ? i % 2 ? 'blue' : 'sun' : 'red', i / 12));
+  }, { yaw: .5, pitch: .36 });
+
+  def('erdos_erdelyi_markov_gap', 'The size of the Chebyshev polynomial of degree seven between −1 and 1. None is steeper: its slope at the ends is 49, seven squared. Three of its zeros (red) lie in the disk of radius one half. Of large degree and without zeros there, all stay well below n².', () => {
+    const n = 7, k = 1.25, f = a => Math.abs(Math.cos(n * a)), Z = range(0, n).map(i => (i + .5) / n * Math.PI), slope = (f(0) - f(1e-5)) / (1 - Math.cos(1e-5)), bad = Z.filter(a => Math.abs(Math.cos(a)) < .5); if (Math.abs(slope - n * n) > .1 || bad.length !== 3) throw Error('markov');
+    const bow = (a, b) => range(0, 41).map(i => { const t = a + (b - a) * i / 40; return [Math.cos(t) * k, .115 + f(t) * 1.05, 0]; });
+    return [disc(0, .03, 0, 1.12 * k, .03, 'bone', 0), disc(0, .068, 0, .5 * k, .008, 'sky', .1), ...[0, ...Z].map((a, i) => slab(tube(bow(a, Z[i] ?? Math.PI), .024), [0, 0, 0], 'sun', .3 + i / 20, { g: .7 })), ...Z.map(a => ball(Math.cos(a) * k, .125, 0, .052, bad.includes(a) ? 'red' : 'ink', .8))];
+  }, { yaw: .45, pitch: .42 });
+
+  def('erdos_fejes_toth_two_nearest', 'Points and a coin for each. Its width is half the sum of the distances to the two nearest points, and it is pushed away from the nearest. The coins never overlap. In the triangular lattice (blue) they fit as tightly as equal coins can.', () => {
+    const r = .131, P = range(0, 7).flatMap(j => range(0, 8).map(i => { const t = Math.max(0, i + j % 2 / 2 - 3) * .03, h = k => { const s = Math.sin(i * 12.9898 + j * 78.233 + k * 37.7) * 43758.5453; return (s - Math.floor(s) - .5) * 2 * t; }; return [(i - 3.75 + j % 2 / 2) * 2 * r + h(1), (j - 3) * Math.sqrt(3) * r + h(2)]; }));
+    const C = P.map((p, i) => { const [[a, q], [b]] = P.filter((_, j) => j !== i).map(q => [Math.hypot(p[0] - q[0], p[1] - q[1]), q]).sort((x, y) => x[0] - y[0]), k = (b - a) / 4 / a; return [p[0] + (p[0] - q[0]) * k, p[1] + (p[1] - q[1]) * k, (a + b) / 4, b - a < 1e-9 && Math.abs(a - 2 * r) < 1e-9]; });
+    if (pairs(P.length).some(([i, j]) => Math.hypot(C[i][0] - C[j][0], C[i][1] - C[j][1]) < C[i][2] + C[j][2] - 1e-9)) throw Error('coins');
+    return C.flatMap(([x, z, R, tri], i) => [disc(x, .035, z, R * .975, .035, tri ? 'blue' : 'sun', i / 70), ball(P[i][0], .098, P[i][1], .028, 'ink', .2 + i / 70)]);
+  }, { from: 'above', yaw: .4, pitch: .7 });
+
+  def('erdos_nathanson_minimal_representations', 'All the ways to make 46 from three numbers of the set 1–7, 15, 24–30, as towers. Each of them needs the 15 (red). The proof plants such a sum for every member of its set, while large numbers gain more and more ways.', () => {
+    const A = [...range(1, 8), 15, ...range(24, 31)], R = A.flatMap(a => A.filter(b => b >= a).flatMap(b => A.filter(c => c >= b && a + b + c === 46).map(c => [a, b, c]))), k = .038; if (R.length !== 7 || R.some(t => t[1] !== 15)) throw Error('needed');
+    return R.flatMap((t, i) => { let y = 0; return t.map((v, j) => { const h = v * k / 2; y += 2 * h; return box((i - 3) * .27, y - h, 0, .105, h - .005, .105, ['blue', 'red', 'sun'][j], (i + j * 2) / 12); }); });
+  }, { yaw: .5, pitch: .3 });
+
+  def('erdos_nathanson_squarefree_oscillation', 'A picture of the theorem. From one seesaw to the next, one number (red) moves from the basis, which is down, to the other set. Each time the two sets swap roles, and there is always exactly one basis.', () => range(0, 4).flatMap(m => {
+    const z = (m - 1.5) * .56, L = 6 - m % 2, s = L > 11 - L ? 1 : -1, a = s * .2, c = Math.cos(a), d = Math.sin(a), at = (x, y) => [x * c - y * d, .36 + x * d + y * c, z], q = axis([0, 0, 1], a), t = m / 6;
+    return [box(0, .155, z, .05, .155, .09, 'wood', t), { ...rod([0, .345, z - .07], [0, .345, z + .07], .035, 'ink', t) }, { k: 'box', p: at(0, .045), q, h: [.92, .022, .1], r: .015, c: 'bone', o: t + .1 }, ...range(0, 11).map(i => { const left = i < L; return ball(...at((i + (left ? 0 : 2) - 6) * .145, .135), .066, i === 5 ? 'red' : left ? 'blue' : 'sun', t + .2); })];
+  }), { yaw: .5, pitch: .5 });
+
+  def('erdos_sarkozy_divisor_constant', 'The numbers 1 to 30 around a turn, each as wide as its reciprocal; the whole turn is 3.99. The gold ones divide 24: eight of them, and no number up to 30 has more. The question is how large such a count must be.', () => {
+    const N = range(1, 31), H = N.reduce((s, n) => s + 1 / n, 0); if (tau(24) !== 8 || N.some(n => tau(n) > 8) || H.toFixed(4) !== '3.9950') throw Error('divisors'); let f = 0;
+    return N.map(n => { const g = 24 % n === 0, h = g ? .2 : .07, w = 1 / n / H, s = slab(band(.3, g ? 1.06 : 1, h, .01, f + .0012, w - .0024, Math.max(2, Math.ceil(w * 96))), [0, h, 0], g ? 'sun' : 'blue', n / 34); f += w; return s; });
+  }, { yaw: .3, pitch: .75 });
+
+  def('erdos_sarkozy_nonbasis_dimension', 'The sets of even numbers, read as binary fractions and wound around a circle. From ring to ring there are twice as many pieces, each four times shorter: that makes dimension one half. No set of even numbers is a basis.', () => range(0, 5).flatMap(j => {
+    const r = .28 + j * .165, h = .31 - j * .055; return range(0, 2 ** j).map(b => { const from = range(0, j).reduce((s, i) => s + (b >> i & 1) * 2 / 4 ** (i + 1), 0); return slab(band(r, r + .15, h, .009, from, 4 ** -j, Math.max(2, 96 >> j)), [0, h, 0], j ? j < 4 ? 'blue' : 'red' : 'bone', (j + b / 2 ** j) / 6); });
+  }), { from: 'above', yaw: .5, pitch: .6 });
+
+  def('hollom_portier_souza_near_critical', 'Nine unit vectors, three in each of three directions, added with random signs. The posts stand where the sum can end, as high as their share of the 512 choices. Only the middle post (red), 56 of them, is within distance 1.25 (gold ring).', () => {
+    const k = .165, W = new Map(), D = range(0, 3).map(i => ring(i / 3, 1)); for (let s = 0; s < 512; s++) { const p = [0, 1].map(c => range(0, 9).reduce((t, i) => t + (s >> i & 1 ? 1 : -1) * D[i % 3][c], 0)), key = p.map(v => Math.round(v * 1e3) + 0).join(), w = W.get(key) || { p, n: 0 }; w.n++; W.set(key, w); }
+    const A = [...W.values()], near = A.filter(w => Math.hypot(...w.p) <= 1.25); if (A.length !== 37 || near.length !== 1 || near[0].n !== 56) throw Error('sums'); const c = near[0], top = 56 * .02;
+    return [disc(0, .025, 0, 1.14, .025, 'bone', 0), ...A.map(w => { const h = w.n * .01; return disc(w.p[0] * k, .052 + h, w.p[1] * k, .1, h, w === c ? 'red' : 'blue', .2 + Math.hypot(...w.p) / 14); }), slab(band(1.25 * k - .013, 1.25 * k + .013, .013, .005), [0, top, 0], 'sun', .9), ...range(0, 3).map(i => { const [x, z] = ring(i / 3, 1); return rod([x * .1, top, z * .1], [x * 1.18 * k, top, z * 1.18 * k], .008, 'sun', .9); })];
+  }, { yaw: .4, pitch: .55 });
+
+  def('klee_universal_simplex_sections', 'Triangles cut from the corners of a cube. In this way a cube gives every acute triangle, but never a right or an obtuse one. With one more dimension it gives them all: four are needed for triangles, and four are enough.', () => {
+    const s = .8, Q = range(0, 8).map(i => [i & 1, i >> 1 & 1, i >> 2 & 1].map((v, k) => (v * 2 - 1) * s + (k === 1 ? s : 0))), o = Q.map((p, i) => ball(...p, .05, 'ink', i / 12)); range(0, 8).forEach(i => [1, 2, 4].forEach(b => { if (!(i & b)) o.push(rod(Q[i], Q[i | b], .016, 'mist', .2)); }));
+    [[0, [.9, .9, .9], 'sun'], [3, [.5, .85, .8], 'blue'], [5, [.35, .9, .45], 'blue'], [6, [.8, .3, .75], 'blue']].forEach(([i, t, c], n) => { const T = [1, 2, 4].map((b, k) => V.add(Q[i], V.mul(V.sub(Q[i ^ b], Q[i]), t[k]))), m = V.mul(V.add(V.add(...T.slice(0, 2)), T[2]), 1 / 3); if (T.some((p, j) => V.dot(V.sub(T[(j + 1) % 3], p), V.sub(T[(j + 2) % 3], p)) <= 0)) throw Error('acute'); o.push(leaf(...T.map(p => V.add(m, V.mul(V.sub(p, m), .92))), c, .5 + n / 8)); }); return o;
+  }, { yaw: .42, pitch: .38 });
+
+  def('kovacs_affine_blocking', 'The 27 points of the space over the field with three elements. The 18 blue ones meet every one of its 117 lines, also those that go around the edges. The nine gold ones, a paraboloid, contain no line.', () => {
+    const P = range(0, 27).map(i => [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)]), m = v => (v % 3 + 3) % 3, free = ([x, y, z]) => m((x - 1) ** 2 + (y - 1) ** 2) === z, L = new Set(); P.forEach(p => P.slice(1).forEach(d => L.add([0, 1, 2].map(t => p.map((v, k) => m(v + t * d[k])).join('')).sort().join())));
+    if (L.size !== 117 || P.filter(free).length !== 9 || [...L].some(l => l.split(',').every(p => free([...p].map(Number))))) throw Error('lines'); const s = .62;
+    return [box(0, .035, 0, .9, .035, .9, 'wood', 0), ...range(0, 9).map(i => rod([(i % 3 - 1) * s, .06, (Math.floor(i / 3) - 1) * s], [(i % 3 - 1) * s, 1.62, (Math.floor(i / 3) - 1) * s], .018, 'mist', .1)), ...P.map(p => ball((p[0] - 1) * s, .28 + p[2] * .54, (p[1] - 1) * s, .125, free(p) ? 'sun' : 'blue', .2 + p[2] / 4))];
+  }, { yaw: .38, pitch: .42 });
+
+  def('kpz_busemann_petty_ovr', 'The cube, the ball of radius three (rings) and the bumps of weight at distance two on the axes, as far as three dimensions can show them. From dimension ten on, the corners of the cube stick out of the ball, and there it hides its extra weight.', () => {
+    if (Math.sqrt(9) > 3 || Math.sqrt(10) <= 3) throw Error('corners'); const u = .4, o = [box(0, 0, 0, u, u, u, 'blue', 0)];
+    range(0, 3).forEach(k => { const e = [0, 1, 2].map(i => +(i === k)), R = 3 * u - .045 + k * .045; o.push(wire(range(0, 120).map(i => { const a = i / 120 * TAU, p = [0, 0, 0]; p[(k + 1) % 3] = Math.cos(a) * R; p[(k + 2) % 3] = Math.sin(a) * R; return p; }), .02, 'bone', .8 + k / 20, {}, { closed: true })); for (const s of [1, -1]) o.push(rod(V.mul(e, s * u * 1.02), V.mul(e, s * u * 2), .014, 'ink', .3), ball(...V.mul(e, s * 2 * u), .13, 'sun', .5)); }); return o;
+  }, { yaw: .5, pitch: .36 });
+
+  def('kucheriaviy_log_density', 'The numbers 1 to 48 up a spiral stair: one turn doubles. On a pole each number divides those above and has the same weight (ball size), so a primitive set has at most one ball of each pole. The top ones (gold), above 24, are the best.', () => {
+    const big = n => { let c = 0; for (let p = 2; n > 1; p++) while (n % p === 0) { n /= p; c++; } return c; }, w = n => 2 ** big(n) / n, at = n => { const [x, z] = ring(Math.log2(n), .95); return [x, .12 + Math.log2(n) * .3, z]; }, o = [];
+    for (let m = 1; m < 48; m += 2) { const L = range(0, 6).map(j => m << j).filter(n => n <= 48), top = L[L.length - 1]; if (top <= 24 || L.some(n => Math.abs(w(n) - w(m)) > 1e-12)) throw Error('poles'); if (L.length > 1) o.push(rod(at(m), at(top), .012, 'ink', .1)); L.forEach(n => o.push(ball(...at(n), .034 + .07 * Math.sqrt(w(n)), n === top ? 'sun' : 'blue', n / 60))); }
+    return [...o, wire(range(0, 361).map(i => at(48 ** (i / 360))), .008, 'mist', .05)];
+  }, { yaw: .4, pitch: .42 });
+
+  def('moreira_versteegen_sumset_growth', 'Three sets along three edges, each made of two bursts of numbers, and the 216 sums of one number from each. All sums have an odd number of binary digits, which is a dense set. The colour tells which set gave the largest number.', () => {
+    const B = [[4, 5, 256, 257, 258, 259], [16, 17, 1024, 1025, 1026, 1027], [64, 65, 4096, 4097, 4098, 4099]], x = i => (i - 2.5) * .2 + (i > 1 ? .13 : -.13);
+    return range(0, 216).map(n => { const I = [n % 6, Math.floor(n / 6) % 6, Math.floor(n / 36)], b = I.map((i, k) => B[k][i]), s = b[0] + b[1] + b[2]; if (s.toString(2).length % 2 === 0) throw Error('digits'); return box(x(I[0]), x(I[1]) + .8, -x(I[2]), .083, .083, .083, ['blue', 'sun', 'red'][b.indexOf(Math.max(...b))], (I[0] + I[1] + I[2]) / 18); });
+  }, { yaw: -.55, pitch: .5 });
+
+  def('ornstein_uhlenbeck_torsion', 'The counterexample cut in half, drawn with two dimensions around its axis in place of 10²² or more. In the real one, the torsion at the middle red point, squared, is less than the product of the other two: so its logarithm is not concave.', () => {
+    const R = .95, y = .12 + R, k = V.mul; return [disc(0, .03, 0, .36, .03, 'wood', 0), disc(0, .09, 0, .05, .03, 'ink', 0), slab(lathe([[.004, -R], [R - .012, -.012], [R, 0], [R - .012, .012], [.004, R]], 72, .5, .75), [0, y, -.022], 'blue', .2), slab(plate([[R, 0], [0, R], [-R, 0], [0, -R]], .02, .008), [0, y, 0], 'bone', .4, { q: axis([1, 0, 0], Math.PI / 2) }), rod([0, y - R * .9, .032], [0, y + R * .9, .032], .01, 'ink', .6), ...range(0, 3).map(i => ball(0, y + i * R / 10, .034, .034, 'red', .8 + i / 20))];
+  }, { yaw: .55, pitch: .3 });
+
+  def('pomerance_prime_support', 'The 30 primes up to 113, twice, as the pipes of an organ. On the right the five red ones drop out: they are above 113² divided by 127, the next prime. In the proof each lowers the bound by one, and for some primes there are as many as you like.', () => {
+    const P = range(2, 114).filter(prime), out = p => p > 113 ** 2 / 127; if (P.length !== 30 || P.filter(out).length !== 5 || range(114, 127).some(prime) || !prime(127)) throw Error('primes'); const pipe = (p, t, c) => { const [x, z] = ring(t, .98), h = .05 + p * .0052; return disc(x, .06 + h, z, .036, h, c, 1 - Math.abs(t) * 2); };
+    return [slab(band(.84, 1.12, .03, .012, .068, .864), [0, .03, 0], 'wood', 0, { q: axis([0, 1, 0], Math.PI) }), ...P.flatMap((p, i) => [pipe(p, -(29.5 - i) / 30 * .415 - .003, 'blue'), pipe(p, (29.5 - i) / 30 * .415 + .003, out(p) ? 'red' : 'blue')])];
+  }, { yaw: .2, pitch: .42 });
+
   /* for a problem that has no object of its own yet */
   def('loose_end', 'A thread with two loose ends. This problem does not have an object of its own yet.', () => { const P = range(0, 121).map(i => { const t = .5 + i / 120 * (TAU - 1), k = .3; return [(Math.sin(t) + 2 * Math.sin(2 * t)) * k, .36 - Math.sin(3 * t) * .22, (Math.cos(t) - 2 * Math.cos(2 * t)) * k]; }); return [wire(P, .085, 'red'), ball(...P[0], .13, 'ink'), ball(...P[120], .13, 'ink')]; }, { yaw: .3, pitch: .8 });
 

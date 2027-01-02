@@ -6,7 +6,7 @@
   const people = c => c.dataset.who.replace(/recorded by|and others|\(\d+\)/g, '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
   const FACETS = [
     ['outcome', '', c => [c.dataset.outcome]],
-    ['field', 'Field', c => [c.dataset.field]],
+    ['field', 'Field', c => [c.dataset.field].filter(Boolean)],
     ['decade', 'Period', c => [decade(c)]],
     ['who', 'Posed by', people],
     ['level', 'Proof', c => [c.dataset.level], ['Headline in Lean', 'Lean with published premises', 'Partly in Lean', 'Written proof and checks']],
@@ -15,7 +15,7 @@
     ['play', '', c => ['play' in c.dataset ? 'yes' : 'no']]
   ];
   const rank = c => ['Proved', 'Refuted', 'Partial'].indexOf(c.dataset.outcome);
-  const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => rank(a) - rank(b) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
+  const SORT = { best: ['Best match', (a, b) => (hits ? hits.score.get(b.dataset.s) - hits.score.get(a.dataset.s) : 0) || (year(a) ?? 9999) - (year(b) ?? 9999)], old: ['Oldest first', (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999)], new: ['Newest first', (a, b) => (year(b) ?? 0) - (year(a) ?? 0)], field: ['By field', (a, b) => !a.dataset.field - !b.dataset.field || a.dataset.field.localeCompare(b.dataset.field) || (year(a) ?? 9999) - (year(b) ?? 9999)], outcome: ['By outcome', (a, b) => rank(a) - rank(b) || (year(a) ?? 9999) - (year(b) ?? 9999)] };
   /* the bar stays at the top of the window, and what hangs from it with it. A menu longer than the window could then never be read to its end: while it is open, both move with the page */
   const loose = p => { const s = $('.bar').style; s.position = s.top = ''; if (!p || getComputedStyle(p).overflowY !== 'visible') return; const top = $('.bar').getBoundingClientRect().top; if (p.getBoundingClientRect().top + p.offsetHeight <= innerHeight || getComputedStyle($('.bar')).position !== 'sticky') return; s.position = 'relative'; s.top = top - $('.bar').getBoundingClientRect().top + 'px'; };
   let hits = null; const state = { q: '', sort: 'old', own: false }, vals = new Map(cards.map(c => [c, Object.fromEntries(FACETS.map(f => [f[0], f[2](c)]))])), opts = [], drops = [];
@@ -217,6 +217,25 @@
   });
   grid.addEventListener('pointerleave', () => { if (cardHot !== -1) { cardHot = -1; beads.wake(); } });
 
+  /* ---- pictures on their way before they are needed ----
+     A picture takes longer to arrive than to be reached by a reader who jumps, so once the page has loaded the others follow, the nearest first, a few at a time and
+     after everything else. What is on the screen does not wait for them: the browser asks for it by itself. Who saves data, or has a slow line, gets only that */
+  const AHEAD = 120, LANES = 24, sent = new WeakSet(); let queue = [], flying = 0;
+  const line = navigator.connection, thin = () => !!line && (line.saveData || /2g|3g/.test(line.effectiveType));
+  function send() {
+    while (flying < LANES && queue.length) {
+      const i = queue.shift(); if (sent.has(i)) continue; sent.add(i); if (i.complete) continue;      /* here already, or it failed: then nobody would say that it has ended */
+      const end = () => { i.removeEventListener('load', end); i.removeEventListener('error', end); flying--; send(); };
+      flying++; i.addEventListener('load', end); i.addEventListener('error', end); i.fetchPriority = 'low'; i.loading = 'eager';
+    }
+  }
+  function plan() {
+    if (document.readyState !== 'complete' || thin()) return;
+    const at = Math.max(0, shown.findIndex(c => c.getBoundingClientRect().bottom > 0)), on = new Set(shown), far = new Map(shown.map((c, i) => [c, i < at ? at - i : i - at]));
+    queue = [...shown].sort((a, b) => far.get(a) - far.get(b)).concat(base.filter(c => !on.has(c))).slice(0, AHEAD).map(c => c.querySelector(Shell.isDark() ? '.pic .dark' : '.pic .light')).filter(i => !sent.has(i)); send();
+  }
+  addEventListener('load', () => setTimeout(plan)); addEventListener('scrollend', plan); Shell.onTheme(plan);
+
   /* ---- filtering, with every card gliding to its new place ---- */
   /* the search reads every README. They come when somebody goes to the search; until then it knows what the cards say */
   let ix = Find.index(Object.fromEntries(cards.map(c => [c.dataset.s, { q: c.querySelector('.q').textContent, who: c.dataset.who, author: c.dataset.author, field: c.dataset.field, year: c.dataset.year, outcome: c.dataset.outcome, title: c.querySelector('.by').textContent }]))), full = false, asked = false;
@@ -239,7 +258,7 @@
     const same = list.length === shown.length && list.every((c, i) => c === shown[i]); if (same) return;
     const tall = innerHeight, box = c => c.getBoundingClientRect(), near = r => r.bottom > -100 && r.top < tall + 100, old = animate ? new Map(shown.map(c => [c, box(c)])) : null, was = new Set(shown), will = new Set(list), g0 = animate ? grid.getBoundingClientRect() : 0;
     for (const m of moves.values()) m.cancel(); moves.clear(); grid.querySelectorAll('.ghost').forEach(x => x.remove());
-    for (const c of cards) c.hidden = !will.has(c); grid.append(...list); shown = list;
+    for (const c of cards) c.hidden = !will.has(c); grid.append(...list); shown = list; setTimeout(plan);
     /* a short list must not leave the reader below it */
     const bar = $('.bar'), stuck = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0, top = $('#results').getBoundingClientRect().top; if (top < stuck - 1) scrollTo({ top: scrollY + top - stuck, behavior: 'instant' });
     if (!animate) return; const play = (c, k, o) => { const m = c.animate(k, { easing: ease, ...o }); moves.set(c, m); m.onfinish = () => moves.delete(c); };
