@@ -1019,9 +1019,9 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- Calbet, Problem 30.5: positive link Turán density of binary basis hypergraphs
 #print axioms SignedDaisies.signed_fano_dense_host
 #print axioms SignedDaisies.finite_fano_turan_lower
-#print axioms SignedDaisies.fano_positive_link_turan
+#print axioms SignedDaisies.fano_positive_link_turan_unconditional
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
-#print axioms SignedDaisies.binary_basis_positive_link_turan
+#print axioms SignedDaisies.binary_basis_positive_link_turan_unconditional
 
 -- Kovács: affine line-blocking sets
 #print axioms AffineBlocking.General.exists_blocker
