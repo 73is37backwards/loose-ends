@@ -80,6 +80,7 @@
 | [Erdős–Straus (1977): consecutive-product divisibility](problems/erdos_straus_consecutive_products) | For every fixed $k\ge6$, $f(n,k)=O_k(n^{k-1})$ and $f(n,k)<n^{k-1/2}$ for all sufficiently large $n$ | lean-conditional: Lean with published Rosser–Schoenfeld prime-counting bound | - | new |
 | [Erdős, shifted divisor-sum irrationality (1957)](problems/erdos_sigma_exponent_irrationality) | The series with exponents $n+\sigma(n)$ is irrational for every integer base $t>1$ | lean-conditional: Lean with the published fixed-modulus density-one divisor-sum lemma | - | new |
 | [Vasilyev: global harmonic functions vanishing on affine hyperplanes](problems/vasilyev_harmonic_hyperplanes) | A finite affine hyperplane arrangement admits a nonzero entire harmonic function vanishing on it if and only if its reflection group is discrete and its translation span is proper | lean-conditional: Lean with published harmonic reflection, Cauchy uniqueness, Liouville and discrete-group structure premises | - | new |
+| [Ulam–Schreier, corrected Scottish Book Problem 22](problems/ulam_schreier_symmetric_subgroups) | The additive-subgroup-generated sigma-algebra equals the symmetric sets exactly when the continuum is a Kunen cardinal; equivalence gives relative independence via known rectangle-model results | lean: Lean for the full equivalence; relative consistency is cited, not a formalized forcing theorem | - | part |
 
 ## Refutations
 

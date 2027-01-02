@@ -1,5 +1,6 @@
 module
 
+import problems.ulam_schreier_symmetric_subgroups.lean.main
 import problems.vasilyev_harmonic_hyperplanes.lean.main
 import problems.erdos_sigma_exponent_irrationality.lean.main
 import problems.erdos_straus_consecutive_products.lean.main
@@ -1098,3 +1099,12 @@ import problems.kpz_busemann_petty_ovr.lean.main
 
 -- Vasilyev: global harmonic functions on affine hyperplane arrangements
 #print axioms VasilyevReflection.harmonic_arrangement_classification_operator
+
+-- Ulam–Schreier, corrected Scottish Book Problem 22
+#print axioms UlamSchreier.kunen_of_allSymmetricGenerated
+#print axioms UlamSchreier.allSymmetricGenerated_of_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_real_iff_finsupp
+#print axioms UlamSchreier.real_allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.real_subgroup_sigma_iff_kunen
+#print axioms UlamSchreier.literal_problem22_negative
