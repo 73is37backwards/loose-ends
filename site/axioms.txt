@@ -68,6 +68,7 @@ DenseBinary.smaller_span_literal_zero: Classical.choice, Quot.sound, propext
 DenseCyclicSums.lu_wang_zhang_conjecture813: Classical.choice, Quot.sound, propext
 DivPairs.infinite65: Classical.choice, Quot.sound, propext
 DivPairs.infinite66: Classical.choice, Quot.sound, propext
+DivPairs.infinite66_seven: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture65: Classical.choice, Quot.sound, propext
 DivPairs.not_conjecture66: Classical.choice, Quot.sound, propext
 EFTNearest.erdos_fejes_toth_riesz_negative: Classical.choice, Quot.sound, propext
