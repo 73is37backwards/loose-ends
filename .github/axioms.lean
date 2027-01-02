@@ -961,19 +961,19 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
 
 -- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
-#print axioms Erdos983Intermediate.erdos_983_intermediate
-#print axioms Erdos983Intermediate.erdos_983_prime_multiple
-#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
-#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
-#print axioms Erdos983Intermediate.Phase.erdos_983_combined
-#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
-#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
-#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
-#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
+#print axioms Erdos983Intermediate.erdos_983_intermediate_proved
+#print axioms Erdos983Intermediate.erdos_983_prime_multiple_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic_proved
 
 -- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
 #print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
