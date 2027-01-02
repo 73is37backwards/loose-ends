@@ -15,4 +15,4 @@ Let $B_s$ have the nonzero vectors of $\mathbb F_2^s$ as vertices and all bases 
 
 ## Verification and files
 
-[Lean](lean/main.lean) proves the finite bound and its limit consequence for every rank, including the determinant identity, Fano obstruction, rank count and averaging. The limit statements explicitly assume convergence of the defining Turán sequences, known by the usual averaging argument; convergence itself and the prior-work comparison are not formalized.
+[Lean](lean/main.lean) proves the determinant identity, Fano obstruction, rank count, finite density bound and existence of both defining Turán limits by deletion and link averaging. The positive limiting bound for every rank has no external mathematical premises. The prior-work comparison is not formalized.
