@@ -1,5 +1,6 @@
 module
 
+import problems.fejes_toth_affine_cap.lean.main
 import problems.melzak_right_cylinder.lean.main
 import problems.erdos_renyi_sos_sparse_diameter.lean.main
 import problems.erdos_renyi_sos_diameter_four.lean.main
@@ -1163,3 +1164,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms MelzakCylinder.exists_normalizedBody
 #print axioms MelzakCylinder.transfer_normalized_lower
 #print axioms MelzakCylinder.simplex_centered_second_moment
+
+-- Fejes Tóth 1953 affine cap
+#print axioms FejesCap.geometric_quadric_optimizer
+#print axioms FejesCap.fejes_toth_1953
+#print axioms FejesCap.fejes_toth_1953_area
+#print axioms FejesCap.fejes_toth_full_cone
+#print axioms FejesCap.fejes_toth_1953_all
+#print axioms FejesCap.cap_pair_bound

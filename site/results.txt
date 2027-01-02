@@ -83,6 +83,7 @@
 | [Ulam–Schreier, corrected Scottish Book Problem 22](problems/ulam_schreier_symmetric_subgroups) | The additive-subgroup-generated sigma-algebra equals the symmetric sets exactly when the continuum is a Kunen cardinal; equivalence gives relative independence via known rectangle-model results | lean: Lean for the full equivalence; relative consistency is cited, not a formalized forcing theorem | - | part |
 | [Erdős–Rényi–Sós: minimum edges at diameter four (1966), Problem 4](problems/erdos_renyi_sos_diameter_four) | Exact leading asymptotic $F_4(k^2+2,k)-k^2\sim k$; lower bound $k^2+k-500k^{2/3}$ for $k\ge60$; finite minimum remains open | lean: Lean | - | new |
 | [Melzak: right cylinders (1965), Problem 38](problems/melzak_right_cylinder) | Worst-case supremal volume ratio satisfies $1/(32\sqrt n)\le F_n\le384\sqrt2/\sqrt n$ for $n\ge2$; a universal power guarantee holds exactly for $a\ge1/2$ | lean-conditional: Lean with published isotropic inball and marginal density bounds | - | new |
+| [Fejes Tóth: affine cap in a cone (1953), V §12](problems/fejes_toth_affine_cap) | Sharp squared affine area $12\pi(\sqrt{W(W-V)}-(W-V))$ for every $0<V\le W$; quadric extremizer for $V<W$, zero-area full cone at equality | lean-conditional: Lean with published Schwarz reduction and generalized affine graph-curvature formula | - | new |
 
 ## Refutations
 

@@ -265,6 +265,12 @@ EvenGapGrowth.lower_step: Classical.choice, Quot.sound, propext
 EvenGapGrowth.population_iff: Classical.choice, Quot.sound, propext
 EvenStrideFinal.allEvenStridesExceptTwoAndSix: Classical.choice, Quot.sound, propext
 EvenStrideFinal.uniformOddBase: Classical.choice, Quot.sound, propext
+FejesCap.cap_pair_bound: Classical.choice, Quot.sound, propext
+FejesCap.fejes_toth_1953: Classical.choice, Quot.sound, propext
+FejesCap.fejes_toth_1953_all: Classical.choice, Quot.sound, propext
+FejesCap.fejes_toth_1953_area: Classical.choice, Quot.sound, propext
+FejesCap.fejes_toth_full_cone: Classical.choice, Quot.sound, propext
+FejesCap.geometric_quadric_optimizer: Classical.choice, Quot.sound, propext
 FeldheimRate.exists_isBigO_iff_integrable: Classical.choice, Quot.sound, propext
 FeldheimRate.exists_law_of_integrable: Classical.choice, Quot.sound, propext
 FeldheimRate.frequently_gt_of_integrable: Classical.choice, Quot.sound, propext
