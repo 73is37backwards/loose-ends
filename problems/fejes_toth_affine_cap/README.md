@@ -13,7 +13,7 @@ For $V<W$, equality is attained by a quadric cap in a circular cone; uniqueness 
 
 ## Prior work
 
-The source gives the rotational reduction but leaves the optimizer open. [Harris (2015), Theorem 8, p. 58](https://era.ed.ac.uk/server/api/core/bitstreams/a66eab4f-a28b-442a-8d4c-7427e7270640/content#page=59) proves a different relative affine isoperimetric inequality, without this cone-volume constraint. No equivalent solution was found; the German first edition and recent edition notes were inaccessible.
+The source states the problem as unsolved, sketches the reduction to bodies of revolution and calls it “highly probable” that the extreme surface has degree two; the result confirms this. Its [planar analogue](https://www.renyi.hu/~gfejes/Book.pdf#page=39), where a conic arc is optimal in a triangle, is proved there (Chapter II §6). [Harris (2015), Theorem 8, p. 58](https://era.ed.ac.uk/server/api/core/bitstreams/a66eab4f-a28b-442a-8d4c-7427e7270640/content#page=59) proves a different relative affine isoperimetric inequality, without this cone-volume constraint. The second edition marks the problems solved since 1953 and does not mark this one. No earlier solution was found; the notes of the 1972 and 2023 editions were inaccessible.
 
 ## Verification and files
 
