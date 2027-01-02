@@ -109,6 +109,7 @@ second column.
 
 - Things travel; they do not appear. A line grows from the point it starts at, and goes back the same way.
 - Nothing waits. A control answers in the next frame. No timers before something is shown.
+- ✓ `on-its-way` Pictures travel before they are needed, and only those of the theme in use. The first ones of a page are asked for with the page; in the list the others follow once it has loaded, the nearest first, a few at a time and after everything else; and those of the other theme that would be on the screen, when a mouse comes near the themes. No picture fades in to hide that it was late. Who saves data, or has a slow line, gets only what is on the screen.
 - A movement can be interrupted at any moment and continues from where it is.
 - ✓ `two-speeds` Two speeds in the style sheet: `--fast` (.16s) for answers, `--move` (.32s) for things that change place.
 - ✓ `whole` An object that is turned stays whole, and never jumps: where it would leave its frame it is drawn a little smaller. It keeps clear of the bar above it and of its caption.
@@ -123,6 +124,8 @@ second column.
 - The front door, `index.html`, says that these were open problems and what became of them. Each experience has its own address.
 - ✓ `home-link` The name of the site returns to the front door.
 - ✓ `over` Nothing lies over the bar, and no words lie over an object: in the list of experiences they stand where the picture is empty. On a phone the drawing stays above and the text goes away under it; a phone on its side has them side by side.
+- ✓ `not-read-yet` A page that the machine put together from the repository says so until somebody has read it: “Automatic page, not reviewed yet”, in small quiet words beside the outcome, and “Automatic page” on its card. It is no warning and no badge, and it speaks of the page, not of the proof. The words go when the two lines of the problem lose their draft mark; a page whose lines were written by hand never has them.
+- ✓ `left-empty` What nobody has written about a problem is left out or said to be missing, never guessed: a new result without its lines is in the list with its name, its outcome and its exact statement, without a field, a year or names, and no filter offers an empty choice.
 - A drawing says what it is. Nothing stops for no visible reason.
 - On a phone, a drawing that is played with, its result and its button fit on one screen.
 - One idea per screen, in words anyone knows. The precise statement comes after, never instead.
@@ -194,6 +197,7 @@ A proof is shown as a mobile: every theorem hangs by a thread from the ones that
 
 - ✓ `picture-first` A problem page opens with a picture of its object. The 3D code is loaded only when somebody reaches for it, its first frame is the same as the picture, and it goes away again on a machine that cannot draw it with ease.
 - Only the drawing accepts a turn. Its title and caption remain ordinary selectable text. Arrow keys turn a focused figure without overlaying a badge or outlining the canvas. A device without 3D keeps a named, noninteractive picture.
+- ✓ `proof-figure` A problem that has no object yet shows the figure of its own proof, flat and still, in the same place and at the same size: the result in the middle and every theorem of its Lean code tied to one that uses it, with the colours that the proofs have. No thread crosses another, the caption says what the dots are, and nothing in it offers a turn. It is never an ornament: the code decides every dot. `figure.py` draws it.
 - ✓ `same-light` The light on an object does not depend on the place on the screen or on whether it moves. No noise, no cheaper light in motion: both flicker.
 - ✓ `soft-shadow` The shadow on the floor is computed once and lies on the floor. It is soft, and softer the higher the thing that casts it, without rings or stains. It fades out before the edge of its canvas and of its card, so nothing cuts it. The lamp turns with the pose in which an object rests: in every picture the light comes from the left and the shadow falls to the right. Over an object seen from above the lamp stands higher, so that a tall one keeps its shadow close.
 - ✓ `no-clash` Pieces do not go through each other, unless the object is made that way: then `tests/clash.js` says why.

@@ -1,4 +1,6 @@
 // Finds n <= N with (n+1)^2 (n+2)^2 | C(2n,n), using Kummer: v_p(C(2n,n)) = #{i>=1 : 2*(n mod p^i) >= p^i}.
+// Usage: ./search N [any]. Prints counts to stderr; with a second argument (of any value)
+// it also prints every n found to stdout.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

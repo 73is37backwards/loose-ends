@@ -21,7 +21,7 @@ def grow():
     meta, _, E = data.load(); R = (T / "results.txt").read_text().splitlines(); own = {m[1]: (i, l) for i, l in enumerate(R) if l.startswith("|") and (m := re.match(r"\|\s*\[.*?\]\(problems/([a-z0-9_]+)/?\)", l))}
     LONG = "Is every Grothendieck–Ogg–Shafarevich characteristic of a pseudohyperbolic hypergraph at most <b>4 & 3</b> \"now\"?".ljust(data.LIMIT["question"], "?")[:data.LIMIT["question"] - 1] + "?"
     NAMES = ["Nguyễn", "O’Neill", "van der Waerden-Schoenenberger", "Ż", "Łukasiewicz", "Ångström", "de la Vallée Poussin", "Smith & Sons", "Ibn <al-Haytham>", "Čech", "Müller-Straße", "王小云"]; BY = ["Zoë van der Waerden-Schoenenberger", "Ana Pérez", "D'Arcy \"DT\" Thompson", "Bo <Li>"]
-    P, A, L, seen, twins = [], [], {}, [s for s in own if s in meta], []
+    P, A, L, seen, twins = [], [], {}, [s for s in own if s in meta and not meta[s]["brief"]], []      # only what has lines of its own can be copied with them
     for i in range(N - len(meta)):
         s, src = f"z{i:03}_grown", seen[i % len(seen)]; r = meta[src]; shutil.copytree(top / "problems" / src, top / "problems" / s, copy_function=near)
         f = top / "problems" / s / "README.md"; t = f.read_text().replace(f"../{src}", f"../{s}"); f.unlink()      # a new file: the old one is shared with the repository
@@ -44,6 +44,7 @@ def grow():
         row[3] = "-"
         L.setdefault(at, []).append("| " + " | ".join(row) + " |")
         who = ", ".join(sorted({pick(NAMES) if chance.random() < .3 else pick("BCDFGHKLMNPRSTVW") + pick("aeiouáéö") + pick(["ndr", "lk", "rt", "ss", "v", "mb"]) + pick(["ov", "ez", "ini", "berg", "son", "ić", "a"]) for _ in range(pick([1, 2, 2, 3, 5]))}))
+        if i % 40 == 3: continue      # some are new, and nobody has written their lines yet
         P.append(f"{s} | {pick(list(data.FIELDS))} | {pick(['-', *map(str, range(1890, 2030, 3))])} | {who} | {LONG if i % 7 == 0 else r['q']}"); A.append(f"{s} | {('It is <u>so</u> & more. ' * 20)[:data.LIMIT['answer'] - 1].rstrip(' .') + '.' if i % 7 == 0 else r['short']}")
     # The synthetic problems copy the original Lean sources. Mirror their
     # audit-import inventory too, without fabricating #print axioms reports.
@@ -71,7 +72,10 @@ try:
     T = grow(); run = lambda *c, **k: subprocess.run([str(x) for x in c], **k).returncode
     bad = run(sys.executable, T / "build.py") or run(sys.executable, T / "tests/check.py", "--archive-repo", REPO)
     if not bad:
-        import serve; url = serve.start(top); bad = run("node", T / "tests/scale.mjs", *sys.argv[2:], env={**os.environ, "SITE_URL": url})
+        import serve; url = serve.start(top)
+        # Nothing here needs WebGL. An emulated graphics card would be what is measured: a computer without one draws these pages with its processor.
+        flags = "--disable-gpu" if "swiftshader" in os.environ.get("FLAGS", "") else os.environ.get("FLAGS", "")
+        bad = run("node", T / "tests/scale.mjs", *sys.argv[2:], env={**os.environ, "SITE_URL": url, "FLAGS": flags})
 finally:
     if not sys.argv[1:]: shutil.rmtree(top)
 sys.exit(bool(bad))

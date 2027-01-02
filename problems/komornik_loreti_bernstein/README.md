@@ -18,7 +18,7 @@ The historical written proof also establishes optimality of the constant and gap
 ## Prior work
 
 - The source reduces the conjecture for $M\ge2$ to the positivity of a quadratic form (Lemma 4.1) and proves it for $M=2$.
-- Without a gap condition, determinants of $\cos_+^\alpha(x_i-l_j)$ of order at most $r$ are nonnegative exactly when $\alpha\ge r-2$. This is essentially due to Schoenberg (1955); see Khare ([arXiv:2008.05121](https://arxiv.org/abs/2008.05121)). The result here removes the restriction on the order under a gap condition.
+- Without a gap condition, for $\alpha\ge0$ and $r\ge2$, determinants of $\cos_+^\alpha(x_i-l_j)$ of order at most $r$ are all nonnegative exactly when $\alpha\ge r-2$. This is essentially due to Schoenberg (1955); see Khare ([arXiv:2008.05121](https://arxiv.org/abs/2008.05121)). The result here removes the restriction on the order under a gap condition.
 
 ## Verification and files
 

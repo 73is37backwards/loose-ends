@@ -27,7 +27,7 @@ const clash=slug=>{const P=OBJ[slug].make().pieces,B=P.map(aabb),C=new Map,L=[];
 const MEANT = {
   tao_asymmetric_bsg: [.014, 'flat tiles lie on a round ring'], steinerberger_sphere_sequence: [.023, 'the points lie on the sphere'], mstd_interior_blocks: [.075, 'the beam rests on its post'], liu_erdos_mordell: [.067, 'the bars start in the middle post'],
   rivera_kth_roots: [.021, 'the threads end inside the wood'], dfpp_nearly_ramsey_triangles: [.015, 'the four circles hang from one post'], radnaasumberel_weighted_hull_areas: [.015, 'the threads of the inner points go through the floors'],
-  ddzs_transitive_saturation: [.028, 'arches start together at their point'], oneill_spiro_s3: [.045, 'the posts go through the corners of the triangles'], rainbow_ap_supersaturation: [.025, 'arches start together at their point']
+  ddzs_transitive_saturation: [.028, 'arches start together at their point'], oneill_spiro_s3: [.045, 'the posts go through the corners of the triangles'], rainbow_ap_supersaturation: [.025, 'arches start together at their point'], erdos_erdelyi_markov_gap: [.04, 'bows start together at their zero']
 };
 const all = Object.keys(OBJ), ask = process.argv.slice(2); let bad = 0, n = 0;
 for (const s of ask.length ? ask : all) { const L = clash(s), most = MEANT[s]?.[0] ?? .0045; n++; for (const [d, what, i, j, at] of L.filter(l => l[0] > most).slice(0, 3)) { bad++; console.log(`  PROBLEM ${s}: pieces ${i} and ${j} (${what}) go ${d.toFixed(3)} into each other at ${at.map(x => x.toFixed(2))}`); } }

@@ -50,6 +50,8 @@
       if (document.startViewTransition && !calm.matches) { const v = document.startViewTransition(go); v.ready.catch(() => {}); v.finished.catch(() => {}); } else go();
     });
   }
+  /* a hand that comes near the themes sends for the pictures of the other one that would be on the screen, so that they are there when it chooses */
+  theme?.addEventListener('pointerenter', () => { for (const i of $$('img.light[loading=lazy],img.dark[loading=lazy]')) { if (i.offsetWidth) continue; const r = i.parentElement.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight) i.loading = 'eager'; } });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
   /* a page that comes back from memory takes the theme chosen in the meantime */
   addEventListener('pageshow', e => { if (!e.persisted) return; const t = store.get('theme') || 'auto'; if (t === current()) return; t === 'auto' ? delete root.dataset.theme : root.dataset.theme = t; if (theme) press(theme, theme.querySelector(`[data-t=${t}]`)); repaint(); });

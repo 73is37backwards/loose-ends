@@ -5,14 +5,7 @@ from collections import defaultdict
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-import data
-
 ARCHIVE = re.compile(r"/73is37backwards/loose-ends/(blob|tree)/([0-9a-fA-F]{40})/(.+)")
-
-
-def pending_errors():
-    waiting = data.waiting()
-    return [f"{slug}: missing from problems.txt and answers.txt; run python3 site/add.py" for slug in waiting]
 
 
 def archive_target(url):
