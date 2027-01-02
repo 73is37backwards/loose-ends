@@ -30,6 +30,7 @@ eq("nested parentheses do not close an outer bar", bars(r"a/|(|x|)|"), r"\frac{a
 eq("an absolute value after a bracket", bars(r"(x)|a+b|/2"), r"\frac{(x)|a+b|}{2}")
 eq("a root with an index is a divisor", bars(r"1/\sqrt[3]{x}"), r"\frac{1}{\sqrt[3]{x}}")
 eq("an absolute value with one term is a divisor", bars(r"a/|x|"), r"\frac{a}{|x|}")
+eq("a fraction of two digits ends with them", bars(r"\frac12{a/b}"), r"\frac12{\frac{a}{b}}")
 eq("strip an outer grouping but keep the nested ordered pair", bars(r"((a,b))/c"), r"\frac{(a,b)}{c}")
 for t in (r"\alpha/", r"{a", r"a}", r"\nothing"):
     try: tex.mathml(t); eq("a broken formula: " + t, "a formula", "an error")
