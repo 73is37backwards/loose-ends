@@ -482,11 +482,12 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms KMComplement.original_B_recurrence
 #print axioms KMComplement.printed_A_modulus_counterexample
 #print axioms KMComplement.printed_B_recurrence_counterexample
-#print axioms RainbowAmplification.conjecture_2003
+#print axioms RainbowAmplification.finiteRainbowTheorem_proved
+#print axioms RainbowAmplification.conjecture_2003_unconditional
 
 #print axioms RainbowAmplification.weightedSieve_of_Farey
-#print axioms RainbowAmplification.quadratic_bound_from_MV
-#print axioms RainbowAmplification.quadratic_bound_general_from_MV
+#print axioms RainbowAmplification.quadratic_bound_from_MV_only
+#print axioms RainbowAmplification.quadratic_bound_general_from_MV_only
 #print axioms RainbowAmplification.rainbow_count_upper
 #print axioms ZelinskyAncestor.conjecture35_HR_Spiro
 #print axioms ZelinskyAncestor.odd_ancestor_density_HR_Spiro
