@@ -75,6 +75,7 @@ EFTNearest.erdos_fejes_toth_riesz_positive: Classical.choice, Quot.sound, propex
 EFTNearest.erdos_fejes_toth_three_point_path: Classical.choice, Quot.sound, propext
 EFTNearest.erdos_fejes_toth_two_nearest: Classical.choice, Quot.sound, propext
 EFTNearest.erdos_fejes_toth_zero_area: Classical.choice, Quot.sound, propext
+EFTNearest.separationLower_of_inner: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_attained: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_lower: Classical.choice, Quot.sound, propext
 ERSDiameterFour.F4_upper: Classical.choice, Quot.sound, propext

@@ -1087,6 +1087,7 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms KPZ.no_absolute_multiplier
 
 -- Erdős–Fejes Tóth: two nearest distances, three-point paths and Riesz energies
+#print axioms EFTNearest.separationLower_of_inner
 #print axioms EFTNearest.erdos_fejes_toth_two_nearest
 #print axioms EFTNearest.erdos_fejes_toth_three_point_path
 #print axioms EFTNearest.erdos_fejes_toth_zero_area

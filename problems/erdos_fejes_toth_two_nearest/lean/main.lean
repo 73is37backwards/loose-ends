@@ -1,6 +1,6 @@
 module
 public import problems.erdos_fejes_toth_two_nearest.lean.Boundary
-public import problems.erdos_fejes_toth_two_nearest.lean.Extrema
+public import problems.erdos_fejes_toth_two_nearest.lean.InnerLower
 public import problems.erdos_fejes_toth_two_nearest.lean.Riesz
 @[expose] public section
 
@@ -9,27 +9,23 @@ namespace EFTNearest
 open Filter
 open scoped BigOperators Topology
 
-/-- Erdős–Fejes Tóth 1956, p. 189, first conjecture. The two published
-packing facts are the variable-radius inequality (4) and the equal-radius
-closest-pair asymptotic (1). -/
+/-- Erdős–Fejes Tóth 1956, p. 189, first conjecture. The sole published packing premise is the variable-radius inequality (4). -/
 theorem erdos_fejes_toth_two_nearest (D : Set Point) (T : ℝ)
-    (J : JordanArea D T) (packing : SquarePackingPremise)
-    (pairLimit : PublishedPairLimit D T) :
+    (J : JordanArea D T) (packing : SquarePackingPremise) :
     Tendsto (fun n : ℕ => nearestExtremum D n / Real.sqrt n) atTop
       (𝓝 (Real.sqrt (2 * T / Real.sqrt 3))) := by
   exact nearest_limit_of_bounds D T (nearest_upper_eventually packing J)
-    (separationLower_of_pairLimit D T J.area_pos pairLimit)
+    (separationLower_of_inner J)
 
 /-- Erdős–Fejes Tóth 1956, p. 189, second question, specifically the
 explicitly open case k=3. The length is the infimum over distinct ordered
 triples, then the supremum over all n-point configurations. -/
 theorem erdos_fejes_toth_three_point_path (D : Set Point) (T : ℝ)
-    (J : JordanArea D T) (packing : SquarePackingPremise)
-    (pairLimit : PublishedPairLimit D T) :
+    (J : JordanArea D T) (packing : SquarePackingPremise) :
     Tendsto (fun n : ℕ => Real.sqrt n * path3Extremum D n) atTop
       (𝓝 (2 * Real.sqrt (2 * T / Real.sqrt 3))) := by
   exact path3_limit_of_bounds D T (nearest_upper_eventually packing J)
-    (separationLower_of_pairLimit D T J.area_pos pairLimit)
+    (separationLower_of_inner J)
 
 /-- The area-zero cases require only outer square content and compactness.
 For finite domains the real supremum of an empty configuration space is

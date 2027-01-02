@@ -1,5 +1,5 @@
 module
-public import problems.erdos_fejes_toth_two_nearest.lean.Extrema
+public import problems.erdos_fejes_toth_two_nearest.lean.InnerLower
 public import problems.erdos_fejes_toth_two_nearest.lean.Boundary
 @[expose] public section
 
@@ -333,22 +333,20 @@ theorem rieszSup_limit_of_bounds (D : Set Point) {T s : ℝ} (hT : 0 < T) (hs : 
 
 
 /-- Explicit planar two-nearest-neighbour Riesz constant for all s>0,
-under the same two published packing facts as the 1956 distance result. -/
+under the same published packing inequality as the 1956 distance result. -/
 theorem erdos_fejes_toth_riesz_positive (D : Set Point) (T s : ℝ)
-    (J : JordanArea D T) (packing : SquarePackingPremise)
-    (pairLimit : PublishedPairLimit D T) (hs : 0 < s) :
+    (J : JordanArea D T) (packing : SquarePackingPremise) (hs : 0 < s) :
     Tendsto (fun n : ℕ => rieszInf D n s) atTop (𝓝 (2 * (2*T/Real.sqrt 3)^(-s/2))) :=
   rieszInf_limit_of_bounds D J.area_pos hs (nearest_upper_eventually packing J)
-    (separationLower_of_pairLimit D T J.area_pos pairLimit)
+    (separationLower_of_inner J)
 
 /-- Explicit maximal constant for the concave range of distance powers,
 under precisely the same packing facts. -/
 theorem erdos_fejes_toth_riesz_negative (D : Set Point) (T s : ℝ)
-    (J : JordanArea D T) (packing : SquarePackingPremise)
-    (pairLimit : PublishedPairLimit D T) (hs : s < 0) (hs1 : -1 ≤ s) :
+    (J : JordanArea D T) (packing : SquarePackingPremise) (hs : s < 0) (hs1 : -1 ≤ s) :
     Tendsto (fun n : ℕ => rieszSup D n s) atTop (𝓝 (2 * (2*T/Real.sqrt 3)^(-s/2))) :=
   rieszSup_limit_of_bounds D J.area_pos hs hs1 (nearest_upper_eventually packing J)
-    (separationLower_of_pairLimit D T J.area_pos pairLimit)
+    (separationLower_of_inner J)
 
 
 end EFTNearest

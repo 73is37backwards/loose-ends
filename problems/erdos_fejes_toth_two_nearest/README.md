@@ -20,4 +20,4 @@ The 1956 paper proves the one-neighbour result and leaves both assertions above 
 
 ## Verification and files
 
-[Lean](lean/main.lean) checks the shifted disks, localization, exact three-point path reduction and both asymptotic limits, and [the Riesz constants](lean/Riesz.lean). The Jordan hypothesis is expressed by finite inner and outer square content. The explicit published premises are two results of L. Fejes Tóth quoted in the 1956 paper: the separation asymptotic (equation (1), p. 185) and the disk packing inequality (equation (4), p. 186).
+[Lean](lean/main.lean) checks the shifted disks, localization, exact three-point path reduction and both asymptotic limits, and [the Riesz constants](lean/Riesz.lean). The Jordan hypothesis is expressed by finite inner and outer square content. The separation lower bound is proved by counting a global triangular lattice in disjoint inner squares. The sole published premise is the disk packing inequality (equation (4), p. 186; [Fejes Tóth, 1950, p. 64](https://acta.bibl.u-szeged.hu/13588/1/math_012_pars_a_062-067.pdf#page=3)).
