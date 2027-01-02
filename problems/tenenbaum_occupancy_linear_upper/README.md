@@ -15,6 +15,6 @@ Hall–Tenenbaum established existence and the older bounds in 1988, restated by
 
 ## Verification and files
 
-Lean proves the new upper estimate from quantitative reciprocal Mertens. Identification of the arithmetic CDF uses the Uyar collision and mixing estimates and Hall–Tenenbaum lower-tail upper bound, as in the continuity theorem.
+Lean proves the upper estimate and identifies the arithmetic CDF from quantitative reciprocal Mertens alone. [DischargedInputs.lean](lean/DischargedInputs.lean) uses the ported Uyar estimates and the model upper bound to discharge the former small-ratio premise; the latter uses bounded Lipschitz convergence, not continuity of the CDF.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_upper/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/tenenbaum_occupancy_linear_upper/verification.md) · [Checks](scripts/)

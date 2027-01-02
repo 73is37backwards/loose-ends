@@ -121,6 +121,7 @@ import problems.erdos_divisor_gap_ratio_continuity.lean.Main
 import problems.erdos_divisor_gap_ratio_continuity.lean.TailMain
 import problems.tenenbaum_occupancy_linear_lower.lean.Main
 import problems.tenenbaum_occupancy_linear_upper.lean.Main
+import problems.tenenbaum_occupancy_linear_upper.lean.DischargedInputs
 import problems.steinerberger_support_radius.lean.Main
 import problems.feldheim_tail_rate.lean.Main
 import problems.hardy_finite_interval.lean.Main
@@ -615,6 +616,19 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms Occupancy.full_model_linear_upper
 #print axioms Occupancy.occupancyLaw_linear_upper
 #print axioms Occupancy.tenenbaum_occupancy_linear_order
+#print axioms Occupancy.Uyar.all_collision_count
+#print axioms Occupancy.Uyar.splitAverage_mixing
+#print axioms Occupancy.uyar_port_ratio_exact
+#print axioms Occupancy.uyar_port_scale_exact
+#print axioms Occupancy.uyar_port_phase_exact
+#print axioms Occupancy.uyarCollision_proved
+#print axioms Occupancy.uyarMixing_proved
+#print axioms Occupancy.smallRatioBound_proved
+#print axioms Occupancy.tenenbaum_occupancy_continuity_real_proved
+#print axioms Occupancy.occupancyLaw_full_support_proved
+#print axioms Occupancy.tenenbaum_occupancy_strict_increasing_proved
+#print axioms Occupancy.tenenbaum_occupancy_linear_lower_proved
+#print axioms Occupancy.tenenbaum_occupancy_linear_order_proved
 
 #print axioms SteinerbergerSupport.sharp_inverse_square
 #print axioms SteinerbergerSupport.sharp_inverse_square_set

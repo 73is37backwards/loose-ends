@@ -15,6 +15,6 @@ The 1988 Hall–Tenenbaum bounds were restated as equation (15) in Tenenbaum's 2
 
 ## Verification and files
 
-Lean proves the geometric-prime lower bound from quantitative reciprocal Mertens; the arithmetic CDF also uses the Uyar collision and mixing estimates and Hall–Tenenbaum lower-tail upper bound.
+The [discharged-input theorem](../tenenbaum_occupancy_linear_upper/lean/DischargedInputs.lean) proves the arithmetic CDF lower bound with quantitative reciprocal Mertens as its sole remaining premise. The Uyar estimates are ported with attribution in the [continuity development](../tenenbaum_dyadic_occupancy_continuity/); the small-ratio premise follows from the model upper bound.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/tenenbaum_occupancy_linear_lower/paper.pdf) · [Lean](lean/) · [Archived verification](https://github.com/73is37backwards/loose-ends/blob/9076ae0c418c068df6aed7a87d6968b6651fdea8/problems/tenenbaum_occupancy_linear_lower/verification.md) · [Checks](scripts/)
