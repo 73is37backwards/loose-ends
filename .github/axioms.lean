@@ -493,10 +493,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ZelinskyAncestor.conjecture35_HR_Spiro
 #print axioms ZelinskyAncestor.odd_ancestor_density_HR_Spiro
 #print axioms ZelinskyAncestor.odd_ancestor_bound_HR
-#print axioms GapsetGrowth.gapset_growth_error
-#print axioms GapsetGrowth.gapset_growth_limit
-#print axioms GapsetGrowth.gapset_growth_ratio
-#print axioms GapsetGrowth.gapset_growth_cumulative_ratio
+#print axioms GapsetGrowth.stableGapsetTheorem_proved
+#print axioms GapsetGrowth.gapset_growth_error_proved
+#print axioms GapsetGrowth.gapset_growth_limit_proved
+#print axioms GapsetGrowth.gapset_growth_ratio_proved
+#print axioms GapsetGrowth.gapset_growth_cumulative_ratio_proved
 
 #print axioms EvenGapGrowth.population_iff
 #print axioms EvenGapGrowth.lower_bound
