@@ -9,7 +9,7 @@ Does the least order of a saturated transitive two-colouring avoiding a red $k$-
 
 ## Prior work
 
-The classical maximum follows from [Moshkovitz–Shapira, §2.1](https://arxiv.org/pdf/1206.4001v1#page=8) by counting incoming path-label ideals, and is attained by the classical concatenation construction. The contribution here is the construction of smaller saturated examples.
+The classical maximum follows by the argument of [Moshkovitz–Shapira, §2.1](https://arxiv.org/pdf/1206.4001v1#page=8), written there for paths of equal length: count the ideals of incoming path labels. It is attained by the classical concatenation construction. The contribution here is the construction of smaller saturated examples.
 
 ## Verification and files
 
