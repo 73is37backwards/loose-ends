@@ -1,7 +1,7 @@
 # Sparse minima of first-order graph classes
 
 **Source:** [Calbet–Freschi, Remark 4](https://doi.org/10.37236/13055).\
-**Status:** Proved; the connected-component model is checked in Lean.
+**Status:** Proved; the finite-graph theorem is checked in Lean.
 
 ## Statement and result
 
@@ -13,6 +13,6 @@ For graph saturation, [Calbet–Freschi, Theorem 2 and Remark 3 (preprint number
 
 ## Verification and files
 
-The Lean theorem represents a finite graph as a disjoint union of connected graphs. That every finite simple graph has this form is standard and is not formalized as a separate lemma.
+Lean proves the theorem for `SimpleGraph (Fin n)`, including decomposition up to isomorphism, exact vertex and edge counts, and sentence truth. Saturation uses ordinary, non-induced copies. The unconditional finiteness of sparse slopes implies Remark 4 for residue families satisfying the affine estimates of Theorem 2(1)(a); the whole source theorem is not formalized here.
 
 [Archived paper](https://github.com/73is37backwards/loose-ends/blob/fe60fc6a7b565488b662e4ff084632d71a43ce5a/problems/fo_sparse_graph_minima/paper.pdf) · [Lean](lean/)

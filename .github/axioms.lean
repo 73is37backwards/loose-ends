@@ -1,6 +1,14 @@
 module
 
 import problems.fejes_toth_affine_cap.lean.main
+import problems.melzak_right_cylinder.lean.main
+import problems.erdos_renyi_sos_sparse_diameter.lean.main
+import problems.erdos_renyi_sos_diameter_four.lean.main
+import problems.ulam_schreier_symmetric_subgroups.lean.main
+import problems.vasilyev_harmonic_hyperplanes.lean.main
+import problems.erdos_sigma_exponent_irrationality.lean.main
+import problems.erdos_straus_consecutive_products.lean.main
+import problems.erdos_gpf_exponent_irrationality.lean.main
 import problems.erdos_erdelyi_markov_gap.lean.main
 import problems.erdos_sarkozy_nonbasis_dimension.lean.main
 import problems.erdos_nathanson_squarefree_oscillation.lean.main
@@ -278,6 +286,11 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms EdgeOrderedDiamond.ordered_diamond_asymptotic
 
 #print axioms TransitiveSaturation.maximalFamily
+#print axioms TransitiveSaturation.avoidingOrder_le
+#print axioms TransitiveSaturation.classicalMaximum_witness
+#print axioms TransitiveSaturation.problem24_refuted
+#print axioms TransitiveSaturation.problem24_five
+#print axioms TransitiveSaturation.problem24_literal_three
 
 #print axioms OrderedDiamondFamily.figure1_classification
 
@@ -307,6 +320,21 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms FiniteFO.component_semantics
 #print axioms FiniteFO.finite_family_saturation_periodicity
 #print axioms FiniteFO.ordinary_FO_sparse_periodicity
+#print axioms FiniteFO.edgeCount_eq_edgeFinset
+#print axioms FiniteFO.component_edges_eq_edgeCount
+#print axioms FiniteFO.union_vertex_count
+#print axioms FiniteFO.union_edge_count
+#print axioms FiniteFO.exists_component_decomposition
+#print axioms FiniteFO.denotes_equiv
+#print axioms FiniteFO.decompose_graph
+#print axioms FiniteFO.realize_graph
+#print axioms FiniteFO.simpleGraph_FO_sparse_periodicity
+#print axioms FiniteFO.denotes_graphFamilySaturation
+#print axioms FiniteFO.simpleGraph_finite_family_saturation_periodicity
+#print axioms FiniteFO.exists_minimum_saturated
+#print axioms FiniteFO.finite_sparse_slopes
+#print axioms FiniteFO.finite_family_sparse_slopes
+#print axioms FiniteFO.calbet_freschi_remark4
 
 #print axioms PiecewiseRamsey.rational_reconfiguration_criterion
 #print axioms PiecewiseRamsey.chord_nearly_rational_iff_no_cyclic_path
@@ -455,11 +483,12 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms KMComplement.original_B_recurrence
 #print axioms KMComplement.printed_A_modulus_counterexample
 #print axioms KMComplement.printed_B_recurrence_counterexample
-#print axioms RainbowAmplification.conjecture_2003
+#print axioms RainbowAmplification.finiteRainbowTheorem_proved
+#print axioms RainbowAmplification.conjecture_2003_unconditional
 
 #print axioms RainbowAmplification.weightedSieve_of_Farey
-#print axioms RainbowAmplification.quadratic_bound_from_MV
-#print axioms RainbowAmplification.quadratic_bound_general_from_MV
+#print axioms RainbowAmplification.quadratic_bound_from_MV_only
+#print axioms RainbowAmplification.quadratic_bound_general_from_MV_only
 #print axioms RainbowAmplification.rainbow_count_upper
 #print axioms ZelinskyAncestor.conjecture35_HR_Spiro
 #print axioms ZelinskyAncestor.odd_ancestor_density_HR_Spiro
@@ -954,19 +983,19 @@ import problems.kpz_busemann_petty_ovr.lean.main
 #print axioms ErdosSarkozySharp.erdos_sarkozy_partIII_linear_refutation
 
 -- Erdős #983: sharp intermediate, logarithmic and polynomial asymptotics
-#print axioms Erdos983Intermediate.erdos_983_intermediate
-#print axioms Erdos983Intermediate.erdos_983_prime_multiple
-#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog
-#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power
-#print axioms Erdos983Intermediate.Phase.erdos_983_combined
-#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic
-#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact
-#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic
-#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent
-#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic
+#print axioms Erdos983Intermediate.erdos_983_intermediate_proved
+#print axioms Erdos983Intermediate.erdos_983_prime_multiple_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_superpolylog_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_phase_power_proved
+#print axioms Erdos983Intermediate.Phase.erdos_983_combined_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_supercritical_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_critical_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_divergent_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_logarithmic_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_polynomial_exact_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_unified_polynomial_logarithmic_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_fixed_exponent_proved
+#print axioms Erdos983Intermediate.Growth.erdos_983_full_logarithmic_proved
 
 -- Lu–Wang–Zhang: full asymptotically sharp cyclic rearrangement conjecture
 #print axioms DenseCyclicSums.lu_wang_zhang_conjecture813
@@ -1012,9 +1041,9 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- Calbet, Problem 30.5: positive link Turán density of binary basis hypergraphs
 #print axioms SignedDaisies.signed_fano_dense_host
 #print axioms SignedDaisies.finite_fano_turan_lower
-#print axioms SignedDaisies.fano_positive_link_turan
+#print axioms SignedDaisies.fano_positive_link_turan_unconditional
 #print axioms SignedDaisies.finite_binary_basis_turan_lower
-#print axioms SignedDaisies.binary_basis_positive_link_turan
+#print axioms SignedDaisies.binary_basis_positive_link_turan_unconditional
 
 -- Kovács: affine line-blocking sets
 #print axioms AffineBlocking.General.exists_blocker
@@ -1081,6 +1110,60 @@ import problems.kpz_busemann_petty_ovr.lean.main
 -- Erdős's question in Erdélyi (1990): strict Markov gap for zero-free polynomials
 #print axioms MarkovGap.erdos_markov_gap
 
+
+-- Erdős, shifted greatest-prime-factor irrationality (1957)
+#print axioms ErdosGPF.erdos_1957_gpf_exponent
+
+-- Erdős–Straus: upper bound for consecutive-product divisibility
+#print axioms ErdosStrausProducts.erdos_straus_upper
+#print axioms ErdosStrausProducts.erdos_straus_polynomial
+#print axioms ErdosStrausProducts.erdos_straus_1977
+
+-- Erdős, shifted divisor-sum irrationality (1957)
+#print axioms ErdosSigmaExponent.erdos_1957_sigma_exponent
+
+-- Vasilyev: global harmonic functions on affine hyperplane arrangements
+#print axioms VasilyevReflection.harmonic_arrangement_classification_operator
+
+-- Ulam–Schreier, corrected Scottish Book Problem 22
+#print axioms UlamSchreier.kunen_of_allSymmetricGenerated
+#print axioms UlamSchreier.allSymmetricGenerated_of_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.allSymmetricGenerated_real_iff_finsupp
+#print axioms UlamSchreier.real_allSymmetricGenerated_iff_kunen
+#print axioms UlamSchreier.real_subgroup_sigma_iff_kunen
+#print axioms UlamSchreier.literal_problem22_negative
+
+-- Erdős–Rényi–Sós (1966), minimum edges at diameter four
+#print axioms ERSDiameterFour.upper_graph_exists
+#print axioms ERSDiameterFour.F4_attained
+#print axioms ERSDiameterFour.F4_upper
+#print axioms ERSDiameterFour.graph_lower
+#print axioms ERSDiameterFour.F4_lower
+#print axioms ERSDiameterFour.erdos_renyi_sos_1966_problem4
+
+-- Erdős–Rényi–Sós (1966), sparse diameter graphs
+#print axioms ERSGolden.finite_golden_bound_all
+#print axioms ERSGolden.graph_asymptotic_golden_bound
+#print axioms ERSGolden.erdos_renyi_sos_problem3
+#print axioms ERSGolden.sharp_diameter_three
+#print axioms ERSGolden.sharp_edge_ratio
+#print axioms ERSGolden.golden_pointwise
+#print axioms ERSGolden.raw_pair_bound
+#print axioms ERSGolden.coverPairs_univ
+#print axioms ERSGolden.goodWeight_calibrated
+
+-- Melzak (1965), optimal exponent for right cylinders
+#print axioms MelzakCylinder.melzak38_genuine_lower
+#print axioms MelzakCylinder.melzak38_upper
+#print axioms MelzakCylinder.melzak38_sharp_order
+#print axioms MelzakCylinder.melzak38_ratio_bounds
+#print axioms MelzakCylinder.melzak38_exponent_exact
+#print axioms MelzakCylinder.melzak38_no_smaller_exponent
+#print axioms MelzakCylinder.melzak38_lower
+#print axioms MelzakCylinder.exists_normalizedBody
+#print axioms MelzakCylinder.transfer_normalized_lower
+#print axioms MelzakCylinder.simplex_centered_second_moment
 
 -- Fejes Tóth 1953 affine cap
 #print axioms FejesCap.geometric_quadric_optimizer
