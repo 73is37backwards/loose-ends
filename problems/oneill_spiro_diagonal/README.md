@@ -9,7 +9,7 @@ For two triangles sharing a chord, the opposite-side pattern needs more than $(1
 
 ## Prior work
 
-The source poses both questions. With $\mathrm{sat}(n,D_i)$ the least number of triangles in a saturated family, it proves, up to $O(n)$, $n^2/6\le\mathrm{sat}(n,D_1)\le n^2/4$ for the opposite-side pattern $D_1$ ([Proposition 4.7](https://arxiv.org/html/2109.09931#S4)) and $n^2/12\le\mathrm{sat}(n,D_2)\le5n^2/24$ for the same-side pattern $D_2$ (Proposition 4.8). These bounds separate each pattern from the proposed constant; they do not determine exact constants.
+The source poses both questions. With $\mathrm{sat}(n,D_i)$ the least number of triangles in a saturated family, it proves, up to $O(n)$, $n^2/6\le\mathrm{sat}(n,D_1)\le n^2/4$ for the opposite-side pattern $D_1$ ([Proposition 4.7](https://arxiv.org/html/2109.09931#S4)) and $n^2/12\le\mathrm{sat}(n,D_2)\le5n^2/24$ for the same-side pattern $D_2$ (Proposition 4.8). These bounds leave the proposed constant possible for both patterns; the bounds above exclude it but do not determine exact constants.
 
 ## Verification and files
 
